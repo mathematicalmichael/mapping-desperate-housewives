@@ -65,26 +65,35 @@
 
     .seasons-list {
       display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      margin-top: 0.35rem;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.3rem;
     }
 
-    .seasons-list label {
-      display: flex;
+    .season-item {
+      display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      border: 1px solid #374151;
+      background: #0f172a;
       cursor: pointer;
-      font-size: 0.85rem;
-      padding: 0.2rem 0;
+      user-select: none;
+      transition: all 0.2s;
     }
 
-    .seasons-list label:hover {
-      color: #fff;
+    .season-item:hover {
+      background: #1f2937;
+      border-color: #6b7280;
     }
 
-    .seasons-grid input {
-      cursor: pointer;
+    .season-item.inactive {
+      opacity: 0.5;
+      background: transparent;
+      border-color: #374151;
+      color: #9ca3af;
     }
 
     .btn-row {
@@ -1925,50 +1934,46 @@
       8: "Season 8"
     };
 
-    allSeasons.forEach(season => {
-      const label = document.createElement("label");
-      label.innerHTML = `
-        <input type="checkbox" class="season-toggle" value="${season}">
-        <span>${seasonNames[season] || "Season " + season}</span>
-      `;
-      seasonsList.appendChild(label);
-    });
-
-    function refreshSeasonCheckboxes() {
-      document.querySelectorAll(".season-toggle").forEach(cb => {
-        const s = Number(cb.value);
-        cb.checked = state.selectedSeasons.has(s);
+    function renderSeasons() {
+      seasonsList.innerHTML = ""; // clear
+      
+      allSeasons.forEach(season => {
+        const item = document.createElement("div");
+        item.className = state.selectedSeasons.has(season) 
+          ? "season-item" 
+          : "season-item inactive";
+        item.textContent = seasonNames[season] || "Season " + season;
+        item.dataset.season = season;
+        item.addEventListener("click", () => {
+          if (state.selectedSeasons.has(season)) {
+            state.selectedSeasons.delete(season);
+          } else {
+            state.selectedSeasons.add(season);
+          }
+          renderSeasons();
+          updateGraph();
+        });
+        seasonsList.appendChild(item);
       });
     }
 
-    refreshSeasonCheckboxes();
-
-    seasonsList.addEventListener("change", e => {
-      if (!e.target.classList.contains("season-toggle")) return;
-      const s = Number(e.target.value);
-      if (e.target.checked) {
-        state.selectedSeasons.add(s);
-      } else {
-        state.selectedSeasons.delete(s);
-      }
-      updateGraph();
-    });
+    renderSeasons();
 
     document.getElementById("btn-season1").addEventListener("click", () => {
       state.selectedSeasons = new Set([1]);
-      refreshSeasonCheckboxes();
+      renderSeasons();
       updateGraph();
     });
 
     document.getElementById("btn-all").addEventListener("click", () => {
       state.selectedSeasons = new Set(allSeasons);
-      refreshSeasonCheckboxes();
+      renderSeasons();
       updateGraph();
     });
 
     document.getElementById("btn-clear").addEventListener("click", () => {
       state.selectedSeasons = new Set();
-      refreshSeasonCheckboxes();
+      renderSeasons();
       updateGraph();
     });
 
