@@ -369,7 +369,7 @@
 
       { id: "karen",   name: "Karen McCluskey", seasons: [1,3,4,5,6,7,8], group: "neighbor" },
       { id: "marthahuber", name: "Martha Huber", seasons: [1], group: "neighbor" },
-      { id: "felicia", name: "Felicia Tilman", seasons: [1,2,7], group: "neighbor" },
+      { id: "felicia", name: "Felicia Tilman", seasons: [1,2,7], group: "antagonist" },
 
       // Some later-season additions so the graph "grows"
       { id: "orson",   name: "Orson Hodge",     seasons: [2,3,4,5,6], group: "spouse" }, // Orson appears end of S2
@@ -393,7 +393,69 @@
       { id: "noah",    name: "Noah Taylor",      seasons: [1,2], group: "outsider" },
       { id: "juanita", name: "Mama Juanita Solis", seasons: [1], group: "family" },
       { id: "sophie",  name: "Sophie Bremmer",   seasons: [1,2], group: "housewife" },
-      { id: "morty",   name: "Morty Flickman",   seasons: [1,2], group: "spouse" }
+      { id: "morty",   name: "Morty Flickman",   seasons: [1,2], group: "spouse" },
+
+      // --- Season 3 Characters ---
+      { id: "ian",     name: "Ian Hainsworth",   seasons: [3], group: "love-interest" },
+      { id: "austin",  name: "Austin McCann",    seasons: [3], group: "love-interest" },
+      { id: "nora",    name: "Nora Huntington",  seasons: [2,3], group: "antagonist" },
+      { id: "kayla",   name: "Kayla Huntington", seasons: [3,4], group: "child" },
+      { id: "gloria",  name: "Gloria Hodge",     seasons: [3], group: "antagonist" },
+      { id: "alma",    name: "Alma Hodge",       seasons: [3], group: "antagonist" },
+      { id: "victor",  name: "Victor Lang",      seasons: [3,4], group: "spouse" },
+      { id: "rick",    name: "Rick Coletti",     seasons: [3], group: "staff" },
+      { id: "art",     name: "Art Shepherd",     seasons: [3], group: "neighbor" },
+      { id: "carolyn", name: "Carolyn Bigsby",   seasons: [3], group: "antagonist" },
+      { id: "harvey",  name: "Harvey Bigsby",    seasons: [3], group: "neighbor" },
+
+      // --- Season 4 Characters ---
+      { id: "adam",    name: "Adam Mayfair",     seasons: [4], group: "spouse" },
+      { id: "dylan",   name: "Dylan Mayfair",    seasons: [4], group: "child" },
+      { id: "wayne",   name: "Wayne Davis",      seasons: [4], group: "antagonist" },
+      { id: "sylvia",  name: "Sylvia Greene",    seasons: [4], group: "antagonist" },
+      { id: "ellie",   name: "Ellie Leonard",    seasons: [4], group: "outsider" },
+      { id: "benjamin",name: "Benjamin Tyson",   seasons: [4,5,6,7,8], group: "child" },
+      { id: "ida",     name: "Ida Greenberg",    seasons: [1,2,3,4], group: "neighbor" },
+
+      // --- Season 5 Characters ---
+      { id: "dave",    name: "Dave Williams",    seasons: [5], group: "antagonist" },
+      { id: "jackson", name: "Jackson Braddock", seasons: [5], group: "love-interest" },
+      { id: "mj",      name: "MJ Delfino",       seasons: [5,6,7,8], group: "child" },
+      { id: "juanita_s",name: "Juanita Solis",   seasons: [5,6,7,8], group: "child" },
+      { id: "celia",   name: "Celia Solis",      seasons: [5,6,7,8], group: "child" },
+      { id: "ana",     name: "Ana Solis",        seasons: [5,6], group: "child" },
+      { id: "roberta", name: "Roberta Simonds",  seasons: [5], group: "neighbor" },
+      { id: "alex",    name: "Alex Cominis",     seasons: [5,6,7], group: "spouse" },
+      { id: "anne",    name: "Anne Schilling",   seasons: [5], group: "love-interest" },
+      { id: "warren",  name: "Warren Schilling", seasons: [5], group: "antagonist" },
+      { id: "bradley", name: "Bradley Scott",    seasons: [5], group: "neighbor" },
+
+      // --- Season 6 Characters ---
+      { id: "nick",    name: "Nick Bolen",       seasons: [6], group: "spouse" },
+      { id: "danny",   name: "Danny Bolen",      seasons: [6], group: "child" },
+      { id: "patrick", name: "Patrick Logan",    seasons: [6], group: "antagonist" },
+      { id: "eddie",   name: "Eddie Orlofsky",   seasons: [6], group: "antagonist" },
+      { id: "sam",     name: "Sam Allen",        seasons: [6], group: "outsider" },
+      { id: "robin",   name: "Robin Gallagher",  seasons: [6], group: "love-interest" },
+      { id: "irina",   name: "Irina Korsakov",   seasons: [6], group: "outsider" },
+      { id: "roy",     name: "Roy Bender",       seasons: [6,7,8], group: "spouse" },
+      { id: "mitzi",   name: "Mitzi Kinsky",     seasons: [6,7], group: "neighbor" },
+      { id: "mona",    name: "Mona Clarke",      seasons: [6], group: "antagonist" },
+
+      // --- Season 7 Characters ---
+      { id: "renee_p", name: "Renee Perry",      seasons: [7,8], group: "housewife" },
+      { id: "beth",    name: "Beth Young",       seasons: [7], group: "spouse" },
+      { id: "keith",   name: "Keith Watson",     seasons: [7], group: "love-interest" },
+      { id: "chuck",   name: "Chuck Vance",      seasons: [7,8], group: "love-interest" },
+      { id: "grace",   name: "Grace Sanchez",    seasons: [7], group: "child" },
+      { id: "alejandro",name: "Alejandro Perez", seasons: [7,8], group: "antagonist" },
+      { id: "maxine",  name: "Maxine Rosen",     seasons: [7], group: "employer" },
+
+      // --- Season 8 Characters ---
+      { id: "ben",     name: "Ben Faulkner",     seasons: [8], group: "spouse" },
+      { id: "trip",    name: "Trip Weston",      seasons: [8], group: "spouse" },
+      { id: "jane",    name: "Jane Carlson",     seasons: [8], group: "love-interest" },
+      { id: "andre",   name: "Andre Zeller",     seasons: [8], group: "employer" }
     ];
 
     const relationships = [
@@ -1009,6 +1071,749 @@
         type: "romantic",
         seasons: [1,2],
         description: "Boyfriend and later husband."
+      },
+
+      // --- Season 3 Relationships ---
+      {
+        id: "susan-ian-romantic",
+        source: "susan",
+        target: "ian",
+        type: "romantic",
+        seasons: [3],
+        description: "Met at the hospital while their partners were in comas; engaged briefly."
+      },
+      {
+        id: "ian-mike-antagonistic",
+        source: "ian",
+        target: "mike",
+        type: "antagonistic",
+        seasons: [3],
+        description: "Rivals for Susan's affection."
+      },
+      {
+        id: "julie-austin-romantic",
+        source: "julie",
+        target: "austin",
+        type: "romantic",
+        seasons: [3],
+        description: "Teen romance; ended after Austin cheated with Danielle."
+      },
+      {
+        id: "edie-austin-family",
+        source: "edie",
+        target: "austin",
+        type: "family",
+        seasons: [3],
+        description: "Aunt and nephew."
+      },
+      {
+        id: "austin-danielle-romantic",
+        source: "austin",
+        target: "danielle",
+        type: "romantic",
+        seasons: [3],
+        description: "Affair that resulted in Danielle's pregnancy."
+      },
+      {
+        id: "tom-nora-family",
+        source: "tom",
+        target: "nora",
+        type: "family",
+        seasons: [3],
+        description: "Former one-night stand; parents of Kayla."
+      },
+      {
+        id: "tom-kayla-family",
+        source: "tom",
+        target: "kayla",
+        type: "family",
+        seasons: [3,4],
+        description: "Father and daughter."
+      },
+      {
+        id: "nora-kayla-family",
+        source: "nora",
+        target: "kayla",
+        type: "family",
+        seasons: [3],
+        description: "Mother and daughter."
+      },
+      {
+        id: "lynette-nora-antagonistic",
+        source: "lynette",
+        target: "nora",
+        type: "antagonistic",
+        seasons: [3],
+        description: "Nora constantly intruded on the Scavos' life."
+      },
+      {
+        id: "lynette-rick-romantic",
+        source: "lynette",
+        target: "rick",
+        type: "romantic",
+        seasons: [3],
+        description: "Emotional affair while working together at the pizzeria."
+      },
+      {
+        id: "tom-rick-employment",
+        source: "tom",
+        target: "rick",
+        type: "employment",
+        seasons: [3],
+        description: "Rick worked as a chef at Scavo's Pizzeria."
+      },
+      {
+        id: "gabrielle-victor-romantic",
+        source: "gabrielle",
+        target: "victor",
+        type: "romantic",
+        seasons: [3,4],
+        description: "Married the politician Victor Lang; tumultuous ending."
+      },
+      {
+        id: "orson-gloria-family",
+        source: "orson",
+        target: "gloria",
+        type: "family",
+        seasons: [3],
+        description: "Mother and son; deeply dysfunctional and abusive."
+      },
+      {
+        id: "orson-alma-romantic",
+        source: "orson",
+        target: "alma",
+        type: "romantic",
+        seasons: [3],
+        description: "Ex-husband and wife."
+      },
+      {
+        id: "bree-gloria-antagonistic",
+        source: "bree",
+        target: "gloria",
+        type: "antagonistic",
+        seasons: [3],
+        description: "Gloria plotted to kill Bree."
+      },
+      {
+        id: "carolyn-harvey-family",
+        source: "carolyn",
+        target: "harvey",
+        type: "family",
+        seasons: [3],
+        description: "Married couple; Carolyn kills Harvey's mistress's friend (Nora) and holds up a supermarket."
+      },
+      {
+        id: "carolyn-nora-antagonistic",
+        source: "carolyn",
+        target: "nora",
+        type: "antagonistic",
+        seasons: [3],
+        description: "Carolyn shoots Nora during the supermarket hostage crisis."
+      },
+      {
+        id: "mike-monique-antagonistic", // Adding Monique logically if she appears in text, but user didn't ask for ghost nodes if they aren't main. I'll stick to main/recurring.
+        // Orson - Mike antagonistic already added in S2 fix.
+        // Let's add Edie - Mike manipulation
+        id: "edie-mike-antagonistic",
+        source: "edie",
+        target: "mike",
+        type: "antagonistic",
+        seasons: [3],
+        description: "Edie manipulates Mike while he has amnesia, lying that Susan treated him badly."
+      },
+      {
+         id: "art-lynette-antagonistic",
+         source: "art",
+         target: "lynette",
+         type: "antagonistic",
+         seasons: [3],
+         description: "Lynette suspects Art is a pedophile."
+      },
+
+      // --- Season 4 Relationships ---
+      {
+        id: "katherine-adam-marriage",
+        source: "katherine",
+        target: "adam",
+        type: "family",
+        seasons: [4],
+        description: "Married couple; Adam helps hide Katherine's secret."
+      },
+      {
+        id: "katherine-dylan-family",
+        source: "katherine",
+        target: "dylan",
+        type: "family",
+        seasons: [4],
+        description: "Mother and daughter; Dylan has no memory of her childhood."
+      },
+      {
+        id: "katherine-wayne-antagonistic",
+        source: "katherine",
+        target: "wayne",
+        type: "antagonistic",
+        seasons: [4],
+        description: "Abusive ex-husband who tracks Katherine down."
+      },
+      {
+        id: "wayne-dylan-family",
+        source: "wayne",
+        target: "dylan",
+        type: "family",
+        seasons: [4],
+        description: "Father and daughter; Wayne manipulates Dylan to get to Katherine."
+      },
+      {
+        id: "adam-sylvia-antagonistic",
+        source: "adam",
+        target: "sylvia",
+        type: "antagonistic",
+        seasons: [4],
+        description: "Sylvia stalked Adam and ruined his career in Chicago."
+      },
+      {
+        id: "bree-benjamin-family",
+        source: "bree",
+        target: "benjamin",
+        type: "family",
+        seasons: [4,5,6,7,8],
+        description: "Grandmother; pretended to be his mother to hide Danielle's pregnancy."
+      },
+      {
+        id: "danielle-benjamin-family",
+        source: "danielle",
+        target: "benjamin",
+        type: "family",
+        seasons: [4,5,6,7,8],
+        description: "Biological mother."
+      },
+      {
+        id: "gabrielle-ellie-employment",
+        source: "gabrielle",
+        target: "ellie",
+        type: "employment",
+        seasons: [4],
+        description: "Ellie rented a room from the Solises; actually a drug dealer."
+      },
+      {
+        id: "kayla-lynette-antagonistic",
+        source: "kayla",
+        target: "lynette",
+        type: "antagonistic",
+        seasons: [3,4],
+        description: "Kayla manipulates the family and falsely accuses Lynette of abuse."
+      },
+      {
+        id: "ida-karen-friends",
+        source: "ida",
+        target: "karen",
+        type: "neighbor",
+        seasons: [1,2,3,4],
+        description: "Best friends and neighbors."
+      },
+      {
+        id: "ida-lynette-hero",
+        source: "ida",
+        target: "lynette",
+        type: "neighbor",
+        seasons: [4],
+        description: "Ida sacrifices herself to save the Scavo family during the tornado."
+      },
+      {
+        id: "rick-tom-antagonistic",
+        source: "rick",
+        target: "tom",
+        type: "antagonistic",
+        seasons: [3,4],
+        description: "Rivals; Tom feels threatened by Rick's connection to Lynette."
+      },
+      {
+        id: "susan-katherine-friends",
+        source: "susan",
+        target: "katherine",
+        type: "neighbor",
+        seasons: [4,5,6],
+        description: "Friends, though often competitive (e.g., over Mike later)."
+      },
+      {
+        id: "bree-katherine-business",
+        source: "bree",
+        target: "katherine",
+        type: "employment",
+        seasons: [4,5,6],
+        description: "Catering partners; rivalry over recipes and leadership."
+      },
+
+      // --- Season 5 Relationships ---
+      {
+        id: "edie-dave-marriage",
+        source: "edie",
+        target: "dave",
+        type: "family",
+        seasons: [5],
+        description: "Married during the 5-year jump; Dave has a secret vendetta."
+      },
+      {
+        id: "dave-mike-antagonistic",
+        source: "dave",
+        target: "mike",
+        type: "antagonistic",
+        seasons: [5],
+        description: "Dave seeks revenge on Mike for the car accident that killed his family."
+      },
+      {
+        id: "susan-jackson-romantic",
+        source: "susan",
+        target: "jackson",
+        type: "romantic",
+        seasons: [5],
+        description: "House painter Susan dates after her divorce from Mike."
+      },
+      {
+        id: "mike-katherine-romantic",
+        source: "mike",
+        target: "katherine",
+        type: "romantic",
+        seasons: [5,6],
+        description: "Serious relationship; they almost get married."
+      },
+      {
+        id: "bree-karl-romantic",
+        source: "bree",
+        target: "karl",
+        type: "romantic",
+        seasons: [5,6],
+        description: "Affair; Karl is initially her divorce lawyer."
+      },
+      {
+        id: "andrew-alex-marriage",
+        source: "andrew",
+        target: "alex",
+        type: "family",
+        seasons: [5,6,7],
+        description: "Married couple; Andrew's doctor husband."
+      },
+      {
+        id: "gabrielle-juanita-family",
+        source: "gabrielle",
+        target: "juanita_s",
+        type: "family",
+        seasons: [5,6,7,8],
+        description: "Mother and daughter."
+      },
+      {
+        id: "gabrielle-celia-family",
+        source: "gabrielle",
+        target: "celia",
+        type: "family",
+        seasons: [5,6,7,8],
+        description: "Mother and daughter."
+      },
+      {
+        id: "carlos-ana-family",
+        source: "carlos",
+        target: "ana",
+        type: "family",
+        seasons: [5,6],
+        description: "Uncle and niece; Carlos becomes her legal guardian."
+      },
+      {
+        id: "gabrielle-ana-antagonistic",
+        source: "gabrielle",
+        target: "ana",
+        type: "antagonistic",
+        seasons: [5,6],
+        description: "Gaby struggles to control the rebellious Ana."
+      },
+      {
+        id: "karen-roberta-family",
+        source: "karen",
+        target: "roberta",
+        type: "family",
+        seasons: [5],
+        description: "Sisters; they team up to investigate Dave."
+      },
+      {
+        id: "porter-anne-romantic",
+        source: "porter",
+        target: "anne",
+        type: "romantic",
+        seasons: [5],
+        description: "Affair with an older married woman; leads to major trouble."
+      },
+      {
+        id: "warren-porter-antagonistic",
+        source: "warren",
+        target: "porter",
+        type: "antagonistic",
+        seasons: [5],
+        description: "Warren threatens Porter after discovering the affair."
+      },
+      {
+        id: "susan-mj-family",
+        source: "susan",
+        target: "mj",
+        type: "family",
+        seasons: [5,6,7,8],
+        description: "Mother and son."
+      },
+      {
+        id: "mike-mj-family",
+        source: "mike",
+        target: "mj",
+        type: "family",
+        seasons: [5,6,7,8],
+        description: "Father and son."
+      },
+      {
+        id: "carlos-bradley-employment",
+        source: "carlos",
+        target: "bradley",
+        type: "employment",
+        seasons: [5],
+        description: "Bradley is Carlos's boss; Carlos later takes his job."
+      },
+
+      // --- Season 6 Relationships ---
+      {
+        id: "angie-nick-marriage",
+        source: "angie",
+        target: "nick",
+        type: "family",
+        seasons: [6],
+        description: "On the run together for nearly 20 years."
+      },
+      {
+        id: "angie-danny-family",
+        source: "angie",
+        target: "danny",
+        type: "family",
+        seasons: [6],
+        description: "Mother and son."
+      },
+      {
+        id: "nick-danny-family",
+        source: "nick",
+        target: "danny",
+        type: "family",
+        seasons: [6],
+        description: "Father and son (technically step-father, but raised him)."
+      },
+      {
+        id: "angie-patrick-antagonistic",
+        source: "angie",
+        target: "patrick",
+        type: "antagonistic",
+        seasons: [6],
+        description: "Patrick is an eco-terrorist and Danny's biological father who tracks them down."
+      },
+      {
+        id: "danny-ana-romantic",
+        source: "danny",
+        target: "ana",
+        type: "romantic",
+        seasons: [6],
+        description: "Young romance; they run away to New York together."
+      },
+      {
+        id: "nick-julie-romantic",
+        source: "nick",
+        target: "julie",
+        type: "romantic",
+        seasons: [6],
+        description: "Secret affair before Julie was attacked."
+      },
+      {
+        id: "eddie-julie-antagonistic",
+        source: "eddie",
+        target: "julie",
+        type: "antagonistic",
+        seasons: [6],
+        description: "The Fairview Strangler attacked Julie, mistaking her for Susan."
+      },
+      {
+        id: "eddie-susan-antagonistic",
+        source: "eddie",
+        target: "susan",
+        type: "antagonistic",
+        seasons: [6],
+        description: "Eddie was obsessed with Susan; planned to kill her."
+      },
+      {
+        id: "eddie-irina-antagonistic",
+        source: "eddie",
+        target: "irina",
+        type: "antagonistic",
+        seasons: [6],
+        description: "Eddie kills Irina after she rejects him."
+      },
+      {
+        id: "preston-irina-romantic",
+        source: "preston",
+        target: "irina",
+        type: "romantic",
+        seasons: [6],
+        description: "Engaged briefly; Irina was a gold digger."
+      },
+      {
+        id: "lynette-eddie-family",
+        source: "lynette",
+        target: "eddie",
+        type: "family",
+        seasons: [6],
+        description: "Lynette took Eddie in, unaware he was the strangler; he later held her hostage."
+      },
+      {
+        id: "katherine-robin-romantic",
+        source: "katherine",
+        target: "robin",
+        type: "romantic",
+        seasons: [6],
+        description: "Katherine explores her sexuality with Robin; they leave town together."
+      },
+      {
+        id: "susan-robin-friends",
+        source: "susan",
+        target: "robin",
+        type: "neighbor",
+        seasons: [6],
+        description: "Robin (a former stripper) lived with Susan briefly."
+      },
+      {
+        id: "bree-sam-family",
+        source: "bree",
+        target: "sam",
+        type: "family",
+        seasons: [6],
+        description: "Stepmother/stepson; Sam blackmails Bree for her company."
+      },
+      {
+        id: "rex-sam-family",
+        source: "rex",
+        target: "sam",
+        type: "family",
+        seasons: [6],
+        description: "Biological father and son."
+      },
+      {
+        id: "andrew-sam-antagonistic",
+        source: "andrew",
+        target: "sam",
+        type: "antagonistic",
+        seasons: [6],
+        description: "Rivals; Andrew suspects Sam's motives from the start."
+      },
+      {
+        id: "karen-roy-romantic",
+        source: "karen",
+        target: "roy",
+        type: "romantic",
+        seasons: [6,7,8],
+        description: "Boyfriend and later husband."
+      },
+      {
+        id: "mona-angie-antagonistic",
+        source: "mona",
+        target: "angie",
+        type: "antagonistic",
+        seasons: [6],
+        description: "Mona blackmails Angie after learning her secret; killed in a plane crash."
+      },
+
+      // --- Season 7 Relationships ---
+      {
+        id: "lynette-renee-friends",
+        source: "lynette",
+        target: "renee_p",
+        type: "neighbor",
+        seasons: [7,8],
+        description: "Sorority sisters and frenemies; Renee moves to the lane."
+      },
+      {
+        id: "tom-renee-romantic",
+        source: "tom",
+        target: "renee_p",
+        type: "romantic",
+        seasons: [7],
+        description: "Had a fling 20 years ago while Tom was on a break with Lynette."
+      },
+      {
+        id: "paul-beth-marriage",
+        source: "paul",
+        target: "beth",
+        type: "family",
+        seasons: [7],
+        description: "Beth married Paul while he was in prison to investigate him for her mother."
+      },
+      {
+        id: "felicia-beth-family",
+        source: "felicia",
+        target: "beth",
+        type: "family",
+        seasons: [7],
+        description: "Mother and daughter; Felicia manipulates Beth to hurt Paul."
+      },
+      {
+        id: "felicia-paul-antagonistic",
+        source: "felicia",
+        target: "paul",
+        type: "antagonistic",
+        seasons: [1,2,7],
+        description: "Felicia framed Paul for murder; returns to kill him."
+      },
+      {
+        id: "bree-keith-romantic",
+        source: "bree",
+        target: "keith",
+        type: "romantic",
+        seasons: [7],
+        description: "Relationship with her younger contractor."
+      },
+      {
+        id: "bree-chuck-romantic",
+        source: "bree",
+        target: "chuck",
+        type: "romantic",
+        seasons: [7,8],
+        description: "Dating a detective; turns sour when he investigates Alejandro's disappearance."
+      },
+      {
+        id: "gabrielle-grace-family",
+        source: "gabrielle",
+        target: "grace",
+        type: "family",
+        seasons: [7],
+        description: "Biological daughter switched at birth."
+      },
+      {
+        id: "gabrielle-alejandro-antagonistic",
+        source: "gabrielle",
+        target: "alejandro",
+        type: "antagonistic",
+        seasons: [7,8],
+        description: "Stepfather who molested Gaby; stalks her again."
+      },
+      {
+        id: "carlos-alejandro-antagonistic",
+        source: "carlos",
+        target: "alejandro",
+        type: "antagonistic",
+        seasons: [7,8],
+        description: "Carlos kills Alejandro to protect Gaby."
+      },
+      {
+        id: "susan-maxine-employment",
+        source: "susan",
+        target: "maxine",
+        type: "employment",
+        seasons: [7],
+        description: "Maxine runs the webcam site Susan works for."
+      },
+      {
+        id: "beth-susan-organ",
+        source: "beth",
+        target: "susan",
+        type: "family",
+        seasons: [7],
+        description: "Beth donates her kidney to Susan after committing suicide."
+      },
+      {
+        id: "susan-paul-friends",
+        source: "susan",
+        target: "paul",
+        type: "neighbor",
+        seasons: [7],
+        description: "Unlikely friendship while Susan is ill and Paul is lonely."
+      },
+
+      // --- Season 8 Relationships ---
+      {
+        id: "renee-ben-marriage",
+        source: "renee_p",
+        target: "ben",
+        type: "family",
+        seasons: [8],
+        description: "They get married in the series finale."
+      },
+      {
+        id: "bree-trip-marriage",
+        source: "bree",
+        target: "trip",
+        type: "family",
+        seasons: [8],
+        description: "Her defense lawyer who becomes her third husband."
+      },
+      {
+        id: "chuck-bree-antagonistic",
+        source: "chuck",
+        target: "bree",
+        type: "antagonistic",
+        seasons: [8],
+        description: "Investigates Bree for Alejandro's murder after she breaks up with him."
+      },
+      {
+        id: "tom-jane-romantic",
+        source: "tom",
+        target: "jane",
+        type: "romantic",
+        seasons: [8],
+        description: "Serious girlfriend during Tom's separation from Lynette."
+      },
+      {
+        id: "julie-porter-family",
+        source: "julie",
+        target: "porter",
+        type: "family",
+        seasons: [8],
+        description: "Co-parents of their baby daughter."
+      },
+      {
+        id: "susan-andre-employment",
+        source: "susan",
+        target: "andre",
+        type: "employment",
+        seasons: [8],
+        description: "Susan's harsh art teacher."
+      },
+      {
+        id: "mike-ben-friends",
+        source: "mike",
+        target: "ben",
+        type: "neighbor",
+        seasons: [8],
+        description: "Mike protects Ben from a loan shark, leading to Mike's death."
+      },
+      {
+        id: "orson-bree-antagonistic",
+        source: "orson",
+        target: "bree",
+        type: "antagonistic",
+        seasons: [8],
+        description: "Orson stalks Bree and tries to isolate her; reveals the murder to police."
+      },
+      {
+        id: "karen-bree-friends",
+        source: "karen",
+        target: "bree",
+        type: "neighbor",
+        seasons: [8],
+        description: "Karen confesses to killing Alejandro to save Bree; dies shortly after."
+      },
+      {
+        id: "carlos-gabrielle-secret",
+        source: "carlos",
+        target: "gabrielle",
+        type: "family",
+        seasons: [8],
+        description: "Bonded by the secret of Alejandro's murder."
+      },
+      {
+        id: "lynette-tom-reunion",
+        source: "lynette",
+        target: "tom",
+        type: "family",
+        seasons: [8],
+        description: "Reconcile in the series finale."
       },
 
       // --- Later seasons sample edges (for growth when toggling) ---
