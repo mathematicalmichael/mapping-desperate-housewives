@@ -1273,6 +1273,10 @@
     const linkLayer = svg.append("g").attr("class", "links");
     const nodeLayer = svg.append("g").attr("class", "nodes");
 
+    // We'll create two selections: one for visible links, one for invisible "hit areas"
+    let linkSelection = linkLayer.selectAll(".link-group");
+    let nodeSelection = nodeLayer.selectAll("g.node");
+
     // Zoom & pan
     const zoom = d3.zoom()
       .scaleExtent([0.2, 4])
@@ -1289,9 +1293,6 @@
       .force("charge", d3.forceManyBody().strength(-550))
       .force("center", d3.forceCenter(width / 2, height / 2))
       .force("collision", d3.forceCollide().radius(38));
-
-    let linkSelection = linkLayer.selectAll("line");
-    let nodeSelection = nodeLayer.selectAll("g.node");
 
     function updateStatus(nodes, links) {
       const s = [...state.selectedSeasons].sort((a,b) => a - b);
@@ -1320,15 +1321,44 @@
       updateStatus(nodes, links);
 
       // JOIN links
-      linkSelection = linkLayer.selectAll("line")
+      // Instead of just a line, we bind data to a group containing 2 lines (visible + hit area)
+      linkSelection = linkLayer.selectAll(".link-group")
         .data(links, d => d.id);
 
       linkSelection.exit().remove();
 
       const linkEnter = linkSelection.enter()
-        .append("line")
+        .append("g")
+        .attr("class", "link-group");
+
+      // 1. Invisible thick hit area
+      linkEnter.append("line")
+        .attr("stroke", "transparent")
+        .attr("stroke-width", 10)
+        .style("cursor", "pointer")
+        .on("mousemove", (event, d) => {
+          const source = characters.find(c => c.id === d.source.id || c.id === d.source) || d.source;
+          const target = characters.find(c => c.id === d.target.id || c.id === d.target) || d.target;
+          const content = `
+            <strong>${source.name} ↔ ${target.name}</strong>
+            <div>${d.type ? d.type.charAt(0).toUpperCase() + d.type.slice(1) : "Relationship"}</div>
+            <div class="meta">${seasonsToLabel(d.seasons)}</div>
+            ${d.description ? `<div style="margin-top:0.2rem;">${d.description}</div>` : ""}
+          `;
+          showTooltip(content, event);
+          // Highlight the visible line
+          d3.select(event.currentTarget.parentNode).select(".visible-link").attr("stroke", "#9ca3af").attr("stroke-opacity", 1);
+        })
+        .on("mouseleave", (event) => {
+          hideTooltip();
+          // Restore opacity
+          d3.select(event.currentTarget.parentNode).select(".visible-link").attr("stroke", null).attr("stroke-opacity", null);
+        });
+
+      // 2. Visible line
+      linkEnter.append("line")
         .attr("class", d => {
-          let cls = "link";
+          let cls = "link visible-link";
           if (d.type === "romantic") cls += " romantic";
           if (d.type && d.type.startsWith("family")) cls += " family";
           if (d.type === "antagonistic") cls += " antagonistic";
@@ -1340,18 +1370,7 @@
           d.type === "antagonistic" ? 1.7 :
           d.type === "employment" ? 1.5 : 1.3
         )
-        .on("mousemove", (event, d) => {
-          const source = characters.find(c => c.id === d.source.id || c.id === d.source) || d.source;
-          const target = characters.find(c => c.id === d.target.id || c.id === d.target) || d.target;
-          const content = `
-            <strong>${source.name} ↔ ${target.name}</strong>
-            <div>${d.type ? d.type.charAt(0).toUpperCase() + d.type.slice(1) : "Relationship"}</div>
-            <div class="meta">${seasonsToLabel(d.seasons)}</div>
-            ${d.description ? `<div style="margin-top:0.2rem;">${d.description}</div>` : ""}
-          `;
-          showTooltip(content, event);
-        })
-        .on("mouseleave", hideTooltip);
+        .style("pointer-events", "none"); // Let the hit area handle events
 
       linkSelection = linkEnter.merge(linkSelection);
 
@@ -1410,7 +1429,13 @@
     }
 
     simulation.on("tick", () => {
-      linkSelection
+      linkSelection.select("line:nth-child(1)") // Hit area
+        .attr("x1", d => d.source.x)
+        .attr("y1", d => d.source.y)
+        .attr("x2", d => d.target.x)
+        .attr("y2", d => d.target.y);
+        
+      linkSelection.select("line:nth-child(2)") // Visible line
         .attr("x1", d => d.source.x)
         .attr("y1", d => d.source.y)
         .attr("x2", d => d.target.x)
