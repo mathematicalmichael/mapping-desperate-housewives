@@ -311,6 +311,10 @@
         <p style="margin-top:0.4rem; color:#9ca3af; font-size:0.75rem;">
           Click to filter.
         </p>
+        <div class="btn-row">
+          <button id="btn-nodes-all">◼ All</button>
+          <button id="btn-nodes-none">○ None</button>
+        </div>
       </div>
 
       <div class="control-section">
@@ -1800,14 +1804,6 @@
         description: "Karen confesses to killing Alejandro to save Bree; dies shortly after."
       },
       {
-        id: "carlos-gabrielle-secret",
-        source: "carlos",
-        target: "gabrielle",
-        type: "family",
-        seasons: [8],
-        description: "Bonded by the secret of Alejandro's murder."
-      },
-      {
         id: "lynette-tom-reunion",
         source: "lynette",
         target: "tom",
@@ -2009,6 +2005,18 @@
     }
 
     renderNodeLegend();
+
+    document.getElementById("btn-nodes-all").addEventListener("click", () => {
+      state.selectedNodeTypes = new Set(allNodeGroups);
+      renderNodeLegend();
+      updateGraph();
+    });
+
+    document.getElementById("btn-nodes-none").addEventListener("click", () => {
+      state.selectedNodeTypes = new Set();
+      renderNodeLegend();
+      updateGraph();
+    });
 
     // Render interactive Edge Legend
     function renderEdgeLegend() {
