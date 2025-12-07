@@ -1875,10 +1875,57 @@
     const allNodeGroups = [...new Set(characters.map(c => c.group))];
     const allEdgeTypes = ["neighbor", "family", "romantic", "antagonistic", "employment"];
 
+    // URL state management
+    function getStateFromURL() {
+      const params = new URLSearchParams(window.location.search);
+      const seasons = params.get("seasons");
+      const nodeTypes = params.get("nodeTypes");
+      const edgeTypes = params.get("edgeTypes");
+
+      return {
+        selectedSeasons: seasons 
+          ? new Set(seasons.split(",").map(s => parseInt(s.trim())).filter(s => !isNaN(s) && allSeasons.includes(s)))
+          : new Set([1]),
+        selectedNodeTypes: nodeTypes
+          ? new Set(nodeTypes.split(",").map(t => t.trim()).filter(t => allNodeGroups.includes(t)))
+          : new Set(allNodeGroups),
+        selectedEdgeTypes: edgeTypes
+          ? new Set(edgeTypes.split(",").map(t => t.trim()).filter(t => allEdgeTypes.includes(t)))
+          : new Set(allEdgeTypes)
+      };
+    }
+
+    function updateURL() {
+      const params = new URLSearchParams();
+      
+      const seasons = [...state.selectedSeasons].sort((a, b) => a - b);
+      if (seasons.length > 0 && seasons.length < allSeasons.length) {
+        params.set("seasons", seasons.join(","));
+      }
+      
+      const nodeTypes = [...state.selectedNodeTypes].sort();
+      if (nodeTypes.length > 0 && nodeTypes.length < allNodeGroups.length) {
+        params.set("nodeTypes", nodeTypes.join(","));
+      }
+      
+      const edgeTypes = [...state.selectedEdgeTypes].sort();
+      if (edgeTypes.length > 0 && edgeTypes.length < allEdgeTypes.length) {
+        params.set("edgeTypes", edgeTypes.join(","));
+      }
+
+      const newURL = params.toString() 
+        ? `${window.location.pathname}?${params.toString()}`
+        : window.location.pathname;
+      
+      window.history.replaceState({}, "", newURL);
+    }
+
+    // Initialize state from URL or defaults
+    const urlState = getStateFromURL();
     const state = {
-      selectedSeasons: new Set([1]),
-      selectedNodeTypes: new Set(allNodeGroups),
-      selectedEdgeTypes: new Set(allEdgeTypes)
+      selectedSeasons: urlState.selectedSeasons.size > 0 ? urlState.selectedSeasons : new Set([1]),
+      selectedNodeTypes: urlState.selectedNodeTypes.size > 0 ? urlState.selectedNodeTypes : new Set(allNodeGroups),
+      selectedEdgeTypes: urlState.selectedEdgeTypes.size > 0 ? urlState.selectedEdgeTypes : new Set(allEdgeTypes)
     };
 
     function seasonsToLabel(seasons) {
@@ -1945,6 +1992,7 @@
           } else {
             state.selectedSeasons.add(season);
           }
+          updateURL();
           renderSeasons();
           updateGraph();
         });
@@ -1956,18 +2004,21 @@
 
     document.getElementById("btn-season1").addEventListener("click", () => {
       state.selectedSeasons = new Set([1]);
+      updateURL();
       renderSeasons();
       updateGraph();
     });
 
     document.getElementById("btn-all").addEventListener("click", () => {
       state.selectedSeasons = new Set(allSeasons);
+      updateURL();
       renderSeasons();
       updateGraph();
     });
 
     document.getElementById("btn-clear").addEventListener("click", () => {
       state.selectedSeasons = new Set();
+      updateURL();
       renderSeasons();
       updateGraph();
     });
@@ -1993,6 +2044,7 @@
           } else {
             state.selectedNodeTypes.add(d);
           }
+          updateURL();
           renderNodeLegend();
           updateGraph();
         });
@@ -2008,12 +2060,14 @@
 
     document.getElementById("btn-nodes-all").addEventListener("click", () => {
       state.selectedNodeTypes = new Set(allNodeGroups);
+      updateURL();
       renderNodeLegend();
       updateGraph();
     });
 
     document.getElementById("btn-nodes-none").addEventListener("click", () => {
       state.selectedNodeTypes = new Set();
+      updateURL();
       renderNodeLegend();
       updateGraph();
     });
@@ -2042,6 +2096,7 @@
           } else {
             state.selectedEdgeTypes.add(d.type);
           }
+          updateURL();
           renderEdgeLegend();
           updateGraph();
         });
