@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Desperate Housewives Relationship Network</title>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #111827;
+      color: #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    header {
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid #374151;
+      background: #020617;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #9ca3af;
+    }
+
+    #layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      flex: 1;
+      min-height: 0;
+    }
+
+    #controls {
+      padding: 1rem;
+      border-right: 1px solid #374151;
+      background: #020617;
+      overflow-y: auto;
+      font-size: 0.85rem;
+    }
+
+    #controls h2 {
+      margin-top: 0;
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .control-section {
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px dashed #374151;
+    }
+
+    .seasons-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 0.35rem;
+    }
+
+    .seasons-list label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 0.2rem 0;
+    }
+
+    .seasons-list label:hover {
+      color: #fff;
+    }
+
+    .seasons-grid input {
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border-radius: 9999px;
+      border: 1px solid #4b5563;
+      background: #111827;
+      color: #e5e7eb;
+      font-size: 0.8rem;
+      padding: 0.25rem 0.75rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    button:hover {
+      background: #1f2937;
+    }
+
+    #legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.3rem;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      border: 1px solid #374151;
+      background: #0f172a;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s;
+      margin-bottom: 0.25rem;
+    }
+
+    .legend-item:hover {
+      background: #1f2937;
+      border-color: #6b7280;
+    }
+
+    .legend-item .color-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .legend-item.inactive {
+      opacity: 0.5;
+      background: transparent;
+      border-color: #374151;
+      color: #9ca3af;
+    }
+    
+    .legend-item.inactive .color-dot {
+      background: #4b5563 !important; /* Force gray when inactive */
+    }
+
+    .legend-swatch {
+       display: none; 
+    }
+
+    .edge-type-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.2rem 0;
+      cursor: pointer;
+      font-size: 0.8rem;
+      color: #d1d5db;
+      user-select: none;
+    }
+    .edge-type-item:hover {
+      color: #fff;
+    }
+    .edge-type-item.inactive {
+      opacity: 0.4;
+      color: #6b7280;
+    }
+
+    #graph-container {
+      position: relative;
+      background: radial-gradient(circle at top, #111827 0, #020617 55%);
+    }
+
+    #network {
+      width: 100%;
+      height: 100%;
+      cursor: move;
+    }
+
+    .link {
+      stroke: #4b5563;
+      stroke-opacity: 0.6;
+    }
+
+    .link.romantic {
+      stroke-dasharray: 3 2;
+    }
+
+    .link.family {
+      stroke-width: 2.1;
+    }
+
+    .link.antagonistic {
+      stroke: #f97373;
+      stroke-opacity: 0.75;
+    }
+
+    .link.employment {
+      stroke: #9ca3af;
+      stroke-dasharray: 1 3;
+      stroke-width: 1.5px;
+    }
+
+    .node circle {
+      stroke: #020617;
+      stroke-width: 1px;
+    }
+
+    .node text {
+      font-size: 0.7rem;
+      fill: #e5e7eb;
+      pointer-events: none;
+      text-shadow: 0 0 3px #020617;
+    }
+
+    #status-bar {
+      position: absolute;
+      left: 0.75rem;
+      bottom: 0.75rem;
+      padding: 0.3rem 0.6rem;
+      font-size: 0.75rem;
+      background: rgba(15, 23, 42, 0.86);
+      border-radius: 999px;
+      border: 1px solid #1f2937;
+      color: #d1d5db;
+    }
+
+    #tooltip {
+      position: absolute;
+      pointer-events: none;
+      font-size: 0.75rem;
+      background: rgba(15, 23, 42, 0.96);
+      color: #e5e7eb;
+      padding: 0.4rem 0.6rem;
+      border-radius: 0.4rem;
+      border: 1px solid #4b5563;
+      max-width: 260px;
+      display: none;
+      z-index: 10;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.55);
+    }
+
+    #tooltip strong {
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    #tooltip .meta {
+      color: #9ca3af;
+      margin-top: 0.2rem;
+    }
+
+    @media (max-width: 900px) {
+      #layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+      }
+      #controls {
+        border-right: none;
+        border-bottom: 1px solid #374151;
+        max-height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Desperate Housewives – Relationship Network</h1>
+    <p>
+      Force-directed graph of Wisteria Lane. By default you’re seeing only
+      <strong>Season 1</strong> characters and relationships — toggle additional seasons
+      to watch the network expand as the story evolves.
+    </p>
+  </header>
+
+  <div id="layout">
+    <aside id="controls">
+      <div class="control-section">
+        <h2>Seasons</h2>
+        <div class="seasons-list">
+          <!-- checkboxes generated in JS -->
+        </div>
+        <div class="btn-row">
+          <button id="btn-season1">
+            ● Only Season 1
+          </button>
+          <button id="btn-all">
+            ◼ All Seasons
+          </button>
+          <button id="btn-clear">
+            ○ None
+          </button>
+        </div>
+      </div>
+
+      <div class="control-section">
+        <h2>Node Types</h2>
+        <div id="legend"></div>
+        <p style="margin-top:0.4rem; color:#9ca3af; font-size:0.75rem;">
+          Click to filter.
+        </p>
+      </div>
+
+      <div class="control-section">
+        <h2>Edge Types</h2>
+        <div id="edge-legend"></div>
+      </div>
+
+      <div>
+        <h2>How to use</h2>
+        <p style="color:#9ca3af;">
+          – Check more seasons to see later characters (Orson, Katherine, Angie, Renee, etc.)<br />
+          – Hover nodes or edges to inspect who they are and which seasons they share.<br />
+          – Drag nodes to re-arrange the layout; scroll to zoom and pan.
+        </p>
+      </div>
+    </aside>
+
+    <main id="graph-container">
+      <svg id="network"></svg>
+      <div id="status-bar"></div>
+      <div id="tooltip"></div>
+    </main>
+  </div>
+
+  <script>
+    // ------------------------------
+    // 1. DATA
+    // ------------------------------
+
+    const characters = [
+      // Core housewives
+      { id: "susan", name: "Susan Mayer / Delfino", seasons: [1,2,3,4,5,6,7,8], group: "housewife" },
+      { id: "lynette", name: "Lynette Scavo",        seasons: [1,2,3,4,5,6,7,8], group: "housewife" },
+      { id: "bree", name: "Bree Van de Kamp",        seasons: [1,2,3,4,5,6,7,8], group: "housewife" },
+      { id: "gabrielle", name: "Gabrielle Solis",    seasons: [1,2,3,4,5,6,7,8], group: "housewife" },
+
+      // Season 1 main neighbors / spouses / kids
+      { id: "edie",    name: "Edie Britt",     seasons: [1,2,3,4,5], group: "neighbor" },
+      { id: "maryalice", name: "Mary Alice Young", seasons: [1,2,3,4,5,7], group: "narrator" },
+      { id: "mike",    name: "Mike Delfino",  seasons: [1,2,3,4,5,6,7,8], group: "spouse" },
+      { id: "rex",     name: "Rex Van de Kamp", seasons: [1,2], group: "spouse" },
+      { id: "carlos",  name: "Carlos Solis",  seasons: [1,2,3,4,5,6,7,8], group: "spouse" },
+      { id: "tom",     name: "Tom Scavo",     seasons: [1,2,3,4,5,6,7,8], group: "spouse" },
+      { id: "paul",    name: "Paul Young",    seasons: [1,2,7,8], group: "neighbor" },
+
+      { id: "zach",    name: "Zach Young", seasons: [1,2,3], group: "child" },
+      { id: "julie",   name: "Julie Mayer",   seasons: [1,2,3,4,6,8], group: "child" },
+      { id: "johnrowland", name: "John Rowland", seasons: [1,2,6,8], group: "love-interest" },
+
+      { id: "andrew",  name: "Andrew Van de Kamp", seasons: [1,2,3,4,5,6,7,8], group: "child" },
+      { id: "danielle",name: "Danielle Van de Kamp", seasons: [1,2,3,4,5,6,7,8], group: "child" },
+
+      { id: "preston", name: "Preston Scavo", seasons: [1,2,3,4,5,6,7,8], group: "child" },
+      { id: "porter",  name: "Porter Scavo",  seasons: [1,2,3,4,5,6,7,8], group: "child" },
+      { id: "parker",  name: "Parker Scavo",  seasons: [1,2,3,4,5,6,7,8], group: "child" },
+
+      { id: "karen",   name: "Karen McCluskey", seasons: [1,3,4,5,6,7,8], group: "neighbor" },
+      { id: "marthahuber", name: "Martha Huber", seasons: [1], group: "neighbor" },
+      { id: "felicia", name: "Felicia Tilman", seasons: [1,2,7], group: "neighbor" },
+
+      // Some later-season additions so the graph "grows"
+      { id: "orson",   name: "Orson Hodge",     seasons: [2,3,4,5,6], group: "spouse" }, // Orson appears end of S2
+      { id: "katherine", name: "Katherine Mayfair", seasons: [4,5,6], group: "housewife" },
+      { id: "angie",   name: "Angie Bolen",     seasons: [6], group: "housewife" },
+      { id: "renee",   name: "Renee Perry",     seasons: [7,8], group: "housewife" },
+      { id: "bob",     name: "Bob Hunter",      seasons: [4,5,6,7,8], group: "neighbor" },
+      { id: "lee",     name: "Lee McDermott",   seasons: [4,5,6,7,8], group: "neighbor" },
+
+      // --- New Season 2 Characters ---
+      { id: "betty",   name: "Betty Applewhite", seasons: [2], group: "housewife" },
+      { id: "matthew", name: "Matthew Applewhite", seasons: [2], group: "child" },
+      { id: "caleb",   name: "Caleb Applewhite", seasons: [2], group: "child" },
+      
+      // --- Additional S1/S2 Characters ---
+      { id: "karl",    name: "Karl Mayer",       seasons: [1,2,3,4,5,6,8], group: "spouse" },
+      { id: "george",  name: "George Williams",  seasons: [1,2], group: "antagonist" },
+      { id: "justin",  name: "Justin",           seasons: [1,2], group: "neighbor" },
+      { id: "xiaomei", name: "Xiao-Mei",         seasons: [2,3], group: "staff" },
+      { id: "deirdre", name: "Deirdre Taylor",   seasons: [1], group: "outsider" },
+      { id: "noah",    name: "Noah Taylor",      seasons: [1,2], group: "outsider" },
+      { id: "juanita", name: "Mama Juanita Solis", seasons: [1], group: "family" },
+      { id: "sophie",  name: "Sophie Bremmer",   seasons: [1,2], group: "housewife" },
+      { id: "morty",   name: "Morty Flickman",   seasons: [1,2], group: "spouse" }
+    ];
+
+    const relationships = [
+      // --- Core housewife ensemble relationships (neighbors / friends) ---
+      {
+        id: "susan-lynette-friends",
+        source: "susan",
+        target: "lynette",
+        type: "neighbor",
+        seasons: [1,2,3,4,5,6,7,8],
+        description: "Close friends, confide in each other throughout the series."
+      },
+      {
+        id: "susan-bree-friends",
+        source: "susan",
+        target: "bree",
+        type: "neighbor",
+        seasons: [1,2,3,4,5,6,7,8],
+        description: "Neighbors and friends; occasional clashes over morality and secrets."
+      },
+      {
+        id: "susan-gabrielle-friends",
+        source: "susan",
+        target: "gabrielle",
+        type: "neighbor",
+        seasons: [1,2,3,4,5,6,7,8],
+        description: "Friends who often tease each other; share relationship advice."
+      },
+      {
+        id: "lynette-bree-friends",
+        source: "lynette",
+        target: "bree",
+        type: "neighbor",
+        seasons: [1,2,3,4,5,6,7,8],
+        description: "Friends with different parenting styles; frequent tension over control."
+      },
+      {
+        id: "lynette-gabrielle-friends",
+        source: "lynette",
+        target: "gabrielle",
+        type: "neighbor",
+        seasons: [1,2,3,4,5,6,7,8],
+        description: "Friends whose class and work/life choices often clash."
+      },
+      {
+        id: "bree-gabrielle-friends",
+        source: "bree",
+        target: "gabrielle",
+        type: "neighbor",
+        seasons: [1,2,3,4,5,6,7,8],
+        description: "Friends; Bree’s conservatism often contrasts Gaby’s hedonism."
+      },
+
+      // --- Mary Alice + mystery web (S1) ---
+      {
+        id: "maryalice-paul-marriage",
+        source: "maryalice",
+        target: "paul",
+        type: "family",
+        seasons: [1,2,3,4,5,6,7,8],
+        description: "Married; central to the Season 1 mystery surrounding her suicide."
+      },
+      {
+        id: "maryalice-zach-parent",
+        source: "maryalice",
+        target: "zach",
+        type: "family",
+        seasons: [1,2,3,4,5,6,7,8],
+        description: "Adoptive mother and son; Mary Alice hides the truth about Zach's past."
+      },
+      {
+        id: "paul-zach-parent",
+        source: "paul",
+        target: "zach",
+        type: "family",
+        seasons: [1,2,3,4,5,6,7,8],
+        description: "Adoptive father-son; Paul sends Zach to a mental institution in S1."
+      },
+      {
+        id: "maryalice-susan-friends",
+        source: "maryalice",
+        target: "susan",
+        type: "neighbor",
+        seasons: [1],
+        description: "Friends before Mary Alice's suicide; Susan is deeply affected by her death."
+      },
+      {
+        id: "maryalice-lynette-friends",
+        source: "maryalice",
+        target: "lynette",
+        type: "neighbor",
+        seasons: [1],
+        description: "Friends; Lynette is part of the core group Mary Alice narrates about."
+      },
+      {
+        id: "maryalice-bree-friends",
+        source: "maryalice",
+        target: "bree",
+        type: "neighbor",
+        seasons: [1],
+        description: "Friends; Bree struggles with Mary Alice's suicide among her own problems."
+      },
+      {
+        id: "maryalice-gabrielle-friends",
+        source: "maryalice",
+        target: "gabrielle",
+        type: "neighbor",
+        seasons: [1],
+        description: "Friends; Mary Alice watches over Gaby’s affair and secrets from beyond."
+      },
+
+      // --- Susan’s family & romantic life (S1+) ---
+      {
+        id: "susan-julie-family",
+        source: "susan",
+        target: "julie",
+        type: "family",
+        seasons: [1,2,3,4,6,8],
+        description: "Mother and daughter; Julie often parents Susan emotionally."
+      },
+      {
+        id: "susan-mike-romantic",
+        source: "susan",
+        target: "mike",
+        type: "romantic",
+        seasons: [1,2,3,4,5,6,7,8],
+        description: "On-off romance beginning in S1; they marry, divorce, and share a child."
+      },
+      {
+        id: "susan-edie-rivals",
+        source: "susan",
+        target: "edie",
+        type: "antagonistic",
+        seasons: [1,2,3,4,5],
+        description: "Romantic and professional rivals; frequent clashes over Mike and others."
+      },
+      {
+        id: "julie-zach-romance",
+        source: "julie",
+        target: "zach",
+        type: "romantic",
+        seasons: [1],
+        description: "Teen romance in S1; Julie becomes frightened by Zach’s instability."
+      },
+      {
+        id: "susan-zach-conflict",
+        source: "susan",
+        target: "zach",
+        type: "antagonistic",
+        seasons: [1],
+        description: "Susan is wary of Zach's behavior and forbids him from seeing Julie."
+      },
+      {
+        id: "susan-paul-conflict",
+        source: "susan",
+        target: "paul",
+        type: "antagonistic",
+        seasons: [1],
+        description: "Suspicion over the blackmail note and Mary Alice's past."
+      },
+
+      // --- Lynette’s family (S1+) ---
+      {
+        id: "lynette-tom-marriage",
+        source: "lynette",
+        target: "tom",
+        type: "family",
+        seasons: [1,2,3,4,5,6,7,8],
+        description: "Married couple navigating career shifts, parenthood, and infidelity."
+      },
+      {
+        id: "lynette-preston-parent",
+        source: "lynette",
+        target: "preston",
+        type: "family",
+        seasons: [1,2,3,4,5,6,7,8],
+        description: "Mother-son; one of her rambunctious twins."
+      },
+      {
+        id: "lynette-porter-parent",
+        source: "lynette",
+        target: "porter",
+        type: "family",
+        seasons: [1,2,3,4,5,6,7,8],
+        description: "Mother-son; the other rambunctious twin."
+      },
+      {
+        id: "lynette-parker-parent",
+        source: "lynette",
+        target: "parker",
+        type: "family",
+        seasons: [1,2,3,4,5,6,7,8],
+        description: "Mother-son; younger child often seeking attention."
+      },
+      {
+        id: "tom-preston-parent",
+        source: "tom",
+        target: "preston",
+        type: "family",
+        seasons: [1,2,3,4,5,6,7,8],
+        description: "Father-son relationship."
+      },
+      {
+        id: "tom-porter-parent",
+        source: "tom",
+        target: "porter",
+        type: "family",
+        seasons: [1,2,3,4,5,6,7,8],
+        description: "Father-son relationship."
+      },
+      {
+        id: "tom-parker-parent",
+        source: "tom",
+        target: "parker",
+        type: "family",
+        seasons: [1,2,3,4,5,6,7,8],
+        description: "Father-son relationship."
+      },
+
+      // --- Bree’s family + key relationship arcs ---
+      {
+        id: "bree-rex-marriage",
+        source: "bree",
+        target: "rex",
+        type: "family",
+        seasons: [1,2],
+        description: "Married in S1; troubled marriage with infidelity and Rex’s health issues."
+      },
+      {
+        id: "bree-andrew-family",
+        source: "bree",
+        target: "andrew",
+        type: "family",
+        seasons: [1,2,3,4,5,6,7,8],
+        description: "Mother-son; highly conflictual, especially over his sexuality and rebellion."
+      },
+      {
+        id: "bree-danielle-family",
+        source: "bree",
+        target: "danielle",
+        type: "family",
+        seasons: [1,2,3,4,5,6,7,8],
+        description: "Mother-daughter; frequent clashes over Danielle's behavior and secrets."
+      },
+      {
+        id: "rex-andrew-parent",
+        source: "rex",
+        target: "andrew",
+        type: "family",
+        seasons: [1],
+        description: "Father-son relationship; Rex is often caught between Bree and Andrew."
+      },
+      {
+        id: "rex-danielle-parent",
+        source: "rex",
+        target: "danielle",
+        type: "family",
+        seasons: [1],
+        description: "Father-daughter relationship."
+      },
+      {
+        id: "bree-orson-romantic",
+        source: "bree",
+        target: "orson",
+        type: "romantic",
+        seasons: [3,4,5,6],
+        description: "Second marriage; complex relationship involving secrets and crimes."
+      },
+      {
+        id: "orson-mike-antagonistic",
+        source: "orson",
+        target: "mike",
+        type: "antagonistic",
+        seasons: [2],
+        description: "Orson runs over Mike with his car (Season 2 cliffhanger)."
+      },
+
+      // --- Gabrielle’s family & affair (S1+) ---
+      {
+        id: "gabrielle-carlos-marriage",
+        source: "gabrielle",
+        target: "carlos",
+        type: "family",
+        seasons: [1,2,3,4,5,6,7,8],
+        description: "Marriage marked by infidelity, prison time, and later family life."
+      },
+      {
+        id: "gabrielle-johnrowland-affair",
+        source: "gabrielle",
+        target: "johnrowland",
+        type: "romantic",
+        seasons: [1,2],
+        description: "Affair with her teenage gardener; key S1 scandal."
+      },
+      {
+        id: "carlos-johnrowland-conflict",
+        source: "carlos",
+        target: "johnrowland",
+        type: "antagonistic",
+        seasons: [1,2],
+        description: "Carlos violently reacts upon learning of John’s affair with Gaby."
+      },
+
+      // --- Edie, Karen, Martha, Felicia, etc. (S1) ---
+      {
+        id: "edie-mike-romantic",
+        source: "edie",
+        target: "mike",
+        type: "romantic",
+        seasons: [1],
+        description: "Competes with Susan for Mike’s affection in S1."
+      },
+      {
+        id: "edie-gabrielle-friends",
+        source: "edie",
+        target: "gabrielle",
+        type: "neighbor",
+        seasons: [1,2,3,4,5],
+        description: "Flirtatious neighbors; occasional confidantes and rivals."
+      },
+      {
+        id: "edie-lynette-acquaintance",
+        source: "edie",
+        target: "lynette",
+        type: "neighbor",
+        seasons: [1,2,3,4,5],
+        description: "Neighbors frequently trading barbs and gossip."
+      },
+      {
+        id: "edie-bree-acquaintance",
+        source: "edie",
+        target: "bree",
+        type: "neighbor",
+        seasons: [1,2,3,4,5],
+        description: "Neighbors with very different values; Bree disapproves of Edie’s lifestyle."
+      },
+      {
+        id: "karen-lynette-neighbors",
+        source: "karen",
+        target: "lynette",
+        type: "neighbor",
+        seasons: [1,3,4,5,6,7,8],
+        description: "Across-the-street neighbors; Karen often watches Lynette's kids."
+      },
+      {
+        id: "karen-susan-neighbors",
+        source: "karen",
+        target: "susan",
+        type: "neighbor",
+        seasons: [1,3,4,5,6,7,8],
+        description: "Neighbors sharing gossip and occasional favors."
+      },
+      {
+        id: "marthahuber-susan-conflict",
+        source: "marthahuber",
+        target: "susan",
+        type: "antagonistic",
+        seasons: [1],
+        description: "Martha suspects Susan of burning down Edie’s house; leads to blackmail."
+      },
+      {
+        id: "marthahuber-edie-neighbors",
+        source: "marthahuber",
+        target: "edie",
+        type: "neighbor",
+        seasons: [1],
+        description: "Neighbors; Martha uses Edie’s misfortune to stir trouble."
+      },
+      {
+        id: "felicia-marthahuber-family",
+        source: "felicia",
+        target: "marthahuber",
+        type: "family",
+        seasons: [1],
+        description: "Sisters; Felicia avenges Martha’s death by targeting Paul."
+      },
+      {
+        id: "felicia-paul-antagonistic",
+        source: "felicia",
+        target: "paul",
+        type: "antagonistic",
+        seasons: [1,2,7],
+        description: "Felicia is convinced Paul murdered Martha and seeks revenge."
+      },
+
+      // --- Betty Applewhite & Family (S2) ---
+      {
+        id: "betty-matthew-family",
+        source: "betty",
+        target: "matthew",
+        type: "family",
+        seasons: [2],
+        description: "Mother and son; hiding a dark secret in their basement."
+      },
+      {
+        id: "betty-caleb-family",
+        source: "betty",
+        target: "caleb",
+        type: "family",
+        seasons: [2],
+        description: "Mother and son; Caleb is kept hidden from the neighbors."
+      },
+      {
+        id: "matthew-caleb-family",
+        source: "matthew",
+        target: "caleb",
+        type: "family",
+        seasons: [2],
+        description: "Brothers."
+      },
+      {
+        id: "matthew-danielle-romantic",
+        source: "matthew",
+        target: "danielle",
+        type: "romantic",
+        seasons: [2],
+        description: "Secret romance; they plan to run away together."
+      },
+      {
+        id: "betty-bree-friends",
+        source: "betty",
+        target: "bree",
+        type: "neighbor",
+        seasons: [2],
+        description: "Bree tries to befriend Betty, but Betty remains secretive."
+      },
+
+      // --- Karl Mayer arcs ---
+      {
+        id: "susan-karl-family",
+        source: "susan",
+        target: "karl",
+        type: "family",
+        seasons: [1,2,3,4,5,6,7,8],
+        description: "Ex-husband; share custody of Julie. Frequent friction."
+      },
+      {
+        id: "edie-karl-romantic",
+        source: "edie",
+        target: "karl",
+        type: "romantic",
+        seasons: [2],
+        description: "Engaged in S2, causing major drama with Susan."
+      },
+      {
+        id: "karl-julie-parent",
+        source: "karl",
+        target: "julie",
+        type: "family",
+        seasons: [1,2,3,4,5,6,7,8],
+        description: "Father-daughter."
+      },
+
+      // --- Bree & George (S1-S2) ---
+      {
+        id: "bree-george-romantic",
+        source: "bree",
+        target: "george",
+        type: "romantic",
+        seasons: [1,2],
+        description: "Pharmacist who dates Bree; becomes obsessively dangerous."
+      },
+      {
+        id: "george-rex-antagonistic",
+        source: "george",
+        target: "rex",
+        type: "antagonistic",
+        seasons: [1],
+        description: "George tampers with Rex's medication out of jealousy."
+      },
+
+      // --- Andrew & Justin ---
+      {
+        id: "andrew-justin-romantic",
+        source: "andrew",
+        target: "justin",
+        type: "romantic",
+        seasons: [2],
+        description: "Andrew's first serious boyfriend."
+      },
+      {
+        id: "johnrowland-justin-friends",
+        source: "johnrowland",
+        target: "justin",
+        type: "neighbor",
+        seasons: [1,2],
+        description: "Roommates and friends."
+      },
+
+      // --- Xiao-Mei (S2) ---
+      {
+        id: "gabrielle-xiaomei-employment",
+        source: "gabrielle",
+        target: "xiaomei",
+        type: "employment",
+        seasons: [2,3],
+        description: "Maid and later surrogate mother."
+      },
+      {
+        id: "carlos-xiaomei-romantic",
+        source: "carlos",
+        target: "xiaomei",
+        type: "romantic",
+        seasons: [2],
+        description: "Affair while she is carrying their child."
+      },
+
+      // --- Mystery S1 (Deirdre/Noah) & Paul/Martha ---
+      {
+        id: "maryalice-deirdre-crime",
+        source: "maryalice",
+        target: "deirdre",
+        type: "antagonistic",
+        seasons: [1],
+        description: "Mary Alice kills Deirdre to protect Zach (Dana)."
+      },
+      {
+        id: "paul-marthahuber-crime",
+        source: "paul",
+        target: "marthahuber",
+        type: "antagonistic",
+        seasons: [1],
+        description: "Paul kills Martha after she blackmails Mary Alice."
+      },
+      {
+        id: "mike-deirdre-romantic",
+        source: "mike",
+        target: "deirdre",
+        type: "romantic",
+        seasons: [1],
+        description: "Former lovers; Mike came to the lane to find her."
+      },
+      {
+        id: "mike-zach-family",
+        source: "mike",
+        target: "zach",
+        type: "family",
+        seasons: [1,2,3,4,5,6,7,8],
+        description: "Biological father and son (revealed end of S1)."
+      },
+      {
+        id: "zach-deirdre-family",
+        source: "zach",
+        target: "deirdre",
+        type: "family",
+        seasons: [1],
+        description: "Biological mother."
+      },
+      {
+        id: "noah-deirdre-family",
+        source: "noah",
+        target: "deirdre",
+        type: "family",
+        seasons: [1,2],
+        description: "Father-daughter."
+      },
+      {
+        id: "noah-mike-employment",
+        source: "noah",
+        target: "mike",
+        type: "employment",
+        seasons: [1,2],
+        description: "Noah hires Mike to find Deirdre."
+      },
+      {
+        id: "noah-zach-family",
+        source: "noah",
+        target: "zach",
+        type: "family",
+        seasons: [1,2],
+        description: "Grandfather and grandson (biological)."
+      },
+
+      // --- Mama Juanita ---
+      {
+        id: "juanita-gabrielle-antagonistic",
+        source: "juanita",
+        target: "gabrielle",
+        type: "antagonistic",
+        seasons: [1],
+        description: "Carlos's mother; suspects Gaby's affair."
+      },
+      {
+        id: "juanita-carlos-family",
+        source: "juanita",
+        target: "carlos",
+        type: "family",
+        seasons: [1],
+        description: "Mother-son."
+      },
+      {
+        id: "andrew-juanita-antagonistic",
+        source: "andrew",
+        target: "juanita",
+        type: "antagonistic",
+        seasons: [1],
+        description: "Andrew runs over Mama Juanita while drunk driving, leading to her coma and death."
+      },
+
+      // --- Sophie & Morty ---
+      {
+        id: "susan-sophie-family",
+        source: "susan",
+        target: "sophie",
+        type: "family",
+        seasons: [1,2],
+        description: "Mother-daughter; Sophie often acts more like the child."
+      },
+      {
+        id: "sophie-morty-romantic",
+        source: "sophie",
+        target: "morty",
+        type: "romantic",
+        seasons: [1,2],
+        description: "Boyfriend and later husband."
+      },
+
+      // --- Later seasons sample edges (for growth when toggling) ---
+      {
+        id: "bree-katherine-friends-rivals",
+        source: "bree",
+        target: "katherine",
+        type: "antagonistic",
+        seasons: [4,5,6],
+        description: "Friends turned rivals in business and romance (especially over Mike)."
+      },
+      {
+        id: "susan-katherine-mike-triangle",
+        source: "susan",
+        target: "katherine",
+        type: "antagonistic",
+        seasons: [4,5,6],
+        description: "Rivalry over Mike after Susan and Mike split."
+      },
+      {
+        id: "lynette-renee-friends-rivals",
+        source: "lynette",
+        target: "renee",
+        type: "antagonistic",
+        seasons: [7,8],
+        description: "Old college friend of Tom’s; Renee’s arrival complicates Lynette’s life."
+      },
+      {
+        id: "gabrielle-boblee-friends",
+        source: "gabrielle",
+        target: "bob",
+        type: "neighbor",
+        seasons: [4,5,6,7,8],
+        description: "Neighbors; Bob and Lee often comment on Gaby’s drama."
+      },
+      {
+        id: "bob-lee-married",
+        source: "bob",
+        target: "lee",
+        type: "family",
+        seasons: [4,5,6,7,8],
+        description: "Married couple; the primary gay couple on Wisteria Lane."
+      },
+      {
+        id: "bree-boblee-neighbors",
+        source: "bree",
+        target: "bob",
+        type: "neighbor",
+        seasons: [4,5,6,7,8],
+        description: "Neighbors and occasional allies in neighborhood politics."
+      }
+    ];
+
+    // ------------------------------
+    // 2. STATE & HELPERS
+    // ------------------------------
+
+    const allSeasons = [1,2,3,4,5,6,7,8];
+    const allNodeGroups = [...new Set(characters.map(c => c.group))];
+    const allEdgeTypes = ["neighbor", "family", "romantic", "antagonistic", "employment"];
+
+    const state = {
+      selectedSeasons: new Set([1]),
+      selectedNodeTypes: new Set(allNodeGroups),
+      selectedEdgeTypes: new Set(allEdgeTypes)
+    };
+
+    function seasonsToLabel(seasons) {
+      if (!seasons || !seasons.length) return "Unknown seasons";
+      const sorted = [...new Set(seasons)].sort((a,b) => a - b);
+      return "Seasons: " + sorted.join(", ");
+    }
+
+    function getFilteredData() {
+      const { selectedSeasons, selectedNodeTypes, selectedEdgeTypes } = state;
+
+      if (!selectedSeasons.size) {
+        return { nodes: [], links: [] };
+      }
+
+      // 1. Filter nodes by Season AND Group
+      const nodes = characters.filter(ch =>
+        ch.seasons.some(s => selectedSeasons.has(s)) &&
+        selectedNodeTypes.has(ch.group)
+      );
+
+      const nodeIds = new Set(nodes.map(n => n.id));
+
+      // 2. Filter links by Season AND Type AND ensure endpoints exist
+      const links = relationships.filter(rel => {
+        const inSeason = rel.seasons.some(s => selectedSeasons.has(s));
+        const typeOk = selectedEdgeTypes.has(rel.type);
+        const nodesExist = nodeIds.has(rel.source) && nodeIds.has(rel.target);
+        return inSeason && typeOk && nodesExist;
+      });
+
+      return { nodes: nodes.map(d => ({ ...d })), links: links.map(d => ({ ...d })) };
+    }
+
+    // ------------------------------
+    // 3. UI – SEASONS & LEGEND
+    // ------------------------------
+
+    const seasonsList = document.querySelector(".seasons-list");
+    const seasonNames = {
+      1: "S1: Secrets & Lies",
+      2: "S2: The Applewhite Mystery",
+      3: "S3: Orson's Past",
+      4: "S4: The Mayfair Secret",
+      5: "S5: Five Years Later",
+      6: "S6: The Bolen Mystery",
+      7: "S7: Paul's Return",
+      8: "S8: The Final Season"
+    };
+
+    allSeasons.forEach(season => {
+      const label = document.createElement("label");
+      label.innerHTML = `
+        <input type="checkbox" class="season-toggle" value="${season}">
+        <span>${seasonNames[season] || "Season " + season}</span>
+      `;
+      seasonsList.appendChild(label);
+    });
+
+    function refreshSeasonCheckboxes() {
+      document.querySelectorAll(".season-toggle").forEach(cb => {
+        const s = Number(cb.value);
+        cb.checked = state.selectedSeasons.has(s);
+      });
+    }
+
+    refreshSeasonCheckboxes();
+
+    seasonsList.addEventListener("change", e => {
+      if (!e.target.classList.contains("season-toggle")) return;
+      const s = Number(e.target.value);
+      if (e.target.checked) {
+        state.selectedSeasons.add(s);
+      } else {
+        state.selectedSeasons.delete(s);
+      }
+      updateGraph();
+    });
+
+    document.getElementById("btn-season1").addEventListener("click", () => {
+      state.selectedSeasons = new Set([1]);
+      refreshSeasonCheckboxes();
+      updateGraph();
+    });
+
+    document.getElementById("btn-all").addEventListener("click", () => {
+      state.selectedSeasons = new Set(allSeasons);
+      refreshSeasonCheckboxes();
+      updateGraph();
+    });
+
+    document.getElementById("btn-clear").addEventListener("click", () => {
+      state.selectedSeasons = new Set();
+      refreshSeasonCheckboxes();
+      updateGraph();
+    });
+
+    // Node color scale by group
+    const color = d3.scaleOrdinal()
+      .domain(allNodeGroups)
+      .range(d3.schemeTableau10.concat(d3.schemeSet3).slice(0, allNodeGroups.length));
+
+    // Render interactive Node Legend
+    function renderNodeLegend() {
+      const legendEl = d3.select("#legend");
+      legendEl.html(""); // clear
+
+      const items = legendEl.selectAll(".legend-item")
+        .data(allNodeGroups)
+        .enter()
+        .append("div")
+        .attr("class", d => state.selectedNodeTypes.has(d) ? "legend-item" : "legend-item inactive")
+        .on("click", (e, d) => {
+          if (state.selectedNodeTypes.has(d)) {
+            state.selectedNodeTypes.delete(d);
+          } else {
+            state.selectedNodeTypes.add(d);
+          }
+          renderNodeLegend();
+          updateGraph();
+        });
+
+      items.append("div")
+        .attr("class", "color-dot")
+        .style("background", d => color(d));
+
+      items.append("span").text(d => d);
+    }
+
+    renderNodeLegend();
+
+    // Render interactive Edge Legend
+    function renderEdgeLegend() {
+      const container = d3.select("#edge-legend");
+      container.html("");
+
+      const meta = [
+        { type: "neighbor", label: "Neighbor / General", style: "solid 1px #4b5563" },
+        { type: "family",   label: "Family",             style: "solid 2.2px #4b5563" },
+        { type: "romantic", label: "Romantic / Affair",  style: "dashed 1px #4b5563" },
+        { type: "employment", label: "Employment",       style: "dotted 1.5px #9ca3af" },
+        { type: "antagonistic", label: "Antagonistic",   style: "solid 1.7px #f97373" }
+      ];
+
+      const items = container.selectAll(".edge-type-item")
+        .data(meta)
+        .enter()
+        .append("div")
+        .attr("class", d => state.selectedEdgeTypes.has(d.type) ? "edge-type-item" : "edge-type-item inactive")
+        .on("click", (e, d) => {
+          if (state.selectedEdgeTypes.has(d.type)) {
+            state.selectedEdgeTypes.delete(d.type);
+          } else {
+            state.selectedEdgeTypes.add(d.type);
+          }
+          renderEdgeLegend();
+          updateGraph();
+        });
+
+      // Swatch for line style
+      items.append("div")
+        .style("width", "25px")
+        .style("height", "0")
+        .style("border-top", d => d.style);
+
+      items.append("span").text(d => d.label);
+    }
+
+    renderEdgeLegend();
+
+    // ------------------------------
+    // 4. D3 GRAPH SETUP
+    // ------------------------------
+
+    const svg = d3.select("#network");
+    const graphContainer = document.getElementById("graph-container");
+    const tooltip = d3.select("#tooltip");
+    const statusBar = d3.select("#status-bar");
+
+    function getDimensions() {
+      const rect = graphContainer.getBoundingClientRect();
+      return { width: rect.width, height: rect.height };
+    }
+
+    let { width, height } = getDimensions();
+    svg.attr("width", width).attr("height", height);
+
+    window.addEventListener("resize", () => {
+      const dims = getDimensions();
+      width = dims.width;
+      height = dims.height;
+      svg.attr("width", width).attr("height", height);
+      simulation.force("center", d3.forceCenter(width / 2, height / 2));
+      simulation.alpha(0.3).restart();
+    });
+
+    const linkLayer = svg.append("g").attr("class", "links");
+    const nodeLayer = svg.append("g").attr("class", "nodes");
+
+    // Zoom & pan
+    const zoom = d3.zoom()
+      .scaleExtent([0.2, 4])
+      .on("zoom", (event) => {
+        linkLayer.attr("transform", event.transform);
+        nodeLayer.attr("transform", event.transform);
+      });
+
+    svg.call(zoom);
+
+    // Force simulation
+    const simulation = d3.forceSimulation()
+      .force("link", d3.forceLink().id(d => d.id).distance(115).strength(0.18))
+      .force("charge", d3.forceManyBody().strength(-550))
+      .force("center", d3.forceCenter(width / 2, height / 2))
+      .force("collision", d3.forceCollide().radius(38));
+
+    let linkSelection = linkLayer.selectAll("line");
+    let nodeSelection = nodeLayer.selectAll("g.node");
+
+    function updateStatus(nodes, links) {
+      const s = [...state.selectedSeasons].sort((a,b) => a - b);
+      const seasonsLabel = s.length ? `S${s.join(", S")}` : "none";
+      statusBar.text(`${nodes.length} characters, ${links.length} relationships · Seasons: ${seasonsLabel}`);
+    }
+
+    function showTooltip(content, event) {
+      tooltip
+        .style("display", "block")
+        .html(content);
+
+      const [mx, my] = d3.pointer(event, graphContainer);
+      tooltip
+        .style("left", (mx + 12) + "px")
+        .style("top", (my + 12) + "px");
+    }
+
+    function hideTooltip() {
+      tooltip.style("display", "none");
+    }
+
+    function updateGraph() {
+      const { nodes, links } = getFilteredData();
+
+      updateStatus(nodes, links);
+
+      // JOIN links
+      linkSelection = linkLayer.selectAll("line")
+        .data(links, d => d.id);
+
+      linkSelection.exit().remove();
+
+      const linkEnter = linkSelection.enter()
+        .append("line")
+        .attr("class", d => {
+          let cls = "link";
+          if (d.type === "romantic") cls += " romantic";
+          if (d.type && d.type.startsWith("family")) cls += " family";
+          if (d.type === "antagonistic") cls += " antagonistic";
+          if (d.type === "employment") cls += " employment";
+          return cls;
+        })
+        .attr("stroke-width", d =>
+          d.type && d.type.startsWith("family") ? 2.2 :
+          d.type === "antagonistic" ? 1.7 :
+          d.type === "employment" ? 1.5 : 1.3
+        )
+        .on("mousemove", (event, d) => {
+          const source = characters.find(c => c.id === d.source.id || c.id === d.source) || d.source;
+          const target = characters.find(c => c.id === d.target.id || c.id === d.target) || d.target;
+          const content = `
+            <strong>${source.name} ↔ ${target.name}</strong>
+            <div>${d.type ? d.type.charAt(0).toUpperCase() + d.type.slice(1) : "Relationship"}</div>
+            <div class="meta">${seasonsToLabel(d.seasons)}</div>
+            ${d.description ? `<div style="margin-top:0.2rem;">${d.description}</div>` : ""}
+          `;
+          showTooltip(content, event);
+        })
+        .on("mouseleave", hideTooltip);
+
+      linkSelection = linkEnter.merge(linkSelection);
+
+      // JOIN nodes
+      nodeSelection = nodeLayer.selectAll("g.node")
+        .data(nodes, d => d.id);
+
+      nodeSelection.exit().remove();
+
+      const nodeEnter = nodeSelection.enter()
+        .append("g")
+        .attr("class", "node")
+        .call(d3.drag()
+          .on("start", (event, d) => {
+            if (!event.active) simulation.alphaTarget(0.3).restart();
+            d.fx = d.x;
+            d.fy = d.y;
+          })
+          .on("drag", (event, d) => {
+            d.fx = event.x;
+            d.fy = event.y;
+          })
+          .on("end", (event, d) => {
+            if (!event.active) simulation.alphaTarget(0);
+            d.fx = null;
+            d.fy = null;
+          })
+        );
+
+      nodeEnter.append("circle")
+        .attr("r", 10)
+        .attr("fill", d => color(d.group || "other"));
+
+      nodeEnter.append("text")
+        .attr("x", 12)
+        .attr("y", 3)
+        .text(d => d.name);
+
+      nodeEnter
+        .on("mousemove", (event, d) => {
+          const content = `
+            <strong>${d.name}</strong>
+            <div>Type: ${d.group}</div>
+            <div class="meta">${seasonsToLabel(d.seasons)}</div>
+          `;
+          showTooltip(content, event);
+        })
+        .on("mouseleave", hideTooltip);
+
+      nodeSelection = nodeEnter.merge(nodeSelection);
+
+      // Update simulation
+      simulation.nodes(nodes);
+      simulation.force("link").links(links);
+      simulation.alpha(0.7).restart();
+    }
+
+    simulation.on("tick", () => {
+      linkSelection
+        .attr("x1", d => d.source.x)
+        .attr("y1", d => d.source.y)
+        .attr("x2", d => d.target.x)
+        .attr("y2", d => d.target.y);
+
+      nodeSelection.attr("transform", d => `translate(${d.x},${d.y})`);
+    });
+
+    // Initial render
+    updateGraph();
+  </script>
+</body>
+</html>
+
