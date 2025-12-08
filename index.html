@@ -486,7 +486,7 @@
       { id: "ron",               name: "Dr. Ron McCready",     seasons: [2],               group: "romance"    },
       { id: "petermcmillan",     name: "Peter McMillan",       seasons: [2],               group: "romance"    },
       { id: "addison",           name: "Addison Prudy",        seasons: [2],               group: "family"     },
-      { id: "edboss",            name: "Ed",                   seasons: [2],               group: "employer"   },
+      { id: "ed",                name: "Ed Ferrara",           seasons: [2],               group: "employer"   },
       { id: "libby",             name: "Libby",                seasons: [2],               group: "outsider"   },
 
       // Season 3 characters
@@ -522,7 +522,7 @@
       { id: "lillian",           name: "Lillian Simms",        seasons: [4],               group: "family"     },
       { id: "tim",               name: "Tim",                  seasons: [4],               group: "family"     },
       { id: "adele",             name: "Adele Delfino",        seasons: [4],               group: "family"     },
-      { id: "nick_delfino",      name: "Nick Delfino",         seasons: [4],               group: "family"     },
+      { id: "nickdelfino",       name: "Nick Delfino",         seasons: [4],               group: "family"     },
       { id: "milton",            name: "Milton Lang",          seasons: [4],               group: "family"     },
       { id: "glen",              name: "Glen",                 seasons: [4],               group: "family"     },
       { id: "bob",               name: "Bob Hunter",           seasons: [4,5,6,7,8],       group: "neighbor"   },
@@ -532,7 +532,7 @@
       { id: "dave",              name: "Dave Williams",        seasons: [5],               group: "antagonist" },
       { id: "jackson",           name: "Jackson Braddock",     seasons: [5],               group: "romance"    },
       { id: "mj",                name: "MJ Delfino",           seasons: [5,6,7,8],         group: "child"      },
-      { id: "juanita_s",         name: "Juanita Solis",        seasons: [5,6,7,8],         group: "child"      },
+      { id: "juanita2",          name: "Juanita Solis",        seasons: [5,6,7,8],         group: "child"      },
       { id: "celia",             name: "Celia Solis",          seasons: [5,6,7,8],         group: "child"      },
       { id: "ana",               name: "Ana Solis",            seasons: [5,6],             group: "child"      },
       { id: "roberta",           name: "Roberta Simonds",      seasons: [5],               group: "neighbor"   },
@@ -563,8 +563,8 @@
       { id: "barbara",           name: "Barbara Orlofsky",     seasons: [6],               group: "family"     },
       { id: "emily",             name: "Emily Portsmith",      seasons: [6],               group: "outsider"   },
       { id: "iris",              name: "Iris Beckley",         seasons: [6],               group: "outsider"   },
-      { id: "rose_bolen",        name: "Rose Bolen",           seasons: [6],               group: "family"     },
-      { id: "dr_graham",         name: "Dr. Graham",           seasons: [6],               group: "outsider"   },
+      { id: "rosebolen",         name: "Rose Bolen",           seasons: [6],               group: "family"     },
+      { id: "drgraham",          name: "Dr. Graham",           seasons: [6],               group: "outsider"   },
       { id: "denise",            name: "Detective Denise Lapera", seasons: [6],            group: "outsider"   },
       { id: "melina",            name: "Melina Cominis",       seasons: [6],               group: "family"     },
       { id: "jessie",            name: "Jessie",               seasons: [6],               group: "employer"   },
@@ -1509,9 +1509,9 @@
         description: "Lynette's boss at advertising agency; Lynette takes her drinking to make work easier, but Nina becomes dependent; Nina is fired and warns Lynette about long hours."
       },
       {
-        id: "lynette-edboss-employment",
+        id: "lynette-ed-employment",
         source: "lynette",
-        target: "edboss",
+        target: "ed",
         type: "employment",
         seasons: [2],
         cite: ["2.0", "2.02", "2.03", "2.07", "2.11", "2.14", "2.15", "2.18", "2.20", "2.22"],
@@ -2164,7 +2164,7 @@
       {
         id: "gabrielle-juanita-family",
         source: "gabrielle",
-        target: "juanita_s",
+        target: "juanita2",
         type: "family",
         seasons: [5,6,7,8],
         cite: ["5.0", "5.01", "5.03", "5.04", "5.21", "5.22", "6.0", "6.05", "6.06", "6.07", "6.08", "6.12", "6.13", "6.22", "7.0", "7.01", "7.02", "7.06", "7.10", "7.11", "7.12", "7.16", "7.20", "7.21", "8.0", "8.13"],
@@ -2578,18 +2578,18 @@
         description: "Conflict over Lynette's pregnancy; Carlos sues/fires her."
       },
       {
-        id: "lynette-dr_graham-employment",
+        id: "lynette-drgraham-employment",
         source: "lynette",
-        target: "dr_graham",
+        target: "drgraham",
         type: "employment",
         seasons: [6],
         cite: ["6.13", "6.14"],
         description: "Couples therapist Lynette and Tom see to work on their marriage."
       },
       {
-        id: "tom-dr_graham-employment",
+        id: "tom-drgraham-employment",
         source: "tom",
-        target: "dr_graham",
+        target: "drgraham",
         type: "employment",
         seasons: [6],
         cite: ["6.13", "6.14"],
@@ -2806,7 +2806,7 @@
       },
       {
          id: "juanita-grace-antagonistic",
-         source: "juanita_s",
+         source: "juanita2",
          target: "grace",
          type: "antagonistic",
          seasons: [7],
@@ -3172,7 +3172,7 @@
       {
         id: "mike-nick-family",
         source: "mike",
-        target: "nick_delfino",
+        target: "nickdelfino",
         type: "family",
         seasons: [4],
         cite: ["4.06"],
@@ -3181,7 +3181,7 @@
       {
         id: "susan-nick-antagonistic",
         source: "susan",
-        target: "nick_delfino",
+        target: "nickdelfino",
         type: "antagonistic",
         seasons: [4],
         cite: ["4.06"],
@@ -3253,7 +3253,7 @@
       {
         id: "angie-rose-family",
         source: "angie",
-        target: "rose_bolen",
+        target: "rosebolen",
         type: "family",
         seasons: [6],
         cite: ["6.17", "6.18"],
