@@ -205,7 +205,7 @@ Thank you for helping build and refine this knowledge graph!
 ## Data
 
 Episode Summaries From Wikipedia are available in [data/README.md](data/README.md). These were used to automate the construction of the graph.
-
+This was done both with a mixture of direct LLM-generated inferences (relationships, characters), and scripts to assist in data ingestion (distilling raw HTML into structured data for inclusion in prompt context).
 
 ## License
 
