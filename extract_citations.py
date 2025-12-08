@@ -3,51 +3,26 @@ import json
 import os
 from bs4 import BeautifulSoup
 
-# Reuse the extraction logic or import if possible, but for robustness in this environment, I'll include the logic.
 def get_season_summaries(data_dir):
-    season_data = {} # season_num -> text
-    files = sorted([f for f in os.listdir(data_dir) if f.startswith("Desperate_Housewives_season_") and f.endswith(".html")])
+    # Read from SUMMARIES.md to ensure consistency with the generated file
+    season_data = {} 
+    md_path = os.path.join(data_dir, 'SUMMARIES.md')
     
-    for filename in files:
-        try:
-            season_num = int(re.search(r'season_(\d+)', filename).group(1))
-        except:
-            continue
-            
-        path = os.path.join(data_dir, filename)
-        with open(path, 'r', encoding='utf-8') as f:
-            soup = BeautifulSoup(f, 'html.parser')
-            
-        content_div = soup.find('div', class_='mw-parser-output')
-        if not content_div:
-            content_div = soup.find('div', id='mw-content-text')
-            
-        if content_div:
-            full_text = []
-            # Intro
-            for element in content_div.children:
-                if element.name == 'p':
-                    text = element.get_text(strip=True)
-                    if text: full_text.append(text)
-                elif element.name == 'h2' or (element.name == 'div' and 'toc' in element.get('class', [])):
-                    break
-                elif element.name == 'table' and 'infobox' in element.get('class', []):
-                    continue
-
-            # Cast section
-            cast_h2 = content_div.find('h2', id='Cast')
-            if not cast_h2:
-                cast_span = content_div.find('span', id='Cast')
-                if cast_span: cast_h2 = cast_span.parent
-            
-            if cast_h2:
-                for sibling in cast_h2.next_siblings:
-                    if sibling.name == 'h2': break
-                    if sibling.name == 'p':
-                        text = sibling.get_text(strip=True)
-                        if text: full_text.append(text)
-            
-            season_data[season_num] = " ".join(full_text)
+    if os.path.exists(md_path):
+        with open(md_path, 'r') as f:
+            lines = f.readlines()
+        
+        for line in lines:
+            if line.strip().startswith('|') and not line.strip().startswith('| Season') and not line.strip().startswith('| :---'):
+                parts = line.split('|')
+                # | Season | Summary | -> ['', ' 1 ', ' Text... ', '']
+                if len(parts) >= 3:
+                    try:
+                        season_num = int(parts[1].strip())
+                        text = parts[2].strip().replace(r'\|', '|')
+                        season_data[season_num] = text
+                    except ValueError:
+                        continue
     
     return season_data
 
@@ -144,7 +119,7 @@ def find_citations(relationship, char_map, episodes, season_summaries):
     
     valid_seasons = relationship.get('seasons', [])
     valid_seasons.sort()
-    
+
     citations = []
     
     for season in valid_seasons:

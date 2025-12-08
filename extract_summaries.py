@@ -15,7 +15,7 @@ def extract_season_text(data_dir):
             
         path = os.path.join(data_dir, filename)
         with open(path, 'r', encoding='utf-8') as f:
-            soup = BeautifulSoup(f, 'html.parser')
+            soup = BeautifulSoup(f, 'lxml')
             
         # Main content area
         content_div = soup.find('div', class_='mw-parser-output')
@@ -28,7 +28,7 @@ def extract_season_text(data_dir):
             # 1. Extract Intro (everything before the first TOC or H2)
             for element in content_div.children:
                 if element.name == 'p':
-                    text = element.get_text(strip=True)
+                    text = element.get_text(" ", strip=True)
                     if text:
                         full_text.append(text)
                 elif element.name == 'h2' or (element.name == 'div' and 'toc' in element.get('class', [])):
@@ -43,18 +43,33 @@ def extract_season_text(data_dir):
                 # Try searching for span with id="Cast" inside h2
                 cast_span = content_div.find('span', id='Cast')
                 if cast_span:
-                    cast_h2 = cast_span.parent
+                    cast_h2 = cast_span.find_parent('h2')
             
             if cast_h2:
-                # Iterate siblings after Cast header until next h2
-                for sibling in cast_h2.next_siblings:
+                # Check if h2 is inside a header div (common in newer MediaWiki)
+                start_node = cast_h2
+                parent = cast_h2.parent
+                if parent and parent.name == 'div' and 'mw-heading' in parent.get('class', []):
+                    start_node = parent
+                
+                # Iterate siblings after Cast header until next h2 or header div
+                for sibling in start_node.next_siblings:
                     if sibling.name == 'h2':
                         break
+                    if sibling.name == 'div' and 'mw-heading' in sibling.get('class', []):
+                        # Check if this div contains an h2, if so stop
+                        if sibling.find('h2'):
+                            break
+                    
                     if sibling.name == 'p':
-                        text = sibling.get_text(strip=True)
+                        text = sibling.get_text(" ", strip=True)
                         if text:
                             full_text.append(text)
-                    # Sometimes cast details are in lists, but paragraphs usually contain the plot summaries for characters
+                    elif sibling.name == 'ul':
+                         # Sometimes cast is in a list
+                        text = sibling.get_text(" ", strip=True)
+                        if text:
+                             full_text.append(text)
             
             # Join and clean
             combined_text = " ".join(full_text)
