@@ -3,6 +3,54 @@ import json
 import os
 from bs4 import BeautifulSoup
 
+# Reuse the extraction logic or import if possible, but for robustness in this environment, I'll include the logic.
+def get_season_summaries(data_dir):
+    season_data = {} # season_num -> text
+    files = sorted([f for f in os.listdir(data_dir) if f.startswith("Desperate_Housewives_season_") and f.endswith(".html")])
+    
+    for filename in files:
+        try:
+            season_num = int(re.search(r'season_(\d+)', filename).group(1))
+        except:
+            continue
+            
+        path = os.path.join(data_dir, filename)
+        with open(path, 'r', encoding='utf-8') as f:
+            soup = BeautifulSoup(f, 'html.parser')
+            
+        content_div = soup.find('div', class_='mw-parser-output')
+        if not content_div:
+            content_div = soup.find('div', id='mw-content-text')
+            
+        if content_div:
+            full_text = []
+            # Intro
+            for element in content_div.children:
+                if element.name == 'p':
+                    text = element.get_text(strip=True)
+                    if text: full_text.append(text)
+                elif element.name == 'h2' or (element.name == 'div' and 'toc' in element.get('class', [])):
+                    break
+                elif element.name == 'table' and 'infobox' in element.get('class', []):
+                    continue
+
+            # Cast section
+            cast_h2 = content_div.find('h2', id='Cast')
+            if not cast_h2:
+                cast_span = content_div.find('span', id='Cast')
+                if cast_span: cast_h2 = cast_span.parent
+            
+            if cast_h2:
+                for sibling in cast_h2.next_siblings:
+                    if sibling.name == 'h2': break
+                    if sibling.name == 'p':
+                        text = sibling.get_text(strip=True)
+                        if text: full_text.append(text)
+            
+            season_data[season_num] = " ".join(full_text)
+    
+    return season_data
+
 def parse_index_html(file_path):
     with open(file_path, 'r') as f:
         content = f.read()
@@ -36,7 +84,7 @@ def parse_index_html(file_path):
             if n_id and n_name:
                 char_map[n_id.group(1)] = n_name.group(1)
 
-    return char_map, relationships, content
+    return char_map, relationships
 
 def parse_html_episodes(data_dir):
     episodes = [] 
@@ -70,7 +118,6 @@ def parse_html_episodes(data_dir):
     return episodes
 
 def get_name_tokens(name):
-    # Remove titles
     clean_name = re.sub(r'\b(Mrs\.|Mr\.|Ms\.|Dr\.|Father|Sister|Mama|Judge|Detective|Principal)\s+', '', name, flags=re.IGNORECASE).strip()
     clean_name = clean_name.replace('"', '')
     
@@ -79,14 +126,10 @@ def get_name_tokens(name):
         return []
     
     first_name = parts[0]
-    tokens = {first_name, clean_name} # Set to avoid duplicates
-    
-    # Special cases handling
-    # If name is "Juanita Solis", tokens={"Juanita", "Juanita Solis"}
-    
+    tokens = {first_name, clean_name}
     return list(tokens)
 
-def find_citations(relationship, char_map, episodes):
+def find_citations(relationship, char_map, episodes, season_summaries):
     source_id = relationship['source']
     target_id = relationship['target']
     
@@ -96,8 +139,8 @@ def find_citations(relationship, char_map, episodes):
     source_tokens = get_name_tokens(source_name)
     target_tokens = get_name_tokens(target_name)
     
-    # Manual aliases
     if "juanita" in source_id: source_tokens.append("Juanita")
+    if "juanita" in target_id: target_tokens.append("Juanita")
     
     valid_seasons = relationship.get('seasons', [])
     valid_seasons.sort()
@@ -105,14 +148,21 @@ def find_citations(relationship, char_map, episodes):
     citations = []
     
     for season in valid_seasons:
+        # 1. Check Season Summary (Cast/Intro)
+        s_summary = season_summaries.get(season, "")
+        if s_summary:
+            s_match = any(t in s_summary for t in source_tokens)
+            t_match = any(t in s_summary for t in target_tokens)
+            if s_match and t_match:
+                citations.append(f"{season}.0")
+        
+        # 2. Check Episodes
         season_episodes = [e for e in episodes if e['season'] == season]
         season_episodes.sort(key=lambda x: x['episode'])
         
         for ep in season_episodes:
             summary = ep['summary']
-            # Source check
             s_match = any(t in summary for t in source_tokens)
-            # Target check
             t_match = any(t in summary for t in target_tokens)
             
             if s_match and t_match:
@@ -120,9 +170,12 @@ def find_citations(relationship, char_map, episodes):
                 
     if not citations:
         return ["0.0"]
-    return citations
+        
+    # Deduplicate and sort. "X.0" comes before "X.01"
+    # Just sort lexically
+    return sorted(list(set(citations)))
 
-def update_index_html(input_file, char_map, relationships, episodes):
+def update_index_html(input_file, char_map, relationships, episodes, season_summaries):
     with open(input_file, 'r') as f:
         lines = f.readlines()
     output_lines = []
@@ -137,7 +190,7 @@ def update_index_html(input_file, char_map, relationships, episodes):
         if 'description:' in line and current_rel_id:
             rel = next((r for r in relationships if r['id'] == current_rel_id), None)
             if rel:
-                cites = find_citations(rel, char_map, episodes)
+                cites = find_citations(rel, char_map, episodes, season_summaries)
                 cite_str = ', '.join([f'"{c}"' for c in cites])
                 indent = line[:line.find('description')]
                 output_lines.append(f'{indent}cite: [{cite_str}],\n')
@@ -150,7 +203,7 @@ def update_index_html(input_file, char_map, relationships, episodes):
         f.writelines(output_lines)
 
 if __name__ == "__main__":
-    char_map, relationships, _ = parse_index_html('index.html')
+    char_map, relationships = parse_index_html('index.html')
     episodes = parse_html_episodes('data')
-    update_index_html('index.html', char_map, relationships, episodes)
-
+    season_summaries = get_season_summaries('data')
+    update_index_html('index.html', char_map, relationships, episodes, season_summaries)

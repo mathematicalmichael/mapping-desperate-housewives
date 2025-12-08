@@ -1,0 +1,94 @@
+import os
+import re
+from bs4 import BeautifulSoup
+
+def extract_season_text(data_dir):
+    season_data = []
+    
+    files = sorted([f for f in os.listdir(data_dir) if f.startswith("Desperate_Housewives_season_") and f.endswith(".html")])
+    
+    for filename in files:
+        try:
+            season_num = int(re.search(r'season_(\d+)', filename).group(1))
+        except:
+            continue
+            
+        path = os.path.join(data_dir, filename)
+        with open(path, 'r', encoding='utf-8') as f:
+            soup = BeautifulSoup(f, 'html.parser')
+            
+        # Main content area
+        content_div = soup.find('div', class_='mw-parser-output')
+        if not content_div:
+            content_div = soup.find('div', id='mw-content-text')
+            
+        if content_div:
+            full_text = []
+            
+            # 1. Extract Intro (everything before the first TOC or H2)
+            for element in content_div.children:
+                if element.name == 'p':
+                    text = element.get_text(strip=True)
+                    if text:
+                        full_text.append(text)
+                elif element.name == 'h2' or (element.name == 'div' and 'toc' in element.get('class', [])):
+                    break
+                elif element.name == 'table' and 'infobox' in element.get('class', []):
+                    continue
+
+            # 2. Extract "Cast" section text
+            # Find h2 with id="Cast"
+            cast_h2 = content_div.find('h2', id='Cast')
+            if not cast_h2:
+                # Try searching for span with id="Cast" inside h2
+                cast_span = content_div.find('span', id='Cast')
+                if cast_span:
+                    cast_h2 = cast_span.parent
+            
+            if cast_h2:
+                # Iterate siblings after Cast header until next h2
+                for sibling in cast_h2.next_siblings:
+                    if sibling.name == 'h2':
+                        break
+                    if sibling.name == 'p':
+                        text = sibling.get_text(strip=True)
+                        if text:
+                            full_text.append(text)
+                    # Sometimes cast details are in lists, but paragraphs usually contain the plot summaries for characters
+            
+            # Join and clean
+            combined_text = " ".join(full_text)
+            # Clean up citations [1] etc
+            combined_text = re.sub(r'\[\d+\]', '', combined_text)
+            
+            # Add a newline for readability in the markdown table if needed, or just keep it as one block.
+            # Markdown tables can't have newlines in cells unless using <br>.
+            # Let's replace multiple spaces with single space
+            combined_text = re.sub(r'\s+', ' ', combined_text).strip()
+            
+            season_data.append({
+                'season': season_num,
+                'text': combined_text
+            })
+    
+    return season_data
+
+def write_markdown(season_data, output_file):
+    with open(output_file, 'w') as f:
+        f.write("# Season Summaries\n\n")
+        f.write("Summary of season-level plot points and cast descriptions extracted from Wikipedia pages.\n\n")
+        f.write("| Season | Summary |\n")
+        f.write("| :--- | :--- |\n")
+        
+        for item in sorted(season_data, key=lambda x: x['season']):
+            # Escape pipes in summary to avoid breaking markdown table
+            summary = item['text'].replace('|', '\|')
+            f.write(f"| {item['season']} | {summary} |\n")
+
+if __name__ == "__main__":
+    data_dir = 'data'
+    output_file = os.path.join(data_dir, 'SUMMARIES.md')
+    
+    data = extract_season_text(data_dir)
+    write_markdown(data, output_file)
+    print(f"Generated {output_file} with {len(data)} summaries.")
