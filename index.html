@@ -371,9 +371,6 @@
           <!-- checkboxes generated in JS -->
         </div>
         <div class="btn-row">
-          <button id="btn-season1">
-            ● Only Season 1
-          </button>
           <button id="btn-all">
             ◼ All Seasons
           </button>
@@ -3269,14 +3266,6 @@
     }
 
     renderSeasons();
-
-    document.getElementById("btn-season1").addEventListener("click", () => {
-      state.selectedSeasons = new Set([1]);
-      updateURL();
-      renderSeasons();
-      updateGraph();
-    });
-
     document.getElementById("btn-all").addEventListener("click", () => {
       state.selectedSeasons = new Set(allSeasons);
       updateURL();
