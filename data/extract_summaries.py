@@ -169,7 +169,7 @@ def write_markdown(season_data, output_file):
             f.write(f"| {item['season']} | {summary} |\n")
 
 if __name__ == "__main__":
-    data_dir = 'data'
+    data_dir = '.'
     output_file = os.path.join(data_dir, 'SUMMARIES.md')
     
     data = extract_season_text(data_dir)

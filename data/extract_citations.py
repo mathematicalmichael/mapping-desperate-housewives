@@ -178,7 +178,7 @@ def update_index_html(input_file, char_map, relationships, episodes, season_summ
         f.writelines(output_lines)
 
 if __name__ == "__main__":
-    char_map, relationships = parse_index_html('index.html')
-    episodes = parse_html_episodes('data')
-    season_summaries = get_season_summaries('data')
-    update_index_html('index.html', char_map, relationships, episodes, season_summaries)
+    char_map, relationships = parse_index_html('../index.html')
+    episodes = parse_html_episodes('.')
+    season_summaries = get_season_summaries('.')
+    update_index_html('../index.html', char_map, relationships, episodes, season_summaries)

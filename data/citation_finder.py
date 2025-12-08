@@ -138,8 +138,8 @@ def find_citation(relationship, char_map, episodes):
     return citations
 
 def main():
-    episodes = parse_readme('data/README.md')
-    char_map, relationships = parse_index_html('index.html')
+    episodes = parse_readme('README.md')
+    char_map, relationships = parse_index_html('../index.html')
     print(f"Loaded {len(char_map)} characters and {len(relationships)} relationships")
     print(f"Loaded {len(episodes)} episodes")
     
@@ -156,7 +156,7 @@ def process_file_with_updates(updates):
     # Map id to citation
     cite_map = {u[0]: u[1] for u in updates}
     
-    with open('index.html', 'r') as f:
+    with open('../index.html', 'r') as f:
         lines = f.readlines()
         
     new_lines = []
@@ -207,7 +207,7 @@ def process_file_with_updates(updates):
                 
         new_lines.append(line)
         
-    with open('index_updated.html', 'w') as f:
+    with open('../index_updated.html', 'w') as f:
         f.writelines(new_lines)
 
 if __name__ == "__main__":
