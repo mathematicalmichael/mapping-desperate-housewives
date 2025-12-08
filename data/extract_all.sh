@@ -23,7 +23,13 @@ for html_file in Desperate_Housewives_season_*.html; do
     sed -n '/<table class="wikitable plainrowheaders wikiepisodetable"/,/<\/tbody><\/table>/p' | \
     sed 's/<tr[^>]*class="vevent[^>]*>/\n<EPISODE>/g' | \
     sed 's/<tr[^>]*class="expand-child[^>]*>/\n<DESC>/g' | \
-    awk -v season_num="$season_num" -f extract_episodes.awk > "$csv_file"
+    awk -v season_num="$season_num" -f extract_episodes.awk | \
+    sed 's/&amp;/\&/g' | \
+    sed 's/\([^ ]\)\&/\1 \&/g' | \
+    sed 's/\&\([^ ]\)/\& \1/g' | \
+    sed 's/  */ /g' | \
+    sed 's/^ //' | \
+    sed 's/ $//' > "$csv_file"
   
   # Count episodes for verification
   episode_count=$(tail -n +2 "$csv_file" | wc -l | tr -d ' ')
