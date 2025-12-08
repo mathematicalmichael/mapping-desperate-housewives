@@ -28,6 +28,12 @@
       margin: 0;
       font-size: 1.1rem;
       font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    header h1:hover {
+      color: #9ca3af;
     }
 
     header p {
@@ -286,7 +292,7 @@
 </head>
 <body>
   <header>
-    <h1>Mapping Desperate Housewives</h1>
+    <h1 id="header-title">Mapping Desperate Housewives</h1>
   </header>
 
   <div id="layout">
@@ -367,7 +373,7 @@
       // Season 1 main neighbors / spouses / kids
       { id: "edie",    name: "Edie Britt",     seasons: [1,2,3,4,5], group: "neighbor" },
       { id: "maryalice", name: "Mary Alice Young", seasons: [1,2,3,4,5,7], group: "narrator" },
-      { id: "mike",    name: "Mike Delfino",  seasons: [1,2,3,4,5,6,7,8], group: "love-interest" },
+      { id: "mike",    name: "Mike Delfino",  seasons: [1,2,3,4,5,6,7,8], group: "romance" },
       { id: "rex",     name: "Rex Van de Kamp", seasons: [1,2], group: "spouse" },
       { id: "carlos",  name: "Carlos Solis",  seasons: [1,2,3,4,5,6,7,8], group: "spouse" },
       { id: "tom",     name: "Tom Scavo",     seasons: [1,2,3,4,5,6,7,8], group: "spouse" },
@@ -375,7 +381,7 @@
 
       { id: "zach",    name: "Zach Young", seasons: [1,2,3], group: "child" },
       { id: "julie",   name: "Julie Mayer",   seasons: [1,2,3,4,6,8], group: "child" },
-      { id: "johnrowland", name: "John Rowland", seasons: [1,2,6,8], group: "love-interest" },
+      { id: "johnrowland", name: "John Rowland", seasons: [1,2,6,8], group: "romance" },
 
       { id: "andrew",  name: "Andrew Van de Kamp", seasons: [1,2,3,4,5,6,7,8], group: "child" },
       { id: "danielle",name: "Danielle Van de Kamp", seasons: [1,2,3,4,5,6,7,8], group: "child" },
@@ -417,7 +423,7 @@
       { id: "goldfine", name: "Dr. Albert Goldfine", seasons: [1,2], group: "outsider" },
       { id: "helen", name: "Helen Rowland", seasons: [1], group: "outsider" },
       { id: "maisy", name: "Maisy Gibbons", seasons: [1], group: "neighbor" },
-      { id: "brandi", name: "Brandi", seasons: [1], group: "love-interest" },
+      { id: "brandi", name: "Brandi", seasons: [1], group: "romance" },
       { id: "shaw", name: "Mr. Shaw", seasons: [1], group: "outsider" },
       { id: "rodney", name: "Rodney Scavo", seasons: [1], group: "family" },
       
@@ -427,15 +433,15 @@
       { id: "sistermary", name: "Sister Mary Bernard", seasons: [2], group: "outsider" },
       { id: "crowley", name: "Father Crowley", seasons: [2], group: "outsider" },
       { id: "nina", name: "Nina Fletcher", seasons: [2], group: "employer" },
-      { id: "ron", name: "Dr. Ron McCready", seasons: [2], group: "love-interest" },
-      { id: "petermcmillan", name: "Peter McMillan", seasons: [2], group: "love-interest" },
+      { id: "ron", name: "Dr. Ron McCready", seasons: [2], group: "romance" },
+      { id: "petermcmillan", name: "Peter McMillan", seasons: [2], group: "romance" },
       { id: "addison", name: "Addison Prudy", seasons: [2], group: "family" },
       { id: "edboss", name: "Ed", seasons: [2], group: "employer" },
       { id: "libby", name: "Libby", seasons: [2], group: "outsider" },
 
       // --- Season 3 Characters ---
-      { id: "ian",     name: "Ian Hainsworth",   seasons: [3], group: "love-interest" },
-      { id: "austin",  name: "Austin McCann",    seasons: [3], group: "love-interest" },
+      { id: "ian",     name: "Ian Hainsworth",   seasons: [3], group: "romance" },
+      { id: "austin",  name: "Austin McCann",    seasons: [3], group: "romance" },
       { id: "nora",    name: "Nora Huntington",  seasons: [2,3], group: "antagonist" },
       { id: "kayla",   name: "Kayla Huntington", seasons: [3,4], group: "child" },
       { id: "gloria",  name: "Gloria Hodge",     seasons: [3], group: "antagonist" },
@@ -470,14 +476,14 @@
 
       // --- Season 5 Characters ---
       { id: "dave",    name: "Dave Williams",    seasons: [5], group: "antagonist" },
-      { id: "jackson", name: "Jackson Braddock", seasons: [5], group: "love-interest" },
+      { id: "jackson", name: "Jackson Braddock", seasons: [5], group: "romance" },
       { id: "mj",      name: "MJ Delfino",       seasons: [5,6,7,8], group: "child" },
       { id: "juanita_s",name: "Juanita Solis",   seasons: [5,6,7,8], group: "child" },
       { id: "celia",   name: "Celia Solis",      seasons: [5,6,7,8], group: "child" },
       { id: "ana",     name: "Ana Solis",        seasons: [5,6], group: "child" },
       { id: "roberta", name: "Roberta Simonds",  seasons: [5], group: "neighbor" },
       { id: "alex",    name: "Alex Cominis",     seasons: [5,6,7], group: "spouse" },
-      { id: "anne",    name: "Anne Schilling",   seasons: [5], group: "love-interest" },
+      { id: "anne",    name: "Anne Schilling",   seasons: [5], group: "romance" },
       { id: "warren",  name: "Warren Schilling", seasons: [5], group: "antagonist" },
       { id: "bradley", name: "Bradley Scott",    seasons: [5], group: "neighbor" },
       { id: "heller",  name: "Dr. Samuel Heller",seasons: [5], group: "outsider" },
@@ -490,7 +496,7 @@
       { id: "patrick", name: "Patrick Logan",    seasons: [6], group: "antagonist" },
       { id: "eddie",   name: "Eddie Orlofsky",   seasons: [6], group: "antagonist" },
       { id: "sam",     name: "Sam Allen",        seasons: [6], group: "outsider" },
-      { id: "robin",   name: "Robin Gallagher",  seasons: [6], group: "love-interest" },
+      { id: "robin",   name: "Robin Gallagher",  seasons: [6], group: "romance" },
       { id: "irina",   name: "Irina Korsakov",   seasons: [6], group: "outsider" },
       { id: "roy",     name: "Roy Bender",       seasons: [6,7,8], group: "spouse" },
       { id: "mitzi",   name: "Mitzi Kinsky",     seasons: [6,7], group: "neighbor" },
@@ -502,8 +508,8 @@
 
       // --- Season 7 Characters ---
       { id: "beth",    name: "Beth Young",       seasons: [7], group: "spouse" },
-      { id: "keith",   name: "Keith Watson",     seasons: [7], group: "love-interest" },
-      { id: "chuck",   name: "Chuck Vance",      seasons: [7,8], group: "love-interest" },
+      { id: "keith",   name: "Keith Watson",     seasons: [7], group: "romance" },
+      { id: "chuck",   name: "Chuck Vance",      seasons: [7,8], group: "romance" },
       { id: "grace",   name: "Grace Sanchez",    seasons: [7], group: "child" },
       { id: "alejandro",name: "Alejandro Perez", seasons: [7,8], group: "antagonist" },
       { id: "maxine",  name: "Maxine Rosen",     seasons: [7], group: "employer" },
@@ -515,7 +521,7 @@
       // --- Season 8 Characters ---
       { id: "ben",     name: "Ben Faulkner",     seasons: [8], group: "spouse" },
       { id: "trip",    name: "Trip Weston",      seasons: [8], group: "spouse" },
-      { id: "jane",    name: "Jane Carlson",     seasons: [8], group: "love-interest" },
+      { id: "jane",    name: "Jane Carlson",     seasons: [8], group: "romance" },
       { id: "andre",   name: "Andre Zeller",     seasons: [8], group: "employer" },
       { id: "claudia", name: "Claudia Sanchez",  seasons: [8], group: "outsider" },
       { id: "marisa",  name: "Marisa Sanchez",   seasons: [8], group: "outsider" }
@@ -2640,15 +2646,27 @@
       const edgeTypes = params.get("edgeTypes");
 
       return {
-        selectedSeasons: seasons 
-          ? new Set(seasons.split(",").map(s => parseInt(s.trim())).filter(s => !isNaN(s) && allSeasons.includes(s)))
-          : new Set([1]),
-        selectedNodeTypes: nodeTypes
-          ? new Set(nodeTypes.split(",").map(t => t.trim()).filter(t => allNodeGroups.includes(t)))
-          : new Set(allNodeGroups),
-        selectedEdgeTypes: edgeTypes
-          ? new Set(edgeTypes.split(",").map(t => t.trim()).filter(t => allEdgeTypes.includes(t)))
-          : new Set(allEdgeTypes)
+        selectedSeasons: !seasons 
+          ? new Set([1])
+          : seasons === "all"
+          ? new Set(allSeasons)
+          : seasons === "none"
+          ? new Set()
+          : new Set(seasons.split("-").map(s => parseInt(s.trim())).filter(s => !isNaN(s) && allSeasons.includes(s))),
+        selectedNodeTypes: !nodeTypes
+          ? new Set(allNodeGroups)
+          : nodeTypes === "all"
+          ? new Set(allNodeGroups)
+          : nodeTypes === "none"
+          ? new Set()
+          : new Set(nodeTypes.split("-").map(t => t.trim()).filter(t => allNodeGroups.includes(t))),
+        selectedEdgeTypes: !edgeTypes
+          ? new Set(allEdgeTypes)
+          : edgeTypes === "all"
+          ? new Set(allEdgeTypes)
+          : edgeTypes === "none"
+          ? new Set()
+          : new Set(edgeTypes.split("-").map(t => t.trim()).filter(t => allEdgeTypes.includes(t)))
       };
     }
 
@@ -2656,18 +2674,30 @@
       const params = new URLSearchParams();
       
       const seasons = [...state.selectedSeasons].sort((a, b) => a - b);
-      if (seasons.length > 0 && seasons.length < allSeasons.length) {
-        params.set("seasons", seasons.join(","));
+      if (seasons.length === allSeasons.length) {
+        params.set("seasons", "all");
+      } else if (seasons.length === 0) {
+        params.set("seasons", "none");
+      } else if (seasons.length > 0) {
+        params.set("seasons", seasons.join("-"));
       }
       
       const nodeTypes = [...state.selectedNodeTypes].sort();
-      if (nodeTypes.length > 0 && nodeTypes.length < allNodeGroups.length) {
-        params.set("nodeTypes", nodeTypes.join(","));
+      if (nodeTypes.length === allNodeGroups.length) {
+        params.set("nodeTypes", "all");
+      } else if (nodeTypes.length === 0) {
+        params.set("nodeTypes", "none");
+      } else if (nodeTypes.length > 0) {
+        params.set("nodeTypes", nodeTypes.join("-"));
       }
       
       const edgeTypes = [...state.selectedEdgeTypes].sort();
-      if (edgeTypes.length > 0 && edgeTypes.length < allEdgeTypes.length) {
-        params.set("edgeTypes", edgeTypes.join(","));
+      if (edgeTypes.length === allEdgeTypes.length) {
+        params.set("edgeTypes", "all");
+      } else if (edgeTypes.length === 0) {
+        params.set("edgeTypes", "none");
+      } else if (edgeTypes.length > 0) {
+        params.set("edgeTypes", edgeTypes.join("-"));
       }
 
       const newURL = params.toString() 
@@ -2826,6 +2856,18 @@
       state.selectedNodeTypes = new Set();
       updateURL();
       renderNodeLegend();
+      updateGraph();
+    });
+
+    // Header click handler - reset to defaults
+    document.getElementById("header-title").addEventListener("click", () => {
+      state.selectedSeasons = new Set([1]);
+      state.selectedNodeTypes = new Set(allNodeGroups);
+      state.selectedEdgeTypes = new Set(allEdgeTypes);
+      window.history.replaceState({}, "", window.location.pathname);
+      renderSeasons();
+      renderNodeLegend();
+      renderEdgeLegend();
       updateGraph();
     });
 
