@@ -207,6 +207,22 @@ Thank you for helping build and refine this knowledge graph!
 Episode Summaries From Wikipedia are available in [data/README.md](data/README.md). These were used to automate the construction of the graph.
 This was done both with a mixture of direct LLM-generated inferences (relationships, characters), and scripts to assist in data ingestion (distilling raw HTML into structured data for inclusion in prompt context).
 
+## Extensions
+
+To adapt this knowledge graph approach to other television shows:
+
+1. **Wikipedia Page Structure**: Adapt the HTML parsing scripts in `data/` to match the target show's Wikipedia episode table structure (class names, table formats may differ).
+
+2. **Data Extraction**: Modify `extract_episodes.awk` and `extract_all.sh` to parse episode data from the show's Wikipedia pages. Update `extract_summaries.py` to extract season summaries based on the page's HTML structure.
+
+3. **Schema Customization**: Adjust character groups and relationship types in `index.html` to match the show's context (e.g., different character categories, show-specific relationship types).
+
+4. **Citation Format**: The citation format (`X.YY` for season.episode) is flexible—adapt episode numbering conventions as needed.
+
+5. **Character/Relationship Extraction**: Use the extracted structured data (CSV, markdown) as context for LLM-assisted character and relationship identification, similar to the original workflow.
+
+The core architecture (single-file HTML, D3.js visualization, filtering system) can be reused with minimal changes. It is relatively agnostic to the names of nodes and edges, though things like the number of seasons and relationship types may require some minor adaptation.
+
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details.
