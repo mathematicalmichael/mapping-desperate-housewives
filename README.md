@@ -1,4 +1,4 @@
-# Desperate Housewives Character Relationship Graph
+# Desperate Housewives Knowledge Graph: Mapping Relationships over Time
 
 An interactive network visualization (knowledge graph) of character relationships from the television series *Desperate Housewives*. This single-file HTML application displays characters as nodes and their relationships as edges, with filtering capabilities by season, character type, and relationship type.
 
