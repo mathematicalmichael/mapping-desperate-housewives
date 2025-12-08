@@ -29,6 +29,6 @@ citation-finder:
 .PHONY: README.md run summaries citations citation-finder
 README.md: run
 	@echo "# Desperate Housewives Episode Summaries" > README.md
+	@echo "\nSource: Wikipedia; Retrieved: " >> README.md
+	@date >> README.md && echo "\n" >> README.md
 	@./csv_table.sh -v season{1..8}.csv >> README.md
-	@echo "\n---\nSource: Wikipedia\n\nCompiled:" >> README.md
-	@date >> README.md
