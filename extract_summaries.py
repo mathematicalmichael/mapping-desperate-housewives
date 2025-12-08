@@ -2,6 +2,71 @@ import os
 import re
 from bs4 import BeautifulSoup
 
+def is_production_sentence(sentence):
+    keywords = [
+        "airing", "aired", "premiered", "concluded", "released", "DVD", "box set",
+        "rating", "viewer", "watched", "rank", "award", "nomination", "billing",
+        "starring", "cast member", "series regular", "guest star", "promoted",
+        "executive producer", "writer", "director", "schedule", "time slot",
+        "production", "critics", "review", "reception", "Emmy", "Golden Globe",
+        "region 1", "region 2", "region 4", "iTunes", "bonus feature", "deleted scene",
+        "audio commentary", "box set", "television season", "scripted show",
+        "advertiser", "demographic", "competition", "DVR",
+        "filming", "filmed", "script", "screenplay", "teleplay", "wrote", "written",
+        "showrunner", "broadcast", "network", "channel", "viewership", "audience",
+        "nielsen", "rated", "score", "grade", "review", "critic", "producing",
+        "casting", "costume", "hairstyling", "art direction", "edited", "editing",
+        "show runner", "viewed", "story editor", "editor", "directed", "crew",
+        "variety", "entertainment weekly", "hollywood reporter", "rotten tomatoes", "metacritic",
+        "tv guide", "usa today", "daily news", "newspaper", "magazine", "salon.com", "ign",
+        "digital spy", "associated press", "reuters", "new york times", "los angeles times"
+    ]
+    
+    s_lower = sentence.lower()
+    
+    # If it's a short sentence with just production keywords, drop it
+    for k in keywords:
+        if k.lower() in s_lower:
+            # Check if it also contains plot words (e.g. character names)? 
+            # No, "Teri Hatcher portrayed Susan Mayer" contains "portrayed". 
+            # "Starring" is a keyword.
+            # We want to keep "Teri Hatcher portrayed Susan Mayer, who is..."
+            # But remove "The season had fourteen roles receiving star billing."
+            
+            # Heuristic: If it contains "portrayed", "played", "role of", "character", "storyline", keep it even if it has keywords?
+            # "Part of Susan's storyline were Lainie Kazan..." -> keep.
+            # "The season garnered an average of 23.7 million viewers..." -> drop.
+            
+            plot_indicators = ["portrayed", "played", "role of", "character", "storyline", "story arc", "plot"]
+            
+            # Special case: Critics reviewing storylines. 
+            # "Variety's Brian Lowry gave the season premiere a positive review, opining that the Lynette storyline looked..."
+            # Contains "storyline" but is a review.
+            review_indicators = ["review", "critic", "variety", "entertainment weekly", "gave", "score", "grade", "ranking", "rated", "opined", "commented"]
+            
+            is_plot = any(pi in s_lower for pi in plot_indicators)
+            is_review = any(ri in s_lower for ri in review_indicators)
+
+            if is_plot and not is_review:
+                continue # Probably safe to keep
+                
+            return True # It's a production sentence
+            
+    return False
+
+def clean_text(text):
+    # Split into sentences (naive but effective enough for this structured text)
+    # Handle "Mrs.", "Dr.", etc.
+    text = re.sub(r'(?<!\w\.\w.)(?<![A-Z][a-z]\.)(?<=\.|\?)\s', '\n', text)
+    sentences = text.split('\n')
+    
+    cleaned_sentences = []
+    for s in sentences:
+        if not is_production_sentence(s):
+            cleaned_sentences.append(s)
+            
+    return " ".join(cleaned_sentences)
+
 def extract_season_text(data_dir):
     season_data = []
     
@@ -73,8 +138,11 @@ def extract_season_text(data_dir):
             
             # Join and clean
             combined_text = " ".join(full_text)
-            # Clean up citations [1] etc
-            combined_text = re.sub(r'\[\d+\]', '', combined_text)
+            # Clean up citations [1] etc - handle spaces like [ 16 ]
+            combined_text = re.sub(r'\[\s*\d+\s*\]', '', combined_text)
+            
+            # Filter production info
+            combined_text = clean_text(combined_text)
             
             # Add a newline for readability in the markdown table if needed, or just keep it as one block.
             # Markdown tables can't have newlines in cells unless using <br>.
