@@ -1,3 +1,4 @@
+# Desperate Housewives Episode Summaries
 Index    | Date         | Episode    | Season | Title                                         | Description
 -------- | ------------ | ---------- | ------ | --------------------------------------------- | --------------------------------------------------
 1        | 2004-10-03   | 1          | 1      | Pilot                                         | One day in the suburb of Wisteria Lane, residents are shaken up by the sudden suicide of Mary Alice Young. At her wake, her four close friends and the main characters, Susan Mayer, Lynette Scavo, Bree Van de Kamp and Gabrielle Solis, are introduced. All of them lead seemingly perfect lives, trying to keep their problems from each other. Susan and Edie Britt fight over the new neighborhood resident and plumber Mike Delfino. Lynette's children cause a ruckus in the Youngs' pool, putting her in an embarrassing position. Gabrielle is having an affair with her teenage gardener John Rowland, because she is neglected and treated condescendingly by her busy husband, Carlos. Bree's husband Rex collapses from an allergic reaction at a diner, shortly after asking her for a divorce. Susan accidentally burns Edie's house down, after going over to see if she was with Mike. While the ladies put away Mary Alice's belongings, they discover a mysterious blackmail note addressed to her, leaving them to wonder what she had done.
@@ -178,3 +179,9 @@ Index    | Date         | Episode    | Season | Title                           
 178      | 2012-05-06   | 21         | 8      | The People Will Hear                          | Bree's lawyer may help her out during her trial, but it may mean betraying a friend; Gabrielle's attitude shocks the ladies; Susan makes a big decision regarding her house and Julie's baby; Lynette tries to stop Tom's boss from sending him to India.
 179      | 2012-05-13   | 22         | 8      | Give Me the Blame                             | The ladies agree to take care of Mrs. McCluskey when they discover she wants to die with dignity; Susan waits for the right moment to tell her friends she is moving; Trip begs for Bree to come clean to him about the night Alejandro was killed; Tom realizes he loves Lynette after a heart to heart with Roy; Gabrielle and Carlos both want to confess to killing Alejandro; Renee may land Bree in trouble when she discovers that Ben has been arrested.Katherine returns to Wisteria Lane to offer Lynette a job, which could end her reconciliation with Tom; Susan is shocked when Julie goes into labor on the way to Ben and Renee's wedding; Bree tries to avoid Trip; Gabrielle and Carlos clash when they realize their roles in life have reversed; Mrs. McCluskey dies peacefully. Susan, Lynette, Gabrielle and Bree all move away from Wisteria Lane.
 180      | 2012-05-13   | 23         | 8      | Finishing the Hat                             | 
+
+---
+Source: Wikipedia
+
+Compiled:
+Sun Dec  7 22:20:21 MST 2025

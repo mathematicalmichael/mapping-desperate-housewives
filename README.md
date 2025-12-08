@@ -146,3 +146,14 @@ Relationships are defined in the `relationships` array. Each relationship object
 
 The graph will automatically update to show these additions when the appropriate seasons are selected.
 
+---
+
+## Data
+
+Episode Summaries From Wikipedia are available in [data/README.md](data/README.md). These were used to automate the construction of the graph.
+
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details.
+
