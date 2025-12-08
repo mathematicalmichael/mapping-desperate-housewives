@@ -43,16 +43,21 @@ for filename in files:
             
             # Print rows from this file
             for row in reader:
-                if len(row) >= 7:
-                    index = row[0]
-                    episode = row[1]  # Can be "23-24" for combined episodes
-                    season = row[2]
-                    title = row[3][:45] if len(row[3]) > 45 else row[3]
-                    date = row[6]  # ISO format date (YYYY-MM-DD)
-                    print(f"{index:<8} | {episode:<10} | {season:<6} | {title:<45} | {date:<12}")
-                    count += 1
-                    if limit and count >= limit:
-                        break
+                # Skip empty rows
+                if not row or (len(row) > 0 and not any(row)) or len(row) < 7:
+                    continue
+                # Skip rows where index is empty
+                if not row[0] or row[0].strip() == "":
+                    continue
+                index = row[0]
+                episode = row[1]  # Can be "23-24" for combined episodes
+                season = row[2]
+                title = row[3][:45] if len(row[3]) > 45 else row[3]
+                date = row[6] if len(row) > 6 and row[6] else ""  # ISO format date (YYYY-MM-DD)
+                print(f"{index:<8} | {episode:<10} | {season:<6} | {title:<45} | {date:<12}")
+                count += 1
+                if limit and count >= limit:
+                    break
     except FileNotFoundError:
         print(f"Error: File '{filename}' not found", file=sys.stderr)
         continue

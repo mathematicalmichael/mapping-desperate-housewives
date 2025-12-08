@@ -2,6 +2,7 @@ BEGIN {
   print "Index,Episode,Season,Title,Director,Writer,Date,Viewers,Description"
   ep_idx = 0
   desc_idx = 0
+  last_date = ""  # Track last date seen for rowspan handling
   # Season number passed from extract_all.sh (defaults to empty if not provided)
   if (season_num == "") {
     season_num = ""  # Will be extracted from HTML if not provided
@@ -74,6 +75,9 @@ function quote_csv_field(field) {
     sub(/id="ep/, "", ep_part)
     sub(/".*/, "", ep_part)
     ep_overall = ep_part
+  } else {
+    # Skip empty episode rows (no id="ep" attribute)
+    next
   }
   ep_number = ""  # Episode number within season (can be "23-24" for combined episodes)
   ep_season = ""
@@ -132,6 +136,7 @@ function quote_csv_field(field) {
           if (match(td_text, /[A-Za-z]+ [0-9]+, [0-9]{4}/)) {
             date_raw = substr(td_text, RSTART, RLENGTH)
             date = convert_date(date_raw)
+            last_date = date  # Update last date seen
           }
         } else if (td_index == 5 && td_text ~ /^[0-9]+\.[0-9]+/) {
           if (match(td_text, /^[0-9]+\.[0-9]+/)) {
@@ -147,13 +152,20 @@ function quote_csv_field(field) {
       break
     }
   }
-  ep_idx++
-  # Quote fields that may contain commas
-  ep_number_quoted = quote_csv_field(ep_number)
-  title_quoted = quote_csv_field(title)
-  director_quoted = quote_csv_field(director)
-  writer_quoted = quote_csv_field(writer)
-  ep_data[ep_idx] = ep_overall "," ep_number_quoted "," ep_season "," title_quoted "," director_quoted "," writer_quoted "," date "," viewers
+  # If no date found, use last date (for rowspan cases where date spans multiple rows)
+  if (date == "" && last_date != "") {
+    date = last_date
+  }
+  # Only add episode if we have at least a title (skip completely empty rows)
+  if (title != "" || ep_overall != "") {
+    ep_idx++
+    # Quote fields that may contain commas
+    ep_number_quoted = quote_csv_field(ep_number)
+    title_quoted = quote_csv_field(title)
+    director_quoted = quote_csv_field(director)
+    writer_quoted = quote_csv_field(writer)
+    ep_data[ep_idx] = ep_overall "," ep_number_quoted "," ep_season "," title_quoted "," director_quoted "," writer_quoted "," date "," viewers
+  }
 }
 /^<DESC>/ {
   getline l1
