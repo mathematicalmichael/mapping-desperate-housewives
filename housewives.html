@@ -405,12 +405,32 @@
       { id: "karl",    name: "Karl Mayer",       seasons: [1,2,3,4,5,6,8], group: "spouse" },
       { id: "george",  name: "George Williams",  seasons: [1,2], group: "antagonist" },
       { id: "justin",  name: "Justin",           seasons: [1,2], group: "neighbor" },
-      { id: "xiaomei", name: "Xiao-Mei",         seasons: [2,3], group: "staff" },
+      { id: "xiaomei", name: "Xiao-Mei",         seasons: [2,3], group: "outsider" },
       { id: "deirdre", name: "Deirdre Taylor",   seasons: [1], group: "outsider" },
       { id: "noah",    name: "Noah Taylor",      seasons: [1,2], group: "outsider" },
       { id: "juanita", name: "Mama Juanita Solis", seasons: [1], group: "family" },
       { id: "sophie",  name: "Sophie Bremmer",   seasons: [1,2], group: "housewife" },
       { id: "morty",   name: "Morty Flickman",   seasons: [1,2], group: "spouse" },
+      
+      // --- Season 1 Supporting Characters ---
+      { id: "goldfine", name: "Dr. Albert Goldfine", seasons: [1,2], group: "outsider" },
+      { id: "helen", name: "Helen Rowland", seasons: [1], group: "outsider" },
+      { id: "maisy", name: "Maisy Gibbons", seasons: [1], group: "neighbor" },
+      { id: "brandi", name: "Brandi", seasons: [1], group: "love-interest" },
+      { id: "shaw", name: "Mr. Shaw", seasons: [1], group: "outsider" },
+      { id: "rodney", name: "Rodney Scavo", seasons: [1], group: "family" },
+      
+      // --- Season 2 Supporting Characters ---
+      { id: "phyllis", name: "Phyllis Van de Kamp", seasons: [2], group: "family" },
+      { id: "davidbradley", name: "David Bradley", seasons: [2], group: "outsider" },
+      { id: "sistermary", name: "Sister Mary Bernard", seasons: [2], group: "outsider" },
+      { id: "crowley", name: "Father Crowley", seasons: [2], group: "outsider" },
+      { id: "nina", name: "Nina Fletcher", seasons: [2], group: "employer" },
+      { id: "ron", name: "Dr. Ron McCready", seasons: [2], group: "love-interest" },
+      { id: "petermcmillan", name: "Peter McMillan", seasons: [2], group: "love-interest" },
+      { id: "addison", name: "Addison Prudy", seasons: [2], group: "family" },
+      { id: "edboss", name: "Ed", seasons: [2], group: "employer" },
+      { id: "libby", name: "Libby", seasons: [2], group: "outsider" },
 
       // --- Season 3 Characters ---
       { id: "ian",     name: "Ian Hainsworth",   seasons: [3], group: "love-interest" },
@@ -420,7 +440,7 @@
       { id: "gloria",  name: "Gloria Hodge",     seasons: [3], group: "antagonist" },
       { id: "alma",    name: "Alma Hodge",       seasons: [3], group: "antagonist" },
       { id: "victor",  name: "Victor Lang",      seasons: [3,4], group: "spouse" },
-      { id: "rick",    name: "Rick Coletti",     seasons: [3], group: "staff" },
+      { id: "rick",    name: "Rick Coletti",     seasons: [3], group: "outsider" },
       { id: "art",     name: "Art Shepherd",     seasons: [3], group: "neighbor" },
       { id: "carolyn", name: "Carolyn Bigsby",   seasons: [3], group: "antagonist" },
       { id: "harvey",  name: "Harvey Bigsby",    seasons: [3], group: "neighbor" },
@@ -641,6 +661,14 @@
         seasons: [1],
         description: "Suspicion over the blackmail note and Mary Alice's past."
       },
+      {
+        id: "paul-shaw-employment",
+        source: "paul",
+        target: "shaw",
+        type: "employment",
+        seasons: [1],
+        description: "Paul hires Mr. Shaw to investigate who sent the blackmail note to Mary Alice."
+      },
 
       // --- Lynette’s family (S1+) ---
       {
@@ -700,14 +728,38 @@
         description: "Father-son relationship."
       },
 
-      // --- Bree’s family + key relationship arcs ---
+      // --- Bree's family + key relationship arcs ---
       {
         id: "bree-rex-marriage",
         source: "bree",
         target: "rex",
         type: "family",
         seasons: [1,2],
-        description: "Married in S1; troubled marriage with infidelity and Rex’s health issues."
+        description: "Married in S1; troubled marriage with infidelity and Rex's health issues."
+      },
+      {
+        id: "bree-rex-conflict",
+        source: "bree",
+        target: "rex",
+        type: "antagonistic",
+        seasons: [1],
+        description: "Troubled marriage with divorce proceedings; Rex blames Bree, Bree wants revenge for his infidelity."
+      },
+      {
+        id: "bree-goldfine-employment",
+        source: "bree",
+        target: "goldfine",
+        type: "employment",
+        seasons: [1,2],
+        description: "Marriage counselor for the Van de Kamps; Bree and Rex attend sessions to work on their troubled marriage; continues counseling Bree after Rex's death."
+      },
+      {
+        id: "rex-goldfine-employment",
+        source: "rex",
+        target: "goldfine",
+        type: "employment",
+        seasons: [1],
+        description: "Marriage counselor; attends sessions with Bree to work on their troubled marriage."
       },
       {
         id: "bree-andrew-family",
@@ -908,6 +960,30 @@
         seasons: [2],
         description: "Bree tries to befriend Betty, but Betty remains secretive."
       },
+      {
+        id: "betty-bree-antagonistic",
+        source: "betty",
+        target: "bree",
+        type: "antagonistic",
+        seasons: [2],
+        description: "Bree sees Caleb in Betty's window and recognizes him as Gabrielle's intruder; Betty threatens to report Bree if she tells anyone; Bree demands Betty do something about Caleb."
+      },
+      {
+        id: "betty-susan-neighbor",
+        source: "betty",
+        target: "susan",
+        type: "neighbor",
+        seasons: [2],
+        description: "Susan confronts Betty about strange clanging noises; Betty remains secretive."
+      },
+      {
+        id: "betty-gabrielle-antagonistic",
+        source: "betty",
+        target: "gabrielle",
+        type: "antagonistic",
+        seasons: [2],
+        description: "Caleb breaks into Gabrielle's house; Gabrielle identifies him as the intruder; Betty warns Caleb to stay quiet."
+      },
 
       // --- Karl Mayer arcs ---
       {
@@ -916,7 +992,31 @@
         target: "karl",
         type: "family",
         seasons: [1,2,3,4,5,6,7,8],
-        description: "Ex-husband; share custody of Julie. Frequent friction."
+        description: "Ex-husband; share custody of Julie. Frequent friction. Remarry in S2 (sham marriage for health insurance)."
+      },
+      {
+        id: "susan-karl-conflict",
+        source: "susan",
+        target: "karl",
+        type: "antagonistic",
+        seasons: [1],
+        description: "Divorce conflict; Karl's affair with Brandi ended their marriage."
+      },
+      {
+        id: "karl-brandi-romantic",
+        source: "karl",
+        target: "brandi",
+        type: "romantic",
+        seasons: [1],
+        description: "Karl's lover who was involved in ending his marriage to Susan; apologizes to Susan."
+      },
+      {
+        id: "susan-brandi-antagonistic",
+        source: "susan",
+        target: "brandi",
+        type: "antagonistic",
+        seasons: [1],
+        description: "Brandi was Karl's lover who helped end Susan's marriage; she apologizes to Susan."
       },
       {
         id: "edie-karl-romantic",
@@ -987,6 +1087,160 @@
         type: "romantic",
         seasons: [2],
         description: "Affair while she is carrying their child."
+      },
+      
+      // --- Season 2 Additional Relationships ---
+      {
+        id: "bree-phyllis-family",
+        source: "bree",
+        target: "phyllis",
+        type: "family",
+        seasons: [2],
+        description: "Rex's mother; visits after Rex's death."
+      },
+      {
+        id: "bree-phyllis-antagonistic",
+        source: "bree",
+        target: "phyllis",
+        type: "antagonistic",
+        seasons: [2],
+        description: "Rex's mother who blames Bree for making Rex miserable; implies to insurance company that Bree had motive to kill Rex."
+      },
+      {
+        id: "gabrielle-davidbradley-employment",
+        source: "gabrielle",
+        target: "davidbradley",
+        type: "employment",
+        seasons: [2],
+        description: "Sleazy lawyer Gabrielle hires to get Carlos out of jail; threatens to pursue Gabrielle if Carlos doesn't hire him; later claims to be in love with Gabrielle."
+      },
+      {
+        id: "carlos-davidbradley-employment",
+        source: "carlos",
+        target: "davidbradley",
+        type: "employment",
+        seasons: [2],
+        description: "Carlos's lawyer who helps him get early parole; Carlos only agrees to hire him after Bradley threatens to pursue Gabrielle."
+      },
+      {
+        id: "carlos-sistermary-romantic",
+        source: "carlos",
+        target: "sistermary",
+        type: "romantic",
+        seasons: [2],
+        description: "Nun who helps Carlos get early parole; poses threat to Gabrielle's marriage; advises annulment; Gabrielle reveals their affair to Father Crowley."
+      },
+      {
+        id: "carlos-sistermary-employment",
+        source: "carlos",
+        target: "sistermary",
+        type: "employment",
+        seasons: [2],
+        description: "Sister Mary helps Carlos get early parole through her connections."
+      },
+      {
+        id: "gabrielle-sistermary-antagonistic",
+        source: "gabrielle",
+        target: "sistermary",
+        type: "antagonistic",
+        seasons: [2],
+        description: "Threat to Gabrielle's marriage; Gabrielle thwarts Carlos's charity work with her and later tells Father Crowley about their affair."
+      },
+      {
+        id: "gabrielle-crowley-employment",
+        source: "gabrielle",
+        target: "crowley",
+        type: "employment",
+        seasons: [2],
+        description: "Priest at local Catholic church; Gabrielle tells him about Sister Mary and Carlos's affair, leading to Sister Mary's transfer to Alaska."
+      },
+      {
+        id: "carlos-crowley-employment",
+        source: "carlos",
+        target: "crowley",
+        type: "employment",
+        seasons: [2],
+        description: "Priest at local Catholic church; involved in Carlos's parole and annulment discussions."
+      },
+      {
+        id: "lynette-nina-employment",
+        source: "lynette",
+        target: "nina",
+        type: "employment",
+        seasons: [2],
+        description: "Lynette's boss at advertising agency; Lynette takes her drinking to make work easier, but Nina becomes dependent; Nina is fired and warns Lynette about long hours."
+      },
+      {
+        id: "lynette-edboss-employment",
+        source: "lynette",
+        target: "edboss",
+        type: "employment",
+        seasons: [2],
+        description: "Lynette's boss after Nina is fired; Lynette helps with his marital woes; Ed blames Tom for dirty messages when his wife finds out."
+      },
+      {
+        id: "susan-ron-romantic",
+        source: "susan",
+        target: "ron",
+        type: "romantic",
+        seasons: [2],
+        description: "Doctor Susan dates; she fakes symptoms to see him; he breaks up with her after discovering her sham marriage to Karl and that she's in love with Mike."
+      },
+      {
+        id: "susan-addison-family",
+        source: "susan",
+        target: "addison",
+        type: "family",
+        seasons: [2],
+        description: "Susan's biological father; she introduces herself at hardware store; he's reluctant to build relationship; his wife thinks Susan is his mistress."
+      },
+      {
+        id: "bree-petermcmillan-employment",
+        source: "bree",
+        target: "petermcmillan",
+        type: "employment",
+        seasons: [2],
+        description: "Bree's AA sponsor who helps her realize she has a drinking problem."
+      },
+      {
+        id: "bree-petermcmillan-romantic",
+        source: "bree",
+        target: "petermcmillan",
+        type: "romantic",
+        seasons: [2],
+        description: "Bree takes interest in Peter as a recovering sex addict; Andrew seduces him to hurt Bree."
+      },
+      {
+        id: "gabrielle-libby-employment",
+        source: "gabrielle",
+        target: "libby",
+        type: "employment",
+        seasons: [2],
+        description: "Attractive mother Gabrielle and Carlos find to adopt from; she hasn't told the father; they flee hospital with baby Lily; Libby later takes Lily back."
+      },
+      {
+        id: "carlos-libby-employment",
+        source: "carlos",
+        target: "libby",
+        type: "employment",
+        seasons: [2],
+        description: "Adoption arrangement; Carlos and Gabrielle obtain temporary then full custody of baby Lily, but Libby changes her mind and takes her back."
+      },
+      {
+        id: "gabrielle-libby-antagonistic",
+        source: "gabrielle",
+        target: "libby",
+        type: "antagonistic",
+        seasons: [2],
+        description: "Libby changes her mind about adoption and takes baby Lily back after Gabrielle and Carlos have already fallen in love with her; Gabrielle tearfully pleads for Libby to reconsider."
+      },
+      {
+        id: "carlos-libby-antagonistic",
+        source: "carlos",
+        target: "libby",
+        type: "antagonistic",
+        seasons: [2],
+        description: "Libby takes back baby Lily after Carlos and Gabrielle have obtained full custody and bonded with her."
       },
 
       // --- Mystery S1 (Deirdre/Noah) & Paul/Martha ---
@@ -1106,6 +1360,48 @@
         seasons: [1,2],
         description: "Boyfriend and later husband."
       },
+      
+      // --- Season 1 Additional Relationships ---
+      {
+        id: "helen-johnrowland-family",
+        source: "helen",
+        target: "johnrowland",
+        type: "family",
+        seasons: [1],
+        description: "John's mother; discovers he's seeing a housewife (initially thinks it's Susan); asks Gabrielle to convince John to go to college."
+      },
+      {
+        id: "gabrielle-helen-antagonistic",
+        source: "gabrielle",
+        target: "helen",
+        type: "antagonistic",
+        seasons: [1],
+        description: "John's parents confront Gabrielle about the affair and ask her to convince John to go to college."
+      },
+      {
+        id: "lynette-maisy-antagonistic",
+        source: "lynette",
+        target: "maisy",
+        type: "antagonistic",
+        seasons: [1],
+        description: "Lynette clashes with Maisy over a 'politically correct' school play at Barcliff Academy."
+      },
+      {
+        id: "tom-rodney-family",
+        source: "tom",
+        target: "rodney",
+        type: "family",
+        seasons: [1],
+        description: "Tom's father who visits; Lynette learns he's been cheating on his wife and that Tom knew about it."
+      },
+      {
+        id: "lynette-rodney-family",
+        source: "lynette",
+        target: "rodney",
+        type: "family",
+        seasons: [1],
+        description: "Lynette's father-in-law; she discovers he's been cheating and that Tom knew about it."
+      },
 
       // --- Season 3 Relationships ---
       {
@@ -1147,6 +1443,14 @@
         type: "romantic",
         seasons: [3],
         description: "Affair that resulted in Danielle's pregnancy."
+      },
+      {
+        id: "tom-nora-romantic",
+        source: "tom",
+        target: "nora",
+        type: "romantic",
+        seasons: [2,3],
+        description: "Tom's one-night stand from 11 years ago; revealed in S2 finale; she had a child and contacts Tom; sets up S3 storyline."
       },
       {
         id: "tom-nora-family",
