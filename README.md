@@ -43,8 +43,8 @@ The graph benefits greatly from community contributions. Here are ways you can h
 - **Refine Relationships**: Found relationships that are missing, incorrectly typed, or need better descriptions? Update them!
 - **Improve Citations**: Review and refine automated citations—remove false positives, add missing episodes, or verify season-level references
 - **Enhance Descriptions**: Add or improve relationship descriptions to make the graph more informative
-- **Fix Season Data**: Correct character appearances or relationship timelines
-- **Report Issues**: Found inconsistencies or errors? Open an issue or submit a fix!
+- **Fix Season Data**: Correct character appearances or relationship timelines (this likely requires the most attention)
+- **Report Issues**: Found inconsistencies or errors? Open an issue or submit a fix! This was a vibe-coded weekend project meant to serve as an initial baseline; there are bound to be mistakes (see [notes/](notes/prioritized_suggestions.md) for some context of known issues).
 
 Every contribution, no matter how small, helps make this knowledge graph more accurate and comprehensive. The graph is a living document that improves with each contribution.
 
