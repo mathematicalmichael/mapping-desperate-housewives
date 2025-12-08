@@ -252,23 +252,36 @@
     }
 
     .edge-type-item {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.35rem 0;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 16px;
+      border: 1px solid #8b5a8e;
+      background: linear-gradient(180deg, #4a2c49 0%, #3a1f3a 100%);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
       cursor: pointer;
-      font-size: 0.85rem;
-      color: #e8d4d8;
       user-select: none;
       transition: all 0.2s;
+      color: #f5d6e8;
+      margin-bottom: 0.25rem;
     }
     .edge-type-item:hover {
-      color: #ffd4e5;
-      transform: translateX(2px);
+      background: linear-gradient(180deg, #5a3c59 0%, #4a2f4a 100%);
+      border-color: #a876ac;
+      box-shadow: 0 3px 6px rgba(139, 90, 142, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      transform: translateY(-1px);
     }
     .edge-type-item.inactive {
-      opacity: 0.4;
+      opacity: 0.5;
+      background: linear-gradient(180deg, #2d1b2e 0%, #1f1226 100%);
+      border-color: #5a3858;
       color: #8b7a89;
+      box-shadow: none;
+    }
+    .edge-type-item.inactive .edge-swatch {
+      opacity: 0.5;
     }
 
     #graph-container {
@@ -423,6 +436,10 @@
       <div class="control-section">
         <h2>Edge Types</h2>
         <div id="edge-legend"></div>
+        <div class="btn-row">
+          <button id="btn-edges-all">◼ All</button>
+          <button id="btn-edges-none">○ None</button>
+        </div>
       </div>
 
       <div>
@@ -3678,6 +3695,10 @@
     // Render interactive Edge Legend
     function renderEdgeLegend() {
       const container = d3.select("#edge-legend");
+      container.style("display", "flex")
+        .style("flex-wrap", "wrap")
+        .style("gap", "0.4rem")
+        .style("margin-top", "0.4rem");
       container.html("");
 
       const meta = [
@@ -3706,14 +3727,30 @@
 
       // Swatch for line style
       items.append("div")
-        .style("width", "25px")
+        .attr("class", "edge-swatch")
+        .style("width", "20px")
         .style("height", "0")
-        .style("border-top", d => d.style);
+        .style("border-top", d => d.style)
+        .style("flex-shrink", "0");
 
       items.append("span").text(d => d.label);
     }
 
     renderEdgeLegend();
+
+    document.getElementById("btn-edges-all").addEventListener("click", () => {
+      state.selectedEdgeTypes = new Set(allEdgeTypes);
+      updateURL();
+      renderEdgeLegend();
+      updateGraph();
+    });
+
+    document.getElementById("btn-edges-none").addEventListener("click", () => {
+      state.selectedEdgeTypes = new Set();
+      updateURL();
+      renderEdgeLegend();
+      updateGraph();
+    });
 
     // ------------------------------
     // 4. D3 GRAPH SETUP
