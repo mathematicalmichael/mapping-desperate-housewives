@@ -18,25 +18,17 @@ import corpus
 import graphdb
 
 REVIEW_DIR = Path(__file__).resolve().parent / "review"
+# The graph as it was when the reviews were made. Reviews are checked against
+# it, and the merge starts from it, so both keep working after graph.json has
+# been rewritten from the reviews.
+BASE_PATH = REVIEW_DIR / "base.json"
 
 VERDICTS = {
     "confirmed",   # holds in this season; evidence required
     "absent",      # checked, does not hold in this season; note required
     "unverified",  # plausible, but the sources do not settle it; note required
 }
-GROUPS = {"housewife", "neighbor", "spouse", "child", "romance", "antagonist",
-          "family", "employer", "outsider", "narrator"}
-TYPES = {"neighbor", "family", "romantic", "antagonistic", "employment"}
-# kind refines type. For the kinds marked "source ->" the direction matters:
-# source is the parent / employer / killer of target.
-KINDS = {
-    "spouse": "family", "ex-spouse": "family", "parent": "family", "sibling": "family",
-    "in-law": "family", "other-family": "family",
-    "dating": "romantic", "affair": "romantic",
-    "friend": "neighbor", "neighbor": "neighbor",
-    "rival": "antagonistic", "enemy": "antagonistic", "killer": "antagonistic",
-    "employer": "employment", "coworker": "employment", "professional": "employment",
-}
+GROUPS, TYPES, KINDS = graphdb.GROUPS, graphdb.TYPES, graphdb.KINDS
 # *_FIELDS may be proposed by a review; *_REQUIRED must all be given for a new record.
 CHARACTER_FIELDS = ("name", "group", "aliases")
 CHARACTER_REQUIRED = ("name", "group")
@@ -49,6 +41,10 @@ def review_path(season):
     return REVIEW_DIR / f"season_{season}.json"
 
 
+def base_graph():
+    return graphdb.load(BASE_PATH if BASE_PATH.exists() else graphdb.GRAPH_PATH)
+
+
 def current_fields(record, fields):
     return {k: record[k] for k in (*fields, "seasons") if k in record}
 
@@ -57,7 +53,7 @@ def cmd_init(season):
     path = review_path(season)
     if path.exists():
         sys.exit(f"{path} already exists; delete it first if you really mean to start over")
-    graph = graphdb.load()
+    graph = base_graph()
 
     def entries(records, fields):
         return [{"id": r["id"], "current": current_fields(r, fields),
@@ -221,13 +217,18 @@ def check_file(path, graph):
     return review, problems
 
 
-def summary(review):
+def summary(review, graph):
+    """Count verdicts on what the graph lists for the season, and what was added:
+    `placed` is a record of the graph put in this season, `new` one it lacks."""
     counts = {}
     for kind in ("characters", "relationships"):
+        seasons = {r["id"]: r["seasons"] for r in graph[kind]}
         for entry in review.get(kind, []):
             key = entry.get("verdict") or "todo"
-            if "current" not in entry:
+            if entry.get("id") not in seasons:
                 key = "new"
+            elif review.get("season") not in seasons[entry["id"]]:
+                key = "placed"
             counts[key] = counts.get(key, 0) + 1
     return ", ".join(f"{n} {k}" for k, n in sorted(counts.items()))
 
@@ -239,7 +240,7 @@ def paths_for(args):
 
 
 def cmd_check(args):
-    graph = graphdb.load()
+    graph = base_graph()
     failed = False
     for path in paths_for(args):
         if not path.exists():
@@ -249,15 +250,16 @@ def cmd_check(args):
         review, problems = check_file(path, graph)
         for problem in problems:
             print(f"{path.name}: {problem}")
-        print(f"{path.name}: {len(problems)} problems" + (f" ({summary(review)})" if review else ""))
+        print(f"{path.name}: {len(problems)} problems" + (f" ({summary(review, graph)})" if review else ""))
         failed = failed or bool(problems)
     sys.exit(1 if failed else 0)
 
 
 def cmd_status(args):
+    graph = base_graph()
     for path in paths_for(args):
         review = json.loads(path.read_text(encoding="utf-8"))
-        print(f"{path.name}: {summary(review)}")
+        print(f"{path.name}: {summary(review, graph)}")
 
 
 if __name__ == "__main__":
