@@ -1,0 +1,5207 @@
+{
+  "season": 5,
+  "characters": [
+    {
+      "id": "susan",
+      "current": {
+        "name": "Susan Mayer",
+        "group": "housewife",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "aliases": [
+          "Susan Delfino"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Susan and her new lover, Jackson Braddock, have just finished having sex.",
+          "claim": "Susan appears from the premiere on, five years later, divorced from Mike and secretly seeing Jackson."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "lynette",
+      "current": {
+        "name": "Lynette Scavo",
+        "group": "housewife",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Later, Lynette arrives at the Scavo Pizzeria to find it full of young high-school students who are drunk, partying and gambling.",
+          "claim": "Lynette appears from the premiere on, now the mother of teenage twins who have turned the family pizzeria into a casino."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "bree",
+      "current": {
+        "name": "Bree Van de Kamp",
+        "group": "housewife",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "aliases": [
+          "Bree Hodge",
+          "Mrs. Van de Kamp"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Meanwhile, Bree is at a photoshoot for the cover of her new cookbook, \"Mrs. Van De Kamp's Old Fashioned Cooking.\"",
+          "claim": "Bree appears from the premiere on, now a successful caterer about to publish a cookbook under her first married name."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "gabrielle",
+      "current": {
+        "name": "Gabrielle Solis",
+        "group": "housewife",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "aliases": [
+          "Gaby",
+          "Gabby"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Gabrielle is now the mother of two young daughters, Juanita and Celia.",
+          "claim": "Gabrielle appears from the premiere on, a frumpy mother of two after the five-year jump."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "edie",
+      "current": {
+        "name": "Edie Britt",
+        "group": "neighbor",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "group": "housewife",
+        "aliases": [
+          "Edie Williams",
+          "Mrs. Williams"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Moments later, Susan, Lynette, Bree and Gabrielle all gather to reunite with Edie. Edie is washing her car.",
+          "claim": "Edie returns to Wisteria Lane in the premiere after five years away, now married to Dave Williams."
+        },
+        {
+          "episode": "S05E19",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "However, two seconds later, Edie’s hand drops down off her leg and she stops breathing.",
+          "claim": "Edie dies in S05E19 after crashing into a utility pole and being electrocuted; she narrates that episode."
+        }
+      ],
+      "note": "Group: the season 5 sources treat Edie as one of the housewives, not as a mere neighbour: S05E19 [fandom] Production says the episode 'marks the death of one of the main housewives and thus longtime series regular, Edie Britt', and she narrates it in Mary Alice's place. Her last on-screen appearance is as Dave's hallucination in S05E23."
+    },
+    {
+      "id": "maryalice",
+      "current": {
+        "name": "Mary Alice Young",
+        "group": "narrator",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "Mary Alice notes that while Susan was giving birth, Lila Dash was giving birth to her daughter in the next delivery suite.",
+          "claim": "Mary Alice narrates the season as a voice (every episode but S05E19, which Edie narrates)."
+        },
+        {
+          "episode": "S05E13",
+          "source": "fandom",
+          "section": "Trivia",
+          "quote": "Mary Alice Young is seen in this episode for the first and only time in the fifth season.",
+          "claim": "Her one on-screen appearance of the season is in the S05E13 flashbacks to her first meeting with Eli Scruggs and to the day of her suicide."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "mike",
+      "current": {
+        "name": "Mike Delfino",
+        "group": "romance",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "That weekend, Mike suddenly appears outside the house in perfect condition.",
+          "claim": "Mike appears from the premiere on: he survived the crash, is divorced from Susan and collects MJ for the weekend."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "carlos",
+      "current": {
+        "name": "Carlos Solis",
+        "group": "spouse",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Gabrielle later argues with Carlos about Juanita's weight; Carlos feels the children will grow out of it, and that Gabrielle is making Juanita self-conscious.",
+          "claim": "Carlos appears from the premiere on, still blind and working as a masseur; his sight returns in S05E10."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "tom",
+      "current": {
+        "name": "Tom Scavo",
+        "group": "spouse",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "aliases": [
+          "Thomas Scavo"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Meanwhile, Tom, in a midlife crisis, has become obsessed with a newly-bought Mustang.",
+          "claim": "Tom appears from the premiere on, in a midlife crisis."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "andrew",
+      "current": {
+        "name": "Andrew Van de Kamp",
+        "group": "child",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Andrew, who is now Bree's assistant, makes his way to the dressing room.",
+          "claim": "Andrew appears from the premiere on, working as his mother's assistant."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "danielle",
+      "current": {
+        "name": "Danielle Van de Kamp",
+        "group": "child",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "aliases": [
+          "Danielle Katz"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S05E03",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Danielle returns to Wisteria Lane for a visit with her husband, Leo, and son, Benjamin.",
+          "claim": "Danielle, now married to Leo Katz, visits in S05E03 (and is seen in a flashback in S05E01 taking Benjamin from Bree)."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "preston",
+      "current": {
+        "name": "Preston Scavo",
+        "group": "child",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Lynette spots Preston at the top table and he jumps at the sight of his mother.",
+          "claim": "Preston appears, now a teenager, running a casino night in the pizzeria."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "porter",
+      "current": {
+        "name": "Porter Scavo",
+        "group": "child",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Porter informs her that they have the Homecoming party, Lynette ignores him, and orders the twins to tidy up the restaurant.",
+          "claim": "Porter appears, now a teenager; his affair with Anne Schilling and arrest for arson drive much of the Scavo storyline."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "parker",
+      "current": {
+        "name": "Parker Scavo",
+        "group": "child",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S05E02",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Lynette finds it difficult to strike a conversation with Porter, so Parker introduce her a social website named \"Silverfizz\" which allows online chatting.",
+          "claim": "Parker first appears in S05E02 (he is credited but absent in S05E01)."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "penny",
+      "current": {
+        "name": "Penny Scavo",
+        "group": "child",
+        "seasons": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S05E05",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "She calls for Penny, who’s sitting in Tom’s convertible.",
+          "claim": "Penny appears on screen; her first appearance of the season is S05E03 per that episode's cast list, and this is her first scene described in a plot section."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "karen",
+      "current": {
+        "name": "Karen McCluskey",
+        "group": "neighbor",
+        "seasons": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "aliases": [
+          "Mrs. McCluskey",
+          "McCluskey"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Karen McCluskey is dusting her home.",
+          "claim": "Karen appears from the premiere on; she spends the season investigating Dave."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "karl",
+      "current": {
+        "name": "Karl Mayer",
+        "group": "spouse",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S05E02",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "When she returns home, she found out that Karl, her first ex-husband, drops by and he too had met Jackson.",
+          "claim": "Karl appears in S05E02 and returns in S05E18 and S05E21 to S05E24 as the father of Evan and as Bree's divorce lawyer."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "orson",
+      "current": {
+        "name": "Orson Hodge",
+        "group": "spouse",
+        "seasons": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S05E02",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Orson wonders why Bree did not name her cookbook as Mrs. Hodge, to which Bree replies Mrs. Van de Kamp is what she is known for.",
+          "claim": "Orson appears throughout the season, home after serving a prison sentence for running Mike over."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "stella",
+      "current": {
+        "name": "Stella Wingfield",
+        "group": "family",
+        "seasons": [
+          3,
+          4,
+          5,
+          7
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S05E12",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "When Lynette heads over to the retirement home, Stella's already sent Porter elsewhere; she's not happy that Lynette dumped her in the retirement home several years before.",
+          "claim": "Stella appears in S05E11 and S05E12, hiding the fugitive Porter at her retirement home."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "katherine",
+      "current": {
+        "name": "Katherine Mayfair",
+        "group": "housewife",
+        "seasons": [
+          4,
+          5,
+          6,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Katherine arrives at the studio and asks Bree for the key to the money box to pay the waiters.",
+          "claim": "Katherine appears from the premiere on as Bree's catering partner; later in the season she dates Mike."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "benjamin",
+      "current": {
+        "name": "Benjamin Tyson",
+        "group": "child",
+        "seasons": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "aliases": [
+          "Benjamin Katz"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S05E03",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "While at the park, she convinces Benjamin to eat meat by showing him pictures of Danielle when she was young and telling him that eating meat will make him strong.",
+          "claim": "Benjamin appears in S05E03 on a visit with Danielle and Leo."
+        }
+      ],
+      "note": "The season 5 sources call him Benjamin Katz (cast list of S05E03), after Danielle's husband Leo Katz; the graph's name 'Benjamin Tyson' is not used in any season 5 episode file."
+    },
+    {
+      "id": "bob",
+      "current": {
+        "name": "Bob Hunter",
+        "group": "neighbor",
+        "seasons": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S05E10",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "She and Tom hire Bob to represent Porter, who is asked by the lawyer where he was during the fire.",
+          "claim": "Bob appears, acting as Porter's defence lawyer in S05E10 and S05E11."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "lee",
+      "current": {
+        "name": "Lee McDermott",
+        "group": "neighbor",
+        "seasons": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S05E11",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "After Susan overhears Bob and Lee arguing that Bob doesn't have time to go clubbing with Lee, Susan offers to go with Lee.",
+          "claim": "Lee appears; in S05E11 he goes clubbing with Susan, and in S05E14 he tells Tom that Dave implicated Porter."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "dave",
+      "current": {
+        "name": "Dave Williams",
+        "group": "antagonist",
+        "seasons": [
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "aliases": [
+          "David Dash",
+          "Mr. Williams"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Inside, Edie introduces her new husband, Dave Williams.",
+          "claim": "Dave arrives on the lane in the premiere as Edie's new husband."
+        },
+        {
+          "episode": "S05E24",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "The detective that arrested them enters the room with files and the news that Dave changed his name from \"Dash\" to \"Williams\".",
+          "claim": "He is really David Dash, widower of Lila Dash, who came to the lane for revenge; the season ends with him in a mental hospital."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "jackson",
+      "current": {
+        "name": "Jackson Braddock",
+        "group": "romance",
+        "seasons": [
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Susan is in a secret relationship with her house painter, Jackson Braddock, but it is purely sexual: she doesn't let him spend the night, as she says she isn't ready for a relationship.",
+          "claim": "Jackson appears from the premiere on as Susan's lover."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "mj",
+      "current": {
+        "name": "MJ Delfino",
+        "group": "child",
+        "seasons": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "aliases": [
+          "M.J.",
+          "Maynard",
+          "M.J. Delfino"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "The flashback ends when Mike comes downstairs with Maynard (who has been nicknamed MJ).",
+          "claim": "MJ (Maynard), Susan and Mike's five-year-old son, appears from the premiere on."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "juanita2",
+      "current": {
+        "name": "Juanita Solis",
+        "group": "child",
+        "seasons": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "In the store's dressing room, Juanita is trying on a princess costume.",
+          "claim": "Juanita, Gabrielle and Carlos's elder daughter, appears from the premiere on."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "celia",
+      "current": {
+        "name": "Celia Solis",
+        "group": "child",
+        "seasons": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "She appears the other side of the door looking frumpy, not wearing any make-up, and holding her two daughters, Juanita and Celia Solis by the hand.",
+          "claim": "Celia, the younger Solis daughter, appears from the premiere on."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "ana",
+      "current": {
+        "name": "Ana Solis",
+        "group": "child",
+        "seasons": [
+          5,
+          6
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "group": "family"
+      },
+      "evidence": [
+        {
+          "episode": "S05E24",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "The taxi door opens and we see Ana's foot hit the sidewalk as the rest of her soon follows, she stands before Carlos and Gaby smiling like an angel and looking very sexy.",
+          "claim": "Ana arrives at the Solis house in the season finale, her only episode of the season."
+        }
+      ],
+      "note": "Group: Ana is Carlos's teenage niece, taken in by the Solises (S05E23, S05E24), not a child of one of the leads, so 'family' (other relatives) fits better than 'child'."
+    },
+    {
+      "id": "roberta",
+      "current": {
+        "name": "Roberta Simonds",
+        "group": "neighbor",
+        "seasons": [
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "group": "family"
+      },
+      "evidence": [
+        {
+          "episode": "S05E06",
+          "source": "fandom",
+          "section": "Edie",
+          "quote": "Roberta, Mrs. McCluskey’s sister, shows up at the hospital.",
+          "claim": "Roberta, Karen's sister, first appears in S05E06 and helps her investigate Dave through to the finale."
+        }
+      ],
+      "note": "Group: Roberta is Karen's sister and does not live on the lane (Karen goes to stay with her in S05E06), so 'family' rather than 'neighbor'."
+    },
+    {
+      "id": "alex",
+      "current": {
+        "name": "Alex Cominis",
+        "group": "spouse",
+        "seasons": [
+          5,
+          6,
+          7
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S05E10",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "When Bree has Andrew's fiance, Alex, are over for dinner, she finds out from Bob and Lee that he was in a gay porn movie.",
+          "claim": "Alex Cominis, Orson's plastic surgeon and Andrew's fiancé, appears from S05E09."
+        }
+      ],
+      "note": "In season 5 Alex is Andrew's live-in partner and fiancé, not yet his husband (see andrew-alex-marriage); the group 'spouse' describes later seasons."
+    },
+    {
+      "id": "anne",
+      "current": {
+        "name": "Anne Schilling",
+        "group": "romance",
+        "seasons": [
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "aliases": [
+          "Mrs. Schilling"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S05E06",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "We meet Anne Schilling as she tells Tom she’ll make him happy.",
+          "claim": "Anne Schilling, an estate agent and the mother of Porter's friend Kirby, first appears in S05E06."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "warren",
+      "current": {
+        "name": "Warren Schilling",
+        "group": "antagonist",
+        "seasons": [
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "group": "outsider",
+        "aliases": [
+          "Mr. Schilling"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S05E08",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Unfortunately Anne's husband Warren Schilling overhears and asks Lynette to leave.",
+          "claim": "Warren Schilling, Anne's violent husband and owner of the nightclub, appears in S05E08 and S05E10."
+        }
+      ],
+      "note": "Group: 'antagonist' is defined as a season's villain, which in season 5 is Dave. Warren appears in two episodes as a secondary menace in the Scavo storyline, so 'outsider' fits the definition better."
+    },
+    {
+      "id": "bradley",
+      "current": {
+        "name": "Bradley Scott",
+        "group": "neighbor",
+        "seasons": [
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "group": "employer"
+      },
+      "evidence": [
+        {
+          "episode": "S05E11",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Carlos quit his job as a masseur; Gabrielle runs into Bradley, one of Carlos's old colleagues, who wants to hire Carlos at a 6 figure salary.",
+          "claim": "Bradley Scott first appears in S05E11, offering Carlos a job."
+        },
+        {
+          "episode": "S05E16",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Back at their home, Bradley breaks the news to Maria who doesn't take it well as she kills him by stabbing him in the back.",
+          "claim": "He is stabbed to death by his wife in S05E16."
+        }
+      ],
+      "note": "Group: Bradley is Carlos's old colleague and then his boss (S05E11, S05E15); nothing in the season makes him a neighbour, so 'employer' rather than 'neighbor'."
+    },
+    {
+      "id": "heller",
+      "current": {
+        "name": "Dr. Samuel Heller",
+        "group": "outsider",
+        "seasons": [
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "aliases": [
+          "Dr. Heller",
+          "Samuel Heller"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S05E08",
+          "source": "fandom",
+          "section": "Edie",
+          "quote": "Dr. Heller then comes to the club and after confronting Dave again, sits down and realizes that Dave's target is in the band.",
+          "claim": "Dr. Heller, Dave's psychiatrist, appears in S05E01, S05E07 and S05E08 (where Dave kills him), and as a hallucination in S05E23."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "virginia",
+      "current": {
+        "name": "Virginia Hildebrand",
+        "group": "employer",
+        "seasons": [
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "aliases": [
+          "Mrs. Hildebrand"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S05E06",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Gabrielle finds Carlos outside with Mrs. Hildebrand.",
+          "claim": "Virginia Hildebrand, a rich and lonely massage client of Carlos, appears in S05E06 to S05E08."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "maria",
+      "current": {
+        "name": "Maria Scott",
+        "group": "outsider",
+        "seasons": [
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S05E16",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Back at their home, Bradley breaks the news to Maria who doesn't take it well as she kills him by stabbing him in the back.",
+          "claim": "Maria Scott, Bradley's pregnant wife, appears in S05E11, S05E15 and S05E16, where she kills him."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "hobson",
+      "current": {
+        "name": "Principal Hobson",
+        "group": "outsider",
+        "seasons": [
+          5,
+          6,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S05E14",
+          "source": "fandom",
+          "section": "Cast",
+          "quote": "John Rubinstein - Principal Hobson",
+          "claim": "Principal Hobson appears in S05E14 (and again in S05E18), per the cast lists."
+        },
+        {
+          "episode": "S05E18",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "During the subsequent parent-teacher conference with the principal, Karl tells Susan that she still hates him and doesn't want his son in her class",
+          "claim": "The principal of the school where Susan works is on screen in the conference over Evan's drawing."
+        }
+      ],
+      "note": "The plot sections never use the name Hobson; they say 'the private school' and 'the principal'. The name comes from the cast lists of S05E14 and S05E18."
+    },
+    {
+      "id": "eli",
+      "current": {
+        "name": "Eli Scruggs",
+        "group": "outsider",
+        "seasons": [
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S05E13",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Eli shows up with a spare set of keys he had cut for Jackson.",
+          "claim": "Eli Scruggs, the lane's handyman, appears throughout S05E13 in flashbacks, here on the day he dies on Susan's roof."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "lucy",
+      "current": {
+        "name": "Lucy Blackburn",
+        "group": "outsider",
+        "seasons": [
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S05E18",
+          "source": "fandom",
+          "section": "Lynette & Gabrielle",
+          "quote": "Later, Lucy figures out it was Lynette who complained to Carlos and informs her that Friday nights are now permanent work days.",
+          "claim": "Lucy Blackburn appears in S05E17 and S05E18 as an executive at Carlos's company and Lynette's boss."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "rose",
+      "current": {
+        "name": "Rose Kemper",
+        "group": "neighbor",
+        "seasons": [
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S05E18",
+          "source": "fandom",
+          "section": "Edie",
+          "quote": "Meanwhile, Orson breaks into Rose Kemper's home but she catches him and hits him in the head with baseball bat, and he quickly runs out the front door.",
+          "claim": "Rose Kemper, an elderly neighbour, appears in S05E18 and S05E20."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "julie",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S05E08",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Julie Mayer returns to Wisteria Lane to introduce her boyfriend Lloyd to Susan.",
+          "claim": "Julie appears in S05E08 as a guest."
+        }
+      ],
+      "note": "The graph leaves Julie out of season 5; she appears in one episode (S05E08)."
+    },
+    {
+      "id": "rex",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S05E13",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Later that night during the flashback we see Rex come in on Bree in the kitchen, while she is putting together several recipe cards and writing in a book.",
+          "claim": "Rex appears in flashbacks in S05E13 (a dinner with the Scavos and a scene in the kitchen)."
+        }
+      ],
+      "note": "The graph leaves Rex out of season 5; he appears in flashback in S05E13 (Steven Culp is in its cast list as a special guest)."
+    },
+    {
+      "id": "marthahuber",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S05E13",
+          "source": "fandom",
+          "section": "Mary Alice",
+          "quote": "An ambulance arrives and the neighbourhood shows up in force to find out what happened to Mary Alice complete with Martha Huber the blackmailer gossiping with other women about Mary Alice's suicide.",
+          "claim": "Martha Huber appears in the S05E13 flashback to the day of Mary Alice's suicide."
+        }
+      ],
+      "note": "The graph places Martha Huber in season 1 only; she appears in a flashback in S05E13."
+    },
+    {
+      "id": "travers",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S05E19",
+          "source": "fandom",
+          "section": "Act V",
+          "quote": "Lynette then sits Travers down on a sofa and she sits next to him, with her arms around him.",
+          "claim": "Travers, Edie's teenage son, appears in S05E19 when the women come to his boarding school to tell him his mother has died."
+        }
+      ],
+      "note": "The graph places Travers in season 3 only; he appears in S05E19."
+    },
+    {
+      "id": "melina",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S05E11",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Bree clashes immediately with Alex's mother, Melina, an uncouth woman who immediately demands Alex and Andrew will spend Christmas with her.",
+          "claim": "Melina Cominis, Alex's mother, appears in S05E11."
+        }
+      ],
+      "note": "The graph places Melina in season 6 only; her episode is S05E11 (Joanna Cassidy is in its cast list)."
+    },
+    {
+      "id": "jessie",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S05E17",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "During the evening, Jessie takes Susan's intentions the wrong way and gives Susan a kiss before leaving.",
+          "claim": "Jessie, Susan's boss at the school, appears in S05E17."
+        }
+      ],
+      "note": "The graph places Jessie in season 6 only; her storyline is in S05E17 ('The Story of Lucy and Jessie')."
+    },
+    {
+      "id": "mona",
+      "verdict": "confirmed",
+      "proposed": {
+        "aliases": [
+          "Mona Clark"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S05E14",
+          "source": "fandom",
+          "section": "Cast",
+          "quote": "Maria Cominis - Mona Clark",
+          "claim": "Mona appears in S05E14 (and S05E15) as a co-star; the cast lists spell her surname Clark."
+        }
+      ],
+      "note": "The graph places Mona in season 6 only. Her season 5 appearances are attested by the cast lists of S05E14 and S05E15 alone; no plot section mentions her, so what she does in them cannot be quoted."
+    },
+    {
+      "id": "crowley",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S05E22",
+          "source": "fandom",
+          "section": "Cast",
+          "quote": "Jeff Doucette - Father Crowley",
+          "claim": "Father Crowley appears in S05E22 as a guest, the episode in which Gabrielle takes Juanita to the church's soup kitchen."
+        }
+      ],
+      "note": "The graph places Father Crowley in season 2 only. His season 5 appearance is attested by the S05E22 cast list alone; the plot section does not mention him by name."
+    },
+    {
+      "id": "liladash",
+      "verdict": "confirmed",
+      "proposed": {
+        "name": "Lila Dash",
+        "group": "family"
+      },
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "Lila Dash, not noticing a stop sign that has fallen, drives her car into the intersection, straight into the path of Susan and Mike's car, causing a rollover.",
+          "claim": "Lila Dash appears in the premiere's flashbacks; she dies in the collision with Susan and Mike's car."
+        },
+        {
+          "episode": "S05E24",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "We see Lila cleaning a spoon as she prepares dinner for her family. and she looks over at Dave who is entertaining their daughter, Paige with her stuffed animal.",
+          "claim": "The finale's flashback shows her last day with her husband Dave and daughter Paige; she also appears as Dave's hallucination (S05E10, S05E23)."
+        }
+      ],
+      "note": "New character. Dave's first wife; her death in the crash is the cause of the whole season's revenge plot. She is on screen in S05E01, S05E10, S05E23 and S05E24 (Marie Caldare in the cast lists)."
+    },
+    {
+      "id": "paigedash",
+      "verdict": "confirmed",
+      "proposed": {
+        "name": "Paige Dash",
+        "group": "family"
+      },
+      "evidence": [
+        {
+          "episode": "S05E24",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "Lila and Paige make their way to the door but Dave stops them, he suggests that the following night, he leaves his briefcase at work and they all do something special, \"Just the three of us.\"",
+          "claim": "Paige Dash, Dave and Lila's small daughter, appears in the finale's flashback to the night she died."
+        },
+        {
+          "episode": "S05E24",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Dave is shocked and slowly turns around to see his daughter where MJ should be, smiling up at him.",
+          "claim": "Dave sees her in MJ's place, which makes him spare MJ."
+        }
+      ],
+      "note": "New character. Dave's daughter, killed with her mother in the crash; Dave's plan is to make Susan lose a child as he did."
+    },
+    {
+      "id": "evanmayer",
+      "verdict": "confirmed",
+      "proposed": {
+        "name": "Evan Mayer",
+        "group": "family"
+      },
+      "evidence": [
+        {
+          "episode": "S05E18",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "She is shocked when Evan shows her a drawing of a man stabbing another man in the gut with a sword, which makes him happy.",
+          "claim": "Evan Mayer, Karl's young son, appears in S05E18 as a pupil in Susan's art class, and again in S05E21."
+        }
+      ],
+      "note": "New character. Karl's son by Marisa, who left them; he drives Susan's S05E18 storyline and Karl's price for helping Bree in S05E21."
+    },
+    {
+      "id": "leokatz",
+      "verdict": "confirmed",
+      "proposed": {
+        "name": "Leo Katz",
+        "group": "family"
+      },
+      "evidence": [
+        {
+          "episode": "S05E03",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Danielle returns to Wisteria Lane for a visit with her husband, Leo, and son, Benjamin.",
+          "claim": "Leo, Danielle's husband, appears in S05E03."
+        },
+        {
+          "episode": "S05E03",
+          "source": "fandom",
+          "section": "Cast",
+          "quote": "Andrew Leeds - Leo Katz",
+          "claim": "His full name is given by the cast list."
+        }
+      ],
+      "note": "New character. Danielle's husband, a lawyer; her marriage to him is how she took Benjamin from Bree (S05E01)."
+    },
+    {
+      "id": "lloyd",
+      "verdict": "confirmed",
+      "proposed": {
+        "name": "Lloyd",
+        "group": "romance"
+      },
+      "evidence": [
+        {
+          "episode": "S05E08",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Susan is surprised to see he has a diamond ring and plans on surprising Julie with a proposal.",
+          "claim": "Lloyd, Julie's much older boyfriend, appears in S05E08 and proposes to her."
+        }
+      ],
+      "note": "New character. Julie's boyfriend in S05E08; the sources give him no surname."
+    },
+    {
+      "id": "conniesolis",
+      "verdict": "confirmed",
+      "proposed": {
+        "name": "Connie Solis",
+        "group": "family"
+      },
+      "evidence": [
+        {
+          "episode": "S05E23",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Later, Aunt Connie announces that she only has a couple months left to live and asks that someone take in her granddaughter Ana.",
+          "claim": "Carlos's Aunt Connie appears at the family reunion in S05E23."
+        },
+        {
+          "episode": "S05E23",
+          "source": "fandom",
+          "section": "Cast",
+          "quote": "Liz Torres - Connie Solis",
+          "claim": "Her full name is given by the cast list."
+        }
+      ],
+      "note": "New character. Carlos's aunt, whose request brings Ana into the Solis household."
+    },
+    {
+      "id": "umbertorothwell",
+      "verdict": "confirmed",
+      "proposed": {
+        "name": "Umberto Rothwell",
+        "group": "spouse"
+      },
+      "evidence": [
+        {
+          "episode": "S05E13",
+          "source": "fandom",
+          "section": "Edie",
+          "quote": "After Umberto reveals he is gay and leaves Edie, Eli is there and a man-hungry and drunk Edie cheers herself up by sleeping with him.",
+          "claim": "Umberto Rothwell, Edie's then husband, appears in Edie's S05E13 flashback, in which he leaves her."
+        }
+      ],
+      "note": "New character. Edie's ex-husband (her second, per the Wikipedia summary of S05E13), seen in one flashback; Matt Cedeño is in the S05E13 cast list. A minor figure, added because he is a named spouse of a lead."
+    }
+  ],
+  "relationships": [
+    {
+      "id": "susan-lynette-friends",
+      "current": {
+        "source": "susan",
+        "target": "lynette",
+        "type": "neighbor",
+        "description": "Close friends, confide in each other throughout the series.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "friend"
+      },
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "One day, Susan comes home to find Jackson, and just as they are about to have sex, Lynette barges in to complain about her problems.",
+          "claim": "Lynette walks into Susan's house unannounced to pour out her troubles, as a close friend does."
+        },
+        {
+          "episode": "S05E19",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Lynette comforts Susan and says if Edie knew what she was about to do for her, then she’d forgive her for everything.",
+          "claim": "Lynette comforts Susan on the road trip with Edie's ashes."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "susan-bree-friends",
+      "current": {
+        "source": "susan",
+        "target": "bree",
+        "type": "neighbor",
+        "description": "Neighbors and friends; occasional clashes over morality and secrets.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "friend"
+      },
+      "evidence": [
+        {
+          "episode": "S05E07",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Bree reminds Katherine that Susan is her oldest friend in the neighborhood and she doesn't want her to ruin their friendship",
+          "claim": "Bree calls Susan her oldest friend in the neighbourhood when she learns that Katherine is sleeping with Mike."
+        },
+        {
+          "episode": "S05E09",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Susan then confronts Bree, who says she didn't think it was her place to tell Susan and that Katherine should tell her.",
+          "claim": "Susan is hurt that Bree kept Katherine and Mike's relationship from her; Bree then tells her to say how she feels to Mike or move on."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "susan-gabrielle-friends",
+      "current": {
+        "source": "susan",
+        "target": "gabrielle",
+        "type": "neighbor",
+        "description": "Friends who often tease each other; share relationship advice.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "friend"
+      },
+      "evidence": [
+        {
+          "episode": "S05E03",
+          "source": "fandom",
+          "section": "Susan and Gabrielle",
+          "quote": "Susan apologizes with a bottle of Vodka and the women talk, as Gabrielle reveals how much her life has changed and Susan encourages her to stand up for herself to change things around.",
+          "claim": "After a catfight over Juanita bullying MJ, the two make up and confide in each other."
+        },
+        {
+          "episode": "S05E09",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Gaby is then seen crying on the porch to Susan, who thinks Gaby should be thrilled not sad.",
+          "claim": "Gabrielle confides in Susan her fear of what Carlos will think when he can see her again."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "lynette-bree-friends",
+      "current": {
+        "source": "lynette",
+        "target": "bree",
+        "type": "neighbor",
+        "description": "Friends with different parenting styles; frequent tension over control.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "friend"
+      },
+      "evidence": [
+        {
+          "episode": "S05E14",
+          "source": "fandom",
+          "section": "Lynette & Bree",
+          "quote": "\"I don't want money to get in the way of our friendship,\" Bree says and Lynette tells her, \"Yeah, I think it's a little late for that.\"",
+          "claim": "Bree lends the Scavos $20,000 and her condescension about it strains the friendship."
+        },
+        {
+          "episode": "S05E16",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "In a gesture of friendship, Bree tells Lynette she will help Tom secure a new job from an advertising executive named Bruce as they have sold their restaurant",
+          "claim": "Bree mends the friendship by trying to find Tom a job."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "lynette-gabrielle-friends",
+      "current": {
+        "source": "lynette",
+        "target": "gabrielle",
+        "type": "neighbor",
+        "description": "Friends whose class and work/life choices often clash.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "friend"
+      },
+      "evidence": [
+        {
+          "episode": "S05E17",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Lynette is having a hard time trying to land a job so she asks Gaby if she and put in a good word for her with Carlos, however; Gaby doesn't think it would be a good idea.",
+          "claim": "Lynette asks her friend to help her get a job at Carlos's company; Gaby then has her hired to keep an eye on Carlos and Lucy."
+        },
+        {
+          "episode": "S05E20",
+          "source": "fandom",
+          "section": "Lynette & Gabrielle",
+          "quote": "She gets Tom to join the garden club but is not happy when he starts hanging out with Patti so she forbids him from seeing her because she doesn't want him hurting Lynette by cheating on her.",
+          "claim": "Gabrielle looks out for Lynette's marriage."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "bree-gabrielle-friends",
+      "current": {
+        "source": "bree",
+        "target": "gabrielle",
+        "type": "neighbor",
+        "description": "Friends; Bree’s conservatism often contrasts Gaby’s hedonism.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "friend"
+      },
+      "evidence": [
+        {
+          "episode": "S05E13",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Gaby then returns to the ladies and admits that her life isn't that great, and she would really like to have friends again. Bree accepts the apology for the girls, saying \"Now that's how you make an entrance.\"",
+          "claim": "Flashback to Gabrielle's first weeks on the lane: Bree accepts her apology on the others' behalf and she joins the circle of friends."
+        },
+        {
+          "episode": "S05E02",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Bree drags Gaby aside and tell her to leave before the host found out.",
+          "claim": "Bree, catering a party that Gaby has crashed, warns her to leave before the hostess notices."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "maryalice-paul-marriage",
+      "current": {
+        "source": "maryalice",
+        "target": "paul",
+        "type": "family",
+        "description": "Married; central to the Season 1 mystery surrounding her past and death.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "absent",
+      "evidence": [],
+      "note": "Paul Young does not appear in season 5 and no episode depicts the marriage. Mary Alice's only on-screen appearance (the S05E13 flashbacks, including the day of her suicide) shows her with Eli Scruggs; that episode's trivia says 'Despite being rumored to appear, Paul & Zach Young did not appear'. I read all 24 episode files and searched them for Paul and Zach: the only other mentions are trivia about earlier seasons (S05E24)."
+    },
+    {
+      "id": "maryalice-zach-parent",
+      "current": {
+        "source": "maryalice",
+        "target": "zach",
+        "type": "family",
+        "description": "Adoptive mother and son; Mary Alice hides the truth about Zach's past.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "absent",
+      "evidence": [],
+      "note": "Zach Young does not appear in season 5 (S05E13 trivia: 'Despite being rumored to appear, Paul & Zach Young did not appear') and no episode depicts Mary Alice as his mother. Searched all 24 episode files for Zach: the only other mention is an S05E24 trivia line about the season 1 finale."
+    },
+    {
+      "id": "paul-zach-parent",
+      "current": {
+        "source": "paul",
+        "target": "zach",
+        "type": "family",
+        "description": "Adoptive father-son; Paul sends Zach to a mental institution in S1.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "absent",
+      "evidence": [],
+      "note": "Neither Paul nor Zach Young appears in season 5 (S05E13 trivia: 'Despite being rumored to appear, Paul & Zach Young did not appear'), and neither is part of any season 5 storyline. Searched all 24 episode files for both names."
+    },
+    {
+      "id": "maryalice-susan-friends",
+      "current": {
+        "source": "maryalice",
+        "target": "susan",
+        "type": "neighbor",
+        "description": "Friends before Mary Alice's death; Susan is deeply affected by her loss and Mary Alice remains a guiding presence in her life.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "unverified",
+      "evidence": [],
+      "note": "Mary Alice is dead. In season 5 she is the narrator's voice, and is seen only in the S05E13 flashbacks, where the corpus shows her with Eli Scruggs alone; no season 5 source shows her with Susan. Narrating about someone is not a friendship lived in the season. It is plausible that she is on screen with the housewives in S05E13 (the flashback poker game 'with the other ladies of Wisteria Lane', and the neighbours gathering after her suicide), but the corpus does not name who is present. A transcript or scene breakdown of S05E13 would settle it. The description's 'remains a guiding presence in her life' is not supported by anything in season 5."
+    },
+    {
+      "id": "maryalice-lynette-friends",
+      "current": {
+        "source": "maryalice",
+        "target": "lynette",
+        "type": "neighbor",
+        "description": "Friends; Lynette is part of the core group Mary Alice narrates about across the series.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "unverified",
+      "evidence": [],
+      "note": "Mary Alice is dead. In season 5 she is the narrator's voice, and is seen only in the S05E13 flashbacks, where the corpus shows her with Eli Scruggs alone; no season 5 source shows her with Lynette. The description itself rests on narration ('the core group Mary Alice narrates about'), which is not a relationship lived in the season. She may be on screen with the housewives in S05E13 (the flashback poker game, the neighbours gathering after her suicide), but the corpus does not name who is present; a transcript or scene breakdown of S05E13 would settle it."
+    },
+    {
+      "id": "maryalice-bree-friends",
+      "current": {
+        "source": "maryalice",
+        "target": "bree",
+        "type": "neighbor",
+        "description": "Friends; Bree struggles with the fallout from Mary Alice's death alongside her own problems, while Mary Alice continues to frame Bree's story as narrator.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "unverified",
+      "evidence": [],
+      "note": "Mary Alice is dead. In season 5 she is the narrator's voice, and is seen only in the S05E13 flashbacks, where the corpus shows her with Eli Scruggs alone; no season 5 source shows her with Bree. Framing Bree's story as narrator is not a relationship lived in the season. She may be on screen with the housewives in S05E13 (the flashback poker game, at which Bree speaks 'for the girls', and the neighbours gathering after her suicide), but the corpus does not name who is present; a transcript or scene breakdown of S05E13 would settle it."
+    },
+    {
+      "id": "maryalice-gabrielle-friends",
+      "current": {
+        "source": "maryalice",
+        "target": "gabrielle",
+        "type": "neighbor",
+        "description": "Friends; Mary Alice watches over Gaby's secrets from beyond as she narrates the changing Solis family over the years.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "unverified",
+      "evidence": [],
+      "note": "Mary Alice is dead. In season 5 she is the narrator's voice, and is seen only in the S05E13 flashbacks, where the corpus shows her with Eli Scruggs alone; no season 5 source shows her with Gabrielle. 'Watches over Gaby's secrets from beyond' is narration, not a relationship lived in the season. The best candidate is Gabrielle's S05E13 flashback, in which she hosts 'one of the weekly poker games' for 'the other ladies of Wisteria Lane' a month after moving in; Mary Alice may well be at the table, but the corpus does not name the players. A transcript or scene breakdown of S05E13 would settle it."
+    },
+    {
+      "id": "mike-zach-family",
+      "current": {
+        "source": "mike",
+        "target": "zach",
+        "type": "family",
+        "description": "Have a hidden family connection that is uncovered over time.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "absent",
+      "evidence": [],
+      "note": "Zach Young does not appear in season 5 and the father-son tie plays no part in it. Searched all 24 episode files for Zach: an S05E13 trivia line says he did not appear, and an S05E24 trivia line recalls the season 1 finale."
+    },
+    {
+      "id": "susan-mike-romantic",
+      "current": {
+        "source": "susan",
+        "target": "mike",
+        "type": "romantic",
+        "description": "On-off romance beginning in S1; they marry, divorce, and share a child.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "dating"
+      },
+      "evidence": [
+        {
+          "episode": "S05E09",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Bree then tells Susan that she's mad at herself for letting her marriage fall apart during a rough patch, since she obviously still loves Mike.",
+          "claim": "Divorced from Mike, Susan still loves him; she decides to let him go and gives Katherine her blessing."
+        },
+        {
+          "episode": "S05E10",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Susan tells Mike she once said to M.J. that they were going to be back again because they never told each other that everything was over.",
+          "claim": "The question of whether they will reunite hangs over the season."
+        },
+        {
+          "episode": "S05E24",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Mike and Susan look at each other and then begin to kiss very passionately as MJ stares at an unconscious Dave in his car.",
+          "claim": "After Mike abandons his elopement with Katherine to rescue Susan and MJ from Dave, he and Susan kiss; the finale's epilogue leaves open which of the two women he marries."
+        }
+      ],
+      "note": "Susan and Mike are divorced for the whole of season 5, so the tie the season mostly shows is the ex-spouse one (proposed as the new record susan-mike-ex-spouse; the marriage itself, seen in flashbacks, as susan-mike-spouse). This romantic record is confirmed because a storyline of the season turns on the unfinished romance, which is rekindled only in the last minutes of the finale."
+    },
+    {
+      "id": "susan-edie-rivals",
+      "current": {
+        "source": "susan",
+        "target": "edie",
+        "type": "antagonistic",
+        "description": "Romantic and professional rivals; frequent clashes over Mike and others.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "rival",
+        "description": "Long-running rivals who snipe at each other, most often over men such as Mike."
+      },
+      "evidence": [
+        {
+          "episode": "S05E19",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Bree then says she’s up for saying a few nice things and then she says that Susan and Edie were never friends and they clashed from the start.",
+          "claim": "The rivalry is common knowledge on the lane; the flashback that follows shows it began when Susan condemned Edie's fling with a married neighbour and Edie told her that Karl was cheating."
+        },
+        {
+          "episode": "S05E01",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Susan looks around then back at Edie and sarcastically adds, \"Really? Whose?\" Edie's smile quickly fades.",
+          "claim": "Susan needles Edie the moment she returns to the lane with a husband."
+        },
+        {
+          "episode": "S05E12",
+          "source": "fandom",
+          "section": "Susan & Edie",
+          "quote": "The two discuss their history with men: Edie thinks Susan's desperate to be with someone, and they realize Susan has been with someone for approximately all of her life.",
+          "claim": "Locked in a basement together, the two rivals have an unusually frank talk."
+        }
+      ],
+      "note": "Description: nothing in season 5 shows a professional rivalry between them (Edie sells houses; Susan becomes a teaching assistant), so 'professional rivals' looks unfounded. The rivalry over men is supported (S05E19 recalls Edie trying to steal Mike while he was in a coma)."
+    },
+    {
+      "id": "lynette-tom-marriage",
+      "current": {
+        "source": "lynette",
+        "target": "tom",
+        "type": "family",
+        "description": "Married couple navigating career shifts, parenthood, and infidelity.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "spouse"
+      },
+      "evidence": [
+        {
+          "episode": "S05E22",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "She recalls all the incidents that gave him the lines on his face and says, \"It's like a map of our marriage, and I don't want to lose it.\"",
+          "claim": "Lynette talks Tom out of a facelift by appealing to their long marriage."
+        },
+        {
+          "episode": "S05E24",
+          "source": "fandom",
+          "section": "Act V",
+          "quote": "he asks her to please tell him she's reciting the girl scout oath but she informs him that she's pregnant with twins... Again.",
+          "claim": "The season ends with Lynette pregnant with twins just as Tom goes back to college."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "lynette-preston-parent",
+      "current": {
+        "source": "lynette",
+        "target": "preston",
+        "type": "family",
+        "description": "Mother-son; one of her rambunctious twins.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "wikipedia-article",
+          "section": "Plot",
+          "quote": "Meanwhile, Lynette is frustrated with Tom's (Doug Savant) relaxed approach to parenting their rebellious teenage sons, Porter and Preston (Charlie Carver and Max Carver, respectively).",
+          "claim": "Preston is one of Lynette and Tom's teenage twin sons."
+        },
+        {
+          "episode": "S05E11",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Later, Lynette drives Preston down to a bar and tells her son that she's going to run down Warren Schilling, so then she can protect her family.",
+          "claim": "Lynette pressures Preston into revealing where his twin is hiding."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "lynette-porter-parent",
+      "current": {
+        "source": "lynette",
+        "target": "porter",
+        "type": "family",
+        "description": "Mother-son; the other rambunctious twin.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S05E02",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Porter learns his crush is actually his mother and is heartbroken.",
+          "claim": "Lynette poses online as a teenage girl to get closer to Porter, and he finds out."
+        },
+        {
+          "episode": "S05E09",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Lynette says they will protect their son even if he killed six people.",
+          "claim": "Lynette is ready to shield Porter when he is suspected of starting the nightclub fire."
+        },
+        {
+          "episode": "S05E12",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "When they arrive at the hospital, she gets Porter and convinces him to come home.",
+          "claim": "She tracks down the fugitive Porter and brings him home."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "lynette-parker-parent",
+      "current": {
+        "source": "lynette",
+        "target": "parker",
+        "type": "family",
+        "description": "Mother-son; younger child often seeking attention.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S05E02",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Lynette finds it difficult to strike a conversation with Porter, so Parker introduce her a social website named \"Silverfizz\" which allows online chatting.",
+          "claim": "Parker, at home with Lynette, shows her the website she uses to reach his brother."
+        },
+        {
+          "episode": "S05E24",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Lynette arrives in the kitchen where her family is sitting at the table, eating breakfast, she walks up to Tom and asks him what's going on.",
+          "claim": "Parker is one of the children at Lynette's family breakfast table (he speaks a few sentences later in the same scene)."
+        }
+      ],
+      "note": "No season 5 sentence says outright that Parker is Lynette's son; the quotes show him as one of the children of her household. S05E01 trivia lists him among 'the Scavo children'."
+    },
+    {
+      "id": "tom-preston-parent",
+      "current": {
+        "source": "tom",
+        "target": "preston",
+        "type": "family",
+        "description": "Father-son relationship.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "wikipedia-article",
+          "section": "Plot",
+          "quote": "Meanwhile, Lynette is frustrated with Tom's (Doug Savant) relaxed approach to parenting their rebellious teenage sons, Porter and Preston (Charlie Carver and Max Carver, respectively).",
+          "claim": "Preston is one of Tom and Lynette's teenage twin sons; Tom is the indulgent parent."
+        },
+        {
+          "episode": "S05E23",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Preston wants to spend six months in Europe but Lynette wants him to go to college and gets Tom to take him on a tour of the campus.",
+          "claim": "Tom takes Preston round a college campus."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "tom-porter-parent",
+      "current": {
+        "source": "tom",
+        "target": "porter",
+        "type": "family",
+        "description": "Father-son relationship.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S05E06",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "He freaks out and goes to see his dad, who confronts him over the condom.",
+          "claim": "Tom confronts Porter about the condom he found in the band's rehearsal space."
+        },
+        {
+          "episode": "S05E01",
+          "source": "wikipedia-article",
+          "section": "Plot",
+          "quote": "Meanwhile, Lynette is frustrated with Tom's (Doug Savant) relaxed approach to parenting their rebellious teenage sons, Porter and Preston (Charlie Carver and Max Carver, respectively).",
+          "claim": "Porter is one of Tom and Lynette's teenage twin sons."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "tom-parker-parent",
+      "current": {
+        "source": "tom",
+        "target": "parker",
+        "type": "family",
+        "description": "Father-son relationship.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S05E24",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Penny congratulates her father and he thanks her, Parker offers to help him study and Tom tells him he's not sure how much help he'll be with him majoring in Chinese.",
+          "claim": "At the family breakfast Parker offers to help his father study for college."
+        }
+      ],
+      "note": "The quote names Tom as Penny's father outright and shows Parker as another child at the same family table; no season 5 sentence says 'Tom's son Parker' in so many words."
+    },
+    {
+      "id": "lynette-penny-parent",
+      "current": {
+        "source": "lynette",
+        "target": "penny",
+        "type": "family",
+        "description": "Mother-daughter.",
+        "seasons": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S05E13",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "In the present day Lynette's daughter Penny shows up at Gabrielle's house, asking for her mother.",
+          "claim": "Penny is Lynette's daughter; the episode's flashback shows Lynette forgetting the newborn Penny in a hot car."
+        },
+        {
+          "episode": "S05E18",
+          "source": "fandom",
+          "section": "Lynette & Gabrielle",
+          "quote": "Lucy tells everyone that until the deal closes everyone is working through lunch and on Friday nights which conflicts with Lynette's schedule as she coaches Penny's basketball team.",
+          "claim": "Lynette coaches Penny's basketball team."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "tom-penny-parent",
+      "current": {
+        "source": "tom",
+        "target": "penny",
+        "type": "family",
+        "description": "Father-daughter.",
+        "seasons": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S05E24",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Penny congratulates her father and he thanks her",
+          "claim": "Penny congratulates Tom, her father, on getting into college."
+        },
+        {
+          "episode": "S05E05",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "She goes out; Penny wonders if Tom’s dying, as she heard her brothers talking about it.",
+          "claim": "Penny worries that Tom is dying after his accident."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "lynette-stella-family",
+      "current": {
+        "source": "lynette",
+        "target": "stella",
+        "type": "family",
+        "description": "Mother and daughter; complicated relationship involving cancer, money, and care.",
+        "seasons": [
+          3,
+          4,
+          5,
+          7
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "stella",
+        "target": "lynette",
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S05E12",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "An old man shows up at the Scavos' house to inform Lynette that Porter's living at the retirement home with Lynette's mom Stella.",
+          "claim": "Stella is Lynette's mother, now living in a retirement home."
+        },
+        {
+          "episode": "S05E12",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "The mother and daughter make up, as Lynette promises to visit more often and Stella promises not to throw things at Lynette when she visits.",
+          "claim": "Stella hid Porter to get back at Lynette for putting her in the home; the two are reconciled."
+        }
+      ],
+      "note": "Direction: Stella is the parent, so source and target should be swapped (stella -> lynette) for kind 'parent'."
+    },
+    {
+      "id": "bree-andrew-family",
+      "current": {
+        "source": "bree",
+        "target": "andrew",
+        "type": "family",
+        "description": "Mother-son; highly conflictual, especially over his sexuality and rebellion.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "parent",
+        "description": "Mother and son; bitterly at odds in his teens over his sexuality and rebellion, later reconciled."
+      },
+      "evidence": [
+        {
+          "episode": "S05E12",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Andrew doesn't want to be in the middle, but does remind his mother that Alex is not her son, husband, or employee, and doesn't have to listen to her.",
+          "claim": "Andrew stands up to his mother on Alex's behalf."
+        },
+        {
+          "episode": "S05E10",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Andrew and Bree have a talk about this and he tells her that protecting him was the nicest thing that she has ever done.",
+          "claim": "Bree accepts Andrew's relationship with Alex, and Andrew is touched that she tried to protect him."
+        }
+      ],
+      "note": "Description: 'highly conflictual, especially over his sexuality' is misleading for season 5, in which Andrew works for Bree, she welcomes his fiancé and buys the couple a house (S05E10, S05E11). I can only vouch for season 5; the wording of the earlier conflict is taken from the current description."
+    },
+    {
+      "id": "bree-danielle-family",
+      "current": {
+        "source": "bree",
+        "target": "danielle",
+        "type": "family",
+        "description": "Mother-daughter; frequent clashes over Danielle's behavior and secrets.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S05E03",
+          "source": "fandom",
+          "section": "Summary",
+          "quote": "Bree's estranged daughter, Danielle, returns to Wisteria Lane and is met with a deluge of criticism.",
+          "claim": "Danielle, estranged from Bree since taking Benjamin away, visits for a day."
+        },
+        {
+          "episode": "S05E03",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Angry at Bree's decisions, Danielle leaves.",
+          "claim": "Danielle walks out when she finds Bree has secretly fed Benjamin meat."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "bree-orson-romantic",
+      "current": {
+        "source": "bree",
+        "target": "orson",
+        "type": "romantic",
+        "description": "Second marriage; complex relationship involving secrets and crimes.",
+        "seasons": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "type": "family",
+        "kind": "spouse"
+      },
+      "evidence": [
+        {
+          "episode": "S05E02",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "As Bree's catering business skyrockets, her marriage to Orson suffers when she chooses her career over dealing with crucial marital tensions that have been unresolved since Orson returned home after turning himself in for running Mike over.",
+          "claim": "Bree and Orson are married, and the marriage is strained from the start of the season."
+        },
+        {
+          "episode": "S05E18",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Bree decides that the best way to save her marriage would be to sell her company.",
+          "claim": "Bree considers selling her company for the sake of the marriage, then refuses."
+        },
+        {
+          "episode": "S05E23",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "He believes they can work it out but she tells him she no longer loves him.",
+          "claim": "By the end of the season Bree wants a divorce, and Orson will not let her go."
+        }
+      ],
+      "note": "Type: Bree and Orson are husband and wife throughout season 5 (the description itself says 'Second marriage'), so by the README's rule the record should be type 'family', kind 'spouse', not 'romantic'. The hostile side of the marriage is the separate record orson-bree-antagonistic."
+    },
+    {
+      "id": "gabrielle-carlos-marriage",
+      "current": {
+        "source": "gabrielle",
+        "target": "carlos",
+        "type": "family",
+        "description": "Marriage marked by infidelity, prison time, and later family life.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "spouse"
+      },
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "When she says she is thankful Carlos is blind, as she looks terrible now, he tells her that she will always be beautiful to him, and that he can feel her beauty with his hands.",
+          "claim": "Gabrielle and the blind Carlos are married with two daughters and little money."
+        },
+        {
+          "episode": "S05E10",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Carlos realizes the extent of Gabrielle's sacrifices for their family once his sight returns and decides to make it up to her for the rest of his life.",
+          "claim": "When his sight returns, Carlos sees what Gabrielle gave up for the family."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "edie-gabrielle-friends",
+      "current": {
+        "source": "edie",
+        "target": "gabrielle",
+        "type": "neighbor",
+        "description": "Flirtatious neighbors; occasional confidantes and rivals.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "friend"
+      },
+      "evidence": [
+        {
+          "episode": "S05E19",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "Gabrielle, going to put her dress on, says the night out should be fun and she says she can’t believe they’d never gone out before - Edie says because they’d never been single together.",
+          "claim": "Flashback: Gabrielle and Edie go out to a singles club together, compete over who is sexier, and Edie confides that she expects to die young."
+        },
+        {
+          "episode": "S05E14",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "\"You wanted the old Gaby back? Well, you got her. A self-centered, obnoxious jerk,\" says a disgusted Edie.",
+          "claim": "Edie gets Gabrielle into her fitness boot camp and tells her off when she quits."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "edie-lynette-acquaintance",
+      "current": {
+        "source": "edie",
+        "target": "lynette",
+        "type": "neighbor",
+        "description": "Neighbors frequently trading barbs and gossip.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "friend",
+        "description": "Neighbours who trade barbs; Edie nonetheless stands by Lynette, notably during her cancer treatment."
+      },
+      "evidence": [
+        {
+          "episode": "S05E19",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "She asks the girls if they remember how they took turns taking her to chemo, she then says none of them did it like Edie.",
+          "claim": "Edie was one of the friends who took Lynette to chemotherapy."
+        },
+        {
+          "episode": "S05E19",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Edie says she may be out of line bringing Lynette to the bar, but that Lynette needs to remember who she is.",
+          "claim": "Flashback: Edie takes Lynette to a biker bar on the way to chemo to make her fight the illness."
+        }
+      ],
+      "note": "Description: 'Neighbors frequently trading barbs and gossip' undersells what season 5 shows; the S05E19 flashback presents Edie as a friend who helped Lynette through cancer, hence kind 'friend' and a fuller description."
+    },
+    {
+      "id": "edie-bree-acquaintance",
+      "current": {
+        "source": "edie",
+        "target": "bree",
+        "type": "neighbor",
+        "description": "Neighbors with very different values; Bree disapproves of Edie’s lifestyle.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "neighbor"
+      },
+      "evidence": [
+        {
+          "episode": "S05E19",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "Bree just says silent, hiding her disgust and disappointment in herself, so Edie says that Orson could do so much better than her.",
+          "claim": "Flashback: Bree finds that Edie has been visiting Orson in prison, and Edie shames her into visiting him herself."
+        },
+        {
+          "episode": "S05E19",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "As they head into Susan’s house, Edie says Susan can fill her in on the gossip, starting with Bree, and she calls her a robot.",
+          "claim": "From her first day on the lane Edie regards Bree as a 'robot'."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "karen-lynette-neighbors",
+      "current": {
+        "source": "karen",
+        "target": "lynette",
+        "type": "neighbor",
+        "description": "Across-the-street neighbors; Karen often watches Lynette's kids.",
+        "seasons": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "neighbor"
+      },
+      "evidence": [
+        {
+          "episode": "S05E19",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Two days later, Dave Williams asks Bree, Lynette, Gabrielle, Susan and Karen to take Edie's ashes to her son, Travers. They housewives seem reluctant at first and they clearly don't want to do it, but Susan agrees on behalf of the five women. The next day, the five all get into Lynette's car.",
+          "claim": "Karen travels with Lynette and the other neighbours, in Lynette's car, to take Edie's ashes to her son."
+        }
+      ],
+      "note": "Season 5 shows Karen and Lynette together only in group scenes among the neighbours (the S05E19 road trip and the scattering of the ashes). Nothing in the season shows Karen minding Lynette's children, the detail the description gives."
+    },
+    {
+      "id": "karen-susan-neighbors",
+      "current": {
+        "source": "karen",
+        "target": "susan",
+        "type": "neighbor",
+        "description": "Neighbors sharing gossip and occasional favors.",
+        "seasons": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "neighbor"
+      },
+      "evidence": [
+        {
+          "episode": "S05E21",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "While driving Karen to the hospital, Susan runs into Jackson who wants to talk to her over dinner.",
+          "claim": "Susan drives Karen to the hospital, a neighbourly favour."
+        },
+        {
+          "episode": "S05E05",
+          "source": "fandom",
+          "section": "Summary",
+          "quote": "Driven by a hidden agenda, Dave convinces Susan to throw Mrs. McCluskey a surprise party for her 70th birthday.",
+          "claim": "Susan hosts Karen's 70th birthday party."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "susan-karl-family",
+      "current": {
+        "source": "susan",
+        "target": "karl",
+        "type": "family",
+        "description": "Ex-husband; share custody of Julie. Frequent friction. Remarry in S2 (sham marriage for health insurance).",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "ex-spouse"
+      },
+      "evidence": [
+        {
+          "episode": "S05E02",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "When she returns home, she found out that Karl, her first ex-husband, drops by and he too had met Jackson.",
+          "claim": "Karl, Susan's first ex-husband, drops by and mocks her for dating another tradesman."
+        },
+        {
+          "episode": "S05E18",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Susan throws paint in Karl's face when he shouts that her behavior is why no man will stay with her.",
+          "claim": "The friction continues when Karl's son Evan joins Susan's class."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "karl-julie-parent",
+      "current": {
+        "source": "karl",
+        "target": "julie",
+        "type": "family",
+        "description": "Father-daughter.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "absent",
+      "evidence": [],
+      "note": "Karl and Julie are never on screen together in season 5: Julie appears only in S05E08, Karl in S05E02, S05E18 and S05E21 to S05E24 (cast lists and the Character_appearances grid agree). The only trace of the tie is one sentence in S05E02: Karl 'come by because Julie needed some signatures for insurance purposes'. No storyline of the season turns on it."
+    },
+    {
+      "id": "bree-benjamin-family",
+      "current": {
+        "source": "bree",
+        "target": "benjamin",
+        "type": "family",
+        "description": "Grandmother; pretended to be his mother to hide Danielle's pregnancy.",
+        "seasons": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "other-family"
+      },
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "wikipedia-article",
+          "section": "Plot",
+          "quote": "Bree Hodge (Marcia Cross) chooses to raise her grandson while her daughter, Danielle (Joy Lauren), attends college.",
+          "claim": "Benjamin is Bree's grandson, whom she had been raising."
+        },
+        {
+          "episode": "S05E01",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Danielle, who has married a lawyer, forcefully takes her son Benjamin from Bree.",
+          "claim": "Flashback: Danielle takes Benjamin away from Bree after marrying."
+        },
+        {
+          "episode": "S05E03",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Bree is reunited with Benjamin after three years, only to find herself repulsed with Danielle's parenting techniques, such as raising Benjamin as a vegetarian.",
+          "claim": "Bree sees Benjamin again after three years and undermines Danielle's rules."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "danielle-benjamin-family",
+      "current": {
+        "source": "danielle",
+        "target": "benjamin",
+        "type": "family",
+        "description": "Biological mother.",
+        "seasons": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S05E03",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Danielle returns to Wisteria Lane for a visit with her husband, Leo, and son, Benjamin.",
+          "claim": "Benjamin is Danielle's son and lives with her and Leo."
+        },
+        {
+          "episode": "S05E03",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Orson advises Bree not to criticize Danielle but this soon proves difficult when Bree learns Benjamin is vegetarian, being home schooled by Danielle and calling his mother by her first name.",
+          "claim": "Danielle is raising him as a vegetarian and schooling him at home."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "susan-katherine-friends",
+      "current": {
+        "source": "susan",
+        "target": "katherine",
+        "type": "neighbor",
+        "description": "Friends, though often competitive (e.g., over Mike later).",
+        "seasons": [
+          4,
+          5,
+          6
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "friend"
+      },
+      "evidence": [
+        {
+          "episode": "S05E09",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Susan goes to Katherine and explains she's upset that a friend of hers is dating Mike.",
+          "claim": "Susan confides in Katherine as a friend, not knowing Katherine is the woman dating Mike; she later gives the relationship her blessing."
+        },
+        {
+          "episode": "S05E16",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Understanding how the painting hurts her friend, Susan shows up the next day and takes the painting back",
+          "claim": "Susan takes back her honeymoon painting to spare Katherine's feelings."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "bree-katherine-business",
+      "current": {
+        "source": "bree",
+        "target": "katherine",
+        "type": "employment",
+        "description": "Catering partners; rivalry over recipes and leadership.",
+        "seasons": [
+          4,
+          5,
+          6
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "coworker"
+      },
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Five years after the season 4 finale, Bree and Katherine now own a successful catering company, with Andrew working as Bree's personal assistant.",
+          "claim": "Bree and Katherine are partners in a catering company."
+        },
+        {
+          "episode": "S05E05",
+          "source": "fandom",
+          "section": "Edie",
+          "quote": "Orson will work for Katherine and Bree til Katherine decides he’s ready to be a partner.",
+          "claim": "Katherine has a partner's say over whether Orson joins the business."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "edie-dave-marriage",
+      "current": {
+        "source": "edie",
+        "target": "dave",
+        "type": "family",
+        "description": "Married during the 5-year jump; Dave has a secret vendetta.",
+        "seasons": [
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "spouse"
+      },
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Inside, Edie introduces her new husband, Dave Williams.",
+          "claim": "Edie returns to the lane married to Dave."
+        },
+        {
+          "episode": "S05E18",
+          "source": "fandom",
+          "section": "Edie",
+          "quote": "Edie believes the only reason Dave married her was so he had a cover story.",
+          "claim": "Edie learns that Dave married her to get close to Mike."
+        },
+        {
+          "episode": "S05E18",
+          "source": "fandom",
+          "section": "Edie",
+          "quote": "Dave grabs the phone and begins to strangle Edie but just as he is about to kill her, he lets go and she runs out of the house and starts driving away.",
+          "claim": "When she threatens to warn Mike, Dave nearly strangles her; she flees and dies in the car crash that follows."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "dave-mike-antagonistic",
+      "current": {
+        "source": "dave",
+        "target": "mike",
+        "type": "antagonistic",
+        "description": "Dave harbors a deep grudge against Mike connected to a past car accident.",
+        "seasons": [
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "enemy"
+      },
+      "evidence": [
+        {
+          "episode": "S05E10",
+          "source": "fandom",
+          "section": "Edie",
+          "quote": "In the end, Dave vows in front of Lila and Paige Dash's tombstone to make Mike pay for what he did by making him lose what Dave had",
+          "claim": "Dave blames Mike for the crash that killed his wife and daughter and vows revenge."
+        },
+        {
+          "episode": "S05E18",
+          "source": "fandom",
+          "section": "Edie",
+          "quote": "Dave tells Edie that Mike took everything he loved and was never punished so he needs to make things right.",
+          "claim": "Dave moved to the lane and befriended Mike (band, cheap rent, shared house) only to get close to him."
+        },
+        {
+          "episode": "S05E18",
+          "source": "fandom",
+          "section": "Edie",
+          "quote": "He grabs his gun and follows them but just as he is about to shoot Katherine, Edie texts him saying she knows everything and to come home immediately",
+          "claim": "His plan was to shoot Katherine, the woman Mike loves, on a camping trip."
+        }
+      ],
+      "note": "Mike himself takes Dave for a friend until the finale; the hostility is one-sided and hidden. From S05E20 Dave's target shifts to Susan (see the new record dave-susan-enemy)."
+    },
+    {
+      "id": "susan-jackson-romantic",
+      "current": {
+        "source": "susan",
+        "target": "jackson",
+        "type": "romantic",
+        "description": "House painter Susan dates after her divorce from Mike.",
+        "seasons": [
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "dating"
+      },
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Susan is in a secret relationship with her house painter, Jackson Braddock, but it is purely sexual: she doesn't let him spend the night, as she says she isn't ready for a relationship.",
+          "claim": "Susan has a secret, casual affair with her house painter after her divorce."
+        },
+        {
+          "episode": "S05E12",
+          "source": "fandom",
+          "section": "Susan & Edie",
+          "quote": "When they get free of the basement, Edie invites Dave to move back home, while Susan apparently ends her relationship with Jackson.",
+          "claim": "Susan ends it rather than move away with him."
+        },
+        {
+          "episode": "S05E21",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "The next day, Jackson apologizes and Susan decides to marry him.",
+          "claim": "Jackson returns asking her to marry him so that he can stay in the country; they get engaged, and he is arrested by immigration officers before the wedding (S05E22)."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "mike-katherine-romantic",
+      "current": {
+        "source": "mike",
+        "target": "katherine",
+        "type": "romantic",
+        "description": "Serious relationship; they almost get married.",
+        "seasons": [
+          5,
+          6
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "dating"
+      },
+      "evidence": [
+        {
+          "episode": "S05E07",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "After Andrew, Bree and Orson view the tape, they discover that Katherine and Mike are the ones having sex.",
+          "claim": "Mike and Katherine's relationship begins in secret."
+        },
+        {
+          "episode": "S05E16",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Mike moves in with Katherine and she decides to throw a housewarming party.",
+          "claim": "Mike moves in with Katherine."
+        },
+        {
+          "episode": "S05E22",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Mike casually asks Katherine to marry him and she excitedly says yes.",
+          "claim": "They get engaged; in the finale Mike leaves her at the airport on the way to their Las Vegas wedding to rescue Susan and MJ."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "bree-karl-romantic",
+      "current": {
+        "source": "bree",
+        "target": "karl",
+        "type": "romantic",
+        "description": "Affair; Karl is initially her divorce lawyer.",
+        "seasons": [
+          5,
+          6
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "affair"
+      },
+      "evidence": [
+        {
+          "episode": "S05E24",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "he grabs her and they kiss passionately, they stare into each other's eyes and Bree says, \"My knees haven't buckled yet.\"",
+          "claim": "The affair begins in the season finale, in Karl's office, moments after Bree fires him as her divorce lawyer."
+        },
+        {
+          "episode": "S05E24",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Bree finds out that Karl sent a man to assault Orson for threatening her with blackmail; when Bree confronts Karl, they end up making love.",
+          "claim": "Bree, still married to Orson, sleeps with Karl."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "andrew-alex-marriage",
+      "current": {
+        "source": "andrew",
+        "target": "alex",
+        "type": "family",
+        "description": "Married couple; Andrew's doctor husband.",
+        "seasons": [
+          5,
+          6,
+          7
+        ]
+      },
+      "verdict": "absent",
+      "evidence": [],
+      "note": "In season 5 Andrew and Alex are partners and then engaged, not married. S05E09: 'in a live-in relationship'; S05E10: 'Andrew's fiance, Alex' and 'Andrew also tells everyone he is getting married to his partner'; S05E12 has Andrew say Alex is 'not her son, husband, or employee'. Alex appears in five episodes (S05E09 to S05E12, S05E15), each covered by a plot section or summary, and none shows or mentions a wedding. The season 5 tie is proposed as the new record andrew-alex-dating."
+    },
+    {
+      "id": "gabrielle-juanita-family",
+      "current": {
+        "source": "gabrielle",
+        "target": "juanita2",
+        "type": "family",
+        "description": "Mother and daughter.",
+        "seasons": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Gabrielle is now the mother of two young daughters, Juanita and Celia.",
+          "claim": "Juanita is Gabrielle's elder daughter."
+        },
+        {
+          "episode": "S05E21",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Gaby tells Juanita that she should spend more time being more than just a shell and can wear makeup when she realizes she doesn't need it.",
+          "claim": "Gabrielle tries to teach Juanita about inner beauty after the girl is teased for not looking like her mother."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "gabrielle-celia-family",
+      "current": {
+        "source": "gabrielle",
+        "target": "celia",
+        "type": "family",
+        "description": "Mother and daughter.",
+        "seasons": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Gabrielle is now the mother of two young daughters, Juanita and Celia.",
+          "claim": "Celia is Gabrielle's younger daughter."
+        },
+        {
+          "episode": "S05E12",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Juanita and Celia both continue to disobey their mother, and make it clear that they love their dad more than Gabrielle",
+          "claim": "The girls defy Gabrielle while Carlos is at work."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "carlos-ana-family",
+      "current": {
+        "source": "carlos",
+        "target": "ana",
+        "type": "family",
+        "description": "Uncle and niece; Carlos becomes her legal guardian.",
+        "seasons": [
+          5,
+          6
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "other-family"
+      },
+      "evidence": [
+        {
+          "episode": "S05E24",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "Carlos says that the bottom line is that Ana is his niece and isn't going anywhere.",
+          "claim": "Ana is Carlos's niece, and he insists she stays with them."
+        },
+        {
+          "episode": "S05E23",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Carlos agrees to take her in, Gaby refuses at first but eventually gives in.",
+          "claim": "Carlos agrees to take Ana in when his dying Aunt Connie asks the family to."
+        }
+      ],
+      "note": "Season 5 shows Carlos taking Ana into his home; the words 'legal guardian' in the description do not occur in the season 5 sources."
+    },
+    {
+      "id": "gabrielle-ana-antagonistic",
+      "current": {
+        "source": "gabrielle",
+        "target": "ana",
+        "type": "antagonistic",
+        "description": "Gaby struggles to control the rebellious Ana.",
+        "seasons": [
+          5,
+          6
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "rival"
+      },
+      "evidence": [
+        {
+          "episode": "S05E24",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Ana moves into the Solis home and immediately goes head to head with Gabrielle.",
+          "claim": "Ana and Gabrielle clash from Ana's first day in the house."
+        },
+        {
+          "episode": "S05E24",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "she lies and says that she doesn't know what she did but Gaby wants to kick her out.",
+          "claim": "Ana plays Carlos against Gabrielle after Gabrielle lays down rules."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "karen-roberta-family",
+      "current": {
+        "source": "karen",
+        "target": "roberta",
+        "type": "family",
+        "description": "Sisters; they team up to investigate Dave.",
+        "seasons": [
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "sibling"
+      },
+      "evidence": [
+        {
+          "episode": "S05E06",
+          "source": "fandom",
+          "section": "Edie",
+          "quote": "Roberta tells her sister that she pulled Dave’s phone records and discovered he’s hiding something.",
+          "claim": "Roberta, Karen's sister, uses her job at the phone company to dig into Dave."
+        },
+        {
+          "episode": "S05E24",
+          "source": "fandom",
+          "section": "Summary",
+          "quote": "Karen and her sister, Roberta, break into Dave's home",
+          "claim": "The sisters break into Dave's house looking for evidence and are caught by the police."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "porter-anne-romantic",
+      "current": {
+        "source": "porter",
+        "target": "anne",
+        "type": "romantic",
+        "description": "Affair with an older married woman; leads to major trouble.",
+        "seasons": [
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "affair"
+      },
+      "evidence": [
+        {
+          "episode": "S05E06",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Elsewhere, Anne Schilling is with . . . her lover, Porter!",
+          "claim": "The teenage Porter is sleeping with Anne Schilling, his friend Kirby's mother."
+        },
+        {
+          "episode": "S05E07",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Lynette and Tom discover that Porter is having an affair with Anne, who is supposedly married to a husband who abuses her, and ask their son to end the affair.",
+          "claim": "Anne is married; Porter's parents find out and try to end it."
+        },
+        {
+          "episode": "S05E09",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Anne admits that she was never pregnant and leaves.",
+          "claim": "Anne told Porter she was pregnant; paid off by Lynette, she admits it was a lie and leaves town."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "warren-porter-antagonistic",
+      "current": {
+        "source": "warren",
+        "target": "porter",
+        "type": "antagonistic",
+        "description": "Warren threatens Porter after discovering the affair.",
+        "seasons": [
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "enemy",
+        "description": "Anne's husband and her teenage lover: Porter threatens Warren for beating Anne, and Warren blames Porter for the nightclub fire and threatens his life."
+      },
+      "evidence": [
+        {
+          "episode": "S05E08",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Porter is furious about Anne being injured, and he goes to the club to initiate a fight with Warren, which is prevented by Lynette.",
+          "claim": "Porter goes after Warren for beating Anne (he had stolen a gun to threaten him, S05E10)."
+        },
+        {
+          "episode": "S05E08",
+          "source": "fandom",
+          "section": "Edie",
+          "quote": "Anne's husband Warren, who is the owner of the burned down nightclub, blames Porter.",
+          "claim": "Warren blames Porter for the fire that destroys his club."
+        },
+        {
+          "episode": "S05E10",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Meanwhile, Porter meets Warren after his bail and Warren threatens his safety, so Porter runs off hiding.",
+          "claim": "Warren's threat makes Porter jump bail and hide."
+        }
+      ],
+      "note": "Description: the current one has Warren threatening Porter 'after discovering the affair'. In the sources the hostility runs both ways and Warren's threat comes after the fire he blames on Porter (S05E08, S05E10), so the description is rewritten."
+    },
+    {
+      "id": "susan-mj-family",
+      "current": {
+        "source": "susan",
+        "target": "mj",
+        "type": "family",
+        "description": "Mother and son.",
+        "seasons": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S05E03",
+          "source": "fandom",
+          "section": "Susan and Gabrielle",
+          "quote": "Susan's son MJ is suffering at the hands of a bully, but he did not want to tell who is bullying him.",
+          "claim": "MJ is Susan's son; she has custody of him after the divorce."
+        },
+        {
+          "episode": "S05E24",
+          "source": "fandom",
+          "section": "Act V",
+          "quote": "she grabs MJ by the hand and the two of them begin to run into the woods, away from Dave.",
+          "claim": "Susan tries to save MJ from Dave."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "mike-mj-family",
+      "current": {
+        "source": "mike",
+        "target": "mj",
+        "type": "family",
+        "description": "Father and son.",
+        "seasons": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S05E04",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Still later, Mike shows up at Susan’s home to say he’s moving in to Mary Alice’s old place so he can be close to his son.",
+          "claim": "Mike moves back to the lane to be near MJ."
+        },
+        {
+          "episode": "S05E24",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Mike discovers the crime Dave plans on committing and leaves Katherine alone at the airport to save his son and ex-wife.",
+          "claim": "Mike abandons his wedding trip to save MJ."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "carlos-bradley-employment",
+      "current": {
+        "source": "carlos",
+        "target": "bradley",
+        "type": "employment",
+        "description": "Bradley is Carlos's boss; Carlos later takes his job.",
+        "seasons": [
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "bradley",
+        "target": "carlos",
+        "kind": "employer"
+      },
+      "evidence": [
+        {
+          "episode": "S05E15",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Carlos's boss, Bradley Scott, gives Carlos a huge bonus when Gabrielle sees Bradley having an affair",
+          "claim": "Bradley is Carlos's boss and buys the Solises' silence about his affair with a bonus."
+        },
+        {
+          "episode": "S05E16",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "When Bradley shows up at her house, Gaby tells him she is done covering for him and if he doesn't tell Maria then she will so he tells her he will tell Maria and that Carlos is fired.",
+          "claim": "Bradley fires Carlos when Gabrielle refuses to keep covering for him."
+        },
+        {
+          "episode": "S05E17",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Carlos and Gaby play along to save face, and Carlos is promoted to Bradley's old job as company president.",
+          "claim": "After Bradley's death Carlos is given his job."
+        }
+      ],
+      "note": "Direction: Bradley is the employer, so source and target should be swapped (bradley -> carlos) for kind 'employer'."
+    },
+    {
+      "id": "dave-heller-employment",
+      "current": {
+        "source": "dave",
+        "target": "heller",
+        "type": "employment",
+        "description": "Doctor and patient.",
+        "seasons": [
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "professional"
+      },
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "wikipedia-article",
+          "section": "Plot",
+          "quote": "Later, Dave receives a phone call from Dr. Samuel Heller (Stephen Spinella), who reminds him that monthly check-ins are a condition of his release.",
+          "claim": "Dr. Heller is the psychiatrist Dave must report to every month as a condition of his release."
+        },
+        {
+          "episode": "S05E07",
+          "source": "fandom",
+          "section": "Edie",
+          "quote": "They discover that particular number belongs to Dr. Heller, a criminal psychologist.",
+          "claim": "Karen and Roberta trace Dave's monthly calls to Heller."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "dave-heller-antagonistic",
+      "current": {
+        "source": "dave",
+        "target": "heller",
+        "type": "antagonistic",
+        "description": "When Heller uncovers too much about Dave's past, their relationship ends violently.",
+        "seasons": [
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "killer",
+        "description": "Dave strangles Heller when the doctor works out whom he is targeting, and sets the nightclub fire to hide the body."
+      },
+      "evidence": [
+        {
+          "episode": "S05E08",
+          "source": "fandom",
+          "section": "Edie",
+          "quote": "Dave agrees and takes him to the storage room, ultimately killing his doctor by choking him to death, and lights a fire to cover up his act.",
+          "claim": "Dave strangles Dr. Heller in the nightclub's storage room and starts the fire to cover it up."
+        },
+        {
+          "episode": "S05E21",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "They tell him he was the one who burned up in the fire and are trying to figure out what he was doing there and why he was backstage.",
+          "claim": "The police later identify the burned body as Heller's."
+        }
+      ],
+      "note": "Description: the current one ('their relationship ends violently') avoids saying what happens. Dave kills Heller in S05E08, so kind 'killer' with a plain description."
+    },
+    {
+      "id": "carlos-virginia-employment",
+      "current": {
+        "source": "carlos",
+        "target": "virginia",
+        "type": "employment",
+        "description": "Virginia hires Carlos as her massage therapist.",
+        "seasons": [
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "professional",
+        "description": "Wealthy massage client of Carlos who wants him as her personal masseur and tries to make his family her own."
+      },
+      "evidence": [
+        {
+          "episode": "S05E06",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "She’s enthused about Carlos’s magic hands and wants Carlos to consider a proposal to go to Europe for two months as her personal masseur for 100,000 dollars.",
+          "claim": "Virginia, a client of Carlos at the country club, offers to take him to Europe as her personal masseur."
+        },
+        {
+          "episode": "S05E07",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Furious, Virginia called the country club's manager to get Carlos fired.",
+          "claim": "When Gabrielle shuts her out, Virginia gets Carlos fired from the club."
+        },
+        {
+          "episode": "S05E08",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Virginia gives Carlos his job back and adds both Carlos and Gabrielle to her will, making them sole heirs of her fortune.",
+          "claim": "She then has him reinstated and makes the Solises her heirs."
+        }
+      ],
+      "note": "Kind: Virginia is Carlos's massage client (masseur and the person he treats), so 'professional' rather than 'employer'. Description: the current one says she 'hires Carlos as her massage therapist'; in the sources she proposes a two-month job in Europe that is never shown happening, while he goes on working at the country club, where she can get him fired and rehired."
+    },
+    {
+      "id": "gabrielle-virginia-antagonistic",
+      "current": {
+        "source": "gabrielle",
+        "target": "virginia",
+        "type": "antagonistic",
+        "description": "Conflict over Virginia's intrusion into their family.",
+        "seasons": [
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "enemy"
+      },
+      "evidence": [
+        {
+          "episode": "S05E07",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Gaby refused and after Virginia's insistence, Gaby lost her patience and shoos her out.",
+          "claim": "Gabrielle throws Virginia out of Celia's birthday party after she tries to act as the girls' grandmother; Virginia retaliates by getting Carlos fired."
+        },
+        {
+          "episode": "S05E08",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Furious at being told how to raise her kids, Gaby rejects Virginia's offers.",
+          "claim": "Gabrielle turns down Virginia's inheritance rather than let her run the family."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "carlos-maria-neighbor",
+      "current": {
+        "source": "carlos",
+        "target": "maria",
+        "type": "neighbor",
+        "description": "Neighbors/Friends; Carlos becomes godfather to her child.",
+        "seasons": [
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "friend",
+        "description": "Wife of Carlos's boss Bradley; she names Carlos and Gabrielle godparents of her unborn child."
+      },
+      "evidence": [
+        {
+          "episode": "S05E15",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Gabrielle starts feeling guilty over not telling Bradley's wife, Maria, who names her and Carlos as their unborn child's godparents.",
+          "claim": "Maria asks Carlos and Gabrielle to be godparents of the baby she is expecting."
+        },
+        {
+          "episode": "S05E16",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "She proceeds to call Gaby and Carlos who discover his body and Gaby comforts her while Carlos calls the police.",
+          "claim": "After stabbing Bradley, Maria calls the Solises, the friends she turns to."
+        }
+      ],
+      "note": "Description: the Scotts are not neighbours in any season 5 source; Maria is the wife of Carlos's boss. The tie is with the couple, and in the sources it is Gabrielle who deals with Maria most."
+    },
+    {
+      "id": "susan-hobson-employment",
+      "current": {
+        "source": "susan",
+        "target": "hobson",
+        "type": "employment",
+        "description": "Principal at Oakridge Academy; Susan works there to get a tuition discount for MJ.",
+        "seasons": [
+          5,
+          6
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "hobson",
+        "target": "susan",
+        "kind": "employer"
+      },
+      "evidence": [
+        {
+          "episode": "S05E14",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "She makes such a heartfelt plea that they hire her as an assistant, even though she's overqualified for the job.",
+          "claim": "The private school hires Susan as an art assistant, which halves MJ's tuition."
+        },
+        {
+          "episode": "S05E18",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "During the subsequent parent-teacher conference with the principal, Karl tells Susan that she still hates him and doesn't want his son in her class",
+          "claim": "The principal chairs a conference between Susan, as teacher, and Karl."
+        }
+      ],
+      "note": "Direction: the principal is the employer, so source and target should be swapped (hobson -> susan). The plot sections never name him: they say 'the private school', 'they hire her' and 'the principal'; that the principal is Hobson rests on the cast lists of S05E14 and S05E18 ('John Rubinstein - Principal Hobson'). Susan's direct boss, per S05E17, is Jessie."
+    },
+    {
+      "id": "bree-eli-neighbor",
+      "current": {
+        "source": "bree",
+        "target": "eli",
+        "type": "neighbor",
+        "description": "Handyman who inspires Bree to turn her recipes into a cookbook.",
+        "seasons": [
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "friend"
+      },
+      "evidence": [
+        {
+          "episode": "S05E13",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Eli then presents her with the cookbook telling her he had it and made several recipes including Bree's Cajun Lasagna.",
+          "claim": "Flashback: after Rex's funeral Eli returns the cookbook Bree had abandoned when Rex laughed at the idea, having cooked from it himself."
+        }
+      ],
+      "note": "Kind: Eli is the women's handyman, so the tie is partly one of employment; 'friend' follows the episode, in which the women organise his funeral and each remembers what he did for her personally."
+    },
+    {
+      "id": "lynette-eli-neighbor",
+      "current": {
+        "source": "lynette",
+        "target": "eli",
+        "type": "neighbor",
+        "description": "Eli helps Lynette when she is overwhelmed with work and neglecting Penny.",
+        "seasons": [
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "friend"
+      },
+      "evidence": [
+        {
+          "episode": "S05E13",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Eli retrieves Penny and Lynette is moved to tears, disgusted with herself for putting work above caring for her daughter.",
+          "claim": "Flashback: Eli rescues the baby Penny, whom Lynette, distracted by a work call, has left in a hot car."
+        }
+      ],
+      "note": "Kind: Eli is the women's handyman, so the tie is partly one of employment; 'friend' follows the episode, in which the women organise his funeral and each remembers what he did for her personally."
+    },
+    {
+      "id": "susan-eli-neighbor",
+      "current": {
+        "source": "susan",
+        "target": "eli",
+        "type": "neighbor",
+        "description": "Eli is a comforting presence whenever men walk out on Susan.",
+        "seasons": [
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "friend"
+      },
+      "evidence": [
+        {
+          "episode": "S05E13",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "She recalls how Eli changed the locks for her when Karl left her for Brandi and Mike left her after the car accident.",
+          "claim": "Flashbacks: Eli changed Susan's locks, and consoled her, each time a husband left."
+        },
+        {
+          "episode": "S05E13",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Susan rushes to the store to buy a bottle of wine so that she and Eli can toast to his retirement.",
+          "claim": "On his last day of work, before he dies on her roof, Susan goes to buy wine to toast his retirement."
+        }
+      ],
+      "note": "Kind: Eli is the women's handyman, so the tie is partly one of employment; 'friend' follows the episode, in which the women organise his funeral and each remembers what he did for her personally."
+    },
+    {
+      "id": "gabrielle-eli-neighbor",
+      "current": {
+        "source": "gabrielle",
+        "target": "eli",
+        "type": "neighbor",
+        "description": "Eli helps Gabrielle make new friends when she first moves to Wisteria Lane.",
+        "seasons": [
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "friend"
+      },
+      "evidence": [
+        {
+          "episode": "S05E13",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Eli suggests he can put in a word with the other ladies of Wisteria Lane and Gaby can host one of the weekly poker games.",
+          "claim": "Flashback: Eli gets the lonely newcomer Gabrielle invited into the neighbours' poker game, and later tells her why she offended them."
+        }
+      ],
+      "note": "Kind: Eli is the women's handyman, so the tie is partly one of employment; 'friend' follows the episode, in which the women organise his funeral and each remembers what he did for her personally."
+    },
+    {
+      "id": "edie-eli-neighbor",
+      "current": {
+        "source": "edie",
+        "target": "eli",
+        "type": "neighbor",
+        "description": "Eli forms a special bond with Edie after her second husband leaves her.",
+        "seasons": [
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "friend"
+      },
+      "evidence": [
+        {
+          "episode": "S05E13",
+          "source": "fandom",
+          "section": "Edie",
+          "quote": "After Umberto reveals he is gay and leaves Edie, Eli is there and a man-hungry and drunk Edie cheers herself up by sleeping with him.",
+          "claim": "Flashback: Eli reassures Edie during her marriage troubles, and she sleeps with him after her husband leaves her."
+        },
+        {
+          "episode": "S05E13",
+          "source": "fandom",
+          "section": "Summary",
+          "quote": "Edie looks back on their special friendship",
+          "claim": "The episode summary calls it a special friendship."
+        }
+      ],
+      "note": "Kind: Eli is the lane's handyman, so the tie is partly one of employment; 'friend' follows the episode summary ('their special friendship'). The description's 'second husband' matches the Wikipedia summary of S05E13."
+    },
+    {
+      "id": "carlos-lucy-employment",
+      "current": {
+        "source": "carlos",
+        "target": "lucy",
+        "type": "employment",
+        "description": "College ex-girlfriend who works with Carlos and makes Gaby jealous.",
+        "seasons": [
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "employer",
+        "description": "Carlos's ex-girlfriend, whom he hires as an executive and soon fires; her presence makes Gaby jealous."
+      },
+      "evidence": [
+        {
+          "episode": "S05E17",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Carlos hires his ex-roommate Lucy Blackburn and Gaby is fine with it at first but grows jealous so she demands Carlos hire Lynette.",
+          "claim": "Carlos, newly made company president, hires Lucy."
+        },
+        {
+          "episode": "S05E18",
+          "source": "fandom",
+          "section": "Lynette & Gabrielle",
+          "quote": "Carlos decides he wants a different future for the company and fire Lucy, which pleases both Gabby and Lynette.",
+          "claim": "Carlos fires Lucy after seeing how she treats the staff and his daughters."
+        }
+      ],
+      "note": "Description: 'College' is not in the season 5 sources, and they disagree on what Lucy was to Carlos: the Wikipedia summary of S05E17 says 'Carlos's ex-girlfriend', the Fandom plot says 'his ex-roommate'. The proposed description also records that he is her employer and that he fires her."
+    },
+    {
+      "id": "gabrielle-lucy-antagonistic",
+      "current": {
+        "source": "gabrielle",
+        "target": "lucy",
+        "type": "antagonistic",
+        "description": "Gaby is threatened by Lucy's closeness to Carlos and asks Lynette to spy on them.",
+        "seasons": [
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "rival"
+      },
+      "evidence": [
+        {
+          "episode": "S05E17",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Carlos gets a promotion, which will lead to him working with Lucy, an overweight woman in her late 30s who is Carlos's ex-girlfriend, forcing Gabrielle to provide Lynette a job at Carlos's company so that she can spy on him.",
+          "claim": "Gabrielle sees Carlos's ex as a threat and plants Lynette in the company as her spy."
+        },
+        {
+          "episode": "S05E17",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Through Lucy, Lynette figures out why Gaby hired her and as long as Lynette gets her $100,000 salary she will continue to be Gaby's spy.",
+          "claim": "Lynette agrees to go on spying."
+        }
+      ],
+      "note": "The rivalry is one-sided jealousy on Gabrielle's part: the sources show no confrontation between Gabrielle and Lucy herself, and it lasts two episodes (S05E17 and S05E18)."
+    },
+    {
+      "id": "orson-rose-antagonistic",
+      "current": {
+        "source": "orson",
+        "target": "rose",
+        "type": "antagonistic",
+        "description": "Elderly neighbor Orson steals from during his kleptomania phase.",
+        "seasons": [
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "enemy"
+      },
+      "evidence": [
+        {
+          "episode": "S05E18",
+          "source": "fandom",
+          "section": "Edie",
+          "quote": "Meanwhile, Orson breaks into Rose Kemper's home but she catches him and hits him in the head with baseball bat, and he quickly runs out the front door.",
+          "claim": "Orson breaks into Rose's house to steal and she beats him off with a baseball bat; fleeing, he causes Edie's fatal crash."
+        },
+        {
+          "episode": "S05E20",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Orson asks the doctor about Rose's condition, but he cannot discuss it so Orson tries to get them to have her placed in a nursing home by hinting that if she hurt herself or anyone else the hospital could be held responsible.",
+          "claim": "To discredit the only witness, Orson tries to have Rose put in a nursing home."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "orson-bree-antagonistic",
+      "current": {
+        "source": "orson",
+        "target": "bree",
+        "type": "antagonistic",
+        "description": "Conflicts over kleptomania (S5), blackmail/paralysis (S6), and stalking (S8).",
+        "seasons": [
+          5,
+          6,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "enemy",
+        "description": "Spouses turned adversaries: his stealing to spite her, her attempt to divorce him and his blackmail to keep her (from S5), with further conflicts in later seasons."
+      },
+      "evidence": [
+        {
+          "episode": "S05E18",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Orson tells her that he is stealing to hurt Bree.",
+          "claim": "Orson's kleptomania is aimed at Bree, whom he accuses of emasculating him."
+        },
+        {
+          "episode": "S05E23",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "The next day, Orson tells Bree he filed an insurance claim under both their names and threatens to send her to jail for insurance fraud.",
+          "claim": "When Bree stages a burglary to hide assets and asks for a divorce, Orson blackmails her into staying."
+        },
+        {
+          "episode": "S05E24",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "I'm being blackmailed by a man I'm growing to despise and if I don't pretend to love him, he can have me arrested.",
+          "claim": "Bree describes her position to Karl."
+        }
+      ],
+      "note": "Description: the current one dates the blackmail to season 6, but Orson's blackmail of Bree over the insurance fraud begins in S05E23. I can only vouch for season 5; the proposed wording leaves the later conflicts (paralysis, stalking) to the reviewers of seasons 6 and 8."
+    },
+    {
+      "id": "bree-katherine-friends-rivals",
+      "current": {
+        "source": "bree",
+        "target": "katherine",
+        "type": "antagonistic",
+        "description": "Friends turned rivals in business and romance (especially over Mike).",
+        "seasons": [
+          4,
+          5,
+          6
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "rival",
+        "description": "Business partners whose friendship is strained by rivalry over credit for, and control of, the catering company."
+      },
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "After reading the galley, Katherine discovers Bree has used at least a dozen of her recipes without credit or consent.",
+          "claim": "Katherine resents Bree taking the credit, and her recipes, for the cookbook."
+        },
+        {
+          "episode": "S05E01",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Later, as a TV crew comes to interview Bree at work, Katherine slyly fakes a wrist injury to force Bree to make one of those recipes, a croquembouche, which requires a sugar net icing.",
+          "claim": "Katherine sabotages Bree's television interview."
+        },
+        {
+          "episode": "S05E04",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Later, Orson asks Bree to become her business partner, but Katherine quietly but decisively makes her tell her husband no.",
+          "claim": "Katherine blocks Orson from becoming a partner."
+        }
+      ],
+      "note": "Description: season 5 shows no rivalry 'in romance' between Bree and Katherine and none over Mike; Mike dates Katherine, and Bree's only part in it is warning Katherine about hurting Susan (S05E07). The rivalry is over the business, mostly early in the season; the friendship itself is proposed as the new record bree-katherine-friend."
+    },
+    {
+      "id": "susan-katherine-mike-triangle",
+      "current": {
+        "source": "susan",
+        "target": "katherine",
+        "type": "antagonistic",
+        "description": "Rivalry over Mike after Susan and Mike split.",
+        "seasons": [
+          4,
+          5,
+          6
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "rival"
+      },
+      "evidence": [
+        {
+          "episode": "S05E14",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "When Susan finds out that Mike just bought Katherine a stunning pearl necklace, she's furious, assuming that he's blowing what money he has on his new girlfriend.",
+          "claim": "Susan resents what Mike spends on Katherine and tries to steal the necklace."
+        },
+        {
+          "episode": "S05E15",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "When Susan discovers this, she confronts Katherine and tells her to stay away from her son.",
+          "claim": "Susan is jealous of Katherine's hold on MJ."
+        },
+        {
+          "episode": "S05E23",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Katherine is forced to reveal that Mike has no idea about Susan marrying Jackson for his green card and she was the one who sent the message about getting the alimony.",
+          "claim": "Katherine deceives Susan and Mike to keep her own wedding on course, because she feels Mike is not over Susan."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "gabrielle-boblee-friends",
+      "current": {
+        "source": "gabrielle",
+        "target": "bob",
+        "type": "neighbor",
+        "description": "Neighbors; Bob and Lee often comment on Gaby’s drama.",
+        "seasons": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "unverified",
+      "evidence": [],
+      "note": "No season 5 source shows Gabrielle interacting with Bob or Lee. I searched the 24 episode files for sentences naming Gabrielle with either man: the only link is S05E05, where 'she wants to get Bob to sue the guy who botched her vasectomy' (a mention; Bob is not in the scene). Bob is in the cast lists of seven episodes and Lee of nine, mostly in the Scavo, Susan and Bree storylines. The tie is plausible (they share the lane and its group scenes, such as the parties in S05E01 and S05E05), but a scene list or transcript showing them together would be needed."
+    },
+    {
+      "id": "bob-lee-married",
+      "current": {
+        "source": "bob",
+        "target": "lee",
+        "type": "family",
+        "description": "Married couple; the primary gay couple on Wisteria Lane.",
+        "seasons": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "spouse"
+      },
+      "evidence": [
+        {
+          "episode": "S05E11",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "After Susan overhears Bob and Lee arguing that Bob doesn't have time to go clubbing with Lee, Susan offers to go with Lee.",
+          "claim": "Bob and Lee bicker as a couple about how little time Bob has for Lee."
+        },
+        {
+          "episode": "S05E17",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Bree sees Orson coming out of Bob and Lee's, and after she catches up to him she sees that he stole one of their mugs.",
+          "claim": "They share a house on the lane."
+        },
+        {
+          "episode": "S05E24",
+          "source": "fandom",
+          "section": "Trivia",
+          "quote": "In season 4, Bob and Lee have a civil ceremony.",
+          "claim": "They were joined in a civil ceremony in season 4."
+        }
+      ],
+      "note": "The season 5 plot sections show Bob and Lee as a couple sharing a home; that they are married rests on the trivia line about their season 4 civil ceremony."
+    },
+    {
+      "id": "bree-boblee-neighbors",
+      "current": {
+        "source": "bree",
+        "target": "bob",
+        "type": "neighbor",
+        "description": "Neighbors and occasional allies in neighborhood politics.",
+        "seasons": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "neighbor"
+      },
+      "evidence": [
+        {
+          "episode": "S05E10",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "When Bree has Andrew's fiance, Alex, are over for dinner, she finds out from Bob and Lee that he was in a gay porn movie.",
+          "claim": "Bob and Lee are guests at Bree's dinner for Alex and tell her about his past."
+        }
+      ],
+      "note": "The record's target is Bob, but it stands for the couple; season 5 shows nothing of the 'neighborhood politics' in the description."
+    },
+    {
+      "id": "susan-julie-family",
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S05E08",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Susan confronts Julie after the incident, and Julie confesses that she feels that marriage is a joke after witnessing Susan's two marriages fail.",
+          "claim": "Julie visits with a much older boyfriend; Susan interferes, and learns that her own failed marriages have put her daughter off marrying."
+        },
+        {
+          "episode": "S05E08",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "When he proposes to her, Julie refuses, which makes Susan learn that her daughter does not believe in marriage because of the consequences of her own mother's marriages.",
+          "claim": "Julie is Susan's daughter."
+        }
+      ],
+      "note": "The graph leaves this record out of season 5; Julie's visit is Susan's storyline in S05E08."
+    },
+    {
+      "id": "bree-rex-marriage",
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "spouse"
+      },
+      "evidence": [
+        {
+          "episode": "S05E13",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Rex tells her he wasn't serious, and as a result Bree stops and leaves the cookbook.",
+          "claim": "Flashback to the marriage: Rex suggests Bree get a job, then laughs off her starting a cookbook."
+        },
+        {
+          "episode": "S05E08",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Sandra Birch, a reporter, hopes to expose the truth about Bree's imperfections and learns about Orson being in jail, Bree's first husband Rex being involved in S&M and her failure as a mother.",
+          "claim": "Rex was Bree's first husband."
+        }
+      ],
+      "note": "The graph places this marriage in seasons 1 and 2 only; S05E13 depicts it in flashback (a dinner with the Scavos and a scene in Bree's kitchen), which by the README's rule puts it in season 5 as well."
+    },
+    {
+      "id": "edie-travers-family",
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S05E19",
+          "source": "fandom",
+          "section": "Act V",
+          "quote": "Travers asks how he could forgive his mother for abandoning him with his father and not even trying to raise him.",
+          "claim": "Travers resents Edie for leaving him with his father; Karen then tells him why she did."
+        },
+        {
+          "episode": "S05E19",
+          "source": "fandom",
+          "section": "Act V",
+          "quote": "Edie, defending herself, says that she gave Travers up because she wanted to protect him from herself.",
+          "claim": "Flashback: Edie tells Karen she gave up custody of her son for his own good."
+        }
+      ],
+      "note": "The graph places this record in season 3 only; S05E19 turns on it (the women take Edie's ashes to her son)."
+    },
+    {
+      "id": "bree-melina-antagonistic",
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "rival"
+      },
+      "evidence": [
+        {
+          "episode": "S05E11",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Bree and Alex's mother, Melina, compete for Alex and Andrew's affections, and when Bree feels that Melina is plotting to make them move to Oakdale, she buys the boys a nice house from Edie on Wisteria Lane to keep them nearby.",
+          "claim": "Bree and Melina compete over where Andrew and Alex will live; Bree wins by buying them a house on the lane."
+        }
+      ],
+      "note": "The graph places this record in season 6 only; the rivalry is the Bree storyline of S05E11."
+    },
+    {
+      "id": "alex-melina-family",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "melina",
+        "target": "alex",
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S05E11",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Bree clashes immediately with Alex's mother, Melina, an uncouth woman who immediately demands Alex and Andrew will spend Christmas with her.",
+          "claim": "Melina is Alex's mother and wants the couple near her."
+        }
+      ],
+      "note": "The graph places this record in season 6 only; Melina's episode is S05E11. Direction: Melina is the parent, so source and target should be swapped (melina -> alex) for kind 'parent'."
+    },
+    {
+      "id": "susan-jessie-employment",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "jessie",
+        "target": "susan",
+        "kind": "employer"
+      },
+      "evidence": [
+        {
+          "episode": "S05E17",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Susan tries to be friendly with Jessie, her boss at Oakridge, so that she gets a good evaluation, but freaks out when her friendliness gets translated into romance by Jessie, who is a lesbian.",
+          "claim": "Jessie is Susan's boss at Oakridge and misreads her friendliness as romantic interest."
+        },
+        {
+          "episode": "S05E17",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Susan learns that Jessie will be evaluating her throughout the week so she invites Jessie over, hoping to get a good evaluation.",
+          "claim": "Jessie evaluates Susan's work at the school."
+        }
+      ],
+      "note": "The graph places this record in season 6 only; the storyline it describes is S05E17. Direction: Jessie is the boss, so source and target should be swapped (jessie -> susan) for kind 'employer'."
+    },
+    {
+      "id": "lynette-katherine-neighbor",
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "friend"
+      },
+      "evidence": [
+        {
+          "episode": "S05E19",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Katherine announces that she’s got some errands to run, so she’ll be back to take Lynette to chemo.",
+          "claim": "Flashback to Lynette's cancer: Katherine cooks for her, fluffs her pillows and is to drive her to chemotherapy."
+        },
+        {
+          "episode": "S05E14",
+          "source": "fandom",
+          "section": "Lynette & Bree",
+          "quote": "Lynette excuses herself and Katherine reveals that the Scavos are having money problems.",
+          "claim": "Katherine is close enough to Lynette to know about the Scavos' money troubles."
+        }
+      ],
+      "note": "The graph has this record in season 8 only, with a description about season 8 ('Old friend who returns to offer Lynette a high-powered job opportunity'). Season 5 shows the friendship itself, mainly in the S05E19 flashback; the description would need widening if the record is to cover both."
+    },
+    {
+      "id": "susan-mike-ex-spouse",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "susan",
+        "target": "mike",
+        "type": "family",
+        "kind": "ex-spouse",
+        "description": "Divorced after the car accident that killed Lila and Paige Dash; they share custody of MJ."
+      },
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "wikipedia-article",
+          "section": "Plot",
+          "quote": "As a result, the couple divorced and now share custody of their son, M.J. (Mason Vale Cotton).",
+          "claim": "The crash led to their divorce; they share custody of MJ."
+        },
+        {
+          "episode": "S05E05",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "He signs the divorce papers and exits.",
+          "claim": "Flashback: after a year's separation Mike signs the divorce papers although Susan wavers."
+        },
+        {
+          "episode": "S05E14",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "She pressures Mike for money but he insists he has none to spare.",
+          "claim": "As ex-spouses they argue over money for MJ's school; Mike pays Susan alimony (S05E22)."
+        }
+      ],
+      "note": "New record. Throughout season 5 Susan and Mike are ex-spouses and co-parents; the graph has only the single romantic record susan-mike-romantic for them."
+    },
+    {
+      "id": "susan-mike-spouse",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "susan",
+        "target": "mike",
+        "type": "family",
+        "kind": "spouse",
+        "description": "Married, with a son; the marriage ends in divorce after a fatal car accident."
+      },
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "However, one Tuesday night, Susan and Mike leave their house to go to a restaurant to celebrate their anniversary - The happy couple hop into their car.",
+          "claim": "Flashback: Susan and Mike, married, set out to celebrate their anniversary on the night of the crash."
+        },
+        {
+          "episode": "S05E01",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "The heated argument reaches a boiling point, with Mike storming out of the house.",
+          "claim": "Flashback: the marriage breaks down in the aftermath of the accident."
+        }
+      ],
+      "note": "New record. The graph has no marriage record for Susan and Mike, only susan-mike-romantic. Season 5 depicts the marriage in flashbacks (S05E01, S05E05, S05E24), which by the README's rule places it in this season; the reviewers of the seasons in which they are married will presumably propose the same id."
+    },
+    {
+      "id": "bree-katherine-friend",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "bree",
+        "target": "katherine",
+        "type": "neighbor",
+        "kind": "friend",
+        "description": "Close friends as well as business partners; Katherine saw Bree through a relapse into drinking."
+      },
+      "evidence": [
+        {
+          "episode": "S05E05",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Katherine tells Bree not to tell Orson about the problem; Katherine’s moving in with Bree to help her and vows to get her through the problems.",
+          "claim": "Flashback: when Bree starts drinking again while Orson is in prison, Katherine moves in and gets her through it."
+        },
+        {
+          "episode": "S05E06",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "She should be with family; Bree says she thinks of Katherine as her sister and cares about her deeply.",
+          "claim": "Bree tells Katherine she thinks of her as a sister."
+        }
+      ],
+      "note": "New record. The graph has only a business record and an antagonistic 'friends turned rivals' record for Bree and Katherine; in season 5 they are above all close friends."
+    },
+    {
+      "id": "karen-edie-friend",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "karen",
+        "target": "edie",
+        "type": "neighbor",
+        "kind": "friend",
+        "description": "Neighbours and drinking companions who confide in each other; Karen holds Edie's spare key."
+      },
+      "evidence": [
+        {
+          "episode": "S05E19",
+          "source": "fandom",
+          "section": "Act V",
+          "quote": "Karen then opens another bottle of whisky and pours an upset Edie a glass.",
+          "claim": "Flashback: Edie drops in on Karen on the anniversary of her son's death and confides that she gave up her own son."
+        },
+        {
+          "episode": "S05E24",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Roberta says that she can't believe that Edie gave her a key, Karen asks why she wouldn't as she trusted her",
+          "claim": "Edie trusted Karen with a key to her house."
+        },
+        {
+          "episode": "S05E18",
+          "source": "fandom",
+          "section": "Edie",
+          "quote": "The next day, Edie tells Karen that Dave lost his wife and 3-year-old daughter which makes Karen sorry she ever doubted him.",
+          "claim": "Edie confides in Karen what she has learned about Dave's past."
+        }
+      ],
+      "note": "New record. Karen is the neighbour closest to Edie in season 5: she visits, drinks and confides with her, and after Edie's death decides where her ashes go (S05E19)."
+    },
+    {
+      "id": "karen-dave-enemy",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "karen",
+        "target": "dave",
+        "type": "antagonistic",
+        "kind": "enemy",
+        "description": "Karen distrusts Dave from the start and investigates him; he retaliates by making her look senile."
+      },
+      "evidence": [
+        {
+          "episode": "S05E02",
+          "source": "fandom",
+          "section": "Edie",
+          "quote": "Karen ponders about Dave's true motives and teams up with Katherine to learn more about him.",
+          "claim": "After her cat goes missing and Dave uses it to extract an apology to Edie from her, Karen suspects him and starts investigating."
+        },
+        {
+          "episode": "S05E05",
+          "source": "fandom",
+          "section": "Edie",
+          "quote": "In still another flashback, Dave breaks into Mrs. McCluskey’s house and moves things around.",
+          "claim": "Dave gaslights Karen so that she attacks him at her own birthday party and is taken to hospital, discredited."
+        },
+        {
+          "episode": "S05E24",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Karen opens the door and her and Roberta enter Dave's house, Karen tells Roberta to look for anything that could tie Dave to Dr. Heller, his files, papers and even trash.",
+          "claim": "In the finale Karen and her sister break into Dave's house and help the police work out who he is."
+        }
+      ],
+      "note": "New record. Karen's suspicion of Dave is a storyline running through the whole season (S05E02 to S05E07, S05E11, S05E23, S05E24)."
+    },
+    {
+      "id": "dave-susan-enemy",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "dave",
+        "target": "susan",
+        "type": "antagonistic",
+        "kind": "enemy",
+        "description": "On learning that Susan was the driver in the crash that killed his family, Dave sets out to make her suffer by killing her son."
+      },
+      "evidence": [
+        {
+          "episode": "S05E20",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Realizing he is targeting the wrong resident, Dave plans on killing M.J. to hurt Susan.",
+          "claim": "Susan tells Dave she was the driver; he switches his revenge from Mike to her."
+        },
+        {
+          "episode": "S05E24",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "\"And you're gonna stay there and watch as Mike kills your child just like you killed mine. I told you it was poetic.\"",
+          "claim": "Dave kidnaps Susan and MJ and stages a crash at the scene of the first one; at the last moment he lets MJ out of the car."
+        }
+      ],
+      "note": "New record. The last five episodes of the season turn on Dave's plan against Susan and MJ."
+    },
+    {
+      "id": "susan-liladash-killer",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "susan",
+        "target": "liladash",
+        "type": "antagonistic",
+        "kind": "killer",
+        "description": "Susan was driving the car in the accidental collision that killed Lila and her daughter Paige; Mike took the blame."
+      },
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "A tragic car accident forced Susan and Mike apart when Susan's car crashed into Lila Dash's car, killing her and her daughter Paige.",
+          "claim": "Lila and Paige Dash died in the collision with Susan and Mike's car."
+        },
+        {
+          "episode": "S05E20",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Susan reveals that she was driving, but did not have her license as she switched purses, so Mike took the blame and she tells Dave she knows about guilt.",
+          "claim": "Susan, not Mike, was at the wheel."
+        }
+      ],
+      "note": "New record, and a judgement call for the orchestrator: it was an accident (Lila drove through a junction whose stop sign had fallen, S05E01 teaser), not a crime, and the two women never met. It is proposed with kind 'killer' because the season's whole revenge plot rests on Susan having killed Dave's family ('just like you killed mine', S05E24). Paige died in the same crash; no separate record is proposed for her."
+    },
+    {
+      "id": "dave-liladash-spouse",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "dave",
+        "target": "liladash",
+        "type": "family",
+        "kind": "spouse",
+        "description": "Dave's first wife, killed in the crash with the Delfinos' car; her death drives his revenge."
+      },
+      "evidence": [
+        {
+          "episode": "S05E24",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "The first thing Lila Dash thought about that fateful morning was her husband, Dave.",
+          "claim": "Flashback to Lila's last day: Dave is her husband."
+        },
+        {
+          "episode": "S05E10",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Dave starts to lose his grip on reality and sees visions of his first wife and daughter, who were Lila and Paige Dash, and he swears to take revenge on Mike for \"killing\" them.",
+          "claim": "Dave hallucinates his dead wife and daughter and swears revenge for them."
+        }
+      ],
+      "note": "New record. The marriage is depicted in the S05E24 flashbacks and is the motive for the season's mystery."
+    },
+    {
+      "id": "dave-paigedash-parent",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "dave",
+        "target": "paigedash",
+        "type": "family",
+        "kind": "parent",
+        "description": "Father and daughter; Paige was killed as a small child in the crash."
+      },
+      "evidence": [
+        {
+          "episode": "S05E24",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "she looks over at Dave who is entertaining their daughter, Paige with her stuffed animal.",
+          "claim": "Flashback: Dave plays with his daughter Paige on the evening she died."
+        },
+        {
+          "episode": "S05E17",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Meanwhile, Edie goes to the local newspaper to dig up information on Dave's family and learns that Dave had a daughter that was killed in the same crash as his wife.",
+          "claim": "Edie discovers that Dave lost a daughter as well as a wife."
+        }
+      ],
+      "note": "New record."
+    },
+    {
+      "id": "liladash-paigedash-parent",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "liladash",
+        "target": "paigedash",
+        "type": "family",
+        "kind": "parent",
+        "description": "Mother and daughter; they died together in the car crash."
+      },
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "Lila is taking care of her daughter, Paige at a Fairview Flyers base-ball game and Susan and MJ are sitting behind them",
+          "claim": "Lila is Paige's mother; the premiere shows them repeatedly crossing Susan's path."
+        },
+        {
+          "episode": "S05E24",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "But there would be no tomorrows for Lila and Paige Dash...",
+          "claim": "They die together on the way to buy ice cream."
+        }
+      ],
+      "note": "New record."
+    },
+    {
+      "id": "dave-tom-friend",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "dave",
+        "target": "tom",
+        "type": "neighbor",
+        "kind": "friend",
+        "description": "Bandmates and friends until Tom learns that Dave implicated Porter in the nightclub fire."
+      },
+      "evidence": [
+        {
+          "episode": "S05E03",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Dave and Tom begin a garage band, despite Lynette's objections.",
+          "claim": "Dave befriends Tom by starting a garage band with him (as a way to reach Mike)."
+        },
+        {
+          "episode": "S05E14",
+          "source": "fandom",
+          "section": "Edie",
+          "quote": "Tom goes to Dave's house and punches him out, but Dave eventually overpowers him, and their friendship instantly dies.",
+          "claim": "The friendship ends when Lee tells Tom that Dave was the witness who implicated Porter."
+        }
+      ],
+      "note": "New record. The band (S05E03 to S05E08) is how Dave works his way into the men's circle."
+    },
+    {
+      "id": "anne-warren-spouse",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "anne",
+        "target": "warren",
+        "type": "family",
+        "kind": "spouse",
+        "description": "Married; Warren is violent towards Anne."
+      },
+      "evidence": [
+        {
+          "episode": "S05E08",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Unfortunately Anne's husband Warren Schilling overhears and asks Lynette to leave.",
+          "claim": "Warren is Anne's husband and overhears Lynette confronting her about the pregnancy."
+        },
+        {
+          "episode": "S05E08",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "she makes her way back to the house where a bloody Anne is on the floor after a bashing by her husband.",
+          "claim": "He beats her; Lynette intervenes."
+        }
+      ],
+      "note": "New record."
+    },
+    {
+      "id": "lynette-anne-enemy",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "lynette",
+        "target": "anne",
+        "type": "antagonistic",
+        "kind": "enemy",
+        "description": "Lynette fights to end Anne's affair with her teenage son and finally pays her to leave town."
+      },
+      "evidence": [
+        {
+          "episode": "S05E07",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Lynette goes to the restroom and while Anne talks to her there, Lynette loses her temper and attacks Anne.",
+          "claim": "Lynette attacks Anne at a PTA meeting on learning she is sleeping with Porter."
+        },
+        {
+          "episode": "S05E09",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Lynette hands her the money and tells her to not contact Porter when the baby comes.",
+          "claim": "Lynette gives Anne the family's savings to disappear; Anne then admits she was never pregnant."
+        }
+      ],
+      "note": "New record. The conflict runs from S05E06 to S05E09, with a truce in S05E08 when Lynette saves Anne from Warren."
+    },
+    {
+      "id": "bradley-maria-spouse",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "bradley",
+        "target": "maria",
+        "type": "family",
+        "kind": "spouse",
+        "description": "Married; Bradley cheats on the pregnant Maria."
+      },
+      "evidence": [
+        {
+          "episode": "S05E15",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Gabrielle starts feeling guilty over not telling Bradley's wife, Maria, who names her and Carlos as their unborn child's godparents.",
+          "claim": "Maria is Bradley's wife and is expecting their child while he has an affair."
+        }
+      ],
+      "note": "New record."
+    },
+    {
+      "id": "maria-bradley-killer",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "maria",
+        "target": "bradley",
+        "type": "antagonistic",
+        "kind": "killer",
+        "description": "Maria stabs Bradley to death when he confesses his affair."
+      },
+      "evidence": [
+        {
+          "episode": "S05E16",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Back at their home, Bradley breaks the news to Maria who doesn't take it well as she kills him by stabbing him in the back.",
+          "claim": "Maria kills Bradley when he tells her about the affair."
+        },
+        {
+          "episode": "S05E16",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Bradley decides to fire Carlos and tell Maria himself, but she stabs him in the back, leading to her arrest.",
+          "claim": "She is arrested for it."
+        }
+      ],
+      "note": "New record."
+    },
+    {
+      "id": "carlos-lynette-employer",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "carlos",
+        "target": "lynette",
+        "type": "employment",
+        "kind": "employer",
+        "description": "Carlos, promoted to company president, employs Lynette at Gabrielle's insistence."
+      },
+      "evidence": [
+        {
+          "episode": "S05E17",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "forcing Gabrielle to provide Lynette a job at Carlos's company so that she can spy on him",
+          "claim": "Gabrielle gets Lynette a job at Carlos's company."
+        },
+        {
+          "episode": "S05E18",
+          "source": "fandom",
+          "section": "Lynette & Gabrielle",
+          "quote": "Lynette asks Carlos if he could talk to Lucy and try to get her to tone it down as he is the President.",
+          "claim": "Lynette works under Carlos, the company's president."
+        },
+        {
+          "episode": "S05E20",
+          "source": "fandom",
+          "section": "Lynette & Gabrielle",
+          "quote": "Later, Carlos arrives to pick Lynette up for a meeting that was moved up but she is in the shower and she slips and is knocked unconscious.",
+          "claim": "They are still working together late in the season."
+        }
+      ],
+      "note": "New record. Lynette works for Carlos from S05E17 to the end of the season; the graph has no employment record for them."
+    },
+    {
+      "id": "bree-andrew-employer",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "bree",
+        "target": "andrew",
+        "type": "employment",
+        "kind": "employer",
+        "description": "Andrew works for his mother as her assistant and business manager."
+      },
+      "evidence": [
+        {
+          "episode": "S05E01",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Five years after the season 4 finale, Bree and Katherine now own a successful catering company, with Andrew working as Bree's personal assistant.",
+          "claim": "Andrew is Bree's personal assistant."
+        },
+        {
+          "episode": "S05E15",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "When Orson learns Bree has given Andrew a raise twice as much as his own salary so that he can afford a new life with Alex, he feels jealous and unappreciated and steals Andrew's Montblanc pen.",
+          "claim": "Bree gives Andrew a large raise, which sets off Orson's stealing."
+        }
+      ],
+      "note": "New record. Andrew is Bree's employee all season."
+    },
+    {
+      "id": "bree-orson-employer",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "bree",
+        "target": "orson",
+        "type": "employment",
+        "kind": "employer",
+        "description": "Orson, who lost his job because of his prison record, works for Bree's catering company and comes to resent it."
+      },
+      "evidence": [
+        {
+          "episode": "S05E04",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Bree finds out that Orson lost his job three weeks earlier due to his criminal record and he asks her if he could join the catering company",
+          "claim": "Orson loses his job because of his record and asks to join Bree's company."
+        },
+        {
+          "episode": "S05E05",
+          "source": "fandom",
+          "section": "Edie",
+          "quote": "Orson will work for Katherine and Bree til Katherine decides he’s ready to be a partner.",
+          "claim": "He is taken on as an employee, not a partner."
+        },
+        {
+          "episode": "S05E15",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "When Orson learns Bree has given Andrew a raise twice as much as his own salary so that he can afford a new life with Alex, he feels jealous and unappreciated",
+          "claim": "Working for his wife on a salary she sets feeds his resentment."
+        }
+      ],
+      "note": "New record. Orson's working for his wife is the root of their season 5 conflict."
+    },
+    {
+      "id": "bree-karl-professional",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "bree",
+        "target": "karl",
+        "type": "employment",
+        "kind": "professional",
+        "description": "Karl is Bree's divorce lawyer, helping her hide assets from Orson."
+      },
+      "evidence": [
+        {
+          "episode": "S05E21",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "When Bree tries to hire Karl to help protect her business from Orson, he agree to help her only if she gets MJ to invite his son Evan to his sleepover.",
+          "claim": "Bree hires Karl as her divorce lawyer."
+        },
+        {
+          "episode": "S05E22",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Karl suggests several shady ways for Bree to hide her assets from Orson, including keeping double books, that she readily agrees to.",
+          "claim": "Karl has her keep double books and stage a burglary of her own house."
+        },
+        {
+          "episode": "S05E24",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "Bree looks at him and says he's fired, he replies, \"Good, that stops this from being a breach of ethics,\"",
+          "claim": "She fires him in the finale, and the affair begins."
+        }
+      ],
+      "note": "New record. In season 5 Karl is Bree's lawyer for four episodes before the affair starts in the finale; the graph has only the romantic record."
+    },
+    {
+      "id": "karl-evanmayer-parent",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "karl",
+        "target": "evanmayer",
+        "type": "family",
+        "kind": "parent",
+        "description": "Father and son; Karl is raising Evan alone."
+      },
+      "evidence": [
+        {
+          "episode": "S05E18",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Susan is surprised to see Karl at the school and he tells her his son Evan is now enrolled.",
+          "claim": "Evan is Karl's son and a pupil at the school where Susan works."
+        },
+        {
+          "episode": "S05E18",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Susan asks why Evan would draw that and Karl tells her it's because she left them as she couldn't handle being a mother.",
+          "claim": "Evan's mother, Marisa, left them."
+        }
+      ],
+      "note": "New record."
+    },
+    {
+      "id": "danielle-leokatz-spouse",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "danielle",
+        "target": "leokatz",
+        "type": "family",
+        "kind": "spouse",
+        "description": "Married; Danielle took Benjamin back from Bree when she married Leo."
+      },
+      "evidence": [
+        {
+          "episode": "S05E03",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Danielle returns to Wisteria Lane for a visit with her husband, Leo, and son, Benjamin.",
+          "claim": "Leo is Danielle's husband."
+        },
+        {
+          "episode": "S05E01",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "It is revealed that years earlier, Danielle forcefully took Benjamin from Bree when she married Leo, an environmental lawyer.",
+          "claim": "Her marriage to Leo, a lawyer, is how she reclaimed Benjamin."
+        }
+      ],
+      "note": "New record."
+    },
+    {
+      "id": "julie-lloyd-dating",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "julie",
+        "target": "lloyd",
+        "type": "romantic",
+        "kind": "dating",
+        "description": "Julie's much older, three-times-married boyfriend, whose proposal she turns down."
+      },
+      "evidence": [
+        {
+          "episode": "S05E08",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Julie Mayer returns to Wisteria Lane to introduce her boyfriend Lloyd to Susan.",
+          "claim": "Lloyd is Julie's boyfriend."
+        },
+        {
+          "episode": "S05E08",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "However Julie rejects his proposal, revealing that she does not ever intend to get married.",
+          "claim": "Julie refuses to marry him."
+        }
+      ],
+      "note": "New record; a one-episode relationship, added because it is Julie's only storyline of the season."
+    },
+    {
+      "id": "carlos-conniesolis-other-family",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "carlos",
+        "target": "conniesolis",
+        "type": "family",
+        "kind": "other-family",
+        "description": "Nephew and aunt; Connie asks the family to take in Ana."
+      },
+      "evidence": [
+        {
+          "episode": "S05E23",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Gaby tells Juanita that she is wearing jewelry to their family reunion at Carlos's Aunt Connie's because it will make her feel bad about herself and sad because she cannot afford it.",
+          "claim": "Connie is Carlos's aunt and hosts the Solis family reunion."
+        }
+      ],
+      "note": "New record."
+    },
+    {
+      "id": "conniesolis-ana-other-family",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "conniesolis",
+        "target": "ana",
+        "type": "family",
+        "kind": "other-family",
+        "description": "Connie has been raising Ana and, dying, asks the family to take her in."
+      },
+      "evidence": [
+        {
+          "episode": "S05E23",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Later, Aunt Connie announces that she only has a couple months left to live and asks that someone take in her granddaughter Ana.",
+          "claim": "Connie, who has months to live, asks a relative to take Ana."
+        }
+      ],
+      "note": "New record. The sources disagree on the exact tie: the Fandom plot of S05E23 calls Ana Connie's 'granddaughter', the Wikipedia summary calls her Connie's 'niece'. Kind 'other-family' covers both; the description avoids the word."
+    },
+    {
+      "id": "edie-umbertorothwell-ex-spouse",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "edie",
+        "target": "umbertorothwell",
+        "type": "family",
+        "kind": "ex-spouse",
+        "description": "Edie's ex-husband, who left her after telling her he was gay."
+      },
+      "evidence": [
+        {
+          "episode": "S05E13",
+          "source": "fandom",
+          "section": "Edie",
+          "quote": "Edie is extremely upset and recalls the time that when she was having marital problems with her ex-husband Umberto Rothwell.",
+          "claim": "Umberto is Edie's ex-husband; the flashback shows the marriage failing."
+        },
+        {
+          "episode": "S05E13",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Edie looks back on the special bond they formed after her second husband, Umberto, left her for a man.",
+          "claim": "He was her second husband and left her for a man."
+        }
+      ],
+      "note": "New record; seen only in the S05E13 flashback."
+    },
+    {
+      "id": "andrew-alex-dating",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "andrew",
+        "target": "alex",
+        "type": "romantic",
+        "kind": "dating",
+        "description": "Live-in partners who get engaged."
+      },
+      "evidence": [
+        {
+          "episode": "S05E09",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "It is revealed that Andrew is in a live-in relationship with Orson's plastic surgeon, Alex.",
+          "claim": "Andrew lives with Alex, Orson's plastic surgeon."
+        },
+        {
+          "episode": "S05E10",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Andrew also tells everyone he is getting married to his partner.",
+          "claim": "They are engaged."
+        },
+        {
+          "episode": "S05E11",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "she surprises Alex and Andrew by claiming she bought them a house on Wisteria Lane and Andrew and Alex move in.",
+          "claim": "They move into a house on the lane that Bree buys for them."
+        }
+      ],
+      "note": "New record. In season 5 Andrew and Alex are partners and fiancés; no wedding is shown or mentioned, so the existing andrew-alex-marriage record is marked absent for this season."
+    },
+    {
+      "id": "carlos-juanita2-parent",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "carlos",
+        "target": "juanita2",
+        "type": "family",
+        "kind": "parent",
+        "description": "Father and daughter."
+      },
+      "evidence": [
+        {
+          "episode": "S05E04",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Gabrielle tells Juanita that she and Carlos were wrestling; Carlos wants to tell her the truth but Gabrielle’s not sure if their daughter is ready for that.",
+          "claim": "Juanita is Carlos and Gabrielle's daughter."
+        },
+        {
+          "episode": "S05E12",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Carlos leaves for work, to the dismay of his daughters.",
+          "claim": "The girls miss their father when he goes back to work."
+        }
+      ],
+      "note": "New record. The graph links Juanita to Gabrielle only; Carlos is her father."
+    },
+    {
+      "id": "carlos-celia-parent",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "carlos",
+        "target": "celia",
+        "type": "family",
+        "kind": "parent",
+        "description": "Father and daughter."
+      },
+      "evidence": [
+        {
+          "episode": "S05E12",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Juanita and Celia both continue to disobey their mother, and make it clear that they love their dad more than Gabrielle",
+          "claim": "Celia and her sister prefer their father to their mother."
+        },
+        {
+          "episode": "S05E12",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Carlos leaves for work, to the dismay of his daughters.",
+          "claim": "Celia is one of Carlos's two daughters."
+        }
+      ],
+      "note": "New record. The graph links Celia to Gabrielle only; Carlos is her father."
+    },
+    {
+      "id": "preston-porter-sibling",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "preston",
+        "target": "porter",
+        "type": "family",
+        "kind": "sibling",
+        "description": "Twin brothers."
+      },
+      "evidence": [
+        {
+          "episode": "S05E11",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "But then, thanks to Penny, Bob realizes that \"Porter\" is actually his twin Preston.",
+          "claim": "Preston has been passing himself off as Porter to the family's lawyer."
+        },
+        {
+          "episode": "S05E10",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Porter skips town after his bail is posted when he is threatened by Warren, causing Preston to take his place in court.",
+          "claim": "Preston takes his twin's place in court when Porter runs away."
+        }
+      ],
+      "note": "New record. The graph has no sibling records for the Scavo children; this one is proposed because a storyline of the season (S05E10, S05E11) turns on the twins being interchangeable."
+    },
+    {
+      "id": "stella-porter-other-family",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "stella",
+        "target": "porter",
+        "type": "family",
+        "kind": "other-family",
+        "description": "Grandmother and grandson; Stella hides Porter when he jumps bail."
+      },
+      "evidence": [
+        {
+          "episode": "S05E11",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Preston calls Porter for his mother, and we see Porter's with his grandmother, Stella.",
+          "claim": "Porter is hiding with his grandmother."
+        },
+        {
+          "episode": "S05E12",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Lynette discovers that Stella is hiding Porter to get back at Lynette for leaving her in a nursing home three years earlier, but convinces Porter to return.",
+          "claim": "Stella shelters him to get back at Lynette."
+        }
+      ],
+      "note": "New record."
+    },
+    {
+      "id": "bob-porter-professional",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "bob",
+        "target": "porter",
+        "type": "employment",
+        "kind": "professional",
+        "description": "Bob is Porter's defence lawyer when he is charged with arson."
+      },
+      "evidence": [
+        {
+          "episode": "S05E10",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "She and Tom hire Bob to represent Porter, who is asked by the lawyer where he was during the fire.",
+          "claim": "The Scavos hire Bob to defend Porter."
+        },
+        {
+          "episode": "S05E14",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Bob, Porter's lawyer, tells Lee about Dave being the one who pinned Porter for the fire",
+          "claim": "As Porter's lawyer Bob has seen the police reports naming Dave as the witness against him."
+        }
+      ],
+      "note": "New record."
+    },
+    {
+      "id": "maryalice-eli-friend",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "maryalice",
+        "target": "eli",
+        "type": "neighbor",
+        "kind": "friend",
+        "description": "Mary Alice gave Eli his first work on the lane and recommended him to her neighbours; he was the last person to see her alive."
+      },
+      "evidence": [
+        {
+          "episode": "S05E13",
+          "source": "fandom",
+          "section": "Mary Alice",
+          "quote": "A few years later now that Eli has found steady work thanks to Mary Alice recommending him to the women of the neighbourhood, Eli walks in on Mary Alice reading a note.",
+          "claim": "Flashback: Mary Alice took pity on Eli, gave him a vase to mend and recommended him around the lane."
+        },
+        {
+          "episode": "S05E13",
+          "source": "fandom",
+          "section": "Mary Alice",
+          "quote": "Eli watches from afar and regrets having done nothing to stop Mary Alice's suicide.",
+          "claim": "He saw her on the day she killed herself, and resolved from then on to mend people's lives as well as their things."
+        }
+      ],
+      "note": "New record, in line with the graph's five existing Eli records; it is the only relationship in which Mary Alice is seen on screen in season 5."
+    }
+  ]
+}
