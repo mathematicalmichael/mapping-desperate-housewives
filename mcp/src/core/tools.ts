@@ -66,7 +66,7 @@ export const TOOLS: ToolDef[] = [
         group: { type: "string", description: "one of these words, as written in the request: kids, villains, husbands, housewives, neighbors, lovers, family, bosses" },
       },
     },
-    // Needle chose this tool whenever it was unsure (a third of the eval questions), and
+    // Needle chose this tool whenever it was unsure (12 of the 22 hard-dev questions), and
     // the rules recognise a request for a group exactly, so it is not offered the choice.
     needle: false,
     run: (kg, a) => listCharacters(kg, a),

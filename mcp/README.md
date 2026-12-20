@@ -1,0 +1,179 @@
+# Asking the graph questions
+
+Retrieval over `data/graph.json`, so that an agent or a visitor to the site gets answers from the
+graph and its evidence instead of from a model's memory of the show.
+
+There are three ways in, and they share one piece of code:
+
+```
+                      src/core   (TypeScript, no Node or browser APIs)
+                      load · names · vocab · search · query · tools · router · render
+                         │
+        ┌────────────────┼──────────────────────┐
+  src/server.ts     src/web/ask.ts          src/cli.ts
+  MCP server        Ask panel on the         the same lookups
+  (stdio)           graph page               from a shell
+  for agents        for visitors
+```
+
+The Ask panel does not talk to the MCP server. GitHub Pages serves static files only, so the
+page runs the core itself, bundled into `web/ask.js`. The MCP server is the same core behind the
+protocol agents speak. A fix to name matching or to a tool lands in both.
+
+Needs [Bun](https://bun.sh). From this folder:
+
+```sh
+bun install
+bun test                                  # unit tests
+bun src/cli.ts "who did Gaby have an affair with in season 1?"
+bun src/cli.ts --tool connection_between first=Bree second=Orson
+```
+
+## The tools
+
+| Tool | Arguments | Answers |
+| --- | --- | --- |
+| `relationships_of` | `character`, `kind`?, `season`? | Who one character is connected to: "Lynette's family", "who killed Martha Huber" |
+| `connection_between` | `first`, `second` | How two characters are connected, directly or through others |
+| `list_characters` | `group`?, `season`? | "the kids in season 2", "villains", "everyone in season 4" |
+| `search_story` | `text`, `season`? | Events and topics: "poisoned", "plane crash", "blackmail" |
+
+Every argument is free text. Names can be nicknames, partial or misspelt (`Gaby`,
+`Mrs. McCluskey`, `orsen`); `kind` and `group` take ordinary words (`affair`, `married`, `dad`,
+`worked for`, `villains`) that `src/core/vocab.ts` maps onto the graph's vocabulary. Each result
+states how it understood the arguments, lists the matching relationships with their evidence
+(episode id, source, section, quote), and says so when an argument was not understood or when a
+relationship has no checked evidence behind it.
+
+## The MCP server
+
+```sh
+bun src/server.ts [--graph path/to/graph.json]
+```
+
+It speaks MCP over stdio and re-reads the graph file when it changes. To register it with a
+client, point the client at that command. Claude Code:
+
+```sh
+claude mcp add dh-graph -- bun /absolute/path/to/mcp/src/server.ts
+```
+
+Clients configured by JSON (Claude Desktop, Cursor and others):
+
+```json
+{ "mcpServers": { "dh-graph": { "command": "bun", "args": ["/absolute/path/to/mcp/src/server.ts"] } } }
+```
+
+Results are compact text, sized for a model with a small context window.
+
+## The Ask panel
+
+`index.html` loads `web/ask.js`, which adds the panel. A typed question becomes one tool call; the
+call is shown as a form the visitor can correct; the result is listed with its evidence and lit
+up on the graph. Without any model the question is read by lookup rules (`routeByRules` in
+`src/core/router.ts`): find the character names, the season and the kind of relationship, and
+choose the tool from what was found.
+
+The "Use the Needle model" checkbox loads [Needle 3](https://cactuscompute.com/needle), a 35 MB
+tool-calling model, into a Web Worker (`web/needle-worker.js`, engine and weights in
+`web/vendor/cactus`). It is opt-in: nothing is downloaded until the box is ticked, then the
+files are kept in the browser's Cache Storage. Warm-up takes about 8 seconds and each question
+1 to 2 seconds, all on the visitor's device.
+
+`web/ask.js` and `web/needle-worker.js` are build output and are committed, because the site has
+no build step. After changing anything under `src/`, run `make build` and commit the result; a
+unit test fails if they are stale.
+
+## Designing for Needle
+
+Needle is a router, not a chat model: one request and a list of tool schemas in, tool calls out.
+What we learned by measuring it (see the eval below), and what the code does about it:
+
+- **It copies argument values out of the request.** It does not translate "cheated on" into an
+  enum value; given a closed list it picked `friend` for "affair". So every argument is free
+  text and the mapping to the graph's vocabulary is code.
+- **Fewer tools is better.** With four tools it chose `list_characters` whenever it was unsure:
+  for 12 of the 22 `hard-dev` questions. That tool is no longer offered to it (`needle: false`
+  in `src/core/tools.ts`); the rules recognise "the kids in season 2" exactly.
+- **Its confidence score does not separate right from wrong.** The engine withholds calls scored
+  under 0.1, and correct readings were often among them. The withheld calls are read too, and
+  each is checked against the question and the graph instead of against the score.
+- **It is loose about where a name ends** ("bree's husband orson", "plumber mike") and it
+  sometimes invents one ("who got shot" gave `Gaby`). A name argument must consist of words from
+  the question, and the character is looked for inside it.
+- **Rewording the tool descriptions moved single answers, not the totals.** Five sets of
+  descriptions for the three tools, and a system prompt, gave the hybrid 19 to 21 of 22 on
+  `hard-dev`, each failing a different question.
+
+Alone, Needle reads far fewer questions correctly than the rules do. So the rules come first
+(`routeWithModel` in `src/core/router.ts`) and Needle's reading is used for the two things lookup
+cannot decide:
+
+1. **Which of two named people the question is about.** "Who did Gaby cheat on Carlos with" names
+   two people; the rules can only pair them. If Needle picks one and also picks out the kind of
+   relationship, the question becomes that person's relationships of that kind.
+2. **Which misspelt word is a name.** Spelling tolerance across a whole sentence is unsafe
+   ("arson" is one letter from Orson). Inside a span Needle has marked as a name it is safe, so
+   "who is lynnette married to" resolves.
+
+Anything else Needle says is set aside, and the panel says why.
+
+## The eval
+
+`eval/cases.json` holds questions with the lookup each should become. `eval/run.ts` scores three
+readers against them: the rules, Needle alone, and the hybrid the Ask panel uses.
+
+```sh
+make vendor                                   # once: fetch and verify the model
+bun eval/run.ts                               # everything
+bun eval/run.ts --split hard-dev --mode hybrid --verbose
+bun eval/run.ts --tools my-tools.json         # try other tool definitions on Needle
+```
+
+Results on 2026-12-20, against the graph as it was that day:
+
+| Split | Questions | Rules | Needle alone | Hybrid |
+| --- | --- | --- | --- | --- |
+| `dev` (tuned on) | 33 | 33 | 21 | 33 |
+| `hard-dev` (tuned on) | 22 | 19 | 5 | 21 |
+| `test` (held out) | 32 | 31 | 15 | 31 |
+| `hard-test` (held out) | 24 | 19 | 7 | 23 |
+| `answers` | 11 | 10 | 3 | 10 |
+
+The hard splits are chatty, misspelt, or name two people while asking about one. `test` was
+scored once before its failures were read and has informed fixes since; `hard-test` was scored
+once, after all tuning. The sets are small: read a difference of one or two questions as noise,
+and the four-question gain on `hard-test` as real but not precise.
+
+The `answers` split checks what comes back as well as how the question was read ("Susan's mom"
+must include Sophie and not Julie). A failure there is usually a limit of the data: see below.
+
+Needle's responses are cached in `eval/.cache` per set of tool definitions, so changing the
+routing code and re-scoring takes a second.
+
+## Limits
+
+- **The graph today records no direction and no kind.** "Mother and daughter" does not say who
+  is which, so "Susan's kids" still includes her mother. Where one of the two is in the `child`
+  group, or the description has a possessive ("Susan's biological father"), the lookup works it
+  out; otherwise it keeps the relationship and says it may be the other way round. The loader
+  already reads the coming schema (`kind`, source-to-target direction, `aliases`, quoted
+  `evidence`, `status`), and with it these questions are answered from the data.
+- **Evidence today is name co-occurrence.** Until quoted evidence lands, every relationship is
+  shown as unverified, with the episodes where both names occur.
+- **One question, one lookup.** "The enemies of Bree's husband" works when the husband is named;
+  a question that needs two lookups in a row does not.
+- **English only**, in the rules and in Needle.
+
+## Layout
+
+```
+src/core/      the retrieval: no Node, Bun or DOM APIs
+src/node/      reading graph.json from disk
+src/server.ts  MCP server      src/cli.ts  shell front end
+src/needle/    wrapper over the Cactus WebAssembly engine
+src/web/       Ask panel and its worker (bundled into ../web/)
+scripts/       build.ts (bundles), vendor.sh (model download and checksums)
+test/          unit tests on an invented graph, plus a few stable facts of the real one
+eval/          cases.json and run.ts
+```
