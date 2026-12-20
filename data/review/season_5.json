@@ -82,7 +82,8 @@
       "proposed": {
         "aliases": [
           "Bree Hodge",
-          "Mrs. Van de Kamp"
+          "Mrs. Van de Kamp",
+          "Mrs. Hodge"
         ]
       },
       "evidence": [
@@ -611,6 +612,7 @@
       },
       "verdict": "confirmed",
       "proposed": {
+        "name": "Benjamin Katz",
         "aliases": [
           "Benjamin Katz"
         ]
@@ -624,7 +626,7 @@
           "claim": "Benjamin appears in S05E03 on a visit with Danielle and Leo."
         }
       ],
-      "note": "The season 5 sources call him Benjamin Katz (cast list of S05E03), after Danielle's husband Leo Katz; the graph's name 'Benjamin Tyson' is not used in any season 5 episode file."
+      "note": "Name: the graph's 'Benjamin Tyson' is not a name any season 5 episode file uses. Season 5 calls him Benjamin Katz (cast list of S05E03), after Danielle's husband Leo Katz, who has taken him from Bree. 'Tyson' is a middle name, not a surname: the only episode file that has it is S04E06 ('named Benjamin Tyson Hodge'). I can vouch only for season 5, where he is a Katz; his surname differs in other seasons (Hodge before, per S04E06), so the series-wide name is for the orchestrator to settle."
     },
     {
       "id": "bob",
@@ -919,7 +921,6 @@
       },
       "verdict": "confirmed",
       "proposed": {
-        "group": "outsider",
         "aliases": [
           "Mr. Schilling"
         ]
@@ -933,7 +934,7 @@
           "claim": "Warren Schilling, Anne's violent husband and owner of the nightclub, appears in S05E08 and S05E10."
         }
       ],
-      "note": "Group: 'antagonist' is defined as a season's villain, which in season 5 is Dave. Warren appears in two episodes as a secondary menace in the Scavo storyline, so 'outsider' fits the definition better."
+      "note": ""
     },
     {
       "id": "bradley",
@@ -1403,6 +1404,106 @@
         }
       ],
       "note": "New character. Edie's ex-husband (her second, per the Wikipedia summary of S05E13), seen in one flashback; Matt Cedeño is in the S05E13 cast list. A minor figure, added because he is a named spouse of a lead."
+    },
+    {
+      "id": "detectivecollins",
+      "verdict": "confirmed",
+      "proposed": {
+        "name": "Detective Collins",
+        "group": "outsider"
+      },
+      "evidence": [
+        {
+          "episode": "S05E09",
+          "source": "fandom",
+          "section": "Cast",
+          "quote": "David Fabrizio - Detective Collins",
+          "claim": "Detective Collins appears in S05E09; he is also in the cast lists of S05E21, S05E23 and S05E24."
+        },
+        {
+          "episode": "S05E21",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "The two investigators in the club fire case visit Dave and ask him about Dr. Heller.",
+          "claim": "He is one of the two detectives who investigate the nightclub fire and question Dave."
+        }
+      ],
+      "note": "New character. One of the two police detectives on the nightclub-fire case, in four episodes (S05E09, S05E21, S05E23, S05E24; the Character_appearances grid agrees). The plot sections never use his name: they say 'a couple of cops', 'the two investigators', 'the detectives'. That these are Collins and Lyons rests on the cast lists, which have exactly these two detectives in each of those episodes."
+    },
+    {
+      "id": "detectivelyons",
+      "verdict": "confirmed",
+      "proposed": {
+        "name": "Detective Lyons",
+        "group": "outsider"
+      },
+      "evidence": [
+        {
+          "episode": "S05E09",
+          "source": "fandom",
+          "section": "Cast",
+          "quote": "Billy Mayo - Detective Lyons",
+          "claim": "Detective Lyons appears in S05E09; he is also in the cast lists of S05E21, S05E23 and S05E24."
+        },
+        {
+          "episode": "S05E21",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "The two investigators in the club fire case visit Dave and ask him about Dr. Heller.",
+          "claim": "He is one of the two detectives who investigate the nightclub fire and question Dave."
+        }
+      ],
+      "note": "New character. One of the two police detectives on the nightclub-fire case, in four episodes (S05E09, S05E21, S05E23, S05E24; the Character_appearances grid agrees). The plot sections never use his name: they say 'a couple of cops', 'the two investigators', 'the detectives'. That these are Collins and Lyons rests on the cast lists, which have exactly these two detectives in each of those episodes."
+    },
+    {
+      "id": "peterhickey",
+      "verdict": "confirmed",
+      "proposed": {
+        "name": "Peter Hickey",
+        "group": "romance"
+      },
+      "evidence": [
+        {
+          "episode": "S05E06",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Orson’s friend Peter arrives at Bree’s office.",
+          "claim": "Peter appears in S05E06 as a catering client, an old friend of Orson."
+        },
+        {
+          "episode": "S05E06",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Bree decides to set Katherine up with one of their clients, Peter Hickey, but finds out he was Orson's cellmate in prison, who was serving time for organ trafficking.",
+          "claim": "His full name is Peter Hickey; he is the man Bree sets Katherine up with, and a convicted organ trafficker."
+        }
+      ],
+      "note": "New character. The Bree and Katherine storyline of S05E06 turns on him: Bree arranges a blind date, Katherine sleeps with him, and Orson reveals that he was his cellmate. One episode only (Bruce Thomas in the S05E06 cast list)."
+    },
+    {
+      "id": "franschulman",
+      "verdict": "confirmed",
+      "proposed": {
+        "name": "Fran Schulman",
+        "group": "outsider"
+      },
+      "evidence": [
+        {
+          "episode": "S05E22",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "There, Gaby runs into an old friend, Fran, who used to be extremely well-off but is now homeless.",
+          "claim": "Fran appears in S05E22, queueing at the church soup kitchen where Gabrielle has taken Juanita."
+        },
+        {
+          "episode": "S05E22",
+          "source": "fandom",
+          "section": "Cast",
+          "quote": "Wendy Makkena - Fran Schulman",
+          "claim": "Her full name is given by the cast list."
+        }
+      ],
+      "note": "New character. Gabrielle's S05E22 storyline turns on her: the once-rich friend whose ruin makes Gabrielle fear losing everything again. One episode only."
     }
   ],
   "relationships": [
@@ -1989,7 +2090,7 @@
           "source": "fandom",
           "section": "Lynette",
           "quote": "Later, Lynette drives Preston down to a bar and tells her son that she's going to run down Warren Schilling, so then she can protect her family.",
-          "claim": "Lynette pressures Preston into revealing where his twin is hiding."
+          "claim": "Lynette puts pressure on Preston, who has been covering for his fugitive twin, and he calls Porter for her."
         }
       ],
       "note": ""
@@ -2932,8 +3033,8 @@
           "episode": "S05E18",
           "source": "fandom",
           "section": "Edie",
-          "quote": "Dave tells Edie that Mike took everything he loved and was never punished so he needs to make things right.",
-          "claim": "Dave moved to the lane and befriended Mike (band, cheap rent, shared house) only to get close to him."
+          "quote": "Dave comes home and Edie tells him she knows the only reason he wanted to move to Wisteria Lane was to get close to Mike. Edie believes the only reason Dave married her was so he had a cover story. Dave tells Edie that Mike took everything he loved and was never punished so he needs to make things right.",
+          "claim": "Edie works out that Dave moved to the lane only to get close to Mike, and Dave answers that Mike must be punished for taking everything he loved."
         },
         {
           "episode": "S05E18",
@@ -3618,7 +3719,7 @@
           "claim": "After stabbing Bradley, Maria calls the Solises, the friends she turns to."
         }
       ],
-      "note": "Description: the Scotts are not neighbours in any season 5 source; Maria is the wife of Carlos's boss. The tie is with the couple, and in the sources it is Gabrielle who deals with Maria most."
+      "note": "Description: the Scotts are not neighbours in any season 5 source; Maria is the wife of Carlos's boss. The tie is with the couple, and in the sources it is Gabrielle who deals with Maria most (see the new record gabrielle-maria-friend)."
     },
     {
       "id": "susan-hobson-employment",
@@ -4492,6 +4593,13 @@
           "section": "Susan",
           "quote": "Susan reveals that she was driving, but did not have her license as she switched purses, so Mike took the blame and she tells Dave she knows about guilt.",
           "claim": "Susan, not Mike, was at the wheel."
+        },
+        {
+          "episode": "S05E20",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "she reveals that she was driving the car, not Mike, and felt incredibly guilty after killing Lila and Paige",
+          "claim": "The source says in so many words that Susan, as the driver, killed Lila (and Paige)."
         }
       ],
       "note": "New record, and a judgement call for the orchestrator: it was an accident (Lila drove through a junction whose stop sign had fallen, S05E01 teaser), not a crime, and the two women never met. It is proposed with kind 'killer' because the season's whole revenge plot rests on Susan having killed Dave's family ('just like you killed mine', S05E24). Paige died in the same crash; no separate record is proposed for her."
@@ -4959,7 +5067,7 @@
         "target": "ana",
         "type": "family",
         "kind": "other-family",
-        "description": "Connie has been raising Ana and, dying, asks the family to take her in."
+        "description": "Connie, who is dying, asks the family to take in her young relative Ana."
       },
       "evidence": [
         {
@@ -4970,7 +5078,7 @@
           "claim": "Connie, who has months to live, asks a relative to take Ana."
         }
       ],
-      "note": "New record. The sources disagree on the exact tie: the Fandom plot of S05E23 calls Ana Connie's 'granddaughter', the Wikipedia summary calls her Connie's 'niece'. Kind 'other-family' covers both; the description avoids the word."
+      "note": "New record. The sources disagree on the exact tie: the Fandom plot of S05E23 calls Ana Connie's 'granddaughter', the Wikipedia summary calls her Connie's 'niece'. Kind 'other-family' covers both; the description avoids the word. It also does not say that Connie raised Ana: S05E24 says only that Ana was 'bounced around from relative to relative after her parents' deaths'."
     },
     {
       "id": "edie-umbertorothwell-ex-spouse",
@@ -5202,6 +5310,321 @@
         }
       ],
       "note": "New record, in line with the graph's five existing Eli records; it is the only relationship in which Mary Alice is seen on screen in season 5."
+    },
+    {
+      "id": "lucy-lynette-employer",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "lucy",
+        "target": "lynette",
+        "type": "employment",
+        "kind": "employer",
+        "description": "Lucy is Lynette's overbearing boss at Carlos's company."
+      },
+      "evidence": [
+        {
+          "episode": "S05E18",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Lynette is threatened by her new boss, Lucy, when she makes her work permanently on Friday nights, preventing her from coaching Penny's basketball team.",
+          "claim": "Lucy is Lynette's boss and sets her working hours."
+        },
+        {
+          "episode": "S05E18",
+          "source": "fandom",
+          "section": "Lynette & Gabrielle",
+          "quote": "Later, Lucy figures out it was Lynette who complained to Carlos and informs her that Friday nights are now permanent work days.",
+          "claim": "Lucy punishes Lynette for going over her head to Carlos, who then fires Lucy."
+        }
+      ],
+      "note": "New record. Lynette's S05E18 storyline is her conflict with her immediate boss; it lasts from Lynette's hiring in S05E17 to Lucy's dismissal in S05E18."
+    },
+    {
+      "id": "katherine-orson-employer",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "katherine",
+        "target": "orson",
+        "type": "employment",
+        "kind": "employer",
+        "description": "Orson works for the catering company Katherine co-owns, and it is she who decides whether he may become a partner."
+      },
+      "evidence": [
+        {
+          "episode": "S05E04",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Later, Orson asks Bree to become her business partner, but Katherine quietly but decisively makes her tell her husband no.",
+          "claim": "Katherine vetoes Orson as a partner in the business."
+        },
+        {
+          "episode": "S05E05",
+          "source": "fandom",
+          "section": "Edie",
+          "quote": "Orson will work for Katherine and Bree til Katherine decides he’s ready to be a partner.",
+          "claim": "Orson is taken on as an employee of both women, on Katherine's terms."
+        },
+        {
+          "episode": "S05E06",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Orson’s done a lot of work and Bree suggests Katherine take the afternoon off. Katherine clearly feels left out.",
+          "claim": "With Orson working in the business, Katherine feels pushed aside."
+        }
+      ],
+      "note": "New record, the counterpart of bree-orson-employer: the sources say Orson works 'for Katherine and Bree', and the S05E04 to S05E06 storyline is about Katherine's say over him."
+    },
+    {
+      "id": "mike-jackson-friend",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "mike",
+        "target": "jackson",
+        "type": "neighbor",
+        "kind": "friend",
+        "description": "Susan's ex-husband and her boyfriend become friends, to her discomfort."
+      },
+      "evidence": [
+        {
+          "episode": "S05E02",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Mike and Jackson become quick friends after they hang out one night.",
+          "claim": "Mike and Jackson strike up a friendship, which is Susan's storyline in S05E02."
+        },
+        {
+          "episode": "S05E08",
+          "source": "fandom",
+          "section": "Edie",
+          "quote": "Mike goes to the bathroom to find Jackson, who noticed the fire and escaped earlier.",
+          "claim": "Mike stays in the burning club to look for Jackson and has to be rescued himself."
+        },
+        {
+          "episode": "S05E23",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Jackson calls Susan to say goodbye and tells her that he believes Mike was the one who tipped off immigration.",
+          "claim": "By the end of the season Jackson suspects Mike of having had him arrested (it was Dave)."
+        }
+      ],
+      "note": "New record. The friendship is the subject of S05E02 and is why Mike is nearly killed in S05E08."
+    },
+    {
+      "id": "gabrielle-maria-friend",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "gabrielle",
+        "target": "maria",
+        "type": "neighbor",
+        "kind": "friend",
+        "description": "Friends through their husbands' work; Maria names Gabrielle and Carlos godparents of her unborn child."
+      },
+      "evidence": [
+        {
+          "episode": "S05E15",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Gabrielle starts feeling guilty over not telling Bradley's wife, Maria, who names her and Carlos as their unborn child's godparents.",
+          "claim": "Maria makes Gabrielle a godmother while Gabrielle is hiding Bradley's affair from her."
+        },
+        {
+          "episode": "S05E16",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "He demands that she move her plans with Maria to noon so he can meet with his lover.",
+          "claim": "Gabrielle and Maria see each other socially, which Bradley exploits as cover."
+        },
+        {
+          "episode": "S05E16",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "She proceeds to call Gaby and Carlos who discover his body and Gaby comforts her while Carlos calls the police.",
+          "claim": "After stabbing Bradley, Maria calls the Solises and Gabrielle comforts her."
+        }
+      ],
+      "note": "New record. The graph has only carlos-maria-neighbor; in the sources the friendship is chiefly between the two wives (S05E11, S05E15, S05E16)."
+    },
+    {
+      "id": "alex-orson-professional",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "alex",
+        "target": "orson",
+        "type": "employment",
+        "kind": "professional",
+        "description": "Doctor and patient: Alex is Orson's plastic surgeon."
+      },
+      "evidence": [
+        {
+          "episode": "S05E09",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "It is revealed that Andrew is in a live-in relationship with Orson's plastic surgeon, Alex.",
+          "claim": "Alex is the plastic surgeon treating Orson."
+        },
+        {
+          "episode": "S05E09",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "In the doctor's office, Bree says Orson has agreed to the surgery. The doctor senses Orson is apprehensive.",
+          "claim": "The doctor of this scene, who goes on to phone his lover Andrew, is Alex; he is to operate on the septum Orson injured in the nightclub fire."
+        }
+      ],
+      "note": "New record. This is how Alex enters the series: as Orson's doctor in S05E09, before Bree learns he is Andrew's partner."
+    },
+    {
+      "id": "katherine-peterhickey-dating",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "katherine",
+        "target": "peterhickey",
+        "type": "romantic",
+        "kind": "dating",
+        "description": "A blind date arranged by Bree; Katherine sleeps with him before learning he is a convicted organ trafficker."
+      },
+      "evidence": [
+        {
+          "episode": "S05E06",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "She’s to set up a sample dinner for him; as Katherine learns soon, it’s a blind date/work.",
+          "claim": "Bree turns a catering tasting into a blind date between Katherine and Peter."
+        },
+        {
+          "episode": "S05E06",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "She calls Katherine to warn her. Katherine’s slept with Peter!",
+          "claim": "Katherine has slept with him by the time Bree learns of his past."
+        }
+      ],
+      "note": "New record; a one-episode fling, added because it is Katherine's storyline in S05E06."
+    },
+    {
+      "id": "orson-peterhickey-friend",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "orson",
+        "target": "peterhickey",
+        "type": "neighbor",
+        "kind": "friend",
+        "description": "Friends from prison, where they shared a cell."
+      },
+      "evidence": [
+        {
+          "episode": "S05E06",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Orson had a call from an old friend, Peter, who wants him to cater something.",
+          "claim": "Peter is an old friend of Orson and brings the company a catering job."
+        },
+        {
+          "episode": "S05E06",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Bree decides to set Katherine up with one of their clients, Peter Hickey, but finds out he was Orson's cellmate in prison, who was serving time for organ trafficking.",
+          "claim": "The two were cellmates."
+        }
+      ],
+      "note": "New record; seen in S05E06 only."
+    },
+    {
+      "id": "gabrielle-franschulman-friend",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "gabrielle",
+        "target": "franschulman",
+        "type": "neighbor",
+        "kind": "friend",
+        "description": "Old friends from Gabrielle's wealthy days; Fran has since lost everything."
+      },
+      "evidence": [
+        {
+          "episode": "S05E22",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "There, Gaby runs into an old friend, Fran, who used to be extremely well-off but is now homeless.",
+          "claim": "Fran is an old friend of Gabrielle."
+        },
+        {
+          "episode": "S05E22",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Gaby returns to the shelter to help Fran out, but mostly to find out what brought her so low.",
+          "claim": "Gabrielle goes back to give her money and to learn how she was ruined."
+        }
+      ],
+      "note": "New record; seen in S05E22 only."
+    },
+    {
+      "id": "detectivecollins-dave-professional",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "detectivecollins",
+        "target": "dave",
+        "type": "employment",
+        "kind": "professional",
+        "description": "Detective on the nightclub-fire case, who first treats Dave as a witness and then closes in on him as the suspect."
+      },
+      "evidence": [
+        {
+          "episode": "S05E09",
+          "source": "fandom",
+          "section": "Edie",
+          "quote": "In the end of the episode, Dave walks up to the cops and explains he remembered seeing Porter coming out from back near the storage room on the night of the fire.",
+          "claim": "Dave gives the detectives a false statement implicating Porter."
+        },
+        {
+          "episode": "S05E21",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "The two investigators in the club fire case visit Dave and ask him about Dr. Heller.",
+          "claim": "The detectives question Dave once the body is identified as his psychiatrist's."
+        },
+        {
+          "episode": "S05E23",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "When the detectives talk to Jackson, they find out Dave was in the back storage room.",
+          "claim": "Jackson's account puts Dave at the seat of the fire."
+        }
+      ],
+      "note": "New record. The quotes speak of 'the cops', 'the two investigators' and 'the detectives'; that Collins is one of the two rests on the cast lists of those episodes (see detectivecollins)."
+    },
+    {
+      "id": "detectivelyons-dave-professional",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "detectivelyons",
+        "target": "dave",
+        "type": "employment",
+        "kind": "professional",
+        "description": "Detective on the nightclub-fire case, who first treats Dave as a witness and then closes in on him as the suspect."
+      },
+      "evidence": [
+        {
+          "episode": "S05E09",
+          "source": "fandom",
+          "section": "Edie",
+          "quote": "In the end of the episode, Dave walks up to the cops and explains he remembered seeing Porter coming out from back near the storage room on the night of the fire.",
+          "claim": "Dave gives the detectives a false statement implicating Porter."
+        },
+        {
+          "episode": "S05E21",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "The two investigators in the club fire case visit Dave and ask him about Dr. Heller.",
+          "claim": "The detectives question Dave once the body is identified as his psychiatrist's."
+        },
+        {
+          "episode": "S05E23",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "When the detectives talk to Jackson, they find out Dave was in the back storage room.",
+          "claim": "Jackson's account puts Dave at the seat of the fire."
+        }
+      ],
+      "note": "New record. The quotes speak of 'the cops', 'the two investigators' and 'the detectives'; that Lyons is one of the two rests on the cast lists of those episodes (see detectivelyons)."
     }
   ]
 }
