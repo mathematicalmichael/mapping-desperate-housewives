@@ -1,0 +1,277 @@
+// The four retrieval operations. Each takes loosely typed arguments (a small model or a
+// person typed them), says how it understood them, and returns the matching part of the
+// graph together with its evidence.
+
+import { degree } from "./load.ts";
+import { resolveName } from "./names.ts";
+import { searchRelationships } from "./search.ts";
+import type { Character, CharacterHit, KnowledgeGraph, Relationship, RelationshipHit, Result } from "./types.ts";
+import { REL_TYPES } from "./types.ts";
+import { toGroup, toKind, toSeason, type KindFilter } from "./vocab.ts";
+
+/** Evidence entries carried per relationship in a result. Legacy name-matched cites run
+ *  to 170 per relationship; quoted evidence is what a reader needs, a few at a time. */
+const EVIDENCE_CAP = 6;
+
+const charHit = (c: Character): CharacterHit => {
+  const hit: CharacterHit = { id: c.id, name: c.name, group: c.group, seasons: c.seasons };
+  if (c.aliases.length) hit.aliases = c.aliases;
+  return hit;
+};
+
+function relHit(kg: KnowledgeGraph, r: Relationship, season?: number): RelationshipHit {
+  // Prefer quoted evidence, and evidence from the season that was asked about.
+  const prefix = season !== undefined ? `S${String(season).padStart(2, "0")}` : undefined;
+  const ranked = [...r.evidence].sort(
+    (a, b) => Number(!!b.quote) - Number(!!a.quote) || Number(!!prefix && b.episode.startsWith(prefix)) - Number(!!prefix && a.episode.startsWith(prefix)),
+  );
+  const hit: RelationshipHit = {
+    id: r.id,
+    source: charHit(kg.byId.get(r.source)!),
+    target: charHit(kg.byId.get(r.target)!),
+    type: r.type,
+    seasons: r.seasons,
+    description: r.description,
+    status: r.status,
+    evidence: ranked.slice(0, EVIDENCE_CAP),
+    evidenceTotal: r.evidence.length,
+  };
+  if (r.kind) hit.kind = r.kind;
+  return hit;
+}
+
+const typeOrder = (t: string) => {
+  const i = (REL_TYPES as readonly string[]).indexOf(t);
+  return i < 0 ? REL_TYPES.length : i;
+};
+
+function result(tool: string, partial: Partial<Result> & { summary: string }): Result {
+  const relationships = partial.relationships ?? [];
+  const characters = partial.characters ?? [];
+  const nodes = new Set<string>(characters.map((c) => c.id));
+  for (const r of relationships) nodes.add(r.source.id).add(r.target.id);
+  return {
+    tool,
+    ok: partial.ok ?? true,
+    summary: partial.summary,
+    understood: partial.understood ?? {},
+    characters,
+    relationships,
+    ...(partial.paths ? { paths: partial.paths } : {}),
+    notes: partial.notes ?? [],
+    highlight: { nodes: [...nodes], edges: relationships.map((r) => r.id) },
+  };
+}
+
+function unknownName(kg: KnowledgeGraph, tool: string, asked: unknown): Result {
+  const said = typeof asked === "string" && asked.trim() ? `"${asked.trim()}"` : "that name";
+  const top = [...kg.characters].sort((a, b) => degree(kg, b.id) - degree(kg, a.id)).slice(0, 8);
+  return result(tool, {
+    ok: false,
+    summary: `No character matches ${said}.`,
+    notes: [`Try a first or last name. Best-connected characters: ${top.map((c) => c.name).join(", ")}.`],
+  });
+}
+
+function seasonArg(v: unknown, notes: string[]): number | undefined {
+  if (v === undefined || v === null || v === "") return undefined;
+  const s = toSeason(v);
+  if (s === undefined || s < 1 || s > 8) {
+    notes.push(`Season ${JSON.stringify(v)} is not one of 1 to 8, so all seasons are shown.`);
+    return undefined;
+  }
+  return s;
+}
+
+function applyKind(rels: Relationship[], k: KindFilter, notes: string[]): Relationship[] {
+  const ofType = rels.filter((r) => r.type === k.type);
+  if (!k.kinds && !k.pattern) return ofType;
+  const fine = ofType.filter((r) => (r.kind ? k.kinds?.includes(r.kind) : k.pattern?.test(`${r.description} ${r.id}`)));
+  if (fine.length || !ofType.length) return fine;
+  notes.push(`Nothing is recorded specifically as ${k.label}; showing every ${k.type} relationship instead.`);
+  return ofType;
+}
+
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+const also = (alts: Character[]) => `Other characters this name could mean: ${alts.map((c) => `${c.name} (${c.id})`).join(", ")}.`;
+
+// ---- relationships_of ----
+
+export function relationshipsOf(kg: KnowledgeGraph, args: { character?: unknown; kind?: unknown; season?: unknown }): Result {
+  const tool = "relationships_of";
+  const m = typeof args.character === "string" ? resolveName(kg, args.character) : null;
+  if (!m) return unknownName(kg, tool, args.character);
+  const c = m.character;
+  const notes: string[] = [];
+  const understood: Result["understood"] = { character: c.name };
+  if (m.alternatives.length) notes.push(also(m.alternatives));
+
+  let rels = kg.edgesOf.get(c.id) ?? [];
+  const season = seasonArg(args.season, notes);
+  if (season !== undefined) {
+    rels = rels.filter((r) => r.seasons.includes(season));
+    understood.season = season;
+  }
+  const kind = toKind(args.kind);
+  if (kind) {
+    rels = applyKind(rels, kind, notes);
+    understood.kind = kind.label;
+  } else if (kind === undefined) {
+    notes.push(`"${String(args.kind)}" is not a kind of relationship I recognise, so every kind is shown.`);
+  }
+
+  const other = (r: Relationship) => (r.source === c.id ? r.target : r.source);
+  const sorted = [...rels].sort((a, b) => typeOrder(a.type) - typeOrder(b.type) || degree(kg, other(b)) - degree(kg, other(a)));
+  const scope = `${kind ? `${kind.label} ` : ""}relationship${sorted.length === 1 ? "" : "s"}${season !== undefined ? ` in season ${season}` : ""}`;
+  return result(tool, {
+    summary: `${c.name} has ${sorted.length || "no"} ${scope}.`,
+    understood,
+    characters: [charHit(c)],
+    relationships: sorted.map((r) => relHit(kg, r, season)),
+    notes,
+  });
+}
+
+// ---- connection_between ----
+
+/** Shortest chains of relationships from a to b; at most `limit` of the shortest length. */
+function shortestPaths(kg: KnowledgeGraph, a: string, b: string, limit = 3): Relationship[][] {
+  const dist = new Map<string, number>([[a, 0]]);
+  const parents = new Map<string, Relationship[]>();
+  let frontier = [a];
+  while (frontier.length && !dist.has(b)) {
+    const next: string[] = [];
+    for (const id of frontier) {
+      for (const r of kg.edgesOf.get(id) ?? []) {
+        const to = r.source === id ? r.target : r.source;
+        const d = dist.get(to);
+        if (d === undefined) {
+          dist.set(to, dist.get(id)! + 1);
+          parents.set(to, [r]);
+          next.push(to);
+        } else if (d === dist.get(id)! + 1) {
+          parents.get(to)!.push(r);
+        }
+      }
+    }
+    frontier = next;
+  }
+  if (!dist.has(b)) return [];
+  const paths: Relationship[][] = [];
+  const walk = (node: string, tail: Relationship[]) => {
+    if (paths.length >= limit) return;
+    if (node === a) return void paths.push(tail);
+    const seen = new Set<string>(); // one path per intermediate character, not per parallel edge
+    for (const r of parents.get(node) ?? []) {
+      const from = r.source === node ? r.target : r.source;
+      if (seen.has(from)) continue;
+      seen.add(from);
+      walk(from, [r, ...tail]);
+    }
+  };
+  walk(b, []);
+  return paths;
+}
+
+export function connectionBetween(kg: KnowledgeGraph, args: { first?: unknown; second?: unknown }): Result {
+  const tool = "connection_between";
+  const ma = typeof args.first === "string" ? resolveName(kg, args.first) : null;
+  if (!ma) return unknownName(kg, tool, args.first);
+  const mb = typeof args.second === "string" ? resolveName(kg, args.second) : null;
+  if (!mb) return unknownName(kg, tool, args.second);
+  const a = ma.character;
+  let b = mb.character;
+  const notes: string[] = [];
+  // "Juanita and Juanita Solis": if both names landed on one character, try the runner-up.
+  if (a === b && mb.alternatives[0]) b = mb.alternatives[0];
+  if (a === b) return relationshipsOf(kg, { character: a.id });
+  if (ma.alternatives.length) notes.push(also(ma.alternatives));
+  const otherB = mb.alternatives.filter((c) => c !== b);
+  if (otherB.length) notes.push(also(otherB));
+  const understood = { first: a.name, second: b.name };
+
+  const direct = (kg.edgesOf.get(a.id) ?? []).filter((r) => r.source === b.id || r.target === b.id);
+  if (direct.length) {
+    const sorted = [...direct].sort((x, y) => (x.seasons[0] ?? 9) - (y.seasons[0] ?? 9) || typeOrder(x.type) - typeOrder(y.type));
+    return result(tool, {
+      summary: `${a.name} and ${b.name} are directly connected by ${plural(sorted.length, "relationship")}.`,
+      understood,
+      characters: [charHit(a), charHit(b)],
+      relationships: sorted.map((r) => relHit(kg, r)),
+      notes,
+    });
+  }
+
+  const paths = shortestPaths(kg, a.id, b.id);
+  if (!paths.length) {
+    return result(tool, { summary: `${a.name} and ${b.name} are not connected in the graph.`, understood, characters: [charHit(a), charHit(b)], notes });
+  }
+  const rels = [...new Set(paths.flat())];
+  const names = (p: Relationship[]) => {
+    const chain = [a.id];
+    for (const r of p) chain.push(r.source === chain[chain.length - 1] ? r.target : r.source);
+    return chain.map((id) => kg.byId.get(id)!.name).join(" – ");
+  };
+  notes.unshift(...paths.map((p) => `Path: ${names(p)}`));
+  return result(tool, {
+    summary: `${a.name} and ${b.name} have no direct relationship; the shortest link is through ${plural(paths[0]!.length - 1, "other character")}.`,
+    understood,
+    characters: [charHit(a), charHit(b)],
+    relationships: rels.map((r) => relHit(kg, r)),
+    paths: paths.map((p) => p.map((r) => r.id)),
+    notes,
+  });
+}
+
+// ---- list_characters ----
+
+export function listCharacters(kg: KnowledgeGraph, args: { season?: unknown; group?: unknown }): Result {
+  const tool = "list_characters";
+  const notes: string[] = [];
+  const understood: Result["understood"] = {};
+  let chars = kg.characters;
+  const season = seasonArg(args.season, notes);
+  if (season !== undefined) {
+    chars = chars.filter((c) => c.seasons.includes(season));
+    understood.season = season;
+  }
+  let group: string | undefined;
+  if (typeof args.group === "string" && args.group.trim()) {
+    group = toGroup(args.group, new Set(kg.characters.map((c) => c.group)));
+    if (group) {
+      chars = chars.filter((c) => c.group === group);
+      understood.group = group;
+    } else {
+      notes.push(`"${args.group}" is not a character group I recognise, so every group is shown. Groups: ${[...new Set(kg.characters.map((c) => c.group))].join(", ")}.`);
+    }
+  }
+  const sorted = [...chars].sort((a, b) => degree(kg, b.id) - degree(kg, a.id) || a.name.localeCompare(b.name));
+  const what = group ? `${group} character${sorted.length === 1 ? "" : "s"}` : `character${sorted.length === 1 ? "" : "s"}`;
+  return result(tool, {
+    summary: `${sorted.length || "No"} ${what}${season !== undefined ? ` in season ${season}` : ""}.`,
+    understood,
+    characters: sorted.map(charHit),
+    notes,
+  });
+}
+
+// ---- search_story ----
+
+export function searchStory(kg: KnowledgeGraph, args: { text?: unknown; season?: unknown }): Result {
+  const tool = "search_story";
+  const text = typeof args.text === "string" ? args.text.trim() : "";
+  const notes: string[] = [];
+  const season = seasonArg(args.season, notes);
+  const understood: Result["understood"] = { text };
+  if (season !== undefined) understood.season = season;
+  if (!text) return result(tool, { ok: false, summary: "No search words were given.", understood, notes });
+  const hits = searchRelationships(kg, text, season !== undefined ? { season } : {});
+  return result(tool, {
+    summary: hits.length
+      ? `${plural(hits.length, "relationship")} mention "${text}"${season !== undefined ? ` in season ${season}` : ""}, best match first.`
+      : `Nothing in the graph mentions "${text}"${season !== undefined ? ` in season ${season}` : ""}.`,
+    understood,
+    relationships: hits.map((h) => ({ ...relHit(kg, h.rel, season), score: Math.round(h.score * 100) / 100 })),
+    notes,
+  });
+}

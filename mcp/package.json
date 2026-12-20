@@ -1,0 +1,22 @@
+{
+  "name": "dh-knowledge-graph",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Query core, MCP server and browser demo for the Desperate Housewives knowledge graph",
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "server": "bun src/server.ts",
+    "ask": "bun src/cli.ts",
+    "build": "bun scripts/build.ts",
+    "eval": "bun eval/run.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.0",
+    "typescript": "^5.9.0"
+  }
+}

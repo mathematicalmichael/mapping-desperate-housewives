@@ -1,0 +1,100 @@
+// Keyword search over relationship descriptions and their evidence (BM25).
+// Small enough to rebuild on load: one document per relationship.
+
+import type { KnowledgeGraph, Relationship } from "./types.ts";
+import { isStopword, stem, words } from "./vocab.ts";
+
+interface Doc {
+  rel: Relationship;
+  tf: Map<string, number>;
+  length: number;
+}
+
+interface SearchIndex {
+  docs: Doc[];
+  df: Map<string, number>;
+  avgLength: number;
+}
+
+// Query-side expansion for the words plots turn on.
+const SYNONYM_GROUPS = [
+  "kill murder murdered strangle shot shoot death dead die died",
+  "cheat affair lover",
+  "marry wed wedding husband wife marriage",
+  "divorce ex",
+  "steal stole theft rob",
+  "jail prison arrest",
+  "baby pregnant pregnancy birth",
+  "fire arson burn burned",
+];
+const SYNONYMS = new Map<string, string[]>();
+for (const g of SYNONYM_GROUPS) {
+  const ws = [...new Set(g.split(" ").map(stem))];
+  for (const w of ws) SYNONYMS.set(w, ws.filter((o) => o !== w));
+}
+
+const terms = (s: string) => words(s).filter((t) => !isStopword(t)).map(stem);
+
+const indexes = new WeakMap<KnowledgeGraph, SearchIndex>();
+
+function build(kg: KnowledgeGraph): SearchIndex {
+  const docs: Doc[] = [];
+  const df = new Map<string, number>();
+  for (const rel of kg.relationships) {
+    const a = kg.byId.get(rel.source)!;
+    const b = kg.byId.get(rel.target)!;
+    const text = [
+      rel.description, rel.description, // the description is the claim itself: count it twice
+      a.name, b.name, ...a.aliases, ...b.aliases,
+      rel.type, rel.kind ?? "",
+      ...rel.evidence.flatMap((e) => [e.claim ?? "", e.quote ?? ""]),
+    ].join(" ");
+    const tf = new Map<string, number>();
+    const toks = terms(text);
+    for (const t of toks) tf.set(t, (tf.get(t) ?? 0) + 1);
+    for (const t of tf.keys()) df.set(t, (df.get(t) ?? 0) + 1);
+    docs.push({ rel, tf, length: toks.length });
+  }
+  const avgLength = docs.reduce((n, d) => n + d.length, 0) / Math.max(1, docs.length);
+  return { docs, df, avgLength };
+}
+
+export interface SearchHit {
+  rel: Relationship;
+  score: number;
+}
+
+export function searchRelationships(kg: KnowledgeGraph, query: string, opts: { season?: number; limit?: number } = {}): SearchHit[] {
+  let idx = indexes.get(kg);
+  if (!idx) indexes.set(kg, (idx = build(kg)));
+  const base = [...new Set(terms(query))];
+  if (!base.length) return [];
+  // Each query word scores as its best-matching variant, synonyms at a discount.
+  const groups = base.map((t) => [{ t, w: 1 }, ...(SYNONYMS.get(t) ?? []).map((s) => ({ t: s, w: 0.6 }))]);
+  const N = idx.docs.length;
+  const k1 = 1.2;
+  const b = 0.6;
+  const hits: SearchHit[] = [];
+  for (const d of idx.docs) {
+    if (opts.season !== undefined && !d.rel.seasons.includes(opts.season)) continue;
+    let score = 0;
+    let matched = 0;
+    for (const g of groups) {
+      let best = 0;
+      for (const { t, w } of g) {
+        const tf = d.tf.get(t);
+        if (!tf) continue;
+        const n = idx.df.get(t) ?? 0;
+        const idf = Math.log(1 + (N - n + 0.5) / (n + 0.5));
+        best = Math.max(best, w * idf * ((tf * (k1 + 1)) / (tf + k1 * (1 - b + (b * d.length) / idx.avgLength))));
+      }
+      if (best) matched++;
+      score += best;
+    }
+    // Reward covering more of the question's words over repeating one of them.
+    if (matched) hits.push({ rel: d.rel, score: score * (matched / groups.length) });
+  }
+  hits.sort((x, y) => y.score - x.score);
+  const top = hits[0]?.score ?? 0;
+  return hits.filter((h) => h.score >= top * 0.35).slice(0, opts.limit ?? 8);
+}
