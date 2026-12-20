@@ -83,6 +83,7 @@ function result(tool: string, partial: Partial<Result> & { summary: string }): R
     ...(inferred.length ? { inferred, support } : {}),
     ...(related.length ? { related } : {}),
     ...(partial.paths ? { paths: partial.paths } : {}),
+    ...(partial.total !== undefined ? { total: partial.total } : {}),
     notes: partial.notes ?? [],
     misread: partial.misread ?? [],
     highlight: { nodes: [...nodes], edges: [...new Set([...relationships, ...support, ...related].map((r) => r.id))] },
@@ -108,6 +109,18 @@ function seasonArg(v: unknown, notes: string[], misread: string[]): number | und
     return undefined;
   }
   return s;
+}
+
+/** How many to return: a whole number of at least one, as a number or as digits. */
+function limitArg(v: unknown, notes: string[], misread: string[]): number | undefined {
+  if (v === undefined || v === null || v === "") return undefined;
+  const n = typeof v === "number" ? v : typeof v === "string" && /^\s*\d+\s*$/.test(v) ? Number(v) : NaN;
+  if (!Number.isInteger(n) || n < 1) {
+    misread.push("limit");
+    notes.push(`Limit ${JSON.stringify(v)} is not a whole number of at least 1, so the best matches are shown.`);
+    return undefined;
+  }
+  return n;
 }
 
 const PARENT_WORD = "father|mother|dad|mom|mum|parents?|stepfather|stepmother";
@@ -457,7 +470,7 @@ export function listRelationships(kg: KnowledgeGraph, args: { kind?: unknown; se
 
 // ---- search_story ----
 
-export function searchStory(kg: KnowledgeGraph, args: { text?: unknown; season?: unknown }): Result {
+export function searchStory(kg: KnowledgeGraph, args: { text?: unknown; season?: unknown; limit?: unknown }): Result {
   const tool = "search_story";
   const text = typeof args.text === "string" ? args.text.trim() : "";
   const notes: string[] = [];
@@ -466,13 +479,23 @@ export function searchStory(kg: KnowledgeGraph, args: { text?: unknown; season?:
   const understood: Result["understood"] = { text };
   if (season !== undefined) understood.season = season;
   if (!text) return result(tool, { ok: false, summary: "No search words were given.", understood, notes, misread });
-  const hits = searchRelationships(kg, text, season !== undefined ? { season } : {});
+  // "all" is a limit too: it is resolved to the number that matched.
+  const everything = typeof args.limit === "string" && /^\s*(all|every(thing)?)\s*$/i.test(args.limit);
+  const asked = everything ? Infinity : limitArg(args.limit, notes, misread);
+  const { hits, total } = searchRelationships(kg, text, { ...(season !== undefined ? { season } : {}), ...(asked !== undefined ? { limit: asked } : {}) });
+  if (asked !== undefined) understood.limit = everything ? total : asked;
+  const where = season !== undefined ? ` in season ${season}` : "";
   return result(tool, {
-    summary: hits.length
-      ? `${plural(hits.length, "relationship")} mention "${text}"${season !== undefined ? ` in season ${season}` : ""}, best match first.`
-      : `Nothing in the graph mentions "${text}"${season !== undefined ? ` in season ${season}` : ""}.`,
+    // The count that matched is stated even when fewer are returned: "8 relationships
+    // mention it" would read as the whole answer.
+    summary: !hits.length
+      ? `Nothing in the graph mentions "${text}"${where}.`
+      : hits.length < total
+        ? `Showing the best ${hits.length} of ${total} relationships that mention "${text}"${where}. Give a limit of ${total} to see them all.`
+        : `${plural(hits.length, "relationship")} mention${hits.length === 1 ? "s" : ""} "${text}"${where}, best match first.`,
     understood,
     relationships: hits.map((h) => ({ ...relHit(kg, h.rel, season), score: Math.round(h.score * 100) / 100 })),
+    total,
     notes,
     misread,
   });

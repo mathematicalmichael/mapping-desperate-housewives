@@ -540,11 +540,12 @@
       indexes2.set(kg, idx = build(kg));
     return idx;
   }
+  var SHOWN = 8;
   function searchRelationships(kg, query, opts = {}) {
     const idx = indexOf(kg);
     const base = [...new Set(terms(query))];
     if (!base.length)
-      return [];
+      return { hits: [], total: 0 };
     const groups = base.map((t) => [{ t, w: 1 }, ...(SYNONYMS.get(t) ?? []).map((s) => ({ t: s, w: 0.6 }))]);
     const kinds = base.map((t) => toKind(t)).filter((k) => !!k);
     const kindBoost = (rel) => {
@@ -584,8 +585,10 @@
         hits.push({ rel: d.rel, score: score * (matched / groups.length) * kindBoost(d.rel) });
     }
     hits.sort((x, y) => y.score - x.score);
+    if (opts.limit !== undefined)
+      return { hits: hits.slice(0, opts.limit), total: hits.length };
     const top = hits[0]?.score ?? 0;
-    return hits.filter((h) => h.score >= top * 0.35).slice(0, opts.limit ?? 8);
+    return { hits: hits.filter((h) => h.score >= top * 0.35).slice(0, SHOWN), total: hits.length };
   }
 
   // src/core/types.ts
@@ -661,6 +664,7 @@
       ...inferred.length ? { inferred, support } : {},
       ...related.length ? { related } : {},
       ...partial.paths ? { paths: partial.paths } : {},
+      ...partial.total !== undefined ? { total: partial.total } : {},
       notes: partial.notes ?? [],
       misread: partial.misread ?? [],
       highlight: { nodes: [...nodes], edges: [...new Set([...relationships, ...support, ...related].map((r) => r.id))] }
@@ -685,6 +689,17 @@
       return;
     }
     return s;
+  }
+  function limitArg(v, notes, misread) {
+    if (v === undefined || v === null || v === "")
+      return;
+    const n = typeof v === "number" ? v : typeof v === "string" && /^\s*\d+\s*$/.test(v) ? Number(v) : NaN;
+    if (!Number.isInteger(n) || n < 1) {
+      misread.push("limit");
+      notes.push(`Limit ${JSON.stringify(v)} is not a whole number of at least 1, so the best matches are shown.`);
+      return;
+    }
+    return n;
   }
   var PARENT_WORD = "father|mother|dad|mom|mum|parents?|stepfather|stepmother";
   var CHILD_WORD = "sons?|daughters?|child|children|kids?|baby|stepson|stepdaughter";
@@ -1013,11 +1028,17 @@
       understood.season = season;
     if (!text)
       return result(tool, { ok: false, summary: "No search words were given.", understood, notes, misread });
-    const hits = searchRelationships(kg, text, season !== undefined ? { season } : {});
+    const everything = typeof args.limit === "string" && /^\s*(all|every(thing)?)\s*$/i.test(args.limit);
+    const asked = everything ? Infinity : limitArg(args.limit, notes, misread);
+    const { hits, total } = searchRelationships(kg, text, { ...season !== undefined ? { season } : {}, ...asked !== undefined ? { limit: asked } : {} });
+    if (asked !== undefined)
+      understood.limit = everything ? total : asked;
+    const where = season !== undefined ? ` in season ${season}` : "";
     return result(tool, {
-      summary: hits.length ? `${plural(hits.length, "relationship")} mention "${text}"${season !== undefined ? ` in season ${season}` : ""}, best match first.` : `Nothing in the graph mentions "${text}"${season !== undefined ? ` in season ${season}` : ""}.`,
+      summary: !hits.length ? `Nothing in the graph mentions "${text}"${where}.` : hits.length < total ? `Showing the best ${hits.length} of ${total} relationships that mention "${text}"${where}. Give a limit of ${total} to see them all.` : `${plural(hits.length, "relationship")} mention${hits.length === 1 ? "s" : ""} "${text}"${where}, best match first.`,
       understood,
       relationships: hits.map((h) => ({ ...relHit(kg, h.rel, season), score: Math.round(h.score * 100) / 100 })),
+      total,
       notes,
       misread
     });
@@ -1088,7 +1109,13 @@
         type: "object",
         properties: {
           text: { type: "string", description: "the event or topic words copied from the request" },
-          season
+          season,
+          limit: {
+            type: "integer",
+            minimum: 1,
+            needle: false,
+            description: "how many relationships to return. Without it, the best matches, at most 8; the result says how many matched in all"
+          }
         },
         required: ["text"]
       },
@@ -1096,7 +1123,11 @@
     }
   ];
   var byName = new Map(TOOLS.map((t) => [t.name, t]));
-  var needleTools = () => TOOLS.filter((t) => t.needle !== false).map(({ name, description, parameters, triggers }) => ({ name, description, parameters, ...triggers ? { triggers } : {} }));
+  function schema(parameters, forNeedle) {
+    const properties = Object.fromEntries(Object.entries(parameters.properties).filter(([, p]) => !(forNeedle && p.needle === false)).map(([name, { needle: _mark, ...p }]) => [name, p]));
+    return { ...parameters, properties };
+  }
+  var needleTools = () => TOOLS.filter((t) => t.needle !== false).map(({ name, description, parameters, triggers }) => ({ name, description, parameters: schema(parameters, true), ...triggers ? { triggers } : {} }));
 
   // src/needle/engine.ts
   var OUT_CAPACITY = 1 << 16;

@@ -154,6 +154,13 @@
   font-size: 0.72rem;
 }
 
+/* "Show all 32", under a search summary that shows only the best matches. */
+#kg-ask .kg-more {
+  margin: 0.1rem 0 0.4rem;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.75rem;
+}
+
 .kg-answer {
   margin-top: 0.5rem;
   padding-top: 0.5rem;

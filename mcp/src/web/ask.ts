@@ -500,7 +500,7 @@ function callForm(index: number, a: Answer): HTMLElement {
         h("span", {}, name),
         h("input", {
           name, value: String(understood ?? given ?? ""),
-          placeholder: tool.parameters.required?.includes(name) ? "required" : "any",
+          placeholder: tool.parameters.required?.includes(name) ? "required" : name === "limit" ? "best" : "any",
           type: p.type === "integer" ? "number" : "text", min: p.minimum, max: p.maximum,
           size: p.type === "integer" ? 3 : 14,
           title: given !== undefined && understood !== undefined && String(given) !== String(understood) ? `You said “${given}”` : p.description,
@@ -533,12 +533,15 @@ function renderAnswers(message?: string) {
     ...answers.map((a, i) => {
       const res = a.result;
       const list = res.tool === "list_characters" || (!res.relationships.length && !res.inferred?.length);
+      // A search shows its best matches and says how many there are; this asks for the rest.
+      const more = res.total !== undefined && res.total > res.relationships.length;
       return h("section", { class: "kg-answer" },
         h("div", { class: "kg-understood" }, h("span", { class: "kg-label" }, "Understood as"), callForm(i, a)),
         // Caveats come before the count they qualify: "49 characters" reads as an answer
         // to the question unless the reader has already seen that a filter was dropped.
         ...res.notes.map((n) => h("div", { class: "kg-note" }, n)),
-        h("div", { class: `kg-summary${res.ok ? "" : " kg-miss"}` }, res.summary),
+        h("div", { class: `kg-summary${res.ok ? "" : " kg-miss"}` }, more ? res.summary.replace(/ Give a limit of \d+ to see them all\.$/, "") : res.summary),
+        more ? h("button", { type: "button", class: "kg-more", title: "The rest match less well and are listed after these", onclick: () => rerun(i, { name: a.call.name, arguments: { ...a.call.arguments, limit: res.total } }) }, `Show all ${res.total}`) : null,
         list && res.characters.length ? h("div", { class: "kg-chips" }, ...res.characters.map(characterChip)) : null,
         res.relationships.length ? h("ul", { class: "kg-rows" }, ...res.relationships.map(relationshipRow)) : null,
         res.related?.length ? h("div", { class: "kg-subhead" }, "Recorded as another kind, but described in those terms") : null,

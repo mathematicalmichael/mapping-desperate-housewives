@@ -270,6 +270,63 @@ describe("search_story", () => {
     expect(searchStory(kg, { text: "zeppelin" }).relationships).toEqual([]);
     expect(searchStory(kg, {}).ok).toBe(false);
   });
+
+  describe("how many matched, and asking for more", () => {
+    // Twenty relationships mention the fire: three in their description, the rest only in
+    // a quoted passage, so the three rank first.
+    const fires = buildGraph({
+      characters: Array.from({ length: 21 }, (_, i) => ({ id: `p${i}`, name: `Person ${i}`, seasons: [1], group: "neighbor" })),
+      relationships: Array.from({ length: 20 }, (_, i) => ({
+        id: `r${i}`, source: `p${i}`, target: `p${i + 1}`, type: "neighbor", kind: "neighbor", seasons: [i < 10 ? 1 : 2], status: "verified",
+        description: i < 3 ? "They set the fire, and the fire spread to the next house after the fire." : "Neighbours on the lane who wave to each other over the hedge on most mornings.",
+        evidence: [{ episode: "S01E01", source: "fandom", section: "Act I", quote: i < 3 ? "The fire." : "They watched the fire from across the street with everybody else on the lane that night." }],
+      })),
+    });
+
+    test("without a limit: the best matches, and the count of all that matched", () => {
+      const r = searchStory(fires, { text: "fire" });
+      expect(ids(r).length).toBe(8);
+      expect(ids(r).slice(0, 3)).toEqual(["r0", "r1", "r2"]);
+      expect(r.total).toBe(20);
+      expect(r.summary).toBe('Showing the best 8 of 20 relationships that mention "fire". Give a limit of 20 to see them all.');
+      expect(r.understood.limit).toBeUndefined();
+    });
+
+    test("with a limit: that many, from everything that matched", () => {
+      const r = searchStory(fires, { text: "fire", limit: 12 });
+      expect(ids(r).length).toBe(12);
+      expect(ids(r).slice(0, 3)).toEqual(["r0", "r1", "r2"]);
+      expect(r.summary).toBe('Showing the best 12 of 20 relationships that mention "fire". Give a limit of 20 to see them all.');
+      const all = searchStory(fires, { text: "fire", limit: 20 });
+      expect(ids(all).length).toBe(20);
+      expect(all.summary).toBe('20 relationships mention "fire", best match first.');
+      expect(all.highlight.edges.length).toBe(20);
+    });
+
+    test("the limit as digits or as the word all; the total follows the season", () => {
+      expect(ids(searchStory(fires, { text: "fire", limit: "5" })).length).toBe(5);
+      const all = searchStory(fires, { text: "fire", limit: "all", season: 2 });
+      expect([ids(all).length, all.total, all.understood.limit]).toEqual([10, 10, 10]);
+    });
+
+    test("a limit that is not a count is said to be ignored", () => {
+      const r = searchStory(fires, { text: "fire", limit: "lots" });
+      expect([r.misread, ids(r).length, r.total]).toEqual([["limit"], 8, 20]);
+      expect(r.notes[0]).toContain("Limit");
+      expect(searchStory(fires, { text: "fire", limit: 0 }).misread).toEqual(["limit"]);
+    });
+
+    test("nothing is hidden when everything matched is shown", () => {
+      const r = searchStory(kg, { text: "poisoning" });
+      expect([r.total, r.summary]).toEqual([1, '1 relationship mentions "poisoning", best match first.']);
+    });
+
+    test("the text for an agent lists every one it asked for", () => {
+      const text = renderResult(searchStory(fires, { text: "fire", limit: 20 }));
+      for (let i = 0; i < 20; i++) expect(text).toContain(`(id: r${i})`);
+      expect(text).not.toContain("more not listed");
+    });
+  });
 });
 
 describe("callTool and rendering", () => {

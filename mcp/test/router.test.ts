@@ -143,4 +143,10 @@ describe("tool definitions", () => {
   test("the Needle form carries no run function", () => {
     expect(JSON.parse(JSON.stringify(needleTools()))).toEqual(needleTools());
   });
+
+  test("Needle is not offered an argument no question holds a span for", () => {
+    const search = needleTools().find((t) => t.name === "search_story")!;
+    expect(Object.keys(search.parameters.properties)).toEqual(["text", "season"]);
+    expect(JSON.stringify(needleTools())).not.toContain('"needle"');
+  });
 });

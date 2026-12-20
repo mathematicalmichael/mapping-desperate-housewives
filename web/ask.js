@@ -750,11 +750,12 @@
     const idx = indexOf(kg);
     return terms(word).some((t) => idx.df.has(t) || (SYNONYMS.get(t) ?? []).some((s) => idx.df.has(s)));
   }
+  var SHOWN = 8;
   function searchRelationships(kg, query, opts = {}) {
     const idx = indexOf(kg);
     const base = [...new Set(terms(query))];
     if (!base.length)
-      return [];
+      return { hits: [], total: 0 };
     const groups = base.map((t) => [{ t, w: 1 }, ...(SYNONYMS.get(t) ?? []).map((s) => ({ t: s, w: 0.6 }))]);
     const kinds = base.map((t) => toKind(t)).filter((k) => !!k);
     const kindBoost = (rel) => {
@@ -794,8 +795,10 @@
         hits.push({ rel: d.rel, score: score * (matched / groups.length) * kindBoost(d.rel) });
     }
     hits.sort((x, y) => y.score - x.score);
+    if (opts.limit !== undefined)
+      return { hits: hits.slice(0, opts.limit), total: hits.length };
     const top = hits[0]?.score ?? 0;
-    return hits.filter((h) => h.score >= top * 0.35).slice(0, opts.limit ?? 8);
+    return { hits: hits.filter((h) => h.score >= top * 0.35).slice(0, SHOWN), total: hits.length };
   }
 
   // src/core/query.ts
@@ -868,6 +871,7 @@
       ...inferred.length ? { inferred, support } : {},
       ...related.length ? { related } : {},
       ...partial.paths ? { paths: partial.paths } : {},
+      ...partial.total !== undefined ? { total: partial.total } : {},
       notes: partial.notes ?? [],
       misread: partial.misread ?? [],
       highlight: { nodes: [...nodes], edges: [...new Set([...relationships, ...support, ...related].map((r) => r.id))] }
@@ -892,6 +896,17 @@
       return;
     }
     return s;
+  }
+  function limitArg(v, notes, misread) {
+    if (v === undefined || v === null || v === "")
+      return;
+    const n = typeof v === "number" ? v : typeof v === "string" && /^\s*\d+\s*$/.test(v) ? Number(v) : NaN;
+    if (!Number.isInteger(n) || n < 1) {
+      misread.push("limit");
+      notes.push(`Limit ${JSON.stringify(v)} is not a whole number of at least 1, so the best matches are shown.`);
+      return;
+    }
+    return n;
   }
   var PARENT_WORD = "father|mother|dad|mom|mum|parents?|stepfather|stepmother";
   var CHILD_WORD = "sons?|daughters?|child|children|kids?|baby|stepson|stepdaughter";
@@ -1220,11 +1235,17 @@
       understood.season = season;
     if (!text)
       return result(tool, { ok: false, summary: "No search words were given.", understood, notes, misread });
-    const hits = searchRelationships(kg, text, season !== undefined ? { season } : {});
+    const everything = typeof args.limit === "string" && /^\s*(all|every(thing)?)\s*$/i.test(args.limit);
+    const asked = everything ? Infinity : limitArg(args.limit, notes, misread);
+    const { hits, total } = searchRelationships(kg, text, { ...season !== undefined ? { season } : {}, ...asked !== undefined ? { limit: asked } : {} });
+    if (asked !== undefined)
+      understood.limit = everything ? total : asked;
+    const where = season !== undefined ? ` in season ${season}` : "";
     return result(tool, {
-      summary: hits.length ? `${plural(hits.length, "relationship")} mention "${text}"${season !== undefined ? ` in season ${season}` : ""}, best match first.` : `Nothing in the graph mentions "${text}"${season !== undefined ? ` in season ${season}` : ""}.`,
+      summary: !hits.length ? `Nothing in the graph mentions "${text}"${where}.` : hits.length < total ? `Showing the best ${hits.length} of ${total} relationships that mention "${text}"${where}. Give a limit of ${total} to see them all.` : `${plural(hits.length, "relationship")} mention${hits.length === 1 ? "s" : ""} "${text}"${where}, best match first.`,
       understood,
       relationships: hits.map((h) => ({ ...relHit(kg, h.rel, season), score: Math.round(h.score * 100) / 100 })),
+      total,
       notes,
       misread
     });
@@ -1311,7 +1332,13 @@
         type: "object",
         properties: {
           text: { type: "string", description: "the event or topic words copied from the request" },
-          season
+          season,
+          limit: {
+            type: "integer",
+            minimum: 1,
+            needle: false,
+            description: "how many relationships to return. Without it, the best matches, at most 8; the result says how many matched in all"
+          }
         },
         required: ["text"]
       },
@@ -1909,7 +1936,7 @@
       form.append(h("label", {}, h("span", {}, name), h("input", {
         name,
         value: String(understood ?? given ?? ""),
-        placeholder: tool.parameters.required?.includes(name) ? "required" : "any",
+        placeholder: tool.parameters.required?.includes(name) ? "required" : name === "limit" ? "best" : "any",
         type: p.type === "integer" ? "number" : "text",
         min: p.minimum,
         max: p.maximum,
@@ -1936,7 +1963,8 @@
     answersBox.replaceChildren(h("div", { class: "kg-answers-head" }, sourceLine(), h("button", { class: "kg-clear", onclick: clearAll, title: "Clear the result and restore the filters" }, "Clear ✕")), ...answers.map((a, i) => {
       const res = a.result;
       const list = res.tool === "list_characters" || !res.relationships.length && !res.inferred?.length;
-      return h("section", { class: "kg-answer" }, h("div", { class: "kg-understood" }, h("span", { class: "kg-label" }, "Understood as"), callForm(i, a)), ...res.notes.map((n) => h("div", { class: "kg-note" }, n)), h("div", { class: `kg-summary${res.ok ? "" : " kg-miss"}` }, res.summary), list && res.characters.length ? h("div", { class: "kg-chips" }, ...res.characters.map(characterChip)) : null, res.relationships.length ? h("ul", { class: "kg-rows" }, ...res.relationships.map(relationshipRow)) : null, res.related?.length ? h("div", { class: "kg-subhead" }, "Recorded as another kind, but described in those terms") : null, res.related?.length ? h("ul", { class: "kg-rows" }, ...res.related.map(relationshipRow)) : null, res.inferred?.length ? h("ul", { class: "kg-rows" }, ...res.inferred.map(inferredRow)) : null, res.support?.length ? h("div", { class: "kg-subhead" }, "The recorded relationships these follow from") : null, res.support?.length ? h("ul", { class: "kg-rows" }, ...res.support.map(relationshipRow)) : null);
+      const more = res.total !== undefined && res.total > res.relationships.length;
+      return h("section", { class: "kg-answer" }, h("div", { class: "kg-understood" }, h("span", { class: "kg-label" }, "Understood as"), callForm(i, a)), ...res.notes.map((n) => h("div", { class: "kg-note" }, n)), h("div", { class: `kg-summary${res.ok ? "" : " kg-miss"}` }, more ? res.summary.replace(/ Give a limit of \d+ to see them all\.$/, "") : res.summary), more ? h("button", { type: "button", class: "kg-more", title: "The rest match less well and are listed after these", onclick: () => rerun(i, { name: a.call.name, arguments: { ...a.call.arguments, limit: res.total } }) }, `Show all ${res.total}`) : null, list && res.characters.length ? h("div", { class: "kg-chips" }, ...res.characters.map(characterChip)) : null, res.relationships.length ? h("ul", { class: "kg-rows" }, ...res.relationships.map(relationshipRow)) : null, res.related?.length ? h("div", { class: "kg-subhead" }, "Recorded as another kind, but described in those terms") : null, res.related?.length ? h("ul", { class: "kg-rows" }, ...res.related.map(relationshipRow)) : null, res.inferred?.length ? h("ul", { class: "kg-rows" }, ...res.inferred.map(inferredRow)) : null, res.support?.length ? h("div", { class: "kg-subhead" }, "The recorded relationships these follow from") : null, res.support?.length ? h("ul", { class: "kg-rows" }, ...res.support.map(relationshipRow)) : null);
     }));
     answersBox.scrollTop = 0;
   }

@@ -126,6 +126,9 @@ export interface Result {
   /** list_relationships: relationships recorded as some other kind whose description
    *  nonetheless puts them in the terms asked for (a marriage that ended in a killing). */
   related?: RelationshipHit[];
+  /** search_story: how many relationships matched. `relationships` holds the best of
+   *  them, or as many as the caller's limit asked for. */
+  total?: number;
   /** For connection_between with no direct tie: each path is a chain of relationship ids. */
   paths?: string[][];
   notes: string[];

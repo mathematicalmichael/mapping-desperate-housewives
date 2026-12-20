@@ -77,10 +77,24 @@ export interface SearchHit {
   score: number;
 }
 
-export function searchRelationships(kg: KnowledgeGraph, query: string, opts: { season?: number; limit?: number } = {}): SearchHit[] {
+export interface SearchFound {
+  /** Best match first. */
+  hits: SearchHit[];
+  /** How many relationships matched, returned or not. */
+  total: number;
+}
+
+/** How many are returned when the caller gives no limit. */
+const SHOWN = 8;
+
+/** Without a limit: the best matches, which are the ones scoring within reach of the best
+ *  of them, and at most eight. With one: that many from the top of everything that
+ *  matched. Either way `total` counts everything that matched, so a caller can say "8 of
+ *  32" and ask for the rest. */
+export function searchRelationships(kg: KnowledgeGraph, query: string, opts: { season?: number; limit?: number } = {}): SearchFound {
   const idx = indexOf(kg);
   const base = [...new Set(terms(query))];
-  if (!base.length) return [];
+  if (!base.length) return { hits: [], total: 0 };
   // Each query word scores as its best-matching variant, synonyms at a discount.
   const groups = base.map((t) => [{ t, w: 1 }, ...(SYNONYMS.get(t) ?? []).map((s) => ({ t: s, w: 0.6 }))]);
   // A word that names a kind of relationship ("murdered", "affair") favours relationships
@@ -121,6 +135,7 @@ export function searchRelationships(kg: KnowledgeGraph, query: string, opts: { s
     if (matched * 2 > groups.length) hits.push({ rel: d.rel, score: score * (matched / groups.length) * kindBoost(d.rel) });
   }
   hits.sort((x, y) => y.score - x.score);
+  if (opts.limit !== undefined) return { hits: hits.slice(0, opts.limit), total: hits.length };
   const top = hits[0]?.score ?? 0;
-  return hits.filter((h) => h.score >= top * 0.35).slice(0, opts.limit ?? 8);
+  return { hits: hits.filter((h) => h.score >= top * 0.35).slice(0, SHOWN), total: hits.length };
 }

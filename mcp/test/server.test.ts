@@ -31,6 +31,12 @@ describe("MCP server", () => {
     const { tools } = await client.listTools();
     expect(tools.map((t) => t.name)).toEqual(["relationships_of", "connection_between", "list_characters", "list_relationships", "search_story"]);
     expect(tools[0]!.inputSchema.required).toEqual(["character"]);
+    // An agent can ask a search for more than its best matches; the schema is plain JSON
+    // schema, without the mark that keeps the argument from Needle.
+    expect((tools[4]!.inputSchema.properties as Record<string, unknown>).limit).toEqual({
+      type: "integer", minimum: 1,
+      description: "how many relationships to return. Without it, the best matches, at most 8; the result says how many matched in all",
+    });
     expect(client.getInstructions()).toContain("not from memory");
   });
 

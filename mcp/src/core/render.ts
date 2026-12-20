@@ -66,7 +66,7 @@ const QUOTED_WHEN_MANY = 8;
 const MANY = 12;
 /** ... and past this many the rest are counted, not listed. */
 const LISTED = 30;
-/** Short lines that follow the full ones in a list_relationships result. */
+/** Short lines that follow the full ones in a list_relationships or search_story result. */
 const BRIEF = 150;
 
 export function renderResult(res: Result, kg?: KnowledgeGraph): string {
@@ -85,9 +85,10 @@ export function renderResult(res: Result, kg?: KnowledgeGraph): string {
   const n = res.relationships.length + support.length + related.length;
   let printed = 0;
   const print = (r: RelationshipHit) => out.push(...relationshipLines(r, n > MANY ? (printed++ < QUOTED_WHEN_MANY ? 1 : 0) : QUOTES(n), kg));
-  // list_relationships promises the whole set, so past the full lines it goes on in short
-  // ones (who, kind, seasons, id) instead of stopping at a count.
-  const whole = res.tool === "list_relationships";
+  // list_relationships promises the whole set, and search_story returns as many as its
+  // caller asked for, so past the full lines these go on in short ones (who, kind,
+  // seasons, id) instead of stopping at a count.
+  const whole = res.tool === "list_relationships" || res.tool === "search_story";
   const brief = (r: RelationshipHit) => out.push(`- ${relationshipHead(r)} [${r.kind ? `${r.type}/${r.kind}` : r.type}, ${seasonRange(r.seasons)}] (id: ${r.id})`);
   let room = LISTED; // full lines left, across the recorded relationships and the related ones
   const list = (rels: RelationshipHit[]) => {
@@ -98,7 +99,7 @@ export function renderResult(res: Result, kg?: KnowledgeGraph): string {
     if (!rest.length) return;
     if (whole) {
       rest.slice(0, BRIEF).forEach(brief);
-      if (rest.length > BRIEF) out.push(`… and ${rest.length - BRIEF} more not listed. Add a kind or a season to see them.`);
+      if (rest.length > BRIEF) out.push(`… and ${rest.length - BRIEF} more not listed. ${res.tool === "search_story" ? "Add a word or a season to narrow the search." : "Add a kind or a season to see them."}`);
       return;
     }
     const byType = new Map<string, number>();

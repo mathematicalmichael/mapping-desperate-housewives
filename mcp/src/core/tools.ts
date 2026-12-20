@@ -6,12 +6,22 @@
 import { connectionBetween, listCharacters, listRelationships, relationshipsOf, searchStory } from "./query.ts";
 import type { KnowledgeGraph, Result, ToolCall } from "./types.ts";
 
+interface Param {
+  type: "string" | "integer";
+  description: string;
+  minimum?: number;
+  maximum?: number;
+  /** False to keep the argument from Needle, which fills in what it is offered: an agent
+   *  sets it after reading a result, and nothing in a question is a span to copy into it. */
+  needle?: false;
+}
+
 export interface ToolDef {
   name: string;
   description: string;
   parameters: {
     type: "object";
-    properties: Record<string, { type: "string" | "integer"; description: string; minimum?: number; maximum?: number }>;
+    properties: Record<string, Param>;
     required?: string[];
   };
   /** Needle only: case-insensitive regexes; a match forces a call to one of the matching tools. */
@@ -95,6 +105,10 @@ export const TOOLS: ToolDef[] = [
       properties: {
         text: { type: "string", description: "the event or topic words copied from the request" },
         season,
+        limit: {
+          type: "integer", minimum: 1, needle: false,
+          description: "how many relationships to return. Without it, the best matches, at most 8; the result says how many matched in all",
+        },
       },
       required: ["text"],
     },
@@ -121,9 +135,20 @@ export function callTool(kg: KnowledgeGraph, call: ToolCall): Result {
  *  argument was not understood: better to route the question another way. */
 export const trustworthy = (r: Result) => r.ok && r.misread.length === 0;
 
+/** The parameters as a plain JSON schema: our own `needle` marks removed and, for Needle,
+ *  the arguments that carry one. */
+function schema(parameters: ToolDef["parameters"], forNeedle: boolean) {
+  const properties = Object.fromEntries(
+    Object.entries(parameters.properties)
+      .filter(([, p]) => !(forNeedle && p.needle === false))
+      .map(([name, { needle: _mark, ...p }]) => [name, p]),
+  );
+  return { ...parameters, properties };
+}
+
 /** The shape Needle's engine takes (also the OpenAI "function" shape, unwrapped). */
 export const needleTools = () =>
-  TOOLS.filter((t) => t.needle !== false).map(({ name, description, parameters, triggers }) => ({ name, description, parameters, ...(triggers ? { triggers } : {}) }));
+  TOOLS.filter((t) => t.needle !== false).map(({ name, description, parameters, triggers }) => ({ name, description, parameters: schema(parameters, true), ...(triggers ? { triggers } : {}) }));
 
 /** The shape MCP's tools/list returns. */
-export const mcpTools = () => TOOLS.map(({ name, description, parameters }) => ({ name, description, inputSchema: parameters }));
+export const mcpTools = () => TOOLS.map(({ name, description, parameters }) => ({ name, description, inputSchema: schema(parameters, false) }));

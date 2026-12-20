@@ -37,7 +37,7 @@ bun src/cli.ts --tool connection_between first=Bree second=Orson
 | `connection_between` | `first`, `second` | How two characters are connected, directly or through others |
 | `list_characters` | `group`?, `season`? | "the kids in season 2", "villains", "everyone in season 4" |
 | `list_relationships` | `kind`?, `season`? | Every relationship of a kind, with no character named: "all the affairs", "who got married in season 3" |
-| `search_story` | `text`, `season`? | Events and topics: "poisoned", "plane crash", "blackmail" |
+| `search_story` | `text`, `season`?, `limit`? | Events and topics: "poisoned", "plane crash", "blackmail" |
 
 Every argument is free text. Names can be nicknames, partial or misspelt (`Gaby`,
 `Mrs. McCluskey`, `orsen`); `kind` and `group` take ordinary words (`affair`, `married`, `dad`,
@@ -80,7 +80,7 @@ So nobody has to add an edge to the graph only so that a question can be answere
 
 ### Every relationship of a kind
 
-`search_story` ranks and returns the best eight matches, which is the wrong answer to "find all
+`search_story` ranks and returns its best matches, which is the wrong answer to "find all
 the affairs". `list_relationships` filters instead of ranking, so its answer is the whole set,
 in two groups:
 
@@ -97,15 +97,30 @@ Both groups are complete; neither is cut to a number. They are ordered by first 
 how connected the two people are. A season alone ("relationships in season 2") lists
 everything active in that season.
 
+### A search says how many it found
+
+`search_story` returns its best matches, at most eight, and counts everything that matched:
+"Showing the best 8 of 32 relationships that mention "blackmail". Give a limit of 32 to see
+them all." A relationship matches when its description, names or quoted evidence contain more
+than half of the words searched for. With `limit` the caller gets that many from the top of
+the ranking, so the ones added come after the ones shown without it; `limit` also takes the
+word `all`. The Ask panel puts a "Show all 32" button under the summary. The matches past
+the best are weaker: for "blackmail", 14 of the 32 have the word in their description and
+the other 18 only in a quoted passage.
+
+`limit` is not offered to Needle, which fills in the arguments it is shown and has no words
+in a question to copy into this one.
+
 ### Size
 
 The text returned to an agent is bounded: three quotes per relationship when up to three match,
 two when up to six do, one when up to twelve do, and past that one quote for the first eight, a bare line for the next
 twenty-two and a count of the rest. Bree's 73 relationships come to about 8,000 characters;
 adding a kind or a season brings back fewer, each with its evidence. `list_relationships`
-does not count the rest: past the thirtieth it gives each relationship one short line (people,
-kind, seasons, id), up to 150 of them, so the list stays whole. All the affairs come to about
-10,000 characters and all the killings to about 12,600.
+and `search_story` do not count the rest: past the thirtieth they give each relationship one
+short line (people, kind, seasons, id), up to 150 of them, so the list stays whole. All the
+affairs come to about 10,000 characters, all the killings to about 12,600, and all 94
+relationships that mention "pregnant" to about 12,700.
 
 ## The MCP server
 
