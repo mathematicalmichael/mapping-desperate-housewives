@@ -1,0 +1,163 @@
+/* Evidence panel (web/evidence.js) and the look of unverified records. */
+
+.evidence-panel {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: min(380px, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 0.9rem 1rem 1rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #f5e6d3;
+  background: linear-gradient(135deg, rgba(42, 27, 42, 0.97) 0%, rgba(31, 18, 38, 0.97) 100%);
+  border: 2px solid #8b5a8e;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(6px);
+  z-index: 20;
+  scrollbar-width: thin;
+  scrollbar-color: #5a3c59 #241629;
+}
+
+.evidence-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.evidence-head h3 {
+  margin: 0 0 0.4rem;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.05rem;
+  color: #ffd4e5;
+}
+
+.evidence-close {
+  padding: 0 0.5rem;
+  font-size: 1rem;
+  line-height: 1.4;
+  border-radius: 10px;
+}
+
+.evidence-direction {
+  color: #c9a8c0;
+  font-style: italic;
+  margin-bottom: 0.4rem;
+}
+
+.evidence-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.evidence-panel .chip {
+  padding: 0.1rem 0.55rem;
+  border: 1px solid #6b4569;
+  border-radius: 10px;
+  font-size: 0.72rem;
+  color: #e8d4d8;
+}
+
+.evidence-panel .chip.status-verified { border-color: #7fb77e; color: #b9e3b8; }
+.evidence-panel .chip.status-partial { border-color: #d9b56b; color: #f0d9a3; }
+.evidence-panel .chip.status-unverified { border-color: #c98a8a; color: #f0b9b9; }
+
+.evidence-panel .description {
+  margin: 0 0 0.5rem;
+}
+
+.evidence-panel .label {
+  color: #c9a8c0;
+  font-style: italic;
+  font-size: 0.75rem;
+}
+
+.evidence-seasons {
+  margin-bottom: 0.6rem;
+}
+
+.evidence-seasons .season {
+  display: inline-block;
+  min-width: 1.2rem;
+  margin-right: 0.2rem;
+  text-align: center;
+  border-bottom: 2px solid #7fb77e;
+}
+
+.evidence-seasons .season.unverified {
+  border-bottom: 2px dotted #c98a8a;
+  color: #c9a8c0;
+}
+
+.evidence-ties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-bottom: 0.7rem;
+}
+
+.evidence-ties .label {
+  flex-basis: 100%;
+}
+
+.evidence-ties .tie {
+  font-size: 0.72rem;
+  padding: 0.15rem 0.6rem;
+}
+
+.evidence-season {
+  border-top: 1px dashed #5a3858;
+  padding-top: 0.4rem;
+  margin-top: 0.4rem;
+}
+
+.evidence-season summary {
+  cursor: pointer;
+  color: #f5d6e8;
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.evidence-item {
+  margin: 0.55rem 0 0.2rem;
+}
+
+.evidence-item .claim {
+  font-weight: bold;
+}
+
+.evidence-item blockquote {
+  margin: 0.25rem 0;
+  padding-left: 0.6rem;
+  border-left: 2px solid #8b5a8e;
+  color: #e8d4d8;
+  font-style: italic;
+}
+
+.evidence-item .cite {
+  font-size: 0.72rem;
+  color: #c9a8c0;
+}
+
+.evidence-panel a {
+  color: #e8b4d9;
+}
+
+.evidence-panel .empty {
+  color: #c9a8c0;
+  font-style: italic;
+}
+
+/* Relationships and characters with no evidence at all are drawn faintly. */
+.link.unverified {
+  stroke-opacity: 0.18;
+}
+
+.node.unverified circle {
+  opacity: 0.45;
+}

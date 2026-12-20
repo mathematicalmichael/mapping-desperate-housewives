@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <title>Mapping Desperate Housewives</title>
   <script src="https://d3js.org/d3.v7.min.js"></script>
+  <link rel="stylesheet" href="web/evidence.css" />
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Georgia&display=swap');
     
@@ -444,6 +445,7 @@
         <p style="color:#9ca3af;">
           – Check more seasons to see later characters (Orson, Katherine, Angie, Renee, etc.)<br />
           – Hover nodes or edges to inspect who they are and which seasons they share.<br />
+          – Click a node or an edge to see the evidence for it: quoted passages, with the episode and a link to the source. Faint ones have no evidence yet.<br />
           – Drag nodes to re-arrange the layout; scroll to zoom and pan.
         </p>
       </div>
@@ -466,6 +468,8 @@
   </div>
 
   <script type="module">
+    import { createEvidencePanel } from "./web/evidence.js";
+
     // ------------------------------
     // 1. DATA
     // ------------------------------
@@ -787,6 +791,12 @@
     const svg = d3.select("#network");
     const graphContainer = document.getElementById("graph-container");
     const tooltip = d3.select("#tooltip");
+    const evidencePanel = createEvidencePanel({
+      container: graphContainer,
+      characters,
+      relationships,
+      selectedSeasons: () => state.selectedSeasons
+    });
     const statusBar = d3.select("#status-bar");
 
     function getDimensions() {
@@ -913,8 +923,8 @@
           const target = characters.find(c => c.id === (typeof d.target === 'object' ? d.target.id : d.target)) || d.target;
           const content = `
             <strong>${source.name} ↔ ${target.name}</strong>
-            <div>${d.type ? d.type.charAt(0).toUpperCase() + d.type.slice(1) : "Relationship"}</div>
-            <div class="meta">${seasonsToLabel(d.seasons)}</div>
+            <div>${d.type ? d.type.charAt(0).toUpperCase() + d.type.slice(1) : "Relationship"}${d.kind ? ` · ${d.kind}` : ""}</div>
+            <div class="meta">${seasonsToLabel(d.seasons)}${d.status === "unverified" ? " · unverified" : ""}</div>
             ${d.description ? `<div style="margin-top:0.2rem;">${d.description}</div>` : ""}
           `;
           showTooltip(content, event);
@@ -925,7 +935,8 @@
           hideTooltip();
           // Restore opacity
           d3.select(event.currentTarget.parentNode).select(".visible-link").attr("stroke", null).attr("stroke-opacity", null);
-        });
+        })
+        .on("click", (event, d) => evidencePanel.showRelationship(d.id));
 
       // 2. Visible curved path
       linkEnter.append("path")
@@ -935,6 +946,7 @@
           if (d.type && d.type.startsWith("family")) cls += " family";
           if (d.type === "antagonistic") cls += " antagonistic";
           if (d.type === "employment") cls += " employment";
+          if (d.status === "unverified") cls += " unverified";
           return cls;
         })
         .attr("stroke-width", d =>
@@ -955,7 +967,8 @@
 
       const nodeEnter = nodeSelection.enter()
         .append("g")
-        .attr("class", "node")
+        .attr("class", d => d.status === "unverified" ? "node unverified" : "node")
+        .style("cursor", "pointer")
         .call(d3.drag()
           .on("start", (event, d) => {
             if (!event.active) simulation.alphaTarget(0.3).restart();
@@ -987,11 +1000,12 @@
           const content = `
             <strong>${d.name}</strong>
             <div>Type: ${d.group}</div>
-            <div class="meta">${seasonsToLabel(d.seasons)}</div>
+            <div class="meta">${seasonsToLabel(d.seasons)}${d.status === "unverified" ? " · unverified" : ""}</div>
           `;
           showTooltip(content, event);
         })
-        .on("mouseleave", hideTooltip);
+        .on("mouseleave", hideTooltip)
+        .on("click", (event, d) => evidencePanel.showCharacter(d.id));
 
       nodeSelection = nodeEnter.merge(nodeSelection);
 
