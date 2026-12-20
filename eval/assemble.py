@@ -63,6 +63,15 @@ def problems(forms, written):
 def main():
     forms = load(os.path.join(HERE, "forms.jsonl"))
     written = [w for path in sorted(glob.glob(os.path.join(HERE, "phrasings", "*.jsonl"))) for w in load(path)]
+    # A second reader went through every question against its form and wrote down the ones
+    # that could be read as asking something else, each with a corrected wording
+    # (phrasings/reviews/). The correction replaces the question unless the review line
+    # says "accept": false.
+    fixes = {(r["form"], r["style"]): r["fix"] for path in sorted(glob.glob(os.path.join(HERE, "phrasings", "reviews", "*.jsonl")))
+             for r in load(path) if r.get("fix") and r.get("accept", True)}
+    for w in written:
+        w["q"] = fixes.get((w.get("form"), w.get("style")), w.get("q"))
+    print(f"{len(fixes)} questions replaced by a reviewer's correction")
     found, seen = problems(forms, written)
     for fid, style, what in found[:60]:
         print(f"{fid} {style}: {what}")
