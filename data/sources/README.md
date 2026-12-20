@@ -21,7 +21,7 @@ make corpus         # wikitext -> plain text                    -> corpus/      
 - `sources-lock` is the only step whose result depends on when it is run. Run it to
   pick up edits made on the wikis, then rebuild and review the diff of `corpus/`.
   Evidence in the graph quotes the corpus word for word, so after a re-lock run
-  `make review-check` (and later the graph check) to find quotes the wikis have since
+  `make check` (and `make review-check`) to find quotes the wikis have since
   reworded.
 - `sources` and `corpus` are deterministic given the lock file. The wikitext parser is
   pinned in the makefile for the same reason.

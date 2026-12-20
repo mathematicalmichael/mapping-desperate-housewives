@@ -1,8 +1,8 @@
 # Desperate Housewives Knowledge Graph: Mapping Relationships over Time
 
-An interactive network visualization (knowledge graph) of character relationships from the television series *Desperate Housewives*. A single-page HTML application displays characters as nodes and their relationships as edges, with filtering capabilities by season, character type, and relationship type.
+An interactive network visualization (knowledge graph) of character relationships from the television series *Desperate Housewives*. A single-page HTML application displays characters as nodes and their relationships as edges, with filtering by season, character type, and relationship type.
 
-> **Note**: This is a knowledge graph—a structured representation of entities (characters) and their relationships. The graph is continuously refined through community contributions to improve accuracy and completeness.
+Every character and relationship in the graph is backed by evidence: passages quoted word for word from episode summaries and synopses, each tied to the episode it describes and to the wiki page it comes from. Click a node or an edge to read them.
 
 ## Features
 
@@ -15,7 +15,8 @@ An interactive network visualization (knowledge graph) of character relationship
   - **Romantic / Affair** (pink, dashed): Romantic relationships and affairs
   - **Antagonistic** (red): Conflicts, rivalries, and hostile relationships
   - **Employment** (purple, dotted): Work-related relationships
-- **Hover Tooltips**: View detailed relationship descriptions and season information
+- **Hover Tooltips**: Relationship descriptions and season information
+- **Evidence Panel**: Click a character or a relationship to see, season by season, the quoted passages that support it, with the episode and a link to the source
 - **URL State Management**: Share filtered views via URL parameters
 - **Responsive Design**: Works on various screen sizes
 
@@ -36,206 +37,129 @@ Use the controls in the sidebar to:
 - Toggle character groups on/off
 - Toggle relationship types on/off
 
-Hover over edges (lines) between characters to see relationship details.
+Hover over a character or an edge for a summary; click it for the evidence. Descriptions are kept general, but the evidence quotes plot summaries, so expect spoilers there.
+
+## Where the data comes from
+
+All graph data lives in [`data/graph.json`](data/graph.json), separate from the visualization code in `index.html` and `web/`.
+
+The first version of the graph was drafted by an LLM from memory and from short episode summaries, and parts of it were wrong. It has since been reviewed season by season against two sources:
+
+- [English Wikipedia](https://en.wikipedia.org/wiki/Desperate_Housewives): the eight season articles (one summary per episode) and the episode articles
+- the [Desperate Housewives Wiki on Fandom](https://desperatehousewives.fandom.com): a page per episode, most with an act-by-act plot and a cast list
+
+Both are downloaded at pinned revisions and converted to plain text, grouped by episode, under [`data/corpus/`](data/corpus/) (see [`data/sources/README.md`](data/sources/README.md) for the pipeline and the licence of that text). For each season a reviewer read every episode file and gave each record a verdict with quoted evidence; a second reviewer audited the result. The reviews are kept in [`data/review/`](data/review/), with the rules they followed in [`data/review/README.md`](data/review/README.md).
+
+What the review could not establish is still in the graph and is marked: a record's `status` is `verified` when every season it is placed in has evidence, `partial` when only some do, and `unverified` when none does.
+
+The limits are those of the sources. They are written by fans and editors, not transcripts, and some episodes are covered thinly, so a true relationship can be missing because no summary mentions it.
+
+## Data format
+
+### Characters
+
+```jsonc
+{
+  "id": "bree",                       // unique, lowercase, no spaces
+  "name": "Bree Van de Kamp",         // name shown in the graph
+  "aliases": ["Bree Hodge", "Mrs. Van de Kamp"],   // other names the sources use (optional)
+  "seasons": [1, 2, 3, 4, 5, 6, 7, 8],             // seasons the character appears in
+  "group": "housewife",               // see below
+  "status": "verified",               // verified | partial | unverified
+  "evidence": [ ... ]                 // see Evidence
+}
+```
+
+A character is in a season if they appear on screen in it: in person, in a flashback, or as a voice. Being mentioned does not count.
+
+**Groups:** `housewife` (the leads and the women the show treats as one of them), `spouse`, `child`, `family` (other relatives), `romance` (love interests), `neighbor`, `antagonist` (a season's villain), `employer` (bosses and business contacts), `outsider` (everyone else from outside the lane), `narrator`.
+
+### Relationships
+
+```jsonc
+{
+  "id": "bree-rex-marriage",          // unique; for new records use source-target-kind
+  "source": "bree",                   // character id
+  "target": "rex",                    // character id
+  "type": "family",                   // decides how the edge is drawn
+  "kind": "spouse",                   // what the tie is, more precisely
+  "seasons": [1, 2, 5, 8],            // seasons that show the relationship
+  "status": "verified",
+  "description": "Married for eighteen years, until Rex's death; ...",   // one general sentence
+  "evidence": [ ... ]
+}
+```
+
+A relationship is in a season if the sources show it being lived in that season, or a storyline of the season turns on it. A marriage that has ended, or a tie to someone who has died, belongs to a later season only if that season depicts it (a flashback, say) or builds a storyline on it.
+
+| `type` | `kind` |
+| --- | --- |
+| `family` (blue) | `spouse`, `ex-spouse`, `parent`, `sibling`, `in-law`, `other-family` |
+| `romantic` (pink, dashed) | `dating` (includes engaged), `affair` |
+| `neighbor` (white) | `friend`, `neighbor` (neighbours and acquaintances who are not friends) |
+| `antagonistic` (red) | `rival`, `enemy`, `killer` |
+| `employment` (purple, dotted) | `employer`, `coworker` (includes business partners), `professional` (doctor, lawyer, detective, clergy and the person they deal with) |
+
+Three kinds have a direction: the `source` is the `parent`, the `employer` or the `killer` of the `target`. The others read the same both ways.
+
+When a relationship changes its nature, it is two records, not one with a compromise type: a couple is `dating` until the wedding and `spouse` from then on; friends who fall out get a `friend` record and an `enemy` record, each with the seasons it holds in.
+
+### Evidence
+
+```jsonc
+{
+  "episode": "S01E01",                // season and episode; a two-part episode is two ids
+  "source": "wikipedia",              // wikipedia | wikipedia-article | fandom
+  "section": "Summary",               // section of data/corpus/episodes/S01E01.md
+  "quote": "Bree's husband Rex collapses from an allergic reaction at a diner, shortly after asking her for a divorce.",
+  "claim": "Rex is Bree's husband; he asks for a divorce in the pilot."
+}
+```
+
+- `quote` is copied word for word from that section of that episode's file in `data/corpus/episodes/`. `make check` looks every quote up and fails if one is not there.
+- `claim` says in plain words what the quote establishes. Details and spoilers belong here, not in `description`.
+- `data/corpus/episodes.json` gives each episode's title, air date and the URL of the exact page revision the text was taken from; the evidence panel links to it.
 
 ## Contributing
 
-**We welcome and encourage contributions from the community!** This knowledge graph is designed to be easily extended and refined. All graph data lives in a single JSON file, [`data/graph.json`](data/graph.json), separate from the visualization code in `index.html`, making it simple to add new characters, relationships, or improve existing data.
+**Contributions are welcome.** The sources are uneven, and anyone who knows the show can spot what is missing or thin.
 
-### How You Can Help
+- **Fix or add a relationship or character**: edit `data/graph.json`, with evidence.
+- **Settle an unverified record**: the notes in `data/review/season_N.json` say what would settle each one. Records with `"status": "unverified"` or `"partial"` are the place to start.
+- **Report an error**: open an issue, ideally naming the episode.
 
-The graph benefits greatly from community contributions. Here are ways you can help improve it:
+### Workflow
 
-- **Add Missing Characters**: Discovered a character that's not in the graph? Add them!
-- **Refine Relationships**: Found relationships that are missing, incorrectly typed, or need better descriptions? Update them!
-- **Improve Citations**: Review and refine automated citations—remove false positives, add missing episodes, or verify season-level references
-- **Enhance Descriptions**: Add or improve relationship descriptions to make the graph more informative
-- **Fix Season Data**: Correct character appearances or relationship timelines (this likely requires the most attention)
-- **Report Issues**: Found inconsistencies or errors? Open an issue or submit a fix! This was a vibe-coded weekend project meant to serve as an initial baseline; there are bound to be mistakes (see [notes/](notes/prioritized_suggestions.md) for some context of known issues).
+1. Find the passage. The episode files are plain text, so searching them is enough:
+   ```bash
+   cd data
+   python3 corpus.py find "Art Shepherd" 3   # episodes and sections of season 3 with these words
+   python3 corpus.py sections S03E07         # the sections of one episode
+   ```
+2. Edit `data/graph.json`. A new record needs every field shown above; `seasons` should list only seasons you give evidence for. Follow the existing ids: characters are the full name in lower case (`carolprudy`), relationships are `source-target-kind` (`addison-carolprudy-spouse`).
+3. Run `make check`. It validates ids, endpoints, groups, types and kinds, looks up every quote in the corpus, checks that `status` matches the evidence, and rewrites the file in its canonical layout.
+4. Run `make serve`, open [http://localhost:8000](http://localhost:8000), and click your record to see it as a reader will.
+5. Open a pull request.
 
-Every contribution, no matter how small, helps make this knowledge graph more accurate and comprehensive. The graph is a living document that improves with each contribution.
+**Guidelines**
 
-### Character Schema
+- A quote must itself show the claim. Two names in the same paragraph is not evidence of a relationship.
+- Prefer plot sections to cast lists. A cast-list line shows that a character appears, never what two people are to each other.
+- If you are sure of something the corpus does not say, add the record with the seasons you believe and no evidence for them; it will show as unverified, which is honest. Do not paraphrase a quote to make it fit.
+- Keep `description` to one general sentence.
 
-Characters are defined in the `characters` array of `data/graph.json`. Each character object has the following structure (comments are for illustration only; JSON does not allow them):
+### Updating the sources
 
-```jsonc
-{
-  "id": "unique-id",           // Unique identifier (lowercase, no spaces)
-  "name": "Display Name",      // Full name as displayed in the graph
-  "seasons": [1, 2, 3],        // Array of season numbers (1-8) the character appears in
-  "group": "group-type"        // Character category (see below)
-}
-```
+The wikis keep being edited. `make -C data sources-lock` pins their latest revisions, `make -C data corpus` rebuilds the text, and `make check` then lists every quote that has since been reworded at the source. See [`data/sources/README.md`](data/sources/README.md).
 
-**Character Groups:**
-- `housewife` - Main housewife characters
-- `neighbor` - Neighbors and community members
-- `spouse` - Spouses and partners
-- `child` - Children and young characters
-- `romance` - Romantic interests
-- `antagonist` - Antagonists and villains
-- `family` - Extended family members
-- `employer` - Employers and business contacts
-- `outsider` - Characters from outside Wisteria Lane
-- `narrator` - Narrator (Mary Alice)
+## Adapting this to another show
 
-### Relationship Schema
+The page (`index.html`, `web/`) knows nothing about the show beyond the number of seasons and the lists of groups and types. To build the same kind of graph for another series:
 
-Relationships are defined in the `relationships` array of `data/graph.json`. Each relationship object has the following structure:
-
-```jsonc
-{
-  "id": "unique-relationship-id",       // Unique identifier (e.g., "susan-mike-romantic")
-  "source": "character-id",             // Source character ID (must match a character id)
-  "target": "character-id",             // Target character ID (must match a character id)
-  "type": "relationship-type",          // Relationship type (see below)
-  "seasons": [1, 2, 3],                 // Array of season numbers when this relationship exists
-  "cite": ["1.0", "1.01", "2.05"],      // Optional: Array of citation references (see below)
-  "description": "Optional description" // Optional: Description shown in tooltip
-}
-```
-
-**Citation Format:**
-The `cite` field contains an array of strings referencing where the relationship is documented:
-- `"X.0"` - Season-level citation (e.g., `"1.0"` = Season 1 summary/intro)
-- `"X.YY"` - Episode-level citation (e.g., `"1.01"` = Season 1, Episode 1)
-- `["0.0"]` - Fallback when no citations are found
-
-Citations are automatically generated by analyzing episode summaries and season descriptions from Wikipedia data. They serve as a starting point for human curation and future automated improvements. The automated citation system uses name matching to identify episodes where both characters appear together, but may include false positives or miss relevant episodes. Manual review and refinement of citations is encouraged.
-
-**Relationship Types:**
-- `neighbor` - General friendships and neighborly relationships (white, solid line)
-- `family` - Family relationships including marriages, parent-child, siblings (blue, solid line)
-- `romantic` - Romantic relationships and affairs (pink, dashed line)
-- `antagonistic` - Conflicts, rivalries, and hostile relationships (red, solid line)
-- `employment` - Work-related relationships (purple, dotted line)
-
-### Adding a New Character
-
-1. Add a new object to the `characters` array:
-```json
-{"id": "newcharacter", "name": "New Character", "seasons": [1, 2], "group": "neighbor"}
-```
-
-2. The character will automatically appear in the graph when their seasons are selected.
-
-### Adding a New Relationship
-
-1. Add a new object to the `relationships` array:
-```json
-{
-  "id": "character1-character2-type",
-  "source": "character1",
-  "target": "character2",
-  "type": "neighbor",
-  "seasons": [1, 2, 3],
-  "cite": ["1.0", "1.05", "2.12"],
-  "description": "Optional description of the relationship"
-}
-```
-
-2. Ensure both `source` and `target` IDs match existing character IDs.
-
-3. The relationship will automatically appear as an edge in the graph when:
-   - The relevant seasons are selected
-   - Both characters are visible (based on group filters)
-   - The relationship type is enabled
-
-4. **Citations**: Citations can be automatically generated using the scripts in `data/` (see `data/makefile`). Run `make citations` there to update citations for all relationships in `data/graph.json`. Citations are a starting point and should be reviewed and refined manually for accuracy.
-
-### Tips for Contributors
-
-- **Character IDs**: Use lowercase, no spaces. Use underscores or camelCase for multi-word IDs (e.g., `johnrowland`, `marthahuber`).
-- **Relationship IDs**: Follow the pattern `source-target-type` (e.g., `susan-mike-romantic`).
-- **Seasons**: Use arrays of numbers 1-8. Be accurate about when characters/relationships appear.
-- **Descriptions**: Keep descriptions concise but informative. They appear in tooltips.
-- **Citations**: Citations are automatically generated but may need manual curation. Use `"X.0"` for season-level references and `"X.YY"` for specific episodes. The automated system may include false positives or miss relevant episodes, so review and refine as needed.
-- **Multiple Relationships**: Characters can have multiple relationships (e.g., both `family` and `antagonistic`).
-- **Consistency**: Follow the existing naming conventions and formatting style.
-
-**Important Note on Automated Citations:**
-Regenerating citations may remove manual contributions. 
-Changes should be made carefully (only stage new entries, discard the other changes). 
-A more convenient workflow for handling this could be implemented in the future.
-
-### Example: Adding a Complete Character with Relationships
-
-Add to the `characters` array:
-
-```json
-{"id": "example", "name": "Example Person", "seasons": [5, 6], "group": "neighbor"}
-```
-
-Add to the `relationships` array:
-
-```json
-{
-  "id": "susan-example-neighbor",
-  "source": "susan",
-  "target": "example",
-  "type": "neighbor",
-  "seasons": [5, 6],
-  "cite": ["5.0", "5.03", "6.01"],
-  "description": "Susan befriends Example in Season 5."
-},
-{
-  "id": "example-bree-antagonistic",
-  "source": "example",
-  "target": "bree",
-  "type": "antagonistic",
-  "seasons": [6],
-  "cite": ["6.05", "6.12"],
-  "description": "Example and Bree clash over neighborhood issues."
-}
-```
-
-The graph will automatically update to show these additions when the appropriate seasons are selected.
-
-### Contributing Workflow
-
-1. **Fork the repository** and make your changes to `data/graph.json`
-2. **Validate the file** with `make check`, which reports duplicate ids and relationships that point at unknown characters, and rewrites the file in its canonical layout
-3. **Test your changes** by running `make serve`, opening [http://localhost:8000](http://localhost:8000) and verifying:
-   - Characters appear correctly
-   - Relationships display properly
-   - Citations are accurate (if you modified them)
-   - No JavaScript errors in the console
-4. **Submit a pull request** with a clear description of your changes
-
-**Quality Guidelines:**
-- Verify character names and spellings against the show
-- Ensure relationship types accurately reflect the nature of the relationship
-- Include citations when adding new relationships (or verify existing ones); Cmd/Ctrl-F is your friend here for navigating large files
-- Keep descriptions concise but informative, try to avoid major spoilers by keeping them relatively vague
-- Maintain consistency with existing naming conventions
-
-Thank you for helping build and refine this knowledge graph!
-
----
-
-## Data
-
-Episode Summaries From Wikipedia are available in [data/README.md](data/README.md). These were used to automate the construction of the graph.
-This was done both with a mixture of direct LLM-generated inferences (relationships, characters), and scripts to assist in data ingestion (distilling raw HTML into structured data for inclusion in prompt context).
-
-## Extensions
-
-To adapt this knowledge graph approach to other television shows:
-
-1. **Wikipedia Page Structure**: Adapt the HTML parsing scripts in `data/` to match the target show's Wikipedia episode table structure (class names, table formats may differ).
-
-2. **Data Extraction**: Modify `extract_episodes.awk` and `extract_all.sh` to parse episode data from the show's Wikipedia pages. Update `extract_summaries.py` to extract season summaries based on the page's HTML structure.
-
-3. **Schema Customization**: Adjust character groups and relationship types in `data/graph.json` and `index.html` to match the show's context (e.g., different character categories, show-specific relationship types).
-
-4. **Citation Format**: The citation format (`X.YY` for season.episode) is flexible—adapt episode numbering conventions as needed.
-
-5. **Character/Relationship Extraction**: Use the extracted structured data (CSV, markdown) as context for LLM-assisted character and relationship identification, similar to the original workflow.
-
-The core architecture (one HTML page, one JSON data file, D3.js visualization, filtering system) can be reused with minimal changes. It is relatively agnostic to the names of nodes and edges, though things like the number of seasons and relationship types may require some minor adaptation.
+1. **Sources**: list the wiki pages to use in `data/sources/fetch.py` (it speaks the MediaWiki API, so Wikipedia and any Fandom wiki work) and adjust `data/sources/build_corpus.py` to the templates those pages use for episode tables and infoboxes.
+2. **First draft**: any list of characters and relationships in the `graph.json` shape will do as a starting point, however rough.
+3. **Review**: `data/review/README.md` is the brief a reviewer (a person or an LLM) works from, one season at a time; `make review-check` verifies their quotes and `make review-merge` folds the reviews into the graph.
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details.
-
+The code and the graph are under the MIT License. The text under `data/corpus/` is derived from Wikipedia and the Desperate Housewives Wiki and stays under their Creative Commons Attribution-ShareAlike licences; see [`data/sources/README.md`](data/sources/README.md).
