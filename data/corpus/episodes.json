@@ -1,0 +1,6342 @@
+{
+ "locked_at": "2026-12-20T17:03:54Z",
+ "episodes": [
+  {
+   "id": "S01E01",
+   "season": 1,
+   "episode": 1,
+   "title": "Pilot",
+   "air_date": "2004-10-03",
+   "file": "episodes/S01E01.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Production",
+    "[fandom] Cast",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and continuity errors",
+    "[fandom] Quotes",
+    "[wikipedia-article] Plot"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 1",
+     "revid": 1388015536,
+     "timestamp": "2026-11-26T09:28:56Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_1&oldid=1388015536"
+    },
+    "fandom": {
+     "title": "Pilot",
+     "revid": 92850,
+     "timestamp": "2026-06-13T23:50:47Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Pilot&oldid=92850"
+    },
+    "wikipedia-article": {
+     "title": "Pilot (Desperate Housewives)",
+     "revid": 1386867012,
+     "timestamp": "2026-11-21T03:02:01Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Pilot_%28Desperate_Housewives%29&oldid=1386867012"
+    }
+   }
+  },
+  {
+   "id": "S01E02",
+   "season": 1,
+   "episode": 2,
+   "title": "Ah, But Underneath",
+   "air_date": "2004-10-10",
+   "file": "episodes/S01E02.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Production",
+    "[fandom] Cast",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and continuity errors"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 1",
+     "revid": 1388015536,
+     "timestamp": "2026-11-26T09:28:56Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_1&oldid=1388015536"
+    },
+    "fandom": {
+     "title": "Ah, But Underneath",
+     "revid": 92851,
+     "timestamp": "2026-06-13T23:55:46Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Ah%2C_But_Underneath&oldid=92851"
+    }
+   }
+  },
+  {
+   "id": "S01E03",
+   "season": 1,
+   "episode": 3,
+   "title": "Pretty Little Picture",
+   "air_date": "2004-10-17",
+   "file": "episodes/S01E03.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Divised recap",
+    "[fandom] Production",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 1",
+     "revid": 1388015536,
+     "timestamp": "2026-11-26T09:28:56Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_1&oldid=1388015536"
+    },
+    "fandom": {
+     "title": "Pretty Little Picture",
+     "revid": 92852,
+     "timestamp": "2026-06-13T23:59:21Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Pretty_Little_Picture&oldid=92852"
+    }
+   }
+  },
+  {
+   "id": "S01E04",
+   "season": 1,
+   "episode": 4,
+   "title": "Who's That Woman?",
+   "air_date": "2004-10-24",
+   "file": "episodes/S01E04.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Closing",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 1",
+     "revid": 1388015536,
+     "timestamp": "2026-11-26T09:28:56Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_1&oldid=1388015536"
+    },
+    "fandom": {
+     "title": "Who's That Woman?",
+     "revid": 92853,
+     "timestamp": "2026-06-14T00:00:37Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Who%27s_That_Woman%3F&oldid=92853"
+    }
+   }
+  },
+  {
+   "id": "S01E05",
+   "season": 1,
+   "episode": 5,
+   "title": "Come In, Stranger",
+   "air_date": "2004-10-31",
+   "file": "episodes/S01E05.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Cast",
+    "[fandom] Trivia",
+    "[fandom] Quotes",
+    "[fandom] Bloopers"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 1",
+     "revid": 1388015536,
+     "timestamp": "2026-11-26T09:28:56Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_1&oldid=1388015536"
+    },
+    "fandom": {
+     "title": "Come In, Stranger",
+     "revid": 92854,
+     "timestamp": "2026-06-14T00:02:50Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Come_In%2C_Stranger&oldid=92854"
+    }
+   }
+  },
+  {
+   "id": "S01E06",
+   "season": 1,
+   "episode": 6,
+   "title": "Running to Stand Still",
+   "air_date": "2004-11-07",
+   "file": "episodes/S01E06.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Cast",
+    "[fandom] Trivia",
+    "[fandom] Quotes"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 1",
+     "revid": 1388015536,
+     "timestamp": "2026-11-26T09:28:56Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_1&oldid=1388015536"
+    },
+    "fandom": {
+     "title": "Running to Stand Still",
+     "revid": 92855,
+     "timestamp": "2026-06-14T00:03:20Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Running_to_Stand_Still&oldid=92855"
+    }
+   }
+  },
+  {
+   "id": "S01E07",
+   "season": 1,
+   "episode": 7,
+   "title": "Anything You Can Do",
+   "air_date": "2004-11-21",
+   "file": "episodes/S01E07.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Synopsis",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 1",
+     "revid": 1388015536,
+     "timestamp": "2026-11-26T09:28:56Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_1&oldid=1388015536"
+    },
+    "fandom": {
+     "title": "Anything You Can Do",
+     "revid": 92856,
+     "timestamp": "2026-06-14T00:04:15Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Anything_You_Can_Do&oldid=92856"
+    }
+   }
+  },
+  {
+   "id": "S01E08",
+   "season": 1,
+   "episode": 8,
+   "title": "Guilty",
+   "air_date": "2004-11-28",
+   "file": "episodes/S01E08.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Bree & Gabrielle",
+    "[fandom] Martha, Edie, & Paul",
+    "[fandom] Lynette",
+    "[fandom] Susan",
+    "[fandom] Epilogue",
+    "[fandom] Cast",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and continuity errors"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 1",
+     "revid": 1388015536,
+     "timestamp": "2026-11-26T09:28:56Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_1&oldid=1388015536"
+    },
+    "fandom": {
+     "title": "Guilty",
+     "revid": 92857,
+     "timestamp": "2026-06-14T00:07:04Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Guilty&oldid=92857"
+    }
+   }
+  },
+  {
+   "id": "S01E09",
+   "season": 1,
+   "episode": 9,
+   "title": "Suspicious Minds",
+   "air_date": "2004-12-12",
+   "file": "episodes/S01E09.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Synopsis",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 1",
+     "revid": 1388015536,
+     "timestamp": "2026-11-26T09:28:56Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_1&oldid=1388015536"
+    },
+    "fandom": {
+     "title": "Suspicious Minds",
+     "revid": 92858,
+     "timestamp": "2026-06-14T00:07:24Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Suspicious_Minds&oldid=92858"
+    }
+   }
+  },
+  {
+   "id": "S01E10",
+   "season": 1,
+   "episode": 10,
+   "title": "Come Back to Me",
+   "air_date": "2004-12-19",
+   "file": "episodes/S01E10.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Plot",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 1",
+     "revid": 1388015536,
+     "timestamp": "2026-11-26T09:28:56Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_1&oldid=1388015536"
+    },
+    "fandom": {
+     "title": "Come Back to Me",
+     "revid": 92859,
+     "timestamp": "2026-06-14T00:08:47Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Come_Back_to_Me&oldid=92859"
+    }
+   }
+  },
+  {
+   "id": "S01E11",
+   "season": 1,
+   "episode": 11,
+   "title": "Move On",
+   "air_date": "2005-01-09",
+   "file": "episodes/S01E11.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Cast",
+    "[fandom] Trivia",
+    "[fandom] Production",
+    "[fandom] Bloopers and Continuity Errors",
+    "[fandom] Quotes"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 1",
+     "revid": 1388015536,
+     "timestamp": "2026-11-26T09:28:56Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_1&oldid=1388015536"
+    },
+    "fandom": {
+     "title": "Move On",
+     "revid": 93400,
+     "timestamp": "2026-09-12T09:04:24Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Move_On&oldid=93400"
+    }
+   }
+  },
+  {
+   "id": "S01E12",
+   "season": 1,
+   "episode": 12,
+   "title": "Every Day a Little Death",
+   "air_date": "2005-01-16",
+   "file": "episodes/S01E12.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Synopsis",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 1",
+     "revid": 1388015536,
+     "timestamp": "2026-11-26T09:28:56Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_1&oldid=1388015536"
+    },
+    "fandom": {
+     "title": "Every Day a Little Death",
+     "revid": 92861,
+     "timestamp": "2026-06-14T00:10:45Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Every_Day_a_Little_Death&oldid=92861"
+    }
+   }
+  },
+  {
+   "id": "S01E13",
+   "season": 1,
+   "episode": 13,
+   "title": "Your Fault",
+   "air_date": "2005-01-23",
+   "file": "episodes/S01E13.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Lynette",
+    "[fandom] Susan",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 1",
+     "revid": 1388015536,
+     "timestamp": "2026-11-26T09:28:56Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_1&oldid=1388015536"
+    },
+    "fandom": {
+     "title": "Your Fault",
+     "revid": 92862,
+     "timestamp": "2026-06-14T00:11:08Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Your_Fault&oldid=92862"
+    }
+   }
+  },
+  {
+   "id": "S01E14",
+   "season": 1,
+   "episode": 14,
+   "title": "Love Is in the Air",
+   "air_date": "2005-02-13",
+   "file": "episodes/S01E14.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Plot",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Susan",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 1",
+     "revid": 1388015536,
+     "timestamp": "2026-11-26T09:28:56Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_1&oldid=1388015536"
+    },
+    "fandom": {
+     "title": "Love is in the Air",
+     "revid": 92863,
+     "timestamp": "2026-06-14T00:12:57Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Love_is_in_the_Air&oldid=92863"
+    }
+   }
+  },
+  {
+   "id": "S01E15",
+   "season": 1,
+   "episode": 15,
+   "title": "Impossible",
+   "air_date": "2005-02-20",
+   "file": "episodes/S01E15.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Bree",
+    "[fandom] Lynette",
+    "[fandom] Gabrielle",
+    "[fandom] Pool Party",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 1",
+     "revid": 1388015536,
+     "timestamp": "2026-11-26T09:28:56Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_1&oldid=1388015536"
+    },
+    "fandom": {
+     "title": "Impossible",
+     "revid": 92864,
+     "timestamp": "2026-06-14T00:13:26Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Impossible&oldid=92864"
+    }
+   }
+  },
+  {
+   "id": "S01E16",
+   "season": 1,
+   "episode": 16,
+   "title": "The Ladies Who Lunch",
+   "air_date": "2005-03-27",
+   "file": "episodes/S01E16.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Epilogue",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 1",
+     "revid": 1388015536,
+     "timestamp": "2026-11-26T09:28:56Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_1&oldid=1388015536"
+    },
+    "fandom": {
+     "title": "The Ladies Who Lunch",
+     "revid": 92865,
+     "timestamp": "2026-06-14T00:14:37Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=The_Ladies_Who_Lunch&oldid=92865"
+    }
+   }
+  },
+  {
+   "id": "S01E17",
+   "season": 1,
+   "episode": 17,
+   "title": "There Won't Be Trumpets",
+   "air_date": "2005-04-03",
+   "file": "episodes/S01E17.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Plot",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 1",
+     "revid": 1388015536,
+     "timestamp": "2026-11-26T09:28:56Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_1&oldid=1388015536"
+    },
+    "fandom": {
+     "title": "There Won't Be Trumpets",
+     "revid": 92867,
+     "timestamp": "2026-06-14T00:15:40Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=There_Won%27t_Be_Trumpets&oldid=92867"
+    }
+   }
+  },
+  {
+   "id": "S01E18",
+   "season": 1,
+   "episode": 18,
+   "title": "Children Will Listen",
+   "air_date": "2005-04-10",
+   "file": "episodes/S01E18.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 1",
+     "revid": 1388015536,
+     "timestamp": "2026-11-26T09:28:56Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_1&oldid=1388015536"
+    },
+    "fandom": {
+     "title": "Children Will Listen",
+     "revid": 92868,
+     "timestamp": "2026-06-14T00:16:20Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Children_Will_Listen&oldid=92868"
+    }
+   }
+  },
+  {
+   "id": "S01E19",
+   "season": 1,
+   "episode": 19,
+   "title": "Live Alone and Like It",
+   "air_date": "2005-04-17",
+   "file": "episodes/S01E19.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 1",
+     "revid": 1388015536,
+     "timestamp": "2026-11-26T09:28:56Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_1&oldid=1388015536"
+    },
+    "fandom": {
+     "title": "Live Alone and Like It",
+     "revid": 92869,
+     "timestamp": "2026-06-14T00:17:29Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Live_Alone_and_Like_It&oldid=92869"
+    }
+   }
+  },
+  {
+   "id": "S01E20",
+   "season": 1,
+   "episode": 20,
+   "title": "Fear No More",
+   "air_date": "2005-05-01",
+   "file": "episodes/S01E20.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Gabrielle",
+    "[fandom] Bree",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 1",
+     "revid": 1388015536,
+     "timestamp": "2026-11-26T09:28:56Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_1&oldid=1388015536"
+    },
+    "fandom": {
+     "title": "Fear No More",
+     "revid": 92870,
+     "timestamp": "2026-06-14T00:18:20Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Fear_No_More&oldid=92870"
+    }
+   }
+  },
+  {
+   "id": "S01E21",
+   "season": 1,
+   "episode": 21,
+   "title": "Sunday in the Park with George",
+   "air_date": "2005-05-08",
+   "file": "episodes/S01E21.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Paul",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 1",
+     "revid": 1388015536,
+     "timestamp": "2026-11-26T09:28:56Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_1&oldid=1388015536"
+    },
+    "fandom": {
+     "title": "Sunday in the Park with George",
+     "revid": 92871,
+     "timestamp": "2026-06-14T00:18:46Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Sunday_in_the_Park_with_George&oldid=92871"
+    }
+   }
+  },
+  {
+   "id": "S01E22",
+   "season": 1,
+   "episode": 22,
+   "title": "Goodbye for Now",
+   "air_date": "2005-05-15",
+   "file": "episodes/S01E22.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] The Applewhites",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 1",
+     "revid": 1388015536,
+     "timestamp": "2026-11-26T09:28:56Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_1&oldid=1388015536"
+    },
+    "fandom": {
+     "title": "Goodbye for Now",
+     "revid": 92872,
+     "timestamp": "2026-06-14T00:19:26Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Goodbye_for_Now&oldid=92872"
+    }
+   }
+  },
+  {
+   "id": "S01E23",
+   "season": 1,
+   "episode": 23,
+   "title": "One Wonderful Day",
+   "air_date": "2005-05-22",
+   "file": "episodes/S01E23.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Mary Alice, Paul, Mike & Susan",
+    "[fandom] Bree & Rex",
+    "[fandom] Gabrielle, Carlos & John",
+    "[fandom] Lynette & Tom",
+    "[fandom] Edie & The Applewhites",
+    "[fandom] Epilogue",
+    "[fandom] Production",
+    "[fandom] Cast",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and continuity errors",
+    "[fandom] Quotes",
+    "[wikipedia-article] Plot"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 1",
+     "revid": 1388015536,
+     "timestamp": "2026-11-26T09:28:56Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_1&oldid=1388015536"
+    },
+    "fandom": {
+     "title": "One Wonderful Day",
+     "revid": 92873,
+     "timestamp": "2026-06-14T00:19:56Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=One_Wonderful_Day&oldid=92873"
+    },
+    "wikipedia-article": {
+     "title": "One Wonderful Day",
+     "revid": 1381178142,
+     "timestamp": "2026-10-20T13:51:50Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=One_Wonderful_Day&oldid=1381178142"
+    }
+   }
+  },
+  {
+   "id": "S02E01",
+   "season": 2,
+   "episode": 1,
+   "title": "Next",
+   "air_date": "2005-09-25",
+   "file": "episodes/S02E01.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Epilogue",
+    "[fandom] Cast",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and Continuity Errors",
+    "[wikipedia-article] Plot"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 2",
+     "revid": 1387125463,
+     "timestamp": "2026-11-22T17:55:11Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_2&oldid=1387125463"
+    },
+    "fandom": {
+     "title": "Next",
+     "revid": 92874,
+     "timestamp": "2026-06-14T00:20:28Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Next&oldid=92874"
+    },
+    "wikipedia-article": {
+     "title": "Next (Desperate Housewives)",
+     "revid": 1381178271,
+     "timestamp": "2026-10-20T13:53:01Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Next_%28Desperate_Housewives%29&oldid=1381178271"
+    }
+   }
+  },
+  {
+   "id": "S02E02",
+   "season": 2,
+   "episode": 2,
+   "title": "You Could Drive a Person Crazy",
+   "air_date": "2005-10-02",
+   "file": "episodes/S02E02.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Cast",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and continuity errors"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 2",
+     "revid": 1387125463,
+     "timestamp": "2026-11-22T17:55:11Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_2&oldid=1387125463"
+    },
+    "fandom": {
+     "title": "You Could Drive a Person Crazy",
+     "revid": 92875,
+     "timestamp": "2026-06-14T00:20:59Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=You_Could_Drive_a_Person_Crazy&oldid=92875"
+    }
+   }
+  },
+  {
+   "id": "S02E03",
+   "season": 2,
+   "episode": 3,
+   "title": "You'll Never Get Away from Me",
+   "air_date": "2005-10-09",
+   "file": "episodes/S02E03.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Cast",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and continuity errors"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 2",
+     "revid": 1387125463,
+     "timestamp": "2026-11-22T17:55:11Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_2&oldid=1387125463"
+    },
+    "fandom": {
+     "title": "You'll Never Get Away from Me",
+     "revid": 92304,
+     "timestamp": "2025-11-13T07:28:55Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=You%27ll_Never_Get_Away_from_Me&oldid=92304"
+    }
+   }
+  },
+  {
+   "id": "S02E04",
+   "season": 2,
+   "episode": 4,
+   "title": "My Heart Belongs to Daddy",
+   "air_date": "2005-10-16",
+   "file": "episodes/S02E04.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Gabrielle",
+    "[fandom] Bree",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 2",
+     "revid": 1387125463,
+     "timestamp": "2026-11-22T17:55:11Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_2&oldid=1387125463"
+    },
+    "fandom": {
+     "title": "My Heart Belongs to Daddy",
+     "revid": 92377,
+     "timestamp": "2025-12-17T02:01:52Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=My_Heart_Belongs_to_Daddy&oldid=92377"
+    }
+   }
+  },
+  {
+   "id": "S02E05",
+   "season": 2,
+   "episode": 5,
+   "title": "They Asked Me Why I Believe in You",
+   "air_date": "2005-10-23",
+   "file": "episodes/S02E05.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Epilogue",
+    "[fandom] Cast",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and continuity errors"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 2",
+     "revid": 1387125463,
+     "timestamp": "2026-11-22T17:55:11Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_2&oldid=1387125463"
+    },
+    "fandom": {
+     "title": "They Asked Me Why I Believe in You",
+     "revid": 92313,
+     "timestamp": "2025-11-15T23:34:28Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=They_Asked_Me_Why_I_Believe_in_You&oldid=92313"
+    }
+   }
+  },
+  {
+   "id": "S02E06",
+   "season": 2,
+   "episode": 6,
+   "title": "I Wish I Could Forget You",
+   "air_date": "2005-11-06",
+   "file": "episodes/S02E06.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Lynette",
+    "[fandom] Susan",
+    "[fandom] Cast",
+    "[fandom] Trivia",
+    "[fandom] Other Languages",
+    "[fandom] Video"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 2",
+     "revid": 1387125463,
+     "timestamp": "2026-11-22T17:55:11Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_2&oldid=1387125463"
+    },
+    "fandom": {
+     "title": "I Wish I Could Forget You",
+     "revid": 92316,
+     "timestamp": "2025-11-17T04:02:22Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=I_Wish_I_Could_Forget_You&oldid=92316"
+    }
+   }
+  },
+  {
+   "id": "S02E07",
+   "season": 2,
+   "episode": 7,
+   "title": "Color and Light",
+   "air_date": "2005-11-13",
+   "file": "episodes/S02E07.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Susan",
+    "[fandom] Betty",
+    "[fandom] Cast",
+    "[fandom] Trivia",
+    "[fandom] Other languages"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 2",
+     "revid": 1387125463,
+     "timestamp": "2026-11-22T17:55:11Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_2&oldid=1387125463"
+    },
+    "fandom": {
+     "title": "Color and Light",
+     "revid": 92317,
+     "timestamp": "2025-11-17T04:03:37Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Color_and_Light&oldid=92317"
+    }
+   }
+  },
+  {
+   "id": "S02E08",
+   "season": 2,
+   "episode": 8,
+   "title": "The Sun Won't Set",
+   "air_date": "2005-11-20",
+   "file": "episodes/S02E08.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Gabrielle",
+    "[fandom] Bree",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Betty",
+    "[fandom] Cast",
+    "[fandom] Quotes",
+    "[fandom] Trivia",
+    "[fandom] Other languages"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 2",
+     "revid": 1387125463,
+     "timestamp": "2026-11-22T17:55:11Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_2&oldid=1387125463"
+    },
+    "fandom": {
+     "title": "The Sun Won't Set",
+     "revid": 92319,
+     "timestamp": "2025-11-19T00:56:12Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=The_Sun_Won%27t_Set&oldid=92319"
+    }
+   }
+  },
+  {
+   "id": "S02E09",
+   "season": 2,
+   "episode": 9,
+   "title": "That's Good, That's Bad",
+   "air_date": "2005-11-27",
+   "file": "episodes/S02E09.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Gabrielle",
+    "[fandom] Lynette",
+    "[fandom] Susan",
+    "[fandom] Bree",
+    "[fandom] Cast",
+    "[fandom] Trivia",
+    "[fandom] Episode Title"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 2",
+     "revid": 1387125463,
+     "timestamp": "2026-11-22T17:55:11Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_2&oldid=1387125463"
+    },
+    "fandom": {
+     "title": "That's Good, That's Bad",
+     "revid": 92321,
+     "timestamp": "2025-11-20T06:26:04Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=That%27s_Good%2C_That%27s_Bad&oldid=92321"
+    }
+   }
+  },
+  {
+   "id": "S02E10",
+   "season": 2,
+   "episode": 10,
+   "title": "Coming Home",
+   "air_date": "2005-12-04",
+   "file": "episodes/S02E10.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Mike & Paul",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Betty",
+    "[fandom] Cast",
+    "[fandom] Trivia",
+    "[fandom] Episode Title"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 2",
+     "revid": 1387125463,
+     "timestamp": "2026-11-22T17:55:11Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_2&oldid=1387125463"
+    },
+    "fandom": {
+     "title": "Coming Home",
+     "revid": 92323,
+     "timestamp": "2025-11-21T23:12:24Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Coming_Home&oldid=92323"
+    }
+   }
+  },
+  {
+   "id": "S02E11",
+   "season": 2,
+   "episode": 11,
+   "title": "One More Kiss",
+   "air_date": "2006-01-08",
+   "file": "episodes/S02E11.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Plot",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 2",
+     "revid": 1387125463,
+     "timestamp": "2026-11-22T17:55:11Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_2&oldid=1387125463"
+    },
+    "fandom": {
+     "title": "One More Kiss",
+     "revid": 92324,
+     "timestamp": "2025-11-22T03:21:04Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=One_More_Kiss&oldid=92324"
+    }
+   }
+  },
+  {
+   "id": "S02E12",
+   "season": 2,
+   "episode": 12,
+   "title": "We're Gonna Be All Right",
+   "air_date": "2006-01-15",
+   "file": "episodes/S02E12.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Plot",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 2",
+     "revid": 1387125463,
+     "timestamp": "2026-11-22T17:55:11Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_2&oldid=1387125463"
+    },
+    "fandom": {
+     "title": "We're Gonna Be All Right",
+     "revid": 92326,
+     "timestamp": "2025-11-24T09:08:16Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=We%27re_Gonna_Be_All_Right&oldid=92326"
+    }
+   }
+  },
+  {
+   "id": "S02E13",
+   "season": 2,
+   "episode": 13,
+   "title": "There's Something About a War",
+   "air_date": "2006-01-22",
+   "file": "episodes/S02E13.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Plot",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 2",
+     "revid": 1387125463,
+     "timestamp": "2026-11-22T17:55:11Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_2&oldid=1387125463"
+    },
+    "fandom": {
+     "title": "There's Something About a War",
+     "revid": 92329,
+     "timestamp": "2025-11-25T15:56:27Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=There%27s_Something_About_a_War&oldid=92329"
+    }
+   }
+  },
+  {
+   "id": "S02E14",
+   "season": 2,
+   "episode": 14,
+   "title": "Silly People",
+   "air_date": "2006-02-12",
+   "file": "episodes/S02E14.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Plot",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 2",
+     "revid": 1387125463,
+     "timestamp": "2026-11-22T17:55:11Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_2&oldid=1387125463"
+    },
+    "fandom": {
+     "title": "Silly People",
+     "revid": 92331,
+     "timestamp": "2025-11-26T04:21:54Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Silly_People&oldid=92331"
+    }
+   }
+  },
+  {
+   "id": "S02E15",
+   "season": 2,
+   "episode": 15,
+   "title": "Thank You So Much",
+   "air_date": "2006-02-19",
+   "file": "episodes/S02E15.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Plot",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 2",
+     "revid": 1387125463,
+     "timestamp": "2026-11-22T17:55:11Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_2&oldid=1387125463"
+    },
+    "fandom": {
+     "title": "Thank You So Much",
+     "revid": 92432,
+     "timestamp": "2026-03-15T00:22:51Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Thank_You_So_Much&oldid=92432"
+    }
+   }
+  },
+  {
+   "id": "S02E16",
+   "season": 2,
+   "episode": 16,
+   "title": "There Is No Other Way",
+   "air_date": "2006-03-12",
+   "file": "episodes/S02E16.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Plot",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 2",
+     "revid": 1387125463,
+     "timestamp": "2026-11-22T17:55:11Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_2&oldid=1387125463"
+    },
+    "fandom": {
+     "title": "There is No Other Way",
+     "revid": 92430,
+     "timestamp": "2026-03-12T07:48:01Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=There_is_No_Other_Way&oldid=92430"
+    }
+   }
+  },
+  {
+   "id": "S02E17",
+   "season": 2,
+   "episode": 17,
+   "title": "Could I Leave You?",
+   "air_date": "2006-03-26",
+   "file": "episodes/S02E17.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Plot",
+    "[fandom] Cast",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and Continuity Errors"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 2",
+     "revid": 1387125463,
+     "timestamp": "2026-11-22T17:55:11Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_2&oldid=1387125463"
+    },
+    "fandom": {
+     "title": "Could I Leave You?",
+     "revid": 92352,
+     "timestamp": "2025-11-28T03:53:16Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Could_I_Leave_You%3F&oldid=92352"
+    }
+   }
+  },
+  {
+   "id": "S02E18",
+   "season": 2,
+   "episode": 18,
+   "title": "Everybody Says Don't",
+   "air_date": "2006-04-02",
+   "file": "episodes/S02E18.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Plot",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 2",
+     "revid": 1387125463,
+     "timestamp": "2026-11-22T17:55:11Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_2&oldid=1387125463"
+    },
+    "fandom": {
+     "title": "Everybody Says Don't (S2)",
+     "revid": 92350,
+     "timestamp": "2025-11-28T03:50:40Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Everybody_Says_Don%27t_%28S2%29&oldid=92350"
+    }
+   }
+  },
+  {
+   "id": "S02E19",
+   "season": 2,
+   "episode": 19,
+   "title": "Don't Look at Me",
+   "air_date": "2006-04-16",
+   "file": "episodes/S02E19.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 2",
+     "revid": 1387125463,
+     "timestamp": "2026-11-22T17:55:11Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_2&oldid=1387125463"
+    },
+    "fandom": {
+     "title": "Don't Look at Me",
+     "revid": 92357,
+     "timestamp": "2025-12-02T16:18:16Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Don%27t_Look_at_Me&oldid=92357"
+    }
+   }
+  },
+  {
+   "id": "S02E20",
+   "season": 2,
+   "episode": 20,
+   "title": "It Wasn't Meant to Happen",
+   "air_date": "2006-04-30",
+   "file": "episodes/S02E20.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Plot",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 2",
+     "revid": 1387125463,
+     "timestamp": "2026-11-22T17:55:11Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_2&oldid=1387125463"
+    },
+    "fandom": {
+     "title": "It Wasn't Meant to Happen",
+     "revid": 92358,
+     "timestamp": "2025-12-02T16:21:10Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=It_Wasn%27t_Meant_to_Happen&oldid=92358"
+    }
+   }
+  },
+  {
+   "id": "S02E21",
+   "season": 2,
+   "episode": 21,
+   "title": "I Know Things Now",
+   "air_date": "2006-05-07",
+   "file": "episodes/S02E21.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Plot",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 2",
+     "revid": 1387125463,
+     "timestamp": "2026-11-22T17:55:11Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_2&oldid=1387125463"
+    },
+    "fandom": {
+     "title": "I Know Things Now",
+     "revid": 92359,
+     "timestamp": "2025-12-02T16:21:37Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=I_Know_Things_Now&oldid=92359"
+    }
+   }
+  },
+  {
+   "id": "S02E22",
+   "season": 2,
+   "episode": 22,
+   "title": "No One Is Alone",
+   "air_date": "2006-05-14",
+   "file": "episodes/S02E22.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Cast",
+    "[fandom] Trivia",
+    "[fandom] Quotes"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 2",
+     "revid": 1387125463,
+     "timestamp": "2026-11-22T17:55:11Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_2&oldid=1387125463"
+    },
+    "fandom": {
+     "title": "No One is Alone",
+     "revid": 92360,
+     "timestamp": "2025-12-03T09:02:44Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=No_One_is_Alone&oldid=92360"
+    }
+   }
+  },
+  {
+   "id": "S02E23",
+   "season": 2,
+   "episode": 23,
+   "title": "Remember",
+   "air_date": "2006-05-21",
+   "file": "episodes/S02E23.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Cast",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and continuity errors",
+    "[fandom] Quotes"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 2",
+     "revid": 1387125463,
+     "timestamp": "2026-11-22T17:55:11Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_2&oldid=1387125463"
+    },
+    "fandom": {
+     "title": "Remember, Part 1",
+     "revid": 92368,
+     "timestamp": "2025-12-08T18:43:22Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Remember%2C_Part_1&oldid=92368"
+    }
+   }
+  },
+  {
+   "id": "S02E24",
+   "season": 2,
+   "episode": 24,
+   "title": "Remember",
+   "air_date": "2006-05-21",
+   "file": "episodes/S02E24.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Cast",
+    "[fandom] Trivia",
+    "[fandom] Quotes"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 2",
+     "revid": 1387125463,
+     "timestamp": "2026-11-22T17:55:11Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_2&oldid=1387125463"
+    },
+    "fandom": {
+     "title": "Remember, Part 2",
+     "revid": 92369,
+     "timestamp": "2025-12-08T18:44:49Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Remember%2C_Part_2&oldid=92369"
+    }
+   }
+  },
+  {
+   "id": "S03E01",
+   "season": 3,
+   "episode": 1,
+   "title": "Listen to the Rain on the Roof",
+   "air_date": "2006-09-24",
+   "file": "episodes/S03E01.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Epilogue",
+    "[fandom] Cast",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and continuity errors",
+    "[fandom] Quotes",
+    "[wikipedia-article] Plot"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 3",
+     "revid": 1386895667,
+     "timestamp": "2026-11-21T07:21:02Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_3&oldid=1386895667"
+    },
+    "fandom": {
+     "title": "Listen to the Rain on the Roof",
+     "revid": 92371,
+     "timestamp": "2025-12-09T23:27:44Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Listen_to_the_Rain_on_the_Roof&oldid=92371"
+    },
+    "wikipedia-article": {
+     "title": "Listen to the Rain on the Roof",
+     "revid": 1392425367,
+     "timestamp": "2026-12-19T20:27:43Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Listen_to_the_Rain_on_the_Roof&oldid=1392425367"
+    }
+   }
+  },
+  {
+   "id": "S03E02",
+   "season": 3,
+   "episode": 2,
+   "title": "It Takes Two",
+   "air_date": "2006-10-01",
+   "file": "episodes/S03E02.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Epilogue",
+    "[fandom] Cast",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and continuity errors"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 3",
+     "revid": 1386895667,
+     "timestamp": "2026-11-21T07:21:02Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_3&oldid=1386895667"
+    },
+    "fandom": {
+     "title": "It Takes Two",
+     "revid": 92374,
+     "timestamp": "2025-12-12T07:39:34Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=It_Takes_Two&oldid=92374"
+    }
+   }
+  },
+  {
+   "id": "S03E03",
+   "season": 3,
+   "episode": 3,
+   "title": "A Weekend in the Country",
+   "air_date": "2006-10-08",
+   "file": "episodes/S03E03.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Epilogue",
+    "[fandom] Cast",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and continuity errors"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 3",
+     "revid": 1386895667,
+     "timestamp": "2026-11-21T07:21:02Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_3&oldid=1386895667"
+    },
+    "fandom": {
+     "title": "A Weekend in the Country",
+     "revid": 92375,
+     "timestamp": "2025-12-13T00:21:06Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=A_Weekend_in_the_Country&oldid=92375"
+    }
+   }
+  },
+  {
+   "id": "S03E04",
+   "season": 3,
+   "episode": 4,
+   "title": "Like It Was",
+   "air_date": "2006-10-15",
+   "file": "episodes/S03E04.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Epilogue",
+    "[fandom] Cast",
+    "[fandom] Notes"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 3",
+     "revid": 1386895667,
+     "timestamp": "2026-11-21T07:21:02Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_3&oldid=1386895667"
+    },
+    "fandom": {
+     "title": "Like It Was",
+     "revid": 92384,
+     "timestamp": "2025-12-23T00:01:04Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Like_It_Was&oldid=92384"
+    }
+   }
+  },
+  {
+   "id": "S03E05",
+   "season": 3,
+   "episode": 5,
+   "title": "Nice She Ain't",
+   "air_date": "2006-10-22",
+   "file": "episodes/S03E05.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 3",
+     "revid": 1386895667,
+     "timestamp": "2026-11-21T07:21:02Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_3&oldid=1386895667"
+    },
+    "fandom": {
+     "title": "Nice She Ain't",
+     "revid": 92395,
+     "timestamp": "2026-01-17T08:10:01Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Nice_She_Ain%27t&oldid=92395"
+    }
+   }
+  },
+  {
+   "id": "S03E06",
+   "season": 3,
+   "episode": 6,
+   "title": "Sweetheart, I Have to Confess",
+   "air_date": "2006-10-29",
+   "file": "episodes/S03E06.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Edie",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 3",
+     "revid": 1386895667,
+     "timestamp": "2026-11-21T07:21:02Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_3&oldid=1386895667"
+    },
+    "fandom": {
+     "title": "Sweetheart, I Have to Confess",
+     "revid": 92409,
+     "timestamp": "2026-02-02T02:33:39Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Sweetheart%2C_I_Have_to_Confess&oldid=92409"
+    }
+   }
+  },
+  {
+   "id": "S03E07",
+   "season": 3,
+   "episode": 7,
+   "title": "Bang",
+   "air_date": "2006-11-05",
+   "file": "episodes/S03E07.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Epilogue",
+    "[fandom] Trivia",
+    "[fandom] Cast",
+    "[fandom] Quotes",
+    "[fandom] Bloopers and continuity errors",
+    "[wikipedia-article] Plot"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 3",
+     "revid": 1386895667,
+     "timestamp": "2026-11-21T07:21:02Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_3&oldid=1386895667"
+    },
+    "fandom": {
+     "title": "Bang",
+     "revid": 92413,
+     "timestamp": "2026-02-08T18:12:07Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Bang&oldid=92413"
+    },
+    "wikipedia-article": {
+     "title": "Bang (Desperate Housewives)",
+     "revid": 1381178381,
+     "timestamp": "2026-10-20T13:53:54Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Bang_%28Desperate_Housewives%29&oldid=1381178381"
+    }
+   }
+  },
+  {
+   "id": "S03E08",
+   "season": 3,
+   "episode": 8,
+   "title": "Children and Art",
+   "air_date": "2006-11-12",
+   "file": "episodes/S03E08.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Edie",
+    "[fandom] Cast",
+    "[fandom] Notes"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 3",
+     "revid": 1386895667,
+     "timestamp": "2026-11-21T07:21:02Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_3&oldid=1386895667"
+    },
+    "fandom": {
+     "title": "Children and Art",
+     "revid": 92418,
+     "timestamp": "2026-02-13T16:26:30Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Children_and_Art&oldid=92418"
+    }
+   }
+  },
+  {
+   "id": "S03E09",
+   "season": 3,
+   "episode": 9,
+   "title": "Beautiful Girls",
+   "air_date": "2006-11-19",
+   "file": "episodes/S03E09.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 3",
+     "revid": 1386895667,
+     "timestamp": "2026-11-21T07:21:02Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_3&oldid=1386895667"
+    },
+    "fandom": {
+     "title": "Beautiful Girls",
+     "revid": 92419,
+     "timestamp": "2026-02-13T16:29:03Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Beautiful_Girls&oldid=92419"
+    }
+   }
+  },
+  {
+   "id": "S03E10",
+   "season": 3,
+   "episode": 10,
+   "title": "The Miracle Song",
+   "air_date": "2006-11-26",
+   "file": "episodes/S03E10.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 3",
+     "revid": 1386895667,
+     "timestamp": "2026-11-21T07:21:02Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_3&oldid=1386895667"
+    },
+    "fandom": {
+     "title": "The Miracle Song",
+     "revid": 92596,
+     "timestamp": "2026-05-24T20:39:24Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=The_Miracle_Song&oldid=92596"
+    }
+   }
+  },
+  {
+   "id": "S03E11",
+   "season": 3,
+   "episode": 11,
+   "title": "No Fits, No Fights, No Feuds",
+   "air_date": "2007-01-07",
+   "file": "episodes/S03E11.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 3",
+     "revid": 1386895667,
+     "timestamp": "2026-11-21T07:21:02Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_3&oldid=1386895667"
+    },
+    "fandom": {
+     "title": "No Fits, No Fights, No Feuds",
+     "revid": 92599,
+     "timestamp": "2026-05-25T02:53:03Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=No_Fits%2C_No_Fights%2C_No_Feuds&oldid=92599"
+    }
+   }
+  },
+  {
+   "id": "S03E12",
+   "season": 3,
+   "episode": 12,
+   "title": "Not While I'm Around",
+   "air_date": "2007-01-14",
+   "file": "episodes/S03E12.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 3",
+     "revid": 1386895667,
+     "timestamp": "2026-11-21T07:21:02Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_3&oldid=1386895667"
+    },
+    "fandom": {
+     "title": "Not While I'm Around",
+     "revid": 92600,
+     "timestamp": "2026-05-25T03:28:17Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Not_While_I%27m_Around&oldid=92600"
+    }
+   }
+  },
+  {
+   "id": "S03E13",
+   "season": 3,
+   "episode": 13,
+   "title": "Come Play Wiz Me",
+   "air_date": "2007-01-21",
+   "file": "episodes/S03E13.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 3",
+     "revid": 1386895667,
+     "timestamp": "2026-11-21T07:21:02Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_3&oldid=1386895667"
+    },
+    "fandom": {
+     "title": "Come Play Wiz Me",
+     "revid": 93424,
+     "timestamp": "2026-10-27T07:14:49Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Come_Play_Wiz_Me&oldid=93424"
+    }
+   }
+  },
+  {
+   "id": "S03E14",
+   "season": 3,
+   "episode": 14,
+   "title": "I Remember That",
+   "air_date": "2007-02-11",
+   "file": "episodes/S03E14.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette & Edie",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 3",
+     "revid": 1386895667,
+     "timestamp": "2026-11-21T07:21:02Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_3&oldid=1386895667"
+    },
+    "fandom": {
+     "title": "I Remember That",
+     "revid": 92493,
+     "timestamp": "2026-05-08T03:43:37Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=I_Remember_That&oldid=92493"
+    }
+   }
+  },
+  {
+   "id": "S03E15",
+   "season": 3,
+   "episode": 15,
+   "title": "The Little Things You Do Together",
+   "air_date": "2007-02-18",
+   "file": "episodes/S03E15.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Gabrielle",
+    "[fandom] Bree",
+    "[fandom] Cast",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and continuity errors"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 3",
+     "revid": 1386895667,
+     "timestamp": "2026-11-21T07:21:02Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_3&oldid=1386895667"
+    },
+    "fandom": {
+     "title": "The Little Things You Do Together",
+     "revid": 92602,
+     "timestamp": "2026-05-25T03:31:12Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=The_Little_Things_You_Do_Together&oldid=92602"
+    }
+   }
+  },
+  {
+   "id": "S03E16",
+   "season": 3,
+   "episode": 16,
+   "title": "My Husband, the Pig",
+   "air_date": "2007-03-04",
+   "file": "episodes/S03E16.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Mike",
+    "[fandom] Tom",
+    "[fandom] Carlos",
+    "[fandom] Orson",
+    "[fandom] Victor",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 3",
+     "revid": 1386895667,
+     "timestamp": "2026-11-21T07:21:02Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_3&oldid=1386895667"
+    },
+    "fandom": {
+     "title": "My Husband, the Pig",
+     "revid": 92605,
+     "timestamp": "2026-05-28T03:37:47Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=My_Husband%2C_the_Pig&oldid=92605"
+    }
+   }
+  },
+  {
+   "id": "S03E17",
+   "season": 3,
+   "episode": 17,
+   "title": "Dress Big",
+   "air_date": "2007-04-08",
+   "file": "episodes/S03E17.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Edie",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 3",
+     "revid": 1386895667,
+     "timestamp": "2026-11-21T07:21:02Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_3&oldid=1386895667"
+    },
+    "fandom": {
+     "title": "Dress Big",
+     "revid": 92780,
+     "timestamp": "2026-06-08T06:18:55Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Dress_Big&oldid=92780"
+    }
+   }
+  },
+  {
+   "id": "S03E18",
+   "season": 3,
+   "episode": 18,
+   "title": "Liaisons",
+   "air_date": "2007-04-15",
+   "file": "episodes/S03E18.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Prologue",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle & Edie",
+    "[fandom] Epilogue",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 3",
+     "revid": 1386895667,
+     "timestamp": "2026-11-21T07:21:02Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_3&oldid=1386895667"
+    },
+    "fandom": {
+     "title": "Liaisons",
+     "revid": 92798,
+     "timestamp": "2026-06-09T08:55:12Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Liaisons&oldid=92798"
+    }
+   }
+  },
+  {
+   "id": "S03E19",
+   "season": 3,
+   "episode": 19,
+   "title": "God, That's Good",
+   "air_date": "2007-04-22",
+   "file": "episodes/S03E19.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Plot",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 3",
+     "revid": 1386895667,
+     "timestamp": "2026-11-21T07:21:02Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_3&oldid=1386895667"
+    },
+    "fandom": {
+     "title": "God, That's Good",
+     "revid": 92881,
+     "timestamp": "2026-06-15T21:22:50Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=God%2C_That%27s_Good&oldid=92881"
+    }
+   }
+  },
+  {
+   "id": "S03E20",
+   "season": 3,
+   "episode": 20,
+   "title": "Gossip",
+   "air_date": "2007-04-29",
+   "file": "episodes/S03E20.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Epilogue",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 3",
+     "revid": 1386895667,
+     "timestamp": "2026-11-21T07:21:02Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_3&oldid=1386895667"
+    },
+    "fandom": {
+     "title": "Gossip",
+     "revid": 92888,
+     "timestamp": "2026-06-18T04:13:07Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Gossip&oldid=92888"
+    }
+   }
+  },
+  {
+   "id": "S03E21",
+   "season": 3,
+   "episode": 21,
+   "title": "Into the Woods",
+   "air_date": "2007-05-06",
+   "file": "episodes/S03E21.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Epilogue",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 3",
+     "revid": 1386895667,
+     "timestamp": "2026-11-21T07:21:02Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_3&oldid=1386895667"
+    },
+    "fandom": {
+     "title": "Into the Woods",
+     "revid": 92911,
+     "timestamp": "2026-06-23T00:09:33Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Into_the_Woods&oldid=92911"
+    }
+   }
+  },
+  {
+   "id": "S03E22",
+   "season": 3,
+   "episode": 22,
+   "title": "What Would We Do Without You?",
+   "air_date": "2007-05-13",
+   "file": "episodes/S03E22.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan & Gabrielle",
+    "[fandom] Edie",
+    "[fandom] Lynette",
+    "[fandom] Cast",
+    "[fandom] Trivia",
+    "[fandom] International titles"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 3",
+     "revid": 1386895667,
+     "timestamp": "2026-11-21T07:21:02Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_3&oldid=1386895667"
+    },
+    "fandom": {
+     "title": "What Would We Do Without You?",
+     "revid": 92912,
+     "timestamp": "2026-06-23T00:15:26Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=What_Would_We_Do_Without_You%3F&oldid=92912"
+    }
+   }
+  },
+  {
+   "id": "S03E23",
+   "season": 3,
+   "episode": 23,
+   "title": "Getting Married Today",
+   "air_date": "2007-05-20",
+   "file": "episodes/S03E23.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Plot",
+    "[fandom] Cast",
+    "[fandom] Trivia"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 3",
+     "revid": 1386895667,
+     "timestamp": "2026-11-21T07:21:02Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_3&oldid=1386895667"
+    },
+    "fandom": {
+     "title": "Getting Married Today",
+     "revid": 92923,
+     "timestamp": "2026-06-24T22:50:53Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Getting_Married_Today&oldid=92923"
+    }
+   }
+  },
+  {
+   "id": "S04E01",
+   "season": 4,
+   "episode": 1,
+   "title": "Now You Know",
+   "air_date": "2007-09-30",
+   "file": "episodes/S04E01.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Epilogue",
+    "[fandom] Production",
+    "[fandom] Cast",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and continuity errors",
+    "[wikipedia-article] Plot"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 4",
+     "revid": 1391677496,
+     "timestamp": "2026-12-15T13:48:46Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_4&oldid=1391677496"
+    },
+    "fandom": {
+     "title": "Now You Know",
+     "revid": 93418,
+     "timestamp": "2026-10-17T07:44:49Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Now_You_Know&oldid=93418"
+    },
+    "wikipedia-article": {
+     "title": "Now You Know (Desperate Housewives)",
+     "revid": 1381178498,
+     "timestamp": "2026-10-20T13:54:48Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Now_You_Know_%28Desperate_Housewives%29&oldid=1381178498"
+    }
+   }
+  },
+  {
+   "id": "S04E02",
+   "season": 4,
+   "episode": 2,
+   "title": "Smiles of a Summer Night",
+   "air_date": "2007-10-07",
+   "file": "episodes/S04E02.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Production",
+    "[fandom] Cast",
+    "[fandom] Reception and ratings",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and continuity errors"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 4",
+     "revid": 1391677496,
+     "timestamp": "2026-12-15T13:48:46Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_4&oldid=1391677496"
+    },
+    "fandom": {
+     "title": "Smiles of a Summer Night",
+     "revid": 93419,
+     "timestamp": "2026-10-17T09:07:02Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Smiles_of_a_Summer_Night&oldid=93419"
+    }
+   }
+  },
+  {
+   "id": "S04E03",
+   "season": 4,
+   "episode": 3,
+   "title": "The Game",
+   "air_date": "2007-10-14",
+   "file": "episodes/S04E03.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Plot",
+    "[fandom] Notes",
+    "[fandom] Reception and ratings",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 4",
+     "revid": 1391677496,
+     "timestamp": "2026-12-15T13:48:46Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_4&oldid=1391677496"
+    },
+    "fandom": {
+     "title": "The Game",
+     "revid": 91536,
+     "timestamp": "2024-09-07T09:58:18Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=The_Game&oldid=91536"
+    }
+   }
+  },
+  {
+   "id": "S04E04",
+   "season": 4,
+   "episode": 4,
+   "title": "If There's Anything I Can't Stand",
+   "air_date": "2007-10-21",
+   "file": "episodes/S04E04.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Plot",
+    "[fandom] Ratings and reception",
+    "[fandom] Notes",
+    "[fandom] Title reference",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 4",
+     "revid": 1391677496,
+     "timestamp": "2026-12-15T13:48:46Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_4&oldid=1391677496"
+    },
+    "fandom": {
+     "title": "If There's Anything I Can't Stand",
+     "revid": 91308,
+     "timestamp": "2023-08-26T18:07:42Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=If_There%27s_Anything_I_Can%27t_Stand&oldid=91308"
+    }
+   }
+  },
+  {
+   "id": "S04E05",
+   "season": 4,
+   "episode": 5,
+   "title": "Art Isn't Easy",
+   "air_date": "2007-10-28",
+   "file": "episodes/S04E05.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Katherine",
+    "[fandom] Bree",
+    "[fandom] Gabrielle & Edie",
+    "[fandom] Notes",
+    "[fandom] Quotes",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 4",
+     "revid": 1391677496,
+     "timestamp": "2026-12-15T13:48:46Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_4&oldid=1391677496"
+    },
+    "fandom": {
+     "title": "Art Isn't Easy",
+     "revid": 91140,
+     "timestamp": "2023-04-07T15:58:42Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Art_Isn%27t_Easy&oldid=91140"
+    }
+   }
+  },
+  {
+   "id": "S04E06",
+   "season": 4,
+   "episode": 6,
+   "title": "Now I Know, Don't Be Scared",
+   "air_date": "2007-11-04",
+   "file": "episodes/S04E06.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Gabrielle & Edie",
+    "[fandom] Bree",
+    "[fandom] Mike",
+    "[fandom] Lynette",
+    "[fandom] Notes",
+    "[fandom] Title Reference",
+    "[fandom] Goofs",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 4",
+     "revid": 1391677496,
+     "timestamp": "2026-12-15T13:48:46Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_4&oldid=1391677496"
+    },
+    "fandom": {
+     "title": "Now I Know, Don't Be Scared",
+     "revid": 91440,
+     "timestamp": "2024-02-25T14:49:14Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Now_I_Know%2C_Don%27t_Be_Scared&oldid=91440"
+    }
+   }
+  },
+  {
+   "id": "S04E07",
+   "season": 4,
+   "episode": 7,
+   "title": "You Can't Judge a Book By Its Cover",
+   "air_date": "2007-11-11",
+   "file": "episodes/S04E07.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Katherine",
+    "[fandom] Gabrielle",
+    "[fandom] Susan",
+    "[fandom] Quotes",
+    "[fandom] Note",
+    "[fandom] Title reference",
+    "[fandom] Narration",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 4",
+     "revid": 1391677496,
+     "timestamp": "2026-12-15T13:48:46Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_4&oldid=1391677496"
+    },
+    "fandom": {
+     "title": "You Can't Judge a Book by Its Cover",
+     "revid": 91555,
+     "timestamp": "2024-09-15T19:08:41Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=You_Can%27t_Judge_a_Book_by_Its_Cover&oldid=91555"
+    }
+   }
+  },
+  {
+   "id": "S04E08",
+   "season": 4,
+   "episode": 8,
+   "title": "A Distant Past",
+   "air_date": "2007-11-25",
+   "file": "episodes/S04E08.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Plot",
+    "[fandom] Title reference",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 4",
+     "revid": 1391677496,
+     "timestamp": "2026-12-15T13:48:46Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_4&oldid=1391677496"
+    },
+    "fandom": {
+     "title": "Distant Past",
+     "revid": 91165,
+     "timestamp": "2023-04-13T23:50:22Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Distant_Past&oldid=91165"
+    }
+   }
+  },
+  {
+   "id": "S04E09",
+   "season": 4,
+   "episode": 9,
+   "title": "Something's Coming",
+   "air_date": "2007-12-02",
+   "file": "episodes/S04E09.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Epilogue",
+    "[fandom] Notes",
+    "[fandom] Production",
+    "[fandom] Title reference",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 4",
+     "revid": 1391677496,
+     "timestamp": "2026-12-15T13:48:46Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_4&oldid=1391677496"
+    },
+    "fandom": {
+     "title": "Something's Coming",
+     "revid": 91878,
+     "timestamp": "2025-05-24T15:29:36Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Something%27s_Coming&oldid=91878"
+    }
+   }
+  },
+  {
+   "id": "S04E10",
+   "season": 4,
+   "episode": 10,
+   "title": "Welcome to Kanagawa",
+   "air_date": "2008-01-06",
+   "file": "episodes/S04E10.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Lynette",
+    "[fandom] Susan & Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Katherine",
+    "[fandom] Trivia",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 4",
+     "revid": 1391677496,
+     "timestamp": "2026-12-15T13:48:46Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_4&oldid=1391677496"
+    },
+    "fandom": {
+     "title": "Welcome to Kanagawa",
+     "revid": 91170,
+     "timestamp": "2023-04-17T01:40:28Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Welcome_to_Kanagawa&oldid=91170"
+    }
+   }
+  },
+  {
+   "id": "S04E11",
+   "season": 4,
+   "episode": 11,
+   "title": "Sunday",
+   "air_date": "2008-04-13",
+   "file": "episodes/S04E11.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Plot",
+    "[fandom] Notes",
+    "[fandom] Awards Notes",
+    "[fandom] International titles",
+    "[fandom] Trivia",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 4",
+     "revid": 1391677496,
+     "timestamp": "2026-12-15T13:48:46Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_4&oldid=1391677496"
+    },
+    "fandom": {
+     "title": "Sunday",
+     "revid": 91171,
+     "timestamp": "2023-04-17T04:18:50Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Sunday&oldid=91171"
+    }
+   }
+  },
+  {
+   "id": "S04E12",
+   "season": 4,
+   "episode": 12,
+   "title": "In Buddy's Eyes",
+   "air_date": "2008-04-20",
+   "file": "episodes/S04E12.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree & Katherine",
+    "[fandom] Gabrielle",
+    "[fandom] Notes",
+    "[fandom] Awards Notes",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 4",
+     "revid": 1391677496,
+     "timestamp": "2026-12-15T13:48:46Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_4&oldid=1391677496"
+    },
+    "fandom": {
+     "title": "In Buddy's Eyes",
+     "revid": 91248,
+     "timestamp": "2023-04-19T19:59:45Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=In_Buddy%27s_Eyes&oldid=91248"
+    }
+   }
+  },
+  {
+   "id": "S04E13",
+   "season": 4,
+   "episode": 13,
+   "title": "Hello, Little Girl",
+   "air_date": "2008-04-27",
+   "file": "episodes/S04E13.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Susan & Bree",
+    "[fandom] Lynette",
+    "[fandom] Gabrielle",
+    "[fandom] Katherine",
+    "[fandom] Trivia",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 4",
+     "revid": 1391677496,
+     "timestamp": "2026-12-15T13:48:46Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_4&oldid=1391677496"
+    },
+    "fandom": {
+     "title": "Hello, Little Girl",
+     "revid": 91057,
+     "timestamp": "2022-12-13T17:19:25Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Hello%2C_Little_Girl&oldid=91057"
+    }
+   }
+  },
+  {
+   "id": "S04E14",
+   "season": 4,
+   "episode": 14,
+   "title": "Opening Doors",
+   "air_date": "2008-05-04",
+   "file": "episodes/S04E14.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Katherine",
+    "[fandom] Trivia",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 4",
+     "revid": 1391677496,
+     "timestamp": "2026-12-15T13:48:46Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_4&oldid=1391677496"
+    },
+    "fandom": {
+     "title": "Opening Doors",
+     "revid": 91444,
+     "timestamp": "2024-02-25T14:56:58Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Opening_Doors&oldid=91444"
+    }
+   }
+  },
+  {
+   "id": "S04E15",
+   "season": 4,
+   "episode": 15,
+   "title": "Mother Said",
+   "air_date": "2008-05-11",
+   "file": "episodes/S04E15.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Plot",
+    "[fandom] Bree & Edie",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Gabrielle",
+    "[fandom] Katherine",
+    "[fandom] Trivia",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 4",
+     "revid": 1391677496,
+     "timestamp": "2026-12-15T13:48:46Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_4&oldid=1391677496"
+    },
+    "fandom": {
+     "title": "Mother Said",
+     "revid": 91250,
+     "timestamp": "2023-04-20T23:54:20Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Mother_Said&oldid=91250"
+    }
+   }
+  },
+  {
+   "id": "S04E16",
+   "season": 4,
+   "episode": 16,
+   "title": "The Gun Song",
+   "air_date": "2008-05-18",
+   "file": "episodes/S04E16.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Lynette",
+    "[fandom] Susan",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Katherine",
+    "[fandom] Trivia",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 4",
+     "revid": 1391677496,
+     "timestamp": "2026-12-15T13:48:46Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_4&oldid=1391677496"
+    },
+    "fandom": {
+     "title": "The Gun Song",
+     "revid": 91535,
+     "timestamp": "2024-09-07T09:57:54Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=The_Gun_Song&oldid=91535"
+    }
+   }
+  },
+  {
+   "id": "S04E17",
+   "season": 4,
+   "episode": 17,
+   "title": "Free",
+   "air_date": "2008-05-18",
+   "file": "episodes/S04E17.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Epilogue",
+    "[fandom] Trivia",
+    "[fandom] Quotes",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 4",
+     "revid": 1391677496,
+     "timestamp": "2026-12-15T13:48:46Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_4&oldid=1391677496"
+    },
+    "fandom": {
+     "title": "Free",
+     "revid": 91261,
+     "timestamp": "2023-05-03T20:59:36Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Free&oldid=91261"
+    }
+   }
+  },
+  {
+   "id": "S05E01",
+   "season": 5,
+   "episode": 1,
+   "title": "You're Gonna Love Tomorrow",
+   "air_date": "2008-09-28",
+   "file": "episodes/S05E01.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Edie",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and continuity errors",
+    "[fandom] Cast",
+    "[wikipedia-article] Plot"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 5",
+     "revid": 1381179886,
+     "timestamp": "2026-10-20T14:06:58Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_5&oldid=1381179886"
+    },
+    "fandom": {
+     "title": "You're Gonna Love Tomorrow",
+     "revid": 91823,
+     "timestamp": "2025-03-29T04:32:15Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=You%27re_Gonna_Love_Tomorrow&oldid=91823"
+    },
+    "wikipedia-article": {
+     "title": "You're Gonna Love Tomorrow",
+     "revid": 1381179685,
+     "timestamp": "2026-10-20T14:05:20Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=You%27re_Gonna_Love_Tomorrow&oldid=1381179685"
+    }
+   }
+  },
+  {
+   "id": "S05E02",
+   "season": 5,
+   "episode": 2,
+   "title": "We're So Happy You're So Happy",
+   "air_date": "2008-10-05",
+   "file": "episodes/S05E02.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Edie",
+    "[fandom] Trivia",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 5",
+     "revid": 1381179886,
+     "timestamp": "2026-10-20T14:06:58Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_5&oldid=1381179886"
+    },
+    "fandom": {
+     "title": "We're So Happy You're So Happy",
+     "revid": 77800,
+     "timestamp": "2012-09-14T12:23:59Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=We%27re_So_Happy_You%27re_So_Happy&oldid=77800"
+    }
+   }
+  },
+  {
+   "id": "S05E03",
+   "season": 5,
+   "episode": 3,
+   "title": "Kids Ain't Like Everybody Else",
+   "air_date": "2008-10-12",
+   "file": "episodes/S05E03.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Bree",
+    "[fandom] Susan and Gabrielle",
+    "[fandom] Lynette",
+    "[fandom] Edie, Karen and Katherine",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and Continuity Errors",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 5",
+     "revid": 1381179886,
+     "timestamp": "2026-10-20T14:06:58Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_5&oldid=1381179886"
+    },
+    "fandom": {
+     "title": "Kids Ain't Like Everybody Else",
+     "revid": 84209,
+     "timestamp": "2014-01-02T14:52:21Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Kids_Ain%27t_Like_Everybody_Else&oldid=84209"
+    }
+   }
+  },
+  {
+   "id": "S05E04",
+   "season": 5,
+   "episode": 4,
+   "title": "Back in Business",
+   "air_date": "2008-10-19",
+   "file": "episodes/S05E04.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Edie",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and continuity errors",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 5",
+     "revid": 1381179886,
+     "timestamp": "2026-10-20T14:06:58Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_5&oldid=1381179886"
+    },
+    "fandom": {
+     "title": "Back in Business",
+     "revid": 90623,
+     "timestamp": "2021-03-19T03:00:48Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Back_in_Business&oldid=90623"
+    }
+   }
+  },
+  {
+   "id": "S05E05",
+   "season": 5,
+   "episode": 5,
+   "title": "Mirror, Mirror",
+   "air_date": "2008-10-26",
+   "file": "episodes/S05E05.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Plot",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Edie",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and continuity errors",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 5",
+     "revid": 1381179886,
+     "timestamp": "2026-10-20T14:06:58Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_5&oldid=1381179886"
+    },
+    "fandom": {
+     "title": "Mirror, Mirror",
+     "revid": 89809,
+     "timestamp": "2019-03-31T15:51:27Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Mirror%2C_Mirror&oldid=89809"
+    }
+   }
+  },
+  {
+   "id": "S05E06",
+   "season": 5,
+   "episode": 6,
+   "title": "There's Always a Woman",
+   "air_date": "2008-11-02",
+   "file": "episodes/S05E06.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Edie",
+    "[fandom] Notes",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 5",
+     "revid": 1381179886,
+     "timestamp": "2026-10-20T14:06:58Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_5&oldid=1381179886"
+    },
+    "fandom": {
+     "title": "There's Always a Woman",
+     "revid": 90624,
+     "timestamp": "2021-03-19T03:01:36Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=There%27s_Always_a_Woman&oldid=90624"
+    }
+   }
+  },
+  {
+   "id": "S05E07",
+   "season": 5,
+   "episode": 7,
+   "title": "What More Do I Need?",
+   "air_date": "2008-11-09",
+   "file": "episodes/S05E07.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Edie",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Episode connections",
+    "[fandom] Bloopers and continuity errors",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 5",
+     "revid": 1381179886,
+     "timestamp": "2026-10-20T14:06:58Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_5&oldid=1381179886"
+    },
+    "fandom": {
+     "title": "What More Do I Need?",
+     "revid": 90625,
+     "timestamp": "2021-03-19T03:02:50Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=What_More_Do_I_Need%3F&oldid=90625"
+    }
+   }
+  },
+  {
+   "id": "S05E08",
+   "season": 5,
+   "episode": 8,
+   "title": "City on Fire",
+   "air_date": "2008-11-16",
+   "file": "episodes/S05E08.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Gabrielle",
+    "[fandom] Bree",
+    "[fandom] Edie",
+    "[fandom] Notes",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 5",
+     "revid": 1381179886,
+     "timestamp": "2026-10-20T14:06:58Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_5&oldid=1381179886"
+    },
+    "fandom": {
+     "title": "City on Fire",
+     "revid": 90626,
+     "timestamp": "2021-03-19T03:03:44Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=City_on_Fire&oldid=90626"
+    }
+   }
+  },
+  {
+   "id": "S05E09",
+   "season": 5,
+   "episode": 9,
+   "title": "Me and My Town",
+   "air_date": "2008-11-30",
+   "file": "episodes/S05E09.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Edie",
+    "[fandom] Notes",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 5",
+     "revid": 1381179886,
+     "timestamp": "2026-10-20T14:06:58Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_5&oldid=1381179886"
+    },
+    "fandom": {
+     "title": "Me and My Town",
+     "revid": 77844,
+     "timestamp": "2012-09-15T11:16:24Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Me_and_My_Town&oldid=77844"
+    }
+   }
+  },
+  {
+   "id": "S05E10",
+   "season": 5,
+   "episode": 10,
+   "title": "A Vision's Just a Vision",
+   "air_date": "2008-12-07",
+   "file": "episodes/S05E10.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Edie",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 5",
+     "revid": 1381179886,
+     "timestamp": "2026-10-20T14:06:58Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_5&oldid=1381179886"
+    },
+    "fandom": {
+     "title": "A Vision's Just a Vision",
+     "revid": 77845,
+     "timestamp": "2012-09-15T11:18:00Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=A_Vision%27s_Just_a_Vision&oldid=77845"
+    }
+   }
+  },
+  {
+   "id": "S05E11",
+   "season": 5,
+   "episode": 11,
+   "title": "Home Is the Place",
+   "air_date": "2009-01-04",
+   "file": "episodes/S05E11.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Edie",
+    "[fandom] Trivia",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 5",
+     "revid": 1381179886,
+     "timestamp": "2026-10-20T14:06:58Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_5&oldid=1381179886"
+    },
+    "fandom": {
+     "title": "Home is the Place",
+     "revid": 91401,
+     "timestamp": "2023-12-10T02:49:53Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Home_is_the_Place&oldid=91401"
+    }
+   }
+  },
+  {
+   "id": "S05E12",
+   "season": 5,
+   "episode": 12,
+   "title": "Connect! Connect!",
+   "air_date": "2009-01-11",
+   "file": "episodes/S05E12.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan & Edie",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Katherine",
+    "[fandom] Trivia",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 5",
+     "revid": 1381179886,
+     "timestamp": "2026-10-20T14:06:58Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_5&oldid=1381179886"
+    },
+    "fandom": {
+     "title": "Connect! Connect!",
+     "revid": 91921,
+     "timestamp": "2025-06-16T16:00:36Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Connect%21_Connect%21&oldid=91921"
+    }
+   }
+  },
+  {
+   "id": "S05E13",
+   "season": 5,
+   "episode": 13,
+   "title": "The Best Thing That Ever Could Have Happened",
+   "air_date": "2009-01-18",
+   "file": "episodes/S05E13.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Plot",
+    "[fandom] Gabrielle",
+    "[fandom] Bree",
+    "[fandom] Edie",
+    "[fandom] Lynette",
+    "[fandom] Susan",
+    "[fandom] Mary Alice",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and continuity errors",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 5",
+     "revid": 1381179886,
+     "timestamp": "2026-10-20T14:06:58Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_5&oldid=1381179886"
+    },
+    "fandom": {
+     "title": "The Best Thing That Ever Could Have Happened",
+     "revid": 91626,
+     "timestamp": "2024-12-19T03:53:54Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=The_Best_Thing_That_Ever_Could_Have_Happened&oldid=91626"
+    }
+   }
+  },
+  {
+   "id": "S05E14",
+   "season": 5,
+   "episode": 14,
+   "title": "Mama Spent Money When She Had None",
+   "air_date": "2009-02-08",
+   "file": "episodes/S05E14.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Susan",
+    "[fandom] Lynette & Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Edie",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and continuity errors",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 5",
+     "revid": 1381179886,
+     "timestamp": "2026-10-20T14:06:58Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_5&oldid=1381179886"
+    },
+    "fandom": {
+     "title": "Mama Spent Money When She Had None",
+     "revid": 91528,
+     "timestamp": "2024-08-31T20:24:04Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Mama_Spent_Money_When_She_Had_None&oldid=91528"
+    }
+   }
+  },
+  {
+   "id": "S05E15",
+   "season": 5,
+   "episode": 15,
+   "title": "In a World Where the Kings Are Employers",
+   "air_date": "2009-02-15",
+   "file": "episodes/S05E15.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Plot",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 5",
+     "revid": 1381179886,
+     "timestamp": "2026-10-20T14:06:58Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_5&oldid=1381179886"
+    },
+    "fandom": {
+     "title": "In a World Where the Kings Are Employers",
+     "revid": 80007,
+     "timestamp": "2012-12-27T20:58:03Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=In_a_World_Where_the_Kings_Are_Employers&oldid=80007"
+    }
+   }
+  },
+  {
+   "id": "S05E16",
+   "season": 5,
+   "episode": 16,
+   "title": "Crime Doesn't Pay",
+   "air_date": "2009-03-08",
+   "file": "episodes/S05E16.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Plot",
+    "[fandom] Trivia",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 5",
+     "revid": 1381179886,
+     "timestamp": "2026-10-20T14:06:58Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_5&oldid=1381179886"
+    },
+    "fandom": {
+     "title": "Crime Doesn't Pay",
+     "revid": 91132,
+     "timestamp": "2023-04-01T17:20:33Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Crime_Doesn%27t_Pay&oldid=91132"
+    }
+   }
+  },
+  {
+   "id": "S05E17",
+   "season": 5,
+   "episode": 17,
+   "title": "The Story of Lucy and Jessie",
+   "air_date": "2009-03-15",
+   "file": "episodes/S05E17.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Plot",
+    "[fandom] Trivia",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 5",
+     "revid": 1381179886,
+     "timestamp": "2026-10-20T14:06:58Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_5&oldid=1381179886"
+    },
+    "fandom": {
+     "title": "The Story of Lucy and Jessie",
+     "revid": 91108,
+     "timestamp": "2023-02-24T03:00:27Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=The_Story_of_Lucy_and_Jessie&oldid=91108"
+    }
+   }
+  },
+  {
+   "id": "S05E18",
+   "season": 5,
+   "episode": 18,
+   "title": "A Spark. To Pierce the Dark.",
+   "air_date": "2009-03-22",
+   "file": "episodes/S05E18.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette & Gabrielle",
+    "[fandom] Bree",
+    "[fandom] Edie",
+    "[fandom] Trivia",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 5",
+     "revid": 1381179886,
+     "timestamp": "2026-10-20T14:06:58Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_5&oldid=1381179886"
+    },
+    "fandom": {
+     "title": "A Spark. To Pierce the Dark.",
+     "revid": 91410,
+     "timestamp": "2024-01-06T07:02:59Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=A_Spark._To_Pierce_the_Dark.&oldid=91410"
+    }
+   }
+  },
+  {
+   "id": "S05E19",
+   "season": 5,
+   "episode": 19,
+   "title": "Look Into Their Eyes and You See What They Know",
+   "air_date": "2009-04-19",
+   "file": "episodes/S05E19.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and continuity errors",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 5",
+     "revid": 1381179886,
+     "timestamp": "2026-10-20T14:06:58Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_5&oldid=1381179886"
+    },
+    "fandom": {
+     "title": "Look Into Their Eyes and You See What They Know",
+     "revid": 91852,
+     "timestamp": "2025-05-03T23:33:12Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Look_Into_Their_Eyes_and_You_See_What_They_Know&oldid=91852"
+    }
+   }
+  },
+  {
+   "id": "S05E20",
+   "season": 5,
+   "episode": 20,
+   "title": "Rose's Turn",
+   "air_date": "2009-04-26",
+   "file": "episodes/S05E20.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette & Gabrielle",
+    "[fandom] Bree",
+    "[fandom] Katherine",
+    "[fandom] Notes",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 5",
+     "revid": 1381179886,
+     "timestamp": "2026-10-20T14:06:58Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_5&oldid=1381179886"
+    },
+    "fandom": {
+     "title": "Rose's Turn",
+     "revid": 80385,
+     "timestamp": "2013-03-16T19:38:43Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Rose%27s_Turn&oldid=80385"
+    }
+   }
+  },
+  {
+   "id": "S05E21",
+   "season": 5,
+   "episode": 21,
+   "title": "Bargaining",
+   "air_date": "2009-05-03",
+   "file": "episodes/S05E21.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Katherine",
+    "[fandom] Bree",
+    "[fandom] Lynette",
+    "[fandom] Gabrielle",
+    "[fandom] Susan",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 5",
+     "revid": 1381179886,
+     "timestamp": "2026-10-20T14:06:58Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_5&oldid=1381179886"
+    },
+    "fandom": {
+     "title": "Bargaining",
+     "revid": 90627,
+     "timestamp": "2021-03-19T03:04:13Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Bargaining&oldid=90627"
+    }
+   }
+  },
+  {
+   "id": "S05E22",
+   "season": 5,
+   "episode": 22,
+   "title": "Marry Me a Little",
+   "air_date": "2009-05-10",
+   "file": "episodes/S05E22.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Plot",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 5",
+     "revid": 1381179886,
+     "timestamp": "2026-10-20T14:06:58Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_5&oldid=1381179886"
+    },
+    "fandom": {
+     "title": "Marry Me a Little",
+     "revid": 77863,
+     "timestamp": "2012-09-15T12:08:10Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Marry_Me_a_Little&oldid=77863"
+    }
+   }
+  },
+  {
+   "id": "S05E23",
+   "season": 5,
+   "episode": 23,
+   "title": "Everybody Says Don't",
+   "air_date": "2009-05-17",
+   "file": "episodes/S05E23.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Plot",
+    "[fandom] Narration",
+    "[fandom] Notes",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 5",
+     "revid": 1381179886,
+     "timestamp": "2026-10-20T14:06:58Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_5&oldid=1381179886"
+    },
+    "fandom": {
+     "title": "Everybody Says Don't (S5)",
+     "revid": 90956,
+     "timestamp": "2022-11-29T04:04:33Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Everybody_Says_Don%27t_%28S5%29&oldid=90956"
+    }
+   }
+  },
+  {
+   "id": "S05E24",
+   "season": 5,
+   "episode": 24,
+   "title": "If It's Only In Your Head",
+   "air_date": "2009-05-17",
+   "file": "episodes/S05E24.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Epilogue",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Bloopers & Continuity errors",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 5",
+     "revid": 1381179886,
+     "timestamp": "2026-10-20T14:06:58Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_5&oldid=1381179886"
+    },
+    "fandom": {
+     "title": "If It's Only in Your Head",
+     "revid": 91627,
+     "timestamp": "2024-12-21T01:31:56Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=If_It%27s_Only_in_Your_Head&oldid=91627"
+    }
+   }
+  },
+  {
+   "id": "S06E01",
+   "season": 6,
+   "episode": 1,
+   "title": "Nice Is Different Than Good",
+   "air_date": "2009-09-27",
+   "file": "episodes/S06E01.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Angie",
+    "[fandom] Trivia",
+    "[fandom] Cast",
+    "[wikipedia-article] Plot"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 6",
+     "revid": 1386895671,
+     "timestamp": "2026-11-21T07:21:06Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_6&oldid=1386895671"
+    },
+    "fandom": {
+     "title": "Nice is Different Than Good",
+     "revid": 92272,
+     "timestamp": "2025-11-01T03:20:03Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Nice_is_Different_Than_Good&oldid=92272"
+    },
+    "wikipedia-article": {
+     "title": "Nice Is Different Than Good",
+     "revid": 1386811445,
+     "timestamp": "2026-11-20T19:21:35Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Nice_Is_Different_Than_Good&oldid=1386811445"
+    }
+   }
+  },
+  {
+   "id": "S06E02",
+   "season": 6,
+   "episode": 2,
+   "title": "Being Alive",
+   "air_date": "2009-10-04",
+   "file": "episodes/S06E02.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Karen",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Katherine",
+    "[fandom] Angie",
+    "[fandom] Trivia",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 6",
+     "revid": 1386895671,
+     "timestamp": "2026-11-21T07:21:06Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_6&oldid=1386895671"
+    },
+    "fandom": {
+     "title": "Being Alive",
+     "revid": 89041,
+     "timestamp": "2018-01-16T17:06:39Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Being_Alive&oldid=89041"
+    }
+   }
+  },
+  {
+   "id": "S06E03",
+   "season": 6,
+   "episode": 3,
+   "title": "Never Judge a Lady by Her Lover",
+   "air_date": "2009-10-11",
+   "file": "episodes/S06E03.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Angie",
+    "[fandom] Trivia",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 6",
+     "revid": 1386895671,
+     "timestamp": "2026-11-21T07:21:06Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_6&oldid=1386895671"
+    },
+    "fandom": {
+     "title": "Never Judge a Lady by Her Lover",
+     "revid": 91266,
+     "timestamp": "2023-05-14T02:03:57Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Never_Judge_a_Lady_by_Her_Lover&oldid=91266"
+    }
+   }
+  },
+  {
+   "id": "S06E04",
+   "season": 6,
+   "episode": 4,
+   "title": "The God-Why-Don't-You-Love-Me Blues",
+   "air_date": "2009-10-18",
+   "file": "episodes/S06E04.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Angie",
+    "[fandom] Trivia",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 6",
+     "revid": 1386895671,
+     "timestamp": "2026-11-21T07:21:06Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_6&oldid=1386895671"
+    },
+    "fandom": {
+     "title": "The God-Why-Don't-You-Love-Me Blues",
+     "revid": 91942,
+     "timestamp": "2025-07-01T05:50:12Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=The_God-Why-Don%27t-You-Love-Me_Blues&oldid=91942"
+    }
+   }
+  },
+  {
+   "id": "S06E05",
+   "season": 6,
+   "episode": 5,
+   "title": "Everybody Ought to Have a Maid",
+   "air_date": "2009-10-25",
+   "file": "episodes/S06E05.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Trivia",
+    "[fandom] International Titles",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 6",
+     "revid": 1386895671,
+     "timestamp": "2026-11-21T07:21:06Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_6&oldid=1386895671"
+    },
+    "fandom": {
+     "title": "Everybody Ought to Have a Maid",
+     "revid": 89192,
+     "timestamp": "2018-02-17T07:32:00Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Everybody_Ought_to_Have_a_Maid&oldid=89192"
+    }
+   }
+  },
+  {
+   "id": "S06E06",
+   "season": 6,
+   "episode": 6,
+   "title": "Don't Walk on the Grass",
+   "air_date": "2009-11-01",
+   "file": "episodes/S06E06.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan & Bree",
+    "[fandom] Lynette",
+    "[fandom] Gabrielle",
+    "[fandom] Katherine",
+    "[fandom] Trivia",
+    "[fandom] Bloopers",
+    "[fandom] International Titles",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 6",
+     "revid": 1386895671,
+     "timestamp": "2026-11-21T07:21:06Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_6&oldid=1386895671"
+    },
+    "fandom": {
+     "title": "Don't Walk on the Grass",
+     "revid": 89837,
+     "timestamp": "2019-04-12T12:49:09Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Don%27t_Walk_on_the_Grass&oldid=89837"
+    }
+   }
+  },
+  {
+   "id": "S06E07",
+   "season": 6,
+   "episode": 7,
+   "title": "Careful the Things You Say",
+   "air_date": "2009-11-08",
+   "file": "episodes/S06E07.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Trivia",
+    "[fandom] International Titles",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 6",
+     "revid": 1386895671,
+     "timestamp": "2026-11-21T07:21:06Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_6&oldid=1386895671"
+    },
+    "fandom": {
+     "title": "Careful the Things You Say",
+     "revid": 78029,
+     "timestamp": "2012-09-16T17:23:57Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Careful_the_Things_You_Say&oldid=78029"
+    }
+   }
+  },
+  {
+   "id": "S06E08",
+   "season": 6,
+   "episode": 8,
+   "title": "The Coffee Cup",
+   "air_date": "2009-11-15",
+   "file": "episodes/S06E08.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette & Gabrielle",
+    "[fandom] Bree",
+    "[fandom] Angie",
+    "[fandom] Notes",
+    "[fandom] International titles",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 6",
+     "revid": 1386895671,
+     "timestamp": "2026-11-21T07:21:06Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_6&oldid=1386895671"
+    },
+    "fandom": {
+     "title": "The Coffee Cup",
+     "revid": 91417,
+     "timestamp": "2024-01-19T14:36:30Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=The_Coffee_Cup&oldid=91417"
+    }
+   }
+  },
+  {
+   "id": "S06E09",
+   "season": 6,
+   "episode": 9,
+   "title": "Would I Think of Suicide?",
+   "air_date": "2009-11-29",
+   "file": "episodes/S06E09.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Plot",
+    "[fandom] Susan & Bree",
+    "[fandom] Lynette & Gabrielle",
+    "[fandom] Katherine",
+    "[fandom] Angie",
+    "[fandom] Notes",
+    "[fandom] International titles",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 6",
+     "revid": 1386895671,
+     "timestamp": "2026-11-21T07:21:06Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_6&oldid=1386895671"
+    },
+    "fandom": {
+     "title": "Would I Think of Suicide?",
+     "revid": 90646,
+     "timestamp": "2021-03-30T08:33:19Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Would_I_Think_of_Suicide%3F&oldid=90646"
+    }
+   }
+  },
+  {
+   "id": "S06E10",
+   "season": 6,
+   "episode": 10,
+   "title": "Boom Crunch",
+   "air_date": "2009-12-06",
+   "file": "episodes/S06E10.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Lynette and Gabrielle",
+    "[fandom] Katherine",
+    "[fandom] Angie",
+    "[fandom] Bree",
+    "[fandom] Trivia",
+    "[fandom] Episode connections",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 6",
+     "revid": 1386895671,
+     "timestamp": "2026-11-21T07:21:06Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_6&oldid=1386895671"
+    },
+    "fandom": {
+     "title": "Boom Crunch",
+     "revid": 88333,
+     "timestamp": "2017-01-16T03:49:07Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Boom_Crunch&oldid=88333"
+    }
+   }
+  },
+  {
+   "id": "S06E11",
+   "season": 6,
+   "episode": 11,
+   "title": "If...",
+   "air_date": "2010-01-03",
+   "file": "episodes/S06E11.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Plot",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Angie",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and continuity errors",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 6",
+     "revid": 1386895671,
+     "timestamp": "2026-11-21T07:21:06Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_6&oldid=1386895671"
+    },
+    "fandom": {
+     "title": "If...",
+     "revid": 92019,
+     "timestamp": "2025-08-10T23:47:58Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=If...&oldid=92019"
+    }
+   }
+  },
+  {
+   "id": "S06E12",
+   "season": 6,
+   "episode": 12,
+   "title": "You Gotta Get a Gimmick",
+   "air_date": "2010-01-10",
+   "file": "episodes/S06E12.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Notes",
+    "[fandom] International Titles",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 6",
+     "revid": 1386895671,
+     "timestamp": "2026-11-21T07:21:06Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_6&oldid=1386895671"
+    },
+    "fandom": {
+     "title": "You Gotta Get a Gimmick",
+     "revid": 91269,
+     "timestamp": "2023-05-15T10:22:28Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=You_Gotta_Get_a_Gimmick&oldid=91269"
+    }
+   }
+  },
+  {
+   "id": "S06E13",
+   "season": 6,
+   "episode": 13,
+   "title": "How About a Friendly Shrink?",
+   "air_date": "2010-01-17",
+   "file": "episodes/S06E13.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Plot",
+    "[fandom] Trivia",
+    "[fandom] Cast",
+    "[wikipedia-article] Plot"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 6",
+     "revid": 1386895671,
+     "timestamp": "2026-11-21T07:21:06Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_6&oldid=1386895671"
+    },
+    "fandom": {
+     "title": "How About a Friendly Shrink?",
+     "revid": 91943,
+     "timestamp": "2025-07-02T23:16:39Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=How_About_a_Friendly_Shrink%3F&oldid=91943"
+    },
+    "wikipedia-article": {
+     "title": "How About a Friendly Shrink?",
+     "revid": 1388471020,
+     "timestamp": "2026-11-28T08:55:39Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=How_About_a_Friendly_Shrink%3F&oldid=1388471020"
+    }
+   }
+  },
+  {
+   "id": "S06E14",
+   "season": 6,
+   "episode": 14,
+   "title": "The Glamorous Life",
+   "air_date": "2010-01-31",
+   "file": "episodes/S06E14.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] International titles",
+    "[fandom] Notes",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 6",
+     "revid": 1386895671,
+     "timestamp": "2026-11-21T07:21:06Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_6&oldid=1386895671"
+    },
+    "fandom": {
+     "title": "The Glamorous Life",
+     "revid": 90628,
+     "timestamp": "2021-03-19T03:04:40Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=The_Glamorous_Life&oldid=90628"
+    }
+   }
+  },
+  {
+   "id": "S06E15",
+   "season": 6,
+   "episode": 15,
+   "title": "Lovely",
+   "air_date": "2010-02-21",
+   "file": "episodes/S06E15.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Notes",
+    "[fandom] Cast",
+    "[wikipedia-article] Plot"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 6",
+     "revid": 1386895671,
+     "timestamp": "2026-11-21T07:21:06Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_6&oldid=1386895671"
+    },
+    "fandom": {
+     "title": "Lovely",
+     "revid": 84222,
+     "timestamp": "2014-01-02T15:02:21Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Lovely&oldid=84222"
+    },
+    "wikipedia-article": {
+     "title": "Lovely (Desperate Housewives)",
+     "revid": 1388477296,
+     "timestamp": "2026-11-28T09:35:58Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Lovely_%28Desperate_Housewives%29&oldid=1388477296"
+    }
+   }
+  },
+  {
+   "id": "S06E16",
+   "season": 6,
+   "episode": 16,
+   "title": "The Chase",
+   "air_date": "2010-02-28",
+   "file": "episodes/S06E16.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Katherine",
+    "[fandom] Angie",
+    "[fandom] Notes",
+    "[fandom] Cast",
+    "[wikipedia-article] Plot"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 6",
+     "revid": 1386895671,
+     "timestamp": "2026-11-21T07:21:06Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_6&oldid=1386895671"
+    },
+    "fandom": {
+     "title": "The Chase",
+     "revid": 91291,
+     "timestamp": "2023-06-30T10:54:51Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=The_Chase&oldid=91291"
+    },
+    "wikipedia-article": {
+     "title": "The Chase (Desperate Housewives)",
+     "revid": 1388436788,
+     "timestamp": "2026-11-28T05:15:52Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=The_Chase_%28Desperate_Housewives%29&oldid=1388436788"
+    }
+   }
+  },
+  {
+   "id": "S06E17",
+   "season": 6,
+   "episode": 17,
+   "title": "Chromolume No. 7",
+   "air_date": "2010-03-14",
+   "file": "episodes/S06E17.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle and Angie",
+    "[fandom] Katherine",
+    "[fandom] Notes",
+    "[fandom] International Titles",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 6",
+     "revid": 1386895671,
+     "timestamp": "2026-11-21T07:21:06Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_6&oldid=1386895671"
+    },
+    "fandom": {
+     "title": "Chromolume No. 7",
+     "revid": 91267,
+     "timestamp": "2023-05-15T10:15:21Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Chromolume_No._7&oldid=91267"
+    }
+   }
+  },
+  {
+   "id": "S06E18",
+   "season": 6,
+   "episode": 18,
+   "title": "My Two Young Men",
+   "air_date": "2010-03-21",
+   "file": "episodes/S06E18.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan and Gabrielle",
+    "[fandom] Lynette",
+    "[fandom] Angie",
+    "[fandom] Bree",
+    "[fandom] Katherine",
+    "[fandom] Production Notes",
+    "[fandom] Trivia",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 6",
+     "revid": 1386895671,
+     "timestamp": "2026-11-21T07:21:06Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_6&oldid=1386895671"
+    },
+    "fandom": {
+     "title": "My Two Young Men",
+     "revid": 91377,
+     "timestamp": "2023-10-07T14:27:45Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=My_Two_Young_Men&oldid=91377"
+    }
+   }
+  },
+  {
+   "id": "S06E19",
+   "season": 6,
+   "episode": 19,
+   "title": "We All Deserve to Die",
+   "air_date": "2010-04-18",
+   "file": "episodes/S06E19.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Plot",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Angie",
+    "[fandom] Production Notes",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 6",
+     "revid": 1386895671,
+     "timestamp": "2026-11-21T07:21:06Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_6&oldid=1386895671"
+    },
+    "fandom": {
+     "title": "We All Deserve to Die",
+     "revid": 91378,
+     "timestamp": "2023-10-07T14:28:09Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=We_All_Deserve_to_Die&oldid=91378"
+    }
+   }
+  },
+  {
+   "id": "S06E20",
+   "season": 6,
+   "episode": 20,
+   "title": "Epiphany",
+   "air_date": "2010-04-25",
+   "file": "episodes/S06E20.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Plot",
+    "[fandom] Teaser",
+    "[fandom] Mary Alice",
+    "[fandom] Gabrielle",
+    "[fandom] Bree",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Ending",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 6",
+     "revid": 1386895671,
+     "timestamp": "2026-11-21T07:21:06Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_6&oldid=1386895671"
+    },
+    "fandom": {
+     "title": "Epiphany",
+     "revid": 84962,
+     "timestamp": "2014-02-02T00:25:53Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Epiphany&oldid=84962"
+    }
+   }
+  },
+  {
+   "id": "S06E21",
+   "season": 6,
+   "episode": 21,
+   "title": "A Little Night Music",
+   "air_date": "2010-05-02",
+   "file": "episodes/S06E21.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan and Gabrielle",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Angie",
+    "[fandom] Production Notes",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 6",
+     "revid": 1386895671,
+     "timestamp": "2026-11-21T07:21:06Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_6&oldid=1386895671"
+    },
+    "fandom": {
+     "title": "A Little Night Music",
+     "revid": 91379,
+     "timestamp": "2023-10-07T14:28:35Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=A_Little_Night_Music&oldid=91379"
+    }
+   }
+  },
+  {
+   "id": "S06E22",
+   "season": 6,
+   "episode": 22,
+   "title": "The Ballad of Booth",
+   "air_date": "2010-05-09",
+   "file": "episodes/S06E22.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle & Angie",
+    "[fandom] Production Notes",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 6",
+     "revid": 1386895671,
+     "timestamp": "2026-11-21T07:21:06Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_6&oldid=1386895671"
+    },
+    "fandom": {
+     "title": "The Ballad of Booth",
+     "revid": 91380,
+     "timestamp": "2023-10-07T14:28:56Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=The_Ballad_of_Booth&oldid=91380"
+    }
+   }
+  },
+  {
+   "id": "S06E23",
+   "season": 6,
+   "episode": 23,
+   "title": "I Guess This Is Goodbye",
+   "air_date": "2010-05-16",
+   "file": "episodes/S06E23.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Epilogue",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 6",
+     "revid": 1386895671,
+     "timestamp": "2026-11-21T07:21:06Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_6&oldid=1386895671"
+    },
+    "fandom": {
+     "title": "I Guess This is Goodbye",
+     "revid": 91264,
+     "timestamp": "2023-05-14T02:01:53Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=I_Guess_This_is_Goodbye&oldid=91264"
+    }
+   }
+  },
+  {
+   "id": "S07E01",
+   "season": 7,
+   "episode": 1,
+   "title": "Remember Paul?",
+   "air_date": "2010-09-26",
+   "file": "episodes/S07E01.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Notes",
+    "[fandom] Quotes",
+    "[fandom] Bloopers and continuity errors",
+    "[fandom] Cast",
+    "[wikipedia-article] Plot"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 7",
+     "revid": 1382947547,
+     "timestamp": "2026-10-31T03:51:24Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_7&oldid=1382947547"
+    },
+    "fandom": {
+     "title": "Remember Paul?",
+     "revid": 91539,
+     "timestamp": "2024-09-10T08:08:20Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Remember_Paul%3F&oldid=91539"
+    },
+    "wikipedia-article": {
+     "title": "Remember Paul?",
+     "revid": 1391743514,
+     "timestamp": "2026-12-15T20:44:27Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Remember_Paul%3F&oldid=1391743514"
+    }
+   }
+  },
+  {
+   "id": "S07E02",
+   "season": 7,
+   "episode": 2,
+   "title": "You Must Meet My Wife",
+   "air_date": "2010-10-03",
+   "file": "episodes/S07E02.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 7",
+     "revid": 1382947547,
+     "timestamp": "2026-10-31T03:51:24Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_7&oldid=1382947547"
+    },
+    "fandom": {
+     "title": "You Must Meet My Wife",
+     "revid": 90893,
+     "timestamp": "2022-07-18T04:14:16Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=You_Must_Meet_My_Wife&oldid=90893"
+    }
+   }
+  },
+  {
+   "id": "S07E03",
+   "season": 7,
+   "episode": 3,
+   "title": "Truly Content",
+   "air_date": "2010-10-10",
+   "file": "episodes/S07E03.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Notes",
+    "[fandom] Quotes",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 7",
+     "revid": 1382947547,
+     "timestamp": "2026-10-31T03:51:24Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_7&oldid=1382947547"
+    },
+    "fandom": {
+     "title": "Truly Content",
+     "revid": 84229,
+     "timestamp": "2014-01-02T15:04:37Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Truly_Content&oldid=84229"
+    }
+   }
+  },
+  {
+   "id": "S07E04",
+   "season": 7,
+   "episode": 4,
+   "title": "The Thing That Counts Is What's Inside",
+   "air_date": "2010-10-17",
+   "file": "episodes/S07E04.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and continuity errors",
+    "[fandom] Quotes",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 7",
+     "revid": 1382947547,
+     "timestamp": "2026-10-31T03:51:24Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_7&oldid=1382947547"
+    },
+    "fandom": {
+     "title": "The Thing That Counts is What's Inside",
+     "revid": 88733,
+     "timestamp": "2017-06-29T23:37:27Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=The_Thing_That_Counts_is_What%27s_Inside&oldid=88733"
+    }
+   }
+  },
+  {
+   "id": "S07E05",
+   "season": 7,
+   "episode": 5,
+   "title": "Let Me Entertain You",
+   "air_date": "2010-10-24",
+   "file": "episodes/S07E05.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and continuity errors",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 7",
+     "revid": 1382947547,
+     "timestamp": "2026-10-31T03:51:24Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_7&oldid=1382947547"
+    },
+    "fandom": {
+     "title": "Let Me Entertain You",
+     "revid": 91877,
+     "timestamp": "2025-05-23T10:20:08Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Let_Me_Entertain_You&oldid=91877"
+    }
+   }
+  },
+  {
+   "id": "S07E06",
+   "season": 7,
+   "episode": 6,
+   "title": "Excited and Scared",
+   "air_date": "2010-10-31",
+   "file": "episodes/S07E06.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Bloopers and Continuity Errors",
+    "[fandom] Trivia",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 7",
+     "revid": 1382947547,
+     "timestamp": "2026-10-31T03:51:24Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_7&oldid=1382947547"
+    },
+    "fandom": {
+     "title": "Excited and Scared",
+     "revid": 91504,
+     "timestamp": "2024-07-29T22:10:39Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Excited_and_Scared&oldid=91504"
+    }
+   }
+  },
+  {
+   "id": "S07E07",
+   "season": 7,
+   "episode": 7,
+   "title": "A Humiliating Business",
+   "air_date": "2010-11-07",
+   "file": "episodes/S07E07.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Susan",
+    "[fandom] Lynette & Renee",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Paul & Beth",
+    "[fandom] Notes",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 7",
+     "revid": 1382947547,
+     "timestamp": "2026-10-31T03:51:24Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_7&oldid=1382947547"
+    },
+    "fandom": {
+     "title": "A Humiliating Business",
+     "revid": 90538,
+     "timestamp": "2021-01-01T19:43:44Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=A_Humiliating_Business&oldid=90538"
+    }
+   }
+  },
+  {
+   "id": "S07E08",
+   "season": 7,
+   "episode": 8,
+   "title": "Sorry Grateful",
+   "air_date": "2010-11-14",
+   "file": "episodes/S07E08.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Paul & Beth",
+    "[fandom] Susan, Lynette & Renee",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and continuity errors",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 7",
+     "revid": 1382947547,
+     "timestamp": "2026-10-31T03:51:24Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_7&oldid=1382947547"
+    },
+    "fandom": {
+     "title": "Sorry Grateful",
+     "revid": 70152,
+     "timestamp": "2012-06-17T10:21:26Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Sorry_Grateful&oldid=70152"
+    }
+   }
+  },
+  {
+   "id": "S07E09",
+   "season": 7,
+   "episode": 9,
+   "title": "Pleasant Little Kingdom",
+   "air_date": "2010-12-05",
+   "file": "episodes/S07E09.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Susan & Lynette",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Paul",
+    "[fandom] Notes",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 7",
+     "revid": 1382947547,
+     "timestamp": "2026-10-31T03:51:24Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_7&oldid=1382947547"
+    },
+    "fandom": {
+     "title": "Pleasant Little Kingdom",
+     "revid": 70151,
+     "timestamp": "2012-06-17T10:20:32Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Pleasant_Little_Kingdom&oldid=70151"
+    }
+   }
+  },
+  {
+   "id": "S07E10",
+   "season": 7,
+   "episode": 10,
+   "title": "Down the Block There's a Riot",
+   "air_date": "2010-12-12",
+   "file": "episodes/S07E10.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Synopsis",
+    "[fandom] Notes",
+    "[fandom] Quotes",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 7",
+     "revid": 1382947547,
+     "timestamp": "2026-10-31T03:51:24Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_7&oldid=1382947547"
+    },
+    "fandom": {
+     "title": "Down the Block There's a Riot",
+     "revid": 91925,
+     "timestamp": "2025-06-24T04:28:04Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Down_the_Block_There%27s_a_Riot&oldid=91925"
+    }
+   }
+  },
+  {
+   "id": "S07E11",
+   "season": 7,
+   "episode": 11,
+   "title": "Assassins",
+   "air_date": "2011-01-02",
+   "file": "episodes/S07E11.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and continuity errors",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 7",
+     "revid": 1382947547,
+     "timestamp": "2026-10-31T03:51:24Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_7&oldid=1382947547"
+    },
+    "fandom": {
+     "title": "Assassins",
+     "revid": 84233,
+     "timestamp": "2014-01-02T15:11:09Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Assassins&oldid=84233"
+    }
+   }
+  },
+  {
+   "id": "S07E12",
+   "season": 7,
+   "episode": 12,
+   "title": "Where Do I Belong",
+   "air_date": "2011-01-09",
+   "file": "episodes/S07E12.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Synopsis",
+    "[fandom] Trivia",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 7",
+     "revid": 1382947547,
+     "timestamp": "2026-10-31T03:51:24Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_7&oldid=1382947547"
+    },
+    "fandom": {
+     "title": "Where Do I Belong?",
+     "revid": 92024,
+     "timestamp": "2025-08-22T08:05:56Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Where_Do_I_Belong%3F&oldid=92024"
+    }
+   }
+  },
+  {
+   "id": "S07E13",
+   "season": 7,
+   "episode": 13,
+   "title": "I'm Still Here",
+   "air_date": "2011-01-16",
+   "file": "episodes/S07E13.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Paul",
+    "[fandom] Gabrielle",
+    "[fandom] Renee",
+    "[fandom] Bree",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Notes",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 7",
+     "revid": 1382947547,
+     "timestamp": "2026-10-31T03:51:24Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_7&oldid=1382947547"
+    },
+    "fandom": {
+     "title": "I'm Still Here",
+     "revid": 85047,
+     "timestamp": "2014-02-21T17:37:47Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=I%27m_Still_Here&oldid=85047"
+    }
+   }
+  },
+  {
+   "id": "S07E14",
+   "season": 7,
+   "episode": 14,
+   "title": "Flashback",
+   "air_date": "2011-02-13",
+   "file": "episodes/S07E14.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Mike, Paul and Zach",
+    "[fandom] Susan",
+    "[fandom] Gabrielle",
+    "[fandom] Lynette",
+    "[fandom] Bree",
+    "[fandom] Trivia",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 7",
+     "revid": 1382947547,
+     "timestamp": "2026-10-31T03:51:24Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_7&oldid=1382947547"
+    },
+    "fandom": {
+     "title": "Flashback",
+     "revid": 87208,
+     "timestamp": "2015-10-07T01:13:51Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Flashback&oldid=87208"
+    }
+   }
+  },
+  {
+   "id": "S07E15",
+   "season": 7,
+   "episode": 15,
+   "title": "Farewell Letter",
+   "air_date": "2011-02-20",
+   "file": "episodes/S07E15.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Lynette",
+    "[fandom] Susan",
+    "[fandom] Gabrielle",
+    "[fandom] Bree",
+    "[fandom] Paul",
+    "[fandom] Trivia",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 7",
+     "revid": 1382947547,
+     "timestamp": "2026-10-31T03:51:24Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_7&oldid=1382947547"
+    },
+    "fandom": {
+     "title": "Farewell Letter",
+     "revid": 90497,
+     "timestamp": "2020-11-29T05:55:19Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Farewell_Letter&oldid=90497"
+    }
+   }
+  },
+  {
+   "id": "S07E16",
+   "season": 7,
+   "episode": 16,
+   "title": "Searching",
+   "air_date": "2011-03-06",
+   "file": "episodes/S07E16.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Prologue",
+    "[fandom] Paul, Beth & Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Lynette & Renee",
+    "[fandom] Susan",
+    "[fandom] Epilogue",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and continuity errors",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 7",
+     "revid": 1382947547,
+     "timestamp": "2026-10-31T03:51:24Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_7&oldid=1382947547"
+    },
+    "fandom": {
+     "title": "Searching",
+     "revid": 67193,
+     "timestamp": "2012-05-25T15:57:28Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Searching&oldid=67193"
+    }
+   }
+  },
+  {
+   "id": "S07E17",
+   "season": 7,
+   "episode": 17,
+   "title": "Everything's Different, Nothing's Changed",
+   "air_date": "2011-04-03",
+   "file": "episodes/S07E17.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Susan and Paul",
+    "[fandom] Bree",
+    "[fandom] Gabrielle",
+    "[fandom] Lynette",
+    "[fandom] Closing moments",
+    "[fandom] Trivia",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 7",
+     "revid": 1382947547,
+     "timestamp": "2026-10-31T03:51:24Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_7&oldid=1382947547"
+    },
+    "fandom": {
+     "title": "Everything's Different, Nothing's Changed",
+     "revid": 90277,
+     "timestamp": "2020-06-14T01:57:54Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Everything%27s_Different%2C_Nothing%27s_Changed&oldid=90277"
+    }
+   }
+  },
+  {
+   "id": "S07E18",
+   "season": 7,
+   "episode": 18,
+   "title": "Moments in the Woods",
+   "air_date": "2011-04-17",
+   "file": "episodes/S07E18.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and continuity errors",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 7",
+     "revid": 1382947547,
+     "timestamp": "2026-10-31T03:51:24Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_7&oldid=1382947547"
+    },
+    "fandom": {
+     "title": "Moments in the Woods",
+     "revid": 93115,
+     "timestamp": "2026-07-24T23:30:12Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Moments_in_the_Woods&oldid=93115"
+    }
+   }
+  },
+  {
+   "id": "S07E19",
+   "season": 7,
+   "episode": 19,
+   "title": "The Lies Ill-Concealed",
+   "air_date": "2011-04-24",
+   "file": "episodes/S07E19.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and continuity errors",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 7",
+     "revid": 1382947547,
+     "timestamp": "2026-10-31T03:51:24Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_7&oldid=1382947547"
+    },
+    "fandom": {
+     "title": "The Lies Ill-Concealed",
+     "revid": 91508,
+     "timestamp": "2024-08-03T22:10:41Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=The_Lies_Ill-Concealed&oldid=91508"
+    }
+   }
+  },
+  {
+   "id": "S07E20",
+   "season": 7,
+   "episode": 20,
+   "title": "I'll Swallow Poison on Sunday",
+   "air_date": "2011-05-01",
+   "file": "episodes/S07E20.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Susan",
+    "[fandom] Lynette",
+    "[fandom] Bree & Gabrielle",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 7",
+     "revid": 1382947547,
+     "timestamp": "2026-10-31T03:51:24Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_7&oldid=1382947547"
+    },
+    "fandom": {
+     "title": "I'll Swallow Poison on Sunday",
+     "revid": 91365,
+     "timestamp": "2023-09-22T09:29:59Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=I%27ll_Swallow_Poison_on_Sunday&oldid=91365"
+    }
+   }
+  },
+  {
+   "id": "S07E21",
+   "season": 7,
+   "episode": 21,
+   "title": "Then I Really Got Scared",
+   "air_date": "2011-05-08",
+   "file": "episodes/S07E21.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 7",
+     "revid": 1382947547,
+     "timestamp": "2026-10-31T03:51:24Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_7&oldid=1382947547"
+    },
+    "fandom": {
+     "title": "Then I Really Got Scared",
+     "revid": 79327,
+     "timestamp": "2012-10-11T14:54:38Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Then_I_Really_Got_Scared&oldid=79327"
+    }
+   }
+  },
+  {
+   "id": "S07E22",
+   "season": 7,
+   "episode": 22,
+   "title": "And Lots of Security...",
+   "air_date": "2011-05-15",
+   "file": "episodes/S07E22.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Epilogue",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 7",
+     "revid": 1382947547,
+     "timestamp": "2026-10-31T03:51:24Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_7&oldid=1382947547"
+    },
+    "fandom": {
+     "title": "And Lots of Security...",
+     "revid": 91556,
+     "timestamp": "2024-09-15T23:02:07Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=And_Lots_of_Security...&oldid=91556"
+    }
+   }
+  },
+  {
+   "id": "S07E23",
+   "season": 7,
+   "episode": 23,
+   "title": "Come on Over for Dinner",
+   "air_date": "2011-05-15",
+   "file": "episodes/S07E23.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Epilogue",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and continuity errors",
+    "[fandom] Quotes",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 7",
+     "revid": 1382947547,
+     "timestamp": "2026-10-31T03:51:24Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_7&oldid=1382947547"
+    },
+    "fandom": {
+     "title": "Come on Over for Dinner",
+     "revid": 85192,
+     "timestamp": "2014-04-04T15:20:23Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Come_on_Over_for_Dinner&oldid=85192"
+    }
+   }
+  },
+  {
+   "id": "S08E01",
+   "season": 8,
+   "episode": 1,
+   "title": "Secrets That I Never Want to Know",
+   "air_date": "2011-09-25",
+   "file": "episodes/S08E01.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and Continuity Errors",
+    "[fandom] Quotes",
+    "[fandom] Cast",
+    "[wikipedia-article] Plot"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 8",
+     "revid": 1388466984,
+     "timestamp": "2026-11-28T08:29:54Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_8&oldid=1388466984"
+    },
+    "fandom": {
+     "title": "Secrets That I Never Want to Know",
+     "revid": 90631,
+     "timestamp": "2021-03-19T03:10:07Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Secrets_That_I_Never_Want_to_Know&oldid=90631"
+    },
+    "wikipedia-article": {
+     "title": "Secrets That I Never Want to Know",
+     "revid": 1381179805,
+     "timestamp": "2026-10-20T14:06:17Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Secrets_That_I_Never_Want_to_Know&oldid=1381179805"
+    }
+   }
+  },
+  {
+   "id": "S08E02",
+   "season": 8,
+   "episode": 2,
+   "title": "Making the Connection",
+   "air_date": "2011-10-02",
+   "file": "episodes/S08E02.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 8",
+     "revid": 1388466984,
+     "timestamp": "2026-11-28T08:29:54Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_8&oldid=1388466984"
+    },
+    "fandom": {
+     "title": "Making the Connection",
+     "revid": 92846,
+     "timestamp": "2026-06-13T05:45:28Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Making_the_Connection&oldid=92846"
+    }
+   }
+  },
+  {
+   "id": "S08E03",
+   "season": 8,
+   "episode": 3,
+   "title": "Watch While I Revise the World",
+   "air_date": "2011-10-09",
+   "file": "episodes/S08E03.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Trivia",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 8",
+     "revid": 1388466984,
+     "timestamp": "2026-11-28T08:29:54Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_8&oldid=1388466984"
+    },
+    "fandom": {
+     "title": "Watch While I Revise the World",
+     "revid": 74622,
+     "timestamp": "2012-07-13T18:45:21Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Watch_While_I_Revise_the_World&oldid=74622"
+    }
+   }
+  },
+  {
+   "id": "S08E04",
+   "season": 8,
+   "episode": 4,
+   "title": "School of Hard Knocks",
+   "air_date": "2011-10-16",
+   "file": "episodes/S08E04.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and Continuity Errors",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 8",
+     "revid": 1388466984,
+     "timestamp": "2026-11-28T08:29:54Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_8&oldid=1388466984"
+    },
+    "fandom": {
+     "title": "School of Hard Knocks",
+     "revid": 87154,
+     "timestamp": "2015-09-15T04:30:33Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=School_of_Hard_Knocks&oldid=87154"
+    }
+   }
+  },
+  {
+   "id": "S08E05",
+   "season": 8,
+   "episode": 5,
+   "title": "The Art of Making Art",
+   "air_date": "2011-10-23",
+   "file": "episodes/S08E05.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Goofs",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 8",
+     "revid": 1388466984,
+     "timestamp": "2026-11-28T08:29:54Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_8&oldid=1388466984"
+    },
+    "fandom": {
+     "title": "The Art of Making Art",
+     "revid": 91480,
+     "timestamp": "2024-05-15T13:58:11Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=The_Art_of_Making_Art&oldid=91480"
+    }
+   }
+  },
+  {
+   "id": "S08E06",
+   "season": 8,
+   "episode": 6,
+   "title": "Witch's Lament",
+   "air_date": "2011-10-30",
+   "file": "episodes/S08E06.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Quotes",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 8",
+     "revid": 1388466984,
+     "timestamp": "2026-11-28T08:29:54Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_8&oldid=1388466984"
+    },
+    "fandom": {
+     "title": "Witch's Lament",
+     "revid": 74628,
+     "timestamp": "2012-07-13T18:52:09Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Witch%27s_Lament&oldid=74628"
+    }
+   }
+  },
+  {
+   "id": "S08E07",
+   "season": 8,
+   "episode": 7,
+   "title": "Always in Control",
+   "air_date": "2011-11-06",
+   "file": "episodes/S08E07.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Episode connections",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 8",
+     "revid": 1388466984,
+     "timestamp": "2026-11-28T08:29:54Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_8&oldid=1388466984"
+    },
+    "fandom": {
+     "title": "Always in Control",
+     "revid": 90483,
+     "timestamp": "2020-11-22T08:58:41Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Always_in_Control&oldid=90483"
+    }
+   }
+  },
+  {
+   "id": "S08E08",
+   "season": 8,
+   "episode": 8,
+   "title": "Suspicion Song",
+   "air_date": "2011-11-13",
+   "file": "episodes/S08E08.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and Continuity Errors",
+    "[fandom] Episode connections",
+    "[fandom] Quotes",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 8",
+     "revid": 1388466984,
+     "timestamp": "2026-11-28T08:29:54Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_8&oldid=1388466984"
+    },
+    "fandom": {
+     "title": "Suspicion Song",
+     "revid": 84246,
+     "timestamp": "2014-01-02T15:28:12Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Suspicion_Song&oldid=84246"
+    }
+   }
+  },
+  {
+   "id": "S08E09",
+   "season": 8,
+   "episode": 9,
+   "title": "Putting It Together",
+   "air_date": "2011-12-04",
+   "file": "episodes/S08E09.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Epilogue",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Quotes",
+    "[fandom] Bloopers and Continuity Errors",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 8",
+     "revid": 1388466984,
+     "timestamp": "2026-11-28T08:29:54Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_8&oldid=1388466984"
+    },
+    "fandom": {
+     "title": "Putting It Together",
+     "revid": 90263,
+     "timestamp": "2020-05-28T03:18:04Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Putting_It_Together&oldid=90263"
+    }
+   }
+  },
+  {
+   "id": "S08E10",
+   "season": 8,
+   "episode": 10,
+   "title": "What's to Discuss, Old Friend",
+   "air_date": "2012-01-08",
+   "file": "episodes/S08E10.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Production",
+    "[fandom] Quotes",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 8",
+     "revid": 1388466984,
+     "timestamp": "2026-11-28T08:29:54Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_8&oldid=1388466984"
+    },
+    "fandom": {
+     "title": "What's to Discuss, Old Friend?",
+     "revid": 84247,
+     "timestamp": "2014-01-02T15:28:28Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=What%27s_to_Discuss%2C_Old_Friend%3F&oldid=84247"
+    }
+   }
+  },
+  {
+   "id": "S08E11",
+   "season": 8,
+   "episode": 11,
+   "title": "Who Can Say What's True?",
+   "air_date": "2012-01-15",
+   "file": "episodes/S08E11.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 8",
+     "revid": 1388466984,
+     "timestamp": "2026-11-28T08:29:54Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_8&oldid=1388466984"
+    },
+    "fandom": {
+     "title": "Who Can Say What's True?",
+     "revid": 84248,
+     "timestamp": "2014-01-02T15:28:38Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Who_Can_Say_What%27s_True%3F&oldid=84248"
+    }
+   }
+  },
+  {
+   "id": "S08E12",
+   "season": 8,
+   "episode": 12,
+   "title": "What's the Good of Being Good",
+   "air_date": "2012-01-22",
+   "file": "episodes/S08E12.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Quotes",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 8",
+     "revid": 1388466984,
+     "timestamp": "2026-11-28T08:29:54Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_8&oldid=1388466984"
+    },
+    "fandom": {
+     "title": "What's the Good of Being Good?",
+     "revid": 86892,
+     "timestamp": "2015-05-01T17:39:22Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=What%27s_the_Good_of_Being_Good%3F&oldid=86892"
+    }
+   }
+  },
+  {
+   "id": "S08E13",
+   "season": 8,
+   "episode": 13,
+   "title": "Is This What You Call Love?",
+   "air_date": "2012-02-12",
+   "file": "episodes/S08E13.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Quotes",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 8",
+     "revid": 1388466984,
+     "timestamp": "2026-11-28T08:29:54Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_8&oldid=1388466984"
+    },
+    "fandom": {
+     "title": "Is This What You Call Love?",
+     "revid": 84250,
+     "timestamp": "2014-01-02T15:32:29Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Is_This_What_You_Call_Love%3F&oldid=84250"
+    }
+   }
+  },
+  {
+   "id": "S08E14",
+   "season": 8,
+   "episode": 14,
+   "title": "Get Out of My Life",
+   "air_date": "2012-02-19",
+   "file": "episodes/S08E14.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and Continuity Errors",
+    "[fandom] Episode connections",
+    "[fandom] Quotes",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 8",
+     "revid": 1388466984,
+     "timestamp": "2026-11-28T08:29:54Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_8&oldid=1388466984"
+    },
+    "fandom": {
+     "title": "Get Out of My Life",
+     "revid": 84251,
+     "timestamp": "2014-01-02T15:32:45Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Get_Out_of_My_Life&oldid=84251"
+    }
+   }
+  },
+  {
+   "id": "S08E15",
+   "season": 8,
+   "episode": 15,
+   "title": "She Needs Me",
+   "air_date": "2012-03-04",
+   "file": "episodes/S08E15.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Production",
+    "[fandom] Bloopers and Continuity Errors",
+    "[fandom] Trivia",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 8",
+     "revid": 1388466984,
+     "timestamp": "2026-11-28T08:29:54Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_8&oldid=1388466984"
+    },
+    "fandom": {
+     "title": "She Needs Me",
+     "revid": 88268,
+     "timestamp": "2016-10-10T09:46:45Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=She_Needs_Me&oldid=88268"
+    }
+   }
+  },
+  {
+   "id": "S08E16",
+   "season": 8,
+   "episode": 16,
+   "title": "You Take for Granted",
+   "air_date": "2012-03-11",
+   "file": "episodes/S08E16.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and Continuity Errors",
+    "[fandom] Quotes",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 8",
+     "revid": 1388466984,
+     "timestamp": "2026-11-28T08:29:54Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_8&oldid=1388466984"
+    },
+    "fandom": {
+     "title": "You Take for Granted",
+     "revid": 89463,
+     "timestamp": "2018-06-27T19:38:07Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=You_Take_for_Granted&oldid=89463"
+    }
+   }
+  },
+  {
+   "id": "S08E17",
+   "season": 8,
+   "episode": 17,
+   "title": "Women and Death",
+   "air_date": "2012-03-18",
+   "file": "episodes/S08E17.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 8",
+     "revid": 1388466984,
+     "timestamp": "2026-11-28T08:29:54Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_8&oldid=1388466984"
+    },
+    "fandom": {
+     "title": "Women and Death",
+     "revid": 91268,
+     "timestamp": "2023-05-15T10:16:37Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Women_and_Death&oldid=91268"
+    }
+   }
+  },
+  {
+   "id": "S08E18",
+   "season": 8,
+   "episode": 18,
+   "title": "Any Moment",
+   "air_date": "2012-03-25",
+   "file": "episodes/S08E18.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 8",
+     "revid": 1388466984,
+     "timestamp": "2026-11-28T08:29:54Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_8&oldid=1388466984"
+    },
+    "fandom": {
+     "title": "Any Moment",
+     "revid": 91499,
+     "timestamp": "2024-07-29T01:30:59Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Any_Moment&oldid=91499"
+    }
+   }
+  },
+  {
+   "id": "S08E19",
+   "season": 8,
+   "episode": 19,
+   "title": "With So Little to Be Sure Of",
+   "air_date": "2012-04-01",
+   "file": "episodes/S08E19.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Production",
+    "[fandom] Bloopers and Continuity Errors",
+    "[fandom] Trivia",
+    "[fandom] Quotes",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 8",
+     "revid": 1388466984,
+     "timestamp": "2026-11-28T08:29:54Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_8&oldid=1388466984"
+    },
+    "fandom": {
+     "title": "With So Little to Be Sure Of",
+     "revid": 84255,
+     "timestamp": "2014-01-02T15:33:59Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=With_So_Little_to_Be_Sure_Of&oldid=84255"
+    }
+   }
+  },
+  {
+   "id": "S08E20",
+   "season": 8,
+   "episode": 20,
+   "title": "Lost My Power",
+   "air_date": "2012-04-29",
+   "file": "episodes/S08E20.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 8",
+     "revid": 1388466984,
+     "timestamp": "2026-11-28T08:29:54Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_8&oldid=1388466984"
+    },
+    "fandom": {
+     "title": "Lost My Power",
+     "revid": 89197,
+     "timestamp": "2018-02-18T15:18:05Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Lost_My_Power&oldid=89197"
+    }
+   }
+  },
+  {
+   "id": "S08E21",
+   "season": 8,
+   "episode": 21,
+   "title": "The People Will Hear",
+   "air_date": "2012-05-06",
+   "file": "episodes/S08E21.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Quotes",
+    "[fandom] Notes",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 8",
+     "revid": 1388466984,
+     "timestamp": "2026-11-28T08:29:54Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_8&oldid=1388466984"
+    },
+    "fandom": {
+     "title": "The People Will Hear",
+     "revid": 84257,
+     "timestamp": "2014-01-02T15:34:32Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=The_People_Will_Hear&oldid=84257"
+    }
+   }
+  },
+  {
+   "id": "S08E22",
+   "season": 8,
+   "episode": 22,
+   "title": "Give Me the Blame",
+   "air_date": "2012-05-13",
+   "file": "episodes/S08E22.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Cast"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 8",
+     "revid": 1388466984,
+     "timestamp": "2026-11-28T08:29:54Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_8&oldid=1388466984"
+    },
+    "fandom": {
+     "title": "Give Me the Blame",
+     "revid": 89884,
+     "timestamp": "2019-04-28T17:51:09Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Give_Me_the_Blame&oldid=89884"
+    }
+   }
+  },
+  {
+   "id": "S08E23",
+   "season": 8,
+   "episode": 23,
+   "title": "Finishing the Hat",
+   "air_date": "2012-05-13",
+   "file": "episodes/S08E23.md",
+   "sections": [
+    "[wikipedia] Summary",
+    "[fandom] Intro",
+    "[fandom] Summary",
+    "[fandom] Previously on Desperate Housewives",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
+    "[fandom] Production",
+    "[fandom] Trivia",
+    "[fandom] Bloopers and Continuity Errors",
+    "[fandom] Episode connections",
+    "[fandom] Cast",
+    "[wikipedia-article] Plot"
+   ],
+   "sources": {
+    "wikipedia": {
+     "title": "Desperate Housewives season 8",
+     "revid": 1388466984,
+     "timestamp": "2026-11-28T08:29:54Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Desperate_Housewives_season_8&oldid=1388466984"
+    },
+    "fandom": {
+     "title": "Finishing the Hat",
+     "revid": 93441,
+     "timestamp": "2026-11-17T23:13:32Z",
+     "url": "https://desperatehousewives.fandom.com/index.php?title=Finishing_the_Hat&oldid=93441"
+    },
+    "wikipedia-article": {
+     "title": "Finishing the Hat (Desperate Housewives)",
+     "revid": 1387147936,
+     "timestamp": "2026-11-22T19:57:47Z",
+     "url": "https://en.wikipedia.org/w/index.php?title=Finishing_the_Hat_%28Desperate_Housewives%29&oldid=1387147936"
+    }
+   }
+  }
+ ]
+}
