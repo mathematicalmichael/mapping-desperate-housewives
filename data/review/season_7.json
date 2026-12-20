@@ -88,7 +88,12 @@
           "claim": "Bree appears, sitting nervously with Gabrielle in the Solis house"
         }
       ],
-      "note": ""
+      "note": "Alias added in audit: the S07E01 Wikipedia article plot calls her 'Bree Hodge (Marcia Cross)', her married name until the divorce from Orson.",
+      "proposed": {
+        "aliases": [
+          "Bree Hodge"
+        ]
+      }
     },
     {
       "id": "gabrielle",
@@ -1455,6 +1460,31 @@
         "aliases": [
           "Jenny"
         ]
+      }
+    },
+    {
+      "id": "judy",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S07E01",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "Meanwhile, Bree is sitting silently on her sofa as Orson packs up the last of his belongings from the house with the help of his physical therapist, Judy.",
+          "claim": "Judy, Orson's physical therapist, appears, helping him move out of Bree's house"
+        },
+        {
+          "episode": "S07E11",
+          "source": "fandom",
+          "section": "Act V",
+          "quote": "Judy reluctantly invites Bree in. Once the door is closed, Bree announces that she needs a favor - She asks if Orson could stay at Judy's for a while, as he is straining her and Keith's relationship.",
+          "claim": "Judy appears again when Bree calls on her to ask whether Orson can stay with her"
+        }
+      ],
+      "note": "Added in audit. Judy (no surname given; 'Michelle Duffy - Judy' in the S07E01 and S07E11 cast lists) is the physical therapist Orson leaves Bree's house with and starts seeing (S07E01); in S07E11 she is the one who tells Bree that Orson left her because he still loves Bree, which is what the Bree, Keith and Orson storyline of that episode turns on.",
+      "proposed": {
+        "name": "Judy",
+        "group": "romance"
       }
     }
   ],
@@ -3772,24 +3802,24 @@
           "claim": "Renee reluctantly agrees that Susan can come too, complaining that she is an annoying combination of perky and poor"
         },
         {
-          "episode": "S07E10",
+          "episode": "S07E14",
           "source": "fandom",
-          "section": "Synopsis",
-          "quote": "Renee tells Susan she won't be leaving, and that the situation is none of Susan's business. Susan says it is her business, because she's not going to watch and let Renee screw up her friend's marriage.",
-          "claim": "Renee tells Susan she will not leave; Susan says she will not let Renee wreck her friend's marriage"
+          "section": "Susan",
+          "quote": "Renee and Lee come over to celebrate Susan getting a new kidney but discover the album Monroe made, which also includes a lock of hair.",
+          "claim": "Renee comes over, with Lee, to celebrate Susan's news that she is getting a kidney"
         },
         {
           "episode": "S07E15",
           "source": "fandom",
           "section": "Susan",
-          "quote": "Renee says \"Susan! Using your disease to manipulate and deceive people? I've never felt closer to you.\"",
-          "claim": "Renee tells Susan she has never felt closer to her"
+          "quote": "Renee incites her to take her out for lunch at a new fancy restaurant, \"Girard's\", which doesn't accept reservations and thus keeps their customers waiting for hours for a table to become available. Susan agrees to do so, and Renee says that \"bad kidney Susan\" is way more fun than \"2 kidney Susan\". They have a toast with their drinks.",
+          "claim": "Susan, visiting Renee, agrees to take her out to lunch; Renee says she likes her better than before and the two drink a toast"
         }
       ],
-      "note": "Nothing in season 7 shows Susan helping Renee adjust to life on Wisteria Lane. What the season shows is Renee disdainful of Susan (S07E08), Susan trying to make her leave the lane over Tom (S07E10), and the two warming to each other later (S07E15). I use the kind `neighbor`, not `friend`, for this season and propose a description that fits it.",
+      "note": "Nothing in season 7 shows Susan helping Renee adjust to life on Wisteria Lane. What the season shows is Renee disdainful of Susan at first (S07E08) and the two clashing over Tom (S07E10), but from S07E09 on they keep company as friends: Susan takes Renee out for her birthday (S07E09), Renee visits her in hospital (S07E11) and comes to celebrate her kidney news (S07E14), Susan drops in on Renee, who says 'I've never felt closer to you', and takes her to lunch (S07E15), and Renee waits at the hospital with the other women before the transplant (S07E17). Changed in audit from the kind `neighbor` to `friend`: the README keeps `neighbor` for neighbours who are not friends, and by the second half of the season these two are.",
       "proposed": {
-        "kind": "neighbor",
-        "description": "Neighbours who start on prickly terms and warm to each other."
+        "kind": "friend",
+        "description": "Neighbours who start on prickly terms and become friends."
       }
     },
     {
@@ -4138,14 +4168,14 @@
           "claim": "Once Bree and Renee have left, Doreen tells her attorney to tear up the agreement because she thinks they can do better"
         },
         {
-          "episode": "S07E22",
+          "episode": "S07E23",
           "source": "wikipedia",
           "section": "Summary",
           "quote": "Bree and Renee shop at the boutique of Doreen, Chuck's soon-to-be ex-wife, to speed up the divorce settlement; Doreen learns about Bree and Chuck's relationship and uses her knowledge to make additional property demands.",
           "claim": "Doreen learns of Bree's relationship with Chuck and uses it to demand more property in the divorce"
         }
       ],
-      "note": "This rests on a single scene in S07E23 (and its consequence for Chuck's settlement); Doreen's demands are made of Chuck, not of Bree. I use `rival` as the nearest kind for the wife and the new girlfriend.",
+      "note": "This rests on a single scene in S07E23 (and its consequence for Chuck's settlement); Doreen's demands are made of Chuck, not of Bree. I use `rival` as the nearest kind for the wife and the new girlfriend. (Audit: Wikipedia summarises the two-part finale once, and the same text is in both the S07E22 and S07E23 files; the boutique scene is in S07E23, so the third quote is now cited from there.)",
       "proposed": {
         "kind": "rival"
       }
@@ -4392,10 +4422,10 @@
           "claim": "Mitzi shouts out that Lee and Bob are the ones who sold to Paul, and rioters shake their car"
         }
       ],
-      "note": "What the description says never happens. Mitzi does not trick Lee and never buys his house: in S07E10 Paul tricks Lee into selling his house to Paul by making him believe Mitzi has already sold hers, and 'Mitzi never sold to Paul'. The only dealings between Mitzi and Lee are Lee and Bob confronting her when she comes back, and Mitzi pointing the two out to the rioters. I keep the record as a neighbour tie with a corrected description; if the orchestrator prefers, it can simply be dropped.",
+      "note": "What the description says never happens. Mitzi does not trick Lee and never buys his house: in S07E10 Paul tricks Lee into selling his house to Paul by making him believe Mitzi has already sold hers, and 'Mitzi never sold to Paul'. The only dealings between Mitzi and Lee are Lee and Bob confronting her when she comes back, and Mitzi pointing the two out to the rioters. I keep the record as a neighbour tie with a corrected description; if the orchestrator prefers, it can simply be dropped. (Audit: description shortened to one general sentence; the detail is in the claims.)",
       "proposed": {
         "kind": "neighbor",
-        "description": "Neighbours; Paul gets Lee to sell his house by making him think Mitzi has sold hers, and Mitzi later denounces Lee to the rioters."
+        "description": "Neighbours who fall out when Paul tricks Lee into selling him his house."
       }
     },
     {
@@ -4840,10 +4870,10 @@
           "claim": "Paul suspects Susan of poisoning him and has her arrested"
         }
       ],
-      "note": "The graph places this in season 1 only, with a description about season 1. Season 7 shows a new round of hostility: Paul blackmails Susan to make her sell him her house (S07E05), gets her sacked from her teaching job (S07E06) and later has her arrested for poisoning him (S07E21). The description needs to cover both seasons.",
+      "note": "The graph places this in season 1 only, with a description about season 1. Season 7 shows a new round of hostility: Paul blackmails Susan to make her sell him her house (S07E05), gets her sacked from her teaching job (S07E06) and later has her arrested for poisoning him (S07E21). The description needs to cover both seasons. (Audit: the proposed description used to restate the season 1 half, 'Susan's suspicion of Paul over Mary Alice's secret in season 1', which comes from the graph and cannot be checked from season 7 files. It now says only what season 7 shows; the orchestrator should join it to whatever the season 1 review confirms.)",
       "proposed": {
         "kind": "enemy",
-        "description": "Recurring enmity: Susan's suspicion of Paul over Mary Alice's secret in season 1, and in season 7 Paul's blackmail of Susan to get her house, which costs her her job."
+        "description": "Hostile neighbours; Paul blackmails Susan to get her house and gets her fired."
       }
     },
     {
@@ -4865,16 +4895,23 @@
           "claim": "Karen and Roy take up Bree's invitation and spend Thanksgiving at her house"
         }
       ],
-      "note": "The graph places this in season 8 only, with a description about season 8. Season 7 already shows the tie: Bree confides in Karen about Keith and takes her advice (S07E02), and has Karen and Roy to Thanksgiving (S07E08). I kept the season 8 half of the description as it stands; I cannot check it.",
+      "note": "The graph places this in season 8 only, with a description about season 8. Season 7 already shows the tie: Bree confides in Karen about Keith and takes her advice (S07E02), and has Karen and Roy to Thanksgiving (S07E08). (Audit: the proposed description used to carry over the graph's season 8 half, 'in the final season Karen helps Bree and the others resolve the Alejandro storyline', which season 7 files cannot confirm. It now says only what season 7 shows; the season 8 review should judge the rest.)",
       "proposed": {
         "kind": "friend",
-        "description": "Neighbours on friendly terms; Bree confides in Karen, and in the final season Karen helps Bree and the others resolve the Alejandro storyline."
+        "description": "Neighbours on friendly terms; Bree confides in Karen."
       }
     },
     {
       "id": "susan-hobson-employment",
       "verdict": "confirmed",
       "evidence": [
+        {
+          "episode": "S07E06",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "Susan is teaching her class dressed as a rag doll with a black wig in bunches and a pink dress with an apron. She is telling her students that they can make their Jack O' Lanterns have any face they want when a staff member enters to tell Susan that Principal Hobson would like to see her and he seems upset about something.",
+          "claim": "Susan is teaching her class when she is told that Principal Hobson, who is upset, wants to see her; in the next scene she tells Mike she has been fired"
+        },
         {
           "episode": "S07E21",
           "source": "fandom",
@@ -4883,7 +4920,7 @@
           "claim": "He (Principal Hobson, in this scene) refuses to give Susan her job back because she appeared on the internet in her underwear"
         }
       ],
-      "note": "The graph omits season 7. Susan is still teaching at the school at the start of the season, is sacked in S07E06, and in S07E21 asks Principal Hobson for her job back. Hobson is the employer, so for the directional kind `employer` the record should run from hobson to susan. (Season 7 calls the school Oakridge Elementary School, not Oakridge Academy.)",
+      "note": "The graph omits season 7. Susan is still teaching at the school at the start of the season, is sacked in S07E06, and in S07E21 asks Principal Hobson for her job back. Hobson is the employer, so for the directional kind `employer` the record should run from hobson to susan. (Season 7 calls the school Oakridge Elementary School, not Oakridge Academy.) Audit: the one S07E21 quote showed only a former employee asking for her job back; the S07E06 quote added here shows her teaching and being summoned by Hobson while he is still her principal. Hobson himself is not seen in S07E06, only in S07E21.",
       "proposed": {
         "source": "hobson",
         "target": "susan",
@@ -5980,13 +6017,13 @@
           "claim": "Carlos cannot match the rival salary, since the company lacks the cash, but offers Tom a new title, a car allowance and profit participation"
         }
       ],
-      "note": "The graph has no edge between Carlos and Tom. In season 7 Tom works for Carlos and leaves in S07E17, which starts the storyline that ends in the Scavos' separation.",
+      "note": "The graph has no edge between Carlos and Tom. In season 7 Tom works for Carlos and leaves in S07E17, which starts the storyline that ends in the Scavos' separation. (Audit: the description said 'a rival firm'; S07E17 says only that Tom's golf partner Glenn makes him a better offer, not that Glenn's company competes with Carlos's.)",
       "proposed": {
         "source": "carlos",
         "target": "tom",
         "type": "employment",
         "kind": "employer",
-        "description": "Tom works for Carlos until a rival firm hires him away."
+        "description": "Tom works for Carlos until he leaves for a better-paid job."
       }
     },
     {
@@ -6092,7 +6129,7 @@
           "claim": "Doreen is his (Chuck's, in this scene) wife; they are to meet the attorneys to reach an agreement"
         },
         {
-          "episode": "S07E22",
+          "episode": "S07E23",
           "source": "wikipedia",
           "section": "Summary",
           "quote": "Bree and Renee shop at the boutique of Doreen, Chuck's soon-to-be ex-wife, to speed up the divorce settlement; Doreen learns about Bree and Chuck's relationship and uses her knowledge to make additional property demands.",
@@ -6141,6 +6178,69 @@
         "type": "family",
         "kind": "parent",
         "description": "Stepfather and stepdaughter."
+      }
+    },
+    {
+      "id": "orson-judy-dating",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S07E01",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Orson thanks her, but soon his physical therapist points out that they have plans. Orson tells her to wait in the van and admits to Bree that they have started seeing each other. He promises that they didn't begin their relationship while he was still married.",
+          "claim": "Orson admits to Bree that he and his physical therapist (Judy, named in Act III) have started seeing each other"
+        },
+        {
+          "episode": "S07E11",
+          "source": "fandom",
+          "section": "Act V",
+          "quote": "She is visiting Judy, Orson's previous carer and ex-girlfriend.",
+          "claim": "By S07E11 Judy is Orson's ex-girlfriend as well as his former carer"
+        },
+        {
+          "episode": "S07E11",
+          "source": "fandom",
+          "section": "Act V",
+          "quote": "Judy is confused and then tells Bree that she didn't dump Orson, he left her because he's still in love with Bree.",
+          "claim": "Judy tells Bree that it was Orson who left her, because he still loves Bree"
+        }
+      ],
+      "note": "Added in audit. The review recorded Orson's return in S07E11 but not the relationship he comes back from: he leaves Bree's house with Judy and tells Bree they are seeing each other (S07E01; the S07E01 Wikipedia article plot says he 'has already begun dating his physical therapist'), and it is over by S07E11, when he claims Judy threw him out and Judy tells Bree he left her.",
+      "proposed": {
+        "source": "orson",
+        "target": "judy",
+        "type": "romantic",
+        "kind": "dating",
+        "description": "Orson's physical therapist, who becomes his girlfriend after he leaves Bree."
+      }
+    },
+    {
+      "id": "renee-lee-friend",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S07E13",
+          "source": "fandom",
+          "section": "Renee",
+          "quote": "Bob and Jenny leave and Lee tells Renee that he knows Jenny will need to talk to a woman about some things in life. He asks if they could bring Jenny over to see Renee if that happens, and Renee happily agrees.",
+          "claim": "Lee asks Renee to be the woman his daughter can come and talk to, and she happily agrees"
+        },
+        {
+          "episode": "S07E23",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "Once the song ends, she tells the piano player to do it once more from the top, but Lee has a talk to her, saying \"My Funny Valentine\" is not so funny the forth time around. They sit on the sofa and he tries to comfort her, saying Doug is a dog and he's not even worth thinking about.",
+          "claim": "Lee takes the drunk Renee aside and comforts her over her ex-husband's remarriage"
+        }
+      ],
+      "note": "Added in audit. The graph has no tie between Renee and Lee in any season. Season 7 shows one that lasts: Bob and Lee hire Renee to decorate their daughter's bedroom and Lee asks her to be there for Jenny (S07E13), Renee and Lee go together to celebrate Susan's kidney news (S07E14), and Lee is the one who looks after Renee when she learns Doug is remarrying (S07E23). It is thinner than the other friendships in the file, three episodes in all; if the orchestrator wants a higher bar it can be dropped.",
+      "proposed": {
+        "source": "renee",
+        "target": "lee",
+        "type": "neighbor",
+        "kind": "friend",
+        "description": "Neighbours who become friends."
       }
     }
   ]
