@@ -1,0 +1,1373 @@
+// Generated from mcp/src by "make -C mcp build". Do not edit.
+(() => {
+  // src/core/types.ts
+  var REL_TYPES = ["family", "romantic", "neighbor", "antagonistic", "employment"];
+  // src/core/load.ts
+  var isObj = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
+  var str = (v) => typeof v === "string" && v.trim() ? v.trim() : undefined;
+  var strList = (v) => Array.isArray(v) ? v.map(str).filter((s) => !!s) : [];
+  var seasons = (v) => Array.isArray(v) ? [...new Set(v.map(Number).filter((n) => Number.isInteger(n) && n > 0))].sort((a, b) => a - b) : [];
+  var pad = (n) => String(n).padStart(2, "0");
+  function episodeId(v) {
+    const s = str(v);
+    if (!s)
+      return;
+    const m = /^s?(\d{1,2})\s*[ex]\s*(\d{1,2})$/i.exec(s);
+    if (m)
+      return `S${pad(Number(m[1]))}E${pad(Number(m[2]))}`;
+    const season = /^s(\d{1,2})$/i.exec(s);
+    return season ? `S${pad(Number(season[1]))}` : undefined;
+  }
+  function legacyCite(v) {
+    const m = /^(\d+)\.(\d+)$/.exec(str(v) ?? "");
+    if (!m)
+      return [];
+    const season = Number(m[1]);
+    const rest = m[2];
+    if (season === 0)
+      return [];
+    if (Number(rest) === 0)
+      return [{ episode: `S${pad(season)}`, auto: true }];
+    const eps = rest.length === 4 ? [rest.slice(0, 2), rest.slice(2)] : [rest];
+    return eps.map((e) => ({ episode: `S${pad(season)}E${pad(Number(e))}`, auto: true }));
+  }
+  function evidenceList(rec) {
+    const out = [];
+    if (Array.isArray(rec.evidence)) {
+      for (const e of rec.evidence) {
+        if (!isObj(e))
+          continue;
+        const episode = episodeId(e.episode ?? e.episode_id ?? e.ep);
+        if (!episode)
+          continue;
+        const ev = { episode };
+        const source = str(e.source);
+        const section = str(e.section);
+        const quote = str(e.quote ?? e.text);
+        const claim = str(e.claim);
+        if (source)
+          ev.source = source;
+        if (section)
+          ev.section = section;
+        if (quote)
+          ev.quote = quote;
+        if (claim)
+          ev.claim = claim;
+        out.push(ev);
+      }
+    } else if (Array.isArray(rec.cite)) {
+      for (const c of rec.cite)
+        out.push(...legacyCite(c));
+    }
+    return out;
+  }
+  function statusOf(rec, evidence) {
+    const s = str(rec.status)?.toLowerCase();
+    if (s === "verified" || s === "partial" || s === "unverified")
+      return s;
+    return evidence.some((e) => !e.auto) ? "verified" : "unverified";
+  }
+  function buildGraph(raw, opts = {}) {
+    const problems = [];
+    const root = isObj(raw) ? raw : {};
+    if (!Array.isArray(root.characters) || !Array.isArray(root.relationships)) {
+      problems.push("graph has no characters or relationships array");
+    }
+    const characters = [];
+    const byId = new Map;
+    for (const c of Array.isArray(root.characters) ? root.characters : []) {
+      const id = isObj(c) ? str(c.id) : undefined;
+      if (!isObj(c) || !id) {
+        problems.push("character without an id skipped");
+        continue;
+      }
+      if (byId.has(id)) {
+        problems.push(`duplicate character id skipped: ${id}`);
+        continue;
+      }
+      const evidence = evidenceList(c);
+      const ch = {
+        id,
+        name: str(c.name) ?? id,
+        seasons: seasons(c.seasons),
+        group: str(c.group) ?? "other",
+        aliases: strList(c.aliases),
+        evidence
+      };
+      if (str(c.status) || evidence.length)
+        ch.status = statusOf(c, evidence);
+      characters.push(ch);
+      byId.set(id, ch);
+    }
+    const relationships = [];
+    const relById = new Map;
+    const edgesOf = new Map(characters.map((c) => [c.id, []]));
+    for (const r of Array.isArray(root.relationships) ? root.relationships : []) {
+      const id = isObj(r) ? str(r.id) : undefined;
+      if (!isObj(r) || !id) {
+        problems.push("relationship without an id skipped");
+        continue;
+      }
+      const source = str(r.source);
+      const target = str(r.target);
+      if (!source || !target || !byId.has(source) || !byId.has(target)) {
+        problems.push(`${id}: unknown source or target, skipped`);
+        continue;
+      }
+      if (relById.has(id)) {
+        problems.push(`duplicate relationship id skipped: ${id}`);
+        continue;
+      }
+      const evidence = evidenceList(r);
+      const rel = {
+        id,
+        source,
+        target,
+        type: str(r.type) ?? "neighbor",
+        seasons: seasons(r.seasons),
+        description: str(r.description) ?? "",
+        evidence,
+        status: statusOf(r, evidence)
+      };
+      const kind = str(r.kind)?.toLowerCase();
+      if (kind)
+        rel.kind = kind;
+      relationships.push(rel);
+      relById.set(id, rel);
+      edgesOf.get(source).push(rel);
+      if (target !== source)
+        edgesOf.get(target).push(rel);
+    }
+    const episodes = new Map;
+    const epList = Array.isArray(opts.episodes) ? opts.episodes : isObj(opts.episodes) ? opts.episodes.episodes : undefined;
+    for (const e of Array.isArray(epList) ? epList : []) {
+      if (!isObj(e))
+        continue;
+      const id = episodeId(e.id);
+      if (!id)
+        continue;
+      const ep = { id, season: Number(e.season), episode: Number(e.episode ?? e.number), title: str(e.title) ?? id };
+      const airDate = str(e.air_date);
+      if (airDate)
+        ep.airDate = airDate;
+      episodes.set(id, ep);
+    }
+    return { characters, relationships, byId, relById, edgesOf, episodes, problems };
+  }
+  var degree = (kg, id) => kg.edgesOf.get(id)?.length ?? 0;
+  // src/core/names.ts
+  var TITLES = new Set([
+    "mr",
+    "mrs",
+    "ms",
+    "miss",
+    "dr",
+    "doctor",
+    "detective",
+    "det",
+    "father",
+    "sister",
+    "reverend",
+    "rev",
+    "judge",
+    "principal",
+    "mama",
+    "officer",
+    "nurse",
+    "aunt",
+    "uncle"
+  ]);
+  var FALLBACK_ALIASES = {
+    gabrielle: ["Gaby", "Gabby"],
+    bree: ["Bree Hodge"],
+    susan: ["Susan Delfino"],
+    katherine: ["Kathryn"]
+  };
+  function norm(s) {
+    return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/['’]s\b/g, "").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  }
+  var untitled = (tokens) => tokens.filter((t) => !TITLES.has(t));
+  var indexes = new WeakMap;
+  function buildIndex(kg) {
+    const keys = new Map;
+    const tokens = new Map;
+    const add = (key, character, weight) => {
+      if (!key)
+        return;
+      const list = keys.get(key) ?? [];
+      const prior = list.find((e) => e.character === character);
+      if (prior)
+        prior.weight = Math.max(prior.weight, weight);
+      else
+        list.push({ character, weight });
+      keys.set(key, list);
+    };
+    const tokenOwners = new Map;
+    for (const c of kg.characters)
+      for (const t of new Set(untitled(norm(c.name).split(" "))))
+        tokenOwners.set(t, (tokenOwners.get(t) ?? 0) + 1);
+    for (const c of kg.characters) {
+      const mine = new Set;
+      const names = [c.name, ...c.aliases, ...c.aliases.length ? [] : FALLBACK_ALIASES[c.id] ?? []];
+      names.forEach((name, i) => {
+        const base = i === 0 ? 1 : 0.96;
+        const full = norm(name).split(" ").filter(Boolean);
+        const bare = untitled(full);
+        full.forEach((t) => mine.add(t));
+        add(full.join(" "), c, base);
+        add(bare.join(" "), c, base - 0.02);
+        for (let n = 1;n < bare.length; n++) {
+          add(bare.slice(0, n).join(" "), c, base - 0.1);
+          add(bare.slice(n).join(" "), c, base - (n === bare.length - 1 && bare.length > 2 ? 0.25 : 0.2));
+        }
+        for (const t of bare.slice(1, -1))
+          add(t, c, base - 0.3);
+      });
+      add(norm(c.id), c, (tokenOwners.get(c.id) ?? 0) > 1 ? 0.9 : 1);
+      tokens.set(c.id, mine);
+    }
+    return { keys, tokens };
+  }
+  function nameIndex(kg) {
+    let idx = indexes.get(kg);
+    if (!idx)
+      indexes.set(kg, idx = buildIndex(kg));
+    return idx;
+  }
+  function editDistance(a, b, max) {
+    if (Math.abs(a.length - b.length) > max)
+      return max + 1;
+    let prev2 = [];
+    let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1;i <= a.length; i++) {
+      const cur = [i];
+      let best = i;
+      for (let j = 1;j <= b.length; j++) {
+        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        let v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1])
+          v = Math.min(v, prev2[j - 2] + 1);
+        cur[j] = v;
+        best = Math.min(best, v);
+      }
+      if (best > max)
+        return max + 1;
+      prev2 = prev;
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+  function rank(kg, found) {
+    const ranked = [...found.entries()].sort((a, b) => b[1] - a[1] || degree(kg, b[0].id) - degree(kg, a[0].id));
+    const top = ranked[0];
+    if (!top)
+      return null;
+    return {
+      character: top[0],
+      score: top[1],
+      alternatives: ranked.slice(1).filter(([, w]) => w >= top[1] - 0.25).slice(0, 5).map(([c]) => c)
+    };
+  }
+  function resolveName(kg, query) {
+    const idx = nameIndex(kg);
+    const q = norm(query);
+    if (!q)
+      return null;
+    const qTokens = q.split(" ");
+    const bare = untitled(qTokens).join(" ") || q;
+    const found = new Map;
+    const offer = (c, w) => found.set(c, Math.max(found.get(c) ?? 0, w));
+    for (const e of idx.keys.get(q) ?? [])
+      offer(e.character, e.weight);
+    if (bare !== q)
+      for (const e of idx.keys.get(bare) ?? [])
+        offer(e.character, e.weight * 0.98);
+    if (found.size)
+      return rank(kg, found);
+    for (const c of kg.characters) {
+      const have = idx.tokens.get(c.id);
+      if (qTokens.every((t) => have.has(t)))
+        offer(c, 0.72);
+      else if (bare.split(" ").every((t) => have.has(t)))
+        offer(c, 0.68);
+    }
+    if (found.size)
+      return rank(kg, found);
+    const max = bare.length >= 8 ? 2 : bare.length >= 4 ? 1 : 0;
+    for (const [key, entries] of idx.keys) {
+      let w = 0;
+      if (max > 0) {
+        const d = editDistance(bare, key, max);
+        if (d <= max)
+          w = 0.66 - d * 0.06;
+      }
+      if (!w && bare.length >= 3 && !bare.includes(" ") && !key.includes(" ") && key.startsWith(bare))
+        w = 0.5;
+      if (w)
+        for (const e of entries)
+          offer(e.character, w * e.weight);
+    }
+    return rank(kg, found);
+  }
+  var COMMON_WORDS = new Set(["art", "rose", "grace", "penny", "young", "stone", "hunter", "will", "may"]);
+  function findMentions(kg, text) {
+    const idx = nameIndex(kg);
+    const raw = text.split(/\s+/).filter(Boolean);
+    const toks = raw.map((w) => norm(w));
+    const used = new Array(toks.length).fill(false);
+    const out = [];
+    for (let len = Math.min(4, toks.length);len >= 1; len--) {
+      for (let i = 0;i + len <= toks.length; i++) {
+        if (used.slice(i, i + len).some(Boolean))
+          continue;
+        const span = toks.slice(i, i + len);
+        if (span.some((t) => !t))
+          continue;
+        const key = span.join(" ");
+        const bare = untitled(key.split(" ")).join(" ");
+        if (!bare)
+          continue;
+        let entries = idx.keys.get(key) ?? (bare !== key ? idx.keys.get(bare) : undefined);
+        if (len === 1) {
+          entries = entries?.filter((e) => e.weight >= 0.75);
+          const capitalised = /^[A-Z]/.test(raw[i]) && i > 0;
+          if (COMMON_WORDS.has(key) && !capitalised && toks.length > 1)
+            continue;
+        }
+        if (!entries?.length)
+          continue;
+        const m = rank(kg, new Map(entries.map((e) => [e.character, e.weight])));
+        if (!m)
+          continue;
+        for (let k = i;k < i + len; k++)
+          used[k] = true;
+        out.push({ character: m.character, alternatives: m.alternatives, start: i, end: i + len, text: raw.slice(i, i + len).join(" ") });
+      }
+    }
+    return out.sort((a, b) => a.start - b.start);
+  }
+  // src/core/vocab.ts
+  var STOP = new Set(("a an the of in on at to for from by with about and or but is are was were be been being do does did has have had " + "who whom whose what which when where why how me my i you your it its this that these those there here " + "show tell give list find get see please can could would should will all any some each every " + "happen happened happens between during season seasons episode episodes character characters " + "s").split(" "));
+  var isStopword = (t) => STOP.has(t);
+  function stem(t) {
+    if (t.length <= 3)
+      return t;
+    if (t.endsWith("ies") || t.endsWith("ied"))
+      return t.slice(0, -3) + "y";
+    for (const suf of ["ing", "ed", "es", "s"]) {
+      if (t.endsWith(suf) && t.length - suf.length >= 3 && !(suf === "s" && t.endsWith("ss"))) {
+        let base = t.slice(0, -suf.length);
+        if ((suf === "ing" || suf === "ed") && base.length > 4 && /([b-df-hj-np-tv-z])\1$/.test(base))
+          base = base.slice(0, -1);
+        return base.endsWith("e") && base.length > 3 ? base.slice(0, -1) : base;
+      }
+    }
+    return t.endsWith("e") ? t.slice(0, -1) : t;
+  }
+  function words(s) {
+    return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/['’]s\b/g, "").replace(/[^a-z0-9]+/g, " ").split(" ").filter(Boolean);
+  }
+  var NUMBER_WORDS = {
+    one: 1,
+    two: 2,
+    three: 3,
+    four: 4,
+    five: 5,
+    six: 6,
+    seven: 7,
+    eight: 8,
+    first: 1,
+    second: 2,
+    third: 3,
+    fourth: 4,
+    fifth: 5,
+    sixth: 6,
+    seventh: 7,
+    eighth: 8,
+    final: 8,
+    last: 8
+  };
+  function toSeason(v) {
+    if (typeof v === "number")
+      return Number.isInteger(v) ? v : undefined;
+    if (typeof v !== "string")
+      return;
+    const digits = /(\d+)/.exec(v);
+    if (digits)
+      return Number(digits[1]);
+    for (const w of words(v))
+      if (w in NUMBER_WORDS)
+        return NUMBER_WORDS[w];
+    return;
+  }
+  function seasonInText(text) {
+    const t = text.toLowerCase();
+    const m = /\bseasons?\s+(\d+|one|two|three|four|five|six|seven|eight)\b/.exec(t) ?? /\b(first|second|third|fourth|fifth|sixth|seventh|eighth|final|last)\s+season\b/.exec(t) ?? /\bs(\d)\b/.exec(t);
+    return m ? toSeason(m[1]) : undefined;
+  }
+  var KINDS = [
+    { words: "married marry marriage husband wife wives spouse wed wedding", label: "family (spouse)", filter: { type: "family", kinds: ["spouse"], pattern: /marri|husband|wife|spouse|\bwed/i } },
+    { words: "ex divorce divorced exhusband exwife former", label: "family (ex-spouse)", filter: { type: "family", kinds: ["ex-spouse"], pattern: /\bex\b|ex-|divorc|former/i } },
+    { words: "parent mother father mom mum dad son daughter child children kid kids baby stepmother stepfather stepson stepdaughter adopted", label: "family (parent and child)", filter: { type: "family", kinds: ["parent"], pattern: /parent|mother|father|\bmom\b|\bdad\b|\bson\b|daughter|child|adopt|step/i } },
+    { words: "sibling sister brother twin", label: "family (sibling)", filter: { type: "family", kinds: ["sibling"], pattern: /sibling|sister|brother|twin/i } },
+    { words: "inlaw inlaws", label: "family (in-law)", filter: { type: "family", kinds: ["in-law"], pattern: /in-law/i } },
+    { words: "family families relative relatives related relation relations", label: "family", filter: { type: "family" } },
+    { words: "affair affairs cheat cheated cheating mistress slept sleep sleeping fling hookup adultery", label: "romantic (affair)", filter: { type: "romantic", kinds: ["affair"], pattern: /affair|cheat|mistress|sle(ep|pt)|fling|adulter/i } },
+    { words: "date dated dating boyfriend girlfriend engaged fiance fiancee", label: "romantic (dating)", filter: { type: "romantic", kinds: ["dating"], pattern: /dat(e|ed|es|ing)\b|boyfriend|girlfriend|engag|fianc/i } },
+    { words: "romantic romance romances love loved lover lovers crush kiss kissed interest interests", label: "romantic", filter: { type: "romantic" } },
+    { words: "friend friends friendship friendships ally allies", label: "friends and neighbors (friend)", filter: { type: "neighbor", kinds: ["friend"], pattern: /friend|ally|allies|confid/i } },
+    { words: "neighbor neighbors neighbour neighbours", label: "friends and neighbors", filter: { type: "neighbor" } },
+    { words: "kill killed killer kills murder murdered murderer murders victim victims", label: "antagonistic (killer)", filter: { type: "antagonistic", kinds: ["killer"], pattern: /kill|murder|strangl|shot|shoot|poison|stab|\bdeath\b|\bdies\b/i } },
+    { words: "enemy enemies rival rivals rivalry feud feuds nemesis antagonist antagonists antagonistic conflict conflicts hate hated hates fight fights fought villain villains blackmail blackmailed threat threatened", label: "antagonistic", filter: { type: "antagonistic" } },
+    { words: "boss bosses employer employers employee employees employs employed hire hired hires staff", label: "employment (employer)", filter: { type: "employment", kinds: ["employer"], pattern: /employ|boss|hire|work(s|ed|ing)? for|nanny|maid|gardener|assistant/i } },
+    { words: "coworker coworkers colleague colleagues business partner partners", label: "employment (coworker)", filter: { type: "employment", kinds: ["coworker"], pattern: /cowork|co-work|colleague|business|partner/i } },
+    { words: "doctor doctors therapist lawyer attorney teacher detective patient client counselor", label: "employment (professional)", filter: { type: "employment", kinds: ["professional"], pattern: /doctor|\bdr\b|therap|lawyer|attorney|teach|detective|patient|client|counsel/i } },
+    { words: "work works worked working job jobs employment professional career", label: "employment", filter: { type: "employment" } }
+  ];
+  var KIND_BY_WORD = new Map;
+  for (const k of KINDS)
+    for (const w of k.words.split(" "))
+      KIND_BY_WORD.set(stem(w), { label: k.label, ...k.filter });
+  var ANY_KIND = new Set(["relationship", "relationships", "connection", "connections", "connected", "tie", "ties", "link", "links", "everyone", "all", "any", "people"].map(stem));
+  function toKind(v) {
+    if (typeof v !== "string")
+      return null;
+    const toks = words(v.replace(/ex-(husband|wife|spouse)/gi, "ex").replace(/in-laws?/gi, "inlaw").replace(/co-work/gi, "cowork")).map(stem);
+    const content = toks.filter((t) => !isStopword(t));
+    if (!content.length)
+      return null;
+    const found = content.map((t) => KIND_BY_WORD.get(t)).filter((k) => !!k);
+    const best = found.find((k) => k.kinds) ?? found[0];
+    if (best)
+      return best;
+    return content.every((t) => ANY_KIND.has(t)) ? null : undefined;
+  }
+  var GROUPS = [
+    ["child", "child children kid kids teen teens teenager teenagers son sons daughter daughters"],
+    ["antagonist", "antagonist antagonists villain villains baddie baddies bad enemy enemies criminal criminals killer killers"],
+    ["spouse", "spouse spouses husband husbands wife wives partner partners"],
+    ["housewife", "housewife housewives main lead leads protagonist protagonists"],
+    ["neighbor", "neighbor neighbors neighbour neighbours resident residents"],
+    ["romance", "romance romances lover lovers boyfriend boyfriends girlfriend girlfriends"],
+    ["family", "family families relative relatives parent parents"],
+    ["employer", "employer employers boss bosses coworker coworkers colleague colleagues"],
+    ["outsider", "outsider outsiders other others"],
+    ["narrator", "narrator narrators"]
+  ];
+  var GROUP_BY_WORD = new Map;
+  for (const [g, ws] of GROUPS)
+    for (const w of ws.split(" "))
+      GROUP_BY_WORD.set(stem(w), g);
+  function toGroup(v, known = []) {
+    if (typeof v !== "string")
+      return;
+    const toks = words(v).map(stem);
+    const knownByStem = new Map([...known].map((g) => [stem(g.toLowerCase()), g]));
+    for (const t of toks) {
+      const hit = knownByStem.get(t) ?? GROUP_BY_WORD.get(t);
+      if (hit)
+        return hit;
+    }
+    return;
+  }
+
+  // src/core/search.ts
+  var SYNONYM_GROUPS = [
+    "kill murder murdered strangle shot shoot death dead die died",
+    "cheat affair lover",
+    "marry wed wedding husband wife marriage",
+    "divorce ex",
+    "steal stole theft rob",
+    "jail prison arrest",
+    "baby pregnant pregnancy birth",
+    "fire arson burn burned"
+  ];
+  var SYNONYMS = new Map;
+  for (const g of SYNONYM_GROUPS) {
+    const ws = [...new Set(g.split(" ").map(stem))];
+    for (const w of ws)
+      SYNONYMS.set(w, ws.filter((o) => o !== w));
+  }
+  var terms = (s) => words(s).filter((t) => !isStopword(t)).map(stem);
+  var indexes2 = new WeakMap;
+  function build(kg) {
+    const docs = [];
+    const df = new Map;
+    for (const rel of kg.relationships) {
+      const a = kg.byId.get(rel.source);
+      const b = kg.byId.get(rel.target);
+      const text = [
+        rel.description,
+        rel.description,
+        a.name,
+        b.name,
+        ...a.aliases,
+        ...b.aliases,
+        rel.type,
+        rel.kind ?? "",
+        ...rel.evidence.flatMap((e) => [e.claim ?? "", e.quote ?? ""])
+      ].join(" ");
+      const tf = new Map;
+      const toks = terms(text);
+      for (const t of toks)
+        tf.set(t, (tf.get(t) ?? 0) + 1);
+      for (const t of tf.keys())
+        df.set(t, (df.get(t) ?? 0) + 1);
+      docs.push({ rel, tf, length: toks.length });
+    }
+    const avgLength = docs.reduce((n, d) => n + d.length, 0) / Math.max(1, docs.length);
+    return { docs, df, avgLength };
+  }
+  function searchRelationships(kg, query, opts = {}) {
+    let idx = indexes2.get(kg);
+    if (!idx)
+      indexes2.set(kg, idx = build(kg));
+    const base = [...new Set(terms(query))];
+    if (!base.length)
+      return [];
+    const groups = base.map((t) => [{ t, w: 1 }, ...(SYNONYMS.get(t) ?? []).map((s) => ({ t: s, w: 0.6 }))]);
+    const N = idx.docs.length;
+    const k1 = 1.2;
+    const b = 0.6;
+    const hits = [];
+    for (const d of idx.docs) {
+      if (opts.season !== undefined && !d.rel.seasons.includes(opts.season))
+        continue;
+      let score = 0;
+      let matched = 0;
+      for (const g of groups) {
+        let best = 0;
+        for (const { t, w } of g) {
+          const tf = d.tf.get(t);
+          if (!tf)
+            continue;
+          const n = idx.df.get(t) ?? 0;
+          const idf = Math.log(1 + (N - n + 0.5) / (n + 0.5));
+          best = Math.max(best, w * idf * (tf * (k1 + 1) / (tf + k1 * (1 - b + b * d.length / idx.avgLength))));
+        }
+        if (best)
+          matched++;
+        score += best;
+      }
+      if (matched)
+        hits.push({ rel: d.rel, score: score * (matched / groups.length) });
+    }
+    hits.sort((x, y) => y.score - x.score);
+    const top = hits[0]?.score ?? 0;
+    return hits.filter((h) => h.score >= top * 0.35).slice(0, opts.limit ?? 8);
+  }
+
+  // src/core/query.ts
+  var EVIDENCE_CAP = 6;
+  var charHit = (c) => {
+    const hit = { id: c.id, name: c.name, group: c.group, seasons: c.seasons };
+    if (c.aliases.length)
+      hit.aliases = c.aliases;
+    return hit;
+  };
+  function relHit(kg, r, season) {
+    const prefix = season !== undefined ? `S${String(season).padStart(2, "0")}` : undefined;
+    const ranked = [...r.evidence].sort((a, b) => Number(!!b.quote) - Number(!!a.quote) || Number(!!prefix && b.episode.startsWith(prefix)) - Number(!!prefix && a.episode.startsWith(prefix)));
+    const hit = {
+      id: r.id,
+      source: charHit(kg.byId.get(r.source)),
+      target: charHit(kg.byId.get(r.target)),
+      type: r.type,
+      seasons: r.seasons,
+      description: r.description,
+      status: r.status,
+      evidence: ranked.slice(0, EVIDENCE_CAP),
+      evidenceTotal: r.evidence.length
+    };
+    if (r.kind)
+      hit.kind = r.kind;
+    return hit;
+  }
+  var typeOrder = (t) => {
+    const i = REL_TYPES.indexOf(t);
+    return i < 0 ? REL_TYPES.length : i;
+  };
+  function result(tool, partial) {
+    const relationships = partial.relationships ?? [];
+    const characters = partial.characters ?? [];
+    const nodes = new Set(characters.map((c) => c.id));
+    for (const r of relationships)
+      nodes.add(r.source.id).add(r.target.id);
+    return {
+      tool,
+      ok: partial.ok ?? true,
+      summary: partial.summary,
+      understood: partial.understood ?? {},
+      characters,
+      relationships,
+      ...partial.paths ? { paths: partial.paths } : {},
+      notes: partial.notes ?? [],
+      highlight: { nodes: [...nodes], edges: relationships.map((r) => r.id) }
+    };
+  }
+  function unknownName(kg, tool, asked) {
+    const said = typeof asked === "string" && asked.trim() ? `"${asked.trim()}"` : "that name";
+    const top = [...kg.characters].sort((a, b) => degree(kg, b.id) - degree(kg, a.id)).slice(0, 8);
+    return result(tool, {
+      ok: false,
+      summary: `No character matches ${said}.`,
+      notes: [`Try a first or last name. Best-connected characters: ${top.map((c) => c.name).join(", ")}.`]
+    });
+  }
+  function seasonArg(v, notes) {
+    if (v === undefined || v === null || v === "")
+      return;
+    const s = toSeason(v);
+    if (s === undefined || s < 1 || s > 8) {
+      notes.push(`Season ${JSON.stringify(v)} is not one of 1 to 8, so all seasons are shown.`);
+      return;
+    }
+    return s;
+  }
+  function applyKind(rels, k, notes) {
+    const ofType = rels.filter((r) => r.type === k.type);
+    if (!k.kinds && !k.pattern)
+      return ofType;
+    const fine = ofType.filter((r) => r.kind ? k.kinds?.includes(r.kind) : k.pattern?.test(`${r.description} ${r.id}`));
+    if (fine.length || !ofType.length)
+      return fine;
+    notes.push(`Nothing is recorded specifically as ${k.label}; showing every ${k.type} relationship instead.`);
+    return ofType;
+  }
+  var plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+  var also = (alts) => `Other characters this name could mean: ${alts.map((c) => `${c.name} (${c.id})`).join(", ")}.`;
+  function relationshipsOf(kg, args) {
+    const tool = "relationships_of";
+    const m = typeof args.character === "string" ? resolveName(kg, args.character) : null;
+    if (!m)
+      return unknownName(kg, tool, args.character);
+    const c = m.character;
+    const notes = [];
+    const understood = { character: c.name };
+    if (m.alternatives.length)
+      notes.push(also(m.alternatives));
+    let rels = kg.edgesOf.get(c.id) ?? [];
+    const season = seasonArg(args.season, notes);
+    if (season !== undefined) {
+      rels = rels.filter((r) => r.seasons.includes(season));
+      understood.season = season;
+    }
+    const kind = toKind(args.kind);
+    if (kind) {
+      rels = applyKind(rels, kind, notes);
+      understood.kind = kind.label;
+    } else if (kind === undefined) {
+      notes.push(`"${String(args.kind)}" is not a kind of relationship I recognise, so every kind is shown.`);
+    }
+    const other = (r) => r.source === c.id ? r.target : r.source;
+    const sorted = [...rels].sort((a, b) => typeOrder(a.type) - typeOrder(b.type) || degree(kg, other(b)) - degree(kg, other(a)));
+    const scope = `${kind ? `${kind.label} ` : ""}relationship${sorted.length === 1 ? "" : "s"}${season !== undefined ? ` in season ${season}` : ""}`;
+    return result(tool, {
+      summary: `${c.name} has ${sorted.length || "no"} ${scope}.`,
+      understood,
+      characters: [charHit(c)],
+      relationships: sorted.map((r) => relHit(kg, r, season)),
+      notes
+    });
+  }
+  function shortestPaths(kg, a, b, limit = 3) {
+    const dist = new Map([[a, 0]]);
+    const parents = new Map;
+    let frontier = [a];
+    while (frontier.length && !dist.has(b)) {
+      const next = [];
+      for (const id of frontier) {
+        for (const r of kg.edgesOf.get(id) ?? []) {
+          const to = r.source === id ? r.target : r.source;
+          const d = dist.get(to);
+          if (d === undefined) {
+            dist.set(to, dist.get(id) + 1);
+            parents.set(to, [r]);
+            next.push(to);
+          } else if (d === dist.get(id) + 1) {
+            parents.get(to).push(r);
+          }
+        }
+      }
+      frontier = next;
+    }
+    if (!dist.has(b))
+      return [];
+    const paths = [];
+    const walk = (node, tail) => {
+      if (paths.length >= limit)
+        return;
+      if (node === a)
+        return void paths.push(tail);
+      const seen = new Set;
+      for (const r of parents.get(node) ?? []) {
+        const from = r.source === node ? r.target : r.source;
+        if (seen.has(from))
+          continue;
+        seen.add(from);
+        walk(from, [r, ...tail]);
+      }
+    };
+    walk(b, []);
+    return paths;
+  }
+  function connectionBetween(kg, args) {
+    const tool = "connection_between";
+    const ma = typeof args.first === "string" ? resolveName(kg, args.first) : null;
+    if (!ma)
+      return unknownName(kg, tool, args.first);
+    const mb = typeof args.second === "string" ? resolveName(kg, args.second) : null;
+    if (!mb)
+      return unknownName(kg, tool, args.second);
+    const a = ma.character;
+    let b = mb.character;
+    const notes = [];
+    if (a === b && mb.alternatives[0])
+      b = mb.alternatives[0];
+    if (a === b)
+      return relationshipsOf(kg, { character: a.id });
+    if (ma.alternatives.length)
+      notes.push(also(ma.alternatives));
+    const otherB = mb.alternatives.filter((c) => c !== b);
+    if (otherB.length)
+      notes.push(also(otherB));
+    const understood = { first: a.name, second: b.name };
+    const direct = (kg.edgesOf.get(a.id) ?? []).filter((r) => r.source === b.id || r.target === b.id);
+    if (direct.length) {
+      const sorted = [...direct].sort((x, y) => (x.seasons[0] ?? 9) - (y.seasons[0] ?? 9) || typeOrder(x.type) - typeOrder(y.type));
+      return result(tool, {
+        summary: `${a.name} and ${b.name} are directly connected by ${plural(sorted.length, "relationship")}.`,
+        understood,
+        characters: [charHit(a), charHit(b)],
+        relationships: sorted.map((r) => relHit(kg, r)),
+        notes
+      });
+    }
+    const paths = shortestPaths(kg, a.id, b.id);
+    if (!paths.length) {
+      return result(tool, { summary: `${a.name} and ${b.name} are not connected in the graph.`, understood, characters: [charHit(a), charHit(b)], notes });
+    }
+    const rels = [...new Set(paths.flat())];
+    const names = (p) => {
+      const chain = [a.id];
+      for (const r of p)
+        chain.push(r.source === chain[chain.length - 1] ? r.target : r.source);
+      return chain.map((id) => kg.byId.get(id).name).join(" – ");
+    };
+    notes.unshift(...paths.map((p) => `Path: ${names(p)}`));
+    return result(tool, {
+      summary: `${a.name} and ${b.name} have no direct relationship; the shortest link is through ${plural(paths[0].length - 1, "other character")}.`,
+      understood,
+      characters: [charHit(a), charHit(b)],
+      relationships: rels.map((r) => relHit(kg, r)),
+      paths: paths.map((p) => p.map((r) => r.id)),
+      notes
+    });
+  }
+  function listCharacters(kg, args) {
+    const tool = "list_characters";
+    const notes = [];
+    const understood = {};
+    let chars = kg.characters;
+    const season = seasonArg(args.season, notes);
+    if (season !== undefined) {
+      chars = chars.filter((c) => c.seasons.includes(season));
+      understood.season = season;
+    }
+    let group;
+    if (typeof args.group === "string" && args.group.trim()) {
+      group = toGroup(args.group, new Set(kg.characters.map((c) => c.group)));
+      if (group) {
+        chars = chars.filter((c) => c.group === group);
+        understood.group = group;
+      } else {
+        notes.push(`"${args.group}" is not a character group I recognise, so every group is shown. Groups: ${[...new Set(kg.characters.map((c) => c.group))].join(", ")}.`);
+      }
+    }
+    const sorted = [...chars].sort((a, b) => degree(kg, b.id) - degree(kg, a.id) || a.name.localeCompare(b.name));
+    const what = group ? `${group} character${sorted.length === 1 ? "" : "s"}` : `character${sorted.length === 1 ? "" : "s"}`;
+    return result(tool, {
+      summary: `${sorted.length || "No"} ${what}${season !== undefined ? ` in season ${season}` : ""}.`,
+      understood,
+      characters: sorted.map(charHit),
+      notes
+    });
+  }
+  function searchStory(kg, args) {
+    const tool = "search_story";
+    const text = typeof args.text === "string" ? args.text.trim() : "";
+    const notes = [];
+    const season = seasonArg(args.season, notes);
+    const understood = { text };
+    if (season !== undefined)
+      understood.season = season;
+    if (!text)
+      return result(tool, { ok: false, summary: "No search words were given.", understood, notes });
+    const hits = searchRelationships(kg, text, season !== undefined ? { season } : {});
+    return result(tool, {
+      summary: hits.length ? `${plural(hits.length, "relationship")} mention "${text}"${season !== undefined ? ` in season ${season}` : ""}, best match first.` : `Nothing in the graph mentions "${text}"${season !== undefined ? ` in season ${season}` : ""}.`,
+      understood,
+      relationships: hits.map((h) => ({ ...relHit(kg, h.rel, season), score: Math.round(h.score * 100) / 100 })),
+      notes
+    });
+  }
+  // src/core/render.ts
+  function seasonRange(seasons) {
+    if (!seasons.length)
+      return "no seasons recorded";
+    const parts = [];
+    let start = seasons[0];
+    let prev = start;
+    for (const s of [...seasons.slice(1), NaN]) {
+      if (s === prev + 1) {
+        prev = s;
+        continue;
+      }
+      parts.push(start === prev ? `S${start}` : `S${start}-${prev}`);
+      start = prev = s;
+    }
+    return parts.join(", ");
+  }
+  // src/core/router.ts
+  var SEASON_PHRASE = /\b(seasons?\s+(\d+|one|two|three|four|five|six|seven|eight)|(first|second|third|fourth|fifth|sixth|seventh|eighth|final|last)\s+season|s\d)\b/gi;
+  var LISTING = new Set(["cast", "everyone", "everybody", "people", "new", "appear", "appears", "appeared", "introduced", "name", "names"].map(stem));
+  function routeByRules(kg, question) {
+    const season = seasonInText(question);
+    const withSeason = (args) => season !== undefined ? { ...args, season } : args;
+    const text = question.replace(SEASON_PHRASE, " ");
+    const mentions = findMentions(kg, text);
+    const distinct = mentions.filter((m, i) => mentions.findIndex((o) => o.character === m.character) === i);
+    if (distinct.length >= 2) {
+      return [{ name: "connection_between", arguments: { first: distinct[0].character.name, second: distinct[1].character.name } }];
+    }
+    const raw = text.split(/\s+/).filter(Boolean);
+    const inMention = (i) => mentions.some((m) => i >= m.start && i < m.end);
+    const content = raw.flatMap((w, i) => inMention(i) ? [] : words(w)).filter((w) => !isStopword(w));
+    if (distinct.length === 1) {
+      const kind = content.find((w) => toKind(w));
+      return [{ name: "relationships_of", arguments: withSeason({ character: distinct[0].character.name, ...kind ? { kind } : {} }) }];
+    }
+    const groups = new Set(kg.characters.map((c) => c.group));
+    const groupWord = content.find((w) => toGroup(w, groups));
+    if (content.every((w) => toGroup(w, groups) || LISTING.has(stem(w))) && (content.length || season !== undefined)) {
+      return [{ name: "list_characters", arguments: withSeason(groupWord ? { group: groupWord } : {}) }];
+    }
+    if (content.length && content.length <= 3) {
+      const m = resolveName(kg, content.join(" "));
+      if (m && m.score >= 0.55)
+        return [{ name: "relationships_of", arguments: withSeason({ character: m.character.name }) }];
+    }
+    if (!content.length)
+      return [];
+    return [{ name: "search_story", arguments: withSeason({ text: content.join(" ") }) }];
+  }
+  // src/core/tools.ts
+  var season = { type: "integer", minimum: 1, maximum: 8, description: "season number, 1 to 8" };
+  var TOOLS = [
+    {
+      name: "relationships_of",
+      description: "Look up one character: who they are and who they are connected to. Covers their family, marriages, romances and affairs, friends, enemies and work ties.",
+      parameters: {
+        type: "object",
+        properties: {
+          character: { type: "string", description: "the character's name as written in the request, e.g. Gaby, Mrs. McCluskey" },
+          kind: { type: "string", description: "the kind of relationship asked about, as worded in the request, e.g. affair, married, family, enemies, friends, boss" },
+          season
+        },
+        required: ["character"]
+      },
+      run: (kg, a) => relationshipsOf(kg, a)
+    },
+    {
+      name: "connection_between",
+      description: "Explain how two named characters are connected to each other, how they are related, or what happened between them.",
+      parameters: {
+        type: "object",
+        properties: {
+          first: { type: "string", description: "the first character's name as written in the request" },
+          second: { type: "string", description: "the second character's name as written in the request" }
+        },
+        required: ["first", "second"]
+      },
+      run: (kg, a) => connectionBetween(kg, a)
+    },
+    {
+      name: "list_characters",
+      description: "List the characters of the show, optionally only those appearing in one season or belonging to one group.",
+      parameters: {
+        type: "object",
+        properties: {
+          season,
+          group: { type: "string", description: "the group asked about, as worded in the request, e.g. kids, villains, husbands, housewives, neighbors" }
+        }
+      },
+      run: (kg, a) => listCharacters(kg, a)
+    },
+    {
+      name: "search_story",
+      description: "Search the plot for an event or topic when the request names no character, such as a murder, a poisoning, blackmail, a fire or a plane crash.",
+      parameters: {
+        type: "object",
+        properties: {
+          text: { type: "string", description: "the event or topic words copied from the request" },
+          season
+        },
+        required: ["text"]
+      },
+      run: (kg, a) => searchStory(kg, a)
+    }
+  ];
+  var byName = new Map(TOOLS.map((t) => [t.name, t]));
+  function callTool(kg, call) {
+    const tool = byName.get(call.name);
+    if (!tool) {
+      return {
+        tool: call.name,
+        ok: false,
+        summary: `There is no tool called "${call.name}".`,
+        understood: {},
+        characters: [],
+        relationships: [],
+        notes: [`Available tools: ${TOOLS.map((t) => t.name).join(", ")}.`],
+        highlight: { nodes: [], edges: [] }
+      };
+    }
+    const args = call.arguments && typeof call.arguments === "object" ? call.arguments : {};
+    return tool.run(kg, args);
+  }
+  // src/web/ask.ts
+  var SCRIPT_URL = document.currentScript?.src ?? new URL("web/ask.js", location.href).href;
+  var url = (rel) => new URL(rel, SCRIPT_URL).href;
+  var EXAMPLES = ["Who is Orson?", "Who did Gaby have an affair with in season 1?", "What happened between Susan and Edie?", "Villains of season 6", "blackmail"];
+  function h(tag, props = {}, ...children) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) {
+      if (v === undefined || v === null || v === false)
+        continue;
+      if (k === "class")
+        el.className = String(v);
+      else if (k.startsWith("on") && typeof v === "function")
+        el.addEventListener(k.slice(2), v);
+      else if (k in el && k !== "list")
+        el[k] = v;
+      else
+        el.setAttribute(k, String(v));
+    }
+    for (const c of children)
+      if (c || c === "")
+        el.append(c);
+    return el;
+  }
+  var kg;
+  var answers = [];
+  var source = { via: "rules" };
+  var savedFilters;
+  var svgEl = () => document.querySelector("#network");
+  var idOf = (el) => el.__data__?.id;
+  var hitNodes = new Set;
+  var hitEdges = new Set;
+  var focus;
+  function paint() {
+    const svg = svgEl();
+    if (!svg)
+      return;
+    const on = hitNodes.size > 0;
+    svg.classList.toggle("kg-on", on);
+    svg.classList.toggle("kg-focusing", !!focus);
+    for (const el of svg.querySelectorAll("g.node")) {
+      const id = idOf(el);
+      el.classList.toggle("kg-hit", on && !!id && hitNodes.has(id));
+      el.classList.toggle("kg-focus", !!focus && !!id && focus.nodes.has(id));
+    }
+    for (const el of svg.querySelectorAll(".link-group")) {
+      const id = idOf(el);
+      el.classList.toggle("kg-hit", on && !!id && hitEdges.has(id));
+      el.classList.toggle("kg-focus", !!focus && !!id && focus.edges.has(id));
+    }
+  }
+  function reveal(results) {
+    const hook = window.dhGraph;
+    if (!hook)
+      return false;
+    const signature = () => [hook.state.selectedSeasons, hook.state.selectedNodeTypes, hook.state.selectedEdgeTypes].map((s) => [...s].sort().join(",")).join("|");
+    const before = signature();
+    if (savedFilters) {
+      hook.state.selectedSeasons = new Set(savedFilters.seasons);
+      hook.state.selectedNodeTypes = new Set(savedFilters.nodeTypes);
+      hook.state.selectedEdgeTypes = new Set(savedFilters.edgeTypes);
+    } else {
+      savedFilters = { seasons: [...hook.state.selectedSeasons], nodeTypes: [...hook.state.selectedNodeTypes], edgeTypes: [...hook.state.selectedEdgeTypes] };
+    }
+    const { selectedSeasons, selectedNodeTypes, selectedEdgeTypes } = hook.state;
+    const needs = [];
+    for (const res of results) {
+      const asked = typeof res.understood.season === "number" ? res.understood.season : undefined;
+      for (const r of res.relationships) {
+        selectedEdgeTypes.add(r.type);
+        selectedNodeTypes.add(r.source.group).add(r.target.group);
+        needs.push(asked !== undefined ? [asked] : r.seasons, r.source.seasons, r.target.seasons);
+      }
+      for (const c of res.characters) {
+        selectedNodeTypes.add(c.group);
+        needs.push(asked !== undefined && c.seasons.includes(asked) ? [asked] : c.seasons);
+      }
+    }
+    let open = needs.filter((n) => n.length && !n.some((s) => selectedSeasons.has(s)));
+    while (open.length) {
+      const count = new Map;
+      for (const n of open)
+        for (const s of n)
+          count.set(s, (count.get(s) ?? 0) + 1);
+      const best = [...count.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0][0];
+      selectedSeasons.add(best);
+      open = open.filter((n) => !n.includes(best));
+    }
+    if (signature() === before)
+      return false;
+    hook.refresh();
+    return true;
+  }
+  function restoreFilters() {
+    const hook = window.dhGraph;
+    if (!hook || !savedFilters)
+      return;
+    hook.state.selectedSeasons = new Set(savedFilters.seasons);
+    hook.state.selectedNodeTypes = new Set(savedFilters.nodeTypes);
+    hook.state.selectedEdgeTypes = new Set(savedFilters.edgeTypes);
+    savedFilters = undefined;
+    hook.refresh();
+  }
+  var fitTimers = [];
+  var ourZoom;
+  function zoomTo(ids) {
+    const svg = svgEl();
+    if (!svg || typeof d3 === "undefined" || !ids.size)
+      return;
+    const pts = [];
+    for (const el of svg.querySelectorAll("g.node")) {
+      const d = el.__data__;
+      if (d && ids.has(d.id) && Number.isFinite(d.x))
+        pts.push(d);
+    }
+    if (!pts.length)
+      return;
+    const xs = pts.map((p) => p.x);
+    const ys = pts.map((p) => p.y);
+    const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+    const { width, height } = svg.getBoundingClientRect();
+    const panel = document.querySelector("#kg-ask");
+    const inset = panel && !panel.classList.contains("kg-collapsed") && width > 900 ? panel.getBoundingClientRect().width + 24 : 0;
+    const k = Math.max(0.3, Math.min(1.6, 0.85 / Math.max((x1 - x0 + 160) / (width - inset), (y1 - y0 + 120) / height)));
+    const t = d3.zoomIdentity.translate(inset + (width - inset) / 2, height / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
+    ourZoom ??= d3.zoom().on("zoom", (e) => d3.select(svg).selectAll("g.links, g.nodes").attr("transform", e.transform));
+    d3.select(svg).transition().duration(650).call(ourZoom.transform, t);
+  }
+  function fitSoon(redrawn) {
+    fitTimers.forEach(clearTimeout);
+    fitTimers = (redrawn ? [900, 2600, 5200] : [50]).map((ms) => window.setTimeout(() => zoomTo(hitNodes), ms));
+  }
+  var cancelFit = () => fitTimers.forEach(clearTimeout);
+  function highlight(results) {
+    hitNodes = new Set(results.flatMap((r) => r.highlight.nodes));
+    hitEdges = new Set(results.flatMap((r) => r.highlight.edges));
+    focus = undefined;
+    if (!hitNodes.size)
+      return paint();
+    const redrawn = reveal(results);
+    paint();
+    fitSoon(redrawn);
+  }
+  function clearAll() {
+    answers = [];
+    hitNodes = new Set;
+    hitEdges = new Set;
+    focus = undefined;
+    cancelFit();
+    restoreFilters();
+    paint();
+    renderAnswers();
+    const svg = svgEl();
+    if (svg && ourZoom)
+      d3.select(svg).transition().duration(400).call(ourZoom.transform, d3.zoomIdentity);
+  }
+  var worker;
+  var needle = "off";
+  var needleStatus = "";
+  var nextId = 1;
+  var pending = new Map;
+  var mb = (n) => (n / 1e6).toFixed(0);
+  function startNeedle() {
+    if (worker)
+      return;
+    needle = "loading";
+    needleStatus = "Starting…";
+    renderNeedle();
+    worker = new Worker(url("needle-worker.js"));
+    worker.onmessage = (e) => {
+      const m = e.data;
+      if (m.type === "progress") {
+        needleStatus = m.stage === "download" ? `Downloading model… ${mb(m.loaded ?? 0)} of ${mb(m.total ?? 0)} MB` : "Warming up (about 10 seconds)…";
+      } else if (m.type === "ready") {
+        needle = "ready";
+        needleStatus = "Ready. Questions are read by the model in your browser.";
+      } else if (m.type === "answer") {
+        pending.get(m.id)?.resolve({ response: m.response, ms: m.ms });
+        pending.delete(m.id);
+        return;
+      } else if (m.type === "error") {
+        if (m.id !== undefined) {
+          pending.get(m.id)?.reject(new Error(m.message));
+          pending.delete(m.id);
+          return;
+        }
+        needle = "failed";
+        needleStatus = `Could not load the model: ${m.message}`;
+        stopWorker();
+      }
+      renderNeedle();
+    };
+    worker.onerror = (e) => {
+      needle = "failed";
+      needleStatus = `Could not start the model: ${e.message || "worker error"}`;
+      stopWorker();
+      renderNeedle();
+    };
+    worker.postMessage({ type: "load", vendorUrl: url("vendor/cactus/") });
+  }
+  function stopWorker() {
+    worker?.terminate();
+    worker = undefined;
+    for (const p of pending.values())
+      p.reject(new Error("the model was switched off"));
+    pending.clear();
+  }
+  function askNeedle(question) {
+    return new Promise((resolve, reject) => {
+      const id = nextId++;
+      pending.set(id, { resolve, reject });
+      worker.postMessage({ type: "ask", id, question });
+    });
+  }
+  var run = (calls) => calls.map((call) => ({ call, result: callTool(kg, call) }));
+  async function ask(question) {
+    const q = question.trim();
+    if (!q)
+      return;
+    setBusy(true);
+    try {
+      let calls;
+      source = { via: "rules" };
+      if (needle === "ready") {
+        try {
+          const { response, ms } = await askNeedle(q);
+          source = { via: "needle", response, ms };
+          const tried = run(response.function_calls);
+          if (tried.length && tried.every((a) => a.result.ok))
+            calls = response.function_calls;
+          else
+            source.fellBack = tried.length ? "its call matched nothing in the graph" : "it declined to call a tool";
+        } catch (err) {
+          source = { via: "rules" };
+          console.warn("Needle failed, using lookup rules:", err);
+        }
+      }
+      answers = run(calls ?? routeByRules(kg, q));
+      if (!answers.length) {
+        answers = [];
+        renderAnswers(`Nothing to look up in “${q}”. Try a character's name, two names, or a topic such as “blackmail”.`);
+        highlight([]);
+        return;
+      }
+      renderAnswers();
+      highlight(answers.map((a) => a.result));
+    } finally {
+      setBusy(false);
+    }
+  }
+  function rerun(index, call) {
+    answers[index] = { call, result: callTool(kg, call) };
+    renderAnswers();
+    highlight(answers.map((a) => a.result));
+  }
+  var root;
+  var input;
+  var askBtn;
+  var needleBox;
+  var answersBox;
+  function setBusy(busy) {
+    askBtn.disabled = busy;
+    askBtn.textContent = busy ? "…" : "Ask";
+  }
+  function renderNeedle() {
+    const checked = needle !== "off";
+    needleBox.replaceChildren(h("label", { class: "kg-toggle" }, h("input", {
+      type: "checkbox",
+      checked,
+      onchange: (e) => {
+        if (e.target.checked) {
+          localStorage.setItem("kg-needle", "1");
+          startNeedle();
+        } else {
+          localStorage.removeItem("kg-needle");
+          stopWorker();
+          needle = "off";
+          needleStatus = "";
+          renderNeedle();
+        }
+      }
+    }), h("span", {}, "Understand questions with an on-device AI model")), h("div", { class: `kg-needle-status kg-${needle}` }, needle === "off" ? "Off: questions are matched by name and keyword. Switching on downloads Needle 3 (37 MB, once) and runs it in this browser; nothing you type leaves your machine." : needleStatus));
+  }
+  function evidenceNode(r) {
+    const quoted = r.evidence.filter((e) => !e.auto);
+    if (quoted.length) {
+      const more = r.evidenceTotal - quoted.length;
+      return h("div", { class: "kg-evidence" }, ...quoted.map((e) => h("div", { class: "kg-quote" }, h("span", { class: "kg-cite" }, [e.episode, e.source, e.section].filter(Boolean).join(" · ")), e.quote ? h("q", {}, e.quote) : null, e.claim ? h("span", { class: "kg-claim" }, ` ${e.claim}`) : null)), r.status !== "verified" || more > 0 ? h("div", { class: "kg-status" }, [r.status !== "verified" ? `Status: ${r.status}` : "", more > 0 ? `${more} more on record` : ""].filter(Boolean).join(" · ")) : null);
+    }
+    const auto = r.evidence.filter((e) => e.auto);
+    return h("details", { class: "kg-evidence kg-unverified" }, h("summary", {}, auto.length ? `Unverified · ${r.evidenceTotal} name-matched episodes` : "Unverified · no evidence on record"), auto.length ? h("div", {}, `No quoted evidence yet. Episodes in which both names occur: ${auto.map((e) => e.episode).join(", ")}${r.evidenceTotal > auto.length ? ", …" : ""}`) : null);
+  }
+  function relationshipRow(r) {
+    const mine = { nodes: new Set([r.source.id, r.target.id]), edges: new Set([r.id]) };
+    return h("li", {
+      class: "kg-row",
+      tabIndex: 0,
+      onmouseenter: () => (focus = mine, paint()),
+      onmouseleave: () => (focus = undefined, paint()),
+      onclick: (e) => {
+        if (e.target.closest("details"))
+          return;
+        cancelFit();
+        zoomTo(mine.nodes);
+      }
+    }, h("div", { class: "kg-row-head" }, h("span", { class: "kg-names" }, `${r.source.name} ↔ ${r.target.name}`), h("span", { class: `kg-badge kg-type-${r.type}` }, r.kind ?? r.type), h("span", { class: "kg-seasons" }, seasonRange(r.seasons))), r.description ? h("div", { class: "kg-desc" }, r.description) : null, evidenceNode(r));
+  }
+  function characterChip(c) {
+    const mine = { nodes: new Set([c.id]), edges: new Set };
+    return h("button", {
+      class: "kg-chip",
+      title: `${c.group} · ${seasonRange(c.seasons)}`,
+      onmouseenter: () => (focus = mine, paint()),
+      onmouseleave: () => (focus = undefined, paint()),
+      onclick: () => {
+        input.value = c.name;
+        ask(c.name);
+      }
+    }, c.name);
+  }
+  function callForm(index, a) {
+    const tool = TOOLS.find((t) => t.name === a.call.name) ?? TOOLS[0];
+    const read = (form, toolName) => {
+      const def = TOOLS.find((t) => t.name === toolName);
+      const args = {};
+      for (const [name, p] of Object.entries(def.parameters.properties)) {
+        const v = form.elements.namedItem(name)?.value.trim();
+        if (v)
+          args[name] = p.type === "integer" ? Number(v) : v;
+      }
+      return { name: toolName, arguments: args };
+    };
+    const form = h("form", {
+      class: "kg-call",
+      onsubmit: (e) => {
+        e.preventDefault();
+        rerun(index, read(form, tool.name));
+      }
+    });
+    form.append(h("select", {
+      name: "__tool",
+      title: "Which lookup to run",
+      onchange: (e) => {
+        const next = TOOLS.find((t) => t.name === e.target.value);
+        const old = read(form, tool.name).arguments;
+        const names = [old.character, old.first, old.second].filter(Boolean);
+        const args = {};
+        for (const name of Object.keys(next.parameters.properties)) {
+          if (name === "character" || name === "first")
+            args[name] = names[0];
+          else if (name === "second")
+            args[name] = names[1];
+          else if (old[name] !== undefined)
+            args[name] = old[name];
+        }
+        rerun(index, { name: next.name, arguments: args });
+      }
+    }, ...TOOLS.map((t) => h("option", { value: t.name, selected: t.name === tool.name }, t.name.replace(/_/g, " ")))));
+    for (const [name, p] of Object.entries(tool.parameters.properties)) {
+      const understood = a.result.understood[name];
+      const given = a.call.arguments[name];
+      form.append(h("label", {}, h("span", {}, name), h("input", {
+        name,
+        value: String(understood ?? given ?? ""),
+        placeholder: tool.parameters.required?.includes(name) ? "required" : "any",
+        type: p.type === "integer" ? "number" : "text",
+        min: p.minimum,
+        max: p.maximum,
+        size: p.type === "integer" ? 3 : 14,
+        title: given !== undefined && understood !== undefined && String(given) !== String(understood) ? `You said “${given}”` : p.description
+      })));
+    }
+    form.append(h("button", { type: "submit", class: "kg-go", title: "Run this lookup" }, "↻"));
+    return form;
+  }
+  function sourceLine() {
+    if (source.via === "rules")
+      return h("div", { class: "kg-source" }, "Matched by name and keyword.");
+    const r = source.response;
+    const conf = typeof r.confidence === "number" ? ` · confidence ${r.confidence.toFixed(2)}` : "";
+    return h("div", { class: "kg-source" }, source.fellBack ? `The model was unsure (${source.fellBack}), so this was matched by name and keyword.` : `Read by Needle 3 in ${(source.ms / 1000).toFixed(1)} s${conf}.`, r.reasoning && !source.fellBack ? h("span", { class: "kg-reasoning", title: "The model's own account of where each argument came from" }, ` ${r.reasoning}`) : null);
+  }
+  function renderAnswers(message) {
+    if (message)
+      return answersBox.replaceChildren(h("div", { class: "kg-empty" }, message));
+    if (!answers.length)
+      return answersBox.replaceChildren();
+    answersBox.replaceChildren(h("div", { class: "kg-answers-head" }, sourceLine(), h("button", { class: "kg-clear", onclick: clearAll, title: "Clear the result and restore the filters" }, "Clear ✕")), ...answers.map((a, i) => {
+      const res = a.result;
+      const list = res.tool === "list_characters" || !res.relationships.length;
+      return h("section", { class: "kg-answer" }, h("div", { class: "kg-understood" }, h("span", { class: "kg-label" }, "Understood as"), callForm(i, a)), h("div", { class: `kg-summary${res.ok ? "" : " kg-miss"}` }, res.summary), list && res.characters.length ? h("div", { class: "kg-chips" }, ...res.characters.map(characterChip)) : null, res.relationships.length ? h("ul", { class: "kg-rows" }, ...res.relationships.map(relationshipRow)) : null, ...res.notes.map((n) => h("div", { class: "kg-note" }, n)));
+    }));
+    answersBox.scrollTop = 0;
+  }
+  function mount() {
+    document.head.append(h("link", { rel: "stylesheet", href: url("ask.css") }));
+    const container = document.querySelector("#graph-container") ?? document.body;
+    input = h("input", { type: "search", class: "kg-input", placeholder: "Ask about a character, two characters, or an event…", "aria-label": "Ask about the graph", autocomplete: "off" });
+    askBtn = h("button", { type: "submit", class: "kg-ask-btn" }, "Ask");
+    needleBox = h("div", { class: "kg-needle" });
+    answersBox = h("div", { class: "kg-answers" });
+    const body = h("div", { class: "kg-body" }, h("div", { class: "kg-examples" }, ...EXAMPLES.map((q) => h("button", { type: "button", onclick: () => (input.value = q, void ask(q)) }, q))), needleBox, answersBox);
+    root = h("div", { id: "kg-ask" }, h("form", { class: "kg-bar", onsubmit: (e) => (e.preventDefault(), void ask(input.value)) }, input, askBtn, h("button", {
+      type: "button",
+      class: "kg-collapse",
+      title: "Hide or show the panel",
+      onclick: (e) => {
+        const collapsed = root.classList.toggle("kg-collapsed");
+        e.target.textContent = collapsed ? "▾" : "▴";
+      }
+    }, "▴")), body);
+    container.append(root);
+    renderNeedle();
+    const svg = svgEl();
+    if (svg) {
+      let queued = false;
+      new MutationObserver(() => {
+        if (queued)
+          return;
+        queued = true;
+        requestAnimationFrame(() => (queued = false, paint()));
+      }).observe(svg, { childList: true, subtree: true });
+      svg.addEventListener("wheel", cancelFit, { passive: true });
+      svg.addEventListener("pointerdown", cancelFit);
+    }
+    if (localStorage.getItem("kg-needle"))
+      startNeedle();
+  }
+  async function main() {
+    const res = await fetch(url("../data/graph.json"));
+    if (!res.ok)
+      throw new Error(`HTTP ${res.status} loading data/graph.json`);
+    kg = buildGraph(await res.json());
+    mount();
+  }
+  main().catch((err) => console.error("Ask panel could not start:", err));
+})();
