@@ -316,10 +316,16 @@
   color: #e8c98a;
 }
 
+/* A caveat about the result below it: a filter that was not understood, another
+   character the name could mean. Sits above the summary so it is read first. */
 .kg-note {
-  margin-top: 0.35rem;
-  font-size: 0.72rem;
-  color: #a08a9c;
+  margin-top: 0.45rem;
+  padding: 0.3rem 0.5rem;
+  border-left: 2px solid #e8c98a;
+  border-radius: 0 6px 6px 0;
+  background: rgba(232, 201, 138, 0.08);
+  font-size: 0.74rem;
+  color: #e8c98a;
 }
 
 /* ---- highlighting on the graph ---- */

@@ -487,10 +487,12 @@ function renderAnswers(message?: string) {
       const list = res.tool === "list_characters" || !res.relationships.length;
       return h("section", { class: "kg-answer" },
         h("div", { class: "kg-understood" }, h("span", { class: "kg-label" }, "Understood as"), callForm(i, a)),
+        // Caveats come before the count they qualify: "49 characters" reads as an answer
+        // to the question unless the reader has already seen that a filter was dropped.
+        ...res.notes.map((n) => h("div", { class: "kg-note" }, n)),
         h("div", { class: `kg-summary${res.ok ? "" : " kg-miss"}` }, res.summary),
         list && res.characters.length ? h("div", { class: "kg-chips" }, ...res.characters.map(characterChip)) : null,
         res.relationships.length ? h("ul", { class: "kg-rows" }, ...res.relationships.map(relationshipRow)) : null,
-        ...res.notes.map((n) => h("div", { class: "kg-note" }, n)),
       );
     }),
   );
