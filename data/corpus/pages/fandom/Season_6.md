@@ -155,6 +155,3 @@ Bree decides to hand over her company to Sam in order to protect her family's bi
 ## See Also
 
 - Desperate Housewives: The Complete Sixth Season
-
-fr:Saison 6
-ro:Sezonul 6

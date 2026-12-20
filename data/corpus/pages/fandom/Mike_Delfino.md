@@ -373,6 +373,3 @@ When Susan is at the hospital, for Julie's delivery, she says to her daughter sh
 ## Gallery
 
 Gallery of photographic stills released to promote the character.
-
-de:Mike Delfino
-es:Mike Delfino

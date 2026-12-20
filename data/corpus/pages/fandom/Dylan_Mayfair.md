@@ -26,7 +26,7 @@ Count: 15
 Seasons: S1 • S2 • S3 • S4 • S5 • S6 • S7 • S8
 Height: 5ft 5in (165 cm)
 
-{{quote|I'm sorry mom... You can't stop me this time. I am officially no longer afraid of you.}}
+I'm sorry mom... You can't stop me this time. I am officially no longer afraid of you.
 
 Dylan Mayfair (born September 8, 1991) is a supporting character on Desperate Housewives'', and the adoptive daughter of Katherine Mayfair and her second husband, Adam. Dylan moved with her family to Wisteria Lane with no recollection of having allegedly lived there before, and thus sought out to uncover her past and the reasons behind her forgetfulness.
 
@@ -85,8 +85,3 @@ Susan calls Dylan so that she can admit her mother to a mental institution, Dyla
 ## Trivia
 
 - Originally, the way Wayne realized that the two "Dylan's" were different was because one was right handed, and the other was left handed. However, the writers had trouble with this and ultimately decided to make it be a scar instead.
-
-de:Dylan Mayfair
-es:Dylan Mayfair
-fr:Dylan Mayfair
-ro:Dylan Mayfair

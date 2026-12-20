@@ -109,5 +109,3 @@ Afterwards, Tom moves out, and Lynette is left at their house with the kids, inc
 ## Gallery
 
 Gallery of photographic stills released to promote the character.
-
-de:Parker Scavo

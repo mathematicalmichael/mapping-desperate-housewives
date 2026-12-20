@@ -63,5 +63,3 @@ When the character finally made her debut appearance in the seventh season premi
 When her character finally revealed her secret about having slept with Tom Scavo 20 years ago, critics praised the drama that surrounded her secret.
 
 ## References
-
-it:Personaggi di Desperate Housewives#Renee Perry

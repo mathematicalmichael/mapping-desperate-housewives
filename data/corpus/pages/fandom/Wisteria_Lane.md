@@ -118,5 +118,3 @@ The Colonial Street backlot has a long history in film and television spanning o
 At first, the houses were just facades, with interiors built on a sound stage, but once Housewives was picked up, something unique was done for the show, interiors were created, including Susan's kitchen and Mary Alice's living room, and Gabrielle could go in the front door and into the main floor of her house. This created a unique filming style which allowed viewers to watch a scene inside a house and look out through the windows into the street - creating a real sense of community.
 
 To help audiences identify the different characters quickly, the team devised a color palette system based on the characters personality and traits. They looked for colors that were intriguing, and then matched them up, these color palettes are carried out in each character's house exterior and interior. For example Gabrielle Solis was set with warm orange-yellow tones to hint at her spicy Latino nature. Whereas Susan Mayer's character has more feminine sensibilities, demonstrated by the use of pastel colors.
-
-es:Wisteria Lane

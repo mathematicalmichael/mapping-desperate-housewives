@@ -73,5 +73,3 @@ When Susan Delfino decides to leave Wisteria Lane with her children, MJ Delfino 
 - Juanita is a gambling addict.
 - Juanita is hinted to have murdered her husband in "Come in, Stranger".
 - While hospitalized in Sacred Heart Hospital, she was comatosed and contained in room 312.
-
-es:Juanita "Mamá" Solis

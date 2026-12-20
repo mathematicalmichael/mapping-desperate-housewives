@@ -146,7 +146,3 @@ After the doll is fixed, Gaby puts Princess Valerie in a box on the top shelf of
 ## Gallery
 
 Gallery of photographic stills released to promote the character.
-
-de:Grace Sanchez
-fr:Grace Sanchez
-ro:Grace Sanchez

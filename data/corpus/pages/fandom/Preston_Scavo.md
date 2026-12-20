@@ -98,6 +98,3 @@ The twins' first appearance in season 8 comes in the episode "Putting It Togethe
 ## Gallery
 
 Gallery of photographic stills released to promote the character.
-
-de:Preston Scavo
-fr:Preston Scavo

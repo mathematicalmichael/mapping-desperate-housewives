@@ -152,7 +152,3 @@ When Susan Delfino decides to leave Wisteria Lane with her children, MJ Delfino 
 - Karl is Jewish.
 - Karl is portrayed by a different, and unnamed character in the Pilot episode, when Susan Delfino is first introduced to us by Mary Alice.
 - Karl has been romantically involved with three of the main housewives - Susan Delfino (pre-series and season two), Edie Britt (pre-series and season two), and Bree Van de Kamp (season six)
-
-de:Karl Mayer
-
-fr:Karl Mayer

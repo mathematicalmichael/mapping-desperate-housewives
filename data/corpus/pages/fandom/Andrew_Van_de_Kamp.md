@@ -187,7 +187,7 @@ When Orson suddenly decides to be happy, Andrew is suspicious that he is up to s
 
 ### Season 6
 
-{{Quote|Perhaps my agenda should be to find out as much as I can...}}
+Perhaps my agenda should be to find out as much as I can...
 Andrew visits Julie's bedside after she was strangled and comatose. Susan mentions how amazing it is that the two managed to stay friends for so long. She realises that he knows who she was seeing and that he knew she thought she was pregnant, he does not know who it is, only that he is married. ("The God-Why-Don't-You-Love-Me Blues")
 
 After Juanita doesn't know she is Mexican, Gabrielle and Carlos wonder how this can be, they then look around the neighborhood and see it is full of white people, one example of this is when Bree and Andrew wave at them from Bree's lawn as they are gardening. ("You Gotta Get a Gimmick")
@@ -239,5 +239,3 @@ For a full list of Andrew's relationships, visit Bree's family.
 ## Gallery
 
 Gallery of photographic stills released to promote the character.
-
-de:Andrew Van de Kamp

@@ -12,7 +12,8 @@ Profession: PTA Member
 Place: USA
 Family: Unnamed Child(ren)
 
-{{Quote|The financial wizard to keep the books...|Mary Alice Young}}
+The financial wizard to keep the books... — Mary Alice Young
+
 Melissa is one of the Parent-Teacher Association members at Oakridge Elementary School'' who becomes Gabrielle Solis' ally in her quest to take down former president Dana.
 
 ## Biography

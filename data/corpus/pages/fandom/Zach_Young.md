@@ -138,5 +138,3 @@ Gallery of photographic stills released to promote the character.
 ## Trivia
 
 - Zach originally had the last name Scott, along with his parents during the early draft of the pilot.
-
-es:Zach Young

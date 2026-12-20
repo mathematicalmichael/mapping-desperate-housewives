@@ -113,5 +113,3 @@ When Susan Delfino decides to leave Wisteria Lane with her children, MJ Delfino 
 - Martha wears a "Viva Las Vegas" shirt, which was originally a prop in the box of clothes she collects after Edie's house burns down.
 - Martha used dentures, and according to Felicia, had dental problems from a young age.
 - Martha has a mole on her arm, which is stated on her "Missing" poster in the episode "Every Day a Little Death".
-
-de:Martha Huber

@@ -166,7 +166,3 @@ Flashbacks take us back to key moments in time for Bree, Lynette, Susan and Gabr
 ## See Also
 
 - Desperate Housewives: The Complete Second Season
-
-fr:Saison 2
-pl:Sezon drugi
-ro:Sezonul 2

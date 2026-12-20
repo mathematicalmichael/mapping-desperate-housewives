@@ -13,7 +13,7 @@ Actor: Dana Glover
 Seasons: S1 - S2 - S3 - S4 - S5 - S6 - S7 - S8
 House: 4356 Wisteria Lane
 
-{{Quote|Emma Graham was an ordinary woman, and like most ordinary women, she had an extraordinary dream. She wanted her husband to know she was more than just a wife. She wanted her daughter to know she was more than just a mother. She wanted her neighbors to know she was more than just the woman who lived next door. So Emma made a decision... to turn her dream into reality.|Mary Alice Young}}
+Emma Graham was an ordinary woman, and like most ordinary women, she had an extraordinary dream. She wanted her husband to know she was more than just a wife. She wanted her daughter to know she was more than just a mother. She wanted her neighbors to know she was more than just the woman who lived next door. So Emma made a decision... to turn her dream into reality. — Mary Alice Young
 
 Emma Graham was a housewife who lived at 4356 Wisteria Lane. She had a dream to become a cabaret singer, so one day decided to set up a gig at a club in Fairview. However, the night didn't go precisely as planned. It is presumed that Emma has moved off Wisteria Lane since in later episodes Paul Young buys her previous home, 4356 Wisteria Lane.
 

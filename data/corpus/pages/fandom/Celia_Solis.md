@@ -71,5 +71,3 @@ Little is seen of Celia in Season 8 other than she has become a much better beha
 ## Gallery
 
 Gallery of photographic stills released to promote the character.
-
-es:Celia Solis

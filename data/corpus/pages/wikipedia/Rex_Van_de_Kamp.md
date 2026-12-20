@@ -60,5 +60,3 @@ Rex returns in "Women and Death" during one of Bree's flashbacks back to how she
 While reviewing the first-season finale, Frazier Moore of USA Today theorized that Rex's death was a ruse, writing: "Reminder: The audience saw no death scene and no body. When has Desperate Housewives exercised restraint without an ulterior motive?" This theory was proved itself wrong in the second-season premiere. Ann Hodgman of Entertainment Weekly was negative in her review. She wrote that Rex's death did not come as a surprise, noting: "Just as a TV or movie cop is inevitably shot after he announces that he's about to retire, we know it's over for Rex the minute Bree rests her head on his feeble chest and promises him he'll make it."
 
 ## References
-
-pl:Znajomi Bree Van De Kamp#Rex Van De Kamp

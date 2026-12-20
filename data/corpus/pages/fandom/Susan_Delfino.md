@@ -394,7 +394,3 @@ Although "unconfirmed", reports surfaced that an incident occurred on set during
 Gallery of photographic stills released to promote the character.
 
 ## References
-
-de:Susan Delfino
-es:Susan Mayer
-fr:Susan Delfino

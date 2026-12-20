@@ -23,7 +23,7 @@ Looking down on her friends and family isn't a way of life for Mary Alice Young.
 
 __NOTOC__
 __NOEDITSECTION__
-de:Desperate Housewives Wiki
+
 es:
 fr:
 pl:

@@ -43,5 +43,3 @@ Alex later helps Bree try to overcome Andrew's alcohol addiction. But it all bec
 ## Trivia
 
 - Alex's speciality is Plastic Surgery.
-
-de:Alex Cominis

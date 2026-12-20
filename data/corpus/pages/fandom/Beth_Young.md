@@ -98,5 +98,3 @@ Due to her tough childhood at the hands of her strict mother, Beth is shy and un
 ## Gallery
 
 Gallery of photographic stills released to promote the character.
-
-de:Beth Young

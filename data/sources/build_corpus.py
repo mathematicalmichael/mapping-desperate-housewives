@@ -38,6 +38,19 @@ SKIPPED_SECTIONS = {
 }
 # Level-2 sections whose level-3 children become sections of their own.
 SPLIT_SECTIONS = {"plot"}
+# Parts of the plot are sections of their own wherever a page nests them (one
+# page files its last three acts under "Act III").
+ACT_HEADING = re.compile(r"(?i)^(teaser|act [ivx]+|epilogue)$")
+# Markup the wikis left unbalanced (a quote template that is never closed, half
+# a link) reaches us as plain text. The markup goes, the words stay.
+RESIDUE = (
+    (re.compile(r"(?i)\{\{\s*quote(?: 2)?\s*(?:\|\s*(?:text\s*=)?)?"), ""),
+    (re.compile(r"\|\s*(?:prev|next)\s*=[^|}\n]*\n?"), ""),
+    (re.compile(r"\|\s*([^|{}\[\]\n]{1,40}?)\s*\}\}"), " — \\1\n"),  # "...|Mary Alice Young}}"
+    (re.compile(r"\|?\]?\}\}|\{\{|\[\[|\]\]|\{C\}?"), ""),
+    # Links to the same page on the wiki's other-language editions.
+    (re.compile(r"(?m)^(?:cs|de|es|fi|fr|he|hu|it|ja|nl|pl|pt|ro|ru|sv|tr|zh):\S.*$"), ""),
+)
 # Pages about real people (actors, crew) are not part of the story.
 PEOPLE_INFOBOXES = {"infobox cast", "infobox actor", "infobox crew", "infobox person"}
 
@@ -247,8 +260,11 @@ def iso_date(parts):
 
 
 def tidy(text):
-    """Normalise whitespace: no trailing spaces, at most one blank line."""
+    """Drop leftover markup and normalise whitespace: no trailing spaces, at
+    most one blank line."""
     text = text.replace("\xa0", " ").replace("\u200b", "")
+    for pattern, replacement in RESIDUE:
+        text = pattern.sub(replacement, text)
     lines = [re.sub(r"[ \t]+", " ", line).strip() for line in text.split("\n")]
     text = "\n".join(lines)
     text = re.sub(r"\n- *\n", "\n", text)  # empty bullets
@@ -285,7 +301,7 @@ def story_sections(text):
                 out.append([title, body])
         elif skipping:
             continue
-        elif splitting and level == 3:
+        elif (splitting and level == 3) or ACT_HEADING.match(title):
             out.append([title, body])
         else:
             out[-1][1] += f"\n\n#### {title}\n\n{body}"

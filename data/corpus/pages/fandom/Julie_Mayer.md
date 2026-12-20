@@ -219,5 +219,3 @@ Susan tries to help Julie flirt with a young doctor and Julie is embarrassed by 
 ## Gallery
 
 Gallery of photographic stills released to promote the episode.
-
-es:Julie Mayer

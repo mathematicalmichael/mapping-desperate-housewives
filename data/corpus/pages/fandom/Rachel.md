@@ -12,7 +12,7 @@ Profession: PTA Member
 Place: USA
 Family: Unnamed Child(ren)
 
-{{Quote|The busybody to share the gossip.|Mary Alice Young}}
+The busybody to share the gossip. — Mary Alice Young
 
 Rachel is one of the Parent-Teacher Association members at Oakridge Elementary School'' who becomes Gabrielle Solis' ally in her quest to take down former president Dana.
 

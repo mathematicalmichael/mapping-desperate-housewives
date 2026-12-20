@@ -31,5 +31,3 @@ As a result, Carlos was forced out of the house and Gaby was forced to watch ove
 ## Trivia
 
 - Xiao-Mei's name in Chinese is 小美, meaning small beauty.
-
-es:Xiao-Mei

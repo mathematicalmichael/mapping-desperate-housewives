@@ -164,8 +164,3 @@ Juanita appears at the end of the series finale at Renee and Ben Faulkner's wedd
 ## Gallery
 
 Gallery of photographic stills released to promote the character.
-
-de:Juanita Solis
-es:Juanita Solis
-fr:Juanita Solis
-ro:Juanita Solis

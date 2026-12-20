@@ -81,7 +81,7 @@ Edie stops by to introduce herself to Wisteria Lane's newest residents: Betty Ap
 
 ### Season 2
 
-{{Quote|I feel awful. I should have told you that I was doing your ex. Well, it would've been the classy thing to do.}}
+I feel awful. I should have told you that I was doing your ex. Well, it would've been the classy thing to do.
 
 Construction on Edie's house continues all the while Bree begins making preparations for Rex's funeral. When she is unable to come up with a church pianist, Edie recommends new neighbor, Betty Applewhite, who Bree is later able to convince play for the funeral. Susan stops by the Edie's construction site later on to speak to Mike, but Edie confronts her about her recent encounter with Zach Young, having just found out. Though she pretends to feel bad for Susan, wanting to know how she's doing, she is obviously more into the scandalous details, questioning if Susan had been pistol-whipped or slapped around. She argues that when someone takes someone else hostage they usually rough them up a little. Susan states that it wasn't like that, not even a little kicking, and so Edie steps aside to let Susan talk to Mike. Mike winds up confessing to Susan that years ago Mary Alice and Paul kidnapped a baby from a woman named Deirdre, who Mary Alice wound up killing. Edie then returns, having answered Mike's phone, revealing that it's the police. Mike learns that Zach's dead and is needed to identify the body; however, it turns out to not be him. Edie later attends Rex's funeral where Bree switches Rex's prep-school tie with Tom Scavo's, and then storms out. "Next"
 
@@ -272,5 +272,3 @@ When separating from her husband of ten years, Doug Perry, Renee stays with her 
 ## Gallery
 
 Gallery of photographic stills released to promote the character.
-
-es:Edie Britt

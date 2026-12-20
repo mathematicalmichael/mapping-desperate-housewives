@@ -125,7 +125,3 @@ Both the character Bob Hunter, and his husband Lee, have received positive revie
 ## Gallery
 
 Gallery of photographic stills released to promote the character.
-
-de:Bob Hunter
-
-fr:Bob Hunter

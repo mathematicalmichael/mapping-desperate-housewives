@@ -39,5 +39,3 @@ Gallery of photographic stills released to promote the character.
 ## Trivia
 
 - Laurie Metcalf, who portrayed Carolyn, also starred as a crazed killer in Scream 2.
-
-de:Carolyn Bigsby

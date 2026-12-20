@@ -59,5 +59,3 @@ Edie incidentally finds out about Austin's affiliation with Benjamin, at the tim
 ## Gallery
 
 Gallery of photographic stills released to promote the character.
-
-de:Austin McCann

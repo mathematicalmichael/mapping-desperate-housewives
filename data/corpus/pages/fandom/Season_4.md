@@ -126,7 +126,3 @@ Several residents of Wisteria Lane are faced with deadly threats when Katherine'
 ## See Also
 
 - Desperate Housewives: The Complete Fourth Season
-
-fr:Saison 4
-pl:Sezon czwarty
-ro:Sezonul 4

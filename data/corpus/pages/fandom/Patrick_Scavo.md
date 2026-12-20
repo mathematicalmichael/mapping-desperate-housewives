@@ -13,7 +13,7 @@ Death: Stillborn
 DeathEp: "If..."
 Actor: Zayne Emory (teenager), Anthony Traina (adult) and uncredited baby actor(s) (hypothetical flashforwards)
 
-{{quote|We were going to name him Patrick... and he would've been amazing.|Lynette Scavo}}
+We were going to name him Patrick... and he would've been amazing. — Lynette Scavo
 
 Patrick Scavo is the unborn son of Tom and Lynette Scavo. Patrick was supposed to be born alongside his twin sister Paige, but after his mom dove in front of a crashing plane to save the life of Celia Solis, she sustained injuries that ultimately lead to her son's demise during surgery. His only physical appearance came in the form of hypothetical flash forwards comprised within Lynette's anesthesia-induced dream, in which she considered the possibility of her son growing up with cerebral palsy.
 

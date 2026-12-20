@@ -76,5 +76,3 @@ Both Drea de Matteo's performance as Angie and the character itself received war
 ## Gallery
 
 Gallery of photographic stills released to promote the character.
-
-de:Angie Bolen

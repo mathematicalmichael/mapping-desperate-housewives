@@ -144,7 +144,3 @@ A double wedding for two desperate housewives, Bree and Orson Hodge return to Wi
 ## See Also
 
 - Desperate Housewives: The Complete Third Season
-
-fr:Saison 3
-pl:Sezon trzeci
-ro:Sezonul 3
