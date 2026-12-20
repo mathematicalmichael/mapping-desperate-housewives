@@ -1506,7 +1506,7 @@
       misread
     });
   }
-  function shortestPaths(kg, a, b, limit = 3) {
+  function shortestPaths(kg, a, b, seasons = undefined, limit = 3) {
     const dist = new Map([[a, 0]]);
     const parents = new Map;
     let frontier = [a];
@@ -1514,6 +1514,8 @@
       const next = [];
       for (const id of frontier) {
         for (const r of kg.edgesOf.get(id) ?? []) {
+          if (!during(seasons, r.seasons))
+            continue;
           const to = r.source === id ? r.target : r.source;
           const d = dist.get(to);
           if (d === undefined) {
@@ -1558,42 +1560,73 @@
     const a = ma.character;
     let b = mb.character;
     const notes = [];
+    const misread = [];
+    const asked = args.season ?? args.seasons;
     if (a === b && mb.alternatives[0])
       b = mb.alternatives[0];
     if (a === b)
-      return relationshipsOf(kg, { character: a.id });
+      return relationshipsOf(kg, { character: a.id, season: asked });
     if (ma.alternatives.length)
       notes.push(also(ma.alternatives));
     const otherB = mb.alternatives.filter((c) => c !== b);
     if (otherB.length)
       notes.push(also(otherB));
-    const understood = { first: a.name, second: b.name };
-    const direct = (kg.edgesOf.get(a.id) ?? []).filter((r) => r.source === b.id || r.target === b.id);
+    const season = seasonArg(asked, notes, misread);
+    const where = inSeasons(season);
+    const understood = { first: a.name, second: b.name, ...season ? { season: saidSeasons(season) } : {} };
+    const both = [charHit(a), charHit(b)];
+    const ever = (kg.edgesOf.get(a.id) ?? []).filter((r) => r.source === b.id || r.target === b.id);
+    const direct = ever.filter((r) => during(season, r.seasons));
+    const outside = ever.filter((r) => !direct.includes(r));
+    const elsewhere = `${plural(outside.length, "relationship")} between them ${outside.length === 1 ? "is" : "are"} recorded${inSeasons([...new Set(outside.flatMap((r) => r.seasons))].sort((x, y) => x - y))}`;
     const kin = inferBetween(kg, a, b);
     const byInference = kin ? `It follows from other relationships that ${b.name} is ${a.name}'s ${kin.label}.` : "";
+    if (kin && season)
+      notes.push("The family tie that follows from other relationships is not limited to the season asked for.");
     if (direct.length) {
       const sorted = [...direct].sort((x, y) => (x.seasons[0] ?? 9) - (y.seasons[0] ?? 9) || typeOrder(x.type) - typeOrder(y.type));
+      if (outside.length)
+        notes.push(`Not shown: ${elsewhere}.`);
       return result(tool, {
-        summary: `${a.name} and ${b.name} are directly connected by ${plural(sorted.length, "relationship")}.${byInference && ` ${byInference}`}`,
+        summary: `${a.name} and ${b.name} are directly connected by ${plural(sorted.length, "relationship")}${where}.${byInference && ` ${byInference}`}`,
         understood,
-        characters: [charHit(a), charHit(b)],
-        relationships: sorted.map((r) => relHit(kg, r)),
+        characters: both,
+        relationships: sorted.map((r) => relHit(kg, r, season)),
         ...inferredHits(kg, kin ? [kin] : [], sorted),
-        notes
+        notes,
+        misread
+      });
+    }
+    if (outside.length) {
+      return result(tool, {
+        summary: `${a.name} and ${b.name} have no relationship recorded${where}. ${elsewhere[0].toUpperCase()}${elsewhere.slice(1)}.${byInference && ` ${byInference}`}`,
+        understood,
+        characters: both,
+        ...inferredHits(kg, kin ? [kin] : [], []),
+        notes: [...notes, "Ask without the season to see them."],
+        misread
       });
     }
     if (kin) {
       return result(tool, {
         summary: `${a.name} and ${b.name} have no relationship recorded between them. ${byInference}`,
         understood,
-        characters: [charHit(a), charHit(b)],
+        characters: both,
         ...inferredHits(kg, [kin], []),
-        notes
+        notes,
+        misread
       });
     }
-    const paths = shortestPaths(kg, a.id, b.id);
+    const paths = shortestPaths(kg, a.id, b.id, season);
     if (!paths.length) {
-      return result(tool, { summary: `${a.name} and ${b.name} are not connected in the graph.`, understood, characters: [charHit(a), charHit(b)], notes });
+      const linked = !!season && shortestPaths(kg, a.id, b.id).length > 0;
+      return result(tool, {
+        summary: `${a.name} and ${b.name} are not connected in the graph${where}.${linked ? " They are connected through others when every season is counted." : ""}`,
+        understood,
+        characters: both,
+        notes,
+        misread
+      });
     }
     const rels = [...new Set(paths.flat())];
     const names = (p) => {
@@ -1604,12 +1637,13 @@
     };
     notes.unshift(...paths.map((p) => `Path: ${names(p)}`));
     return result(tool, {
-      summary: `${a.name} and ${b.name} have no direct relationship; the shortest link is through ${plural(paths[0].length - 1, "other character")}.`,
+      summary: `${a.name} and ${b.name} have no direct relationship${where}; the shortest link is through ${plural(paths[0].length - 1, "other character")}.`,
       understood,
-      characters: [charHit(a), charHit(b)],
-      relationships: rels.map((r) => relHit(kg, r)),
+      characters: both,
+      relationships: rels.map((r) => relHit(kg, r, season)),
       paths: paths.map((p) => p.map((r) => r.id)),
-      notes
+      notes,
+      misread
     });
   }
   function listCharacters(kg, args) {
@@ -1839,6 +1873,7 @@
       return hops;
     };
     const sets = new Map;
+    const back = new Map;
     for (const c of members) {
       let frontier = new Map([[c.id, []]]);
       for (let i = 0;i < steps.length; i++) {
@@ -1849,10 +1884,13 @@
               next.set(to, [...path, hop]);
         frontier = next;
       }
+      const own = frontier.get(c.id);
+      if (own?.length)
+        back.set(c, own);
       frontier.delete(c.id);
       sets.set(c, frontier);
     }
-    return sets;
+    return { sets, back };
   }
   var RANKED = 10;
   var byName = (a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
@@ -1911,7 +1949,7 @@
       return fail("Finding what characters have in common takes two or more of them.", "start");
     }
     const said = new Set;
-    const sets = follow(kg, members, steps, seasons, said);
+    const { sets, back } = follow(kg, members, steps, seasons, said);
     if (members.length <= 3)
       notes.push(...said);
     const chain = steps.map((s) => s.kind ? s.label : "any relationship").join(" → ");
@@ -1989,7 +2027,14 @@
     const everyone = new Set(reaching.flatMap((c) => [...sets.get(c).keys()]));
     const people = (n) => n === 1 ? "1 person" : `${n} people`;
     const one = members.length === 1 ? members[0] : undefined;
-    const summary = one ? `${one.name} → ${chain} reaches ${size(one) ? people(size(one)) : "no one"}${where}${size(one) ? `: ${listed([...sets.get(one).keys()].map((id) => kg.byId.get(id).name))}` : ""}.` : `${from} → ${chain}${where}: ${reaching.length} of ${members.length} reach someone, ${people(everyone.size)} in all.`;
+    if (members.length <= 3) {
+      for (const [c, path] of back) {
+        const route = [c.name, ...path.map((h) => kg.byId.get(h.to).name)].join(" → ");
+        notes.push(`${c.name} is reached too (${route}) and is left out: a result does not include the character it starts from.`);
+      }
+    }
+    const nobody = one && back.has(one) ? `no one else${where}: the steps lead back to ${one.name}` : `no one${where}`;
+    const summary = one ? `${one.name} → ${chain} reaches ${size(one) ? `${people(size(one))}${where}: ${listed([...sets.get(one).keys()].map((id) => kg.byId.get(id).name))}` : nobody}.` : `${from} → ${chain}${where}: ${reaching.length} of ${members.length} reach someone, ${people(everyone.size)} in all.`;
     const answer = show === "count" ? { counts: Object.fromEntries(members.map((c) => [c.id, size(c)])) } : { people: Object.fromEntries(members.map((c) => [c.id, sortedIds(sets.get(c).keys())])) };
     return result(TOOL, {
       show,
@@ -2052,7 +2097,8 @@
         type: "object",
         properties: {
           first: { type: "string", description: "the first character's name as written in the request" },
-          second: { type: "string", description: "the second character's name as written in the request" }
+          second: { type: "string", description: "the second character's name as written in the request" },
+          season: { type: "string", needle: false, description: `only what holds between the two in ${SEASONS}. Leave out for everything` }
         },
         required: ["first", "second"]
       },
@@ -2204,7 +2250,10 @@
     const kind = directed(r, c, word);
     return { name: "relationships_of", arguments: { character: c.name, ...kind ? { kind } : {}, ...r.season !== undefined ? { season: r.season } : {} } };
   };
-  var connectionBetween2 = (a, b) => ({ name: "connection_between", arguments: { first: a.name, second: b.name } });
+  var connectionBetween2 = (r, a, b) => ({
+    name: "connection_between",
+    arguments: { first: a.name, second: b.name, ...r.season !== undefined ? { season: r.season } : {} }
+  });
   function tokens(r) {
     const toks = r.raw.map((raw, i) => {
       const bare = raw.replace(/^[^\w]+|[^\w'’]+$/g, "");
@@ -2375,7 +2424,7 @@
     if (form)
       return [form];
     if (r.people.length >= 2)
-      return [connectionBetween2(r.people[0].character, r.people[1].character)];
+      return [connectionBetween2(r, r.people[0].character, r.people[1].character)];
     if (r.people.length === 1) {
       const only = r.people[0];
       const toks = r.raw.map((w) => words(w).join(" "));
@@ -2384,7 +2433,7 @@
       if (word && nameLike(kg, word)) {
         const m = resolveName(kg, word);
         if (m && m.score >= 0.55 && m.character !== only.character) {
-          return [neighbour < only.start ? connectionBetween2(m.character, only.character) : connectionBetween2(only.character, m.character)];
+          return [neighbour < only.start ? connectionBetween2(r, m.character, only.character) : connectionBetween2(r, only.character, m.character)];
         }
       }
       return [relationshipsOf2(r, only.character, r.kind)];
@@ -2468,7 +2517,7 @@
         else
           proposal = relationshipsOf2(r, subject, ownKind);
       } else if (known.length === 1 && subject !== known[0]) {
-        proposal = ownKind ? relationshipsOf2(r, subject, ownKind) : connectionBetween2(subject, known[0]);
+        proposal = ownKind ? relationshipsOf2(r, subject, ownKind) : connectionBetween2(r, subject, known[0]);
       } else if (known.length === 1) {
         proposal = rules[0]?.name === "relationships_of" ? relationshipsOf2(r, subject, kind) : rules[0];
       } else {
@@ -2480,18 +2529,18 @@
       const named = distinct([...peopleIn(kg, args.first), ...peopleIn(kg, args.second)]);
       if (known.length >= 2) {
         const both = named.filter((c) => known.includes(c));
-        proposal = both.length >= 2 ? connectionBetween2(both[0], both[1]) : rules[0];
+        proposal = both.length >= 2 ? connectionBetween2(r, both[0], both[1]) : rules[0];
       } else if (known.length === 1) {
         const other = named.find((c) => c !== known[0]);
         if (!other)
           return set("it named only one character I know");
-        proposal = named.indexOf(other) < named.indexOf(known[0]) || !named.includes(known[0]) ? connectionBetween2(other, known[0]) : connectionBetween2(known[0], other);
+        proposal = named.indexOf(other) < named.indexOf(known[0]) || !named.includes(known[0]) ? connectionBetween2(r, other, known[0]) : connectionBetween2(r, known[0], other);
       } else {
         if (rules[0]?.name.startsWith("list_"))
           return set("the question asks for a whole group or kind, not two characters");
         if (!named.length)
           return set("it named no character I know");
-        proposal = named.length >= 2 ? connectionBetween2(named[0], named[1]) : relationshipsOf2(r, named[0], kind);
+        proposal = named.length >= 2 ? connectionBetween2(r, named[0], named[1]) : relationshipsOf2(r, named[0], kind);
       }
     } else if (rules[0]?.name === call.name) {
       proposal = rules[0];

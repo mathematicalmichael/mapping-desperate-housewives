@@ -144,8 +144,10 @@ function stepsOf(v: unknown): Step[] | string {
 
 type Sets = Map<Character, Map<string, Hop[]>>;
 
-/** Each start member's result: the people the last step reaches, with a path to each. */
-function follow(kg: KnowledgeGraph, members: Character[], steps: Step[], seasons: Seasons, notes: Set<string>): Sets {
+/** Each start member's result: the people the last step reaches, with a path to each.
+ *  `back` holds the start members their own chain leads back to, with the path: they are
+ *  left out of their result, and a caller can say so. */
+function follow(kg: KnowledgeGraph, members: Character[], steps: Step[], seasons: Seasons, notes: Set<string>): { sets: Sets; back: Map<Character, Hop[]> } {
   // One step from one character is the same whoever the chain started from.
   const cache = new Map<string, [to: string, hop: Hop][]>();
   const step = (id: string, i: number): [string, Hop][] => {
@@ -166,6 +168,7 @@ function follow(kg: KnowledgeGraph, members: Character[], steps: Step[], seasons
     return hops;
   };
   const sets: Sets = new Map();
+  const back = new Map<Character, Hop[]>();
   for (const c of members) {
     let frontier = new Map<string, Hop[]>([[c.id, []]]);
     for (let i = 0; i < steps.length; i++) {
@@ -173,10 +176,12 @@ function follow(kg: KnowledgeGraph, members: Character[], steps: Step[], seasons
       for (const [id, path] of frontier) for (const [to, hop] of step(id, i)) if (!next.has(to)) next.set(to, [...path, hop]);
       frontier = next;
     }
+    const own = frontier.get(c.id);
+    if (own?.length) back.set(c, own);
     frontier.delete(c.id);
     sets.set(c, frontier);
   }
-  return sets;
+  return { sets, back };
 }
 
 // ---- the tool ----
@@ -245,7 +250,7 @@ export function followRelationships(kg: KnowledgeGraph, args: { start?: unknown;
   }
 
   const said = new Set<string>();
-  const sets = follow(kg, members, steps, seasons, said);
+  const { sets, back } = follow(kg, members, steps, seasons, said);
   if (members.length <= 3) notes.push(...said);
   const chain = steps.map((s) => (s.kind ? s.label : "any relationship")).join(" → ");
   const from = start.everyone ? "Every character" : start.group ? `Each ${start.group} character` : listed(members.map((c) => c.name), 4);
@@ -329,8 +334,18 @@ export function followRelationships(kg: KnowledgeGraph, args: { start?: unknown;
   const everyone = new Set(reaching.flatMap((c) => [...sets.get(c)!.keys()]));
   const people = (n: number) => (n === 1 ? "1 person" : `${n} people`);
   const one = members.length === 1 ? members[0]! : undefined;
+  // A chain can lead back to where it started: "who did Gaby's gardener sleep with" is
+  // Gaby. A start member is not part of their own result, so say when they were reached;
+  // "reaches no one" alone would hide the answer.
+  if (members.length <= 3) {
+    for (const [c, path] of back) {
+      const route = [c.name, ...path.map((h) => kg.byId.get(h.to)!.name)].join(" → ");
+      notes.push(`${c.name} is reached too (${route}) and is left out: a result does not include the character it starts from.`);
+    }
+  }
+  const nobody = one && back.has(one) ? `no one else${where}: the steps lead back to ${one.name}` : `no one${where}`;
   const summary = one
-    ? `${one.name} → ${chain} reaches ${size(one) ? people(size(one)) : "no one"}${where}${size(one) ? `: ${listed([...sets.get(one)!.keys()].map((id) => kg.byId.get(id)!.name))}` : ""}.`
+    ? `${one.name} → ${chain} reaches ${size(one) ? `${people(size(one))}${where}: ${listed([...sets.get(one)!.keys()].map((id) => kg.byId.get(id)!.name))}` : nobody}.`
     : `${from} → ${chain}${where}: ${reaching.length} of ${members.length} reach someone, ${people(everyone.size)} in all.`;
   const answer: FormAnswer = show === "count"
     ? { counts: Object.fromEntries(members.map((c) => [c.id, size(c)])) }

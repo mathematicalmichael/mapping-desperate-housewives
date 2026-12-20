@@ -297,7 +297,7 @@ export function relationshipsOf(kg: KnowledgeGraph, args: { character?: unknown;
 // ---- connection_between ----
 
 /** Shortest chains of relationships from a to b; at most `limit` of the shortest length. */
-function shortestPaths(kg: KnowledgeGraph, a: string, b: string, limit = 3): Relationship[][] {
+function shortestPaths(kg: KnowledgeGraph, a: string, b: string, seasons: Seasons = undefined, limit = 3): Relationship[][] {
   const dist = new Map<string, number>([[a, 0]]);
   const parents = new Map<string, Relationship[]>();
   let frontier = [a];
@@ -305,6 +305,7 @@ function shortestPaths(kg: KnowledgeGraph, a: string, b: string, limit = 3): Rel
     const next: string[] = [];
     for (const id of frontier) {
       for (const r of kg.edgesOf.get(id) ?? []) {
+        if (!during(seasons, r.seasons)) continue;
         const to = r.source === id ? r.target : r.source;
         const d = dist.get(to);
         if (d === undefined) {
@@ -335,7 +336,7 @@ function shortestPaths(kg: KnowledgeGraph, a: string, b: string, limit = 3): Rel
   return paths;
 }
 
-export function connectionBetween(kg: KnowledgeGraph, args: { first?: unknown; second?: unknown }): Result {
+export function connectionBetween(kg: KnowledgeGraph, args: { first?: unknown; second?: unknown; season?: unknown; seasons?: unknown }): Result {
   const tool = "connection_between";
   const ma = typeof args.first === "string" ? resolveName(kg, args.first) : null;
   if (!ma) return unknownName(kg, tool, args.first);
@@ -344,43 +345,76 @@ export function connectionBetween(kg: KnowledgeGraph, args: { first?: unknown; s
   const a = ma.character;
   let b = mb.character;
   const notes: string[] = [];
+  const misread: string[] = [];
+  const asked = args.season ?? args.seasons;
   // "Juanita and Juanita Solis": if both names landed on one character, try the runner-up.
   if (a === b && mb.alternatives[0]) b = mb.alternatives[0];
-  if (a === b) return relationshipsOf(kg, { character: a.id });
+  if (a === b) return relationshipsOf(kg, { character: a.id, season: asked });
   if (ma.alternatives.length) notes.push(also(ma.alternatives));
   const otherB = mb.alternatives.filter((c) => c !== b);
   if (otherB.length) notes.push(also(otherB));
-  const understood = { first: a.name, second: b.name };
+  // A season keeps the answer to what holds between the two in it: "were Susan and Mike
+  // married in season 8" is not answered by everything that ever happened between them.
+  const season = seasonArg(asked, notes, misread);
+  const where = inSeasons(season);
+  const understood: Result["understood"] = { first: a.name, second: b.name, ...(season ? { season: saidSeasons(season) } : {}) };
+  const both = [charHit(a), charHit(b)];
 
-  const direct = (kg.edgesOf.get(a.id) ?? []).filter((r) => r.source === b.id || r.target === b.id);
+  const ever = (kg.edgesOf.get(a.id) ?? []).filter((r) => r.source === b.id || r.target === b.id);
+  const direct = ever.filter((r) => during(season, r.seasons));
+  const outside = ever.filter((r) => !direct.includes(r));
+  const elsewhere = `${plural(outside.length, "relationship")} between them ${outside.length === 1 ? "is" : "are"} recorded${inSeasons([...new Set(outside.flatMap((r) => r.seasons))].sort((x, y) => x - y))}`;
   // Siblings, grandparents and in-laws are mostly not recorded: they follow from parent
   // and spouse records, and are reported as inferred.
   const kin = inferBetween(kg, a, b);
   const byInference = kin ? `It follows from other relationships that ${b.name} is ${a.name}'s ${kin.label}.` : "";
+  if (kin && season) notes.push("The family tie that follows from other relationships is not limited to the season asked for.");
   if (direct.length) {
     const sorted = [...direct].sort((x, y) => (x.seasons[0] ?? 9) - (y.seasons[0] ?? 9) || typeOrder(x.type) - typeOrder(y.type));
+    if (outside.length) notes.push(`Not shown: ${elsewhere}.`);
     return result(tool, {
-      summary: `${a.name} and ${b.name} are directly connected by ${plural(sorted.length, "relationship")}.${byInference && ` ${byInference}`}`,
+      summary: `${a.name} and ${b.name} are directly connected by ${plural(sorted.length, "relationship")}${where}.${byInference && ` ${byInference}`}`,
       understood,
-      characters: [charHit(a), charHit(b)],
-      relationships: sorted.map((r) => relHit(kg, r)),
+      characters: both,
+      relationships: sorted.map((r) => relHit(kg, r, season)),
       ...inferredHits(kg, kin ? [kin] : [], sorted),
       notes,
+      misread,
+    });
+  }
+  if (outside.length) {
+    // Related, but not in the season asked for: say when, and do not answer with a path
+    // through other people as if the two had nothing to do with each other.
+    return result(tool, {
+      summary: `${a.name} and ${b.name} have no relationship recorded${where}. ${elsewhere[0]!.toUpperCase()}${elsewhere.slice(1)}.${byInference && ` ${byInference}`}`,
+      understood,
+      characters: both,
+      ...inferredHits(kg, kin ? [kin] : [], []),
+      notes: [...notes, "Ask without the season to see them."],
+      misread,
     });
   }
   if (kin) {
     return result(tool, {
       summary: `${a.name} and ${b.name} have no relationship recorded between them. ${byInference}`,
       understood,
-      characters: [charHit(a), charHit(b)],
+      characters: both,
       ...inferredHits(kg, [kin], []),
       notes,
+      misread,
     });
   }
 
-  const paths = shortestPaths(kg, a.id, b.id);
+  const paths = shortestPaths(kg, a.id, b.id, season);
   if (!paths.length) {
-    return result(tool, { summary: `${a.name} and ${b.name} are not connected in the graph.`, understood, characters: [charHit(a), charHit(b)], notes });
+    const linked = !!season && shortestPaths(kg, a.id, b.id).length > 0;
+    return result(tool, {
+      summary: `${a.name} and ${b.name} are not connected in the graph${where}.${linked ? " They are connected through others when every season is counted." : ""}`,
+      understood,
+      characters: both,
+      notes,
+      misread,
+    });
   }
   const rels = [...new Set(paths.flat())];
   const names = (p: Relationship[]) => {
@@ -390,12 +424,13 @@ export function connectionBetween(kg: KnowledgeGraph, args: { first?: unknown; s
   };
   notes.unshift(...paths.map((p) => `Path: ${names(p)}`));
   return result(tool, {
-    summary: `${a.name} and ${b.name} have no direct relationship; the shortest link is through ${plural(paths[0]!.length - 1, "other character")}.`,
+    summary: `${a.name} and ${b.name} have no direct relationship${where}; the shortest link is through ${plural(paths[0]!.length - 1, "other character")}.`,
     understood,
-    characters: [charHit(a), charHit(b)],
-    relationships: rels.map((r) => relHit(kg, r)),
+    characters: both,
+    relationships: rels.map((r) => relHit(kg, r, season)),
     paths: paths.map((p) => p.map((r) => r.id)),
     notes,
+    misread,
   });
 }
 

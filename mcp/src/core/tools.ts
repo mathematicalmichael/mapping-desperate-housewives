@@ -71,6 +71,9 @@ export const TOOLS: ToolDef[] = [
       properties: {
         first: { type: "string", description: "the first character's name as written in the request" },
         second: { type: "string", description: "the second character's name as written in the request" },
+        // Kept from Needle: the rules read the season out of the question, and an argument
+        // Needle is offered is one it fills in.
+        season: { type: "string", needle: false, description: `only what holds between the two in ${SEASONS}. Leave out for everything` },
       },
       required: ["first", "second"],
     },

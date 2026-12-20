@@ -35,7 +35,7 @@ bun src/cli.ts --tool follow_relationships start=Bree steps=husband,enemies seas
 | Tool | Arguments | Answers |
 | --- | --- | --- |
 | `relationships_of` | `character`, `kind`?, `season`? | Who one character is connected to: "Lynette's family", "who killed Martha Huber" |
-| `connection_between` | `first`, `second` | How two characters are connected, directly or through others |
+| `connection_between` | `first`, `second`, `season`? | How two characters are connected, directly or through others; with a season, only what holds between them in it |
 | `list_characters` | `group`?, `season`? | "the kids in season 2", "villains", "everyone in season 4" |
 | `list_relationships` | `kind`?, `season`? | Every relationship of a kind, with no character named: "all the affairs", "who got married in season 3" |
 | `search_story` | `text`, `season`?, `limit`? | Events and topics: "poisoned", "plane crash", "blackmail" |
@@ -132,6 +132,12 @@ Whatever is not understood in a season phrase is said and never dropped: "season
 answers for every season and says the phrase was not read. A caller that guessed the argument
 sees it in `misread`.
 
+`connection_between` takes a season too: "were Susan and Mike married in season 8" lists what
+holds between the two in season 8 and notes how many relationships in other seasons it left
+out. If nothing holds between them in the season but something does in others, it says which
+seasons and does not fall back to a path through other people. A path through others, when
+there is no direct tie at all, uses only relationships of the season.
+
 ### Chains, counts, rankings and comparisons
 
 `follow_relationships` is one flat form:
@@ -154,7 +160,9 @@ What it means:
   Its description is not searched for the kind.
 - **A chain** takes the steps in order from each start member separately. The result for a
   start member is the distinct people the last step reaches, without the start member
-  ("Bree's husbands' wives" does not answer Bree); the sets on the way may contain them. Each
+  ("Bree's husbands' wives" does not answer Bree); the sets on the way may contain them. When
+  `list` or `count` leaves a start member out this way, a note says so and gives the path, and
+  an otherwise empty result reads "reaches no one else: the steps lead back to ...". Each
   person comes with one path, as the ids of the relationships it goes by.
 - **A group, or everyone,** means its members who appear in a season asked for. Characters
   given by name are taken as given.
