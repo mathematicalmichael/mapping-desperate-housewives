@@ -1456,10 +1456,13 @@
           "claim": "Rashi, Lydia's fiancé, appears in S08E03"
         }
       ],
-      "note": "Lydia's fiancé, a yoga instructor, in S08E03.",
+      "note": "Lydia's fiancé, a yoga instructor, in S08E03. He admits to Lynette that Rashi is not his real name (S08E03 Act IV: 'it’s Herbert Brickmeyer').",
       "proposed": {
         "name": "Rashi",
-        "group": "romance"
+        "group": "romance",
+        "aliases": [
+          "Herbert Brickmeyer"
+        ]
       }
     },
     {
@@ -1534,6 +1537,135 @@
       "note": "Not in the graph. Paige is Lynette and Tom's fifth child, a baby in season 8, seen (without lines) in S08E01, E02, E11, E15 and E20 according to the fandom appearances table.",
       "proposed": {
         "name": "Paige Scavo",
+        "group": "child"
+      }
+    },
+    {
+      "id": "jasper",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S08E06",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Andre selects Susan as his intern, which involves looking after his estranged son Jasper, while Susan pushes Andre to become more involved in his son's life.",
+          "claim": "Jasper, Andre's neglected young son, is the centre of Susan's S08E06 storyline: her internship turns out to be minding him"
+        }
+      ],
+      "note": "Andre Zeller's son ('Mason Cook - Jasper' in the S08E06 cast); the season 8 files give him no surname.",
+      "proposed": {
+        "name": "Jasper",
+        "group": "child"
+      }
+    },
+    {
+      "id": "heredia",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S08E17",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Before attending Mike's funeral service, Bree is questioned by Detective Heredia about Alejandro and denies killing him.",
+          "claim": "Detective Heredia questions Bree about Alejandro's disappearance in S08E17"
+        },
+        {
+          "episode": "S08E19",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "Heredia and the officers walk inside the house and handcuff Bree, as she is under arrest for the murder of Ramon Sanchez.",
+          "claim": "Heredia arrests Bree in S08E19"
+        }
+      ],
+      "note": "Fairview detective who works the Alejandro (Ramon Sanchez) case with Murphy in S08E17–E19 ('José Zúniga - Detective Heredia' in the three cast lists); no first name is given. Id follows the graph's habit of dropping the title (murphy, ridley, conti).",
+      "proposed": {
+        "name": "Detective Heredia",
+        "group": "outsider"
+      }
+    },
+    {
+      "id": "dorishammond",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S08E20",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Gabrielle is hired by Doris, a wealthy elderly widow, as her personal shopper, but Doris returns her purchases after Carlos convinces her to donate to his charity helping recovering addicts.",
+          "claim": "Doris, a rich widow, is the client Gabrielle and Carlos fight over in S08E20"
+        }
+      ],
+      "note": "Gabrielle's wealthy personal-shopping client in S08E20 ('Doris Roberts - Doris Hammond' in the cast; S08E20 Act I: 'an elderly woman, Doris Hammond'). The graph's description of gabrielle-lazaro-employment ('Wealthy client who hires Gabrielle as a personal shopper') fits her, not Lazaro. Not the Doris who is Chuck's aunt in S08E10.",
+      "proposed": {
+        "name": "Doris Hammond",
+        "group": "employer"
+      }
+    },
+    {
+      "id": "mrsmason",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S08E17",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "Bree flashes back to her childhood. There, Bree's mother, Mrs. Mason, is busy baking a pie and requires the help of her daughter to whip the cream.",
+          "claim": "Bree's mother appears in a childhood flashback in S08E17, teaching young Bree to hide her feelings behind 'the mask'"
+        }
+      ],
+      "note": "Bree's mother, seen only in the S08E17 flashback ('Rebecca Wisocky - Mrs. Mason' in the cast). The season 8 files give her no first name, so the name and the id keep 'Mrs.'. A one-scene part, added because the scene is a family tie of a housewife and explains Bree's reserve, on which her S08E17 storyline turns.",
+      "proposed": {
+        "name": "Mrs. Mason",
+        "group": "family"
+      }
+    },
+    {
+      "id": "lindsay",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S08E21",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "With that, Trip comes out of the court room and calls for \"Lindsay\", the woman who is walking away. She ignores him, so he tries to run after her, because she is his private investigator.",
+          "claim": "Lindsay is Trip's private investigator; Bree, jealous, has just insulted her and driven her off the case"
+        },
+        {
+          "episode": "S08E21",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Bree watches Lindsay as she passes Trip a blue folder and whispers something to him.",
+          "claim": "Lindsay brings Trip the file showing that the dead man was Gabrielle's stepfather"
+        }
+      ],
+      "note": "Trip's private investigator in S08E21 ('Brit Morgan - Lindsay' in the cast); no surname is given. One episode, but Bree's jealousy storyline in it turns on her and her file changes the trial.",
+      "proposed": {
+        "name": "Lindsay",
+        "group": "outsider"
+      }
+    },
+    {
+      "id": "chloe",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S08E04",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "She thinks less of him for dating the underwear model, and Tom reveals to her that he's picking up Jane, Chloe's mother, who is the woman he's been dating.",
+          "claim": "In S08E04 Lynette takes Chloe for Tom's new girlfriend, until Tom reveals he is dating her mother Jane"
+        },
+        {
+          "episode": "S08E09",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Suddenly, Chloe, Jane’s daughter, arrives, listening to Lynette and tells her she’s pathetic for impersonating a maid stereotype.",
+          "claim": "Chloe returns in S08E09 and gives Lynette the details of Tom and Jane's flight to Paris"
+        }
+      ],
+      "note": "Jane's adult daughter, in S08E04 and S08E09 ('Ruby Lewis - Chloe' in both casts); no surname is given.",
+      "proposed": {
+        "name": "Chloe",
         "group": "child"
       }
     }
@@ -1917,9 +2049,27 @@
           8
         ]
       },
-      "verdict": "unverified",
-      "evidence": [],
-      "note": "Season 8 never names Lynette as Mary Alice's friend and never shows the two together. The only basis is the narrator speaking of the women collectively as 'my friends' (S08E02 Teaser: 'I thought about telling my friends, but I decided not to burden them'; S08E09 Epilogue: 'Just when my friends needed each other most...'; S08E21 Act VI), which does not by itself show this pair. Missing: a season 8 passage that names Lynette as her friend or depicts them together, as there is for Bree (S08E02, E09, E10) and Susan (S08E23). If narration to the group is to count as the friendship, this should be confirmed on those quotes; if a dead character's tie needs depiction, it is absent."
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S08E02",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Paul lists off the people who knew about the note and subsequently asks if she has shown the note to Susan, Lynette and Gaby. Bree explains that she hasn't shown it to the girls because she isn't sure what it means. Paul turns serious and warns Bree not to keep it to herself. \"If Mary Alice had shared the note with you girls... things... might have turned out in a whole different way.\"",
+          "claim": "Paul names Lynette among 'you girls', the friends Mary Alice could have confided her blackmail note to; Bree's choice whether to tell them repeats Mary Alice's"
+        },
+        {
+          "episode": "S08E02",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "I thought about telling my friends, but I decided not to burden them.",
+          "claim": "Over the flashback to her last day, Mary Alice's narration says she thought of telling her friends about the note and chose not to"
+        }
+      ],
+      "note": "Confirmed on the group, not on a scene of the pair: season 8 never shows Mary Alice and Lynette together and never names Lynette alone as her friend. The coverage is complete, so this is a question of the rule, not of missing sources. The basis is that the narrator, who is in the season as a voice and in the S08E02 flashback, speaks of the four women as 'my friends' throughout (S08E02 Teaser; S08E09 Epilogue, 'Just when my friends needed each other most...'; S08E21 Act VI), that Paul names Susan, Lynette and Gaby as the girls she could have told, and that the blackmail-note storyline of the season is built on her not having told them. Weaker than the evidence for Bree (S08E02, E09, E10) and Susan (S08E23); if a dead character's friendship needs a scene of the pair, this is absent.",
+      "proposed": {
+        "kind": "friend"
+      }
     },
     {
       "id": "maryalice-bree-friends",
@@ -1986,9 +2136,27 @@
           8
         ]
       },
-      "verdict": "unverified",
-      "evidence": [],
-      "note": "Season 8 never names Gabrielle as Mary Alice's friend and never shows the two together. The only basis is the narrator speaking of the women collectively as 'my friends' (S08E02 Teaser: 'I thought about telling my friends, but I decided not to burden them'; S08E09 Epilogue: 'Just when my friends needed each other most...'; S08E21 Act VI), which does not by itself show this pair. Missing: a season 8 passage that names Gabrielle as her friend or depicts them together, as there is for Bree (S08E02, E09, E10) and Susan (S08E23). If narration to the group is to count as the friendship, this should be confirmed on those quotes; if a dead character's tie needs depiction, it is absent."
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S08E02",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Paul lists off the people who knew about the note and subsequently asks if she has shown the note to Susan, Lynette and Gaby. Bree explains that she hasn't shown it to the girls because she isn't sure what it means. Paul turns serious and warns Bree not to keep it to herself. \"If Mary Alice had shared the note with you girls... things... might have turned out in a whole different way.\"",
+          "claim": "Paul names Gaby among 'you girls', the friends Mary Alice could have confided her blackmail note to; Bree's choice whether to tell them repeats Mary Alice's"
+        },
+        {
+          "episode": "S08E02",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "I thought about telling my friends, but I decided not to burden them.",
+          "claim": "Over the flashback to her last day, Mary Alice's narration says she thought of telling her friends about the note and chose not to"
+        }
+      ],
+      "note": "Confirmed on the group, not on a scene of the pair: season 8 never shows Mary Alice and Gabrielle together and never names Gabrielle alone as her friend. The coverage is complete, so this is a question of the rule, not of missing sources. The basis is that the narrator, who is in the season as a voice and in the S08E02 flashback, speaks of the four women as 'my friends' throughout (S08E02 Teaser; S08E09 Epilogue, 'Just when my friends needed each other most...'; S08E21 Act VI), that Paul names Susan, Lynette and Gaby as the girls she could have told, and that the blackmail-note storyline of the season is built on her not having told them. Weaker than the evidence for Bree (S08E02, E09, E10) and Susan (S08E23); if a dead character's friendship needs a scene of the pair, this is absent.",
+      "proposed": {
+        "kind": "friend"
+      }
     },
     {
       "id": "mike-zach-family",
@@ -2262,6 +2430,20 @@
           "section": "Act I",
           "quote": "Lynette suggests they go live with their father. However, the twins don't want to go and live with Tom because of his 'stupid girlfriend' and because of the mean way he has treated their mother recently.",
           "claim": "Tom is the twins' father; evicted, Preston and Porter refuse to go and live with him and Jane"
+        },
+        {
+          "episode": "S08E15",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "Firstly, we see Tom getting in the car to go to a business trip, leaving Lynette with baby Preston and Porter.",
+          "claim": "A flashback shows Tom as the young father of baby Preston, leaving Lynette alone with the twins"
+        },
+        {
+          "episode": "S08E21",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "At 4355 Wisteria Lane, Tom has just told Lynette and his children that he will be moving to India. All the children are horrified.",
+          "claim": "Tom tells his children, Preston among them (he is in the S08E21 cast), that he is moving to India"
         }
       ],
       "note": "",
@@ -3399,27 +3581,9 @@
           8
         ]
       },
-      "verdict": "confirmed",
-      "evidence": [
-        {
-          "episode": "S08E22",
-          "source": "fandom",
-          "section": "Act VI",
-          "quote": "Tom immediately kisses her, and the both of them lose themselves in their reunion kiss, passionate and intense, as their love of more than twenty years comes swirling back to the surface",
-          "claim": "Tom and Lynette reunite with a kiss in the street at the end of S08E22"
-        },
-        {
-          "episode": "S08E23",
-          "source": "wikipedia-article",
-          "section": "Plot",
-          "quote": "Lynette moves to New York with Tom and becomes a CEO; they move into a penthouse apartment overlooking Central Park and end up having six grandchildren.",
-          "claim": "In the finale they move to New York together"
-        }
-      ],
-      "note": "True, but this is the same pair and the same type as lynette-tom-marriage: the reunion is the last chapter of that marriage, not a second relationship. Suggest merging the two records. The reconciliation itself is in S08E22 (the first hour of the two-hour finale night), not in the finale episode S08E23.",
-      "proposed": {
-        "kind": "spouse"
-      }
+      "verdict": "absent",
+      "evidence": [],
+      "note": "A duplicate, not a second relationship: same pair, same type and same kind (spouse) as lynette-tom-marriage. What it describes is true (they reunite with a kiss at the end of S08E22, Act VI, and move to New York together in S08E23), but the reconciliation is the last chapter of that marriage and is already evidenced under lynette-tom-marriage (S08E22: 'Lynette and Tom confess their love for each other and reconcile'). Confirming both would put two identical spouse ties between Lynette and Tom in season 8, so the season is left to lynette-tom-marriage and this record should be dropped or merged into it. The description is also slightly off: the reconciliation is in S08E22, not in the finale episode S08E23."
     },
     {
       "id": "lynette-jane-antagonistic",
@@ -4176,7 +4340,7 @@
         "target": "mike",
         "type": "family",
         "kind": "spouse",
-        "description": "Husband and wife; Mike's murder in season 8 leaves Susan a widow."
+        "description": "Husband and wife; Mike's murder leaves Susan a widow."
       }
     },
     {
@@ -4233,13 +4397,13 @@
           "claim": "He moves back in to nurse her and plans a new life with her in Maine"
         }
       ],
-      "note": "The graph's record of the marriage (bree-orson-romantic, seasons 3–6) does not cover season 8, where the two meet again as ex-spouses. The hostile side of the storyline is orson-bree-antagonistic.",
+      "note": "The graph's record of the marriage (bree-orson-romantic, seasons 3–6) does not cover the present of season 8, where the two meet again as ex-spouses; that record is placed in the season separately, for the S08E14 flashbacks of the marriage. The hostile side of the storyline is orson-bree-antagonistic.",
       "proposed": {
         "source": "bree",
         "target": "orson",
         "type": "family",
         "kind": "ex-spouse",
-        "description": "Divorced; in season 8 Orson comes back into Bree's life and tries to win her back."
+        "description": "Divorced; Orson later comes back into Bree's life and tries to win her back."
       }
     },
     {
@@ -4868,9 +5032,16 @@
           "section": "Summary",
           "quote": "When Jenny develops a close relationship with Renee, seeing her as a mother figure, Lee worries that Jenny needs a mother, but Renee assures him that he and Bob are great parents.",
           "claim": "Bob is Jenny's other adoptive father"
+        },
+        {
+          "episode": "S08E07",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "And bless our good friends Bob and Lee. We are so grateful to have them as our neighbors. And bless their daughter Jenny, who is away at her sleep-over.",
+          "claim": "With Bob and Lee at the Solises' table, Juanita's grace blesses 'their daughter Jenny'; Gabrielle and Carlos are courting the couple as guardians for their girls because they are good parents"
         }
       ],
-      "note": "Not in the graph. Jenny is Bob and Lee's adopted daughter (S08E03).",
+      "note": "Not in the graph. Jenny is Bob and Lee's adopted daughter (S08E03). Bob and Jenny never share a scene in season 8: Jenny is on screen in S08E03 only, while Bob is away, and she is at a sleep-over during the S08E07 dinner. The tie is kept because two storylines lean on Bob and Lee as her parents (Lee's fear that she needs a mother in S08E03, the Solises' choice of guardians in S08E07).",
       "proposed": {
         "source": "bob",
         "target": "jenny",
@@ -5143,6 +5314,346 @@
         "type": "family",
         "kind": "parent",
         "description": "Father and daughter."
+      }
+    },
+    {
+      "id": "bree-orson-romantic",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S08E14",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "Orson, who is clearly ill, is seen lying in bed. Bree sits beside him. She dips a small towel into some water and gently places it on her husband's head to help eliminate his fever.",
+          "claim": "The S08E14 teaser shows the marriage in flashbacks: Bree nursing her husband Orson, then promising to wait for him at his arrest and caring for him in his wheelchair"
+        }
+      ],
+      "note": "The graph places this record (the marriage: 'Second marriage; complex relationship involving secrets and crimes.') in seasons 3–6 only. S08E14 depicts it in three short flashbacks, and Orson's S08E14–E15 attempt to win Bree back is built on it, so by the rule for a marriage that has ended it belongs to season 8 as well, in the same way as bree-rex-marriage (S08E17 flashback). In the present of the season the two are divorced, which is bree-orson-ex-spouse. If a few seconds of flashback are not meant to count, this record is absent for season 8. The record is a marriage typed 'romantic', so the kind it needs (spouse) does not go with its type: both are proposed.",
+      "proposed": {
+        "type": "family",
+        "kind": "spouse"
+      }
+    },
+    {
+      "id": "claudia-alejandro-spouse",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S08E11",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "It's Claudia Sanchez, Alejandro's wife.",
+          "claim": "Claudia is the wife Alejandro left behind in Oklahoma"
+        },
+        {
+          "episode": "S08E12",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "She opens it and is shocked to see an angry Claudia. Claudia asks where her husband is, but Susan just slams the door shut.",
+          "claim": "Claudia comes to Wisteria Lane looking for her missing husband"
+        },
+        {
+          "episode": "S08E12",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "Claudia explains she doesn’t know what happened to her husband, but she knows what she’s been told is a lie.",
+          "claim": "She defends her husband against Gabrielle's account of his abuse, until her daughter confirms it"
+        }
+      ],
+      "note": "Not in the graph. Alejandro is dead throughout season 8 and the two are never on screen together, but the S08E11–E12 storyline is built on the marriage: Claudia waits for her vanished husband, follows his trail to Susan and will not believe what he did.",
+      "proposed": {
+        "source": "claudia",
+        "target": "alejandro",
+        "type": "family",
+        "kind": "spouse",
+        "description": "Husband and wife; Claudia keeps looking for Alejandro after he disappears, not knowing he is dead."
+      }
+    },
+    {
+      "id": "claudia-marisa-parent",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S08E11",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "\"Marry a rich man, Marisa\", Claudia tells her daughter after finishing her call, \"Because the only thing guaranteed in life is that the bills will never stop.\"",
+          "claim": "Marisa is Claudia's daughter; the two live together in Oklahoma"
+        },
+        {
+          "episode": "S08E12",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Claudia refuses to believe this until Marisa confesses to it herself, leading Claudia to comfort her daughter.",
+          "claim": "Claudia learns from Marisa herself that Alejandro abused her, and comforts her"
+        }
+      ],
+      "note": "Not in the graph, which ties Marisa only to Alejandro and Gabrielle.",
+      "proposed": {
+        "source": "claudia",
+        "target": "marisa",
+        "type": "family",
+        "kind": "parent",
+        "description": "Mother and daughter."
+      }
+    },
+    {
+      "id": "andre-jasper-parent",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S08E06",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Susan says she doesn’t understand, so Andre explains that Jasper is his son and she’s watching him for the weekend.",
+          "claim": "Jasper is Andre's son, whom he hands to Susan for the weekend"
+        },
+        {
+          "episode": "S08E06",
+          "source": "fandom",
+          "section": "Act V",
+          "quote": "Susan asks if his art comes before Jasper, so Andre says that because Jasper is his son, he’s going to try to be a better father.",
+          "claim": "Pushed by Susan, Andre says he will try to be a better father to Jasper"
+        }
+      ],
+      "note": "Not in the graph. Andre's neglect of his son is Susan's S08E06 storyline.",
+      "proposed": {
+        "source": "andre",
+        "target": "jasper",
+        "type": "family",
+        "kind": "parent",
+        "description": "Father and son; Andre keeps his distance from the boy and puts his art first."
+      }
+    },
+    {
+      "id": "jane-chloe-parent",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S08E04",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "She thinks less of him for dating the underwear model, and Tom reveals to her that he's picking up Jane, Chloe's mother, who is the woman he's been dating.",
+          "claim": "Jane is Chloe's mother; the S08E04 storyline turns on Lynette mistaking the daughter for Tom's girlfriend"
+        },
+        {
+          "episode": "S08E09",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Suddenly, Chloe, Jane’s daughter, arrives, listening to Lynette and tells her she’s pathetic for impersonating a maid stereotype.",
+          "claim": "Chloe is again identified as Jane's daughter when Lynette comes looking for Tom and Jane"
+        }
+      ],
+      "note": "Not in the graph. The sources never describe a scene between mother and daughter; the tie is placed in the season because the S08E04 storyline turns on it.",
+      "proposed": {
+        "source": "jane",
+        "target": "chloe",
+        "type": "family",
+        "kind": "parent",
+        "description": "Mother and daughter."
+      }
+    },
+    {
+      "id": "mrsmason-bree-parent",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S08E17",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "Bree flashes back to her childhood. There, Bree's mother, Mrs. Mason, is busy baking a pie and requires the help of her daughter to whip the cream.",
+          "claim": "A flashback shows Bree as a child with her mother"
+        },
+        {
+          "episode": "S08E17",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "As a young Bree whips the cream, Mrs. Mason begins to teach her daughter how to become a woman.",
+          "claim": "Her mother teaches young Bree to conceal her emotions, the 'mask' Bree wears as an adult"
+        }
+      ],
+      "note": "Not in the graph. Depicted only in the S08E17 flashback.",
+      "proposed": {
+        "source": "mrsmason",
+        "target": "bree",
+        "type": "family",
+        "kind": "parent",
+        "description": "Mother and daughter; her mother teaches Bree as a child to hide her feelings."
+      }
+    },
+    {
+      "id": "murphy-heredia-coworker",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S08E17",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "Just as soon as Bree is out of sight, Heredia asks his colleague, Detective Murphy, what exactly they've gained by bringing her in for questioning.",
+          "claim": "Heredia and Murphy are colleagues working the case against Bree together"
+        },
+        {
+          "episode": "S08E19",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "Detectives Murphy and Heredia are seen at a local resting place, chatting with the receptionist, Debi Brown.",
+          "claim": "The two detectives look for evidence together in S08E19"
+        }
+      ],
+      "note": "Not in the graph. The two investigate Alejandro's death together in S08E17–E19.",
+      "proposed": {
+        "source": "murphy",
+        "target": "heredia",
+        "type": "employment",
+        "kind": "coworker",
+        "description": "Fairview detectives who investigate Alejandro's death together."
+      }
+    },
+    {
+      "id": "bree-heredia-professional",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S08E17",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "In the present day, at the police station, Bree is questioned by Detective Heredia.",
+          "claim": "Heredia questions Bree at the station about the missing Ramon Sanchez"
+        },
+        {
+          "episode": "S08E19",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "Heredia and the officers walk inside the house and handcuff Bree, as she is under arrest for the murder of Ramon Sanchez.",
+          "claim": "Heredia arrests Bree for the murder"
+        }
+      ],
+      "note": "Not in the graph. Modelled like bree-murphy-professional: a detective and the suspect he deals with.",
+      "proposed": {
+        "source": "bree",
+        "target": "heredia",
+        "type": "employment",
+        "kind": "professional",
+        "description": "Detective Heredia questions Bree about Alejandro's death and later arrests her."
+      }
+    },
+    {
+      "id": "gabrielle-dorishammond-professional",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S08E20",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Gabrielle is hired by Doris, a wealthy elderly widow, as her personal shopper, but Doris returns her purchases after Carlos convinces her to donate to his charity helping recovering addicts.",
+          "claim": "Doris takes Gabrielle on as her personal shopper, then returns everything when Carlos wins her money for his charity"
+        },
+        {
+          "episode": "S08E20",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Gaby decides to become Doris' personal shopper.",
+          "claim": "Gabrielle makes Doris her client at Cumberly's"
+        }
+      ],
+      "note": "Not in the graph. Gabrielle is employed by the store (gabrielle-lazaro-employment); Doris is the client she serves, so the kind is professional, not employer.",
+      "proposed": {
+        "source": "gabrielle",
+        "target": "dorishammond",
+        "type": "employment",
+        "kind": "professional",
+        "description": "Personal shopper and wealthy client."
+      }
+    },
+    {
+      "id": "trip-lindsay-employer",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S08E21",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "With that, Trip comes out of the court room and calls for \"Lindsay\", the woman who is walking away. She ignores him, so he tries to run after her, because she is his private investigator.",
+          "claim": "Lindsay is the private investigator Trip uses on his cases"
+        },
+        {
+          "episode": "S08E21",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Bree watches Lindsay as she passes Trip a blue folder and whispers something to him.",
+          "claim": "She brings Trip her findings in the middle of Bree's trial"
+        }
+      ],
+      "note": "Not in the graph. The sources call her 'his private investigator' and speak of her going off and back on 'Trip's case'; whether she is on his staff or hired case by case is not said.",
+      "proposed": {
+        "source": "trip",
+        "target": "lindsay",
+        "type": "employment",
+        "kind": "employer",
+        "description": "Trip's private investigator, who digs up evidence for his cases."
+      }
+    },
+    {
+      "id": "lynette-mike-friend",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S08E15",
+          "source": "fandom",
+          "section": "Act V",
+          "quote": "Lynette tells Mike he’s taken all of her anger away, leaving her with nothing, but Mike assures her she’s left with a friend.",
+          "claim": "Mike calms Lynette's quarrel with Susan over the baby and tells her she has a friend in him"
+        },
+        {
+          "episode": "S08E17",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "while Lynette reminisces about how Mike helped her realize she and Tom were meant to be together shortly after their separation",
+          "claim": "At Mike's funeral Lynette remembers, in a flashback, how he helped her after Tom moved out"
+        }
+      ],
+      "note": "Not in the graph, which has no record for this pair.",
+      "proposed": {
+        "source": "lynette",
+        "target": "mike",
+        "type": "neighbor",
+        "kind": "friend",
+        "description": "Neighbours and friends; Mike is a steady, practical help to Lynette."
+      }
+    },
+    {
+      "id": "mike-renee-friend",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S08E15",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "While Renee is with Ben at the hospital, Mike catches Donny breaking into Renee's house and throws him out.",
+          "claim": "Mike protects Renee's house from the loan shark, the act that gets him killed"
+        },
+        {
+          "episode": "S08E16",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "\"But, meeting Mike, and seeing how he is as a husband, and a father, and a... friend... Well... He got me believing again.\"",
+          "claim": "Renee tells Susan what Mike's protection of her and Ben means to her, and calls him a friend"
+        },
+        {
+          "episode": "S08E15",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Renee watches with sorrow as Mike helps tidy up the mess created by Donny the Loan Shark in her living room.",
+          "claim": "Mike stays to help Renee clear up after the break-in"
+        }
+      ],
+      "note": "Not in the graph. A softer tie than the others added: the two are neighbours linked through Ben, but it runs through the season (Mike tips Renee off about Ben in S08E02, tells her of Ben's debt in S08E14, defends her in S08E15) and Mike's death comes from it; in S08E17 Renee blames herself because 'he was trying to protect her'.",
+      "proposed": {
+        "source": "mike",
+        "target": "renee",
+        "type": "neighbor",
+        "kind": "friend",
+        "description": "Neighbours and friends; Mike steps in to protect Renee from a loan shark."
       }
     }
   ]
