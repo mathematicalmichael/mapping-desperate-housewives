@@ -86,6 +86,16 @@ describe("follow_relationships", () => {
     expect(people(follow({ start: "Ada", steps: "married, married, friends" }))).toEqual({ ada: ["dee"] });
   });
 
+  test("a chain that leads back to where it started says so", () => {
+    const r = follow({ start: "Cal", steps: "parents, kids" });
+    expect(r.summary).toBe("Cal Vale → family (parents) → family (children) reaches no one else: the steps lead back to Cal Vale.");
+    expect(r.notes).toContain("Cal Vale is reached too (Cal Vale → Ada Vale → Cal Vale) and is left out: a result does not include the character it starts from.");
+    // Nothing is said where the chain does not come back.
+    const out = follow({ start: "Ada", steps: "husband, killed by" });
+    expect(out.summary).toBe("Ada Vale → family (husband) → antagonistic (killed by) reaches 1 person: Fay Brook.");
+    expect(out.notes.join(" ")).not.toContain("left out");
+  });
+
   test("several characters are followed separately, and count gives one number each, zeros included", () => {
     const r = follow({ start: "Ada, Fay and Hal", steps: "any", show: "count" });
     expect(r.answer).toEqual({ counts: { ada: 4, fay: 2, hal: 0 } });
@@ -198,6 +208,19 @@ describe("follow_relationships on the real graph", () => {
   test("a role step keeps a marriage whose description does not say husband or wife", () => {
     const r = followRelationships(real, { start: "Bree Van de Kamp", steps: "husband, killed by" });
     expect(r.groups![0]!.people.map((p) => p.character.name)).toContain("George Williams");
+  });
+
+  test("who is Lynette's husband married to: the chain leads back to Lynette, and says so", () => {
+    const r = followRelationships(real, { start: "Lynette Scavo", steps: "husband, married" });
+    expect(r.summary).toBe("Lynette Scavo → family (husband) → family (spouse) reaches no one else: the steps lead back to Lynette Scavo.");
+    expect(r.notes.join(" ")).toContain("Lynette Scavo → Tom Scavo → Lynette Scavo");
+  });
+
+  test("two people and a season: the pair is looked up in that season", () => {
+    expect(routeByRules(real, "are susan and mike married in season 8")).toEqual([{ name: "connection_between", arguments: { first: "Susan Mayer", second: "Mike Delfino", season: 8 } }]);
+    expect(routeByRules(real, "what happened between Bree and Orson in the first four seasons")).toEqual([{ name: "connection_between", arguments: { first: "Bree Van de Kamp", second: "Orson Hodge", season: "1-4" } }]);
+    // No season in the question, no season in the call.
+    expect(routeByRules(real, "Bree and Orson")).toEqual([{ name: "connection_between", arguments: { first: "Bree Van de Kamp", second: "Orson Hodge" } }]);
   });
 
   test("one slip of spelling is allowed in a possessive that opens a question", () => {

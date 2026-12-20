@@ -175,6 +175,36 @@ describe("connection_between", () => {
     expect(r.summary).toContain("not connected");
   });
 
+  test("a season keeps to what holds between the two in it, and says what it left out", () => {
+    const r = connectionBetween(kg, { first: "Ada", second: "Ben Vale", season: 2 });
+    expect(ids(r)).toEqual(["ada-ben-spouse"]);
+    expect(r.understood).toEqual({ first: "Ada Vale", second: "Ben Vale", season: 2 });
+    expect(r.summary).toBe("Ada Vale and Ben Vale are directly connected by 1 relationship in season 2.");
+    // Related, but not then: no relationship is listed, and no path through other people.
+    const none = connectionBetween(kg, { first: "Ada", second: "Ben Vale", season: "season three" });
+    expect(none.ok).toBe(true);
+    expect(none.relationships).toEqual([]);
+    expect(none.paths).toBeUndefined();
+    expect(none.summary).toBe("Ada Vale and Ben Vale have no relationship recorded in season 3. 1 relationship between them is recorded in seasons 1-2.");
+    // With no season, everything, as before.
+    expect(connectionBetween(kg, { first: "Ada", second: "Ben Vale" }).summary).toBe("Ada Vale and Ben Vale are directly connected by 1 relationship.");
+  });
+
+  test("a path through others uses only relationships of the season", () => {
+    expect(connectionBetween(kg, { first: "Ada", second: "Fay", season: 2 }).paths).toEqual([["ada-ben-spouse", "fay-ben-killer"]]);
+    const r = connectionBetween(kg, { first: "Ada", second: "Fay", season: 1 });
+    expect(r.paths).toBeUndefined();
+    expect(r.summary).toBe("Ada Vale and Fay Brook are not connected in the graph in season 1. They are connected through others when every season is counted.");
+  });
+
+  test("a season that cannot be read is said, and not applied", () => {
+    const r = connectionBetween(kg, { first: "Ada", second: "Ben Vale", season: "the early seasons" });
+    expect(ids(r)).toEqual(["ada-ben-spouse"]);
+    expect(r.misread).toEqual(["season"]);
+    expect(r.notes.join(" ")).toContain("early seasons");
+    expect(r.understood).toEqual({ first: "Ada Vale", second: "Ben Vale" });
+  });
+
   test("an unknown name fails and names it", () => {
     const r = connectionBetween(kg, { first: "Ada", second: "Zebediah" });
     expect(r.ok).toBe(false);

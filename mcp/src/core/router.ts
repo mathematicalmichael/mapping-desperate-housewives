@@ -120,7 +120,10 @@ const relationshipsOf = (r: Reading, c: Character, word: string | undefined): To
   const kind = directed(r, c, word);
   return { name: "relationships_of", arguments: { character: c.name, ...(kind ? { kind } : {}), ...(r.season !== undefined ? { season: r.season } : {}) } };
 };
-const connectionBetween = (a: Character, b: Character): ToolCall => ({ name: "connection_between", arguments: { first: a.name, second: b.name } });
+const connectionBetween = (r: Reading, a: Character, b: Character): ToolCall => ({
+  name: "connection_between",
+  arguments: { first: a.name, second: b.name, ...(r.season !== undefined ? { season: r.season } : {}) },
+});
 
 // ---- chains, counts, rankings and comparisons: follow_relationships ----
 //
@@ -321,7 +324,7 @@ function byRules(kg: KnowledgeGraph, r: Reading): ToolCall[] {
   const form = formCall(kg, r);
   if (form) return [form];
 
-  if (r.people.length >= 2) return [connectionBetween(r.people[0]!.character, r.people[1]!.character)];
+  if (r.people.length >= 2) return [connectionBetween(r,r.people[0]!.character, r.people[1]!.character)];
 
   if (r.people.length === 1) {
     // "orsen and bree", "suzan and mike": a word joined to a known name by "and" is very
@@ -334,7 +337,7 @@ function byRules(kg: KnowledgeGraph, r: Reading): ToolCall[] {
     if (word && nameLike(kg, word)) {
       const m = resolveName(kg, word);
       if (m && m.score >= 0.55 && m.character !== only.character) {
-        return [neighbour < only.start ? connectionBetween(m.character, only.character) : connectionBetween(only.character, m.character)];
+        return [neighbour < only.start ? connectionBetween(r,m.character, only.character) : connectionBetween(r,only.character, m.character)];
       }
     }
     return [relationshipsOf(r, only.character, r.kind)];
@@ -450,7 +453,7 @@ export function routeWithModel(kg: KnowledgeGraph, question: string, calls: Tool
     } else if (known.length === 1 && subject !== known[0]) {
       // The model's subject is a name the rules could not match ("has brie ever fought
       // with her son andrew" -> "brie"), so two people are named after all.
-      proposal = ownKind ? relationshipsOf(r, subject, ownKind) : connectionBetween(subject, known[0]!);
+      proposal = ownKind ? relationshipsOf(r, subject, ownKind) : connectionBetween(r,subject, known[0]!);
     } else if (known.length === 1) {
       proposal = rules[0]?.name === "relationships_of" ? relationshipsOf(r, subject, kind) : rules[0];
     } else {
@@ -461,16 +464,16 @@ export function routeWithModel(kg: KnowledgeGraph, question: string, calls: Tool
     const named = distinct([...peopleIn(kg, args.first), ...peopleIn(kg, args.second)]);
     if (known.length >= 2) {
       const both = named.filter((c) => known.includes(c));
-      proposal = both.length >= 2 ? connectionBetween(both[0]!, both[1]!) : rules[0];
+      proposal = both.length >= 2 ? connectionBetween(r,both[0]!, both[1]!) : rules[0];
     } else if (known.length === 1) {
       // The second name may be one the rules could not match: "has brie fought with andrew".
       const other = named.find((c) => c !== known[0]);
       if (!other) return set("it named only one character I know");
-      proposal = named.indexOf(other) < named.indexOf(known[0]!) || !named.includes(known[0]!) ? connectionBetween(other, known[0]!) : connectionBetween(known[0]!, other);
+      proposal = named.indexOf(other) < named.indexOf(known[0]!) || !named.includes(known[0]!) ? connectionBetween(r,other, known[0]!) : connectionBetween(r,known[0]!, other);
     } else {
       if (rules[0]?.name.startsWith("list_")) return set("the question asks for a whole group or kind, not two characters");
       if (!named.length) return set("it named no character I know");
-      proposal = named.length >= 2 ? connectionBetween(named[0]!, named[1]!) : relationshipsOf(r, named[0]!, kind);
+      proposal = named.length >= 2 ? connectionBetween(r,named[0]!, named[1]!) : relationshipsOf(r, named[0]!, kind);
     }
   } else if (rules[0]?.name === call.name) {
     proposal = rules[0]; // searching or listing: the rules' own arguments are the careful ones
