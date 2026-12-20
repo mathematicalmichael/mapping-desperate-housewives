@@ -5,8 +5,8 @@
 // Built to web/ask.js. Hooks into index.html through window.dhGraph (filter state and a
 // refresh function) and otherwise only reads the DOM that D3 produced.
 
-import { buildGraph, callTool, isDirected, routeByRules, routeWithModel, seasonRange, TOOLS } from "../core/index.ts";
-import type { Evidence, InferredHit, KnowledgeGraph, RelationshipHit, Result, ToolCall } from "../core/index.ts";
+import { buildGraph, callTool, isDirected, routeByRules, routeWithModel, seasonRange, TOOLS, toSeasons } from "../core/index.ts";
+import type { CharacterHit, Evidence, Hop, InferredHit, KnowledgeGraph, Reached, RelationshipHit, Result, ToolCall } from "../core/index.ts";
 import type { NeedleResponse } from "../needle/engine.ts";
 import type { FromWorker, ToWorker } from "./worker.ts";
 
@@ -27,7 +27,10 @@ declare global {
 const SCRIPT_URL = (document.currentScript as HTMLScriptElement | null)?.src ?? new URL("web/ask.js", location.href).href;
 const url = (rel: string) => new URL(rel, SCRIPT_URL).href;
 
-const EXAMPLES = ["Who is Orson?", "Who did Gaby have an affair with in season 1?", "What happened between Susan and Edie?", "Villains of season 6", "All the affairs", "blackmail"];
+const EXAMPLES = [
+  "Who is Orson?", "Who did Gaby have an affair with in season 1?", "What happened between Susan and Edie?", "Villains of season 6", "All the affairs", "blackmail",
+  "Who killed Bree's husband?", "Who had the most affairs?", "Which housewives never had an affair?",
+];
 
 // ---- tiny DOM helper ----
 
@@ -66,6 +69,10 @@ const idOf = (el: Element) => (el as any).__data__?.id as string | undefined;
 let hitNodes = new Set<string>();
 let hitEdges = new Set<string>();
 let focus: { nodes: Set<string>; edges: Set<string> } | undefined;
+/** A ranking or a count: the number each character is shown with on the graph. */
+let counts = new Map<string, number>();
+
+const SVG_NS = "http://www.w3.org/2000/svg";
 
 function paint() {
   const svg = svgEl();
@@ -77,12 +84,34 @@ function paint() {
     const id = idOf(el);
     el.classList.toggle("kg-hit", on && !!id && hitNodes.has(id));
     el.classList.toggle("kg-focus", !!focus && !!id && focus.nodes.has(id));
+    // The count sits above the node. Nothing is written when it is already right, so
+    // the observer that repaints after a redraw is not set off by its own painting.
+    const n = id ? counts.get(id) : undefined;
+    let badge = el.querySelector(":scope > text.kg-count");
+    if (n === undefined) {
+      badge?.remove();
+      continue;
+    }
+    if (!badge) {
+      badge = document.createElementNS(SVG_NS, "text");
+      badge.setAttribute("class", "kg-count");
+      badge.setAttribute("text-anchor", "middle");
+      badge.setAttribute("y", "-14");
+      el.append(badge);
+    }
+    if (badge.textContent !== String(n)) badge.textContent = String(n);
   }
   for (const el of svg.querySelectorAll(".link-group")) {
     const id = idOf(el);
     el.classList.toggle("kg-hit", on && !!id && hitEdges.has(id));
     el.classList.toggle("kg-focus", !!focus && !!id && focus.edges.has(id));
   }
+}
+
+/** The seasons a result was asked about, when the question or the form named any. */
+function askedSeasons(res: Result): number[] | undefined {
+  const said = res.understood.season ?? res.understood.seasons;
+  return said === undefined ? undefined : toSeasons(said);
 }
 
 /** Switch on whatever seasons, character groups and edge types the hits need, adding as
@@ -101,17 +130,25 @@ function reveal(results: Result[]): boolean {
   } else {
     savedFilters = { seasons: [...hook.state.selectedSeasons], nodeTypes: [...hook.state.selectedNodeTypes], edgeTypes: [...hook.state.selectedEdgeTypes] };
   }
+  // A question that names seasons sets the sidebar to them, so the graph shows the
+  // seasons the answer is about and no others.
+  const named = results.flatMap((res) => askedSeasons(res) ?? []);
+  if (named.length) hook.state.selectedSeasons = new Set(named);
   const { selectedSeasons, selectedNodeTypes, selectedEdgeTypes } = hook.state;
 
   // Each hit needs one selected season out of a set: an edge, one it is active in; a
   // character, one they appear in.
   const needs: number[][] = [];
   for (const res of results) {
-    const asked = typeof res.understood.season === "number" ? res.understood.season : undefined;
+    const set = askedSeasons(res);
+    const within = (seasons: number[]) => {
+      const some = set ? seasons.filter((s) => set.includes(s)) : [];
+      return some.length ? some : seasons;
+    };
     for (const r of res.relationships) {
       selectedEdgeTypes.add(r.type);
       selectedNodeTypes.add(r.source.group).add(r.target.group);
-      needs.push(asked !== undefined ? [asked] : r.seasons, r.source.seasons, r.target.seasons);
+      needs.push(within(r.seasons), r.source.seasons, r.target.seasons);
     }
     // An inferred tie has no line of its own: what lights up is the chain of recorded
     // relationships it follows from, whichever seasons those are in.
@@ -123,11 +160,12 @@ function reveal(results: Result[]): boolean {
     for (const r of res.related ?? []) {
       selectedEdgeTypes.add(r.type);
       selectedNodeTypes.add(r.source.group).add(r.target.group);
-      needs.push(asked !== undefined ? [asked] : r.seasons, r.source.seasons, r.target.seasons);
+      needs.push(within(r.seasons), r.source.seasons, r.target.seasons);
     }
-    for (const c of res.characters) {
+    const people = [...res.characters, ...(res.tally ?? []).map((t) => t.character), ...(res.groups ?? []).flatMap((g) => [g.start, ...g.people.map((p) => p.character)])];
+    for (const c of people) {
       selectedNodeTypes.add(c.group);
-      needs.push(asked !== undefined && c.seasons.includes(asked) ? [asked] : c.seasons);
+      needs.push(within(c.seasons));
     }
   }
   let open = needs.filter((n) => n.length && !n.some((s) => selectedSeasons.has(s)));
@@ -190,8 +228,10 @@ const cancelFit = () => fitTimers.forEach(clearTimeout);
 function highlight(results: Result[]) {
   hitNodes = new Set(results.flatMap((r) => r.highlight.nodes));
   hitEdges = new Set(results.flatMap((r) => r.highlight.edges));
+  counts = new Map(results.flatMap((r) => (r.tally ?? []).map((t): [string, number] => [t.character.id, t.count])));
   focus = undefined;
-  if (!hitNodes.size) return paint();
+  // With nothing to light, the sidebar still follows the seasons the question named.
+  if (!hitNodes.size && !results.some(askedSeasons)) return paint();
   const redrawn = reveal(results);
   paint();
   fitSoon(redrawn);
@@ -201,6 +241,7 @@ function clearAll() {
   answers = [];
   hitNodes = new Set();
   hitEdges = new Set();
+  counts = new Map();
   focus = undefined;
   cancelFit();
   restoreFilters();
@@ -440,6 +481,128 @@ function inferredRow(i: InferredHit): HTMLElement {
   );
 }
 
+// ---- follow_relationships: who is reached, from whom, and by what ----
+
+/** Rows of people in one answer; the rest are counted. */
+const REACHED_ROWS = 60;
+
+function followRows(res: Result): Child[] {
+  const groups = res.groups ?? [];
+  if (!groups.length && !res.tally?.length) return [];
+  const rels = new Map(res.relationships.map((r) => [r.id, r]));
+  const names = new Map<string, string>();
+  for (const r of res.relationships) names.set(r.source.id, r.source.name).set(r.target.id, r.target.name);
+
+  /** What a path lights on the graph: its people and the relationships it goes by (for
+   *  an inferred step, the recorded ones it follows from, and the people those pass). */
+  const lit = (paths: { start: CharacterHit; path: Hop[] }[]) => {
+    const nodes = new Set<string>();
+    const edges = new Set<string>();
+    for (const { start, path } of paths) {
+      nodes.add(start.id);
+      for (const hop of path) {
+        nodes.add(hop.to);
+        for (const id of hop.via) {
+          edges.add(id);
+          const r = rels.get(id);
+          if (r) nodes.add(r.source.id).add(r.target.id);
+        }
+      }
+    }
+    return { nodes, edges };
+  };
+  const hover = (mine: { nodes: Set<string>; edges: Set<string> }) => ({
+    tabIndex: 0,
+    onmouseenter: () => ((focus = mine), paint()),
+    onmouseleave: () => ((focus = undefined), paint()),
+  });
+  /** "Bree Van de Kamp · spouse · Rex Van de Kamp · killer · George Williams" */
+  const pathLine = (start: CharacterHit, path: Hop[]) =>
+    h("div", { class: "kg-path" },
+      h("span", {}, start.name),
+      ...path.flatMap((hop) => {
+        const r = rels.get(hop.via[0] ?? "");
+        return [
+          h("span", { class: `kg-badge ${hop.inferred ? "kg-badge-inferred" : `kg-type-${r?.type ?? ""}`}`, title: hop.inferred ? "Not recorded as a relationship of its own: it follows from recorded ones" : r?.description }, hop.inferred ? `${hop.inferred}, inferred` : r?.kind ?? r?.type ?? "?"),
+          h("span", {}, names.get(hop.to) ?? hop.to),
+        ];
+      }),
+    );
+  /** One person reached, with the paths that reach them. */
+  const reachedRow = (p: Reached, paths: { start: CharacterHit; path: Hop[] }[]) => {
+    const mine = lit(paths);
+    const last = paths[0]?.path.at(-1);
+    return h("li", {
+        class: "kg-row kg-reached", ...hover(mine),
+        onclick: () => {
+          cancelFit();
+          zoomTo(mine.nodes);
+          // The last step is the one that makes this person part of the answer.
+          if (paths.length === 1 && last && !last.inferred && last.via[0]) window.dhGraph?.evidence?.showRelationship(last.via[0]);
+        },
+      },
+      h("div", { class: "kg-row-head" },
+        h("span", { class: "kg-names" }, p.character.name),
+        h("span", { class: "kg-seasons" }, seasonRange(p.character.seasons)),
+      ),
+      ...paths.map((x) => pathLine(x.start, x.path)),
+    );
+  };
+
+  let room = REACHED_ROWS;
+  const take = <T,>(xs: T[]): T[] => {
+    const some = xs.slice(0, Math.max(0, room));
+    room -= some.length;
+    return some;
+  };
+  const rest = (n: number) => (n > 0 ? h("div", { class: "kg-subhead" }, `… and ${n} more`) : null);
+
+  if (res.show === "common") {
+    const shared = groups[0]?.people ?? [];
+    const shown = take(shared);
+    return [
+      h("ul", { class: "kg-rows" }, ...shown.map((p) => reachedRow(p, groups.flatMap((g) => {
+        const q = g.people.find((x) => x.character.id === p.character.id);
+        return q ? [{ start: g.start, path: q.path }] : [];
+      })))),
+      rest(shared.length - shown.length),
+    ];
+  }
+
+  if (res.tally) {
+    // A count or a ranking: one row each, in order, with the people counted.
+    const reached = new Map(groups.map((g) => [g.start.id, g]));
+    const shown = take(res.tally);
+    return [
+      h("ol", { class: "kg-rows kg-tally" }, ...shown.map((t) => {
+        const g = reached.get(t.character.id);
+        const mine = g ? lit(g.people.map((p) => ({ start: g.start, path: p.path }))) : { nodes: new Set([t.character.id]), edges: new Set<string>() };
+        const who = g?.people.map((p) => p.character.name) ?? [];
+        return h("li", { class: "kg-row", ...hover(mine), onclick: () => (cancelFit(), zoomTo(mine.nodes)) },
+          h("div", { class: "kg-row-head" },
+            h("span", { class: "kg-names" }, t.character.name),
+            h("span", { class: "kg-tally-count" }, String(t.count)),
+          ),
+          who.length ? h("div", { class: "kg-desc" }, who.length > 8 ? `${who.slice(0, 8).join(", ")} and ${who.length - 8} more` : who.join(", ")) : null,
+        );
+      })),
+      rest(res.tally.length - shown.length),
+    ];
+  }
+
+  const out: Child[] = [];
+  let left = 0;
+  for (const g of groups) {
+    const shown = take(g.people);
+    left += g.people.length - shown.length;
+    if (!shown.length) continue;
+    if (groups.length > 1) out.push(h("div", { class: "kg-subhead" }, `From ${g.start.name} · ${g.people.length}`));
+    out.push(h("ul", { class: "kg-rows" }, ...shown.map((p) => reachedRow(p, [{ start: g.start, path: p.path }]))));
+  }
+  out.push(rest(left));
+  return out;
+}
+
 function characterChip(c: Result["characters"][number]): HTMLElement {
   const mine = { nodes: new Set([c.id]), edges: new Set<string>() };
   return h("button", {
@@ -453,6 +616,10 @@ function characterChip(c: Result["characters"][number]): HTMLElement {
     }, c.name);
 }
 
+const SHOWS = ["list", "count", "rank", "common", "none"];
+/** What an empty field of the form means. */
+const PLACEHOLDERS: Record<string, string> = { limit: "usual", start: "everyone", steps: "none" };
+
 /** The tool call as a form: change the tool or any argument and it runs again. */
 function callForm(index: number, a: Answer): HTMLElement {
   const tool = TOOLS.find((t) => t.name === a.call.name) ?? TOOLS[0]!;
@@ -461,10 +628,12 @@ function callForm(index: number, a: Answer): HTMLElement {
     const args: Record<string, unknown> = {};
     for (const [name, p] of Object.entries(def.parameters.properties)) {
       const v = (form.elements.namedItem(name) as HTMLInputElement | null)?.value.trim();
-      if (v) args[name] = p.type === "integer" ? Number(v) : v;
+      if (v) args[name] = typeOf(p) === "integer" ? Number(v) : v;
     }
     return { name: toolName, arguments: args };
   };
+  // Outside Needle an argument may take more than its narrow form: a season, a range.
+  const typeOf = (p: { type: string; wide?: { type: string } }) => p.wide?.type ?? p.type;
   const form = h("form", {
     class: "kg-call",
     onsubmit: (e: Event) => {
@@ -476,16 +645,22 @@ function callForm(index: number, a: Answer): HTMLElement {
     h("select", {
         name: "__tool", title: "Which lookup to run",
         onchange: (e: Event) => {
-          // Carry over what still fits: the first name, and the season.
+          // Carry over what still fits: the names, the kind and the seasons.
           const next = TOOLS.find((t) => t.name === (e.target as HTMLSelectElement).value)!;
           const old = read(form, tool.name).arguments;
-          const names = [old.character, old.first, old.second].filter(Boolean) as string[];
+          const started = typeof old.start === "string" && !old.group ? old.start.split(/\s*,\s*/) : [];
+          const names = [old.character, old.first, old.second, ...started].filter(Boolean) as string[];
           const args: Record<string, unknown> = {};
           for (const name of Object.keys(next.parameters.properties)) {
             if (name === "character" || name === "first") args[name] = names[0];
             else if (name === "second") args[name] = names[1];
+            else if (name === "start") args[name] = names.join(", ") || old.group;
+            else if (name === "steps") args[name] = old.kind;
+            else if (name === "kind") args[name] = old.kind ?? (typeof old.steps === "string" ? old.steps.split(/\s*>\s*/)[0] : undefined);
+            else if (name === "season" || name === "seasons") args[name] = old.season ?? old.seasons;
             else if (old[name] !== undefined) args[name] = old[name];
           }
+          for (const name of Object.keys(args)) if (args[name] === undefined) delete args[name];
           rerun(index, { name: next.name, arguments: args });
         },
       },
@@ -495,15 +670,30 @@ function callForm(index: number, a: Answer): HTMLElement {
   for (const [name, p] of Object.entries(tool.parameters.properties)) {
     const understood = a.result.understood[name];
     const given = a.call.arguments[name];
+    const value = String(understood ?? given ?? "");
+    const title = given !== undefined && understood !== undefined && String(given) !== String(understood) ? `You said “${given}”` : p.description;
+    if (name === "show") {
+      // One of five ways to show the result: a choice, and it runs when changed.
+      form.append(
+        h("label", {},
+          h("span", {}, name),
+          h("select", { name, title, onchange: () => rerun(index, read(form, tool.name)) },
+            ...SHOWS.map((s) => h("option", { value: s, selected: s === (value || "list") }, s)),
+          ),
+        ),
+      );
+      continue;
+    }
+    const numeric = typeOf(p) === "integer";
     form.append(
       h("label", {},
         h("span", {}, name),
         h("input", {
-          name, value: String(understood ?? given ?? ""),
-          placeholder: tool.parameters.required?.includes(name) ? "required" : name === "limit" ? "best" : "any",
-          type: p.type === "integer" ? "number" : "text", min: p.minimum, max: p.maximum,
-          size: p.type === "integer" ? 3 : 14,
-          title: given !== undefined && understood !== undefined && String(given) !== String(understood) ? `You said “${given}”` : p.description,
+          name, value,
+          placeholder: tool.parameters.required?.includes(name) ? "required" : PLACEHOLDERS[name] ?? "any",
+          type: numeric ? "number" : "text", min: p.minimum, max: p.maximum,
+          size: numeric ? 3 : name === "steps" ? Math.max(14, Math.min(34, value.length)) : name === "seasons" || name === "season" || name === "limit" ? 5 : 14,
+          title,
         }),
       ),
     );
@@ -532,9 +722,12 @@ function renderAnswers(message?: string) {
     h("div", { class: "kg-answers-head" }, sourceLine(), h("button", { class: "kg-clear", onclick: clearAll, title: "Clear the result and restore the filters" }, "Clear ✕")),
     ...answers.map((a, i) => {
       const res = a.result;
+      const follows = res.tool === "follow_relationships";
       const list = res.tool === "list_characters" || (!res.relationships.length && !res.inferred?.length);
-      // A search shows its best matches and says how many there are; this asks for the rest.
-      const more = res.total !== undefined && res.total > res.relationships.length;
+      // A search shows its best matches and says how many there are, and a ranking its
+      // first ten; this asks for the rest.
+      const more = res.total !== undefined && res.total > (follows ? res.tally?.length ?? 0 : res.relationships.length);
+      const rows = res.relationships.length ? h("ul", { class: "kg-rows" }, ...res.relationships.map(relationshipRow)) : null;
       return h("section", { class: "kg-answer" },
         h("div", { class: "kg-understood" }, h("span", { class: "kg-label" }, "Understood as"), callForm(i, a)),
         // Caveats come before the count they qualify: "49 characters" reads as an answer
@@ -543,7 +736,12 @@ function renderAnswers(message?: string) {
         h("div", { class: `kg-summary${res.ok ? "" : " kg-miss"}` }, more ? res.summary.replace(/ Give a limit of \d+ to see them all\.$/, "") : res.summary),
         more ? h("button", { type: "button", class: "kg-more", title: "The rest match less well and are listed after these", onclick: () => rerun(i, { name: a.call.name, arguments: { ...a.call.arguments, limit: res.total } }) }, `Show all ${res.total}`) : null,
         list && res.characters.length ? h("div", { class: "kg-chips" }, ...res.characters.map(characterChip)) : null,
-        res.relationships.length ? h("ul", { class: "kg-rows" }, ...res.relationships.map(relationshipRow)) : null,
+        ...(follows ? followRows(res) : []),
+        // The people are the answer to a chain; the records they were reached by, each
+        // with its evidence, follow, folded away when there are many.
+        follows && rows
+          ? h("details", { class: "kg-paths", open: res.relationships.length <= 4 }, h("summary", {}, `The ${res.relationships.length === 1 ? "relationship" : `${res.relationships.length} relationships`} on ${res.relationships.length === 1 ? "this path" : "these paths"}, with evidence`), rows)
+          : rows,
         res.related?.length ? h("div", { class: "kg-subhead" }, "Recorded as another kind, but described in those terms") : null,
         res.related?.length ? h("ul", { class: "kg-rows" }, ...res.related.map(relationshipRow)) : null,
         res.inferred?.length ? h("ul", { class: "kg-rows" }, ...res.inferred.map(inferredRow)) : null,

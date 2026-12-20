@@ -112,6 +112,50 @@ export interface InferredHit {
   seasons?: number[];
 }
 
+// ---- follow_relationships ----
+
+/** What a followed chain is asked to show: the people reached, how many, the start
+ *  members ordered by how many, the people every start member reaches, or the start
+ *  members who reach no one. */
+export type Show = "list" | "count" | "rank" | "common" | "none";
+
+/** One step of a path: the person it arrives at and the recorded relationship it went by.
+ *  An inferred tie (a sibling worked out from a shared parent) names the relationships it
+ *  follows from and what it is. */
+export interface Hop {
+  to: string;
+  via: string[];
+  inferred?: string;
+}
+
+export interface Reached {
+  character: CharacterHit;
+  /** One path from the start member to this person; there may be others. */
+  path: Hop[];
+}
+
+/** The people one start member reaches. */
+export interface StartGroup {
+  start: CharacterHit;
+  people: Reached[];
+}
+
+/** The answer as ids and numbers, for a program to compare. Which key it has follows
+ *  from `show` and from whether there were steps:
+ *  - `members`: the start members themselves (list, no steps), `count`: how many;
+ *  - `people`: start id -> the ids reached, every start member included;
+ *  - `counts`: start id -> how many, zeros included;
+ *  - `ranking`: [start id, how many], largest first, ties by name, zeros left out, all of them;
+ *  - `common`: the ids every start member reaches; `none`: the start ids that reach no one. */
+export type FormAnswer =
+  | { members: string[] }
+  | { count: number }
+  | { people: Record<string, string[]> }
+  | { counts: Record<string, number> }
+  | { ranking: [id: string, count: number][] }
+  | { common: string[] }
+  | { none: string[] };
+
 /** What a tool returns. `highlight` is what the web app lights up; the text rendering
  *  for agents is derived from the rest (see render.ts). */
 export interface Result {
@@ -131,8 +175,18 @@ export interface Result {
    *  nonetheless puts them in the terms asked for (a marriage that ended in a killing). */
   related?: RelationshipHit[];
   /** search_story: how many relationships matched. `relationships` holds the best of
-   *  them, or as many as the caller's limit asked for. */
+   *  them, or as many as the caller's limit asked for. follow_relationships, for a
+   *  ranking: how many start members are in it, of which `tally` holds the first. */
   total?: number;
+  /** follow_relationships: what was asked to be shown. */
+  show?: Show;
+  /** follow_relationships: per start member, the people reached and a path to each.
+   *  Start members who reach no one are left out; for a ranking, those not listed are. */
+  groups?: StartGroup[];
+  /** follow_relationships, count and rank: start members with how many each reaches. */
+  tally?: { character: CharacterHit; count: number }[];
+  /** follow_relationships: the answer as ids and numbers. */
+  answer?: FormAnswer;
   /** For connection_between with no direct tie: each path is a chain of relationship ids. */
   paths?: string[][];
   notes: string[];

@@ -83,7 +83,7 @@ const SHOWN = 8;
  *  of them, and at most eight. With one: that many from the top of everything that
  *  matched. Either way `total` counts everything that matched, so a caller can say "8 of
  *  32" and ask for the rest. */
-export function searchRelationships(kg: KnowledgeGraph, query: string, opts: { season?: number; limit?: number } = {}): SearchFound {
+export function searchRelationships(kg: KnowledgeGraph, query: string, opts: { seasons?: readonly number[]; limit?: number } = {}): SearchFound {
   const idx = indexOf(kg);
   const base = [...new Set(terms(query))];
   if (!base.length) return { hits: [], total: 0 };
@@ -105,7 +105,7 @@ export function searchRelationships(kg: KnowledgeGraph, query: string, opts: { s
   const b = 0.6;
   const hits: SearchHit[] = [];
   for (const d of idx.docs) {
-    if (opts.season !== undefined && !d.rel.seasons.includes(opts.season)) continue;
+    if (opts.seasons && !d.rel.seasons.some((s) => opts.seasons!.includes(s))) continue;
     let score = 0;
     let matched = 0;
     for (const g of groups) {

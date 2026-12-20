@@ -127,7 +127,9 @@ describe("adding a model's reading", () => {
 
 describe("tool definitions", () => {
   test("stay within what a very small model handles", () => {
-    expect(TOOLS.length).toBeLessThanOrEqual(5);
+    // Needle is offered three of them; the sixth is for the rules and for larger models.
+    expect(TOOLS.length).toBeLessThanOrEqual(6);
+    expect(needleTools().length).toBeLessThanOrEqual(3);
     for (const t of TOOLS) {
       expect(t.name).toMatch(/^[a-z_]+$/);
       // flat arguments only: strings and integers, no enums, no nesting

@@ -353,7 +353,66 @@
   color: #e8c98a;
 }
 
+/* ---- chains, counts and rankings ---- */
+
+/* A path, read left to right: a name, the kind of relationship, the next name. */
+.kg-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem;
+  margin-top: 0.2rem;
+  font-size: 0.75rem;
+  color: #e8d4d8;
+}
+
+.kg-path .kg-badge::after {
+  content: " →";
+}
+
+.kg-tally {
+  counter-reset: kg-rank;
+}
+
+.kg-tally .kg-row {
+  counter-increment: kg-rank;
+}
+
+.kg-tally .kg-names::before {
+  content: counter(kg-rank) ". ";
+  font-weight: 400;
+  color: #a08a9c;
+}
+
+.kg-tally-count {
+  margin-left: auto;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 0.95rem;
+  color: #ffd4e5;
+}
+
+.kg-paths {
+  margin-top: 0.5rem;
+}
+
+.kg-paths > summary {
+  margin-bottom: 0.3rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #a08a9c;
+  cursor: pointer;
+}
+
 /* ---- highlighting on the graph ---- */
+
+/* The number a ranking or a count gives a character, above its node. */
+#network g.node text.kg-count {
+  font-family: system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  fill: #ffd4e5;
+}
 
 #network g.node,
 #network .link-group {

@@ -9,24 +9,23 @@ import { searchRelationships } from "./search.ts";
 import type { Character, CharacterHit, InferredHit, KnowledgeGraph, Relationship, RelationshipHit, Result } from "./types.ts";
 import { REL_TYPES } from "./types.ts";
 import { PERIOD } from "./schema.ts";
-import { inPeriod, toGroup, toKind, toSeason, type KindFilter } from "./vocab.ts";
+import { during, inPeriod, inSeasons, readSeasons, seasonsText, toGroup, toKind, type KindFilter } from "./vocab.ts";
 
 /** Evidence entries carried per relationship in a result. Legacy name-matched cites run
  *  to 170 per relationship; quoted evidence is what a reader needs, a few at a time. */
 const EVIDENCE_CAP = 6;
 
-const charHit = (c: Character): CharacterHit => {
+export const charHit = (c: Character): CharacterHit => {
   const hit: CharacterHit = { id: c.id, name: c.name, group: c.group, seasons: c.seasons };
   if (c.aliases.length) hit.aliases = c.aliases;
   return hit;
 };
 
-function relHit(kg: KnowledgeGraph, r: Relationship, season?: number): RelationshipHit {
-  // Prefer quoted evidence, and evidence from the season that was asked about.
-  const prefix = season !== undefined ? `S${String(season).padStart(2, "0")}` : undefined;
-  const ranked = [...r.evidence].sort(
-    (a, b) => Number(!!b.quote) - Number(!!a.quote) || Number(!!prefix && b.episode.startsWith(prefix)) - Number(!!prefix && a.episode.startsWith(prefix)),
-  );
+export function relHit(kg: KnowledgeGraph, r: Relationship, seasons?: Seasons): RelationshipHit {
+  // Prefer quoted evidence, and evidence from the seasons that were asked about.
+  const prefixes = (seasons ?? []).map((s) => `S${String(s).padStart(2, "0")}`);
+  const asked = (e: { episode: string }) => Number(prefixes.some((p) => e.episode.startsWith(p)));
+  const ranked = [...r.evidence].sort((a, b) => Number(!!b.quote) - Number(!!a.quote) || asked(b) - asked(a));
   const hit: RelationshipHit = {
     id: r.id,
     source: charHit(kg.byId.get(r.source)!),
@@ -42,14 +41,14 @@ function relHit(kg: KnowledgeGraph, r: Relationship, season?: number): Relations
   return hit;
 }
 
-const typeOrder = (t: string) => {
+export const typeOrder = (t: string) => {
   const i = (REL_TYPES as readonly string[]).indexOf(t);
   return i < 0 ? REL_TYPES.length : i;
 };
 
 /** Inferred ties as a result carries them: the ties, and the recorded relationships they
  *  rest on that the result does not already list. */
-function inferredHits(kg: KnowledgeGraph, found: Inferred[], listed: Relationship[], season?: number): Pick<Result, "inferred" | "support"> {
+function inferredHits(kg: KnowledgeGraph, found: Inferred[], listed: Relationship[], season?: Seasons): Pick<Result, "inferred" | "support"> {
   if (!found.length) return {};
   const have = new Set(listed.map((r) => r.id));
   const support = new Map<string, Relationship>();
@@ -65,7 +64,7 @@ function inferredHits(kg: KnowledgeGraph, found: Inferred[], listed: Relationshi
   return { inferred, support: [...support.values()].map((r) => relHit(kg, r, season)) };
 }
 
-function result(tool: string, partial: Partial<Result> & { summary: string }): Result {
+export function result(tool: string, partial: Partial<Result> & { summary: string }): Result {
   const relationships = partial.relationships ?? [];
   const characters = partial.characters ?? [];
   const inferred = partial.inferred ?? [];
@@ -74,6 +73,11 @@ function result(tool: string, partial: Partial<Result> & { summary: string }): R
   const nodes = new Set<string>(characters.map((c) => c.id));
   for (const r of [...relationships, ...support, ...related]) nodes.add(r.source.id).add(r.target.id);
   for (const i of inferred) nodes.add(i.self.id).add(i.other.id);
+  for (const g of partial.groups ?? []) {
+    nodes.add(g.start.id);
+    for (const p of g.people) nodes.add(p.character.id);
+  }
+  for (const t of partial.tally ?? []) nodes.add(t.character.id);
   return {
     tool,
     ok: partial.ok ?? true,
@@ -85,6 +89,10 @@ function result(tool: string, partial: Partial<Result> & { summary: string }): R
     ...(related.length ? { related } : {}),
     ...(partial.paths ? { paths: partial.paths } : {}),
     ...(partial.total !== undefined ? { total: partial.total } : {}),
+    ...(partial.show ? { show: partial.show } : {}),
+    ...(partial.groups ? { groups: partial.groups } : {}),
+    ...(partial.tally ? { tally: partial.tally } : {}),
+    ...(partial.answer ? { answer: partial.answer } : {}),
     notes: partial.notes ?? [],
     misread: partial.misread ?? [],
     highlight: { nodes: [...nodes], edges: [...new Set([...relationships, ...support, ...related].map((r) => r.id))] },
@@ -101,24 +109,37 @@ function unknownName(kg: KnowledgeGraph, tool: string, asked: unknown): Result {
   });
 }
 
-function seasonArg(v: unknown, notes: string[], misread: string[]): number | undefined {
+/** The seasons a result is limited to; undefined for all of them. */
+export type Seasons = readonly number[] | undefined;
+
+/** One season or several: 3, "season three", "1-4", "the first four", "after season 5". */
+export function seasonArg(v: unknown, notes: string[], misread: string[]): Seasons {
   if (v === undefined || v === null || v === "") return undefined;
-  const s = toSeason(v);
-  if (s === undefined || !inPeriod(s)) {
+  const { seasons: s, unread } = readSeasons(v);
+  if (!s?.length || !s.every(inPeriod)) {
     misread.push("season");
     notes.push(`Season ${JSON.stringify(v)} is not one of ${PERIOD.first} to ${PERIOD.last}, so all seasons are shown.`);
     return undefined;
   }
+  // Part of the phrase was read and part was not: say so, since the part that was read
+  // looks like a whole answer.
+  if (unread) {
+    misread.push("season");
+    notes.push(`In ${JSON.stringify(v)}, "${unread}" was not understood; this shows ${PERIOD.name}${s.length === 1 ? "" : "s"} ${seasonsText(s)}.`);
+  }
   return s;
 }
 
+/** How a result says the seasons back: the number for one, "1-4" for several. */
+export const saidSeasons = (s: readonly number[]): string | number => (s.length === 1 ? s[0]! : seasonsText(s));
+
 /** How many to return: a whole number of at least one, as a number or as digits. */
-function limitArg(v: unknown, notes: string[], misread: string[]): number | undefined {
+export function limitArg(v: unknown, notes: string[], misread: string[]): number | undefined {
   if (v === undefined || v === null || v === "") return undefined;
   const n = typeof v === "number" ? v : typeof v === "string" && /^\s*\d+\s*$/.test(v) ? Number(v) : NaN;
   if (!Number.isInteger(n) || n < 1) {
     misread.push("limit");
-    notes.push(`Limit ${JSON.stringify(v)} is not a whole number of at least 1, so the best matches are shown.`);
+    notes.push(`Limit ${JSON.stringify(v)} is not a whole number of at least 1, so the usual number is shown.`);
     return undefined;
   }
   return n;
@@ -150,10 +171,13 @@ function selfIsChild(kg: KnowledgeGraph, r: Relationship, self: string): boolean
   return undefined;
 }
 
-function applyKind(kg: KnowledgeGraph, rels: Relationship[], k: KindFilter, self: string, notes: string[]): Relationship[] {
+/** `strict`: a relationship recorded without a kind matches only a word for its whole
+ *  type. Otherwise the wording of its description stands in for the missing kind, which
+ *  is what data from before kinds were recorded needs. */
+function applyKind(kg: KnowledgeGraph, rels: Relationship[], k: KindFilter, self: string, notes: string[], strict = false): Relationship[] {
   const ofType = rels.filter((r) => r.type === k.type);
   if (!k.kinds && !k.pattern) return ofType;
-  let fine = ofType.filter((r) => (r.kind ? k.kinds?.includes(r.kind) && (!k.must || k.must.test(r.description)) : k.pattern?.test(`${r.description} ${r.id}`)));
+  let fine = ofType.filter((r) => (r.kind ? k.kinds?.includes(r.kind) && (!k.must || k.must.test(r.description)) : !strict && k.pattern?.test(`${r.description} ${r.id}`)));
   const worded = fine.length > 0;
   // Direction is recorded where the data states the kind (source -> target).
   if (k.side) fine = fine.filter((r) => !r.kind || (k.side === "source" ? r.source : r.target) === self);
@@ -170,21 +194,50 @@ function applyKind(kg: KnowledgeGraph, rels: Relationship[], k: KindFilter, self
     });
   }
   if (k.role && fine.length) {
-    const narrowed = fine.filter((r) => k.role!.pattern.test(r.description));
-    if (narrowed.length) fine = narrowed;
-    else notes.push(`The descriptions do not say which of these is the ${k.role.label}.`);
+    // The graph records a spouse or a parent, not a husband or a father: only the
+    // description says which. One that says so is kept; one that names another role and
+    // not this one is dropped; one that says neither is kept, and the result says so.
+    // (Most marriages are described without the word "husband" or "wife".)
+    const role = k.role;
+    const said = (r: Relationship) => role.pattern.test(r.description);
+    const kept = fine.filter((r) => said(r) || !role.others.some((p) => p.test(r.description)));
+    const unsaid = kept.filter((r) => !said(r)).length;
+    if (unsaid) notes.push(unsaid === kept.length ? `The descriptions do not say which of these is the ${role.label}.` : `${unsaid} of these ${unsaid === 1 ? "is" : "are"} included because the description does not say who is the ${role.label}.`);
+    fine = kept;
   }
   const open = fine.filter((r) => unsure.has(r)).length;
   if (open) notes.push(`${open === fine.length ? (open === 1 ? "This relationship is" : "These relationships are") : `${open} of these ${open === 1 ? "is" : "are"}`} recorded without saying who is the parent and who the child, so ${open === 1 ? "it" : "they"} may be the other way round.`);
   // Where the data states the kind, "none" is the answer. Where it does not, the wording
   // of a description is a weak signal, so a miss falls back to the whole type and says so.
   // (Parent-and-child relationships that all point the other way are not a miss.)
-  if (fine.length || worded || !ofType.length || ofType.some((r) => r.kind)) return fine;
+  if (strict || fine.length || worded || !ofType.length || ofType.some((r) => r.kind)) return fine;
   notes.push(`Nothing is recorded specifically as ${k.label}; showing every ${k.type} relationship instead.`);
   return ofType;
 }
 
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+/** What one kind word asks for, standing on one character: the recorded relationships
+ *  that match (with `kind` null, all of them), and the kin the word implies that is not
+ *  on record. relationships_of answers with this; follow_relationships takes each step of
+ *  a chain with it, so a step means what the same word means there. */
+export function tiesOf(kg: KnowledgeGraph, c: Character, kind: KindFilter | null, seasons: Seasons, notes: string[], strict = false): { rels: Relationship[]; found: Inferred[] } {
+  let rels = (kg.edgesOf.get(c.id) ?? []).filter((r) => during(seasons, r.seasons));
+  if (!kind) return { rels, found: [] };
+  rels = applyKind(kg, rels, kind, c.id, notes, strict);
+  // Kin that follows from other relationships: worked out where it is not on record.
+  if (!kind.derive) return { rels, found: [] };
+  if (kind.derive === "grandparent" || kind.derive === "grandchild") {
+    // A recorded grandparent tie does not say who is the elder; the parent records may.
+    const wantElder = kind.derive === "grandparent";
+    rels = rels.filter((r) => {
+      const them = kg.byId.get(r.source === c.id ? r.target : r.source)!;
+      const elder = isGrandparentOf(kg, them.id, c.id) ? true : isGrandparentOf(kg, c.id, them.id) ? false : (them.group === "child") !== (c.group === "child") ? c.group === "child" : undefined;
+      return elder === undefined || elder === wantElder;
+    });
+  }
+  return { rels, found: inferKin(kg, c, kind.derive, seasons) };
+}
+
+export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 const also = (alts: Character[]) => `Other characters this name could mean: ${alts.map((c) => `${c.name} (${c.id})`).join(", ")}.`;
 
 // ---- relationships_of ----
@@ -199,37 +252,17 @@ export function relationshipsOf(kg: KnowledgeGraph, args: { character?: unknown;
   const understood: Result["understood"] = { character: c.name };
   if (m.alternatives.length) notes.push(also(m.alternatives));
 
-  let rels = kg.edgesOf.get(c.id) ?? [];
   const season = seasonArg(args.season, notes, misread);
-  if (season !== undefined) {
-    rels = rels.filter((r) => r.seasons.includes(season));
-    understood.season = season;
-  }
+  if (season !== undefined) understood.season = saidSeasons(season);
   const kind = toKind(args.kind);
   if (kind) {
-    rels = applyKind(kg, rels, kind, c.id, notes);
     understood.kind = kind.label;
   } else if (kind === undefined) {
     misread.push("kind");
     notes.push(`"${String(args.kind)}" is not a kind of relationship I recognise, so every kind is shown.`);
   }
-
+  const { rels, found } = tiesOf(kg, c, kind ?? null, season, notes);
   const other = (r: Relationship) => (r.source === c.id ? r.target : r.source);
-
-  // Kin that follows from other relationships: worked out where it is not on record.
-  let found: Inferred[] = [];
-  if (kind?.derive) {
-    if (kind.derive === "grandparent" || kind.derive === "grandchild") {
-      // A recorded grandparent tie does not say who is the elder; the parent records may.
-      const wantElder = kind.derive === "grandparent";
-      rels = rels.filter((r) => {
-        const them = kg.byId.get(other(r))!;
-        const elder = isGrandparentOf(kg, them.id, c.id) ? true : isGrandparentOf(kg, c.id, them.id) ? false : (them.group === "child") !== (c.group === "child") ? c.group === "child" : undefined;
-        return elder === undefined || elder === wantElder;
-      });
-    }
-    found = inferKin(kg, c, kind.derive, season);
-  }
 
   // "Andrew's dad" matches his father and his stepfather: the plain parent goes first and
   // the other is named for what the description says he is.
@@ -248,7 +281,7 @@ export function relationshipsOf(kg: KnowledgeGraph, args: { character?: unknown;
 
   const sorted = [...rels].sort((a, b) => typeOrder(a.type) - typeOrder(b.type) || Number(step(a)) - Number(step(b)) || degree(kg, other(b)) - degree(kg, other(a)));
   const total = sorted.length + found.length;
-  const scope = `${kind ? `${kind.label} ` : ""}relationship${total === 1 ? "" : "s"}${season !== undefined ? ` in season ${season}` : ""}`;
+  const scope = `${kind ? `${kind.label} ` : ""}relationship${total === 1 ? "" : "s"}${inSeasons(season)}`;
   const split = !found.length ? "" : sorted.length ? `: ${sorted.length} on record, ${found.length} inferred from other relationships` : `, none on record: ${found.length === 1 ? "it is" : "they are"} inferred from other relationships`;
   return result(tool, {
     summary: `${c.name} has ${total || "no"} ${scope}${split}.`,
@@ -376,8 +409,8 @@ export function listCharacters(kg: KnowledgeGraph, args: { season?: unknown; gro
   let chars = kg.characters;
   const season = seasonArg(args.season, notes, misread);
   if (season !== undefined) {
-    chars = chars.filter((c) => c.seasons.includes(season));
-    understood.season = season;
+    chars = chars.filter((c) => during(season, c.seasons));
+    understood.season = saidSeasons(season);
   }
   let group: string | undefined;
   if (typeof args.group === "string" && args.group.trim()) {
@@ -393,7 +426,7 @@ export function listCharacters(kg: KnowledgeGraph, args: { season?: unknown; gro
   const sorted = [...chars].sort((a, b) => degree(kg, b.id) - degree(kg, a.id) || a.name.localeCompare(b.name));
   const what = group ? `${group} character${sorted.length === 1 ? "" : "s"}` : `character${sorted.length === 1 ? "" : "s"}`;
   return result(tool, {
-    summary: `${sorted.length || "No"} ${what}${season !== undefined ? ` in season ${season}` : ""}.`,
+    summary: `${sorted.length || "No"} ${what}${inSeasons(season)}.`,
     understood,
     characters: sorted.map(charHit),
     notes,
@@ -429,12 +462,12 @@ export function listRelationships(kg: KnowledgeGraph, args: { kind?: unknown; se
   if (!kind && season === undefined) {
     return result(tool, { ok: false, summary: "Give a kind of relationship, a season, or both.", notes, misread });
   }
-  if (season !== undefined) understood.season = season;
+  if (season !== undefined) understood.season = saidSeasons(season);
   // A kind word can carry a side ("victims", "boss"); with no character to stand on it,
   // only the kind is meant.
   if (kind) understood.kind = kind.side && !kind.role ? kind.label.replace(/ \(.*\)$/, kind.kinds?.[0] ? ` (${kind.kinds[0]})` : "") : kind.label;
 
-  const pool = season === undefined ? kg.relationships : kg.relationships.filter((r) => r.seasons.includes(season));
+  const pool = kg.relationships.filter((r) => during(season, r.seasons));
   let recorded = pool;
   let worded: Relationship[] = [];
   if (kind) {
@@ -455,7 +488,7 @@ export function listRelationships(kg: KnowledgeGraph, args: { kind?: unknown; se
   const weight = (r: Relationship) => degree(kg, r.source) + degree(kg, r.target);
   const inOrder = (rs: Relationship[]) => [...rs].sort((a, b) => (a.seasons[0] ?? 9) - (b.seasons[0] ?? 9) || weight(b) - weight(a));
   const what = kind ? `${understood.kind} ` : "";
-  const where = season !== undefined ? ` in season ${season}` : "";
+  const where = inSeasons(season);
   const noun = (n: number) => `relationship${n === 1 ? "" : "s"}`;
   const summary = !kind ? `${plural(recorded.length, "relationship")} ${recorded.length === 1 ? "is" : "are"} active${where}.`
     : `${recorded.length || "No"} ${noun(recorded.length)} ${recorded.length === 1 ? "is" : "are"} recorded as ${what.trim()}${where}${worded.length ? `; ${worded.length} more ${worded.length === 1 ? "is" : "are"} recorded as another kind but described in those terms` : ""}.`;
@@ -478,14 +511,14 @@ export function searchStory(kg: KnowledgeGraph, args: { text?: unknown; season?:
   const misread: string[] = [];
   const season = seasonArg(args.season, notes, misread);
   const understood: Result["understood"] = { text };
-  if (season !== undefined) understood.season = season;
+  if (season !== undefined) understood.season = saidSeasons(season);
   if (!text) return result(tool, { ok: false, summary: "No search words were given.", understood, notes, misread });
   // "all" is a limit too: it is resolved to the number that matched.
   const everything = typeof args.limit === "string" && /^\s*(all|every(thing)?)\s*$/i.test(args.limit);
   const asked = everything ? Infinity : limitArg(args.limit, notes, misread);
-  const { hits, total } = searchRelationships(kg, text, { ...(season !== undefined ? { season } : {}), ...(asked !== undefined ? { limit: asked } : {}) });
+  const { hits, total } = searchRelationships(kg, text, { ...(season !== undefined ? { seasons: season } : {}), ...(asked !== undefined ? { limit: asked } : {}) });
   if (asked !== undefined) understood.limit = everything ? total : asked;
-  const where = season !== undefined ? ` in season ${season}` : "";
+  const where = inSeasons(season);
   return result(tool, {
     // The count that matched is stated even when fewer are returned: "8 relationships
     // mention it" would read as the whole answer.

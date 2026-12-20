@@ -14,9 +14,7 @@ import { inStory } from "./search.ts";
 import { callTool, trustworthy } from "./tools.ts";
 import type { Character, KnowledgeGraph, ToolCall } from "./types.ts";
 import { SCHEMA, wordList } from "./schema.ts";
-import { IN_LAW, PERIOD_PHRASE, isStopword, seasonInText, stem, toGroup, toKind, words } from "./vocab.ts";
-
-const SEASON_PHRASE = PERIOD_PHRASE;
+import { IN_LAW, inPeriod, isStopword, looseSeasonWord, seasonsInText, seasonsText, stem, toGroup, toKind, words } from "./vocab.ts";
 
 /** Words that mean "list them" rather than naming a topic to search for. */
 const LISTING = new Set(["cast", "everyone", "everybody", "people", "new", "appear", "appears", "appeared", "introduced", "name", "names"].map(stem));
@@ -28,7 +26,9 @@ const WHOLE_KIND = new Set(wordList(SCHEMA.questions.whole_kind).map(stem));
 
 /** What lookup alone can tell about a question. */
 interface Reading {
-  season: number | undefined;
+  /** The season argument: a number for one season, "1-4" for several, and the question's
+   *  own wording where part of it could not be read, so that the lookup says so. */
+  season: number | string | undefined;
   /** The question's words, season phrase removed. */
   raw: string[];
   mentions: Mention[];
@@ -40,14 +40,32 @@ interface Reading {
   kind: string | undefined;
 }
 
+/** Rules that can be switched off, so that the eval can measure what each one changes
+ *  (eval/run.ts --no-leading-slip).
+ *
+ *  leadingPossessiveSlip: a possessive at the very start of a question is a strong sign
+ *  that the word is a name ("brie's relationships"), so one slip of spelling is allowed
+ *  there, where inside a sentence it is not. Measured before it was switched on: see the
+ *  README. */
+export const RULES = { leadingPossessiveSlip: true };
+
 function read(kg: KnowledgeGraph, question: string): Reading {
-  const text = question.replace(SEASON_PHRASE, " ");
+  const s = seasonsInText(question);
+  const text = s.rest;
+  const readable = !!s.seasons && s.seasons.length > 0 && s.seasons.every(inPeriod) && !s.unread;
+  const season = readable ? (s.seasons!.length === 1 ? s.seasons![0] : seasonsText(s.seasons!)) : s.seasons ? s.said : looseSeasonWord(text);
   const mentions = findMentions(kg, text);
   const raw = text.split(/\s+/).filter(Boolean);
+  const first = raw[0]?.replace(/[^\w'’]+$/, "") ?? "";
+  if (RULES.leadingPossessiveSlip && /['’]s$/i.test(first) && !mentions.some((m) => m.start === 0)) {
+    const word = words(first).join(" ");
+    const m = nameLike(kg, word) ? resolveName(kg, word) : null;
+    if (m && m.score >= 0.55) mentions.unshift({ character: m.character, alternatives: m.alternatives, start: 0, end: 1, text: raw[0]!, possessive: true });
+  }
   const inMention = (i: number) => mentions.some((m) => i >= m.start && i < m.end);
   const content = raw.flatMap((w, i) => (inMention(i) ? [] : words(w))).filter((w) => !isStopword(w));
   return {
-    season: seasonInText(question),
+    season,
     raw,
     mentions,
     people: mentions.filter((m, i) => mentions.findIndex((o) => o.character === m.character) === i),
@@ -104,8 +122,204 @@ const relationshipsOf = (r: Reading, c: Character, word: string | undefined): To
 };
 const connectionBetween = (a: Character, b: Character): ToolCall => ({ name: "connection_between", arguments: { first: a.name, second: b.name } });
 
+// ---- chains, counts, rankings and comparisons: follow_relationships ----
+//
+// One lookup answers "Bree's husbands". These need the form with steps and a way of
+// showing the result, and each is recognised by something exact:
+//   a chain      a possessive on a kind word, or "of": "Bree's husband's enemies",
+//                "the kids of Paul's victims"
+//   count        "how many"
+//   rank         "most", "fewest", and "more" between two names
+//   common       "both", "in common", "share", between two or more names
+//   none         "never", "no", "without", of a group or of everyone
+// Relative clauses ("the people who work for the man Gaby had an affair with") are not
+// read. A question that one of the other tools answers is left to it.
+
+interface Tok {
+  /** The word without punctuation or a possessive ending, lower case. */
+  word: string;
+  /** As typed, without the possessive ending: what toKind and toGroup are given. */
+  core: string;
+  possessive: boolean;
+  inMention: boolean;
+  /** Names a kind of relationship ("husband", "enemies", "killed", "ex-wife"). */
+  kind: boolean;
+  /** Names one only together with the next word ("works for"). */
+  joins?: boolean;
+}
+
+function tokens(r: Reading): Tok[] {
+  const toks: Tok[] = r.raw.map((raw, i) => {
+    const bare = raw.replace(/^[^\w]+|[^\w'’]+$/g, "");
+    const possessive = /(['’]s|s['’])$/i.test(bare);
+    const core = bare.replace(/['’]s?$/i, "");
+    const inMention = r.mentions.some((m) => i >= m.start && i < m.end);
+    return { word: words(core).join(" "), core, possessive, inMention, kind: !inMention && !!toKind(core) };
+  });
+  // "work for", "works under": two words that name a kind only together.
+  toks.forEach((t, i) => {
+    const next = toks[i + 1];
+    if (t.kind || t.inMention || t.possessive || !next || next.kind || next.inMention) return;
+    if (toKind(`${t.core} ${next.core}`)) t.kind = next.kind = t.joins = true;
+  });
+  return toks;
+}
+
+type Cue = "count" | "rank" | "common" | "none";
+
+function cueOf(toks: Tok[], people: number): { show: Cue; fewest?: true } | undefined {
+  const w = toks.map((t) => (t.inMention ? "" : t.word));
+  const has = (...xs: string[]) => xs.some((x) => w.includes(x));
+  const pair = (a: string, b: string) => w.some((x, i) => x === a && w[i + 1] === b);
+  if (people === 0 && has("never", "no", "without", "none")) return { show: "none" };
+  if (has("fewest", "least")) return { show: "rank", fewest: true };
+  if (has("most") || (people >= 2 && has("more"))) return { show: "rank" };
+  if (pair("how", "many") || pair("number", "of")) return { show: "count" };
+  if (people >= 2 && (has("both", "common", "share", "shares", "shared", "mutual"))) return { show: "common" };
+  return undefined;
+}
+
+/** The kind words starting at `i`, as one step. "ex husband" and "business partner" are
+ *  one step: both words are of one type of relationship. "husband work" is two ("who does
+ *  Gaby's husband work for"). A possessive closes a step ("husband's" | "enemies"). */
+function phraseAt(toks: Tok[], i: number): { text: string; end: number; possessive: boolean } {
+  const type = toKind(toks[i]!.core)?.type;
+  let j = i + 1;
+  while (j < toks.length && !toks[j - 1]!.possessive && toks[j]!.kind && (toks[j - 1]!.joins || toKind(toks[j]!.core)?.type === type)) j++;
+  return { text: toks.slice(i, j).map((t) => t.core).join(" "), end: j, possessive: toks[j - 1]!.possessive };
+}
+
+const ARTICLES = new Set(["the", "all", "a", "an", "each", "every", "their", "his", "her"]);
+
+/** The steps that grammar hangs on one thing in the sentence, a name or a group word at
+ *  [start, end): those its possessive leads to ("Bree's husband's enemies") and then
+ *  those that take it with "of" ("the enemies of ..."), nearest first. */
+function chainAt(toks: Tok[], at: { start: number; end: number; possessive: boolean }): { steps: string[]; used: Set<number> } {
+  const steps: string[] = [];
+  const used = new Set<number>();
+  for (let k = at.start; k < at.end; k++) used.add(k);
+  let i = at.end;
+  let open = at.possessive;
+  while (open) {
+    // "Bree's second husband", "Gaby's teenage gardener": a describing word may come between.
+    let j = i;
+    while (j < toks.length && j < i + 2 && !toks[j]!.kind && !toks[j]!.inMention && toks[j]!.word && !isStopword(toks[j]!.word)) j++;
+    if (!toks[j]?.kind) break;
+    const p = phraseAt(toks, j);
+    steps.push(p.text);
+    for (let k = i; k < p.end; k++) used.add(k);
+    open = p.possessive;
+    i = p.end;
+  }
+  let j = at.start - 1;
+  for (;;) {
+    while (j >= 0 && ARTICLES.has(toks[j]!.word)) j--;
+    if (toks[j]?.word !== "of") break;
+    let e = j - 1;
+    while (e >= 0 && toks[e]!.kind && !toks[e]!.possessive) e--;
+    if (e === j - 1) break;
+    steps.push(toks.slice(e + 1, j).map((t) => t.core).join(" "));
+    for (let k = e + 1; k <= j; k++) used.add(k);
+    j = e;
+  }
+  return { steps, used };
+}
+
+/** A kind word that is a verb names one end of a directed record by where it stands:
+ *  before what it is said of ("who killed Bree's husband": killed by), or after ("who
+ *  did Bree's husband kill": victims). With nothing it is said of, the subject acts
+ *  ("who killed the most people": victims). */
+function sided(toks: Tok[], text: string, of?: { start: number; end: number }): string {
+  const verb = words(text).map(stem).find((w) => w in ENDS);
+  if (!verb) return text;
+  const at = toks.findIndex((t) => !t.inMention && stem(t.word) === verb);
+  if (at < 0) return text;
+  if (!ACTS.has(verb) && !["for", "under"].includes(toks[at + 1]?.word ?? "")) return text;
+  const by = toks[at + 1]?.word === "by";
+  if (!of) return ENDS[verb]![by || PASSIVE.has(toks[at - 1]?.word ?? "") ? 1 : 0]!;
+  const before = of.end <= at;
+  const passive = by || (!toks[at]!.word.endsWith("ing") && (PASSIVE.has(toks[of.start - 1]?.word ?? "") || toks.slice(of.end, at).some((t) => PASSIVE.has(t.word))));
+  return ENDS[verb]![(before ? !passive : by) ? 0 : 1]!;
+}
+
+function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
+  const toks = tokens(r);
+  const cue = cueOf(toks, r.people.length);
+  const call = (start: string | undefined, steps: string[], show?: Cue): ToolCall => ({
+    name: "follow_relationships",
+    arguments: {
+      ...(start ? { start } : {}),
+      ...(steps.length ? { steps: steps.join(", ") } : {}),
+      ...(show ? { show } : {}),
+      ...(r.season !== undefined ? { seasons: r.season } : {}),
+      // The ranking runs from most to fewest, so the fewest are at its end: list all of it.
+      ...(cue?.fewest ? { limit: "all" } : {}),
+    },
+  });
+  /** The first kind word not already part of a chain, as a step. */
+  const loose = (used: Set<number>, of?: { start: number; end: number }): string | undefined => {
+    const i = toks.findIndex((t, k) => t.kind && !used.has(k));
+    return i < 0 ? undefined : sided(toks, phraseAt(toks, i).text, of);
+  };
+  const names = r.people.map((m) => m.character.name).join(", ");
+
+  if (r.people.length >= 2) {
+    // Two or more people and a word that compares them.
+    if (!cue) return undefined;
+    const used = new Set<number>();
+    r.mentions.forEach((m) => { for (let k = m.start; k < m.end; k++) used.add(k); });
+    const step = loose(used);
+    if (cue.show !== "common" && !step) return undefined;
+    return call(names, step ? [step] : [], cue.show);
+  }
+
+  if (r.people.length === 1) {
+    const m = r.people[0]!;
+    const chain = chainAt(toks, m);
+    if (chain.steps.length) {
+      // "who killed Bree's husband", "who does Gaby's husband work for": a kind word
+      // outside the chain is one more step, taken from where the chain arrives.
+      const span = { start: Math.min(...chain.used), end: Math.max(...chain.used) + 1 };
+      const last = loose(chain.used, span);
+      const steps = last ? [...chain.steps, last] : chain.steps;
+      if (steps.length >= 2) return call(m.character.name, steps, cue?.show === "count" ? "count" : undefined);
+    }
+    // "how many kids does Bree have": people, where relationships_of counts relationships.
+    if (cue?.show === "count" && r.kind) return call(m.character.name, [directed(r, m.character, r.kind) ?? r.kind], "count");
+    return undefined;
+  }
+
+  // No one is named: a group, or everyone.
+  const groups = new Set(kg.characters.map((c) => c.group));
+  const isGroup = (t: Tok) => !t.inMention && !!toGroup(t.core, groups);
+  const after = (i: number, ...ws: string[]) => {
+    let j = i - 1;
+    while (j >= 0 && ARTICLES.has(toks[j]!.word)) j--;
+    return j >= 0 && ws.includes(toks[j]!.word);
+  };
+  // Many words name both a group and a kind ("kids", "husbands", "enemies"). One is the
+  // group asked about when it can be nothing else, when it is a possessive, when it
+  // follows "which", or when it is what "of" or "among" points at.
+  const gi = toks.findIndex((t, i) => isGroup(t) && (!t.kind || t.possessive || after(i, "which", "what", "of", "among")));
+  const group = gi < 0 ? undefined : toGroup(toks[gi]!.core, groups);
+  const chain = gi < 0 ? { steps: [] as string[], used: new Set<number>() } : chainAt(toks, { start: gi, end: gi + 1, possessive: toks[gi]!.possessive });
+  const last = loose(chain.used, gi < 0 ? undefined : { start: Math.min(...chain.used), end: Math.max(...chain.used) + 1 });
+  const steps = last && (cue || chain.steps.length) ? [...chain.steps, last] : chain.steps;
+  const anyWord = toks.some((t) => !t.inMention && !t.kind && !!t.word && !isStopword(t.word) && toKind(t.core) === null);
+
+  if (cue?.show === "rank" && (steps.length || anyWord)) return call(group, steps, "rank");
+  if (cue?.show === "none" && steps.length) return call(group, steps, "none");
+  if (cue?.show === "count" && group && steps.length) return call(group, steps, "count");
+  // "the housewives' husbands", "the kids of the villains".
+  if (!cue && group && chain.steps.length) return call(group, steps);
+  return undefined;
+}
+
 function byRules(kg: KnowledgeGraph, r: Reading): ToolCall[] {
   const withSeason = <T extends Record<string, unknown>>(args: T) => (r.season !== undefined ? { ...args, season: r.season } : args);
+
+  const form = formCall(kg, r);
+  if (form) return [form];
 
   if (r.people.length >= 2) return [connectionBetween(r.people[0]!.character, r.people[1]!.character)];
 
@@ -201,6 +415,9 @@ export function routeWithModel(kg: KnowledgeGraph, question: string, calls: Tool
   const offered = calls.length ? calls : withheld;
   const call = offered[0];
   if (!call) return set("it declined to call a tool");
+  // A chain, a count, a ranking or a comparison is read by rule from exact words, into a
+  // form the model is not offered.
+  if (rules[0]?.name === "follow_relationships") return set("the question asks for a chain, a count or a comparison, which the lookup rules read");
   const args = call.arguments ?? {};
   const known = r.people.map((m) => m.character);
 
