@@ -189,3 +189,21 @@ needed, `proposed`; append entries for additions.
 
 Change nothing but your own `review/season_N.json`. If the corpus or the tools are
 wrong or missing something, say so in your report instead of editing them.
+
+## Merging the reviews
+
+`base.json` is the graph as it was when the reviews were made; `current` in every
+entry refers to it, and `make review-check` checks the reviews against it.
+
+```
+make review-merge             # rebuilds graph.json from base.json and the reviews
+```
+
+For each record the merge keeps the seasons that were confirmed (with their evidence)
+or left unverified, removes the ones found absent, and takes the proposed fields. It
+prints every change. What the seasons disagree on is settled in `decisions.json`: the
+id to use when a record was proposed under two, the kind or description when seasons
+differ, a season's entry that belongs to another record. `merge_reviews.py` documents
+the format. The merge rebuilds `graph.json` from scratch, so a correction made
+straight in `graph.json` is lost the next time it runs; put it in a review or in
+`decisions.json` instead if the merge is ever run again.

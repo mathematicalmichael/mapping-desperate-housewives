@@ -50,8 +50,13 @@ review-check:
 review-status:
 	python3 review.py status
 
+# Rebuild graph.json from the graph and the season reviews, settling what the
+# seasons disagree on with review/decisions.json (see merge_reviews.py).
+review-merge:
+	python3 merge_reviews.py
+
 .PHONY: README.md run clean check summaries citations
-.PHONY: sources-lock sources corpus review-init review-check review-status
+.PHONY: sources-lock sources corpus review-init review-check review-status review-merge
 README.md: run
 	@echo "# Desperate Housewives Episode Summaries" > README.md
 	@echo "\nSource: Wikipedia; Retrieved: " >> README.md
