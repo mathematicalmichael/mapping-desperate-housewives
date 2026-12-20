@@ -46,8 +46,9 @@ describe("siblings", () => {
   test("a recorded sibling is reported as recorded; the rest follow from shared parents", () => {
     const r = relationshipsOf(kg, { character: "Cal", kind: "siblings" });
     expect(ids(r)).toEqual(["cal-dot-sibling"]);
-    // Eve shares Ben (her father) with Cal; Rex shares only Ada, who is his stepmother.
-    expect(inferred(r)).toEqual(["eve: sibling", "rex: step-sibling"]);
+    // Eve shares Ben (her father) with Cal, and Cal's mother is on record as Eve's
+    // stepmother, so they are half-siblings. Rex shares only Ada, who is his stepmother.
+    expect(inferred(r)).toEqual(["eve: half-sibling", "rex: step-sibling"]);
     expect(r.summary).toBe("Cal Vale has 3 family (sibling) relationships: 1 on record, 2 inferred from other relationships.");
   });
 
@@ -60,9 +61,24 @@ describe("siblings", () => {
     expect(r.highlight.edges).toEqual(expect.arrayContaining(eve.via));
     expect(r.highlight.nodes).toEqual(expect.arrayContaining(["dot", "eve", "rex", "ada", "ben"]));
     const text = renderResult(r, kg);
-    expect(text).toContain("- Eve Vale is Dot Vale's sibling, inferred: Dot Vale and Eve Vale have 2 parents in common on record");
+    expect(text).toContain("- Eve Vale is Dot Vale's half-sibling, inferred: Dot Vale and Eve Vale have 2 parents in common on record");
     expect(text).toContain("(from: ada-dot-parent, ada-eve-parent, ben-dot-parent, ben-eve-parent)");
     expect(text).toContain("- Ben Vale (parent) → Eve Vale [family/parent, S1-3]");
+  });
+
+  test("half-siblings only where the records rule out a second shared parent", () => {
+    const family = (...edges: [string, string][]) => buildGraph({
+      characters: ["pa", "ma", "mo", "kit", "lou"].map((id) => person(id, id)),
+      relationships: edges.map(([p, c]) => parent(p, c, "Parent and child.")),
+    });
+    const label = (kg: ReturnType<typeof family>) => relationshipsOf(kg, { character: "kit", kind: "siblings" }).inferred?.map((i) => i.label);
+    // Each has a second parent the other does not.
+    expect(label(family(["pa", "kit"], ["ma", "kit"], ["pa", "lou"], ["mo", "lou"]))).toEqual(["half-sibling"]);
+    // Both parents in common.
+    expect(label(family(["pa", "kit"], ["ma", "kit"], ["pa", "lou"], ["ma", "lou"]))).toEqual(["sibling"]);
+    // One parent in common and no second parent on record for one of them: it may only be missing.
+    expect(label(family(["pa", "kit"], ["ma", "kit"], ["pa", "lou"]))).toEqual(["sibling"]);
+    expect(label(family(["pa", "kit"], ["pa", "lou"]))).toEqual(["sibling"]);
   });
 
   test("someone with no recorded parents has no inferred siblings", () => {

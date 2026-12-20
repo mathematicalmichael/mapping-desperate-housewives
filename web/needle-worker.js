@@ -42,7 +42,12 @@
       if (stored.has(other))
         continue;
       const them = who(kg, other);
-      const step = pairs.every(([mine, theirs]) => parentQualifier(mine) === "step" || parentQualifier(theirs) === "step");
+      const isStep = (r) => parentQualifier(r) === "step";
+      const plain = pairs.filter(([mine, theirs]) => !isStep(mine) && !isStep(theirs));
+      const step = plain.length === 0;
+      const sharedPlain = new Set(plain.map(([mine]) => mine.source));
+      const further = (child) => parentEdges(kg, child).some((p) => !isStep(p) && !sharedPlain.has(p.source));
+      const half = plain.length === 1 && (pairs.some(([mine, theirs]) => isStep(mine) !== isStep(theirs)) || further(id) && further(other));
       const parents = pairs.map(([mine, theirs]) => {
         const p = who(kg, mine.source).name;
         const a = asParent(mine);
@@ -54,7 +59,7 @@
       derived.push({
         other,
         via: pairs.flat(),
-        step,
+        label: step ? "step-sibling" : half ? "half-sibling" : "sibling",
         basis: `${me.name} and ${them.name} have ${pairs.length === 1 ? "a parent" : `${pairs.length} parents`} in common on record: ${list(parents)}.`
       });
     }
@@ -63,7 +68,7 @@
   function siblings(kg, self2) {
     return siblingTies(kg, self2.id).derived.map((t) => ({
       kin: "sibling",
-      label: t.step ? "step-sibling" : "sibling",
+      label: t.label,
       self: self2,
       other: who(kg, t.other),
       via: t.via,

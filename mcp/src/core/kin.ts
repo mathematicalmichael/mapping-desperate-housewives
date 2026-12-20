@@ -51,7 +51,7 @@ const list = (xs: string[]) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1
 interface SiblingTie {
   other: string;
   via: Relationship[];
-  step: boolean;
+  label: "sibling" | "half-sibling" | "step-sibling";
   basis: string;
 }
 
@@ -75,7 +75,16 @@ function siblingTies(kg: KnowledgeGraph, id: string): { stored: Map<string, Rela
     if (stored.has(other)) continue;
     const them = who(kg, other);
     // Step-siblings when every parent they share is a step-parent to one of them.
-    const step = pairs.every(([mine, theirs]) => parentQualifier(mine) === "step" || parentQualifier(theirs) === "step");
+    const isStep = (r: Relationship) => parentQualifier(r) === "step";
+    const plain = pairs.filter(([mine, theirs]) => !isStep(mine) && !isStep(theirs));
+    const step = plain.length === 0;
+    // Half-siblings when they share exactly one parent and the records rule out a second:
+    // a parent of one is on record as the other's step-parent, or each has a further parent
+    // the other does not. One shared parent and nothing else on record proves nothing,
+    // since the other parent may simply not be recorded.
+    const sharedPlain = new Set(plain.map(([mine]) => mine.source));
+    const further = (child: string) => parentEdges(kg, child).some((p) => !isStep(p) && !sharedPlain.has(p.source));
+    const half = plain.length === 1 && (pairs.some(([mine, theirs]) => isStep(mine) !== isStep(theirs)) || (further(id) && further(other)));
     const parents = pairs.map(([mine, theirs]) => {
       const p = who(kg, mine.source).name;
       const a = asParent(mine);
@@ -86,7 +95,7 @@ function siblingTies(kg: KnowledgeGraph, id: string): { stored: Map<string, Rela
     derived.push({
       other,
       via: pairs.flat(),
-      step,
+      label: step ? "step-sibling" : half ? "half-sibling" : "sibling",
       basis: `${me.name} and ${them.name} have ${pairs.length === 1 ? "a parent" : `${pairs.length} parents`} in common on record: ${list(parents)}.`,
     });
   }
@@ -96,7 +105,7 @@ function siblingTies(kg: KnowledgeGraph, id: string): { stored: Map<string, Rela
 function siblings(kg: KnowledgeGraph, self: Character): Inferred[] {
   return siblingTies(kg, self.id).derived.map((t) => ({
     kin: "sibling",
-    label: t.step ? "step-sibling" : "sibling",
+    label: t.label,
     self,
     other: who(kg, t.other),
     via: t.via,

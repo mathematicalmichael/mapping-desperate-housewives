@@ -71,7 +71,8 @@ reports one when nothing is recorded between the two people. An inferred tie
 - is labelled as inferred, apart from the recorded relationships;
 - names the records it follows from and returns them, with their evidence;
 - gives way to a recorded tie for the same pair;
-- says `step-` where a parent record's description says step, and names adoptive parents;
+- says `step-` where a parent record's description says step, `half-sibling` where the records
+  show only one parent is shared, and names adoptive parents;
 - for in-laws, carries the seasons of the marriage it rests on (an ex-spouse gives none).
 
 So nobody has to add an edge to the graph only so that a question can be answered.
@@ -207,9 +208,10 @@ routing code and re-scoring takes a second.
   their own") to order and label parents and to call a tie `step-`. A description that does not
   say leaves it unsaid.
 - **An inferred tie is as complete as the parent and spouse records.** Two people with one
-  recorded parent in common are reported as siblings; whether they are half-siblings cannot be
-  told from records that may simply lack the other parent. Aunts, uncles and cousins are found
-  only where recorded.
+  parent in common are called half-siblings only where the records rule out a second: a parent
+  of one is the other's step-parent, or each has a further parent the other lacks. With one
+  shared parent and nothing more on record they are called siblings, since the other parent may
+  simply be missing. Aunts, uncles and cousins are found only where recorded.
 - **Which end of a directed record is wanted is read from the sentence** by word order and a
   few passive markers ("was killed by"). It is not a parser: a possessive ("who killed Bree's
   husband") is left undirected.
