@@ -50,16 +50,21 @@ export function words(s: string): string[] {
 // ---- seasons ----
 
 // Relationships are dated by a numbered period: here the season, 1 to 8. Its name and
-// range come from data/schema.json, so the words below follow the dataset.
+// range come from data/schema.json, so the words below follow the dataset. A cardinal
+// names a number ("season three" is 3) and an ordinal a position ("the third season" is
+// the third one, whatever number the first has). Numbers are spelt out up to twelve;
+// beyond that only digits are read.
 const CARDINALS = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"].slice(0, PERIOD.last);
-const ORDINALS = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth"].slice(0, PERIOD.last);
+const ORDINALS = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth"].slice(0, PERIOD.last - PERIOD.first + 1);
 const NUMBER_WORDS: Record<string, number> = { final: PERIOD.last, last: PERIOD.last };
 CARDINALS.forEach((w, i) => (NUMBER_WORDS[w] = i + 1));
-ORDINALS.forEach((w, i) => (NUMBER_WORDS[w] = i + 1));
+ORDINALS.forEach((w, i) => (NUMBER_WORDS[w] = PERIOD.first + i));
 
+// PERIOD.name goes into these patterns as it is: the schema checks that it is one word
+// of lower-case letters.
 const NUMBERED = `${PERIOD.name}s?\\s+(\\d+|${CARDINALS.join("|")})`;
 const ORDERED = `(${ORDINALS.join("|")}|final|last)\\s+${PERIOD.name}`;
-const SHORT = `${PERIOD.name[0]}(\\d)`;
+const SHORT = `${PERIOD.name[0]}(\\d+)`;
 /** Every way a question names one period: "season 3", "third season", "s3". */
 export const PERIOD_PHRASE = new RegExp(`\\b(?:${NUMBERED}|${ORDERED}|${SHORT})\\b`, "gi");
 
@@ -291,7 +296,9 @@ export interface KindFilter {
   derive?: Kin;
 }
 
-export type Kin = "sibling" | "grandparent" | "grandchild" | "in-law";
+/** The kin kin.ts can work out: the values a term's `derive` may hold. */
+export const KIN = ["sibling", "grandparent", "grandchild", "in-law"] as const;
+export type Kin = (typeof KIN)[number];
 
 interface Role {
   kind: string;

@@ -935,13 +935,13 @@
     return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/['’]s\b/g, "").replace(/[^a-z0-9]+/g, " ").split(" ").filter(Boolean);
   }
   var CARDINALS = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"].slice(0, PERIOD.last);
-  var ORDINALS = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth"].slice(0, PERIOD.last);
+  var ORDINALS = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth"].slice(0, PERIOD.last - PERIOD.first + 1);
   var NUMBER_WORDS = { final: PERIOD.last, last: PERIOD.last };
   CARDINALS.forEach((w, i) => NUMBER_WORDS[w] = i + 1);
-  ORDINALS.forEach((w, i) => NUMBER_WORDS[w] = i + 1);
+  ORDINALS.forEach((w, i) => NUMBER_WORDS[w] = PERIOD.first + i);
   var NUMBERED = `${PERIOD.name}s?\\s+(\\d+|${CARDINALS.join("|")})`;
   var ORDERED = `(${ORDINALS.join("|")}|final|last)\\s+${PERIOD.name}`;
-  var SHORT = `${PERIOD.name[0]}(\\d)`;
+  var SHORT = `${PERIOD.name[0]}(\\d+)`;
   var PERIOD_PHRASE = new RegExp(`\\b(?:${NUMBERED}|${ORDERED}|${SHORT})\\b`, "gi");
   var inPeriod = (n) => Number.isInteger(n) && n >= PERIOD.first && n <= PERIOD.last;
   function toSeason(v) {

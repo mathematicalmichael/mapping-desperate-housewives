@@ -1,11 +1,20 @@
-// The vocabulary of the dataset, read from data/schema.json: the one file that says what
-// the graph may contain (types, kinds, which kinds have a direction, groups, the period
-// relationships are dated by) and which words people use for it. data/graphdb.py reads
-// the same file to validate the graph. To run this code on another dataset, rewrite that
-// file; nothing in src/core names a kind of this show except kin.ts and the parent
-// wording in query.ts, which reason about families.
+// The vocabulary of the dataset, read from data/schema.json: what the graph may contain
+// (types, kinds, which kinds have a direction, groups, the period relationships are dated
+// by) and the single words people use for it. data/graphdb.py reads the same file to
+// validate the graph.
 //
-// The import is resolved when the code is bundled, so the browser needs no extra request.
+// Not everything is in that file. A word there is one word, so phrases are still read in
+// code, and that code names kinds of this show: "killed by", "works for", "hired by",
+// "ex-husband", "in-law" and "co-worker" in vocab.ts, the verbs in router.ts, the family
+// reasoning in kin.ts and the parent wording in query.ts. Another dataset needs those
+// places edited as well as the file. The period's name sets the word read in questions
+// and said back in answers; the argument names (`season`, `seasons`) and some notes say
+// "season" whatever it is.
+//
+// For the page the import is resolved when the code is bundled: the browser needs no
+// extra request, and a change to schema.json reaches the page only after `make build`.
+// The server and the CLI read the file when they start. `--graph` picks another graph;
+// it does not pick another schema.
 
 import raw from "../../../data/schema.json";
 
