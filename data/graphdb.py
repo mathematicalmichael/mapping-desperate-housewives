@@ -30,6 +30,12 @@ KINDS = {
     "rival": "antagonistic", "enemy": "antagonistic", "killer": "antagonistic",
     "employer": "employment", "coworker": "employment", "professional": "employment",
 }
+# Two people have at most one relationship of each kind, and it is stored once:
+# "child of", "works for" and "killed by" are read off the parent, employer and
+# killer edges, never stored. Only an employer edge may exist both ways round
+# (the boss can change); a parent or a killer cannot.
+DIRECTED = {"parent", "employer", "killer"}
+BOTH_WAYS = {"employer"}
 EVIDENCE_KEYS = ("episode", "source", "section", "quote", "claim")
 
 
@@ -123,11 +129,22 @@ def problems(graph):
     characters = {c["id"]: c for c in graph["characters"]}
 
     seen = set()
+    of_kind = {}
     for r in graph["relationships"]:
         where = f"relationship {r['id']}"
         if r["id"] in seen:
             found.append(f"duplicate relationship id: {r['id']}")
         seen.add(r["id"])
+        if "kind" in r:
+            pair = (r["source"], r["target"]) if r["kind"] in BOTH_WAYS else frozenset((r["source"], r["target"]))
+            first = of_kind.setdefault((r["kind"], pair), r)
+            mirrored = r["kind"] in DIRECTED and first["source"] != r["source"]
+            if first is not r and mirrored:
+                found.append(f"{where}: {first['id']} records {r['kind']} for these two the other "
+                             f"way round; the source is the {r['kind']}, and only one can be right")
+            elif first is not r:
+                found.append(f"{where}: {first['id']} already records {r['kind']} for these two; "
+                             f"add the seasons and evidence there")
         for end in ("source", "target"):
             if r[end] not in characters:
                 found.append(f"{r['id']}: unknown {end} character {r[end]!r}")
