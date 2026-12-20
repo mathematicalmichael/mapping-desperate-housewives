@@ -607,8 +607,8 @@
     ["killer killers murderer murderers", { kind: "killer", side: "target", label: "killed by" }]
   ];
   var KINDS = [
-    { words: "married marry marriage husband wife wives spouse wed wedding", label: "family (spouse)", filter: { type: "family", kinds: ["spouse"], pattern: /marri|husband|wife|spouse|\bwed/i } },
-    { words: "ex divorce divorced exhusband exwife former", label: "family (ex-spouse)", filter: { type: "family", kinds: ["ex-spouse"], pattern: /\bex\b|ex-|divorc|former/i } },
+    { words: "married marry marriage husband wife wives spouse wed wedding", label: "family (spouse)", filter: { type: "family", kinds: ["spouse"], pattern: /marri|husband|wife|spouse|\bwed/i, mention: /\b(re)?marr(y|ies|ied)\b|\bwedding|\bweds?\b/i } },
+    { words: "ex divorce divorced exhusband exwife former", label: "family (ex-spouse)", filter: { type: "family", kinds: ["ex-spouse"], pattern: /\bex\b|ex-|divorc|former/i, mention: /divorc|\bex-(husband|wife|spouse)/i } },
     { words: "parent mother father mom mum mommy dad daddy son daughter child children kid kids baby babies stepmother stepfather stepson stepdaughter adopted", label: "family (parent and child)", filter: { type: "family", kinds: ["parent"], pattern: /\bparents?\b|\b(step)?(mother|father)\b(?!-in-law)|\bmom\b|\bdad\b|\b(step)?(son|daughter)\b|child|adopt/i } },
     { words: "sibling siblings sister brother twin", label: "family (sibling)", filter: { type: "family", kinds: ["sibling"], pattern: /sibling|sister|brother|twin/i, derive: "sibling" } },
     { words: "inlaw inlaws", label: "family (in-law)", filter: { type: "family", kinds: ["in-law"], pattern: /in-law/i, derive: "in-law" } },
@@ -616,12 +616,12 @@
     { words: "grandchild grandchildren grandson grandsons granddaughter granddaughters grandkid grandkids", label: "family (grandchildren)", filter: { type: "family", kinds: ["other-family"], pattern: /\bgrand|grand(mother|father|parent|son|daughter|child)/i, must: /grand/i, derive: "grandchild" } },
     { words: "aunt aunts uncle uncles niece nieces nephew nephews cousin cousins", label: "family (aunts, uncles and cousins)", filter: { type: "family", kinds: ["other-family"], pattern: /\baunt|\buncle|\bniece|\bnephew|\bcousin/i, must: /\baunt|\buncle|\bniece|\bnephew|\bcousin/i } },
     { words: "family families relative relatives related relation relations", label: "family", filter: { type: "family" } },
-    { words: "affair affairs cheat cheated cheating mistress slept sleep sleeping fling hookup adultery", label: "romantic (affair)", filter: { type: "romantic", kinds: ["affair"], pattern: /affair|cheat|mistress|sle(ep|pt)|fling|adulter/i } },
-    { words: "date dated dating boyfriend girlfriend engaged fiance fiancee", label: "romantic (dating)", filter: { type: "romantic", kinds: ["dating"], pattern: /dat(e|ed|es|ing)\b|boyfriend|girlfriend|engag|fianc/i } },
+    { words: "affair affairs cheat cheated cheating mistress slept sleep sleeping fling hookup adultery", label: "romantic (affair)", filter: { type: "romantic", kinds: ["affair"], pattern: /affair|cheat|mistress|sle(ep|pt)|fling|adulter/i, mention: /\baffair|\bcheat|mistress|\bsle(eps?|pt) with|\bflings?\b|adulter|unfaithful|infidel/i } },
+    { words: "date dated dating boyfriend girlfriend engaged fiance fiancee", label: "romantic (dating)", filter: { type: "romantic", kinds: ["dating"], pattern: /dat(e|ed|es|ing)\b|boyfriend|girlfriend|engag|fianc/i, mention: /\bdat(es|ed|ing)\b|boyfriend|girlfriend|\bengaged\b|fianc/i } },
     { words: "romantic romance romances love loved lover lovers crush kiss kissed interest interests", label: "romantic", filter: { type: "romantic" } },
     { words: "friend friends friendship friendships ally allies", label: "friends and neighbors (friend)", filter: { type: "neighbor", kinds: ["friend"], pattern: /friend|ally|allies|confid/i } },
     { words: "neighbor neighbors neighbour neighbours", label: "friends and neighbors", filter: { type: "neighbor" } },
-    { words: "kill killed killer kills murder murdered murderer murders victim victims", label: "antagonistic (killer)", filter: { type: "antagonistic", kinds: ["killer"], pattern: /kill|murder|strangl|shot|shoot|poison|stab|\bdeath\b|\bdies\b/i } },
+    { words: "kill killed killer kills murder murdered murderer murders victim victims", label: "antagonistic (killer)", filter: { type: "antagonistic", kinds: ["killer"], pattern: /kill|murder|strangl|shot|shoot|poison|stab|\bdeath\b|\bdies\b/i, mention: /\bkill|\bmurder|strangl|\bshot\b|\bshoots?\b|poison|\bstab(s|bed)?\b|\bdeath\b|\bdies\b|\bdied\b|suicide/i } },
     { words: "enemy enemies rival rivals rivalry feud feuds nemesis antagonist antagonists antagonistic conflict conflicts hate hated hates fight fights fought villain villains blackmail blackmailed threat threatened", label: "antagonistic", filter: { type: "antagonistic" } },
     { words: "boss bosses employer employers employee employees employs employed hire hired hires staff", label: "employment (employer)", filter: { type: "employment", kinds: ["employer"], pattern: /employ|boss|hire|work(s|ed|ing)? for|nanny|maid|gardener|assistant/i } },
     { words: "coworker coworkers colleague colleagues business partner partners", label: "employment (coworker)", filter: { type: "employment", kinds: ["coworker"], pattern: /cowork|co-work|colleague|business|partner/i } },
@@ -851,9 +851,10 @@
     const relationships = partial.relationships ?? [];
     const characters = partial.characters ?? [];
     const inferred = partial.inferred ?? [];
-    const support = partial.support ?? [];
+    const related = partial.related ?? [];
+    const support = [...partial.support ?? []];
     const nodes = new Set(characters.map((c) => c.id));
-    for (const r of [...relationships, ...support])
+    for (const r of [...relationships, ...support, ...related])
       nodes.add(r.source.id).add(r.target.id);
     for (const i of inferred)
       nodes.add(i.self.id).add(i.other.id);
@@ -865,10 +866,11 @@
       characters,
       relationships,
       ...inferred.length ? { inferred, support } : {},
+      ...related.length ? { related } : {},
       ...partial.paths ? { paths: partial.paths } : {},
       notes: partial.notes ?? [],
       misread: partial.misread ?? [],
-      highlight: { nodes: [...nodes], edges: [...new Set([...relationships, ...support].map((r) => r.id))] }
+      highlight: { nodes: [...nodes], edges: [...new Set([...relationships, ...support, ...related].map((r) => r.id))] }
     };
   }
   function unknownName(kg, tool, asked) {
@@ -1154,6 +1156,59 @@
       misread
     });
   }
+  function listRelationships(kg, args) {
+    const tool = "list_relationships";
+    const notes = [];
+    const misread = [];
+    const understood = {};
+    const season = seasonArg(args.season, notes, misread);
+    const given = typeof args.kind === "string" && args.kind.trim() !== "";
+    const kind = given ? toKind(args.kind) : null;
+    if (given && kind === undefined) {
+      return result(tool, {
+        ok: false,
+        summary: `"${String(args.kind)}" is not a kind of relationship I recognise.`,
+        notes: ["Kinds: married, divorced, parents, siblings, in-laws, dating, affairs, friends, neighbors, rivals, enemies, killed, employers, coworkers; or a type: family, romantic, antagonistic, employment."],
+        misread: ["kind"]
+      });
+    }
+    if (!kind && season === undefined) {
+      return result(tool, { ok: false, summary: "Give a kind of relationship, a season, or both.", notes, misread });
+    }
+    if (season !== undefined)
+      understood.season = season;
+    if (kind)
+      understood.kind = kind.side && !kind.role ? kind.label.replace(/ \(.*\)$/, kind.kinds?.[0] ? ` (${kind.kinds[0]})` : "") : kind.label;
+    const pool = season === undefined ? kg.relationships : kg.relationships.filter((r) => r.seasons.includes(season));
+    let recorded = pool;
+    let worded = [];
+    if (kind) {
+      const ofType = pool.filter((r) => r.type === kind.type);
+      recorded = !kind.kinds && !kind.pattern ? ofType : ofType.filter((r) => r.kind ? kind.kinds?.includes(r.kind) && (!kind.must || kind.must.test(r.description)) : kind.pattern?.test(`${r.description} ${r.id}`));
+      if (kind.role) {
+        const narrowed = recorded.filter((r) => kind.role.pattern.test(r.description));
+        if (narrowed.length)
+          recorded = narrowed;
+      }
+      const stated = new Set(recorded);
+      if (kind.mention)
+        worded = pool.filter((r) => r.kind && !stated.has(r) && kind.mention.test(r.description));
+    }
+    const weight = (r) => degree(kg, r.source) + degree(kg, r.target);
+    const inOrder = (rs) => [...rs].sort((a, b) => (a.seasons[0] ?? 9) - (b.seasons[0] ?? 9) || weight(b) - weight(a));
+    const what = kind ? `${understood.kind} ` : "";
+    const where = season !== undefined ? ` in season ${season}` : "";
+    const noun = (n) => `relationship${n === 1 ? "" : "s"}`;
+    const summary = !kind ? `${plural(recorded.length, "relationship")} ${recorded.length === 1 ? "is" : "are"} active${where}.` : `${recorded.length || "No"} ${noun(recorded.length)} ${recorded.length === 1 ? "is" : "are"} recorded as ${what.trim()}${where}${worded.length ? `; ${worded.length} more ${worded.length === 1 ? "is" : "are"} recorded as another kind but described in those terms` : ""}.`;
+    return result(tool, {
+      summary,
+      understood,
+      relationships: inOrder(recorded).map((r) => relHit(kg, r, season)),
+      related: inOrder(worded).map((r) => relHit(kg, r, season)),
+      notes,
+      misread
+    });
+  }
   function searchStory(kg, args) {
     const tool = "search_story";
     const text = typeof args.text === "string" ? args.text.trim() : "";
@@ -1237,6 +1292,19 @@
       run: (kg, a) => listCharacters(kg, a)
     },
     {
+      name: "list_relationships",
+      description: "List every relationship of one kind when the request names no character: all the affairs, the murders, the marriages, the feuds, across the whole show or in one season. The list is complete, not a sample.",
+      parameters: {
+        type: "object",
+        properties: {
+          kind: { type: "string", description: "the kind of relationship, as worded in the request, e.g. affairs, murders, marriages, friendships, rivalries" },
+          season
+        }
+      },
+      needle: false,
+      run: (kg, a) => listRelationships(kg, a)
+    },
+    {
       name: "search_story",
       description: "Search the plot for an event or topic when the request names no character, such as a murder, a poisoning, blackmail, a fire or a plane crash.",
       parameters: {
@@ -1274,6 +1342,7 @@
   // src/core/router.ts
   var SEASON_PHRASE = /\b(seasons?\s+(\d+|one|two|three|four|five|six|seven|eight)|(first|second|third|fourth|fifth|sixth|seventh|eighth|final|last)\s+season|s\d)\b/gi;
   var LISTING = new Set(["cast", "everyone", "everybody", "people", "new", "appear", "appears", "appeared", "introduced", "name", "names"].map(stem));
+  var WHOLE_KIND = new Set(("affair affairs cheat cheated cheating fling flings marriage marriages married marry wedding weddings divorce divorces divorced " + "dating dated romance romances romantic murder murders murdered murderer murderers kill killed killing killings victim victims " + "sibling siblings friendship friendships friends rivalry rivalries rival rivals feud feuds " + "family families relatives coworker coworkers colleague colleagues employee employees hired").split(" ").map(stem));
   function read(kg, question) {
     const text = question.replace(SEASON_PHRASE, " ");
     const mentions = findMentions(kg, text);
@@ -1345,6 +1414,12 @@
     if (r.content.every((w) => toGroup(w, groups) || LISTING.has(stem(w))) && (r.content.length || r.season !== undefined)) {
       return [{ name: "list_characters", arguments: withSeason(groupWord ? { group: groupWord } : {}) }];
     }
+    const anyKind = (w) => toKind(w) === null;
+    const names = (w) => WHOLE_KIND.has(stem(w)) && !!toKind(w);
+    const kindNamed = r.content.find(names);
+    if (r.content.length && r.content.every((w) => names(w) || anyKind(w) || LISTING.has(stem(w))) && (kindNamed || r.content.some(anyKind) && r.season !== undefined)) {
+      return [{ name: "list_relationships", arguments: withSeason(kindNamed ? { kind: kindNamed } : {}) }];
+    }
     if (r.content.length && r.content.length <= 3) {
       const m = resolveName(kg, r.content.join(" "));
       if (m && (m.score >= 0.7 || m.score >= 0.55 && r.content.some((w) => nameLike(kg, w))))
@@ -1415,8 +1490,8 @@
       } else if (known.length === 1) {
         proposal = rules[0]?.name === "relationships_of" ? relationshipsOf2(r, subject, kind) : rules[0];
       } else {
-        if (rules[0]?.name === "list_characters")
-          return set("the question asks for a group, not one character");
+        if (rules[0]?.name.startsWith("list_"))
+          return set("the question asks for a whole group or kind, not one character");
         proposal = relationshipsOf2(r, subject, kind);
       }
     } else if (call.name === "connection_between") {
@@ -1430,8 +1505,8 @@
           return set("it named only one character I know");
         proposal = named.indexOf(other) < named.indexOf(known[0]) || !named.includes(known[0]) ? connectionBetween2(other, known[0]) : connectionBetween2(known[0], other);
       } else {
-        if (rules[0]?.name === "list_characters")
-          return set("the question asks for a group, not two characters");
+        if (rules[0]?.name.startsWith("list_"))
+          return set("the question asks for a whole group or kind, not two characters");
         if (!named.length)
           return set("it named no character I know");
         proposal = named.length >= 2 ? connectionBetween2(named[0], named[1]) : relationshipsOf2(r, named[0], kind);
@@ -1451,7 +1526,7 @@
   // src/web/ask.ts
   var SCRIPT_URL = document.currentScript?.src ?? new URL("web/ask.js", location.href).href;
   var url = (rel) => new URL(rel, SCRIPT_URL).href;
-  var EXAMPLES = ["Who is Orson?", "Who did Gaby have an affair with in season 1?", "What happened between Susan and Edie?", "Villains of season 6", "blackmail"];
+  var EXAMPLES = ["Who is Orson?", "Who did Gaby have an affair with in season 1?", "What happened between Susan and Edie?", "Villains of season 6", "All the affairs", "blackmail"];
   function h(tag, props = {}, ...children) {
     const el = document.createElement(tag);
     for (const [k, v] of Object.entries(props)) {
@@ -1524,6 +1599,11 @@
         selectedEdgeTypes.add(r.type);
         selectedNodeTypes.add(r.source.group).add(r.target.group);
         needs.push(r.seasons, r.source.seasons, r.target.seasons);
+      }
+      for (const r of res.related ?? []) {
+        selectedEdgeTypes.add(r.type);
+        selectedNodeTypes.add(r.source.group).add(r.target.group);
+        needs.push(asked !== undefined ? [asked] : r.seasons, r.source.seasons, r.target.seasons);
       }
       for (const c of res.characters) {
         selectedNodeTypes.add(c.group);
@@ -1856,7 +1936,7 @@
     answersBox.replaceChildren(h("div", { class: "kg-answers-head" }, sourceLine(), h("button", { class: "kg-clear", onclick: clearAll, title: "Clear the result and restore the filters" }, "Clear ✕")), ...answers.map((a, i) => {
       const res = a.result;
       const list = res.tool === "list_characters" || !res.relationships.length && !res.inferred?.length;
-      return h("section", { class: "kg-answer" }, h("div", { class: "kg-understood" }, h("span", { class: "kg-label" }, "Understood as"), callForm(i, a)), ...res.notes.map((n) => h("div", { class: "kg-note" }, n)), h("div", { class: `kg-summary${res.ok ? "" : " kg-miss"}` }, res.summary), list && res.characters.length ? h("div", { class: "kg-chips" }, ...res.characters.map(characterChip)) : null, res.relationships.length ? h("ul", { class: "kg-rows" }, ...res.relationships.map(relationshipRow)) : null, res.inferred?.length ? h("ul", { class: "kg-rows" }, ...res.inferred.map(inferredRow)) : null, res.support?.length ? h("div", { class: "kg-subhead" }, "The recorded relationships these follow from") : null, res.support?.length ? h("ul", { class: "kg-rows" }, ...res.support.map(relationshipRow)) : null);
+      return h("section", { class: "kg-answer" }, h("div", { class: "kg-understood" }, h("span", { class: "kg-label" }, "Understood as"), callForm(i, a)), ...res.notes.map((n) => h("div", { class: "kg-note" }, n)), h("div", { class: `kg-summary${res.ok ? "" : " kg-miss"}` }, res.summary), list && res.characters.length ? h("div", { class: "kg-chips" }, ...res.characters.map(characterChip)) : null, res.relationships.length ? h("ul", { class: "kg-rows" }, ...res.relationships.map(relationshipRow)) : null, res.related?.length ? h("div", { class: "kg-subhead" }, "Recorded as another kind, but described in those terms") : null, res.related?.length ? h("ul", { class: "kg-rows" }, ...res.related.map(relationshipRow)) : null, res.inferred?.length ? h("ul", { class: "kg-rows" }, ...res.inferred.map(inferredRow)) : null, res.support?.length ? h("div", { class: "kg-subhead" }, "The recorded relationships these follow from") : null, res.support?.length ? h("ul", { class: "kg-rows" }, ...res.support.map(relationshipRow)) : null);
     }));
     answersBox.scrollTop = 0;
   }

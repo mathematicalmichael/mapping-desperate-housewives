@@ -1,4 +1,4 @@
-// The four retrieval operations. Each takes loosely typed arguments (a small model or a
+// The five retrieval operations. Each takes loosely typed arguments (a small model or a
 // person typed them), says how it understood them, and returns the matching part of the
 // graph together with its evidence.
 
@@ -68,9 +68,10 @@ function result(tool: string, partial: Partial<Result> & { summary: string }): R
   const relationships = partial.relationships ?? [];
   const characters = partial.characters ?? [];
   const inferred = partial.inferred ?? [];
-  const support = partial.support ?? [];
+  const related = partial.related ?? [];
+  const support = [...(partial.support ?? [])];
   const nodes = new Set<string>(characters.map((c) => c.id));
-  for (const r of [...relationships, ...support]) nodes.add(r.source.id).add(r.target.id);
+  for (const r of [...relationships, ...support, ...related]) nodes.add(r.source.id).add(r.target.id);
   for (const i of inferred) nodes.add(i.self.id).add(i.other.id);
   return {
     tool,
@@ -80,10 +81,11 @@ function result(tool: string, partial: Partial<Result> & { summary: string }): R
     characters,
     relationships,
     ...(inferred.length ? { inferred, support } : {}),
+    ...(related.length ? { related } : {}),
     ...(partial.paths ? { paths: partial.paths } : {}),
     notes: partial.notes ?? [],
     misread: partial.misread ?? [],
-    highlight: { nodes: [...nodes], edges: [...new Set([...relationships, ...support].map((r) => r.id))] },
+    highlight: { nodes: [...nodes], edges: [...new Set([...relationships, ...support, ...related].map((r) => r.id))] },
   };
 }
 
@@ -380,6 +382,74 @@ export function listCharacters(kg: KnowledgeGraph, args: { season?: unknown; gro
     summary: `${sorted.length || "No"} ${what}${season !== undefined ? ` in season ${season}` : ""}.`,
     understood,
     characters: sorted.map(charHit),
+    notes,
+    misread,
+  });
+}
+
+// ---- list_relationships ----
+
+/** Every relationship of one kind, across the show or in one season. Unlike search_story
+ *  this is a filter, not a ranking: the answer is the whole set, however large.
+ *
+ *  It comes in two parts. First the relationships recorded as that kind. Then the ones
+ *  recorded as something else whose description still puts them in those terms: a
+ *  marriage that ended in a killing is not a `killer` record, but someone asking for the
+ *  murders wants to see it. The two are kept apart so the reader knows which is which. */
+export function listRelationships(kg: KnowledgeGraph, args: { kind?: unknown; season?: unknown }): Result {
+  const tool = "list_relationships";
+  const notes: string[] = [];
+  const misread: string[] = [];
+  const understood: Result["understood"] = {};
+  const season = seasonArg(args.season, notes, misread);
+  const given = typeof args.kind === "string" && args.kind.trim() !== "";
+  const kind = given ? toKind(args.kind) : null;
+  if (given && kind === undefined) {
+    return result(tool, {
+      ok: false,
+      summary: `"${String(args.kind)}" is not a kind of relationship I recognise.`,
+      notes: ["Kinds: married, divorced, parents, siblings, in-laws, dating, affairs, friends, neighbors, rivals, enemies, killed, employers, coworkers; or a type: family, romantic, antagonistic, employment."],
+      misread: ["kind"],
+    });
+  }
+  if (!kind && season === undefined) {
+    return result(tool, { ok: false, summary: "Give a kind of relationship, a season, or both.", notes, misread });
+  }
+  if (season !== undefined) understood.season = season;
+  // A kind word can carry a side ("victims", "boss"); with no character to stand on it,
+  // only the kind is meant.
+  if (kind) understood.kind = kind.side && !kind.role ? kind.label.replace(/ \(.*\)$/, kind.kinds?.[0] ? ` (${kind.kinds[0]})` : "") : kind.label;
+
+  const pool = season === undefined ? kg.relationships : kg.relationships.filter((r) => r.seasons.includes(season));
+  let recorded = pool;
+  let worded: Relationship[] = [];
+  if (kind) {
+    const ofType = pool.filter((r) => r.type === kind.type);
+    recorded = !kind.kinds && !kind.pattern ? ofType
+      : ofType.filter((r) => (r.kind ? kind.kinds?.includes(r.kind) && (!kind.must || kind.must.test(r.description)) : kind.pattern?.test(`${r.description} ${r.id}`)));
+    if (kind.role) {
+      const narrowed = recorded.filter((r) => kind.role!.pattern.test(r.description));
+      if (narrowed.length) recorded = narrowed;
+    }
+    // The widening applies where the data states its kinds; without them the description
+    // was the only test there was, and it has been applied already.
+    const stated = new Set(recorded);
+    if (kind.mention) worded = pool.filter((r) => r.kind && !stated.has(r) && kind.mention!.test(r.description));
+  }
+
+  // Through the show in order, the better-connected pair first within a season.
+  const weight = (r: Relationship) => degree(kg, r.source) + degree(kg, r.target);
+  const inOrder = (rs: Relationship[]) => [...rs].sort((a, b) => (a.seasons[0] ?? 9) - (b.seasons[0] ?? 9) || weight(b) - weight(a));
+  const what = kind ? `${understood.kind} ` : "";
+  const where = season !== undefined ? ` in season ${season}` : "";
+  const noun = (n: number) => `relationship${n === 1 ? "" : "s"}`;
+  const summary = !kind ? `${plural(recorded.length, "relationship")} ${recorded.length === 1 ? "is" : "are"} active${where}.`
+    : `${recorded.length || "No"} ${noun(recorded.length)} ${recorded.length === 1 ? "is" : "are"} recorded as ${what.trim()}${where}${worded.length ? `; ${worded.length} more ${worded.length === 1 ? "is" : "are"} recorded as another kind but described in those terms` : ""}.`;
+  return result(tool, {
+    summary,
+    understood,
+    relationships: inOrder(recorded).map((r) => relHit(kg, r, season)),
+    related: inOrder(worded).map((r) => relHit(kg, r, season)),
     notes,
     misread,
   });

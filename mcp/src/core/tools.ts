@@ -3,7 +3,7 @@
 // few tools, flat arguments, every argument a span the model can copy out of the question,
 // free text instead of enums, descriptions that state what the tool covers.
 
-import { connectionBetween, listCharacters, relationshipsOf, searchStory } from "./query.ts";
+import { connectionBetween, listCharacters, listRelationships, relationshipsOf, searchStory } from "./query.ts";
 import type { KnowledgeGraph, Result, ToolCall } from "./types.ts";
 
 export interface ToolDef {
@@ -70,6 +70,22 @@ export const TOOLS: ToolDef[] = [
     // the rules recognise a request for a group exactly, so it is not offered the choice.
     needle: false,
     run: (kg, a) => listCharacters(kg, a),
+  },
+  {
+    name: "list_relationships",
+    description:
+      "List every relationship of one kind when the request names no character: all the affairs, the murders, the marriages, the feuds, across the whole show or in one season. The list is complete, not a sample.",
+    parameters: {
+      type: "object",
+      properties: {
+        kind: { type: "string", description: "the kind of relationship, as worded in the request, e.g. affairs, murders, marriages, friendships, rivalries" },
+        season,
+      },
+    },
+    // As with list_characters: the rules recognise a request for a whole kind exactly, and
+    // every tool Needle is offered is one more it can pick wrongly.
+    needle: false,
+    run: (kg, a) => listRelationships(kg, a),
   },
   {
     name: "search_story",

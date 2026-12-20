@@ -36,6 +36,7 @@ bun src/cli.ts --tool connection_between first=Bree second=Orson
 | `relationships_of` | `character`, `kind`?, `season`? | Who one character is connected to: "Lynette's family", "who killed Martha Huber" |
 | `connection_between` | `first`, `second` | How two characters are connected, directly or through others |
 | `list_characters` | `group`?, `season`? | "the kids in season 2", "villains", "everyone in season 4" |
+| `list_relationships` | `kind`?, `season`? | Every relationship of a kind, with no character named: "all the affairs", "who got married in season 3" |
 | `search_story` | `text`, `season`? | Events and topics: "poisoned", "plane crash", "blackmail" |
 
 Every argument is free text. Names can be nicknames, partial or misspelt (`Gaby`,
@@ -77,12 +78,34 @@ reports one when nothing is recorded between the two people. An inferred tie
 
 So nobody has to add an edge to the graph only so that a question can be answered.
 
+### Every relationship of a kind
+
+`search_story` ranks and returns the best eight matches, which is the wrong answer to "find all
+the affairs". `list_relationships` filters instead of ranking, so its answer is the whole set,
+in two groups:
+
+1. **Recorded as that kind.** Every relationship whose `kind` is the one asked for: 18 affairs
+   across the show, 2 of them in season 1.
+2. **Recorded as another kind, but described in those terms.** A marriage "marked by
+   infidelity", or a feud that began when "Karl's affair with Brandi ended their marriage",
+   is about an affair without being one. For the kinds that are events as much as ties
+   (marriage, divorce, affair, dating, killing), relationships of any other kind whose
+   description uses the words are listed after the first group, under that heading: 30 more
+   for affairs, 11 of them in season 1.
+
+Both groups are complete; neither is cut to a number. They are ordered by first season, then by
+how connected the two people are. A season alone ("relationships in season 2") lists
+everything active in that season.
+
 ### Size
 
 The text returned to an agent is bounded: three quotes per relationship when up to three match,
 two when up to six do, one when up to twelve do, and past that one quote for the first eight, a bare line for the next
 twenty-two and a count of the rest. Bree's 73 relationships come to about 8,000 characters;
-adding a kind or a season brings back fewer, each with its evidence.
+adding a kind or a season brings back fewer, each with its evidence. `list_relationships`
+does not count the rest: past the thirtieth it gives each relationship one short line (people,
+kind, seasons, id), up to 150 of them, so the list stays whole. All the affairs come to about
+10,000 characters and all the killings to about 12,600.
 
 ## The MCP server
 
@@ -134,7 +157,9 @@ What we learned by measuring it (see the eval below), and what the code does abo
   text and the mapping to the graph's vocabulary is code.
 - **Fewer tools is better.** With four tools it chose `list_characters` whenever it was unsure:
   for 12 of the 22 `hard-dev` questions. That tool is no longer offered to it (`needle: false`
-  in `src/core/tools.ts`); the rules recognise "the kids in season 2" exactly.
+  in `src/core/tools.ts`); the rules recognise "the kids in season 2" exactly. The same goes
+  for `list_relationships`: the rules send a question there when it names a kind and no
+  character.
 - **Its confidence score does not separate right from wrong.** The engine withholds calls scored
   under 0.1, and correct readings were often among them. The withheld calls are read too, and
   each is checked against the question and the graph instead of against the score.
@@ -178,7 +203,7 @@ Results on 2026-12-20, against the reviewed graph (228 characters, 558 relations
 | `hard-dev` (tuned on) | 22 | 18 | 5 | 20 |
 | `test` (held out) | 32 | 31 | 15 | 31 |
 | `hard-test` (held out) | 24 | 19 | 7 | 23 |
-| `answers` | 18 | 18 | 2 | 18 |
+| `answers` | 22 | 22 | 2 | 22 |
 
 The hard splits are chatty, misspelt, or name two people while asking about one. `test` was
 scored once before its failures were read and has informed fixes since. `hard-test` was first
@@ -189,7 +214,8 @@ four-question gain on `hard-test` as real but not precise.
 
 The `answers` split checks who comes back as well as how the question was read: "Susan's mom"
 must include Sophie and not Julie, "who does Lynette work for" her bosses and not her nanny,
-"Porter's siblings" the four that are only inferred. It was written alongside the code it
+"Porter's siblings" the four that are only inferred, "find all the affairs" people from
+every season. It was written alongside the code it
 tests, so it is a regression suite, not a measure. Needle alone scores low on it because it
 copies "mom" or "work" as the kind and nothing tells it which end of the record is meant.
 

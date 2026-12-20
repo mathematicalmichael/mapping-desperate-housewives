@@ -1,7 +1,7 @@
 export * from "./types.ts";
 export { buildGraph, degree, episodeId, legacyCite, type LoadOptions } from "./load.ts";
 export { findMentions, resolveName, type Mention, type NameMatch } from "./names.ts";
-export { connectionBetween, listCharacters, relationshipsOf, searchStory } from "./query.ts";
+export { connectionBetween, listCharacters, listRelationships, relationshipsOf, searchStory } from "./query.ts";
 export { inferBetween, inferKin, type Inferred } from "./kin.ts";
 export { evidenceLine, relationshipHead, renderResult, seasonRange } from "./render.ts";
 export { routeByRules, routeWithModel, type Routed } from "./router.ts";

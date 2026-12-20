@@ -123,6 +123,9 @@ export interface Result {
   inferred?: InferredHit[];
   /** The recorded relationships the inferred ties rest on, with their evidence. */
   support?: RelationshipHit[];
+  /** list_relationships: relationships recorded as some other kind whose description
+   *  nonetheless puts them in the terms asked for (a marriage that ended in a killing). */
+  related?: RelationshipHit[];
   /** For connection_between with no direct tie: each path is a chain of relationship ids. */
   paths?: string[][];
   notes: string[];

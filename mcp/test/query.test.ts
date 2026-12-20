@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { buildGraph, callTool, connectionBetween, listCharacters, relationshipsOf, renderResult, searchStory, seasonRange, toKind, toSeason } from "../src/core/index.ts";
+import { buildGraph, callTool, connectionBetween, listCharacters, listRelationships, relationshipsOf, renderResult, searchStory, seasonRange, toKind, toSeason } from "../src/core/index.ts";
 import { loadFromDisk } from "../src/node/disk.ts";
 import { fixture } from "./fixture.ts";
 
@@ -187,6 +187,71 @@ describe("list_characters", () => {
     const r = listCharacters(kg, {});
     expect(r.characters.length).toBe(9);
     expect(r.characters[0]!.id).toBe("ada");
+  });
+});
+
+describe("list_relationships", () => {
+  const related = (r: { related?: { id: string }[] }) => (r.related ?? []).map((x) => x.id);
+
+  test("every relationship recorded as the kind", () => {
+    const r = listRelationships(kg, { kind: "affairs" });
+    expect(r.understood).toEqual({ kind: "romantic (affair)" });
+    expect(ids(r)).toEqual(["ada-ben2-affair"]);
+    expect(r.related).toBeUndefined();
+    expect(r.summary).toBe("1 relationship is recorded as romantic (affair).");
+  });
+
+  test("and, apart from those, the ones another kind's description puts in those terms", () => {
+    // Fay killed Ben: a killer record. Ada's marriage "until Ben's death" is a spouse
+    // record that someone asking for the murders would still want to see.
+    const r = listRelationships(kg, { kind: "murders" });
+    expect(ids(r)).toEqual(["fay-ben-killer"]);
+    expect(related(r)).toEqual(["ada-ben-spouse"]);
+    expect(r.summary).toBe("1 relationship is recorded as antagonistic (killer); 1 more is recorded as another kind but described in those terms.");
+    expect(r.highlight.edges.sort()).toEqual(["ada-ben-spouse", "fay-ben-killer"]);
+    const text = renderResult(r, kg);
+    expect(text.indexOf("Fay Brook (killer) → Ben Vale")).toBeLessThan(text.indexOf("Recorded as another kind, but described in those terms:"));
+    expect(text.indexOf("Recorded as another kind")).toBeLessThan(text.indexOf("Ada Vale ↔ Ben Vale"));
+  });
+
+  test("a season narrows both parts", () => {
+    expect(ids(listRelationships(kg, { kind: "married", season: 1 }))).toEqual(["ada-ben-spouse"]);
+    const none = listRelationships(kg, { kind: "murders", season: 3 });
+    expect([ids(none), related(none)]).toEqual([[], []]);
+    expect(none.summary).toBe("No relationships are recorded as antagonistic (killer) in season 3.");
+  });
+
+  test("a season alone lists everything active in it, in the order of the show", () => {
+    const r = listRelationships(kg, { season: 3 });
+    // By the season each began; within one, the better-connected pair first.
+    expect(ids(r)).toEqual(["ada-dee-friend", "ada-cal-parent", "ada-ben2-affair", "fay-gus-employer"]);
+    expect(r.summary).toBe("4 relationships are active in season 3.");
+  });
+
+  test("a word for one end of a kind means the whole kind here", () => {
+    expect(listRelationships(kg, { kind: "victims" }).understood.kind).toBe("antagonistic (killer)");
+    expect(ids(listRelationships(kg, { kind: "bosses" }))).toEqual(["fay-gus-employer"]);
+  });
+
+  test("nothing to go on, or a kind that is not one", () => {
+    expect(listRelationships(kg, {}).ok).toBe(false);
+    const r = listRelationships(kg, { kind: "zeppelins" });
+    expect([r.ok, r.misread]).toEqual([false, ["kind"]]);
+  });
+
+  test("the text lists the whole set, the later ones in short lines", () => {
+    const many = buildGraph({
+      characters: Array.from({ length: 81 }, (_, i) => ({ id: `p${i}`, name: `Person ${i}`, seasons: [1], group: "neighbor" })),
+      relationships: Array.from({ length: 80 }, (_, i) => ({
+        id: `r${i}`, source: `p${i}`, target: `p${i + 1}`, type: "romantic", kind: "affair", seasons: [1], description: `Affair number ${i}.`, status: "verified",
+        evidence: [{ episode: "S01E01", source: "fandom", section: "Act I", quote: `Quote for affair ${i}.` }],
+      })),
+    });
+    const text = renderResult(listRelationships(many, { kind: "affairs" }));
+    for (let i = 0; i < 80; i++) expect(text).toContain(`(id: r${i})`);
+    expect(text.split("\n").filter((l) => l.includes("evidence:")).length).toBe(8);
+    expect(text).not.toContain("more not listed");
+    expect(text.length).toBeLessThan(9000);
   });
 });
 

@@ -20,6 +20,16 @@ const SEASON_PHRASE = /\b(seasons?\s+(\d+|one|two|three|four|five|six|seven|eigh
 /** Words that mean "list them" rather than naming a topic to search for. */
 const LISTING = new Set(["cast", "everyone", "everybody", "people", "new", "appear", "appears", "appeared", "introduced", "name", "names"].map(stem));
 
+/** Words that name a whole kind of relationship, so that on their own they ask for all of
+ *  it. Many more words imply a kind ("blackmail" is antagonistic, "doctor" professional)
+ *  and those stay topics to search for: "blackmail" is not a request for every enmity. */
+const WHOLE_KIND = new Set(
+  ("affair affairs cheat cheated cheating fling flings marriage marriages married marry wedding weddings divorce divorces divorced " +
+    "dating dated romance romances romantic murder murders murdered murderer murderers kill killed killing killings victim victims " +
+    "sibling siblings friendship friendships friends rivalry rivalries rival rivals feud feuds " +
+    "family families relatives coworker coworkers colleague colleagues employee employees hired").split(" ").map(stem),
+);
+
 /** What lookup alone can tell about a question. */
 interface Reading {
   season: number | undefined;
@@ -126,6 +136,16 @@ function byRules(kg: KnowledgeGraph, r: Reading): ToolCall[] {
     return [{ name: "list_characters", arguments: withSeason(groupWord ? { group: groupWord } : {}) }];
   }
 
+  // "all the affairs", "who got married in season 3", "relationships in season 2": no
+  // character, and nothing but the name of a kind of relationship. That is a set to list
+  // in full, not a topic to rank the best few matches for.
+  const anyKind = (w: string) => toKind(w) === null; // "relationships", "connections"
+  const names = (w: string) => WHOLE_KIND.has(stem(w)) && !!toKind(w);
+  const kindNamed = r.content.find(names);
+  if (r.content.length && r.content.every((w) => names(w) || anyKind(w) || LISTING.has(stem(w))) && (kindNamed || (r.content.some(anyKind) && r.season !== undefined))) {
+    return [{ name: "list_relationships", arguments: withSeason(kindNamed ? { kind: kindNamed } : {}) }];
+  }
+
   // A short question that is just a misspelt or uncapitalised name: "orsen hodge", "rose".
   if (r.content.length && r.content.length <= 3) {
     const m = resolveName(kg, r.content.join(" "));
@@ -221,7 +241,7 @@ export function routeWithModel(kg: KnowledgeGraph, question: string, calls: Tool
     } else if (known.length === 1) {
       proposal = rules[0]?.name === "relationships_of" ? relationshipsOf(r, subject, kind) : rules[0];
     } else {
-      if (rules[0]?.name === "list_characters") return set("the question asks for a group, not one character");
+      if (rules[0]?.name.startsWith("list_")) return set("the question asks for a whole group or kind, not one character");
       proposal = relationshipsOf(r, subject, kind);
     }
   } else if (call.name === "connection_between") {
@@ -235,7 +255,7 @@ export function routeWithModel(kg: KnowledgeGraph, question: string, calls: Tool
       if (!other) return set("it named only one character I know");
       proposal = named.indexOf(other) < named.indexOf(known[0]!) || !named.includes(known[0]!) ? connectionBetween(other, known[0]!) : connectionBetween(known[0]!, other);
     } else {
-      if (rules[0]?.name === "list_characters") return set("the question asks for a group, not two characters");
+      if (rules[0]?.name.startsWith("list_")) return set("the question asks for a whole group or kind, not two characters");
       if (!named.length) return set("it named no character I know");
       proposal = named.length >= 2 ? connectionBetween(named[0]!, named[1]!) : relationshipsOf(r, named[0]!, kind);
     }

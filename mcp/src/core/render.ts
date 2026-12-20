@@ -66,6 +66,8 @@ const QUOTED_WHEN_MANY = 8;
 const MANY = 12;
 /** ... and past this many the rest are counted, not listed. */
 const LISTED = 30;
+/** Short lines that follow the full ones in a list_relationships result. */
+const BRIEF = 150;
 
 export function renderResult(res: Result, kg?: KnowledgeGraph): string {
   const out: string[] = [res.summary];
@@ -79,20 +81,38 @@ export function renderResult(res: Result, kg?: KnowledgeGraph): string {
   if (lead.length < res.characters.length) out.push(`… and ${res.characters.length - lead.length} more.`);
 
   const support = res.support ?? [];
-  const n = res.relationships.length + support.length;
+  const related = res.related ?? [];
+  const n = res.relationships.length + support.length + related.length;
   let printed = 0;
   const print = (r: RelationshipHit) => out.push(...relationshipLines(r, n > MANY ? (printed++ < QUOTED_WHEN_MANY ? 1 : 0) : QUOTES(n), kg));
-
-  const listed = res.relationships.slice(0, LISTED);
-  listed.forEach(print);
-  const unlisted = res.relationships.slice(LISTED);
-  if (unlisted.length) {
+  // list_relationships promises the whole set, so past the full lines it goes on in short
+  // ones (who, kind, seasons, id) instead of stopping at a count.
+  const whole = res.tool === "list_relationships";
+  const brief = (r: RelationshipHit) => out.push(`- ${relationshipHead(r)} [${r.kind ? `${r.type}/${r.kind}` : r.type}, ${seasonRange(r.seasons)}] (id: ${r.id})`);
+  let room = LISTED; // full lines left, across the recorded relationships and the related ones
+  const list = (rels: RelationshipHit[]) => {
+    const full = rels.slice(0, room);
+    room -= full.length;
+    full.forEach(print);
+    const rest = rels.slice(full.length);
+    if (!rest.length) return;
+    if (whole) {
+      rest.slice(0, BRIEF).forEach(brief);
+      if (rest.length > BRIEF) out.push(`… and ${rest.length - BRIEF} more not listed. Add a kind or a season to see them.`);
+      return;
+    }
     const byType = new Map<string, number>();
-    for (const r of unlisted) byType.set(r.type, (byType.get(r.type) ?? 0) + 1);
-    out.push(`… and ${unlisted.length} more not listed (${[...byType].map(([t, c]) => `${c} ${t}`).join(", ")}).`);
-  }
+    for (const r of rest) byType.set(r.type, (byType.get(r.type) ?? 0) + 1);
+    out.push(`… and ${rest.length} more not listed (${[...byType].map(([t, c]) => `${c} ${t}`).join(", ")}).`);
+  };
+
+  list(res.relationships);
   if (n > MANY && res.relationships.length > QUOTED_WHEN_MANY) {
-    out.push(`Note: ${res.relationships.length} relationships matched, so evidence is quoted for the first ${QUOTED_WHEN_MANY} only. Ask again with a kind (family, affair, enemies, work) or a season to see fewer, each with its evidence.`);
+    out.push(`Note: ${res.relationships.length} relationships matched, so evidence is quoted for the first ${QUOTED_WHEN_MANY} only. ${whole ? "Ask about one of them, or add a season," : "Ask again with a kind (family, affair, enemies, work) or a season"} to see fewer, each with its evidence.`);
+  }
+  if (related.length) {
+    out.push("Recorded as another kind, but described in those terms:");
+    list(related);
   }
 
   if (res.inferred?.length) {

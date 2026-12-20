@@ -133,6 +133,10 @@
     { "split": "answers", "q": "porter scavo's siblings", "accept": [{ "tool": "relationships_of", "character": "Porter Scavo", "kind": "family (sibling)" }], "has": ["Preston Scavo", "Parker Scavo", "Penny Scavo", "Paige Scavo"], "not": ["Lynette Scavo", "Tom Scavo"] },
     { "split": "answers", "q": "who are julie mayer's grandparents", "accept": [{ "tool": "relationships_of", "character": "Julie Mayer", "kind": "family (grandparents)" }], "has": ["Sophie Bremmer", "Addison Prudy"], "not": ["Susan Mayer", "Karl Mayer"] },
     { "split": "answers", "q": "bree's grandchildren", "accept": [{ "tool": "relationships_of", "character": "Bree Van de Kamp", "kind": "family (grandchildren)" }], "has": ["Benjamin Katz"], "not": ["Andrew Van de Kamp", "Danielle Van de Kamp"] },
+    { "split": "answers", "q": "find all the affairs", "accept": [{ "tool": "list_relationships", "kind": "romantic (affair)" }], "has": ["John Rowland", "Maisy Gibbons", "Xiao-Mei", "Rick Coletti", "Monique Polier", "Sylvia Greene", "Anne Schilling", "Nick Bolen", "Renee Perry"] },
+    { "split": "answers", "q": "affairs in season 1", "accept": [{ "tool": "list_relationships", "kind": "romantic (affair)", "season": 1 }], "has": ["John Rowland", "Maisy Gibbons"], "not": ["Xiao-Mei", "Rick Coletti", "Renee Perry"] },
+    { "split": "answers", "q": "all the murders", "accept": [{ "tool": "list_relationships", "kind": "antagonistic (killer)" }], "has": ["Martha Huber", "George Williams", "Deirdre Taylor", "Carolyn Bigsby"] },
+    { "split": "answers", "q": "who got married in season 3", "accept": [{ "tool": "list_relationships", "kind": "family (spouse)", "season": 3 }], "has": ["Orson Hodge", "Victor Lang"], "not": ["Trip Weston"] },
     { "split": "answers", "q": "who is gabrielle's mother-in-law", "accept": [{ "tool": "relationships_of", "character": "Gabrielle Solis", "kind": "family (in-law)" }], "has": ["Juanita \"Mama\" Solis"], "not": ["Juanita Solis", "Celia Solis"] }
   ]
 }

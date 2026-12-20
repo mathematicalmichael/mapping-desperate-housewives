@@ -28,6 +28,14 @@ describe("routeByRules", () => {
     ["list the kids in season two", [{ name: "list_characters", arguments: { group: "kids", season: 2 } }]],
     ["villains", [{ name: "list_characters", arguments: { group: "villains" } }]],
     ["who appears in the third season?", [{ name: "list_characters", arguments: { season: 3 } }]],
+    // A whole kind, named on its own, is a set to list in full...
+    ["find all the affairs", [{ name: "list_relationships", arguments: { kind: "affairs" } }]],
+    ["who got married in season 1", [{ name: "list_relationships", arguments: { kind: "married", season: 1 } }]],
+    ["murders", [{ name: "list_relationships", arguments: { kind: "murders" } }]],
+    ["all the relationships in season 3", [{ name: "list_relationships", arguments: { season: 3 } }]],
+    // ... but a word that only implies a kind is a topic, and so is a kind with a topic beside it.
+    ["blackmail", [{ name: "search_story", arguments: { text: "blackmail" } }]],
+    ["affairs in the garden", [{ name: "search_story", arguments: { text: "affairs garden" } }]],
     ["who was poisoned?", [{ name: "search_story", arguments: { text: "poisoned" } }]],
     ["block party in season 1", [{ name: "search_story", arguments: { text: "block party", season: 1 } }]],
     ["eli stnoe", [{ name: "relationships_of", arguments: { character: "Dr. Eli Stone" } }]], // a misspelt name on its own

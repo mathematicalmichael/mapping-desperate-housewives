@@ -29,7 +29,7 @@ describe("MCP server", () => {
 
   test("lists the tools with their schemas", async () => {
     const { tools } = await client.listTools();
-    expect(tools.map((t) => t.name)).toEqual(["relationships_of", "connection_between", "list_characters", "search_story"]);
+    expect(tools.map((t) => t.name)).toEqual(["relationships_of", "connection_between", "list_characters", "list_relationships", "search_story"]);
     expect(tools[0]!.inputSchema.required).toEqual(["character"]);
     expect(client.getInstructions()).toContain("not from memory");
   });

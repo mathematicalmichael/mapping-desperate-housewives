@@ -27,7 +27,7 @@ declare global {
 const SCRIPT_URL = (document.currentScript as HTMLScriptElement | null)?.src ?? new URL("web/ask.js", location.href).href;
 const url = (rel: string) => new URL(rel, SCRIPT_URL).href;
 
-const EXAMPLES = ["Who is Orson?", "Who did Gaby have an affair with in season 1?", "What happened between Susan and Edie?", "Villains of season 6", "blackmail"];
+const EXAMPLES = ["Who is Orson?", "Who did Gaby have an affair with in season 1?", "What happened between Susan and Edie?", "Villains of season 6", "All the affairs", "blackmail"];
 
 // ---- tiny DOM helper ----
 
@@ -119,6 +119,11 @@ function reveal(results: Result[]): boolean {
       selectedEdgeTypes.add(r.type);
       selectedNodeTypes.add(r.source.group).add(r.target.group);
       needs.push(r.seasons, r.source.seasons, r.target.seasons);
+    }
+    for (const r of res.related ?? []) {
+      selectedEdgeTypes.add(r.type);
+      selectedNodeTypes.add(r.source.group).add(r.target.group);
+      needs.push(asked !== undefined ? [asked] : r.seasons, r.source.seasons, r.target.seasons);
     }
     for (const c of res.characters) {
       selectedNodeTypes.add(c.group);
@@ -536,6 +541,8 @@ function renderAnswers(message?: string) {
         h("div", { class: `kg-summary${res.ok ? "" : " kg-miss"}` }, res.summary),
         list && res.characters.length ? h("div", { class: "kg-chips" }, ...res.characters.map(characterChip)) : null,
         res.relationships.length ? h("ul", { class: "kg-rows" }, ...res.relationships.map(relationshipRow)) : null,
+        res.related?.length ? h("div", { class: "kg-subhead" }, "Recorded as another kind, but described in those terms") : null,
+        res.related?.length ? h("ul", { class: "kg-rows" }, ...res.related.map(relationshipRow)) : null,
         res.inferred?.length ? h("ul", { class: "kg-rows" }, ...res.inferred.map(inferredRow)) : null,
         res.support?.length ? h("div", { class: "kg-subhead" }, "The recorded relationships these follow from") : null,
         res.support?.length ? h("ul", { class: "kg-rows" }, ...res.support.map(relationshipRow)) : null,
