@@ -15,5 +15,7 @@ fetch "https://huggingface.co/Cactus-Compute/cactus/resolve/$engine_rev/$engine_
 fetch "https://huggingface.co/Cactus-Compute/cactus/resolve/$engine_rev/$engine_dir/cactus.wasm" cactus.wasm
 fetch "https://huggingface.co/Cactus-Compute/cactus/resolve/$engine_rev/$engine_dir/cactus.h" cactus.h
 fetch "https://huggingface.co/Cactus-Compute/needle3/resolve/$model_rev/needle3.cact" needle3.cact
+# The Apache-2.0 text, which has to travel with the files it covers.
+fetch "https://huggingface.co/Cactus-Compute/needle3/resolve/$model_rev/LICENSE" LICENSE
 
 (cd "$dest" && sha256sum --check SHA256SUMS)

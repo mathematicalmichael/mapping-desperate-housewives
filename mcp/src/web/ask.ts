@@ -13,6 +13,9 @@ import type { FromWorker, ToWorker } from "./worker.ts";
 interface GraphHook {
   state: { selectedSeasons: Set<number>; selectedNodeTypes: Set<string>; selectedEdgeTypes: Set<string> };
   refresh(): void;
+  /** The page's evidence panel (web/evidence.js), where it is loaded: every passage
+   *  behind a record, with links to the sources. */
+  evidence?: { showRelationship(id: string): unknown; showCharacter(id: string): unknown };
 }
 declare const d3: any;
 declare global {
@@ -109,6 +112,13 @@ function reveal(results: Result[]): boolean {
       selectedEdgeTypes.add(r.type);
       selectedNodeTypes.add(r.source.group).add(r.target.group);
       needs.push(asked !== undefined ? [asked] : r.seasons, r.source.seasons, r.target.seasons);
+    }
+    // An inferred tie has no line of its own: what lights up is the chain of recorded
+    // relationships it follows from, whichever seasons those are in.
+    for (const r of res.support ?? []) {
+      selectedEdgeTypes.add(r.type);
+      selectedNodeTypes.add(r.source.group).add(r.target.group);
+      needs.push(r.seasons, r.source.seasons, r.target.seasons);
     }
     for (const c of res.characters) {
       selectedNodeTypes.add(c.group);
@@ -348,7 +358,11 @@ function renderNeedle() {
 }
 
 function evidenceNode(r: RelationshipHit): HTMLElement {
-  const quoted = r.evidence.filter((e) => !e.auto);
+  // Where the page has an evidence panel, a row quotes one passage and a click opens the
+  // rest there, so the two do not list the same evidence twice.
+  const panel = !!window.dhGraph?.evidence;
+  const all = r.evidence.filter((e) => !e.auto);
+  const quoted = panel ? all.slice(0, 1) : all;
   if (quoted.length) {
     const more = r.evidenceTotal - quoted.length;
     return h("div", { class: "kg-evidence" },
@@ -360,7 +374,7 @@ function evidenceNode(r: RelationshipHit): HTMLElement {
         ),
       ),
       r.status !== "verified" || more > 0
-        ? h("div", { class: "kg-status" }, [r.status !== "verified" ? `Status: ${r.status}` : "", more > 0 ? `${more} more on record` : ""].filter(Boolean).join(" · "))
+        ? h("div", { class: "kg-status" }, [r.status !== "verified" ? `Status: ${r.status}` : "", more > 0 ? `${more} more on record${panel ? ": click for all of it" : ""}` : ""].filter(Boolean).join(" · "))
         : null,
     );
   }
@@ -383,6 +397,7 @@ function relationshipRow(r: RelationshipHit): HTMLElement {
         if ((e.target as HTMLElement).closest("details")) return;
         cancelFit();
         zoomTo(mine.nodes);
+        window.dhGraph?.evidence?.showRelationship(r.id);
       },
     },
     h("div", { class: "kg-row-head" },
@@ -410,8 +425,9 @@ function inferredRow(i: InferredHit): HTMLElement {
       },
     },
     h("div", { class: "kg-row-head" },
-      h("span", { class: "kg-names" }, `${i.self.name} ↔ ${i.other.name}`),
-      h("span", { class: "kg-badge kg-type-family" }, i.label),
+      // "Sophie Bremmer · Julie Mayer's grandparent": which of the two is which.
+      h("span", { class: "kg-names" }, i.other.name),
+      h("span", { class: "kg-badge kg-type-family" }, `${i.self.name}’s ${i.label}`),
       h("span", { class: "kg-badge kg-badge-inferred", title: "Not recorded as a relationship of its own: it follows from the relationships below" }, "inferred"),
       i.seasons ? h("span", { class: "kg-seasons" }, seasonRange(i.seasons)) : null,
     ),

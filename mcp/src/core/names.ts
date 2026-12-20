@@ -10,16 +10,6 @@ const TITLES = new Set([
   "judge", "principal", "mama", "officer", "nurse", "aunt", "uncle",
 ]);
 
-/** Used only until graph.json carries `aliases`. Keyed by character id; an id that no
- *  longer exists is ignored, so stale entries are harmless. Keep it to names that
- *  spelling tolerance cannot reach. */
-const FALLBACK_ALIASES: Record<string, string[]> = {
-  gabrielle: ["Gaby", "Gabby"],
-  bree: ["Bree Hodge"],
-  susan: ["Susan Delfino"],
-  katherine: ["Kathryn"],
-};
-
 /** Lowercase, strip accents and possessives, punctuation to spaces. */
 export function norm(s: string): string {
   return s
@@ -72,7 +62,8 @@ function buildIndex(kg: KnowledgeGraph): NameIndex {
 
   for (const c of kg.characters) {
     const mine = new Set<string>();
-    const names = [c.name, ...c.aliases, ...(c.aliases.length ? [] : FALLBACK_ALIASES[c.id] ?? [])];
+    // Nicknames and married names ("Gaby", "Bree Hodge") come from the graph's `aliases`.
+    const names = [c.name, ...c.aliases];
     names.forEach((name, i) => {
       const base = i === 0 ? 1 : 0.96; // the display name outranks an alias
       const full = norm(name).split(" ").filter(Boolean);

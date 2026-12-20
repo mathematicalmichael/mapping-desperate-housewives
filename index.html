@@ -1056,9 +1056,11 @@
     // Initial render
     updateGraph();
 
-    // Hook for the Ask panel (web/ask.js): lets it switch filters on and redraw.
+    // Hook for the Ask panel (web/ask.js): lets it switch filters on and redraw, and
+    // open the evidence panel for a result.
     window.dhGraph = {
       state,
+      evidence: evidencePanel,
       refresh() { updateURL(); renderSeasons(); renderNodeLegend(); renderEdgeLegend(); updateGraph(); }
     };
   </script>

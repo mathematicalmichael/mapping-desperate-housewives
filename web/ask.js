@@ -179,12 +179,6 @@
     "aunt",
     "uncle"
   ]);
-  var FALLBACK_ALIASES = {
-    gabrielle: ["Gaby", "Gabby"],
-    bree: ["Bree Hodge"],
-    susan: ["Susan Delfino"],
-    katherine: ["Kathryn"]
-  };
   function norm(s) {
     return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/['’]s\b/g, "").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
   }
@@ -215,7 +209,7 @@
         tokenOwners.set(t, (tokenOwners.get(t) ?? 0) + 1);
     for (const c of kg.characters) {
       const mine = new Set;
-      const names = [c.name, ...c.aliases, ...c.aliases.length ? [] : FALLBACK_ALIASES[c.id] ?? []];
+      const names = [c.name, ...c.aliases];
       names.forEach((name, i) => {
         const base = i === 0 ? 1 : 0.96;
         const full = norm(name).split(" ").filter(Boolean);
@@ -1521,6 +1515,11 @@
         selectedNodeTypes.add(r.source.group).add(r.target.group);
         needs.push(asked !== undefined ? [asked] : r.seasons, r.source.seasons, r.target.seasons);
       }
+      for (const r of res.support ?? []) {
+        selectedEdgeTypes.add(r.type);
+        selectedNodeTypes.add(r.source.group).add(r.target.group);
+        needs.push(r.seasons, r.source.seasons, r.target.seasons);
+      }
       for (const c of res.characters) {
         selectedNodeTypes.add(c.group);
         needs.push(asked !== undefined && c.seasons.includes(asked) ? [asked] : c.seasons);
@@ -1729,10 +1728,12 @@
     }), h("span", {}, "Understand questions with an on-device AI model")), h("div", { class: `kg-needle-status kg-${needle}` }, needle === "off" ? "Off: questions are matched by name and keyword. Switching on downloads Needle 3 (37 MB, once) and runs it in this browser; nothing you type leaves your machine." : needleStatus));
   }
   function evidenceNode(r) {
-    const quoted = r.evidence.filter((e) => !e.auto);
+    const panel = !!window.dhGraph?.evidence;
+    const all = r.evidence.filter((e) => !e.auto);
+    const quoted = panel ? all.slice(0, 1) : all;
     if (quoted.length) {
       const more = r.evidenceTotal - quoted.length;
-      return h("div", { class: "kg-evidence" }, ...quoted.map((e) => h("div", { class: "kg-quote" }, h("span", { class: "kg-cite" }, [e.episode, e.source, e.section].filter(Boolean).join(" · ")), e.quote ? h("q", {}, e.quote) : null, e.claim ? h("span", { class: "kg-claim" }, ` ${e.claim}`) : null)), r.status !== "verified" || more > 0 ? h("div", { class: "kg-status" }, [r.status !== "verified" ? `Status: ${r.status}` : "", more > 0 ? `${more} more on record` : ""].filter(Boolean).join(" · ")) : null);
+      return h("div", { class: "kg-evidence" }, ...quoted.map((e) => h("div", { class: "kg-quote" }, h("span", { class: "kg-cite" }, [e.episode, e.source, e.section].filter(Boolean).join(" · ")), e.quote ? h("q", {}, e.quote) : null, e.claim ? h("span", { class: "kg-claim" }, ` ${e.claim}`) : null)), r.status !== "verified" || more > 0 ? h("div", { class: "kg-status" }, [r.status !== "verified" ? `Status: ${r.status}` : "", more > 0 ? `${more} more on record${panel ? ": click for all of it" : ""}` : ""].filter(Boolean).join(" · ")) : null);
     }
     const auto = r.evidence.filter((e) => e.auto);
     return h("details", { class: "kg-evidence kg-unverified" }, h("summary", {}, auto.length ? `Unverified · ${r.evidenceTotal} name-matched episodes` : "Unverified · no evidence on record"), auto.length ? h("div", {}, `No quoted evidence yet. Episodes in which both names occur: ${auto.map((e) => e.episode).join(", ")}${r.evidenceTotal > auto.length ? ", …" : ""}`) : null);
@@ -1749,6 +1750,7 @@
           return;
         cancelFit();
         zoomTo(mine.nodes);
+        window.dhGraph?.evidence?.showRelationship(r.id);
       }
     }, h("div", { class: "kg-row-head" }, h("span", { class: "kg-names" }, `${r.source.name} ${isDirected(r.kind) ? "→" : "↔"} ${r.target.name}`), h("span", { class: `kg-badge kg-type-${r.type}` }, isDirected(r.kind) ? `${r.kind} of` : r.kind ?? r.type), h("span", { class: "kg-seasons" }, seasonRange(r.seasons))), r.description ? h("div", { class: "kg-desc" }, r.description) : null, evidenceNode(r));
   }
@@ -1763,7 +1765,7 @@
         cancelFit();
         zoomTo(mine.nodes);
       }
-    }, h("div", { class: "kg-row-head" }, h("span", { class: "kg-names" }, `${i.self.name} ↔ ${i.other.name}`), h("span", { class: "kg-badge kg-type-family" }, i.label), h("span", { class: "kg-badge kg-badge-inferred", title: "Not recorded as a relationship of its own: it follows from the relationships below" }, "inferred"), i.seasons ? h("span", { class: "kg-seasons" }, seasonRange(i.seasons)) : null), h("div", { class: "kg-desc" }, i.basis));
+    }, h("div", { class: "kg-row-head" }, h("span", { class: "kg-names" }, i.other.name), h("span", { class: "kg-badge kg-type-family" }, `${i.self.name}’s ${i.label}`), h("span", { class: "kg-badge kg-badge-inferred", title: "Not recorded as a relationship of its own: it follows from the relationships below" }, "inferred"), i.seasons ? h("span", { class: "kg-seasons" }, seasonRange(i.seasons)) : null), h("div", { class: "kg-desc" }, i.basis));
   }
   function characterChip(c) {
     const mine = { nodes: new Set([c.id]), edges: new Set };

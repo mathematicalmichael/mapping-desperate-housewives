@@ -190,12 +190,6 @@
     "aunt",
     "uncle"
   ]);
-  var FALLBACK_ALIASES = {
-    gabrielle: ["Gaby", "Gabby"],
-    bree: ["Bree Hodge"],
-    susan: ["Susan Delfino"],
-    katherine: ["Kathryn"]
-  };
   function norm(s) {
     return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/['’]s\b/g, "").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
   }
@@ -226,7 +220,7 @@
         tokenOwners.set(t, (tokenOwners.get(t) ?? 0) + 1);
     for (const c of kg.characters) {
       const mine = new Set;
-      const names = [c.name, ...c.aliases, ...c.aliases.length ? [] : FALLBACK_ALIASES[c.id] ?? []];
+      const names = [c.name, ...c.aliases];
       names.forEach((name, i) => {
         const base = i === 0 ? 1 : 0.96;
         const full = norm(name).split(" ").filter(Boolean);

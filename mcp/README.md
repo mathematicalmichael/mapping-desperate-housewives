@@ -7,7 +7,7 @@ There are three ways in, and they share one piece of code:
 
 ```
                       src/core   (TypeScript, no Node or browser APIs)
-                      load · names · vocab · search · query · tools · router · render
+                      load · names · vocab · search · kin · query · tools · router · render
                          │
         ┌────────────────┼──────────────────────┐
   src/server.ts     src/web/ask.ts          src/cli.ts
@@ -45,6 +45,44 @@ states how it understood the arguments, lists the matching relationships with th
 (episode id, source, section, quote), and says so when an argument was not understood or when a
 relationship has no checked evidence behind it.
 
+### One record, read from either end
+
+The graph stores each fact once. `parent`, `employer` and `killer` run from source to target,
+and the inverse is never stored: "child of", "works for" and "killed by" are the same record
+read from the other end. The tools do that reading:
+
+| Asked | `kind` | Returns |
+| --- | --- | --- |
+| who killed Martha Huber | `killed by` | records where she is the target |
+| who did Paul kill | `victims` | records where he is the source |
+| who does Lynette work for | `boss` | her employers, not the people she employs |
+| Susan's kids / Susan's mom | `kids` / `mom` | her children / her parents |
+
+A directed record prints as `Paul Young (killer) → Martha Huber`; every other kind is mutual
+and prints with `↔`.
+
+### Ties that are inferred, not stored
+
+Siblings, grandparents and in-laws mostly have no record of their own: they follow from the
+parent and spouse records. Asked for them (`siblings`, `grandparents`, `grandchildren`,
+`in-laws`), `relationships_of` works them out (`src/core/kin.ts`), and `connection_between`
+reports one when nothing is recorded between the two people. An inferred tie
+
+- is labelled as inferred, apart from the recorded relationships;
+- names the records it follows from and returns them, with their evidence;
+- gives way to a recorded tie for the same pair;
+- says `step-` where a parent record's description says step, and names adoptive parents;
+- for in-laws, carries the seasons of the marriage it rests on (an ex-spouse gives none).
+
+So nobody has to add an edge to the graph only so that a question can be answered.
+
+### Size
+
+The text returned to an agent is bounded: three quotes per relationship when up to three match,
+two when up to six do, one when up to twelve do, and past that one quote for the first eight, a bare line for the next
+twenty-two and a count of the rest. Bree's 73 relationships come to about 8,000 characters;
+adding a kind or a season brings back fewer, each with its evidence.
+
 ## The MCP server
 
 ```sh
@@ -69,8 +107,9 @@ Results are compact text, sized for a model with a small context window.
 ## The Ask panel
 
 `index.html` loads `web/ask.js`, which adds the panel. A typed question becomes one tool call; the
-call is shown as a form the visitor can correct; the result is listed with its evidence and lit
-up on the graph. Without any model the question is read by lookup rules (`routeByRules` in
+call is shown as a form the visitor can correct; the result is listed and lit up on the graph.
+Each row quotes one passage; clicking it opens the page's evidence panel (`web/evidence.js`)
+with everything behind that relationship. Without any model the question is read by lookup rules (`routeByRules` in
 `src/core/router.ts`): find the character names, the season and the kind of relationship, and
 choose the tool from what was found.
 
@@ -130,37 +169,54 @@ bun eval/run.ts --split hard-dev --mode hybrid --verbose
 bun eval/run.ts --tools my-tools.json         # try other tool definitions on Needle
 ```
 
-Results on 2026-12-20, against the graph as it was that day:
+Results on 2026-12-20, against the reviewed graph (228 characters, 558 relationships):
 
 | Split | Questions | Rules | Needle alone | Hybrid |
 | --- | --- | --- | --- | --- |
-| `dev` (tuned on) | 33 | 33 | 21 | 33 |
-| `hard-dev` (tuned on) | 22 | 19 | 5 | 21 |
+| `dev` (tuned on) | 33 | 33 | 20 | 33 |
+| `hard-dev` (tuned on) | 22 | 18 | 5 | 20 |
 | `test` (held out) | 32 | 31 | 15 | 31 |
 | `hard-test` (held out) | 24 | 19 | 7 | 23 |
-| `answers` | 11 | 10 | 3 | 10 |
+| `answers` | 18 | 18 | 2 | 18 |
 
 The hard splits are chatty, misspelt, or name two people while asking about one. `test` was
-scored once before its failures were read and has informed fixes since; `hard-test` was scored
-once, after all tuning. The sets are small: read a difference of one or two questions as noise,
-and the four-question gain on `hard-test` as real but not precise.
+scored once before its failures were read and has informed fixes since. `hard-test` was first
+scored once, after all tuning, on the graph before its review (19, 7 and 23, as here); it has
+been scored again on this graph after the routing learned direction, without tuning on its
+failures. The sets are small: read a difference of one or two questions as noise, and the
+four-question gain on `hard-test` as real but not precise.
 
-The `answers` split checks what comes back as well as how the question was read ("Susan's mom"
-must include Sophie and not Julie). A failure there is usually a limit of the data: see below.
+The `answers` split checks who comes back as well as how the question was read: "Susan's mom"
+must include Sophie and not Julie, "who does Lynette work for" her bosses and not her nanny,
+"Porter's siblings" the four that are only inferred. It was written alongside the code it
+tests, so it is a regression suite, not a measure. Needle alone scores low on it because it
+copies "mom" or "work" as the kind and nothing tells it which end of the record is meant.
+
+What still fails for the rules and the hybrid alike: "has brie ever fought with her son andrew"
+(the misspelt name is not recognised, so only Andrew is read), "marry alice young" (read as a
+question about marriage), and "that Applewhite woman" (a surname shared by three characters
+goes to the best connected, which is now Caleb).
 
 Needle's responses are cached in `eval/.cache` per set of tool definitions, so changing the
 routing code and re-scoring takes a second.
 
 ## Limits
 
-- **The graph today records no direction and no kind.** "Mother and daughter" does not say who
-  is which, so "Susan's kids" still includes her mother. Where one of the two is in the `child`
-  group, or the description has a possessive ("Susan's biological father"), the lookup works it
-  out; otherwise it keeps the relationship and says it may be the other way round. The loader
-  already reads the coming schema (`kind`, source-to-target direction, `aliases`, quoted
-  `evidence`, `status`), and with it these questions are answered from the data.
-- **Evidence today is name co-occurrence.** Until quoted evidence lands, every relationship is
-  shown as unverified, with the episodes where both names occur.
+- **Whether a parent is a birth parent, a step-parent or an adoptive one is in the description,
+  not in a field.** The lookup reads it from there ("Stepfather and stepson", "raised Zach as
+  their own") to order and label parents and to call a tie `step-`. A description that does not
+  say leaves it unsaid.
+- **An inferred tie is as complete as the parent and spouse records.** Two people with one
+  recorded parent in common are reported as siblings; whether they are half-siblings cannot be
+  told from records that may simply lack the other parent. Aunts, uncles and cousins are found
+  only where recorded.
+- **Which end of a directed record is wanted is read from the sentence** by word order and a
+  few passive markers ("was killed by"). It is not a parser: a possessive ("who killed Bree's
+  husband") is left undirected.
+- **Older data still loads.** A graph without `kind`, direction, `aliases` or quoted `evidence`
+  (the file before its review) is read as before: kinds are matched against descriptions, parent
+  and child are told apart where the data allows, nothing is inferred, and relationships show
+  as unverified.
 - **One question, one lookup.** "The enemies of Bree's husband" works when the husband is named;
   a question that needs two lookups in a row does not.
 - **English only**, in the rules and in Needle.
