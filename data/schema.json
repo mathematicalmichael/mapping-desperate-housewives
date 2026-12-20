@@ -227,7 +227,7 @@
     },
     {
       "label": "employment (employer)",
-      "words": "boss bosses employer employers employee employees employs employed hire hired hires staff",
+      "words": "boss bosses employer employers employee employees employs employed hire hired hires staff gardener gardeners nanny nannies maid maids",
       "type": "employment",
       "kinds": [
         "employer"
@@ -334,6 +334,27 @@
       "words": "employee employees staff",
       "kind": "employer",
       "side": "source"
+    },
+    {
+      "label": "gardener",
+      "words": "gardener gardeners",
+      "kind": "employer",
+      "side": "source",
+      "pattern": "gardener"
+    },
+    {
+      "label": "nanny",
+      "words": "nanny nannies",
+      "kind": "employer",
+      "side": "source",
+      "pattern": "nanny|nannies"
+    },
+    {
+      "label": "maid",
+      "words": "maid maids",
+      "kind": "employer",
+      "side": "source",
+      "pattern": "\\bmaids?\\b|housekeeper"
     },
     {
       "label": "victims",

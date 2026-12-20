@@ -87,11 +87,18 @@ describe("relationships_of", () => {
     expect(ids(relationshipsOf(kg, { character: "Gus", kind: "hired by" }))).toEqual(["fay-gus-employer"]);
   });
 
-  test("a role the descriptions cannot settle keeps the candidates and says so", () => {
+  test("a role the description does not state keeps the candidate and says so", () => {
+    const r = relationshipsOf(kg, { character: "Ada", kind: "husband" });
+    expect(ids(r)).toEqual(["ada-ben-spouse"]); // described as "Married until Ben's death."
+    expect(r.understood.kind).toBe("family (husband)");
+    expect(r.notes.join(" ")).toContain("do not say which of these is the husband");
+  });
+
+  test("a description that states the other role rules the candidate out", () => {
     const r = relationshipsOf(kg, { character: "Cal", kind: "dad" });
-    expect(ids(r)).toEqual(["ada-cal-parent"]); // described as "Mother and son."
+    expect(ids(r)).toEqual([]); // described as "Mother and son."
     expect(r.understood.kind).toBe("family (father)");
-    expect(r.notes.join(" ")).toContain("do not say which of these is the father");
+    expect(ids(relationshipsOf(kg, { character: "Cal", kind: "mom" }))).toEqual(["ada-cal-parent"]);
   });
 
   test("the label shown for a role reads back as the same filter", () => {

@@ -83,6 +83,185 @@ export function seasonInText(text: string): number | undefined {
   return m ? toSeason(m[1]) : undefined;
 }
 
+// ---- several seasons ----
+//
+// "the first four seasons", "seasons 1 to 4", "seasons 2 and 3", "the last two seasons",
+// "after season 5", "before season 3", "from season 6 on", "through season 3". A question
+// has to say the period's name for a phrase to count ("the first two husbands" is not
+// one); an argument need not ("1-4", "after 5", "first four").
+
+interface PeriodPhrase {
+  /** The periods the phrase names, as written: not yet checked against the range. */
+  set: number[];
+  /** Where it sits in the text. */
+  start: number;
+  end: number;
+}
+
+const NUM = `(?:\\d+|${CARDINALS.join("|")})`;
+const NAME = `${PERIOD.name}s?`;
+/** "s" in "s3". */
+const SHORT_LETTER = PERIOD.name[0]!;
+const num = (s: string): number => (/^\d+$/.test(s) ? Number(s) : NUMBER_WORDS[s] ?? NaN);
+const span = (a: number, b: number): number[] => {
+  const out: number[] = [];
+  for (let n = Math.min(a, b); n <= Math.max(a, b) && out.length < 1000; n++) out.push(n);
+  return out;
+};
+const numbersIn = (s: string): number[] => [...s.matchAll(new RegExp(`\\b${NUM}\\b`, "g"))].map((m) => num(m[0]));
+const SEP = `(?:\\s*,\\s*(?:and\\s+|or\\s+)?|\\s+(?:and|or)\\s+|\\s*&\\s*)`;
+
+type PhraseRule = [RegExp, (m: RegExpExecArray) => number[]];
+
+/** The rules, most specific first. `named`: the period's name must be in the phrase. */
+function phraseRules(named: boolean): PhraseRule[] {
+  const lead = named ? `${NAME}\\s+` : `(?:${NAME}\\s+)?`; // "season " before a number
+  const tail = named ? `\\s+${PERIOD.name}s` : `(?:\\s+${NAME})?`; // " seasons" after a count
+  const rx = (src: string) => new RegExp(src, "g");
+  const from = (a: number) => (a > PERIOD.last ? [] : span(a, PERIOD.last));
+  const upTo = (a: number) => (a < PERIOD.first ? [] : span(PERIOD.first, a));
+  const rules: PhraseRule[] = [
+    // "the first four seasons", "the last two seasons"
+    [rx(`\\b(first|last|final)\\s+(${NUM})${tail}\\b`), (m) => {
+      const k = num(m[2]!);
+      return !(k >= 1) ? [] : m[1] === "first" ? span(PERIOD.first, PERIOD.first + k - 1) : span(PERIOD.last - k + 1, PERIOD.last);
+    }],
+    // "s1-4", "s2 to s5", "s2 and s5"
+    [rx(`\\b${SHORT_LETTER}(\\d+)\\s*(?:-|–|—|to|through|thru)\\s*${SHORT_LETTER}?(\\d+)\\b`), (m) => span(Number(m[1]), Number(m[2]))],
+    [rx(`\\b${SHORT_LETTER}\\d+(?:${SEP}${SHORT_LETTER}?\\d+)+\\b`), (m) => [...m[0].matchAll(/\d+/g)].map((d) => Number(d[0]))],
+    // "between seasons 2 and 5"
+    [rx(`\\bbetween\\s+${lead}(${NUM})\\s+and\\s+(?:${NAME}\\s+)?(${NUM})\\b`), (m) => span(num(m[1]!), num(m[2]!))],
+    // "seasons 1 to 4", "from season 2 through season 5", "1-4"
+    [rx(`\\b(?:from\\s+)?${lead}(${NUM})\\s*(?:to|through|thru|until|till|-|–|—)\\s*(?:${NAME}\\s+)?(${NUM})\\b`), (m) => span(num(m[1]!), num(m[2]!))],
+    // "after season 5", "before season 3", "from season 6 on", "through season 3"
+    [rx(`\\b(after|since|before|until|till|through|thru|up\\s+to|by|from|starting)\\s+${lead}(${NUM})(?:\\s+(?:on|onward|onwards))?\\b`), (m) => {
+      const n = num(m[2]!);
+      const word = m[1]!.replace(/\s+/g, " ");
+      return word === "after" ? from(n + 1) : word === "before" ? upTo(n - 1) : ["since", "from", "starting"].includes(word) ? from(n) : upTo(n);
+    }],
+    // "season 5 onwards", "season 5 and later", "season 3 and earlier"
+    [rx(`\\b${lead}(${NUM})\\s+(?:(onward|onwards)|and\\s+(later|after|up|on|onward|onwards|beyond|earlier|before))\\b`), (m) => (["earlier", "before"].includes(m[3] ?? "") ? upTo(num(m[1]!)) : from(num(m[1]!)))],
+    // "seasons 2 and 3", "seasons 1, 2 and 5", "season 2 and season 3"
+    named
+      ? [rx(`\\b(?:${PERIOD.name}s\\s+${NUM}(?:${SEP}(?:${NAME}\\s+)?${NUM})+|${PERIOD.name}\\s+${NUM}(?:${SEP}(?:${PERIOD.name}\\s+${NUM}|\\d+))+)\\b`), (m) => numbersIn(m[0])]
+      : [rx(`\\b${lead}${NUM}(?:${SEP}(?:${NAME}\\s+)?${NUM})+\\b`), (m) => numbersIn(m[0])],
+    // "the third season", "the final season"
+    [rx(`\\b(${ORDINALS.join("|")}|final|last)\\s+${PERIOD.name}\\b`), (m) => [NUMBER_WORDS[m[1]!]!]],
+    // "season 3", "s3"
+    [rx(`\\b${NAME}\\s+(${NUM})\\b`), (m) => [num(m[1]!)]],
+    [rx(`\\b${SHORT_LETTER}(\\d+)\\b`), (m) => [Number(m[1])]],
+  ];
+  if (!named) {
+    // The compact form results use to say a set back ("1-3, 5"), and a bare number or ordinal.
+    const part = `\\d+(?:\\s*-\\s*\\d+)?`;
+    rules.unshift([rx(`^\\s*(?:${NAME}\\s+)?(${part}(?:\\s*,\\s*${part})*)\\s*$`), (m) => m[1]!.split(",").flatMap((p) => { const [a, b] = p.split("-").map((x) => Number(x.trim())); return span(a!, b ?? a!); })]);
+    rules.push([rx(`^\\s*(${NUM}|${ORDINALS.join("|")}|final|last)\\s*$`), (m) => [num(m[1]!)]]);
+  }
+  return rules;
+}
+
+const NAMED_RULES = phraseRules(true);
+const BARE_RULES = phraseRules(false);
+
+function periodPhrases(text: string, rules: PhraseRule[]): PeriodPhrase[] {
+  const t = text.toLowerCase();
+  const found: PeriodPhrase[] = [];
+  for (const [re, read] of rules) {
+    re.lastIndex = 0;
+    for (let m = re.exec(t); m; m = re.exec(t)) {
+      const [start, end] = [m.index, m.index + m[0].length];
+      if (!found.some((f) => start < f.end && end > f.start)) found.push({ set: read(m), start, end });
+      if (m[0] === "") re.lastIndex++;
+    }
+  }
+  return found.sort((a, b) => a.start - b.start);
+}
+
+const distinctSorted = (xs: number[]) => [...new Set(xs)].sort((a, b) => a - b);
+
+const without = (text: string, found: PeriodPhrase[]): string => {
+  let rest = "";
+  let at = 0;
+  for (const f of found) {
+    rest += text.slice(at, f.start) + " ";
+    at = f.end;
+  }
+  return rest + text.slice(at);
+};
+
+/** What is left of a season phrase once the parts that were read are taken out, if it
+ *  still looks like part of one: a number, "s4", "-4", or the word "season" with nothing
+ *  to go with it. Such a leftover must be said back, never dropped: "seasons 1 to 4"
+ *  read as season 1 is a wrong answer that looks right. */
+export function unreadSeasonWords(rest: string): string {
+  const odd = new RegExp(`^(?:[-–—]?\\d+|${SHORT_LETTER}\\d+|${NAME})$`, "i");
+  return rest.split(/\s+/).map((t) => t.replace(/^[^\w–—-]+|[^\w]+$/g, "")).filter((t) => odd.test(t)).join(" ");
+}
+
+/** The seasons an argument names: 3, "3", "season three", "1-4", "s1-4", "2 and 3", "the
+ *  first four", "after 5", [1, 2]. The numbers are as written, so a caller can tell
+ *  "season 12" (not a season) from no season at all, which is undefined. An empty list is
+ *  a phrase that names no season ("after season 8"). `unread` is what in the argument
+ *  looked like more of the phrase and was not understood. */
+export function readSeasons(v: unknown): { seasons: number[] | undefined; unread: string } {
+  if (typeof v === "number") return { seasons: Number.isInteger(v) ? [v] : undefined, unread: "" };
+  if (Array.isArray(v)) return { seasons: v.length && v.every((n) => typeof n === "number" && Number.isInteger(n)) ? distinctSorted(v as number[]) : undefined, unread: "" };
+  if (typeof v !== "string" || !v.trim()) return { seasons: undefined, unread: "" };
+  const found = periodPhrases(v, BARE_RULES);
+  if (found.length) return { seasons: distinctSorted(found.flatMap((f) => f.set)), unread: unreadSeasonWords(without(v, found)) };
+  const one = toSeason(v);
+  return { seasons: one === undefined ? undefined : [one], unread: "" };
+}
+
+export const toSeasons = (v: unknown): number[] | undefined => readSeasons(v).seasons;
+
+/** The season phrases in a question, and the question without them. `seasons` is
+ *  undefined when the question names none; `said` is the wording of what was found
+ *  together with anything beside it that looks like part of a season phrase and was not
+ *  read, so that the lookup can say so. */
+export function seasonsInText(text: string): { seasons: number[] | undefined; said: string; unread: string; rest: string } {
+  const found = periodPhrases(text, NAMED_RULES);
+  const rest = without(text, found);
+  // Only what stands next to a phrase can be an unread part of it; a number elsewhere in
+  // the question ("her 2 kids") is not about seasons.
+  const near: string[] = [];
+  found.forEach((f, i) => {
+    near.push(...text.slice(i ? found[i - 1]!.end : 0, f.start).trim().split(/\s+/).slice(-1));
+    near.push(...text.slice(f.end, found[i + 1]?.start ?? text.length).trim().split(/\s+/).slice(0, 2));
+  });
+  const unread = unreadSeasonWords(near.join(" "));
+  const said = [...found.map((f) => text.slice(f.start, f.end)), unread].filter(Boolean).join(" ");
+  return { seasons: found.length ? distinctSorted(found.flatMap((f) => f.set)) : undefined, said, unread, rest };
+}
+
+/** The period's name with no number that could be read ("the early seasons"), with the
+ *  words on either side, so a lookup can say that it names no season. */
+export function looseSeasonWord(text: string): string | undefined {
+  const toks = text.split(/\s+/).filter(Boolean);
+  const i = toks.findIndex((t) => new RegExp(`^${NAME}\\W*$`, "i").test(t));
+  return i < 0 ? undefined : toks.slice(Math.max(0, i - 1), i + 2).join(" ").replace(/[^\w\s'’-]+/g, "").trim();
+}
+
+/** [1,2,3,5] -> "1-3, 5": how a set of seasons is said back, and read again by toSeasons. */
+export function seasonsText(seasons: readonly number[]): string {
+  const parts: string[] = [];
+  for (let i = 0; i < seasons.length; i++) {
+    let j = i;
+    while (j + 1 < seasons.length && seasons[j + 1] === seasons[j]! + 1) j++;
+    parts.push(i === j ? String(seasons[i]) : `${seasons[i]}-${seasons[j]}`);
+    i = j;
+  }
+  return parts.join(", ");
+}
+
+/** " in season 3", " in seasons 1-4", or nothing: the end of a sentence about a result. */
+export const inSeasons = (seasons: readonly number[] | undefined): string =>
+  !seasons?.length ? "" : ` in ${PERIOD.name}${seasons.length === 1 ? "" : "s"} ${seasonsText(seasons)}`;
+
+/** Does something dated by these seasons fall within the ones asked for? */
+export const during = (asked: readonly number[] | undefined, seasons: readonly number[]): boolean =>
+  asked === undefined || seasons.some((s) => asked.includes(s));
+
 // ---- relationship kinds ----
 
 export interface KindFilter {
@@ -97,8 +276,10 @@ export interface KindFilter {
    *  Andrew is the target of a parent relationship; "Bree's son": Bree is the source. */
   side?: "source" | "target";
   /** A narrower word within the kind (father, not mother), matched against descriptions
-   *  because the graph does not record it. */
-  role?: { label: string; pattern: RegExp };
+   *  because the graph does not record it. `others` are the wordings of the roles it
+   *  excludes: a description that says "mother" and not "father" is not the father, while
+   *  one that says neither may be. */
+  role?: { label: string; pattern: RegExp; others: RegExp[] };
   /** Required of the description as well, where the recorded kind is broader than the
    *  word asked: a grandparent is recorded as other-family, and so is a cousin. */
   must?: RegExp;
@@ -180,11 +361,14 @@ export function toKind(v: unknown): KindFilter | null | undefined {
   const roles = content.map((t) => ROLE_BY_WORD.get(t)).filter((r): r is Role => !!r && !!best.kinds?.includes(r.kind));
   const role = roles.find((r) => r.pattern) ?? roles[0];
   if (!role) return best;
+  // The other roles the same end of the same kind can be: mother beside father, wife
+  // beside husband.
+  const others = ROLES.map(([, r]) => r).filter((r) => r.kind === role.kind && r.side === role.side && r.label !== role.label && r.pattern).map((r) => r.pattern!);
   return {
     ...best,
     label: `${best.label.split(" (")[0]} (${role.label})`,
     ...(role.side ? { side: role.side } : {}),
-    ...(role.pattern ? { role: { label: role.label, pattern: role.pattern } } : {}),
+    ...(role.pattern ? { role: { label: role.label, pattern: role.pattern, others } } : {}),
   };
 }
 

@@ -29,7 +29,9 @@ describe("MCP server", () => {
 
   test("lists the tools with their schemas", async () => {
     const { tools } = await client.listTools();
-    expect(tools.map((t) => t.name)).toEqual(["relationships_of", "connection_between", "list_characters", "list_relationships", "search_story"]);
+    expect(tools.map((t) => t.name)).toEqual(["relationships_of", "connection_between", "list_characters", "list_relationships", "search_story", "follow_relationships"]);
+    // Outside Needle a season argument takes a range, so it is described as text.
+    expect((tools[0]!.inputSchema.properties as Record<string, { type: string }>).season!.type).toBe("string");
     expect(tools[0]!.inputSchema.required).toEqual(["character"]);
     // An agent can ask a search for more than its best matches; the schema is plain JSON
     // schema, without the mark that keeps the argument from Needle.

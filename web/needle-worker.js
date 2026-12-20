@@ -1,175 +1,5 @@
 // Generated from mcp/src by "make -C mcp build". Do not edit.
 (() => {
-  // src/core/kin.ts
-  var edges = (kg, id) => kg.edgesOf.get(id) ?? [];
-  var parentEdges = (kg, id) => edges(kg, id).filter((r) => r.kind === "parent" && r.target === id);
-  var childEdges = (kg, id) => edges(kg, id).filter((r) => r.kind === "parent" && r.source === id);
-  var spouseEdges = (kg, id) => edges(kg, id).filter((r) => r.kind === "spouse");
-  var otherEnd = (r, id) => r.source === id ? r.target : r.source;
-  var who = (kg, id) => kg.byId.get(id);
-  function parentQualifier(r) {
-    if (/\bstep-?\s?(mother|father|parent|son|daughter|child|mom|dad)/i.test(r.description))
-      return "step";
-    if (/adopt|foster|\braised\b/i.test(r.description))
-      return "adoptive";
-    if (/biological|birth (mother|father|parent)/i.test(r.description))
-      return "biological";
-    return "";
-  }
-  var asParent = (r) => {
-    const q = parentQualifier(r);
-    return q === "step" ? "step-parent" : q ? `${q} parent` : "parent";
-  };
-  var list = (xs) => xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
-  function siblingTies(kg, id) {
-    const me = who(kg, id);
-    const stored = new Map;
-    for (const r of edges(kg, id))
-      if (r.kind === "sibling")
-        stored.set(otherEnd(r, id), r);
-    const shared = new Map;
-    for (const mine of parentEdges(kg, id)) {
-      for (const theirs of childEdges(kg, mine.source)) {
-        if (theirs.target === id)
-          continue;
-        const pairs = shared.get(theirs.target) ?? [];
-        pairs.push([mine, theirs]);
-        shared.set(theirs.target, pairs);
-      }
-    }
-    const derived = [];
-    for (const [other, pairs] of shared) {
-      if (stored.has(other))
-        continue;
-      const them = who(kg, other);
-      const isStep = (r) => parentQualifier(r) === "step";
-      const plain = pairs.filter(([mine, theirs]) => !isStep(mine) && !isStep(theirs));
-      const step = plain.length === 0;
-      const sharedPlain = new Set(plain.map(([mine]) => mine.source));
-      const further = (child) => parentEdges(kg, child).some((p) => !isStep(p) && !sharedPlain.has(p.source));
-      const half = plain.length === 1 && (pairs.some(([mine, theirs]) => isStep(mine) !== isStep(theirs)) || further(id) && further(other));
-      const parents = pairs.map(([mine, theirs]) => {
-        const p = who(kg, mine.source).name;
-        const a = asParent(mine);
-        const b = asParent(theirs);
-        if (a === "parent" && b === "parent")
-          return p;
-        return a === b ? `${p} (${a} of both)` : `${p} (${a} of ${me.name}, ${b} of ${them.name})`;
-      });
-      derived.push({
-        other,
-        via: pairs.flat(),
-        label: step ? "step-sibling" : half ? "half-sibling" : "sibling",
-        basis: `${me.name} and ${them.name} have ${pairs.length === 1 ? "a parent" : `${pairs.length} parents`} in common on record: ${list(parents)}.`
-      });
-    }
-    return { stored, derived };
-  }
-  function siblings(kg, self2) {
-    return siblingTies(kg, self2.id).derived.map((t) => ({
-      kin: "sibling",
-      label: t.label,
-      self: self2,
-      other: who(kg, t.other),
-      via: t.via,
-      basis: t.basis
-    }));
-  }
-  function grand(kg, self2, up) {
-    const out = [];
-    const near = up ? parentEdges(kg, self2.id) : childEdges(kg, self2.id);
-    for (const first of near) {
-      const middle = up ? first.source : first.target;
-      for (const second of up ? parentEdges(kg, middle) : childEdges(kg, middle)) {
-        const other = up ? second.source : second.target;
-        if (other === self2.id)
-          continue;
-        const [upper, lower] = up ? [second, first] : [first, second];
-        const step = parentQualifier(upper) === "step" || parentQualifier(lower) === "step";
-        const [old, young] = up ? [who(kg, other), self2] : [self2, who(kg, other)];
-        out.push({
-          kin: up ? "grandparent" : "grandchild",
-          label: `${step ? "step-" : ""}${up ? "grandparent" : "grandchild"}`,
-          self: self2,
-          other: who(kg, other),
-          via: [upper, lower],
-          basis: `${old.name} is on record as ${asParent(upper)} of ${who(kg, middle).name}, who is on record as ${asParent(lower)} of ${young.name}.`
-        });
-      }
-    }
-    return out;
-  }
-  function inLaws(kg, self2, season) {
-    const out = [];
-    const during = (r) => season === undefined || r.seasons.includes(season);
-    const add = (label, other, marriage, rest, basis) => {
-      if (other === self2.id)
-        return;
-      out.push({ kin: "in-law", label, self: self2, other: who(kg, other), via: [marriage, ...rest], basis, seasons: marriage.seasons });
-    };
-    for (const m of spouseEdges(kg, self2.id).filter(during)) {
-      const spouse = who(kg, otherEnd(m, self2.id));
-      for (const p of parentEdges(kg, spouse.id)) {
-        add("parent-in-law", p.source, m, [p], `${self2.name} is on record as married to ${spouse.name}, and ${who(kg, p.source).name} as ${asParent(p)} of ${spouse.name}.`);
-      }
-      const sib = siblingTies(kg, spouse.id);
-      for (const [other, r] of sib.stored)
-        add("sibling-in-law", other, m, [r], `${self2.name} is on record as married to ${spouse.name}, and ${who(kg, other).name} as ${spouse.name}'s sibling.`);
-      for (const t of sib.derived)
-        add("sibling-in-law", t.other, m, t.via, `${self2.name} is on record as married to ${spouse.name}. ${t.basis}`);
-    }
-    for (const c of childEdges(kg, self2.id)) {
-      const child = who(kg, c.target);
-      for (const m of spouseEdges(kg, child.id).filter(during)) {
-        const other = otherEnd(m, child.id);
-        add("child-in-law", other, m, [c], `${self2.name} is on record as ${asParent(c)} of ${child.name}, and ${child.name} as married to ${who(kg, other).name}.`);
-      }
-    }
-    const mine = siblingTies(kg, self2.id);
-    const sibs = [
-      ...[...mine.stored].map(([id, r]) => [id, [r], `${who(kg, id).name} is on record as ${self2.name}'s sibling`]),
-      ...mine.derived.map((t) => [t.other, t.via, t.basis.replace(/\.$/, "")])
-    ];
-    for (const [id, via, basis] of sibs) {
-      for (const m of spouseEdges(kg, id).filter(during)) {
-        const other = otherEnd(m, id);
-        add("sibling-in-law", other, m, via, `${basis}, and ${who(kg, id).name} is on record as married to ${who(kg, other).name}.`);
-      }
-    }
-    return out;
-  }
-  var isGrandparentOf = (kg, elder, younger) => parentEdges(kg, younger).some((p) => parentEdges(kg, p.source).some((g) => g.source === elder));
-  function recordedKin(kg, kin, a, b) {
-    return edges(kg, a).find((r) => {
-      if (otherEnd(r, a) !== b)
-        return false;
-      if (kin === "sibling")
-        return r.kind === "sibling";
-      if (kin === "in-law")
-        return r.kind === "in-law";
-      return r.kind === "other-family" && /grand/i.test(r.description);
-    });
-  }
-  function inferKin(kg, self2, kin, season) {
-    const found = kin === "sibling" ? siblings(kg, self2) : kin === "in-law" ? inLaws(kg, self2, season) : grand(kg, self2, kin === "grandparent");
-    const seen = new Set;
-    return found.filter((i) => {
-      if (seen.has(i.other.id) || recordedKin(kg, kin, self2.id, i.other.id))
-        return false;
-      seen.add(i.other.id);
-      return season === undefined || i.other.seasons.includes(season);
-    });
-  }
-  var ALL = ["sibling", "grandparent", "grandchild", "in-law"];
-  function inferBetween(kg, a, b) {
-    for (const kin of ALL) {
-      const hit = inferKin(kg, a, kin).find((i) => i.other === b);
-      if (hit)
-        return hit;
-    }
-    return;
-  }
-
   // src/core/load.ts
   var degree = (kg, id) => kg.edgesOf.get(id)?.length ?? 0;
   // ../data/schema.json
@@ -402,7 +232,7 @@
       },
       {
         label: "employment (employer)",
-        words: "boss bosses employer employers employee employees employs employed hire hired hires staff",
+        words: "boss bosses employer employers employee employees employs employed hire hired hires staff gardener gardeners nanny nannies maid maids",
         type: "employment",
         kinds: [
           "employer"
@@ -509,6 +339,27 @@
         words: "employee employees staff",
         kind: "employer",
         side: "source"
+      },
+      {
+        label: "gardener",
+        words: "gardener gardeners",
+        kind: "employer",
+        side: "source",
+        pattern: "gardener"
+      },
+      {
+        label: "nanny",
+        words: "nanny nannies",
+        kind: "employer",
+        side: "source",
+        pattern: "nanny|nannies"
+      },
+      {
+        label: "maid",
+        words: "maid maids",
+        kind: "employer",
+        side: "source",
+        pattern: "\\bmaids?\\b|housekeeper"
       },
       {
         label: "victims",
@@ -688,6 +539,177 @@
   }
   var COMMON_WORDS = new Set(wordList(SCHEMA.names.common_words));
 
+  // src/core/kin.ts
+  var edges = (kg, id) => kg.edgesOf.get(id) ?? [];
+  var parentEdges = (kg, id) => edges(kg, id).filter((r) => r.kind === "parent" && r.target === id);
+  var childEdges = (kg, id) => edges(kg, id).filter((r) => r.kind === "parent" && r.source === id);
+  var spouseEdges = (kg, id) => edges(kg, id).filter((r) => r.kind === "spouse");
+  var otherEnd = (r, id) => r.source === id ? r.target : r.source;
+  var who = (kg, id) => kg.byId.get(id);
+  function parentQualifier(r) {
+    if (/\bstep-?\s?(mother|father|parent|son|daughter|child|mom|dad)/i.test(r.description))
+      return "step";
+    if (/adopt|foster|\braised\b/i.test(r.description))
+      return "adoptive";
+    if (/biological|birth (mother|father|parent)/i.test(r.description))
+      return "biological";
+    return "";
+  }
+  var asParent = (r) => {
+    const q = parentQualifier(r);
+    return q === "step" ? "step-parent" : q ? `${q} parent` : "parent";
+  };
+  var list = (xs) => xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
+  function siblingTies(kg, id) {
+    const me = who(kg, id);
+    const stored = new Map;
+    for (const r of edges(kg, id))
+      if (r.kind === "sibling")
+        stored.set(otherEnd(r, id), r);
+    const shared = new Map;
+    for (const mine of parentEdges(kg, id)) {
+      for (const theirs of childEdges(kg, mine.source)) {
+        if (theirs.target === id)
+          continue;
+        const pairs = shared.get(theirs.target) ?? [];
+        pairs.push([mine, theirs]);
+        shared.set(theirs.target, pairs);
+      }
+    }
+    const derived = [];
+    for (const [other, pairs] of shared) {
+      if (stored.has(other))
+        continue;
+      const them = who(kg, other);
+      const isStep = (r) => parentQualifier(r) === "step";
+      const plain = pairs.filter(([mine, theirs]) => !isStep(mine) && !isStep(theirs));
+      const step = plain.length === 0;
+      const sharedPlain = new Set(plain.map(([mine]) => mine.source));
+      const further = (child) => parentEdges(kg, child).some((p) => !isStep(p) && !sharedPlain.has(p.source));
+      const half = plain.length === 1 && (pairs.some(([mine, theirs]) => isStep(mine) !== isStep(theirs)) || further(id) && further(other));
+      const parents = pairs.map(([mine, theirs]) => {
+        const p = who(kg, mine.source).name;
+        const a = asParent(mine);
+        const b = asParent(theirs);
+        if (a === "parent" && b === "parent")
+          return p;
+        return a === b ? `${p} (${a} of both)` : `${p} (${a} of ${me.name}, ${b} of ${them.name})`;
+      });
+      derived.push({
+        other,
+        via: pairs.flat(),
+        label: step ? "step-sibling" : half ? "half-sibling" : "sibling",
+        basis: `${me.name} and ${them.name} have ${pairs.length === 1 ? "a parent" : `${pairs.length} parents`} in common on record: ${list(parents)}.`
+      });
+    }
+    return { stored, derived };
+  }
+  function siblings(kg, self2) {
+    return siblingTies(kg, self2.id).derived.map((t) => ({
+      kin: "sibling",
+      label: t.label,
+      self: self2,
+      other: who(kg, t.other),
+      via: t.via,
+      basis: t.basis
+    }));
+  }
+  function grand(kg, self2, up) {
+    const out = [];
+    const near = up ? parentEdges(kg, self2.id) : childEdges(kg, self2.id);
+    for (const first of near) {
+      const middle = up ? first.source : first.target;
+      for (const second of up ? parentEdges(kg, middle) : childEdges(kg, middle)) {
+        const other = up ? second.source : second.target;
+        if (other === self2.id)
+          continue;
+        const [upper, lower] = up ? [second, first] : [first, second];
+        const step = parentQualifier(upper) === "step" || parentQualifier(lower) === "step";
+        const [old, young] = up ? [who(kg, other), self2] : [self2, who(kg, other)];
+        out.push({
+          kin: up ? "grandparent" : "grandchild",
+          label: `${step ? "step-" : ""}${up ? "grandparent" : "grandchild"}`,
+          self: self2,
+          other: who(kg, other),
+          via: [upper, lower],
+          basis: `${old.name} is on record as ${asParent(upper)} of ${who(kg, middle).name}, who is on record as ${asParent(lower)} of ${young.name}.`
+        });
+      }
+    }
+    return out;
+  }
+  function inLaws(kg, self2, seasons) {
+    const out = [];
+    const during = (r) => seasons === undefined || r.seasons.some((s) => seasons.includes(s));
+    const add = (label, other, marriage, rest, basis) => {
+      if (other === self2.id)
+        return;
+      out.push({ kin: "in-law", label, self: self2, other: who(kg, other), via: [marriage, ...rest], basis, seasons: marriage.seasons });
+    };
+    for (const m of spouseEdges(kg, self2.id).filter(during)) {
+      const spouse = who(kg, otherEnd(m, self2.id));
+      for (const p of parentEdges(kg, spouse.id)) {
+        add("parent-in-law", p.source, m, [p], `${self2.name} is on record as married to ${spouse.name}, and ${who(kg, p.source).name} as ${asParent(p)} of ${spouse.name}.`);
+      }
+      const sib = siblingTies(kg, spouse.id);
+      for (const [other, r] of sib.stored)
+        add("sibling-in-law", other, m, [r], `${self2.name} is on record as married to ${spouse.name}, and ${who(kg, other).name} as ${spouse.name}'s sibling.`);
+      for (const t of sib.derived)
+        add("sibling-in-law", t.other, m, t.via, `${self2.name} is on record as married to ${spouse.name}. ${t.basis}`);
+    }
+    for (const c of childEdges(kg, self2.id)) {
+      const child = who(kg, c.target);
+      for (const m of spouseEdges(kg, child.id).filter(during)) {
+        const other = otherEnd(m, child.id);
+        add("child-in-law", other, m, [c], `${self2.name} is on record as ${asParent(c)} of ${child.name}, and ${child.name} as married to ${who(kg, other).name}.`);
+      }
+    }
+    const mine = siblingTies(kg, self2.id);
+    const sibs = [
+      ...[...mine.stored].map(([id, r]) => [id, [r], `${who(kg, id).name} is on record as ${self2.name}'s sibling`]),
+      ...mine.derived.map((t) => [t.other, t.via, t.basis.replace(/\.$/, "")])
+    ];
+    for (const [id, via, basis] of sibs) {
+      for (const m of spouseEdges(kg, id).filter(during)) {
+        const other = otherEnd(m, id);
+        add("sibling-in-law", other, m, via, `${basis}, and ${who(kg, id).name} is on record as married to ${who(kg, other).name}.`);
+      }
+    }
+    return out;
+  }
+  var isGrandparentOf = (kg, elder, younger) => parentEdges(kg, younger).some((p) => parentEdges(kg, p.source).some((g) => g.source === elder));
+  function recordedKin(kg, kin, a, b) {
+    return edges(kg, a).find((r) => {
+      if (otherEnd(r, a) !== b)
+        return false;
+      if (kin === "sibling")
+        return r.kind === "sibling";
+      if (kin === "in-law")
+        return r.kind === "in-law";
+      return r.kind === "other-family" && /grand/i.test(r.description);
+    });
+  }
+  function inferKin(kg, self2, kin, season) {
+    const seasons = typeof season === "number" ? [season] : season;
+    const found = kin === "sibling" ? siblings(kg, self2) : kin === "in-law" ? inLaws(kg, self2, seasons) : grand(kg, self2, kin === "grandparent");
+    const seen = new Set;
+    return found.filter((i) => {
+      if (seen.has(i.other.id) || recordedKin(kg, kin, self2.id, i.other.id))
+        return false;
+      seen.add(i.other.id);
+      return seasons === undefined || i.other.seasons.some((s) => seasons.includes(s));
+    });
+  }
+  var ALL = ["sibling", "grandparent", "grandchild", "in-law"];
+  function inferBetween(kg, a, b) {
+    for (const kin of ALL) {
+      const hit = inferKin(kg, a, kin).find((i) => i.other === b);
+      if (hit)
+        return hit;
+    }
+    return;
+  }
+
   // src/core/vocab.ts
   var STOP = new Set(("a an the of in on at to for from by with about and or but is are was were be been being do does did has have had " + "who whom whose what which when where why how me my i you your it its this that these those there here " + "show tell give list find get see please can could would should will all any some each every " + "happen happened happens between during season seasons episode episodes character characters " + "anything something anyone someone like know known tell told want everything " + "back around ever again still also just really go going went get got " + "he she him her his hers they them their we us our " + "hey hi ok okay so well anyway thanks thank exactly actually up out " + "s").split(" "));
   var isStopword = (t) => STOP.has(t);
@@ -734,6 +756,111 @@
         return NUMBER_WORDS[w];
     return;
   }
+  var NUM = `(?:\\d+|${CARDINALS.join("|")})`;
+  var NAME = `${PERIOD.name}s?`;
+  var SHORT_LETTER = PERIOD.name[0];
+  var num = (s) => /^\d+$/.test(s) ? Number(s) : NUMBER_WORDS[s] ?? NaN;
+  var span = (a, b) => {
+    const out = [];
+    for (let n = Math.min(a, b);n <= Math.max(a, b) && out.length < 1000; n++)
+      out.push(n);
+    return out;
+  };
+  var numbersIn = (s) => [...s.matchAll(new RegExp(`\\b${NUM}\\b`, "g"))].map((m) => num(m[0]));
+  var SEP = `(?:\\s*,\\s*(?:and\\s+|or\\s+)?|\\s+(?:and|or)\\s+|\\s*&\\s*)`;
+  function phraseRules(named) {
+    const lead = named ? `${NAME}\\s+` : `(?:${NAME}\\s+)?`;
+    const tail = named ? `\\s+${PERIOD.name}s` : `(?:\\s+${NAME})?`;
+    const rx = (src) => new RegExp(src, "g");
+    const from = (a) => a > PERIOD.last ? [] : span(a, PERIOD.last);
+    const upTo = (a) => a < PERIOD.first ? [] : span(PERIOD.first, a);
+    const rules = [
+      [rx(`\\b(first|last|final)\\s+(${NUM})${tail}\\b`), (m) => {
+        const k = num(m[2]);
+        return !(k >= 1) ? [] : m[1] === "first" ? span(PERIOD.first, PERIOD.first + k - 1) : span(PERIOD.last - k + 1, PERIOD.last);
+      }],
+      [rx(`\\b${SHORT_LETTER}(\\d+)\\s*(?:-|–|—|to|through|thru)\\s*${SHORT_LETTER}?(\\d+)\\b`), (m) => span(Number(m[1]), Number(m[2]))],
+      [rx(`\\b${SHORT_LETTER}\\d+(?:${SEP}${SHORT_LETTER}?\\d+)+\\b`), (m) => [...m[0].matchAll(/\d+/g)].map((d) => Number(d[0]))],
+      [rx(`\\bbetween\\s+${lead}(${NUM})\\s+and\\s+(?:${NAME}\\s+)?(${NUM})\\b`), (m) => span(num(m[1]), num(m[2]))],
+      [rx(`\\b(?:from\\s+)?${lead}(${NUM})\\s*(?:to|through|thru|until|till|-|–|—)\\s*(?:${NAME}\\s+)?(${NUM})\\b`), (m) => span(num(m[1]), num(m[2]))],
+      [rx(`\\b(after|since|before|until|till|through|thru|up\\s+to|by|from|starting)\\s+${lead}(${NUM})(?:\\s+(?:on|onward|onwards))?\\b`), (m) => {
+        const n = num(m[2]);
+        const word = m[1].replace(/\s+/g, " ");
+        return word === "after" ? from(n + 1) : word === "before" ? upTo(n - 1) : ["since", "from", "starting"].includes(word) ? from(n) : upTo(n);
+      }],
+      [rx(`\\b${lead}(${NUM})\\s+(?:(onward|onwards)|and\\s+(later|after|up|on|onward|onwards|beyond|earlier|before))\\b`), (m) => ["earlier", "before"].includes(m[3] ?? "") ? upTo(num(m[1])) : from(num(m[1]))],
+      named ? [rx(`\\b(?:${PERIOD.name}s\\s+${NUM}(?:${SEP}(?:${NAME}\\s+)?${NUM})+|${PERIOD.name}\\s+${NUM}(?:${SEP}(?:${PERIOD.name}\\s+${NUM}|\\d+))+)\\b`), (m) => numbersIn(m[0])] : [rx(`\\b${lead}${NUM}(?:${SEP}(?:${NAME}\\s+)?${NUM})+\\b`), (m) => numbersIn(m[0])],
+      [rx(`\\b(${ORDINALS.join("|")}|final|last)\\s+${PERIOD.name}\\b`), (m) => [NUMBER_WORDS[m[1]]]],
+      [rx(`\\b${NAME}\\s+(${NUM})\\b`), (m) => [num(m[1])]],
+      [rx(`\\b${SHORT_LETTER}(\\d+)\\b`), (m) => [Number(m[1])]]
+    ];
+    if (!named) {
+      const part = `\\d+(?:\\s*-\\s*\\d+)?`;
+      rules.unshift([rx(`^\\s*(?:${NAME}\\s+)?(${part}(?:\\s*,\\s*${part})*)\\s*$`), (m) => m[1].split(",").flatMap((p) => {
+        const [a, b] = p.split("-").map((x) => Number(x.trim()));
+        return span(a, b ?? a);
+      })]);
+      rules.push([rx(`^\\s*(${NUM}|${ORDINALS.join("|")}|final|last)\\s*$`), (m) => [num(m[1])]]);
+    }
+    return rules;
+  }
+  var NAMED_RULES = phraseRules(true);
+  var BARE_RULES = phraseRules(false);
+  function periodPhrases(text, rules) {
+    const t = text.toLowerCase();
+    const found = [];
+    for (const [re, read] of rules) {
+      re.lastIndex = 0;
+      for (let m = re.exec(t);m; m = re.exec(t)) {
+        const [start, end] = [m.index, m.index + m[0].length];
+        if (!found.some((f) => start < f.end && end > f.start))
+          found.push({ set: read(m), start, end });
+        if (m[0] === "")
+          re.lastIndex++;
+      }
+    }
+    return found.sort((a, b) => a.start - b.start);
+  }
+  var distinctSorted = (xs) => [...new Set(xs)].sort((a, b) => a - b);
+  var without = (text, found) => {
+    let rest = "";
+    let at = 0;
+    for (const f of found) {
+      rest += text.slice(at, f.start) + " ";
+      at = f.end;
+    }
+    return rest + text.slice(at);
+  };
+  function unreadSeasonWords(rest) {
+    const odd = new RegExp(`^(?:[-–—]?\\d+|${SHORT_LETTER}\\d+|${NAME})$`, "i");
+    return rest.split(/\s+/).map((t) => t.replace(/^[^\w–—-]+|[^\w]+$/g, "")).filter((t) => odd.test(t)).join(" ");
+  }
+  function readSeasons(v) {
+    if (typeof v === "number")
+      return { seasons: Number.isInteger(v) ? [v] : undefined, unread: "" };
+    if (Array.isArray(v))
+      return { seasons: v.length && v.every((n) => typeof n === "number" && Number.isInteger(n)) ? distinctSorted(v) : undefined, unread: "" };
+    if (typeof v !== "string" || !v.trim())
+      return { seasons: undefined, unread: "" };
+    const found = periodPhrases(v, BARE_RULES);
+    if (found.length)
+      return { seasons: distinctSorted(found.flatMap((f) => f.set)), unread: unreadSeasonWords(without(v, found)) };
+    const one = toSeason(v);
+    return { seasons: one === undefined ? undefined : [one], unread: "" };
+  }
+  function seasonsText(seasons) {
+    const parts = [];
+    for (let i = 0;i < seasons.length; i++) {
+      let j = i;
+      while (j + 1 < seasons.length && seasons[j + 1] === seasons[j] + 1)
+        j++;
+      parts.push(i === j ? String(seasons[i]) : `${seasons[i]}-${seasons[j]}`);
+      i = j;
+    }
+    return parts.join(", ");
+  }
+  var inSeasons = (seasons) => !seasons?.length ? "" : ` in ${PERIOD.name}${seasons.length === 1 ? "" : "s"} ${seasonsText(seasons)}`;
+  var during = (asked, seasons) => asked === undefined || seasons.some((s) => asked.includes(s));
   var ROLES = SCHEMA.roles.map((r) => {
     const p = pattern(r.pattern);
     return [r.words, { kind: r.kind, label: r.label, ...r.side ? { side: r.side } : {}, ...p ? { pattern: p } : {} }];
@@ -782,11 +909,12 @@
     const role = roles.find((r) => r.pattern) ?? roles[0];
     if (!role)
       return best;
+    const others = ROLES.map(([, r]) => r).filter((r) => r.kind === role.kind && r.side === role.side && r.label !== role.label && r.pattern).map((r) => r.pattern);
     return {
       ...best,
       label: `${best.label.split(" (")[0]} (${role.label})`,
       ...role.side ? { side: role.side } : {},
-      ...role.pattern ? { role: { label: role.label, pattern: role.pattern } } : {}
+      ...role.pattern ? { role: { label: role.label, pattern: role.pattern, others } } : {}
     };
   }
   var GROUPS = Object.entries(SCHEMA.groups);
@@ -874,7 +1002,7 @@
     const b = 0.6;
     const hits = [];
     for (const d of idx.docs) {
-      if (opts.season !== undefined && !d.rel.seasons.includes(opts.season))
+      if (opts.seasons && !d.rel.seasons.some((s) => opts.seasons.includes(s)))
         continue;
       let score = 0;
       let matched = 0;
@@ -913,9 +1041,10 @@
       hit.aliases = c.aliases;
     return hit;
   };
-  function relHit(kg, r, season) {
-    const prefix = season !== undefined ? `S${String(season).padStart(2, "0")}` : undefined;
-    const ranked = [...r.evidence].sort((a, b) => Number(!!b.quote) - Number(!!a.quote) || Number(!!prefix && b.episode.startsWith(prefix)) - Number(!!prefix && a.episode.startsWith(prefix)));
+  function relHit(kg, r, seasons) {
+    const prefixes = (seasons ?? []).map((s) => `S${String(s).padStart(2, "0")}`);
+    const asked = (e) => Number(prefixes.some((p) => e.episode.startsWith(p)));
+    const ranked = [...r.evidence].sort((a, b) => Number(!!b.quote) - Number(!!a.quote) || asked(b) - asked(a));
     const hit = {
       id: r.id,
       source: charHit(kg.byId.get(r.source)),
@@ -965,6 +1094,13 @@
       nodes.add(r.source.id).add(r.target.id);
     for (const i of inferred)
       nodes.add(i.self.id).add(i.other.id);
+    for (const g of partial.groups ?? []) {
+      nodes.add(g.start.id);
+      for (const p of g.people)
+        nodes.add(p.character.id);
+    }
+    for (const t of partial.tally ?? [])
+      nodes.add(t.character.id);
     return {
       tool,
       ok: partial.ok ?? true,
@@ -976,6 +1112,10 @@
       ...related.length ? { related } : {},
       ...partial.paths ? { paths: partial.paths } : {},
       ...partial.total !== undefined ? { total: partial.total } : {},
+      ...partial.show ? { show: partial.show } : {},
+      ...partial.groups ? { groups: partial.groups } : {},
+      ...partial.tally ? { tally: partial.tally } : {},
+      ...partial.answer ? { answer: partial.answer } : {},
       notes: partial.notes ?? [],
       misread: partial.misread ?? [],
       highlight: { nodes: [...nodes], edges: [...new Set([...relationships, ...support, ...related].map((r) => r.id))] }
@@ -993,21 +1133,26 @@
   function seasonArg(v, notes, misread) {
     if (v === undefined || v === null || v === "")
       return;
-    const s = toSeason(v);
-    if (s === undefined || !inPeriod(s)) {
+    const { seasons: s, unread } = readSeasons(v);
+    if (!s?.length || !s.every(inPeriod)) {
       misread.push("season");
       notes.push(`Season ${JSON.stringify(v)} is not one of ${PERIOD.first} to ${PERIOD.last}, so all seasons are shown.`);
       return;
     }
+    if (unread) {
+      misread.push("season");
+      notes.push(`In ${JSON.stringify(v)}, "${unread}" was not understood; this shows ${PERIOD.name}${s.length === 1 ? "" : "s"} ${seasonsText(s)}.`);
+    }
     return s;
   }
+  var saidSeasons = (s) => s.length === 1 ? s[0] : seasonsText(s);
   function limitArg(v, notes, misread) {
     if (v === undefined || v === null || v === "")
       return;
     const n = typeof v === "number" ? v : typeof v === "string" && /^\s*\d+\s*$/.test(v) ? Number(v) : NaN;
     if (!Number.isInteger(n) || n < 1) {
       misread.push("limit");
-      notes.push(`Limit ${JSON.stringify(v)} is not a whole number of at least 1, so the best matches are shown.`);
+      notes.push(`Limit ${JSON.stringify(v)} is not a whole number of at least 1, so the usual number is shown.`);
       return;
     }
     return n;
@@ -1035,11 +1180,11 @@
       return me.group === "child";
     return;
   }
-  function applyKind(kg, rels, k, self2, notes) {
+  function applyKind(kg, rels, k, self2, notes, strict = false) {
     const ofType = rels.filter((r) => r.type === k.type);
     if (!k.kinds && !k.pattern)
       return ofType;
-    let fine = ofType.filter((r) => r.kind ? k.kinds?.includes(r.kind) && (!k.must || k.must.test(r.description)) : k.pattern?.test(`${r.description} ${r.id}`));
+    let fine = ofType.filter((r) => r.kind ? k.kinds?.includes(r.kind) && (!k.must || k.must.test(r.description)) : !strict && k.pattern?.test(`${r.description} ${r.id}`));
     const worded = fine.length > 0;
     if (k.side)
       fine = fine.filter((r) => !r.kind || (k.side === "source" ? r.source : r.target) === self2);
@@ -1056,19 +1201,38 @@
       });
     }
     if (k.role && fine.length) {
-      const narrowed = fine.filter((r) => k.role.pattern.test(r.description));
-      if (narrowed.length)
-        fine = narrowed;
-      else
-        notes.push(`The descriptions do not say which of these is the ${k.role.label}.`);
+      const role = k.role;
+      const said = (r) => role.pattern.test(r.description);
+      const kept = fine.filter((r) => said(r) || !role.others.some((p) => p.test(r.description)));
+      const unsaid = kept.filter((r) => !said(r)).length;
+      if (unsaid)
+        notes.push(unsaid === kept.length ? `The descriptions do not say which of these is the ${role.label}.` : `${unsaid} of these ${unsaid === 1 ? "is" : "are"} included because the description does not say who is the ${role.label}.`);
+      fine = kept;
     }
     const open = fine.filter((r) => unsure.has(r)).length;
     if (open)
       notes.push(`${open === fine.length ? open === 1 ? "This relationship is" : "These relationships are" : `${open} of these ${open === 1 ? "is" : "are"}`} recorded without saying who is the parent and who the child, so ${open === 1 ? "it" : "they"} may be the other way round.`);
-    if (fine.length || worded || !ofType.length || ofType.some((r) => r.kind))
+    if (strict || fine.length || worded || !ofType.length || ofType.some((r) => r.kind))
       return fine;
     notes.push(`Nothing is recorded specifically as ${k.label}; showing every ${k.type} relationship instead.`);
     return ofType;
+  }
+  function tiesOf(kg, c, kind, seasons, notes, strict = false) {
+    let rels = (kg.edgesOf.get(c.id) ?? []).filter((r) => during(seasons, r.seasons));
+    if (!kind)
+      return { rels, found: [] };
+    rels = applyKind(kg, rels, kind, c.id, notes, strict);
+    if (!kind.derive)
+      return { rels, found: [] };
+    if (kind.derive === "grandparent" || kind.derive === "grandchild") {
+      const wantElder = kind.derive === "grandparent";
+      rels = rels.filter((r) => {
+        const them = kg.byId.get(r.source === c.id ? r.target : r.source);
+        const elder = isGrandparentOf(kg, them.id, c.id) ? true : isGrandparentOf(kg, c.id, them.id) ? false : them.group === "child" !== (c.group === "child") ? c.group === "child" : undefined;
+        return elder === undefined || elder === wantElder;
+      });
+    }
+    return { rels, found: inferKin(kg, c, kind.derive, seasons) };
   }
   var plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
   var also = (alts) => `Other characters this name could mean: ${alts.map((c) => `${c.name} (${c.id})`).join(", ")}.`;
@@ -1083,33 +1247,18 @@
     const understood = { character: c.name };
     if (m.alternatives.length)
       notes.push(also(m.alternatives));
-    let rels = kg.edgesOf.get(c.id) ?? [];
     const season = seasonArg(args.season, notes, misread);
-    if (season !== undefined) {
-      rels = rels.filter((r) => r.seasons.includes(season));
-      understood.season = season;
-    }
+    if (season !== undefined)
+      understood.season = saidSeasons(season);
     const kind = toKind(args.kind);
     if (kind) {
-      rels = applyKind(kg, rels, kind, c.id, notes);
       understood.kind = kind.label;
     } else if (kind === undefined) {
       misread.push("kind");
       notes.push(`"${String(args.kind)}" is not a kind of relationship I recognise, so every kind is shown.`);
     }
+    const { rels, found } = tiesOf(kg, c, kind ?? null, season, notes);
     const other = (r) => r.source === c.id ? r.target : r.source;
-    let found = [];
-    if (kind?.derive) {
-      if (kind.derive === "grandparent" || kind.derive === "grandchild") {
-        const wantElder = kind.derive === "grandparent";
-        rels = rels.filter((r) => {
-          const them = kg.byId.get(other(r));
-          const elder = isGrandparentOf(kg, them.id, c.id) ? true : isGrandparentOf(kg, c.id, them.id) ? false : them.group === "child" !== (c.group === "child") ? c.group === "child" : undefined;
-          return elder === undefined || elder === wantElder;
-        });
-      }
-      found = inferKin(kg, c, kind.derive, season);
-    }
     const step = (r) => r.kind === "parent" && parentQualifier(r) === "step";
     if (kind?.side && kind.kinds?.includes("parent")) {
       const word = /\((.+)\)$/.exec(kind.label)?.[1] ?? "parent";
@@ -1125,7 +1274,7 @@
     }
     const sorted = [...rels].sort((a, b) => typeOrder(a.type) - typeOrder(b.type) || Number(step(a)) - Number(step(b)) || degree(kg, other(b)) - degree(kg, other(a)));
     const total = sorted.length + found.length;
-    const scope = `${kind ? `${kind.label} ` : ""}relationship${total === 1 ? "" : "s"}${season !== undefined ? ` in season ${season}` : ""}`;
+    const scope = `${kind ? `${kind.label} ` : ""}relationship${total === 1 ? "" : "s"}${inSeasons(season)}`;
     const split = !found.length ? "" : sorted.length ? `: ${sorted.length} on record, ${found.length} inferred from other relationships` : `, none on record: ${found.length === 1 ? "it is" : "they are"} inferred from other relationships`;
     return result(tool, {
       summary: `${c.name} has ${total || "no"} ${scope}${split}.`,
@@ -1251,8 +1400,8 @@
     let chars = kg.characters;
     const season = seasonArg(args.season, notes, misread);
     if (season !== undefined) {
-      chars = chars.filter((c) => c.seasons.includes(season));
-      understood.season = season;
+      chars = chars.filter((c) => during(season, c.seasons));
+      understood.season = saidSeasons(season);
     }
     let group;
     if (typeof args.group === "string" && args.group.trim()) {
@@ -1268,7 +1417,7 @@
     const sorted = [...chars].sort((a, b) => degree(kg, b.id) - degree(kg, a.id) || a.name.localeCompare(b.name));
     const what = group ? `${group} character${sorted.length === 1 ? "" : "s"}` : `character${sorted.length === 1 ? "" : "s"}`;
     return result(tool, {
-      summary: `${sorted.length || "No"} ${what}${season !== undefined ? ` in season ${season}` : ""}.`,
+      summary: `${sorted.length || "No"} ${what}${inSeasons(season)}.`,
       understood,
       characters: sorted.map(charHit),
       notes,
@@ -1295,10 +1444,10 @@
       return result(tool, { ok: false, summary: "Give a kind of relationship, a season, or both.", notes, misread });
     }
     if (season !== undefined)
-      understood.season = season;
+      understood.season = saidSeasons(season);
     if (kind)
       understood.kind = kind.side && !kind.role ? kind.label.replace(/ \(.*\)$/, kind.kinds?.[0] ? ` (${kind.kinds[0]})` : "") : kind.label;
-    const pool = season === undefined ? kg.relationships : kg.relationships.filter((r) => r.seasons.includes(season));
+    const pool = kg.relationships.filter((r) => during(season, r.seasons));
     let recorded = pool;
     let worded = [];
     if (kind) {
@@ -1316,7 +1465,7 @@
     const weight = (r) => degree(kg, r.source) + degree(kg, r.target);
     const inOrder = (rs) => [...rs].sort((a, b) => (a.seasons[0] ?? 9) - (b.seasons[0] ?? 9) || weight(b) - weight(a));
     const what = kind ? `${understood.kind} ` : "";
-    const where = season !== undefined ? ` in season ${season}` : "";
+    const where = inSeasons(season);
     const noun = (n) => `relationship${n === 1 ? "" : "s"}`;
     const summary = !kind ? `${plural(recorded.length, "relationship")} ${recorded.length === 1 ? "is" : "are"} active${where}.` : `${recorded.length || "No"} ${noun(recorded.length)} ${recorded.length === 1 ? "is" : "are"} recorded as ${what.trim()}${where}${worded.length ? `; ${worded.length} more ${worded.length === 1 ? "is" : "are"} recorded as another kind but described in those terms` : ""}.`;
     return result(tool, {
@@ -1336,15 +1485,15 @@
     const season = seasonArg(args.season, notes, misread);
     const understood = { text };
     if (season !== undefined)
-      understood.season = season;
+      understood.season = saidSeasons(season);
     if (!text)
       return result(tool, { ok: false, summary: "No search words were given.", understood, notes, misread });
     const everything = typeof args.limit === "string" && /^\s*(all|every(thing)?)\s*$/i.test(args.limit);
     const asked = everything ? Infinity : limitArg(args.limit, notes, misread);
-    const { hits, total } = searchRelationships(kg, text, { ...season !== undefined ? { season } : {}, ...asked !== undefined ? { limit: asked } : {} });
+    const { hits, total } = searchRelationships(kg, text, { ...season !== undefined ? { seasons: season } : {}, ...asked !== undefined ? { limit: asked } : {} });
     if (asked !== undefined)
       understood.limit = everything ? total : asked;
-    const where = season !== undefined ? ` in season ${season}` : "";
+    const where = inSeasons(season);
     return result(tool, {
       summary: !hits.length ? `Nothing in the graph mentions "${text}"${where}.` : hits.length < total ? `Showing the best ${hits.length} of ${total} relationships that mention "${text}"${where}. Give a limit of ${total} to see them all.` : `${plural(hits.length, "relationship")} mention${hits.length === 1 ? "s" : ""} "${text}"${where}, best match first.`,
       understood,
@@ -1355,8 +1504,296 @@
     });
   }
 
+  // src/core/follow.ts
+  var TOOL = "follow_relationships";
+  var SHOW_WORDS = {
+    list: "list show who whom people names name",
+    count: "count many number total",
+    rank: "rank ranking ranked most fewest least top more",
+    common: "common both share shared sharing overlap mutual",
+    none: "none never no without nobody zero"
+  };
+  var SHOW_BY_WORD = new Map;
+  for (const [show, ws] of Object.entries(SHOW_WORDS))
+    for (const w of ws.split(" "))
+      SHOW_BY_WORD.set(w, show);
+  function toShow(v) {
+    if (typeof v !== "string")
+      return;
+    for (const w of words(v)) {
+      const hit = SHOW_BY_WORD.get(w);
+      if (hit)
+        return hit;
+    }
+    return;
+  }
+  var EVERYONE = new Set(["everyone", "everybody", "anyone", "anybody", "all", "any", "characters", "people", "cast"]);
+  function parts(v, seps) {
+    if (Array.isArray(v))
+      return v.filter((x) => typeof x === "string").map((x) => x.trim()).filter(Boolean);
+    if (typeof v !== "string")
+      return [];
+    const out = [];
+    let depth = 0;
+    let cur = "";
+    const toks = v.split(/(\(|\)|\s+|,|;|>|→|&)/);
+    for (const t of toks) {
+      if (t === "(")
+        depth++;
+      if (t === ")")
+        depth = Math.max(0, depth - 1);
+      if (depth === 0 && seps.test(t)) {
+        out.push(cur);
+        cur = "";
+      } else
+        cur += t;
+    }
+    out.push(cur);
+    return out.map((x) => x.trim()).filter(Boolean);
+  }
+  function startOf(kg, v, seasons, notes) {
+    const byDegree = (cs) => [...cs].sort((a, b) => degree(kg, b.id) - degree(kg, a.id) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+    const onScreen = (cs) => byDegree(cs.filter((c) => during(seasons, c.seasons)));
+    const whole = Array.isArray(v) ? undefined : typeof v === "string" ? v.trim() : "";
+    if (whole === "" || whole !== undefined && words(whole).length > 0 && words(whole).every((w) => EVERYONE.has(w) || w === "the")) {
+      return { members: onScreen(kg.characters), said: "everyone", everyone: true };
+    }
+    const groups = new Set([...Object.keys(SCHEMA.groups), ...kg.characters.map((c) => c.group)]);
+    const asGroup = (g) => ({ members: onScreen(kg.characters.filter((c) => c.group === g)), said: g, group: g });
+    if (whole !== undefined) {
+      if (kg.byId.has(whole))
+        return { members: [kg.byId.get(whole)], said: kg.byId.get(whole).name };
+      if (groups.has(whole.toLowerCase()))
+        return asGroup(whole.toLowerCase());
+    }
+    const named = parts(v, /^(,|;|&|and)$/i);
+    if (named.length === 1) {
+      const m = resolveName(kg, named[0]);
+      if (!(m && m.score >= 0.7)) {
+        const g = toGroup(named[0], groups);
+        if (g)
+          return asGroup(g);
+      }
+    }
+    const members = [];
+    for (const name of named) {
+      const c = kg.byId.get(name) ?? resolveName(kg, name)?.character;
+      if (!c)
+        return name;
+      const m = kg.byId.has(name) ? undefined : resolveName(kg, name);
+      if (m?.alternatives.length)
+        notes.push(`"${name}" was read as ${c.name}. It could also mean: ${m.alternatives.map((a) => `${a.name} (${a.id})`).join(", ")}.`);
+      if (!members.includes(c))
+        members.push(c);
+    }
+    return { members, said: members.map((c) => c.name).join(", ") };
+  }
+  function stepsOf(v) {
+    const out = [];
+    for (const word of parts(v, /^(,|;|>|→|then)$/i)) {
+      const kind = toKind(word);
+      if (kind === undefined)
+        return word;
+      out.push({ kind, label: kind ? kind.label : "any" });
+    }
+    return out;
+  }
+  function follow(kg, members, steps, seasons, notes) {
+    const cache = new Map;
+    const step = (id, i) => {
+      const key = `${i} ${id}`;
+      let hops = cache.get(key);
+      if (hops)
+        return hops;
+      const c = kg.byId.get(id);
+      const said = [];
+      const { rels, found } = tiesOf(kg, c, steps[i].kind, seasons, said, true);
+      for (const n of said)
+        notes.add(n);
+      const other = (r) => r.source === id ? r.target : r.source;
+      const sorted = [...rels].sort((a, b) => typeOrder(a.type) - typeOrder(b.type) || degree(kg, other(b)) - degree(kg, other(a)));
+      hops = [
+        ...sorted.map((r) => [other(r), { to: other(r), via: [r.id] }]),
+        ...found.map((f) => [f.other.id, { to: f.other.id, via: f.via.map((r) => r.id), inferred: f.label }])
+      ];
+      cache.set(key, hops);
+      return hops;
+    };
+    const sets = new Map;
+    for (const c of members) {
+      let frontier = new Map([[c.id, []]]);
+      for (let i = 0;i < steps.length; i++) {
+        const next = new Map;
+        for (const [id, path] of frontier)
+          for (const [to, hop] of step(id, i))
+            if (!next.has(to))
+              next.set(to, [...path, hop]);
+        frontier = next;
+      }
+      frontier.delete(c.id);
+      sets.set(c, frontier);
+    }
+    return sets;
+  }
+  var RANKED = 10;
+  var byName = (a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+  var listed = (xs, max = 6) => xs.length <= max ? xs.join(", ") : `${xs.slice(0, max).join(", ")} and ${xs.length - max} more`;
+  function followRelationships(kg, args) {
+    const notes = [];
+    const misread = [];
+    const understood = {};
+    const fail = (summary, arg, more = []) => result(TOOL, { ok: false, summary, understood, notes: [...more, ...notes], misread: [...misread, arg] });
+    const seasons = seasonArg(args.seasons ?? args.season, notes, misread);
+    if (misread.includes("season"))
+      misread.splice(misread.indexOf("season"), 1, "seasons");
+    const start = startOf(kg, args.start, seasons, notes);
+    if (typeof start === "string") {
+      const top = [...kg.characters].sort((a, b) => degree(kg, b.id) - degree(kg, a.id)).slice(0, 8);
+      return fail(`No character or group matches "${start}".`, "start", [`Try a name, several names, or a group: ${Object.keys(SCHEMA.groups).join(", ")}. Best-connected characters: ${top.map((c) => c.name).join(", ")}.`]);
+    }
+    understood.start = start.said;
+    const given = stepsOf(args.steps);
+    if (typeof given === "string") {
+      return fail(`"${given}" is not a kind of relationship I recognise.`, "steps", ["Steps are kind words in order, separated by commas: married, kids, parents, siblings, affair, dating, friends, enemies, victims, killed by, boss, employees, coworkers, family, romantic, work; or any."]);
+    }
+    let show = "list";
+    if (args.show !== undefined && args.show !== null && args.show !== "") {
+      const s = toShow(args.show);
+      if (s)
+        show = s;
+      else {
+        misread.push("show");
+        notes.push(`"${String(args.show)}" is not one of list, count, rank, common, none, so the people are listed.`);
+      }
+    }
+    const steps = !given.length && show !== "list" && show !== "count" ? [{ kind: null, label: "any" }] : given;
+    if (steps.length)
+      understood.steps = steps.map((s) => s.label).join(" > ");
+    understood.show = show;
+    if (seasons)
+      understood.seasons = saidSeasons(seasons);
+    const members = start.members;
+    const where = inSeasons(seasons);
+    const who = start.everyone ? "character" : start.group ? `${start.group} character` : "character";
+    const hit = (id) => charHit(kg.byId.get(id));
+    if (!steps.length) {
+      const answer = show === "count" ? { count: members.length } : { members: members.map((c) => c.id) };
+      return result(TOOL, {
+        show,
+        summary: `${members.length || "No"} ${who}${members.length === 1 ? "" : "s"}${where}${!start.group && !start.everyone && members.length ? `: ${listed(members.map((c) => c.name))}` : ""}.`,
+        understood,
+        characters: members.map(charHit),
+        answer,
+        notes,
+        misread
+      });
+    }
+    if (show === "common" && members.length < 2) {
+      return fail("Finding what characters have in common takes two or more of them.", "start");
+    }
+    const said = new Set;
+    const sets = follow(kg, members, steps, seasons, said);
+    if (members.length <= 3)
+      notes.push(...said);
+    const chain = steps.map((s) => s.kind ? s.label : "any relationship").join(" → ");
+    const from = start.everyone ? "Every character" : start.group ? `Each ${start.group} character` : listed(members.map((c) => c.name), 4);
+    const size = (c) => sets.get(c).size;
+    const groupOf = (c, only) => ({
+      start: charHit(c),
+      people: [...sets.get(c)].filter(([id]) => !only || only.has(id)).map(([id, path]) => ({ character: hit(id), path }))
+    });
+    const onPaths = (groups) => {
+      const ids = new Set;
+      for (const g of groups)
+        for (const p of g.people)
+          for (const h of p.path)
+            for (const r of h.via)
+              ids.add(r);
+      return [...ids].map((id) => relHit(kg, kg.relById.get(id), seasons));
+    };
+    const sortedIds = (ids) => [...ids].sort();
+    if (show === "common") {
+      const first = sets.get(members[0]);
+      const common = new Set([...first.keys()].filter((id) => members.every((c) => sets.get(c).has(id))));
+      const groups = members.map((c) => groupOf(c, common));
+      const names = [...common].map((id) => kg.byId.get(id).name);
+      return result(TOOL, {
+        show,
+        summary: `${from} ${members.length === 2 ? "both" : "all"} reach ${common.size ? plural(common.size, "person").replace("persons", "people") : "no one"} by ${chain}${where}${names.length ? `: ${listed(names)}` : ""}.`,
+        understood,
+        groups: common.size ? groups : [],
+        relationships: onPaths(groups),
+        answer: { common: sortedIds(common) },
+        notes,
+        misread
+      });
+    }
+    if (show === "none") {
+      const none = members.filter((c) => size(c) === 0);
+      notes.push("None on record means the graph records nothing of the kind for them, not that it did not happen.");
+      return result(TOOL, {
+        show,
+        summary: `${none.length || "None"} of ${members.length} ${who}${members.length === 1 ? "" : "s"} ${none.length === 1 ? "has" : "have"} no ${chain} on record${where}${none.length && none.length <= 12 ? `: ${listed(none.map((c) => c.name), 12)}` : ""}.`,
+        understood,
+        characters: none.map(charHit),
+        answer: { none: sortedIds(none.map((c) => c.id)) },
+        notes,
+        misread
+      });
+    }
+    if (show === "rank") {
+      const ranked = members.filter((c) => size(c) > 0).sort((a, b) => size(b) - size(a) || byName(a, b));
+      const everything = typeof args.limit === "string" && /^\s*(all|every(thing|one)?)\s*$/i.test(args.limit);
+      const limit = everything ? ranked.length : limitArg(args.limit, notes, misread) ?? RANKED;
+      if (args.limit !== undefined && args.limit !== null && args.limit !== "" && !misread.includes("limit"))
+        understood.limit = everything ? "all" : limit;
+      const top = ranked.slice(0, limit);
+      const groups = top.map((c) => groupOf(c));
+      const least = ranked.length ? size(ranked.at(-1)) : 0;
+      const zeros = members.filter((c) => size(c) === 0);
+      const tail = !everything || ranked.length < 2 ? "" : ` The fewest: ${listed(ranked.filter((c) => size(c) === least).map((c) => c.name), 4)} (${least}).${zeros.length && zeros.length <= 4 ? ` None on record: ${zeros.map((c) => c.name).join(", ")}.` : ""}`;
+      return result(TOOL, {
+        show,
+        summary: ranked.length ? `Ranked by ${chain}${where}, most first: ${listed(top.slice(0, 3).map((c) => `${c.name} (${size(c)})`), 3)}${ranked.length > 3 ? ", …" : ""}. ${ranked.length} of ${members.length} ${who}${members.length === 1 ? "" : "s"} ${ranked.length === 1 ? "has" : "have"} at least one${top.length < ranked.length ? `; the first ${top.length} are listed` : ""}.${tail}` : `No ${who} has any ${chain} on record${where}.`,
+        understood,
+        tally: top.map((c) => ({ character: charHit(c), count: size(c) })),
+        total: ranked.length,
+        groups,
+        relationships: onPaths(groups),
+        answer: { ranking: ranked.map((c) => [c.id, size(c)]) },
+        notes,
+        misread
+      });
+    }
+    const reaching = members.filter((c) => size(c) > 0);
+    const groups = reaching.map((c) => groupOf(c));
+    const everyone = new Set(reaching.flatMap((c) => [...sets.get(c).keys()]));
+    const people = (n) => n === 1 ? "1 person" : `${n} people`;
+    const one = members.length === 1 ? members[0] : undefined;
+    const summary = one ? `${one.name} → ${chain} reaches ${size(one) ? people(size(one)) : "no one"}${where}${size(one) ? `: ${listed([...sets.get(one).keys()].map((id) => kg.byId.get(id).name))}` : ""}.` : `${from} → ${chain}${where}: ${reaching.length} of ${members.length} reach someone, ${people(everyone.size)} in all.`;
+    const answer = show === "count" ? { counts: Object.fromEntries(members.map((c) => [c.id, size(c)])) } : { people: Object.fromEntries(members.map((c) => [c.id, sortedIds(sets.get(c).keys())])) };
+    return result(TOOL, {
+      show,
+      summary,
+      understood,
+      groups,
+      ...show === "count" && !one ? { tally: [...members].sort((a, b) => size(b) - size(a) || byName(a, b)).map((c) => ({ character: charHit(c), count: size(c) })) } : {},
+      relationships: onPaths(groups),
+      answer,
+      notes,
+      misread
+    });
+  }
+
   // src/core/tools.ts
-  var season = { type: "integer", minimum: PERIOD.first, maximum: PERIOD.last, description: `${PERIOD.name} number, ${PERIOD.first} to ${PERIOD.last}` };
+  var SEASONS = `one ${PERIOD.name} (${PERIOD.first} to ${PERIOD.last}) or several: 3, 1-4, 2 and 3, the first four, the last two, after 5, before 3`;
+  var season = {
+    type: "integer",
+    minimum: PERIOD.first,
+    maximum: PERIOD.last,
+    description: `${PERIOD.name} number, ${PERIOD.first} to ${PERIOD.last}`,
+    wide: { type: "string", description: SEASONS }
+  };
   var TOOLS = [
     {
       name: "relationships_of",
@@ -1431,11 +1868,27 @@
         required: ["text"]
       },
       run: (kg, a) => searchStory(kg, a)
+    },
+    {
+      name: "follow_relationships",
+      description: "Follow kinds of relationship outward from a character, several characters, a group or everyone, and list, count, rank or compare who is reached. Use it for what one lookup cannot answer: the enemies of Bree's husbands (start Bree, steps husband, enemies), who had the most affairs (steps affair, show rank), who Susan and Edie both know (start Susan and Edie, show common), which housewives never had an affair (start housewives, steps affair, show none).",
+      parameters: {
+        type: "object",
+        properties: {
+          start: { type: "string", description: "who to start from: a character's name or id, several separated by commas, or a group (housewives, kids, villains). Leave out for everyone" },
+          steps: { type: "string", description: "kind words in order, separated by commas, each as relationships_of takes them: husband, enemies, kids, parents, victims, killed by, boss, affair; or any" },
+          show: { type: "string", description: "list (default): the people reached. count: how many. rank: the start members by how many, most first. common: the people every start member reaches. none: the start members who reach no one" },
+          seasons: { type: "string", description: SEASONS },
+          limit: { type: "string", description: "for rank: how many to list, or all. Default 10" }
+        }
+      },
+      needle: false,
+      run: (kg, a) => followRelationships(kg, a)
     }
   ];
-  var byName = new Map(TOOLS.map((t) => [t.name, t]));
+  var byName2 = new Map(TOOLS.map((t) => [t.name, t]));
   function schema(parameters, forNeedle) {
-    const properties = Object.fromEntries(Object.entries(parameters.properties).filter(([, p]) => !(forNeedle && p.needle === false)).map(([name, { needle: _mark, ...p }]) => [name, p]));
+    const properties = Object.fromEntries(Object.entries(parameters.properties).filter(([, p]) => !(forNeedle && p.needle === false)).map(([name, { needle: _mark, wide, ...p }]) => [name, wide && !forNeedle ? wide : p]));
     return { ...parameters, properties };
   }
   var needleTools = () => TOOLS.filter((t) => t.needle !== false).map(({ name, description, parameters, triggers }) => ({ name, description, parameters: schema(parameters, true), ...triggers ? { triggers } : {} }));

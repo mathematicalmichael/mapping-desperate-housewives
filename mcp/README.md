@@ -7,7 +7,7 @@ There are three ways in, and they share one piece of code:
 
 ```
                       src/core   (TypeScript, no Node or browser APIs)
-                      load · names · vocab · search · kin · query · tools · router · render
+                      load · names · vocab · search · kin · query · follow · tools · router · render
                          │
         ┌────────────────┼──────────────────────┐
   src/server.ts     src/web/ask.ts          src/cli.ts
@@ -27,6 +27,7 @@ bun install
 bun test                                  # unit tests
 bun src/cli.ts "who did Gaby have an affair with in season 1?"
 bun src/cli.ts --tool connection_between first=Bree second=Orson
+bun src/cli.ts --tool follow_relationships start=Bree steps=husband,enemies seasons=1-4
 ```
 
 ## The tools
@@ -38,6 +39,7 @@ bun src/cli.ts --tool connection_between first=Bree second=Orson
 | `list_characters` | `group`?, `season`? | "the kids in season 2", "villains", "everyone in season 4" |
 | `list_relationships` | `kind`?, `season`? | Every relationship of a kind, with no character named: "all the affairs", "who got married in season 3" |
 | `search_story` | `text`, `season`?, `limit`? | Events and topics: "poisoned", "plane crash", "blackmail" |
+| `follow_relationships` | `start`?, `steps`?, `show`?, `seasons`?, `limit`? | What one lookup cannot: "who killed Bree's husband", "who had the most affairs", "who do Susan and Edie both know", "which housewives never had an affair" |
 
 Every argument is free text. Names can be nicknames, partial or misspelt (`Gaby`,
 `Mrs. McCluskey`, `orsen`); `kind` and `group` take ordinary words (`affair`, `married`, `dad`,
@@ -113,6 +115,85 @@ the other 18 only in a quoted passage.
 `limit` is not offered to Needle, which fills in the arguments it is shown and has no words
 in a question to copy into this one.
 
+### Several seasons
+
+Wherever a tool takes a season it takes a set of them: `3`, `1-4`, `2 and 5`, `the first
+four seasons`, `the last two`, `after season 5`, `before 3`, `from season 6 on`, `through
+season 3`, and the short forms `s1-4` and `s2 and s5`. A relationship counts when it holds in
+any season of the set, and the result says the set back (`season = 1-4`, "in seasons 1-4").
+The phrases are built from the `period` entry of `../data/schema.json` (its name and its first
+and last number), not written for this show.
+
+Whatever is not understood in a season phrase is said and never dropped: "seasons 1 to 4 and
+12" answers for seasons 1-4 with the note `"12" was not understood`, and "the early seasons"
+answers for every season and says the phrase was not read. A caller that guessed the argument
+sees it in `misread`.
+
+### Chains, counts, rankings and comparisons
+
+`follow_relationships` is one flat form:
+
+| Argument | Takes | Left out |
+| --- | --- | --- |
+| `start` | a character (name or id), several separated by commas or "and", or a group (`housewives`, `kids`, `villains`) | everyone |
+| `steps` | kind words in order, separated by commas, each as `relationships_of` reads a kind (`husband`, `enemies`, `kids`, `victims`, `killed by`, `boss`), or `any` | no steps |
+| `show` | `list`, `count`, `rank`, `common` or `none` | `list` |
+| `seasons` | a set of seasons, as above | all seasons |
+| `limit` | for `rank`: how many to list, or `all` | 10 |
+
+What it means:
+
+- **A step** from a character is the people at the other end of that character's relationships
+  that the word asks for, on the side it names ("kids" and not parents, "boss" and not
+  employees), holding in at least one season asked for. It is what `relationships_of` returns
+  for the same word, inferred ties included and marked, with one difference: a relationship
+  recorded without a kind matches only a word for its whole type (`work`, `family`) or `any`.
+  Its description is not searched for the kind.
+- **A chain** takes the steps in order from each start member separately. The result for a
+  start member is the distinct people the last step reaches, without the start member
+  ("Bree's husbands' wives" does not answer Bree); the sets on the way may contain them. Each
+  person comes with one path, as the ids of the relationships it goes by.
+- **A group, or everyone,** means its members who appear in a season asked for. Characters
+  given by name are taken as given.
+- **`list`** gives the people reached, grouped by start member when there are several.
+  **`count`** gives how many distinct people, one number per start member, zeros included.
+  **`rank`** orders the start members by that number, largest first, ties by name, zeros left
+  out. **`common`** gives the people every start member reaches. **`none`** gives the start
+  members who reach no one, and says that this means nothing is recorded, not that it did not
+  happen.
+- **With no steps**, `list` gives the start members and `count` how many there are; `rank`,
+  `common` and `none` use `any`.
+- A relationship with no evidence stays in and stays flagged as unverified.
+
+The result carries the answer three ways: a sentence, the people and paths for display
+(`groups`, `tally`), and `answer`, ids and numbers for a program to compare. From a shell:
+
+```sh
+bun src/cli.ts --tool follow_relationships start=housewives steps=affair show=none --json
+bun src/cli.ts --forms forms.jsonl     # one {start, steps, seasons, show} per line -> one {"answer": ...} per line
+```
+
+`--forms` is how this implementation is checked against an independent one
+(`../data/queryref.py`, written from the same description and not from this code): 9,000
+generated forms agree, order within a tied rank aside.
+
+The rules read a question into the form by a closed set of signs (`formCall` in
+`src/core/router.ts`):
+
+| Sign in the question | Reading | Example |
+| --- | --- | --- |
+| a possessive on a kind word, or "of" | a chain | "Bree's husband's enemies", "the kids of Paul's victims" |
+| a verb beside a chain | one more step, its side taken from word order | "who killed Bree's husband", "who does Gaby's husband work for" |
+| "how many" | `count` | "how many kids does Lynette have" |
+| "most", "fewest", "more" between two names | `rank` | "who had the most affairs", "who has more enemies, Bree or Susan" |
+| "both", "in common", "share", with two names | `common` | "who do Susan and Edie both know" |
+| "never", "no", "without", of a group or of everyone | `none` | "which housewives never had an affair" |
+| a group word, or no name at all | the start set | "the housewives' husbands" |
+
+A question that one of the other five tools answers stays with it: "Bree's husband" is still
+`relationships_of`. Relative clauses ("the people who work for the man Gaby had an affair
+with") are not read.
+
 ### Size
 
 The text returned to an agent is bounded: three quotes per relationship when up to three match,
@@ -154,6 +235,17 @@ with everything behind that relationship. Without any model the question is read
 `src/core/router.ts`): find the character names, the season and the kind of relationship, and
 choose the tool from what was found.
 
+For a chain, a ranking or a comparison the form shows the reading as editable fields: who to
+start from, the steps in order (`family (husband) > antagonistic (killed by)`), and how to show
+the result, a choice that runs again when changed. Each person reached is listed with the path
+that reaches them, and hovering a row lights that path on the graph; for `common` only the
+overlap is lit, with a path from each start. A ranking is listed in order with its numbers, the
+same numbers sit above the nodes on the graph, and "Show all 31" asks for the rest. The
+relationships the paths go by follow with their evidence, folded away when there are many.
+
+When a question names seasons, the sidebar's season selection is set to them, so the graph
+shows the seasons the answer is about. "Clear" puts back the selection the visitor had.
+
 The "Use the Needle model" checkbox loads [Needle 3](https://cactuscompute.com/needle), a 35 MB
 tool-calling model, into a Web Worker (`web/needle-worker.js`, engine and weights in
 `web/vendor/cactus`). It is opt-in: nothing is downloaded until the box is ticked, then the
@@ -176,7 +268,10 @@ What we learned by measuring it (see the eval below), and what the code does abo
   for 12 of the 22 `hard-dev` questions. That tool is no longer offered to it (`needle: false`
   in `src/core/tools.ts`); the rules recognise "the kids in season 2" exactly. The same goes
   for `list_relationships`: the rules send a question there when it names a kind and no
-  character.
+  character. `follow_relationships`, with five slots, is not offered either: the rules read
+  its questions by a closed set of words, and Needle has not been measured on a form that
+  wide. The three definitions Needle is given are unchanged by it, season included: Needle
+  still sees one integer, and the ranges are read by the rules from the question.
 - **Its confidence score does not separate right from wrong.** The engine withholds calls scored
   under 0.1, and correct readings were often among them. The withheld calls are read too, and
   each is checked against the question and the graph instead of against the score.
@@ -221,6 +316,7 @@ Results on 2026-12-20, against the reviewed graph (228 characters, 558 relations
 | `test` (held out) | 32 | 31 | 15 | 31 |
 | `hard-test` (held out) | 24 | 19 | 7 | 23 |
 | `answers` | 22 | 22 | 2 | 22 |
+| `forms` | 28 | 28 | 0 | 28 |
 
 The hard splits are chatty, misspelt, or name two people while asking about one. `test` was
 scored once before its failures were read and has informed fixes since. `hard-test` was first
@@ -235,6 +331,24 @@ must include Sophie and not Julie, "who does Lynette work for" her bosses and no
 every season. It was written alongside the code it
 tests, so it is a regression suite, not a measure. Needle alone scores low on it because it
 copies "mom" or "work" as the kind and nothing tells it which end of the record is meant.
+
+The `forms` split holds the questions `follow_relationships` and the season ranges were built
+for: chains, counts, rankings, comparisons, "never", and season phrases on every tool. It too
+was written with its code and is a regression suite. Needle alone scores nothing on it because
+it is not offered the tool and reads "s1-4" as season 4; in the hybrid the rules' reading of
+these questions stands. Adding the sixth tool and the ranges left the other five rows as they
+were in all three columns, and Needle's cached answers were reused, which they are only when
+its tool definitions are byte for byte the same.
+
+One rule was measured before it was switched on. Spelling tolerance is off inside a sentence,
+so "brie's relationships s1-4" went to text search. A possessive at the very start of a
+question is a strong sign that the word is a name, so one slip is now allowed there
+(`RULES.leadingPossessiveSlip` in `src/core/router.ts`). `bun eval/run.ts --mode rules
+--no-leading-slip` scores the rules without it: on the 133 questions of the five older splits
+the two runs print the same lines, so the rule costs no false match there. It also gains
+nothing there, since none of those questions opens with a misspelt possessive; its one gain
+is the `forms` case that was written for it. The measurement shows no cost; it is too small to
+show there is none.
 
 What still fails for the rules and the hybrid alike: "has brie ever fought with her son andrew"
 (the misspelt name is not recognised, so only Andrew is read), "marry alice young" (read as a
@@ -256,14 +370,25 @@ routing code and re-scoring takes a second.
   shared parent and nothing more on record they are called siblings, since the other parent may
   simply be missing. Aunts, uncles and cousins are found only where recorded.
 - **Which end of a directed record is wanted is read from the sentence** by word order and a
-  few passive markers ("was killed by"). It is not a parser: a possessive ("who killed Bree's
-  husband") is left undirected.
+  few passive markers ("was killed by"). It is not a parser.
+- **A husband, a wife, a gardener is a word in a description.** The graph records a spouse or
+  an employer; a role word keeps the records whose description says it, drops those that name
+  the other role and not this one, and keeps those that say neither, with a note. Most
+  marriages are described without either word (19 of 32), so "Bree's husband" lists her
+  spouses and says which of them the description does not settle. "Bree's wife" gets the
+  same list where a description says "husband and wife".
 - **Older data still loads.** A graph without `kind`, direction, `aliases` or quoted `evidence`
   (the file before its review) is read as before: kinds are matched against descriptions, parent
   and child are told apart where the data allows, nothing is inferred, and relationships show
   as unverified.
-- **One question, one lookup.** "The enemies of Bree's husband" works when the husband is named;
-  a question that needs two lookups in a row does not.
+- **A chain is read from possessives and "of", not from clauses.** "The enemies of Bree's
+  husband" and "who killed Bree's husband" are followed; "the people who work for the man Gaby
+  had an affair with" is not. A chain that also names its middle ("the enemies of Bree's
+  husband Orson") is still read as a question about two people, unless Needle is on and picks
+  the one it is about. A follow-up that changes one slot of the last question is not read.
+- **"None" is about the record.** "Which housewives never had an affair" lists those with no
+  relationship of kind `affair`; a liaison recorded as dating or as a marriage is not counted,
+  and the result says that none on record does not mean it did not happen.
 - **English only**, in the rules and in Needle.
 
 ## Layout

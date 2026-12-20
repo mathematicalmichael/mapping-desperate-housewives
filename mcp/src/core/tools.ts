@@ -3,6 +3,7 @@
 // few tools, flat arguments, every argument a span the model can copy out of the question,
 // free text instead of enums, descriptions that state what the tool covers.
 
+import { followRelationships } from "./follow.ts";
 import { connectionBetween, listCharacters, listRelationships, relationshipsOf, searchStory } from "./query.ts";
 import { PERIOD } from "./schema.ts";
 import type { KnowledgeGraph, Result, ToolCall } from "./types.ts";
@@ -15,6 +16,9 @@ interface Param {
   /** False to keep the argument from Needle, which fills in what it is offered: an agent
    *  sets it after reading a result, and nothing in a question is a span to copy into it. */
   needle?: false;
+  /** What every caller but Needle is told, where the core takes more than Needle is
+   *  offered: a range of seasons where Needle is asked for one number. */
+  wide?: { type: "string" | "integer"; description: string };
 }
 
 export interface ToolDef {
@@ -32,7 +36,13 @@ export interface ToolDef {
   run(kg: KnowledgeGraph, args: Record<string, unknown>): Result;
 }
 
-const season: Param = { type: "integer", minimum: PERIOD.first, maximum: PERIOD.last, description: `${PERIOD.name} number, ${PERIOD.first} to ${PERIOD.last}` };
+const SEASONS = `one ${PERIOD.name} (${PERIOD.first} to ${PERIOD.last}) or several: 3, 1-4, 2 and 3, the first four, the last two, after 5, before 3`;
+// Needle is offered one number, which is all a span copied from a question reliably
+// gives it; the rules read ranges out of the question themselves. Agents are told the rest.
+const season: Param = {
+  type: "integer", minimum: PERIOD.first, maximum: PERIOD.last, description: `${PERIOD.name} number, ${PERIOD.first} to ${PERIOD.last}`,
+  wide: { type: "string", description: SEASONS },
+};
 
 export const TOOLS: ToolDef[] = [
   {
@@ -115,6 +125,25 @@ export const TOOLS: ToolDef[] = [
     },
     run: (kg, a) => searchStory(kg, a),
   },
+  {
+    name: "follow_relationships",
+    description:
+      "Follow kinds of relationship outward from a character, several characters, a group or everyone, and list, count, rank or compare who is reached. Use it for what one lookup cannot answer: the enemies of Bree's husbands (start Bree, steps husband, enemies), who had the most affairs (steps affair, show rank), who Susan and Edie both know (start Susan and Edie, show common), which housewives never had an affair (start housewives, steps affair, show none).",
+    parameters: {
+      type: "object",
+      properties: {
+        start: { type: "string", description: "who to start from: a character's name or id, several separated by commas, or a group (housewives, kids, villains). Leave out for everyone" },
+        steps: { type: "string", description: "kind words in order, separated by commas, each as relationships_of takes them: husband, enemies, kids, parents, victims, killed by, boss, affair; or any" },
+        show: { type: "string", description: "list (default): the people reached. count: how many. rank: the start members by how many, most first. common: the people every start member reaches. none: the start members who reach no one" },
+        seasons: { type: "string", description: SEASONS },
+        limit: { type: "string", description: "for rank: how many to list, or all. Default 10" },
+      },
+    },
+    // The rules read chains, counts and comparisons out of a question by a closed set of
+    // words; Needle has not been measured on a form with this many slots.
+    needle: false,
+    run: (kg, a) => followRelationships(kg, a),
+  },
 ];
 
 const byName = new Map(TOOLS.map((t) => [t.name, t]));
@@ -136,13 +165,14 @@ export function callTool(kg: KnowledgeGraph, call: ToolCall): Result {
  *  argument was not understood: better to route the question another way. */
 export const trustworthy = (r: Result) => r.ok && r.misread.length === 0;
 
-/** The parameters as a plain JSON schema: our own `needle` marks removed and, for Needle,
- *  the arguments that carry one. */
+/** The parameters as a plain JSON schema, without our own marks. Needle gets the narrow
+ *  form of each argument and none of the ones kept from it; everyone else gets the wide
+ *  form where there is one. */
 function schema(parameters: ToolDef["parameters"], forNeedle: boolean) {
   const properties = Object.fromEntries(
     Object.entries(parameters.properties)
       .filter(([, p]) => !(forNeedle && p.needle === false))
-      .map(([name, { needle: _mark, ...p }]) => [name, p]),
+      .map(([name, { needle: _mark, wide, ...p }]) => [name, wide && !forNeedle ? wide : p]),
   );
   return { ...parameters, properties };
 }

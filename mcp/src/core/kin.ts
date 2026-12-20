@@ -137,9 +137,9 @@ function grand(kg: KnowledgeGraph, self: Character, up: boolean): Inferred[] {
   return out;
 }
 
-function inLaws(kg: KnowledgeGraph, self: Character, season?: number): Inferred[] {
+function inLaws(kg: KnowledgeGraph, self: Character, seasons?: readonly number[]): Inferred[] {
   const out: Inferred[] = [];
-  const during = (r: Relationship) => season === undefined || r.seasons.includes(season);
+  const during = (r: Relationship) => seasons === undefined || r.seasons.some((s) => seasons.includes(s));
   const add = (label: string, other: string, marriage: Relationship, rest: Relationship[], basis: string) => {
     if (other === self.id) return;
     out.push({ kin: "in-law", label, self, other: who(kg, other), via: [marriage, ...rest], basis, seasons: marriage.seasons });
@@ -194,14 +194,16 @@ export function recordedKin(kg: KnowledgeGraph, kin: Kin, a: string, b: string):
 }
 
 /** Kin of `self` of one sort that is not recorded as a relationship of its own. With a
- *  season, only people who appear in it (and, for in-laws, marriages that cover it). */
-export function inferKin(kg: KnowledgeGraph, self: Character, kin: Kin, season?: number): Inferred[] {
-  const found = kin === "sibling" ? siblings(kg, self) : kin === "in-law" ? inLaws(kg, self, season) : grand(kg, self, kin === "grandparent");
+ *  season or several, only people who appear in one of them (and, for in-laws, marriages
+ *  that cover one). */
+export function inferKin(kg: KnowledgeGraph, self: Character, kin: Kin, season?: number | readonly number[]): Inferred[] {
+  const seasons = typeof season === "number" ? [season] : season;
+  const found = kin === "sibling" ? siblings(kg, self) : kin === "in-law" ? inLaws(kg, self, seasons) : grand(kg, self, kin === "grandparent");
   const seen = new Set<string>();
   return found.filter((i) => {
     if (seen.has(i.other.id) || recordedKin(kg, kin, self.id, i.other.id)) return false;
     seen.add(i.other.id);
-    return season === undefined || i.other.seasons.includes(season);
+    return seasons === undefined || i.other.seasons.some((s) => seasons.includes(s));
   });
 }
 

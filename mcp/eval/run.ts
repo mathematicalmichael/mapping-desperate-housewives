@@ -9,6 +9,8 @@
 //                                            array of { name, description, parameters, triggers }
 //                   [--system "..."]         give Needle a system prompt as well
 //                   [--no-cache]             ask Needle again instead of reusing eval/.cache
+//                   [--no-leading-slip]      switch off one rule, to measure what it changes:
+//                                            the spelling slip allowed in a leading possessive
 //
 // Needle's answers are cached per tool-definition set, so changing the routing code and
 // re-scoring costs nothing; changing the tool definitions asks the model again.
@@ -16,7 +18,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
-import { callTool, needleTools, routeByRules, routeWithModel } from "../src/core/index.ts";
+import { callTool, needleTools, routeByRules, routeWithModel, RULES } from "../src/core/index.ts";
 import type { KnowledgeGraph, Result, ToolCall } from "../src/core/index.ts";
 import { NeedleEngine, type CreateCactus, type NeedleResponse } from "../src/needle/engine.ts";
 import { loadFromDisk, REPO_ROOT } from "../src/node/disk.ts";
@@ -39,10 +41,14 @@ function wrongAnswer(res: Result | undefined, c: Case): string | undefined {
   if (!c.has && !c.not) return undefined;
   // The people the answer names: both ends of each relationship found and of each inferred
   // tie. The relationships an inferred tie rests on are its evidence, not part of the answer.
+  // For follow_relationships the relationships are the paths, not the answer: the answer
+  // is the people reached, the characters counted, or the characters listed.
+  const follows = res?.tool === "follow_relationships";
   const names = new Set([
-    ...(res?.relationships ?? []).flatMap((r) => [r.source.name, r.target.name]),
+    ...(follows ? [] : res?.relationships ?? []).flatMap((r) => [r.source.name, r.target.name]),
     ...(res?.inferred ?? []).flatMap((i) => [i.self.name, i.other.name]),
     ...(res?.characters ?? []).map((ch) => ch.name),
+    ...(res?.tally ? res.tally.map((t) => t.character.name) : (res?.groups ?? []).flatMap((g) => g.people.map((p) => p.character.name))),
   ]);
   const missing = (c.has ?? []).filter((n) => !names.has(n));
   const extra = (c.not ?? []).filter((n) => names.has(n));
@@ -60,7 +66,9 @@ const { cases } = JSON.parse(readFileSync(join(import.meta.dir, "cases.json"), "
 const selected = cases.filter((c) => !splits || splits.includes(c.split));
 const splitNames = [...new Set(selected.map((c) => c.split))];
 
-const FILTERS = ["character", "first", "second", "kind", "group", "season"];
+if (process.argv.includes("--no-leading-slip")) RULES.leadingPossessiveSlip = false;
+
+const FILTERS = ["character", "first", "second", "kind", "group", "season", "start", "steps", "show", "seasons", "limit"];
 const norm = (s: unknown) => String(s ?? "").toLowerCase();
 
 /** Does what the lookup understood equal an accepted outcome? Filters the outcome does

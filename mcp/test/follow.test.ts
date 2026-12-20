@@ -1,0 +1,269 @@
+import { describe, expect, test } from "bun:test";
+import { buildGraph, followRelationships, relationshipsOf, renderResult, routeByRules, RULES, seasonsInText, toSeasons, toShow } from "../src/core/index.ts";
+import type { Result } from "../src/core/index.ts";
+import { loadFromDisk } from "../src/node/disk.ts";
+import { fixture, RAW } from "./fixture.ts";
+
+const kg = fixture();
+const follow = (args: Record<string, unknown>) => followRelationships(kg, args);
+
+describe("several seasons", () => {
+  test.each([
+    [3, [3]],
+    ["3", [3]],
+    ["season 3", [3]],
+    ["the first four seasons", [1, 2, 3, 4]],
+    ["seasons 1 to 4", [1, 2, 3, 4]],
+    ["seasons 2 and 3", [2, 3]],
+    ["the last two seasons", [7, 8]],
+    ["after season 5", [6, 7, 8]],
+    ["before season 3", [1, 2]],
+    ["from season 6 on", [6, 7, 8]],
+    ["through season 3", [1, 2, 3]],
+    ["s1-4", [1, 2, 3, 4]],
+    ["s2 and s5", [2, 5]],
+    ["1-3, 5", [1, 2, 3, 5]],
+  ])("%p", (said, set) => {
+    expect(toSeasons(said)).toEqual(set);
+  });
+
+  test("a season phrase is taken out of a question, short forms included", () => {
+    const s = seasonsInText("ada's relationships s1-2");
+    expect(s.seasons).toEqual([1, 2]);
+    expect(s.rest.trim()).toBe("ada's relationships");
+    expect(seasonsInText("who was married in the last two seasons").seasons).toEqual([7, 8]);
+    expect(seasonsInText("who is Ada").seasons).toBeUndefined();
+  });
+
+  test("a relationship counts when it holds in any season asked for, and the result says the set back", () => {
+    const r = relationshipsOf(kg, { character: "Ada", season: "seasons 1 to 2" });
+    expect(r.understood.season).toBe("1-2");
+    expect(r.relationships.map((x) => x.id).sort()).toEqual(["ada-ben-spouse", "ada-cal-parent", "ada-dee-friend"]);
+    expect(r.summary).toContain("in seasons 1-2");
+    expect(relationshipsOf(kg, { character: "Ada", season: 3 }).understood.season).toBe(3);
+  });
+
+  test("what is not understood in a season phrase is said, never dropped", () => {
+    const r = relationshipsOf(kg, { character: "Ada", season: "seasons 1 to 2 and 12" });
+    expect(r.understood.season).toBe("1-2");
+    expect(r.misread).toContain("season");
+    expect(r.notes.join(" ")).toContain('"12" was not understood');
+    // In a question too: the wording goes to the lookup, which says what it made of it.
+    const [call] = routeByRules(kg, "ada's friends in seasons 1 to 2 and 12");
+    expect(call!.name).toBe("relationships_of");
+    expect(String(call!.arguments.season)).toContain("12");
+    // A season word with nothing readable beside it is passed on as well.
+    const loose = routeByRules(kg, "ada's enemies in the early seasons")[0]!;
+    expect(relationshipsOf(kg, loose.arguments).misread).toContain("season");
+  });
+});
+
+describe("follow_relationships", () => {
+  const people = (r: Result) => (r.answer as { people: Record<string, string[]> }).people;
+
+  test("a chain takes the steps in order and gives a path to each person", () => {
+    const r = follow({ start: "Ada", steps: "husband, killed by" });
+    expect(r.ok).toBe(true);
+    expect(people(r)).toEqual({ ada: ["fay"] });
+    expect(r.understood).toEqual({ start: "Ada Vale", steps: "family (husband) > antagonistic (killed by)", show: "list" });
+    expect(r.groups![0]!.people[0]!.path).toEqual([{ to: "ben", via: ["ada-ben-spouse"] }, { to: "fay", via: ["fay-ben-killer"] }]);
+    // The relationships on the path come with their evidence, and light up.
+    expect(r.relationships.map((x) => x.id)).toEqual(["ada-ben-spouse", "fay-ben-killer"]);
+    expect(r.highlight.edges.sort()).toEqual(["ada-ben-spouse", "fay-ben-killer"]);
+    expect(r.highlight.nodes.sort()).toEqual(["ada", "ben", "fay"]);
+  });
+
+  test("what the result says it understood reads back as the same form", () => {
+    const first = follow({ start: "Addie", steps: "husband, killed by", seasons: "the first two seasons" });
+    const again = follow(first.understood);
+    expect(again.answer).toEqual(first.answer);
+    expect(again.understood).toEqual(first.understood);
+  });
+
+  test("the start member is left out of the final set only", () => {
+    expect(people(follow({ start: "Cal", steps: "parents, kids" }))).toEqual({ cal: [] });
+    // ... but may be passed through on the way: Ada's husband's wife's friends.
+    expect(people(follow({ start: "Ada", steps: "married, married, friends" }))).toEqual({ ada: ["dee"] });
+  });
+
+  test("several characters are followed separately, and count gives one number each, zeros included", () => {
+    const r = follow({ start: "Ada, Fay and Hal", steps: "any", show: "count" });
+    expect(r.answer).toEqual({ counts: { ada: 4, fay: 2, hal: 0 } });
+    expect(r.tally!.map((t) => [t.character.id, t.count])).toEqual([["ada", 4], ["fay", 2], ["hal", 0]]);
+    expect(follow({ start: "ada,fay", steps: "any" }).groups!.map((g) => g.start.id)).toEqual(["ada", "fay"]);
+  });
+
+  test("rank orders the start members by how many, ties by name, zeros left out", () => {
+    const r = follow({ show: "rank" });
+    expect(r.understood).toEqual({ start: "everyone", steps: "any", show: "rank" });
+    expect(r.answer).toEqual({ ranking: [["ada", 4], ["ben", 2], ["fay", 2], ["dee", 2], ["ben2", 1], ["cal", 1], ["eli", 1], ["gus", 1]] });
+    expect(r.total).toBe(8);
+    const top = follow({ show: "rank", limit: 2 });
+    expect(top.tally!.map((t) => t.character.id)).toEqual(["ada", "ben"]);
+    expect((top.answer as { ranking: unknown[] }).ranking).toHaveLength(8); // the answer is the whole ranking
+    expect(top.summary).toContain("the first 2 are listed");
+    expect(follow({ show: "rank", limit: "all" }).summary).toContain("None on record: Hal Lone");
+  });
+
+  test("common gives the people every start member reaches", () => {
+    const r = follow({ start: "Ada and Fay", show: "common" });
+    expect(r.answer).toEqual({ common: ["ben"] });
+    expect(r.relationships.map((x) => x.id).sort()).toEqual(["ada-ben-spouse", "fay-ben-killer"]);
+    const one = follow({ start: "Ada", show: "common" });
+    expect(one.ok).toBe(false);
+    expect(one.misread).toEqual(["start"]);
+  });
+
+  test("none gives the start members who reach no one, and says what that means", () => {
+    const r = follow({ steps: "any", show: "none" });
+    expect(r.answer).toEqual({ none: ["hal"] });
+    expect(r.characters.map((c) => c.id)).toEqual(["hal"]);
+    expect(r.notes.join(" ")).toContain("not that it did not happen");
+  });
+
+  test("a group, or everyone, means its members on screen in a season asked for", () => {
+    expect([...(follow({ start: "outsiders" }).answer as { members: string[] }).members].sort()).toEqual(["eli", "gus", "hal"]);
+    expect(follow({ start: "outsiders", seasons: 3 }).answer).toEqual({ members: ["gus"] });
+    expect(follow({ start: "outsider", seasons: 3, show: "count" }).answer).toEqual({ count: 1 });
+    expect(follow({ seasons: "2", show: "count" }).answer).toEqual({ count: 5 });
+    // A named character is taken as given, whatever the seasons.
+    expect(follow({ start: "hal", seasons: 3 }).answer).toEqual({ members: ["hal"] });
+  });
+
+  test("each step's relationship holds in a season asked for", () => {
+    expect(people(follow({ start: "Ada", steps: "any", seasons: "1-2" }))).toEqual({ ada: ["ben", "cal", "dee"] });
+    expect(people(follow({ start: "Ada", steps: "husband, killed by", seasons: 1 }))).toEqual({ ada: [] });
+    expect(follow({ start: "Ada", steps: "any", seasons: "1-2" }).understood.seasons).toBe("1-2");
+  });
+
+  test("a relationship with no evidence stays in, and stays flagged", () => {
+    const r = follow({ start: "Ada", steps: "affair" });
+    expect(people(r)).toEqual({ ada: ["ben2"] });
+    expect(r.relationships[0]!.status).toBe("unverified");
+    expect(renderResult(r, kg)).toContain("UNVERIFIED");
+  });
+
+  test("a relationship recorded without a kind matches a step only by its whole type", () => {
+    const raw = structuredClone(RAW) as { characters: unknown[]; relationships: unknown[] };
+    raw.relationships.push({ id: "dee-hal-employment", source: "dee", target: "hal", type: "employment", seasons: [1], description: "Dee hires Hal as her gardener.", status: "verified", evidence: [] });
+    const g = buildGraph(raw);
+    expect(people(followRelationships(g, { start: "Dee", steps: "employees" }))).toEqual({ dee: [] });
+    expect(people(followRelationships(g, { start: "Dee", steps: "work" }))).toEqual({ dee: ["eli", "hal"] });
+    expect(people(followRelationships(g, { start: "Dee", steps: "any" }))).toEqual({ dee: ["ada", "eli", "hal"] });
+  });
+
+  test("what cannot be read is an answer that says so", () => {
+    const who = follow({ start: "Zebediah", steps: "kids" });
+    expect(who.ok).toBe(false);
+    expect(who.misread).toEqual(["start"]);
+    const step = follow({ start: "Ada", steps: "kids, zorblax" });
+    expect(step.ok).toBe(false);
+    expect(step.misread).toEqual(["steps"]);
+    expect(step.summary).toContain("zorblax");
+    const shown = follow({ start: "Ada", steps: "kids", show: "sideways" });
+    expect(shown.ok).toBe(true);
+    expect(shown.misread).toEqual(["show"]);
+    expect(follow({ start: "Ada", steps: "kids", seasons: "the early ones" }).misread).toEqual(["seasons"]);
+  });
+
+  test("the words for how to show a result", () => {
+    expect(["list", "how many", "the most", "fewest", "in common", "both", "never", "without"].map(toShow)).toEqual(["list", "count", "rank", "rank", "common", "common", "none", "none"]);
+    expect(toShow("sideways")).toBeUndefined();
+  });
+
+  test("the text for an agent names each path by the ids it goes by", () => {
+    const text = renderResult(follow({ start: "Ada", steps: "husband, killed by" }), kg);
+    expect(text).toContain("Ada Vale → family (husband) → antagonistic (killed by) reaches 1 person: Fay Brook.");
+    expect(text).toContain("- Fay Brook (id: fay; antagonist; S3): Ada Vale → Ben Vale (ada-ben-spouse) → Fay Brook (fay-ben-killer)");
+    expect(text).toContain("The relationships these paths go by:");
+    expect(text).toContain("Fay slips the poison into his tea.");
+    const ranked = renderResult(follow({ show: "rank", limit: 2 }), kg);
+    expect(ranked).toContain("- Ada Vale (id: ada): 4 (");
+    expect(ranked).toContain("- Ben Vale (id: ben): 2 (");
+  });
+});
+
+describe("follow_relationships on the real graph", () => {
+  const real = loadFromDisk();
+
+  test("a step may be a tie worked out from recorded ones, and is marked", () => {
+    const r = followRelationships(real, { start: "Julie Mayer", steps: "grandparents" });
+    const sophie = r.groups![0]!.people.find((p) => p.character.name === "Sophie Bremmer");
+    expect(sophie).toBeDefined();
+    expect(sophie!.path[0]!.inferred).toBeTruthy();
+    expect(sophie!.path[0]!.via.length).toBeGreaterThan(1);
+    expect(renderResult(r, real)).toContain("inferred");
+  });
+
+  test("a role step keeps a marriage whose description does not say husband or wife", () => {
+    const r = followRelationships(real, { start: "Bree Van de Kamp", steps: "husband, killed by" });
+    expect(r.groups![0]!.people.map((p) => p.character.name)).toContain("George Williams");
+  });
+
+  test("one slip of spelling is allowed in a possessive that opens a question", () => {
+    expect(routeByRules(real, "brie's relationships s1-4")).toEqual([{ name: "relationships_of", arguments: { character: "Bree Van de Kamp", season: "1-4" } }]);
+    RULES.leadingPossessiveSlip = false;
+    try {
+      expect(routeByRules(real, "brie's relationships s1-4")[0]!.name).toBe("search_story");
+    } finally {
+      RULES.leadingPossessiveSlip = true;
+    }
+  });
+});
+
+describe("routeByRules: chains, counts, rankings and comparisons", () => {
+  const form = (args: Record<string, unknown>) => [{ name: "follow_relationships", arguments: args }];
+  test.each([
+    // chains: a possessive on a kind word, "of", and a verb that adds a step
+    ["Ada's husband's enemies", form({ start: "Ada Vale", steps: "husband, enemies" })],
+    ["the enemies of Ada's husband", form({ start: "Ada Vale", steps: "husband, enemies" })],
+    ["the kids of Fay's victims", form({ start: "Fay Brook", steps: "victims, kids" })],
+    ["who killed Ada's husband", form({ start: "Ada Vale", steps: "husband, killed by" })],
+    ["who did Ada's husband kill", form({ start: "Ada Vale", steps: "husband, victims" })],
+    ["who does Ada's husband work for", form({ start: "Ada Vale", steps: "husband, boss" })],
+    ["who works for Ada's husband", form({ start: "Ada Vale", steps: "husband, employees" })],
+    ["Ada's husband's enemies in seasons 1 to 2", form({ start: "Ada Vale", steps: "husband, enemies", seasons: "1-2" })],
+    // counts: people, where relationships_of counts relationships
+    ["how many kids does Ada have", form({ start: "Ada Vale", steps: "kids", show: "count" })],
+    ["how many people did Fay kill", form({ start: "Fay Brook", steps: "victims", show: "count" })],
+    // rankings
+    ["who has the most enemies", form({ steps: "enemies", show: "rank" })],
+    ["who killed the most people", form({ steps: "victims", show: "rank" })],
+    ["which kids have the most friends in season 2", form({ start: "child", steps: "friends", show: "rank", seasons: 2 })],
+    ["who has the fewest friends", form({ steps: "friends", show: "rank", limit: "all" })],
+    ["who has more enemies, Ada or Fay", form({ start: "Ada Vale, Fay Brook", steps: "enemies", show: "rank" })],
+    ["who has the most relationships in the first two seasons", form({ show: "rank", seasons: "1-2" })],
+    // what two people share
+    ["who do Ada and Fay both know", form({ start: "Ada Vale, Fay Brook", show: "common" })],
+    ["what do Ada and Fay have in common", form({ start: "Ada Vale, Fay Brook", show: "common" })],
+    ["who did Ada and Fay both date", form({ start: "Ada Vale, Fay Brook", steps: "date", show: "common" })],
+    // who has none
+    ["which kids never had an affair", form({ start: "child", steps: "affair", show: "none" })],
+    ["who has no enemies in season 1", form({ steps: "enemies", show: "none", seasons: 1 })],
+    // a group to start from
+    ["the kids' parents", form({ start: "child", steps: "parents" })],
+    ["the parents of the villains", form({ start: "antagonist", steps: "parents" })],
+  ])("%s", (q, calls) => {
+    expect(routeByRules(kg, q)).toEqual(calls);
+  });
+
+  test.each([
+    // One lookup answers these, so they stay with the tool that did before.
+    ["Ada's husband", "relationships_of"],
+    ["Ada's ex husband", "relationships_of"],
+    ["who killed Ben Vale", "relationships_of"],
+    ["Ada and Fay", "connection_between"],
+    ["how is cal related to gus", "connection_between"],
+    ["villains", "list_characters"],
+    ["all the affairs", "list_relationships"],
+    ["the garden party", "search_story"],
+  ])("%s stays with %s", (q, tool) => {
+    expect(routeByRules(kg, q)[0]!.name).toBe(tool);
+  });
+
+  test("a season range goes to the tool that was already right", () => {
+    expect(routeByRules(kg, "Addie's friends s1-2")).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale", kind: "friends", season: "1-2" } }]);
+    expect(routeByRules(kg, "villains from season 2 on")).toEqual([{ name: "list_characters", arguments: { group: "villains", season: "2-8" } }]);
+    expect(routeByRules(kg, "affairs before season 3")).toEqual([{ name: "list_relationships", arguments: { kind: "affairs", season: "1-2" } }]);
+  });
+});
