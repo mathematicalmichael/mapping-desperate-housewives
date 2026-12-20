@@ -23,8 +23,19 @@ vendor:
 eval: install vendor
 	bun eval/run.ts
 
+# Check follow_relationships against the second implementation of the query form,
+# ../data/queryref.py (Python, written from the specification alone), on random forms.
+# Fails if any form gets a different answer.   make forms-check [N=3000] [SEED=1]
+N ?= 3000
+SEED ?= 1
+forms-check: install
+	mkdir -p eval/.cache
+	cd ../data && python3 queryref.py --random $(N) --seed $(SEED) > ../mcp/eval/.cache/forms.jsonl
+	bun src/cli.ts --forms eval/.cache/forms.jsonl > eval/.cache/answers.jsonl
+	cd ../data && python3 queryref.py --compare ../mcp/eval/.cache/forms.jsonl ../mcp/eval/.cache/answers.jsonl
+
 # Start the MCP server on stdio (what an MCP client runs).
 server: install
 	bun src/server.ts
 
-.PHONY: install test typecheck build vendor eval server
+.PHONY: install test typecheck build vendor eval forms-check server

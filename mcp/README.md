@@ -174,8 +174,11 @@ bun src/cli.ts --forms forms.jsonl     # one {start, steps, seasons, show} per l
 ```
 
 `--forms` is how this implementation is checked against an independent one
-(`../data/queryref.py`, written from the same description and not from this code): 9,000
-generated forms agree, order within a tied rank aside.
+(`../data/queryref.py`, written from the same description and not from this code).
+`make forms-check` generates random forms, answers them with both and exits non-zero on any
+difference, order within a tied rank aside; `N` and `SEED` choose how many and which
+(`make forms-check N=6000 SEED=77`). Run it after any change to `src/core/follow.ts` or to
+the graph.
 
 The rules read a question into the form by a closed set of signs (`formCall` in
 `src/core/router.ts`):
