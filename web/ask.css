@@ -1,0 +1,423 @@
+/* Ask panel and result highlighting for the graph page. Loaded by web/ask.js.
+   Colours follow index.html: plum surfaces, #8b5a8e borders, #f5d6e8 / #ffd4e5 text. */
+
+#kg-ask {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  width: min(440px, calc(100% - 2rem));
+  max-height: calc(100% - 4.5rem);
+  display: flex;
+  flex-direction: column;
+  font-size: 0.82rem;
+  color: #f5e6d3;
+  background: linear-gradient(135deg, rgba(42, 27, 42, 0.96) 0%, rgba(31, 18, 38, 0.96) 100%);
+  border: 1px solid #8b5a8e;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+  z-index: 5;
+}
+
+#kg-ask button {
+  font-size: 0.8rem;
+}
+
+.kg-bar {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.6rem;
+}
+
+.kg-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.45rem 0.7rem;
+  font: inherit;
+  font-size: 0.9rem;
+  color: #f5e6d3;
+  background: #1a1020;
+  border: 1px solid #6b4569;
+  border-radius: 10px;
+}
+
+.kg-input:focus-visible,
+.kg-call input:focus-visible,
+.kg-call select:focus-visible,
+.kg-row:focus-visible {
+  outline: 2px solid #ffd4e5;
+  outline-offset: 1px;
+}
+
+.kg-input::placeholder {
+  color: #8b7a89;
+}
+
+#kg-ask .kg-collapse {
+  padding: 0.35rem 0.6rem;
+}
+
+.kg-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0 0.6rem 0.6rem;
+  gap: 0.5rem;
+}
+
+.kg-collapsed .kg-body {
+  display: none;
+}
+
+.kg-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+#kg-ask .kg-examples button,
+#kg-ask .kg-chip {
+  padding: 0.15rem 0.55rem;
+  font-size: 0.72rem;
+  border-radius: 10px;
+  border-color: #6b4569;
+  background: #2d1b2e;
+  color: #c9a8c0;
+  box-shadow: none;
+}
+
+#kg-ask .kg-examples button:hover,
+#kg-ask .kg-chip:hover {
+  color: #ffd4e5;
+  border-color: #a876ac;
+  transform: none;
+}
+
+.kg-needle {
+  padding: 0.45rem 0.55rem;
+  border: 1px dashed #5a3858;
+  border-radius: 10px;
+}
+
+.kg-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  color: #f5d6e8;
+}
+
+.kg-needle-status {
+  margin-top: 0.25rem;
+  font-size: 0.72rem;
+  color: #a08a9c;
+}
+
+.kg-needle-status.kg-loading {
+  color: #e8c98a;
+}
+
+.kg-needle-status.kg-ready {
+  color: #9fd6a8;
+}
+
+.kg-needle-status.kg-failed {
+  color: #ff8fa3;
+}
+
+.kg-answers {
+  overflow-y: auto;
+  min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: #5a3c59 transparent;
+}
+
+.kg-answers-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.kg-source {
+  font-size: 0.72rem;
+  color: #a08a9c;
+}
+
+.kg-reasoning {
+  font-style: italic;
+}
+
+#kg-ask .kg-clear {
+  flex-shrink: 0;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.72rem;
+}
+
+/* "Show all 32", under a search summary that shows only the best matches. */
+#kg-ask .kg-more {
+  margin: 0.1rem 0 0.4rem;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.75rem;
+}
+
+.kg-answer {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #5a3858;
+}
+
+.kg-understood {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.kg-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #a08a9c;
+}
+
+.kg-call {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.kg-call label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.72rem;
+  color: #c9a8c0;
+}
+
+.kg-call input,
+.kg-call select {
+  font: inherit;
+  font-size: 0.78rem;
+  color: #f5e6d3;
+  background: #1a1020;
+  border: 1px solid #6b4569;
+  border-radius: 8px;
+  padding: 0.15rem 0.4rem;
+}
+
+.kg-call input[type="number"] {
+  width: 3.2rem;
+}
+
+#kg-ask .kg-go {
+  padding: 0.1rem 0.5rem;
+}
+
+.kg-summary {
+  margin: 0.5rem 0 0.35rem;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 0.95rem;
+  color: #ffd4e5;
+}
+
+.kg-summary.kg-miss,
+.kg-empty {
+  color: #e8c98a;
+}
+
+.kg-empty {
+  padding: 0.3rem 0;
+}
+
+.kg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-bottom: 0.4rem;
+}
+
+.kg-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.kg-row {
+  padding: 0.4rem 0.55rem;
+  border: 1px solid #4a2c49;
+  border-radius: 10px;
+  background: rgba(26, 16, 32, 0.6);
+  cursor: pointer;
+}
+
+.kg-row:hover {
+  border-color: #a876ac;
+  background: rgba(74, 44, 73, 0.5);
+}
+
+.kg-row-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.kg-names {
+  font-weight: 600;
+  color: #f5d6e8;
+}
+
+.kg-badge {
+  padding: 0 0.4rem;
+  font-size: 0.68rem;
+  border-radius: 8px;
+  border: 1px solid currentColor;
+}
+
+/* Edge colours from index.html, so a row reads like its line on the graph. */
+.kg-type-neighbor { color: #d4d4d4; }
+.kg-type-family { color: #6b9bd4; }
+.kg-type-romantic { color: #e8b4d9; }
+.kg-type-antagonistic { color: #ff3366; }
+.kg-type-employment { color: #c9a8c0; }
+
+/* A tie worked out from other relationships: dashed, since no line on the graph is its own. */
+.kg-inferred {
+  border-style: dashed;
+}
+
+.kg-badge-inferred {
+  color: #e8c98a;
+  border-style: dashed;
+}
+
+.kg-subhead {
+  margin: 0.5rem 0 0.3rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #a08a9c;
+}
+
+.kg-seasons {
+  margin-left: auto;
+  font-size: 0.7rem;
+  color: #a08a9c;
+}
+
+.kg-desc {
+  margin-top: 0.15rem;
+  color: #e8d4d8;
+}
+
+.kg-evidence {
+  margin-top: 0.25rem;
+  font-size: 0.72rem;
+  color: #a08a9c;
+}
+
+.kg-quote {
+  margin-top: 0.15rem;
+  padding-left: 0.45rem;
+  border-left: 2px solid #6b9bd4;
+}
+
+.kg-quote q {
+  color: #e8d4d8;
+  margin-left: 0.3rem;
+}
+
+.kg-cite {
+  color: #9fb8dc;
+}
+
+.kg-unverified summary {
+  cursor: pointer;
+  color: #e8c98a;
+}
+
+/* A caveat about the result below it: a filter that was not understood, another
+   character the name could mean. Sits above the summary so it is read first. */
+.kg-note {
+  margin-top: 0.45rem;
+  padding: 0.3rem 0.5rem;
+  border-left: 2px solid #e8c98a;
+  border-radius: 0 6px 6px 0;
+  background: rgba(232, 201, 138, 0.08);
+  font-size: 0.74rem;
+  color: #e8c98a;
+}
+
+/* ---- highlighting on the graph ---- */
+
+#network g.node,
+#network .link-group {
+  transition: opacity 0.25s;
+}
+
+#network.kg-on g.node:not(.kg-hit) {
+  opacity: 0.1;
+}
+
+#network.kg-on .link-group:not(.kg-hit) {
+  opacity: 0.05;
+}
+
+/* While a result is shown, only the result answers the pointer. A faded edge still has a
+   wide invisible hit area, and it sat on top of the highlighted one next to it. */
+#network.kg-on g.node:not(.kg-hit),
+#network.kg-on .link-group:not(.kg-hit) {
+  pointer-events: none;
+}
+
+/* ... and the highlighted edges are easier to land on. */
+#network.kg-on .link-group.kg-hit path:not(.visible-link) {
+  stroke-width: 18px;
+}
+
+#network.kg-on g.node.kg-hit circle {
+  stroke: #ffd4e5;
+  stroke-width: 3px;
+}
+
+#network.kg-on g.node.kg-hit text {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+#network.kg-on .link-group.kg-hit .visible-link {
+  stroke-opacity: 1;
+  stroke-width: 3px;
+}
+
+/* Hovering a result row: the other hits step back. */
+#network.kg-focusing .kg-hit:not(.kg-focus) {
+  opacity: 0.25;
+}
+
+#network.kg-focusing .link-group.kg-focus .visible-link {
+  stroke-width: 5px;
+}
+
+#network.kg-focusing g.node.kg-focus circle {
+  stroke: #fff;
+  stroke-width: 4px;
+}
+
+@media (max-width: 900px) {
+  #kg-ask {
+    max-height: 60%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #network g.node,
+  #network .link-group {
+    transition: none;
+  }
+}

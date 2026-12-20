@@ -175,3 +175,5 @@ The page (`index.html`, `web/`) knows nothing about the show beyond the number o
 The code and the graph (characters, relationships, descriptions) are under the [MIT License](LICENSE.md).
 
 The text taken from Wikipedia and the Desperate Housewives Wiki is not: the corpus under `data/corpus/` and the quotes in the evidence stay under those wikis' Creative Commons Attribution-ShareAlike licences. [`data/LICENSE.md`](data/LICENSE.md) says which text is under which licence and how it is attributed.
+
+The files under [`web/vendor/cactus/`](web/vendor/cactus/) are third-party and unmodified: the Needle 3 model and the Cactus WebAssembly engine, from Cactus Compute, under the Apache License 2.0. The licence text is in [`web/vendor/cactus/LICENSE`](web/vendor/cactus/LICENSE) and their origin in the README beside it.

@@ -1,0 +1,278 @@
+# Asking the graph questions
+
+Retrieval over `data/graph.json`, so that an agent or a visitor to the site gets answers from the
+graph and its evidence instead of from a model's memory of the show.
+
+There are three ways in, and they share one piece of code:
+
+```
+                      src/core   (TypeScript, no Node or browser APIs)
+                      load · names · vocab · search · kin · query · tools · router · render
+                         │
+        ┌────────────────┼──────────────────────┐
+  src/server.ts     src/web/ask.ts          src/cli.ts
+  MCP server        Ask panel on the         the same lookups
+  (stdio)           graph page               from a shell
+  for agents        for visitors
+```
+
+The Ask panel does not talk to the MCP server. GitHub Pages serves static files only, so the
+page runs the core itself, bundled into `web/ask.js`. The MCP server is the same core behind the
+protocol agents speak. A fix to name matching or to a tool lands in both.
+
+Needs [Bun](https://bun.sh). From this folder:
+
+```sh
+bun install
+bun test                                  # unit tests
+bun src/cli.ts "who did Gaby have an affair with in season 1?"
+bun src/cli.ts --tool connection_between first=Bree second=Orson
+```
+
+## The tools
+
+| Tool | Arguments | Answers |
+| --- | --- | --- |
+| `relationships_of` | `character`, `kind`?, `season`? | Who one character is connected to: "Lynette's family", "who killed Martha Huber" |
+| `connection_between` | `first`, `second` | How two characters are connected, directly or through others |
+| `list_characters` | `group`?, `season`? | "the kids in season 2", "villains", "everyone in season 4" |
+| `list_relationships` | `kind`?, `season`? | Every relationship of a kind, with no character named: "all the affairs", "who got married in season 3" |
+| `search_story` | `text`, `season`?, `limit`? | Events and topics: "poisoned", "plane crash", "blackmail" |
+
+Every argument is free text. Names can be nicknames, partial or misspelt (`Gaby`,
+`Mrs. McCluskey`, `orsen`); `kind` and `group` take ordinary words (`affair`, `married`, `dad`,
+`worked for`, `villains`) that `src/core/vocab.ts` maps onto the graph's vocabulary. Each result
+states how it understood the arguments, lists the matching relationships with their evidence
+(episode id, source, section, quote), and says so when an argument was not understood or when a
+relationship has no checked evidence behind it.
+
+### One record, read from either end
+
+The graph stores each fact once. `parent`, `employer` and `killer` run from source to target,
+and the inverse is never stored: "child of", "works for" and "killed by" are the same record
+read from the other end. The tools do that reading:
+
+| Asked | `kind` | Returns |
+| --- | --- | --- |
+| who killed Martha Huber | `killed by` | records where she is the target |
+| who did Paul kill | `victims` | records where he is the source |
+| who does Lynette work for | `boss` | her employers, not the people she employs |
+| Susan's kids / Susan's mom | `kids` / `mom` | her children / her parents |
+
+A directed record prints as `Paul Young (killer) → Martha Huber`; every other kind is mutual
+and prints with `↔`.
+
+### Ties that are inferred, not stored
+
+Siblings, grandparents and in-laws mostly have no record of their own: they follow from the
+parent and spouse records. Asked for them (`siblings`, `grandparents`, `grandchildren`,
+`in-laws`), `relationships_of` works them out (`src/core/kin.ts`), and `connection_between`
+reports one when nothing is recorded between the two people. An inferred tie
+
+- is labelled as inferred, apart from the recorded relationships;
+- names the records it follows from and returns them, with their evidence;
+- gives way to a recorded tie for the same pair;
+- says `step-` where a parent record's description says step, `half-sibling` where the records
+  show only one parent is shared, and names adoptive parents;
+- for in-laws, carries the seasons of the marriage it rests on (an ex-spouse gives none).
+
+So nobody has to add an edge to the graph only so that a question can be answered.
+
+### Every relationship of a kind
+
+`search_story` ranks and returns its best matches, which is the wrong answer to "find all
+the affairs". `list_relationships` filters instead of ranking, so its answer is the whole set,
+in two groups:
+
+1. **Recorded as that kind.** Every relationship whose `kind` is the one asked for: 18 affairs
+   across the show, 2 of them in season 1.
+2. **Recorded as another kind, but described in those terms.** A marriage "marked by
+   infidelity", or a feud that began when "Karl's affair with Brandi ended their marriage",
+   is about an affair without being one. For the kinds that are events as much as ties
+   (marriage, divorce, affair, dating, killing), relationships of any other kind whose
+   description uses the words are listed after the first group, under that heading: 30 more
+   for affairs, 11 of them in season 1.
+
+Both groups are complete; neither is cut to a number. They are ordered by first season, then by
+how connected the two people are. A season alone ("relationships in season 2") lists
+everything active in that season.
+
+### A search says how many it found
+
+`search_story` returns its best matches, at most eight, and counts everything that matched:
+"Showing the best 8 of 32 relationships that mention "blackmail". Give a limit of 32 to see
+them all." A relationship matches when its description, names or quoted evidence contain more
+than half of the words searched for. With `limit` the caller gets that many from the top of
+the ranking, so the ones added come after the ones shown without it; `limit` also takes the
+word `all`. The Ask panel puts a "Show all 32" button under the summary. The matches past
+the best are weaker: for "blackmail", 14 of the 32 have the word in their description and
+the other 18 only in a quoted passage.
+
+`limit` is not offered to Needle, which fills in the arguments it is shown and has no words
+in a question to copy into this one.
+
+### Size
+
+The text returned to an agent is bounded: three quotes per relationship when up to three match,
+two when up to six do, one when up to twelve do, and past that one quote for the first eight, a bare line for the next
+twenty-two and a count of the rest. Bree's 73 relationships come to about 8,000 characters;
+adding a kind or a season brings back fewer, each with its evidence. `list_relationships`
+and `search_story` do not count the rest: past the thirtieth they give each relationship one
+short line (people, kind, seasons, id), up to 150 of them, so the list stays whole. All the
+affairs come to about 10,000 characters, all the killings to about 12,600, and all 94
+relationships that mention "pregnant" to about 12,700.
+
+## The MCP server
+
+```sh
+bun src/server.ts [--graph path/to/graph.json]
+```
+
+It speaks MCP over stdio and re-reads the graph file when it changes. To register it with a
+client, point the client at that command. Claude Code:
+
+```sh
+claude mcp add dh-graph -- bun /absolute/path/to/mcp/src/server.ts
+```
+
+Clients configured by JSON (Claude Desktop, Cursor and others):
+
+```json
+{ "mcpServers": { "dh-graph": { "command": "bun", "args": ["/absolute/path/to/mcp/src/server.ts"] } } }
+```
+
+Results are compact text, sized for a model with a small context window.
+
+## The Ask panel
+
+`index.html` loads `web/ask.js`, which adds the panel. A typed question becomes one tool call; the
+call is shown as a form the visitor can correct; the result is listed and lit up on the graph.
+Each row quotes one passage; clicking it opens the page's evidence panel (`web/evidence.js`)
+with everything behind that relationship. Without any model the question is read by lookup rules (`routeByRules` in
+`src/core/router.ts`): find the character names, the season and the kind of relationship, and
+choose the tool from what was found.
+
+The "Use the Needle model" checkbox loads [Needle 3](https://cactuscompute.com/needle), a 35 MB
+tool-calling model, into a Web Worker (`web/needle-worker.js`, engine and weights in
+`web/vendor/cactus`). It is opt-in: nothing is downloaded until the box is ticked, then the
+files are kept in the browser's Cache Storage. Warm-up takes about 8 seconds and each question
+1 to 2 seconds, all on the visitor's device.
+
+`web/ask.js` and `web/needle-worker.js` are build output and are committed, because the site has
+no build step. After changing anything under `src/`, run `make build` and commit the result; a
+unit test fails if they are stale.
+
+## Designing for Needle
+
+Needle is a router, not a chat model: one request and a list of tool schemas in, tool calls out.
+What we learned by measuring it (see the eval below), and what the code does about it:
+
+- **It copies argument values out of the request.** It does not translate "cheated on" into an
+  enum value; given a closed list it picked `friend` for "affair". So every argument is free
+  text and the mapping to the graph's vocabulary is code.
+- **Fewer tools is better.** With four tools it chose `list_characters` whenever it was unsure:
+  for 12 of the 22 `hard-dev` questions. That tool is no longer offered to it (`needle: false`
+  in `src/core/tools.ts`); the rules recognise "the kids in season 2" exactly. The same goes
+  for `list_relationships`: the rules send a question there when it names a kind and no
+  character.
+- **Its confidence score does not separate right from wrong.** The engine withholds calls scored
+  under 0.1, and correct readings were often among them. The withheld calls are read too, and
+  each is checked against the question and the graph instead of against the score.
+- **It is loose about where a name ends** ("bree's husband orson", "plumber mike") and it
+  sometimes invents one ("who got shot" gave `Gaby`). A name argument must consist of words from
+  the question, and the character is looked for inside it.
+- **Rewording the tool descriptions moved single answers, not the totals.** Five sets of
+  descriptions for the three tools, and a system prompt, gave the hybrid 19 to 21 of 22 on
+  `hard-dev`, each failing a different question.
+
+Alone, Needle reads far fewer questions correctly than the rules do. So the rules come first
+(`routeWithModel` in `src/core/router.ts`) and Needle's reading is used for the two things lookup
+cannot decide:
+
+1. **Which of two named people the question is about.** "Who did Gaby cheat on Carlos with" names
+   two people; the rules can only pair them. If Needle picks one and also picks out the kind of
+   relationship, the question becomes that person's relationships of that kind.
+2. **Which misspelt word is a name.** Spelling tolerance across a whole sentence is unsafe
+   ("arson" is one letter from Orson). Inside a span Needle has marked as a name it is safe, so
+   "who is lynnette married to" resolves.
+
+Anything else Needle says is set aside, and the panel says why.
+
+## The eval
+
+`eval/cases.json` holds questions with the lookup each should become. `eval/run.ts` scores three
+readers against them: the rules, Needle alone, and the hybrid the Ask panel uses.
+
+```sh
+make vendor                                   # once: fetch and verify the model
+bun eval/run.ts                               # everything
+bun eval/run.ts --split hard-dev --mode hybrid --verbose
+bun eval/run.ts --tools my-tools.json         # try other tool definitions on Needle
+```
+
+Results on 2026-12-20, against the reviewed graph (228 characters, 558 relationships):
+
+| Split | Questions | Rules | Needle alone | Hybrid |
+| --- | --- | --- | --- | --- |
+| `dev` (tuned on) | 33 | 33 | 20 | 33 |
+| `hard-dev` (tuned on) | 22 | 18 | 5 | 20 |
+| `test` (held out) | 32 | 31 | 15 | 31 |
+| `hard-test` (held out) | 24 | 19 | 7 | 23 |
+| `answers` | 22 | 22 | 2 | 22 |
+
+The hard splits are chatty, misspelt, or name two people while asking about one. `test` was
+scored once before its failures were read and has informed fixes since. `hard-test` was first
+scored once, after all tuning, on the graph before its review (19, 7 and 23, as here); it has
+been scored again on this graph after the routing learned direction, without tuning on its
+failures. The sets are small: read a difference of one or two questions as noise, and the
+four-question gain on `hard-test` as real but not precise.
+
+The `answers` split checks who comes back as well as how the question was read: "Susan's mom"
+must include Sophie and not Julie, "who does Lynette work for" her bosses and not her nanny,
+"Porter's siblings" the four that are only inferred, "find all the affairs" people from
+every season. It was written alongside the code it
+tests, so it is a regression suite, not a measure. Needle alone scores low on it because it
+copies "mom" or "work" as the kind and nothing tells it which end of the record is meant.
+
+What still fails for the rules and the hybrid alike: "has brie ever fought with her son andrew"
+(the misspelt name is not recognised, so only Andrew is read), "marry alice young" (read as a
+question about marriage), and "that Applewhite woman" (a surname shared by three characters
+goes to the best connected, which is now Caleb).
+
+Needle's responses are cached in `eval/.cache` per set of tool definitions, so changing the
+routing code and re-scoring takes a second.
+
+## Limits
+
+- **Whether a parent is a birth parent, a step-parent or an adoptive one is in the description,
+  not in a field.** The lookup reads it from there ("Stepfather and stepson", "raised Zach as
+  their own") to order and label parents and to call a tie `step-`. A description that does not
+  say leaves it unsaid.
+- **An inferred tie is as complete as the parent and spouse records.** Two people with one
+  parent in common are called half-siblings only where the records rule out a second: a parent
+  of one is the other's step-parent, or each has a further parent the other lacks. With one
+  shared parent and nothing more on record they are called siblings, since the other parent may
+  simply be missing. Aunts, uncles and cousins are found only where recorded.
+- **Which end of a directed record is wanted is read from the sentence** by word order and a
+  few passive markers ("was killed by"). It is not a parser: a possessive ("who killed Bree's
+  husband") is left undirected.
+- **Older data still loads.** A graph without `kind`, direction, `aliases` or quoted `evidence`
+  (the file before its review) is read as before: kinds are matched against descriptions, parent
+  and child are told apart where the data allows, nothing is inferred, and relationships show
+  as unverified.
+- **One question, one lookup.** "The enemies of Bree's husband" works when the husband is named;
+  a question that needs two lookups in a row does not.
+- **English only**, in the rules and in Needle.
+
+## Layout
+
+```
+src/core/      the retrieval: no Node, Bun or DOM APIs
+src/node/      reading graph.json from disk
+src/server.ts  MCP server      src/cli.ts  shell front end
+src/needle/    wrapper over the Cactus WebAssembly engine
+src/web/       Ask panel and its worker (bundled into ../web/)
+scripts/       build.ts (bundles), vendor.sh (model download and checksums)
+test/          unit tests on an invented graph, plus a few stable facts of the real one
+eval/          cases.json and run.ts
+```

@@ -1,0 +1,144 @@
+// Shapes shared by the loader, the queries, the MCP server and the browser demo.
+// Nothing in src/core may import a Node, Bun or DOM API: the same code runs in all three.
+
+export const REL_TYPES = ["family", "romantic", "neighbor", "antagonistic", "employment"] as const;
+export type RelType = (typeof REL_TYPES)[number];
+
+export type Status = "verified" | "partial" | "unverified";
+
+/** Kinds recorded once, from source to target: the source is the parent, the employer or
+ *  the killer of the target. The inverse (child of, works for, killed by) is never stored;
+ *  it is the same record read from the other end. Every other kind is symmetric. */
+export const DIRECTED_KINDS: readonly string[] = ["parent", "employer", "killer"];
+export const isDirected = (kind: string | undefined): boolean => !!kind && DIRECTED_KINDS.includes(kind);
+
+/** One citation. `auto` marks a legacy `cite` entry produced by name matching: an episode
+ *  in which both names occur, never checked against the text. */
+export interface Evidence {
+  /** "S01E02", or "S01" for a legacy season-level cite. */
+  episode: string;
+  source?: string;
+  section?: string;
+  quote?: string;
+  claim?: string;
+  auto?: boolean;
+}
+
+export interface Character {
+  id: string;
+  name: string;
+  seasons: number[];
+  group: string;
+  aliases: string[];
+  evidence: Evidence[];
+  status?: Status;
+}
+
+export interface Relationship {
+  id: string;
+  source: string;
+  target: string;
+  type: string;
+  /** Finer than `type` (spouse, parent, affair, killer, ...). Absent in older data. */
+  kind?: string;
+  seasons: number[];
+  description: string;
+  evidence: Evidence[];
+  status: Status;
+}
+
+export interface Episode {
+  id: string;
+  season: number;
+  episode: number;
+  title: string;
+  airDate?: string;
+}
+
+export interface KnowledgeGraph {
+  characters: Character[];
+  relationships: Relationship[];
+  byId: Map<string, Character>;
+  relById: Map<string, Relationship>;
+  /** Relationships touching a character, in file order. */
+  edgesOf: Map<string, Relationship[]>;
+  episodes: Map<string, Episode>;
+  /** Records the loader skipped or repaired, for the caller to report. */
+  problems: string[];
+}
+
+// ---- query results ----
+
+export interface CharacterHit {
+  id: string;
+  name: string;
+  group: string;
+  seasons: number[];
+  aliases?: string[];
+}
+
+export interface RelationshipHit {
+  id: string;
+  source: CharacterHit;
+  target: CharacterHit;
+  type: string;
+  kind?: string;
+  seasons: number[];
+  description: string;
+  status: Status;
+  /** Capped; `evidenceTotal` is the full count. */
+  evidence: Evidence[];
+  evidenceTotal: number;
+  /** Search relevance, when the result came from search_story. */
+  score?: number;
+}
+
+/** A family tie that is not recorded as a relationship of its own but follows from ones
+ *  that are: two people with a parent in common are siblings. */
+export interface InferredHit {
+  /** What `other` is to `self`: "sibling", "step-sibling", "grandparent", "parent-in-law", ... */
+  label: string;
+  self: CharacterHit;
+  other: CharacterHit;
+  /** One sentence naming the recorded relationships it follows from. */
+  basis: string;
+  /** Their ids; each is in the result's `support` or `relationships`. */
+  via: string[];
+  /** For an in-law: the seasons of the marriage it rests on. */
+  seasons?: number[];
+}
+
+/** What a tool returns. `highlight` is what the web app lights up; the text rendering
+ *  for agents is derived from the rest (see render.ts). */
+export interface Result {
+  tool: string;
+  ok: boolean;
+  /** One sentence stating what was found. */
+  summary: string;
+  /** How each argument was understood, for display and correction. */
+  understood: Record<string, string | number>;
+  characters: CharacterHit[];
+  relationships: RelationshipHit[];
+  /** Ties worked out from recorded relationships rather than recorded themselves. */
+  inferred?: InferredHit[];
+  /** The recorded relationships the inferred ties rest on, with their evidence. */
+  support?: RelationshipHit[];
+  /** list_relationships: relationships recorded as some other kind whose description
+   *  nonetheless puts them in the terms asked for (a marriage that ended in a killing). */
+  related?: RelationshipHit[];
+  /** search_story: how many relationships matched. `relationships` holds the best of
+   *  them, or as many as the caller's limit asked for. */
+  total?: number;
+  /** For connection_between with no direct tie: each path is a chain of relationship ids. */
+  paths?: string[][];
+  notes: string[];
+  /** Arguments that were given but could not be understood (and were therefore ignored).
+   *  A caller that guessed the arguments, such as a small model, should distrust the call. */
+  misread: string[];
+  highlight: { nodes: string[]; edges: string[] };
+}
+
+export interface ToolCall {
+  name: string;
+  arguments: Record<string, unknown>;
+}
