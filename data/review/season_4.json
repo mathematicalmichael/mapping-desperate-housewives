@@ -160,7 +160,7 @@
           "source": "wikipedia",
           "section": "Summary",
           "quote": "Bree, Susan, Lynette, and Gabrielle sever ties with Edie, who then decides to leave Wisteria Lane to spend time with Travers.",
-          "claim": "Edie leaves Wisteria Lane in S04E15; she is absent from the last two episodes"
+          "claim": "Edie leaves Wisteria Lane at the end of S04E15"
         }
       ],
       "note": "Group: the README defines housewife as the leads and the women the show treats as one of them. Every season 4 cast list bills Nicollette Sheridan in the starring cast with the four leads and Katherine (whom the graph already calls a housewife), so 'neighbor' undersells her. A judgment call for the orchestrator."
@@ -1354,6 +1354,60 @@
         }
       ],
       "note": "New. Carlos's accountant, in the cast of S04E02, S04E03 and S04E09; S04E10 reports that he died in the storm."
+    },
+    {
+      "id": "barrett",
+      "verdict": "confirmed",
+      "proposed": {
+        "name": "Barrett",
+        "group": "outsider"
+      },
+      "evidence": [
+        {
+          "episode": "S04E08",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Susan tries to set up Julie with Barrett, unaware that he is Mike's drug dealer.",
+          "claim": "Barrett, Mike's drug dealer, appears in S04E08; Susan takes him for a pre-med student and pushes him at Julie"
+        },
+        {
+          "episode": "S04E08",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Susan's happy to see Barrett and Julie getting along.",
+          "claim": "Barrett is on screen at Susan's house with Julie"
+        }
+      ],
+      "note": "New (audit). One episode, but the Susan/Mike storyline of S04E08 turns on him (cast: Armie Hammer - Barrett). No surname is given."
+    },
+    {
+      "id": "peteromslo",
+      "verdict": "confirmed",
+      "proposed": {
+        "name": "Detective Pete Romslo",
+        "group": "outsider",
+        "aliases": [
+          "Detective Romslo",
+          "Pete Romslo"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "he introduces himself as Detective Romslo and he asks her if he may help her.",
+          "claim": "Detective Romslo appears, taking Katherine's report that Wayne has kidnapped Adam"
+        },
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "He tells her that this was obviously self-defense and tells the policeman to get the cuffs off and get her to the hospital.",
+          "claim": "Romslo is the detective who lets Katherine go after she shoots Wayne"
+        }
+      ],
+      "note": "New (audit). The Fairview detective, a friend of Wayne's, in three scenes of the finale (cast: Andy Umberger - Detective Pete Romslo)."
     }
   ],
   "relationships": [
@@ -2372,8 +2426,7 @@
       },
       "verdict": "confirmed",
       "proposed": {
-        "kind": "neighbor",
-        "description": "Neighbours who are by turns confidantes and rivals, above all over Carlos."
+        "kind": "neighbor"
       },
       "evidence": [
         {
@@ -2391,7 +2444,7 @@
           "claim": "After the tornado Edie is on neighbourly terms with the Solises"
         }
       ],
-      "note": "Description: 'Flirtatious neighbors' reads as if they flirt with each other, which nothing in season 4 shows. For most of the season they are rivals over Carlos, recorded separately as edie-gabrielle-rival."
+      "note": "For most of the season they are rivals over Carlos, recorded separately as edie-gabrielle-rival; this record is confirmed on the neighbourly terms they reach from the tornado on. The description's 'occasional confidantes and rivals' fits what season 4 shows, so no change is proposed."
     },
     {
       "id": "edie-lynette-acquaintance",
@@ -2636,7 +2689,7 @@
           "source": "fandom",
           "section": "Act I",
           "quote": "Tom says he can't because he's busy as he's taking the boxes containing Kayla's things to her as she lives four and a half hours away now.",
-          "claim": "Tom is still angry and grieving about having sent her away"
+          "claim": "After she is sent away Tom still looks after Kayla, driving her things to her new home"
         }
       ],
       "note": "No season 4 file says 'Tom's daughter' in so many words; the tie follows from 'stepdaughter' of Tom's wife and from how Tom deals with her."
@@ -3526,7 +3579,7 @@
       "verdict": "confirmed",
       "proposed": {
         "kind": "enemy",
-        "description": "Victor's father pays Gabrielle to stay in the marriage and, once Victor is dead, leaves her with nothing and orders her out of the funeral."
+        "description": "Victor's father offers Gabrielle money to stay in the marriage and, once Victor is dead, leaves her with nothing and orders her out of the funeral."
       },
       "evidence": [
         {
@@ -3821,7 +3874,7 @@
         "target": "mike",
         "type": "family",
         "kind": "spouse",
-        "description": "Husband and wife; they have a son together, and Mike's addiction to painkillers puts the marriage to the test."
+        "description": "Husband and wife; parents of a son."
       },
       "evidence": [
         {
@@ -3846,7 +3899,7 @@
           "claim": "Their son is born in S04E15 and named Maynard"
         }
       ],
-      "note": "New. The graph has only susan-mike-romantic for this pair; in season 4 they are married throughout. The epilogue of S04E17, five years later, shows Susan with another man."
+      "note": "New. The graph has only susan-mike-romantic for this pair; in season 4 they are married throughout, and the season's test of the marriage (Mike's addiction to painkillers) is in the evidence. The epilogue of S04E17, five years later, shows Susan with another man."
     },
     {
       "id": "bree-orson-spouse",
@@ -3856,7 +3909,7 @@
         "target": "orson",
         "type": "family",
         "kind": "spouse",
-        "description": "Husband and wife; Orson goes along with Bree's fake pregnancy, and she puts him out of the house when she learns he ran Mike over."
+        "description": "Husband and wife; Orson is Bree's second husband."
       },
       "evidence": [
         {
@@ -3881,7 +3934,7 @@
           "claim": "At the end of the season they are still apart: Bree will take him back only if he turns himself in"
         }
       ],
-      "note": "New. The graph has only bree-orson-romantic (type romantic) for this pair; in season 4 they are married throughout."
+      "note": "New. The graph has only bree-orson-romantic (type romantic) for this pair; in season 4 they are married throughout, though separated from S04E13 over the hit-and-run. 'Second husband': S04E04 calls Phyllis 'Bree's first mother-in-law'."
     },
     {
       "id": "gabrielle-victor-spouse",
@@ -3916,7 +3969,7 @@
           "claim": "The marriage ends when Victor is killed in the tornado"
         }
       ],
-      "note": "New. The graph has only gabrielle-victor-romantic (type romantic) for this pair; in season 4 they are married from the first scene."
+      "note": "New. The graph has only gabrielle-victor-romantic (type romantic) for this pair; in season 4 they are married from the first scene. The open conflict of S04E07-S04E09 is added as gabrielle-victor-enemy."
     },
     {
       "id": "gabrielle-carlos-affair",
@@ -4494,7 +4547,7 @@
         "target": "dylan",
         "type": "neighbor",
         "kind": "friend",
-        "description": "Friends; Julie, who was best friends with Dylan as a child, helps her look into the past she cannot remember."
+        "description": "Friends; Julie, who was best friends as a child with the Dylan this girl replaced, helps her look into a past she cannot remember."
       },
       "evidence": [
         {
@@ -4519,7 +4572,7 @@
           "claim": "They are still friends later in the season"
         }
       ],
-      "note": "New."
+      "note": "New. The childhood friendship was with Katherine's biological daughter; the dylan node is the girl adopted in her place (see the note on dylan), so the description keeps the two apart."
     },
     {
       "id": "adam-dylan-parent",
@@ -4876,7 +4929,7 @@
           "source": "fandom",
           "section": "Act I",
           "quote": "Lynette says that Bree can talk Katherine up all she wants but she is never going to be one of them.",
-          "claim": "Lynette keeps Katherine at a distance until the finale, when she too vouches for her to the police"
+          "claim": "At the start of the finale Lynette still does not count Katherine as one of the friends"
         }
       ],
       "note": "The graph places this record in season 8 only, with a description about that season ('Old friend who returns...'). In season 4 they are neighbours, not yet friends."
@@ -4889,7 +4942,7 @@
         "target": "katherine",
         "type": "neighbor",
         "kind": "neighbor",
-        "description": "Neighbours who start on bad terms; Gabrielle comes round to Katherine by the end of season 4."
+        "description": "Neighbours who start on bad terms; Gabrielle later closes ranks with the other women of the lane to protect Katherine."
       },
       "evidence": [
         {
@@ -4976,7 +5029,7 @@
         "target": "marisamayer",
         "type": "family",
         "kind": "spouse",
-        "description": "Karl's second wife, a law professor, who is expecting his child."
+        "description": "Karl's new wife, a law professor, who is expecting his child."
       },
       "evidence": [
         {
@@ -5060,7 +5113,7 @@
         "target": "alkaminsky",
         "type": "employment",
         "kind": "professional",
-        "description": "Carlos's accountant, who moves his offshore money out of Edie's reach."
+        "description": "Carlos's accountant, who handles the paperwork for his offshore account."
       },
       "evidence": [
         {
@@ -5078,7 +5131,7 @@
           "claim": "Al Kaminsky is that accountant; he delivers the papers, to the wrong woman"
         }
       ],
-      "note": "New."
+      "note": "New. S04E03 says the man Carlos hired to deal with Edie is an accountant and S04E06 that the offshore money has been moved, but no file says in so many words that Al moved it."
     },
     {
       "id": "katherine-maryalice-neighbor",
@@ -5100,6 +5153,153 @@
         }
       ],
       "note": "New. One flashback scene, twelve years before season 4; it is the only relationship of Mary Alice's that the season 4 episode files depict."
+    },
+    {
+      "id": "gabrielle-victor-enemy",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "gabrielle",
+        "target": "victor",
+        "type": "antagonistic",
+        "kind": "enemy",
+        "description": "Once Victor learns of her affair with Carlos the marriage turns violent: Gabrielle knocks him into the sea and leaves him for dead, and he survives to come after her and Carlos."
+      },
+      "evidence": [
+        {
+          "episode": "S04E07",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Gabrielle assumes he has got a gun and knocks him overboard with an oar.",
+          "claim": "Alone at sea with Victor, who knows about the affair, Gabrielle thinks he means to kill her and knocks him overboard"
+        },
+        {
+          "episode": "S04E08",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "He asks her to come close, then whispers in her ear he remembers everything, and will rest now as he's going to need all his strength.",
+          "claim": "Found alive, Victor feigns amnesia to the police and privately lets Gabrielle know he remembers what she did"
+        },
+        {
+          "episode": "S04E09",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "She then points out that because of Victor's power and police and thugs at his disposal, they don't feel safe on the lane and they're leaving.",
+          "claim": "Gabrielle prepares to flee town with Carlos for fear of Victor"
+        }
+      ],
+      "note": "New (audit). README: a marriage that turns into open conflict is two records. From S04E07 to Victor's death in S04E09 husband and wife are enemies; gabrielle-victor-spouse keeps the marriage. Not a killer record: Victor is killed by the storm."
+    },
+    {
+      "id": "mike-barrett-professional",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "mike",
+        "target": "barrett",
+        "type": "employment",
+        "kind": "professional",
+        "description": "Barrett is the dealer who supplies Mike with painkillers."
+      },
+      "evidence": [
+        {
+          "episode": "S04E08",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Susan tries to set up Julie with Barrett, unaware that he is Mike's drug dealer.",
+          "claim": "Barrett is Mike's drug dealer"
+        },
+        {
+          "episode": "S04E08",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Mike gives him his money and says he's not to be around Julie. He threatens to tell Mike's family about Mike's drug habit.",
+          "claim": "Mike pays Barrett what he owes and tries to keep him away from his family; Barrett threatens to expose his habit"
+        }
+      ],
+      "note": "New (audit). One-episode tie (S04E08). Kind: a dealer and his customer is a business dealing, and professional is the nearest kind the README offers; the orchestrator may prefer another."
+    },
+    {
+      "id": "wayne-peteromslo-friend",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "wayne",
+        "target": "peteromslo",
+        "type": "neighbor",
+        "kind": "friend",
+        "description": "Friends; Romslo brushes off Katherine's report against Wayne and warns him of it."
+      },
+      "evidence": [
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "he says that it's just that he knows Wayne, they hung out together and he's a hell of a golfer.",
+          "claim": "Romslo tells Katherine that he and Wayne are friends"
+        },
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "he wants to give him a heads up that his ex came into the station and tried to file a report that he had kidnapped her new husband.",
+          "claim": "Romslo rings Wayne to warn him of Katherine's report"
+        }
+      ],
+      "note": "New (audit). One-episode tie (S04E17); it is why the police are no help to Katherine."
+    },
+    {
+      "id": "katherine-peteromslo-professional",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "katherine",
+        "target": "peteromslo",
+        "type": "employment",
+        "kind": "professional",
+        "description": "The detective Katherine reports Wayne to; he does not take her seriously, and after she shoots Wayne he rules it self-defense."
+      },
+      "evidence": [
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "They stare at each other with tension and he breaks it by leaning forward and saying he'll look into it. He asks her to fill out some paperwork.",
+          "claim": "Katherine reports Adam's kidnapping to Romslo, who fobs her off with paperwork"
+        },
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "He tells her that this was obviously self-defense and tells the policeman to get the cuffs off and get her to the hospital.",
+          "claim": "Persuaded by the neighbours' statements, Romslo frees Katherine after the shooting"
+        }
+      ],
+      "note": "New (audit). One-episode tie (S04E17): a detective and the person he deals with."
+    },
+    {
+      "id": "lydia-lucylindquist-sibling",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "lydia",
+        "target": "lucylindquist",
+        "type": "family",
+        "kind": "sibling",
+        "description": "Sisters."
+      },
+      "evidence": [
+        {
+          "episode": "S04E07",
+          "source": "fandom",
+          "section": "Summary",
+          "quote": "Lynette's sisters Lydia and Lucy come to visit.",
+          "claim": "Lydia and Lucy are both Lynette's sisters, and so each other's"
+        },
+        {
+          "episode": "S04E07",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Lynette's sisters say that they do not owe Stella anything since she was such a terrible mother to them and Lynette cannot believe they do not care.",
+          "claim": "The two share a mother, Stella, and side together against Lynette over housing her"
+        }
+      ],
+      "note": "New (audit). Completes the family recorded for the two sisters in S04E07."
     }
   ]
 }
