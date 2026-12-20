@@ -1055,7 +1055,14 @@
 
     // Initial render
     updateGraph();
+
+    // Hook for the Ask panel (web/ask.js): lets it switch filters on and redraw.
+    window.dhGraph = {
+      state,
+      refresh() { updateURL(); renderSeasons(); renderNodeLegend(); renderEdgeLegend(); updateGraph(); }
+    };
   </script>
+  <script src="web/ask.js" defer></script>
 </body>
 </html>
 
