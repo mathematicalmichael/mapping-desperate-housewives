@@ -901,7 +901,7 @@
           "source": "fandom",
           "section": "Plot",
           "quote": "In the room they find a Chinese slave, Xiao-Mei, who is busy cooking.",
-          "claim": "Xiao-Mei first appears in S02E14, discovered as a slave kept by the Solises' acquaintance Maxine."
+          "claim": "Xiao-Mei first appears in S02E14, found by the FBI kept as a slave in the home of Maxine Bennett, the socialite whose luncheon Bree is attending."
         }
       ],
       "note": ""
@@ -1579,6 +1579,164 @@
         }
       ],
       "note": "The Solises' gardener; recurs through the season (S02E03, S02E12 and S02E23 in the plot text; credited in five episodes) and his death while standing in for Carlos on the road crew is a plot point of the finale. No surname is given."
+    },
+    {
+      "id": "lonnymoon",
+      "verdict": "confirmed",
+      "proposed": {
+        "name": "Lonny Moon",
+        "group": "employer",
+        "aliases": [
+          "Lonny"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S02E05",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "The car pulls up outside Susan's house and an elderly man, Lonny Moon (Susan's book agent), dressed in a suit gets out.",
+          "claim": "Lonny Moon appears in S02E05, his only episode, as Susan's book agent."
+        }
+      ],
+      "note": "Susan's book agent and old friend. Her whole S02E05 storyline is about him (his embezzlement, her loyalty, his pass at her) and it sets up her quarrel with Mike over forgiveness. Group `employer` as a business contact."
+    },
+    {
+      "id": "eugenebeale",
+      "verdict": "confirmed",
+      "proposed": {
+        "name": "Eugene Beale",
+        "group": "outsider"
+      },
+      "evidence": [
+        {
+          "episode": "S02E17",
+          "source": "fandom",
+          "section": "Bloopers and Continuity Errors",
+          "quote": "Right before Eugene Beale introduces Libby to the Solises, he throws a pencil into a coffee cup",
+          "claim": "Eugene Beale is on screen in S02E17 and is the one who introduces Libby to the Solises."
+        },
+        {
+          "episode": "S02E17",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "The Solises find no luck until the lawyer introduces them to Libby, a pole dancer.",
+          "claim": "The person who introduces Libby is the Solises' adoption lawyer, so Beale is that lawyer."
+        }
+      ],
+      "note": "The Solises' adoption lawyer in the Libby and Lily storyline; credited in S02E16 to S02E19. The plot text only ever says 'the lawyer'; the name is tied to the role by the two S02E17 lines taken together."
+    },
+    {
+      "id": "frankhelm",
+      "verdict": "confirmed",
+      "proposed": {
+        "name": "Frank Helm",
+        "group": "outsider",
+        "aliases": [
+          "Frank"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S02E18",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "At the strip club, they meet Libby's boyfriend Frank who believes that Libby will be raising the baby.",
+          "claim": "Frank appears in S02E18 as Libby's boyfriend, whose consent the Solises need."
+        },
+        {
+          "episode": "S02E18",
+          "source": "fandom",
+          "section": "Cast",
+          "quote": "Eddie McClintock - Frank Helm",
+          "claim": "His surname is given only by the cast lists (S02E17, S02E18, S02E20)."
+        }
+      ],
+      "note": "Libby's boyfriend. The adoption stalls on him in S02E18, and he is the one meant to raise the baby when his brother claims her in S02E20."
+    },
+    {
+      "id": "dalehelm",
+      "verdict": "confirmed",
+      "proposed": {
+        "name": "Dale Helm",
+        "group": "outsider",
+        "aliases": [
+          "Dale"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S02E20",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Gabrielle and Carlos are approached by Dale, Lily's biological father and brother of Frank who is Libby's ex-boyfriend.",
+          "claim": "Dale appears in S02E20 as Lily's biological father."
+        },
+        {
+          "episode": "S02E20",
+          "source": "fandom",
+          "section": "Cast",
+          "quote": "Sam Horrigan as Dale Helm",
+          "claim": "His surname is given only by the cast list."
+        }
+      ],
+      "note": "Lily's biological father, a schoolboy; the S02E20 adoption storyline is about getting his signature. One episode only."
+    },
+    {
+      "id": "oliverweston",
+      "verdict": "confirmed",
+      "proposed": {
+        "name": "Oliver Weston",
+        "group": "outsider",
+        "aliases": [
+          "Weston"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S02E21",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Edie hires a private investigator, Oliver Weston, to determine if Karl was cheating on her with another woman.",
+          "claim": "Oliver Weston appears in S02E21 as the private investigator Edie hires (he is also credited in S02E20)."
+        },
+        {
+          "episode": "S02E21",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "She tries to buy Weston off, but he names an exhorbitant price and gives her an ultimatum to come up with the money by the following Monday or he will hand over the information to Edie.",
+          "claim": "He blackmails Susan with what he has found."
+        }
+      ],
+      "note": "The investigator Edie sets on Karl; his blackmail of Susan is what makes her write the confession that Edie ends up reading."
+    },
+    {
+      "id": "timothybarr",
+      "verdict": "confirmed",
+      "proposed": {
+        "name": "Dr. Timothy Barr",
+        "group": "outsider",
+        "aliases": [
+          "Dr. Barr"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S02E23",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "Bree is having a therapy session at Fairview Meadows Psychiatric Hospital. Dr. Barr is becoming frustrated with Bree as she refuses to answer any questions.",
+          "claim": "Dr. Barr appears in the finale as Bree's psychiatrist at Fairview Meadows."
+        },
+        {
+          "episode": "S02E24",
+          "source": "fandom",
+          "section": "Cast",
+          "quote": "William Atherton as Dr. Timothy Barr",
+          "claim": "His first name is given only by the S02E24 cast list."
+        }
+      ],
+      "note": "Bree's psychiatrist in the two-part finale, who has her restrained when she tries to leave. Named with the title, like the graph's 'Dr. Albert Goldfine'."
     }
   ],
   "relationships": [
@@ -2966,9 +3124,9 @@
           2
         ]
       },
-      "verdict": "unverified",
+      "verdict": "absent",
       "evidence": [],
-      "note": "No season 2 file shows Carlos and John in conflict. John appears in S02E01 and S02E03 (both described act by act, with Carlos in prison and no scene between them) and in a flashback in S02E24. The only mention is the 'Previously on' recap of the season 1 finale in S02E01. What is missing is a description of John's flashback scene in S02E24, whose fandom file has no plot section; if Carlos is not in it, this should be `absent`."
+      "note": "No season 2 file shows Carlos and John in conflict. John appears in S02E01 and S02E03 (both described act by act, with Carlos in prison and no scene between them) and in a flashback in S02E24. The only mention of their clash is the 'Previously on' recap of the season 1 finale in S02E01, and the season's storylines turn on Carlos's quarrel with Gabrielle over the affair, not on anything between him and John. S02E24 has no plot text, but the lead page pages/fandom/John_Rowland.md describes John's flashback there as Gabrielle seducing him in the garage after a fight with Carlos: the start of the affair, before Carlos knows of it. The confrontation belongs to season 1."
     },
     {
       "id": "edie-gabrielle-friends",
@@ -3022,9 +3180,27 @@
           5
         ]
       },
-      "verdict": "unverified",
-      "evidence": [],
-      "note": "Both live on the lane and stand together in group scenes (Rex's reburial in S02E05, the neighbours gathering in S02E11), but no season 2 file describes the two of them dealing with each other, let alone 'trading barbs and gossip'. The fandom text for S02E06 to S02E22 is summary-level; a fuller synopsis or transcript showing a scene between them would settle it."
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "neighbor"
+      },
+      "evidence": [
+        {
+          "episode": "S02E05",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "The next morning, Susan, Gabrielle, Lynette and Edie are all gathered around Rex's open grave.",
+          "claim": "Edie and Lynette stand together among the neighbours Bree has called to Rex's reburial; the scene has the women react as a group, with no exchange between the two."
+        },
+        {
+          "episode": "S02E20",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Later, Edie seeks comfort from the other wives, especially from Susan, whom Karl has also betrayed.",
+          "claim": "Late in the season Edie still turns to the wives of the lane as a group; Lynette is not named."
+        }
+      ],
+      "note": "Confirmed only as what kind `neighbor` says: neighbours in the same circle who are not friends. Season 2 never shows the two dealing with each other one to one; they appear together in group scenes (Rex's reburial in S02E05, the neighbours gathering in S02E11, 'the other wives' in S02E20). Nothing in season 2 supports the description's 'trading barbs and gossip'; the fandom text for S02E06 to S02E22 is summary-level, so the description is left for the seasons that can judge it."
     },
     {
       "id": "edie-bree-acquaintance",
@@ -4465,10 +4641,10 @@
           "source": "fandom",
           "section": "Bree",
           "quote": "Bree then tells him what happened with George and that his father was murdered in order for George to marry Bree.",
-          "claim": "Learning how his father died is what turns Andrew against Bree for the rest of the season."
+          "claim": "In S02E10 Andrew is told that his father was murdered by George, who wanted to marry Bree."
         }
       ],
-      "note": "Rex is dead; placed in season 2 because the S02E23 flashback depicts father and son and Andrew's storyline starts from his father's murder."
+      "note": "Rex is dead; placed in season 2 because the S02E23 flashback depicts father and son and Andrew's storyline with Bree and George turns on his father's death."
     },
     {
       "id": "george-rex-antagonistic",
@@ -4636,6 +4812,13 @@
           "episode": "S02E06",
           "source": "fandom",
           "section": "Susan",
+          "quote": "When the officer asks Mike if he is in possession of Martha's journals or whether he heard a confession from Paul, he denies it. Susan is shocked and the entire neighborhood returns to what they had been doing previously. That evening, Susan asks Mike why he denied having Martha's journals. Mike explains that since he was in possession of a gun, violated his probation and coerced a confession while holding a man at gunpoint, he could be facing 10 to 15 years.",
+          "claim": "Paul did confess to Mike, at gunpoint; Mike denies it to the police to protect himself, so Paul stays free."
+        },
+        {
+          "episode": "S02E06",
+          "source": "fandom",
+          "section": "Susan",
           "quote": "Susan is still confused as to why Mike denies having the journals, as in the journals Martha wrote she was blackmailing Mary Alice",
           "claim": "The motive: Martha had been blackmailing Mary Alice."
         }
@@ -4794,22 +4977,22 @@
         "target": "karl",
         "type": "romantic",
         "kind": "affair",
-        "description": "Susan sleeps with her ex-husband while he is engaged to Edie, believing they have split up."
+        "description": "Susan sleeps with Karl twice while he is involved with Edie, each time believing the two have split up."
       },
       "evidence": [
         {
-          "episode": "S02E19",
-          "source": "wikipedia",
-          "section": "Summary",
-          "quote": "Susan sleeps with Karl again when he claims that he and Edie have broken up.",
-          "claim": "Susan sleeps with Karl while he is still with Edie."
+          "episode": "S02E07",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "The following morning, Julie arrives home to find her two parents in bed after a night of unexpected romance between the two.",
+          "claim": "First time, S02E07: the night after Susan sees Karl and Edie break up. Susan calls it a one-night stand and Karl goes back to Edie."
         },
         {
           "episode": "S02E19",
           "source": "wikipedia",
           "section": "Summary",
-          "quote": "After discovering that Karl lied, Susan is furious that he made her the other woman and throws him out.",
-          "claim": "She ends it at once when she finds out he lied."
+          "quote": "Susan sleeps with Karl again when he claims that he and Edie have broken up.",
+          "claim": "Second time, S02E19, when Karl is engaged to Edie and lies that it is over; Susan throws him out when she learns he lied."
         },
         {
           "episode": "S02E21",
@@ -4819,7 +5002,7 @@
           "claim": "Edie's investigator finds out, and Edie's discovery of it leads to her burning Susan's house."
         }
       ],
-      "note": "The night with Karl in S02E19 drives the Susan and Edie storyline to the end of the season; the graph has no romantic edge for it."
+      "note": "The nights with Karl in S02E07 and S02E19 drive the Susan and Edie storyline to the end of the season; the graph has no romantic edge for it. Kept apart from susan-karl-spouse: the sham remarriage (from S02E14) is a different tie."
     },
     {
       "id": "bree-george-enemy",
@@ -5544,10 +5727,10 @@
           "source": "fandom",
           "section": "Act I",
           "quote": "Gaby informs him that he only pays Ralph 6 bucks an hour as \"It's all about the perks, honey.\"",
-          "claim": "The Solises pay him six dollars an hour."
+          "claim": "He is paid six dollars an hour (by Carlos, as the quote has it)."
         }
       ],
-      "note": "Needed to connect Ralph, who is added in this review. Carlos employs him too; one record is entered, under Gabrielle, whose gardener the files call him."
+      "note": "Needed to connect Ralph, who is added in this review. The files call him Gabrielle's gardener; Carlos's side is carlos-ralph-employer."
     },
     {
       "id": "susan-orson-friend",
@@ -5576,6 +5759,356 @@
         }
       ],
       "note": "Orson enters the series as Susan's friend; the graph only has his later ties."
+    },
+    {
+      "id": "susan-lonnymoon-professional",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "susan",
+        "target": "lonnymoon",
+        "type": "employment",
+        "kind": "professional",
+        "description": "Susan's longtime book agent and friend."
+      },
+      "evidence": [
+        {
+          "episode": "S02E05",
+          "source": "fandom",
+          "section": "Summary",
+          "quote": "Susan's longtime book agent and dear friend, Lonny Moon, gets into financial trouble.",
+          "claim": "Lonny is Susan's book agent of long standing and a close friend."
+        },
+        {
+          "episode": "S02E05",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Susan learns that her agent and longtime friend, Lonny, has been embezzling her money.",
+          "claim": "He has been embezzling her money."
+        },
+        {
+          "episode": "S02E05",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "Susan apologizes and says that he has, but he hasn't lost her friendship.",
+          "claim": "Susan drops him as her agent but offers to stay friends; he then makes a pass at her and she walks out."
+        }
+      ],
+      "note": "Needed to connect Lonny Moon, who is added in this review. He is both agent and friend; entered once, as the professional tie the storyline is about."
+    },
+    {
+      "id": "gabrielle-eugenebeale-professional",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "gabrielle",
+        "target": "eugenebeale",
+        "type": "employment",
+        "kind": "professional",
+        "description": "The Solises' adoption lawyer."
+      },
+      "evidence": [
+        {
+          "episode": "S02E16",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "They are then forced to turn to an adoption lawyer who will happily find them a baby for a large sum of money.",
+          "claim": "After the agency turns them down, Gabrielle and Carlos hire an adoption lawyer."
+        },
+        {
+          "episode": "S02E17",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Gabrielle is puzzled when their adoption lawyer continues to present them with \"ugly\" mothers.",
+          "claim": "Gabrielle deals with him over the choice of birth mother; he then introduces Libby."
+        }
+      ],
+      "note": "Needed to connect Eugene Beale, who is added in this review; see that entry for how the name is tied to 'the lawyer'."
+    },
+    {
+      "id": "carlos-eugenebeale-professional",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "carlos",
+        "target": "eugenebeale",
+        "type": "employment",
+        "kind": "professional",
+        "description": "The Solises' adoption lawyer."
+      },
+      "evidence": [
+        {
+          "episode": "S02E16",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "They are then forced to turn to an adoption lawyer who will happily find them a baby for a large sum of money.",
+          "claim": "After the agency turns them down, Gabrielle and Carlos hire an adoption lawyer."
+        },
+        {
+          "episode": "S02E18",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "At the lawyer's office the Solises tell this to him who warned them not to give Libby gifts since it is not in the contract.",
+          "claim": "Both Solises are his clients; he had warned them against giving Libby gifts."
+        }
+      ],
+      "note": "Needed to connect Eugene Beale, who is added in this review; see that entry for how the name is tied to 'the lawyer'."
+    },
+    {
+      "id": "libby-frankhelm-dating",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "libby",
+        "target": "frankhelm",
+        "type": "romantic",
+        "kind": "dating",
+        "description": "Libby's boyfriend, who takes her baby for his own."
+      },
+      "evidence": [
+        {
+          "episode": "S02E18",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "At the strip club, they meet Libby's boyfriend Frank who believes that Libby will be raising the baby.",
+          "claim": "Frank is Libby's boyfriend and expects her to keep the baby."
+        },
+        {
+          "episode": "S02E18",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Libby gives birth and confesses to Frank that the father is actually his brother",
+          "claim": "At the birth she tells him the baby is his brother's; by S02E20 he is her ex-boyfriend."
+        }
+      ],
+      "note": "Needed to connect Frank Helm, who is added in this review."
+    },
+    {
+      "id": "dalehelm-lily-parent",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "dalehelm",
+        "target": "lily",
+        "type": "family",
+        "kind": "parent",
+        "description": "Lily's biological father."
+      },
+      "evidence": [
+        {
+          "episode": "S02E20",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Gabrielle and Carlos are approached by Dale, Lily's biological father and brother of Frank who is Libby's ex-boyfriend.",
+          "claim": "Dale is Lily's biological father."
+        },
+        {
+          "episode": "S02E20",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "After much convincing, Dale signs the necessary papers granting Gabrielle and Carlos custody and to continue with the ongoing adoption.",
+          "claim": "He first demands the baby back, then signs away his rights under pressure from Gabrielle."
+        }
+      ],
+      "note": "Needed to connect Dale Helm, who is added in this review. Direction: Dale is the parent."
+    },
+    {
+      "id": "frankhelm-dalehelm-sibling",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "frankhelm",
+        "target": "dalehelm",
+        "type": "family",
+        "kind": "sibling",
+        "description": "Brothers."
+      },
+      "evidence": [
+        {
+          "episode": "S02E20",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Dale tells them that he wants the baby back and that although he is not of legal age, his brother Frank will raise the baby.",
+          "claim": "Frank and Dale are brothers; Dale means Frank to raise the baby."
+        },
+        {
+          "episode": "S02E18",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "When Libby tells Frank that the father is his brother, Gabrielle and Carlos storm out of the hospital with the baby",
+          "claim": "The baby Frank took for his own turns out to be his brother's."
+        }
+      ],
+      "note": "Needed to connect the Helm brothers, who are added in this review. The sources describe no scene between the two; placed because the storyline turns on their being brothers."
+    },
+    {
+      "id": "edie-oliverweston-professional",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "edie",
+        "target": "oliverweston",
+        "type": "employment",
+        "kind": "professional",
+        "description": "Private investigator Edie hires to find out who Karl is seeing."
+      },
+      "evidence": [
+        {
+          "episode": "S02E21",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Edie hires a private investigator, Oliver Weston, to determine if Karl was cheating on her with another woman.",
+          "claim": "Edie hires Weston to find Karl's other woman."
+        },
+        {
+          "episode": "S02E21",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Weston plays a tape revealing her affair with Karl and Susan is shocked.",
+          "claim": "Weston gets the proof, a recording of Karl and Susan, and uses it to blackmail Susan instead of taking it straight to Edie."
+        }
+      ],
+      "note": "Needed to connect Oliver Weston, who is added in this review. `professional` (a detective and the person he deals with) rather than `employer`."
+    },
+    {
+      "id": "bree-timothybarr-professional",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "bree",
+        "target": "timothybarr",
+        "type": "employment",
+        "kind": "professional",
+        "description": "Bree's psychiatrist at Fairview Meadows."
+      },
+      "evidence": [
+        {
+          "episode": "S02E23",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "Bree is having a therapy session at Fairview Meadows Psychiatric Hospital. Dr. Barr is becoming frustrated with Bree as she refuses to answer any questions.",
+          "claim": "Dr. Barr treats Bree in therapy sessions after she commits herself."
+        },
+        {
+          "episode": "S02E23",
+          "source": "fandom",
+          "section": "Act V",
+          "quote": "Dr. Barr appears in the hallway from his office and spots the orderlies restraining Bree, who is kicking and throwing herself around, attempting to get loose.",
+          "claim": "When she tries to leave to find Danielle, he has her held and sedated."
+        }
+      ],
+      "note": "Needed to connect Dr. Barr, who is added in this review."
+    },
+    {
+      "id": "danielle-caleb-enemy",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "danielle",
+        "target": "caleb",
+        "type": "antagonistic",
+        "kind": "enemy",
+        "description": "Danielle rejects Caleb's attentions and helps Matthew frame him as her attacker."
+      },
+      "evidence": [
+        {
+          "episode": "S02E17",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Danielle instead shoos Caleb out and calls him a freak, causing Caleb to run out of the house.",
+          "claim": "Caleb, who has taken a liking to Danielle, is thrown out of her room and called a freak."
+        },
+        {
+          "episode": "S02E20",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "To convince his mother to reconsider, Matthew and Danielle stage Danielle's near-rape at the hands of Caleb.",
+          "claim": "Danielle and Matthew stage an attack by Caleb so that Betty will not move the family away; it brings Betty to the point of poisoning him."
+        },
+        {
+          "episode": "S02E21",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Caleb then tells his mother that Matthew told him to kiss Danielle and that she would be waiting for him.",
+          "claim": "The set-up comes out in S02E21: Caleb was sent to Danielle by Matthew."
+        }
+      ],
+      "note": "The graph has no edge between Danielle and Caleb, though the plot against him runs from S02E17 to S02E21 and nearly gets him killed. The hostility is one-sided (Caleb is fond of her), so `enemy` is only the nearest kind in the antagonistic type."
+    },
+    {
+      "id": "caleb-melaniefoster-enemy",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "caleb",
+        "target": "melaniefoster",
+        "type": "antagonistic",
+        "kind": "enemy",
+        "description": "Caleb attacks Melanie when she rejects him and is believed, wrongly, to have killed her."
+      },
+      "evidence": [
+        {
+          "episode": "S02E14",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Caleb tells her that the reason he was locked down in the basement was because he hurt a girl, Melanie Foster, who then died.",
+          "claim": "Caleb is kept locked up because he and his mother believe he killed Melanie."
+        },
+        {
+          "episode": "S02E23",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "He yanks the wood out of Melanie's hand and strikes her violently across the head. Her body falls to the ground.",
+          "claim": "The S02E23 flashback shows it: Caleb tries to kiss Melanie, she hits him, and he strikes her down and runs, leaving her alive for Matthew to find."
+        }
+      ],
+      "note": "The season's mystery is built on this attack: it is why Betty hides Caleb and why the Fosters' investigator hunts him. Melanie appears only in the S02E23 flashbacks, which depict it. He is not her killer (see matthew-melaniefoster-killer), so `enemy` is the nearest kind."
+    },
+    {
+      "id": "ed-nina-employer",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "ed",
+        "target": "nina",
+        "type": "employment",
+        "kind": "employer",
+        "description": "Nina's boss at the advertising agency, who fires her."
+      },
+      "evidence": [
+        {
+          "episode": "S02E01",
+          "source": "wikipedia-article",
+          "section": "Plot",
+          "quote": "Despite these unusual circumstances, Lynette manages to impress Nina's boss, Ed Ferrara (Currie Graham), who hires her on the spot.",
+          "claim": "Ed is Nina's boss."
+        },
+        {
+          "episode": "S02E09",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "The next day at work, Lynette finds Ed firing several of her co-workers, including Nina.",
+          "claim": "Ed fires Nina in S02E09, after Stu threatens to sue the firm over her affair with him."
+        }
+      ],
+      "note": "The graph ties Nina and Ed only to Lynette; the office storyline (S02E01 to S02E09) also runs on Ed being Nina's boss."
+    },
+    {
+      "id": "carlos-ralph-employer",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "carlos",
+        "target": "ralph",
+        "type": "employment",
+        "kind": "employer",
+        "description": "The Solises' gardener, paid by Carlos."
+      },
+      "evidence": [
+        {
+          "episode": "S02E23",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Gaby informs him that he only pays Ralph 6 bucks an hour as \"It's all about the perks, honey.\"",
+          "claim": "It is Carlos who pays Ralph's wages."
+        },
+        {
+          "episode": "S02E23",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "Carlos is confused at Gaby's story about the police-report, before eventually admitting that he paid Ralph to take his place with the road crew.",
+          "claim": "Carlos pays Ralph to do his community service for him, and Ralph is killed doing it."
+        }
+      ],
+      "note": "The finale storyline (Ralph dying in Carlos's place) is between Carlos and Ralph, and the sources have Carlos paying him; gabrielle-ralph-employer alone does not carry that."
     }
   ]
 }
