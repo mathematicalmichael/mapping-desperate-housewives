@@ -1,0 +1,5305 @@
+{
+  "season": 4,
+  "characters": [
+    {
+      "id": "susan",
+      "current": {
+        "name": "Susan Mayer",
+        "group": "housewife",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "aliases": [
+          "Susan Delfino"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Susan presents Mike with a card to celebrate their one month anniversary.",
+          "claim": "Susan appears, one month into her marriage to Mike"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "lynette",
+      "current": {
+        "name": "Lynette Scavo",
+        "group": "housewife",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Lynette is now bald from the chemotherapy and has to wear a wig.",
+          "claim": "Lynette appears, undergoing chemotherapy for her cancer"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "bree",
+      "current": {
+        "name": "Bree Van de Kamp",
+        "group": "housewife",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "aliases": [
+          "Bree Hodge"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Bree is having trouble putting on her fake pregnant stomach pad and asks Andrew if he'll help her.",
+          "claim": "Bree appears, faking a pregnancy to cover for Danielle's"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "gabrielle",
+      "current": {
+        "name": "Gabrielle Solis",
+        "group": "housewife",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "aliases": [
+          "Gaby",
+          "Gabby",
+          "Gabrielle Lang"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Gabrielle arrives home and finds Victor showing around an estate agent.",
+          "claim": "Gabrielle appears, newly married to Victor Lang"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "edie",
+      "current": {
+        "name": "Edie Britt",
+        "group": "neighbor",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "group": "housewife"
+      },
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "Edie lets go of the ceiling and hangs herself.",
+          "claim": "Edie appears, staging a suicide attempt to keep Carlos"
+        },
+        {
+          "episode": "S04E15",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Bree, Susan, Lynette, and Gabrielle sever ties with Edie, who then decides to leave Wisteria Lane to spend time with Travers.",
+          "claim": "Edie leaves Wisteria Lane at the end of S04E15"
+        }
+      ],
+      "note": "Group: the README defines housewife as the leads and the women the show treats as one of them. Every season 4 cast list bills Nicollette Sheridan in the starring cast with the four leads and Katherine (whom the graph already calls a housewife), so 'neighbor' undersells her. A judgment call for the orchestrator."
+    },
+    {
+      "id": "maryalice",
+      "current": {
+        "name": "Mary Alice Young",
+        "group": "narrator",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "Mary Alice tells us that Edie had planned out her suicide carefully",
+          "claim": "Mary Alice narrates the season from its first scene"
+        },
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Katherine flashes back to Mary Alice emerging from Katherine's front door, smiling, having just babysat Dylan.",
+          "claim": "Mary Alice is seen on screen in a flashback to the night the real Dylan died"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "mike",
+      "current": {
+        "name": "Mike Delfino",
+        "group": "romance",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "group": "spouse"
+      },
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Mike walks through the lounge just as Adam informs Susan that she's pregnant.",
+          "claim": "Mike appears, learning that Susan is pregnant"
+        },
+        {
+          "episode": "S04E09",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "She then tells Mike if he doesn't go to rehab immediately, that she will leave him and take the baby.",
+          "claim": "Mike's painkiller addiction is his main storyline of the season; he goes to rehab"
+        }
+      ],
+      "note": "Group: Mike is Susan's husband for the whole of season 4, so 'romance' (love interest) is misleading for this season; 'spouse' is the group the graph uses for the other husbands."
+    },
+    {
+      "id": "carlos",
+      "current": {
+        "name": "Carlos Solis",
+        "group": "spouse",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "Carlos quickly dashes inside to rescue her.",
+          "claim": "Carlos appears, cutting Edie down after her staged hanging"
+        },
+        {
+          "episode": "S04E11",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Gabrielle learns from Edie that Carlos' blindness is permanent and punishes him for lying to her.",
+          "claim": "Carlos is blind in the later part of the season; S04E11 establishes that it is permanent"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "tom",
+      "current": {
+        "name": "Tom Scavo",
+        "group": "spouse",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Tom says that it would just be so much easier if they told everyone that she has cancer",
+          "claim": "Tom appears, urging Lynette to tell their friends about her cancer"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "julie",
+      "current": {
+        "name": "Julie Mayer",
+        "group": "child",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "Julie hugs Dylan and welcomes her back to the neighborhood.",
+          "claim": "Julie appears and greets Dylan Mayfair at Katherine's barbecue"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "andrew",
+      "current": {
+        "name": "Andrew Van de Kamp",
+        "group": "child",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Andrew warns her that people will eventually find out and then the whole family will look like idiots.",
+          "claim": "Andrew appears, refusing to help with Bree's pregnancy hoax"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "danielle",
+      "current": {
+        "name": "Danielle Van de Kamp",
+        "group": "child",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S04E06",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "To Julie's surprise, Danielle shows up -- dressed as Bree!",
+          "claim": "Danielle appears at Bob and Lee's Halloween party, where she goes into labour"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "preston",
+      "current": {
+        "name": "Preston Scavo",
+        "group": "child",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S04E14",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Preston breaks his arm while he attempted what Kayla told him.",
+          "claim": "Preston appears; he breaks his arm doing what Kayla told him to"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "porter",
+      "current": {
+        "name": "Porter Scavo",
+        "group": "child",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S04E14",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "The twins, Preston and Porter are punished to do chores for burning Rick's restaurant.",
+          "claim": "Porter appears, punished with his twin for setting fire to Rick's restaurant"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "parker",
+      "current": {
+        "name": "Parker Scavo",
+        "group": "child",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Parker knocks on their bedroom door and asks if they're awake.",
+          "claim": "Parker appears at his parents' bedroom door"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "karen",
+      "current": {
+        "name": "Karen McCluskey",
+        "group": "neighbor",
+        "seasons": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "aliases": [
+          "Mrs. McCluskey"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "Karen McCluskey knocks on the front door and orders Carlos to take in the trash cans.",
+          "claim": "Karen McCluskey appears, delaying Carlos on the night of Edie's staged suicide"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "karl",
+      "current": {
+        "name": "Karl Mayer",
+        "group": "spouse",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S04E14",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "She and Julie meet Karl and his present wife Marisa at the class.",
+          "claim": "Karl appears in S04E14, at a Lamaze class with his new wife"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "orson",
+      "current": {
+        "name": "Orson Hodge",
+        "group": "spouse",
+        "seasons": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Orson tells Bree that she has to stop roughing up every old woman who tries to rub her stomach.",
+          "claim": "Orson appears, helping Bree keep up the fake pregnancy"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "kayla",
+      "current": {
+        "name": "Kayla Huntington",
+        "group": "child",
+        "seasons": [
+          3,
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "aliases": [
+          "Kayla Scavo"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S04E05",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Lynette brings a snack to her boys and Kayla in their treehouse.",
+          "claim": "Kayla appears, in the treehouse with Lynette's boys"
+        },
+        {
+          "episode": "S04E16",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Tom forces Kayla to confess, before sending her off to live with her grandparents.",
+          "claim": "Kayla leaves the Scavo household in S04E16"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "victor",
+      "current": {
+        "name": "Victor Lang",
+        "group": "spouse",
+        "seasons": [
+          3,
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "aliases": [
+          "Mayor Lang"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Victor tells Gaby that she agreed, once they got married, that she'd sell the house.",
+          "claim": "Victor appears, pressing Gabrielle to sell her house"
+        },
+        {
+          "episode": "S04E09",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Victor drops to the ground dead, leaving Carlos in shock.",
+          "claim": "Victor dies in the tornado, impaled by a fence post while attacking Carlos"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "stella",
+      "current": {
+        "name": "Stella Wingfield",
+        "group": "family",
+        "seasons": [
+          3,
+          4,
+          5,
+          7
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Lynette and her mother, Stella, are attending a school production of Robin Hood.",
+          "claim": "Stella appears, staying with the Scavos during Lynette's chemotherapy"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "sykes",
+      "current": {
+        "name": "Reverend Sykes",
+        "group": "outsider",
+        "seasons": [
+          3,
+          4,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "name": "Reverend Sikes",
+        "aliases": [
+          "Reverend Sikes"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S04E11",
+          "source": "fandom",
+          "section": "Cast",
+          "quote": "Dakin Matthews - Reverend Sikes",
+          "claim": "The reverend is in the guest cast of S04E11, the episode in which Lynette goes to Bree's church"
+        }
+      ],
+      "note": "Name: the corpus spells it Sikes. 'Sykes' occurs in no episode file of any season, 'Sikes' in ten, and the Fandom character page is 'Reverend Sikes'. In season 4 the S04E11 plot only calls him 'the minister', so the cast line is the only place that names him."
+    },
+    {
+      "id": "katherine",
+      "current": {
+        "name": "Katherine Mayfair",
+        "group": "housewife",
+        "seasons": [
+          4,
+          5,
+          6,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "aliases": [
+          "Mrs. Davis",
+          "Mrs. Mayfair",
+          "Kathy"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "It's Katherine Mayfair, an old friend of Susan's who used to live on Wisteria Lane several years ago.",
+          "claim": "Katherine appears, moving back to Wisteria Lane after twelve years"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "adam",
+      "current": {
+        "name": "Adam Mayfair",
+        "group": "spouse",
+        "seasons": [
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "aliases": [
+          "Dr. Mayfair"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "A nurse tells her that Susan will have to see another doctor and Adam Mayfair, Katherine's husband, walks in.",
+          "claim": "Adam appears; he is a gynecologist and Katherine's husband"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "dylan",
+      "current": {
+        "name": "Dylan Mayfair",
+        "group": "child",
+        "seasons": [
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Dylan doesn't remember anything about living on Wisteria Lane.",
+          "claim": "Dylan appears, with no memory of a childhood on the lane"
+        },
+        {
+          "episode": "S04E17",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Katherine reveals that she adopted a Romanian orphan to replace the real Dylan, who died in an accident as a child.",
+          "claim": "The Dylan of season 4 is an orphan Katherine adopted to take the place of her dead daughter, which is why she remembers nothing"
+        }
+      ],
+      "note": "This node is the adopted girl. Katherine and Wayne's biological daughter, also called Dylan, is seen only as a child in the S04E17 flashback (cast: 'Young Dylan') and has no node; edges about 'Dylan' should say which of the two they mean."
+    },
+    {
+      "id": "wayne",
+      "current": {
+        "name": "Wayne Davis",
+        "group": "antagonist",
+        "seasons": [
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S04E13",
+          "source": "fandom",
+          "section": "Katherine",
+          "quote": "She meets the police officer again the next day, and he reveals that he is her father, Wayne Davis.",
+          "claim": "Wayne Davis, a police officer, appears and tells Dylan he is her father"
+        },
+        {
+          "episode": "S04E17",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Katherine shoots Wayne dead when he threatens to ruin her life",
+          "claim": "Wayne is shot dead by Katherine in the finale"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "sylvia",
+      "current": {
+        "name": "Sylvia Greene",
+        "group": "antagonist",
+        "seasons": [
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S04E08",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Adam answers his door to find a woman named Sylvia; he wants her to leave, as she ruined his life in Chicago.",
+          "claim": "Sylvia Greene appears at Adam's door"
+        },
+        {
+          "episode": "S04E09",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "She then yells she's leaving and with that, she is sucked up into the air by the tornado.",
+          "claim": "Sylvia is killed by the tornado in S04E09"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "ellie",
+      "current": {
+        "name": "Ellie Leonard",
+        "group": "outsider",
+        "seasons": [
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S04E14",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "an art student named Ellie responds to the classified and moves in with the Solis's.",
+          "claim": "Ellie Leonard appears, renting the Solises' guest room"
+        },
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Act V",
+          "quote": "Wayne quietly picks up a pillow and covers his gun with it, he then fires hitting Ellie in the chest.",
+          "claim": "Ellie is shot dead by Wayne Davis in the finale"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "benjamin",
+      "current": {
+        "name": "Benjamin Tyson",
+        "group": "child",
+        "seasons": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "name": "Benjamin Hodge",
+        "aliases": [
+          "Benjamin Tyson Hodge"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S04E06",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Adam delivers Danielle's baby boy, named Benjamin Tyson Hodge, and Bree offers to take care of him when Danielle leaves for college.",
+          "claim": "Benjamin is born in S04E06 and appears as a baby from then on"
+        }
+      ],
+      "note": "Name: the graph's 'Benjamin Tyson' is his two given names with no surname. Season 4 names him Benjamin Tyson Hodge. Pages outside the episode corpus call him Benjamin Katz in later seasons, which the reviewers of those seasons can settle."
+    },
+    {
+      "id": "ida",
+      "current": {
+        "name": "Ida Greenberg",
+        "group": "neighbor",
+        "seasons": [
+          1,
+          3,
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "Ida Greenberg spots the fork stuck in Bree's stomach, lets out a loud scream, and runs up to Bree to check if she's OK.",
+          "claim": "Ida Greenberg appears at Katherine's barbecue"
+        },
+        {
+          "episode": "S04E10",
+          "source": "fandom",
+          "section": "Summary",
+          "quote": "Lynette's husband, Tom, and all their children survived, but Ida Greenberg didn't.",
+          "claim": "Ida does not survive the tornado"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "lillian",
+      "current": {
+        "name": "Lillian Simms",
+        "group": "family",
+        "seasons": [
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "aliases": [
+          "Aunt Lillian",
+          "Aunt Lilly"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S04E04",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "As Dylan plays, Lillian writes a note and then dies.",
+          "claim": "Lillian Simms appears in S04E04, where she writes a note about Dylan and dies"
+        },
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "We see Katherine and Dylan walk up the porch of 4356 Wisteria Lane to a welcoming Aunt Lillian.",
+          "claim": "Lillian is seen again in the finale's flashbacks to Katherine's first stay on the lane"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "tim",
+      "current": {
+        "name": "Tim",
+        "group": "family",
+        "seasons": [
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S04E11",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Susan's cousin, Tim comes to town to help her with finances while Mike is in rehab.",
+          "claim": "Tim appears in S04E11"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "adele",
+      "current": {
+        "name": "Adele Delfino",
+        "group": "family",
+        "seasons": [
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S04E15",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Mike's mother, Adele Delfino, comes for a visit.",
+          "claim": "Adele Delfino appears in S04E15"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "nickdelfino",
+      "current": {
+        "name": "Nick Delfino",
+        "group": "family",
+        "seasons": [
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S04E06",
+          "source": "fandom",
+          "section": "Mike",
+          "quote": "Mike and Susan meet his dad, Nick, at the prison.",
+          "claim": "Nick, Mike's father, appears in S04E06, in prison"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "milton",
+      "current": {
+        "name": "Milton Lang",
+        "group": "family",
+        "seasons": [
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S04E06",
+          "source": "fandom",
+          "section": "Gabrielle & Edie",
+          "quote": "Gabrielle's surprised by Milton, who heard her message to Victor and deleted it before Victor could hear.",
+          "claim": "Milton Lang appears, intercepting Gabrielle's message to Victor"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "glen",
+      "current": {
+        "name": "Glen",
+        "group": "family",
+        "seasons": [
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "name": "Glen Wingfield"
+      },
+      "evidence": [
+        {
+          "episode": "S04E08",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Lynette's surprised to find her stepfather Glen at her home.",
+          "claim": "Glen appears at the Scavo house in S04E08"
+        }
+      ],
+      "note": "Name: the graph gives no surname; the S04E08 cast list credits him as Glen Wingfield."
+    },
+    {
+      "id": "bob",
+      "current": {
+        "name": "Bob Hunter",
+        "group": "neighbor",
+        "seasons": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S04E04",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Bob Hunter and his partner Lee moved out of the city to Wisteria Lane.",
+          "claim": "Bob Hunter appears, moving to Wisteria Lane in S04E04"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "lee",
+      "current": {
+        "name": "Lee McDermott",
+        "group": "neighbor",
+        "seasons": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S04E04",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Susan shows up at the couple's door with cookies, but when Lee asks her if they have nuts (he's deathly allergic), she's forced to admit she doesn't know",
+          "claim": "Lee McDermott appears, newly moved in with Bob in S04E04"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "johnrowland",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S04E05",
+          "source": "fandom",
+          "section": "Gabrielle & Edie",
+          "quote": "she runs into her former gardener/lover John, who's with his pregnant wife.",
+          "claim": "John Rowland appears in S04E05, married and expecting a child"
+        }
+      ],
+      "note": "The graph has John in seasons 1, 2 and 6 only; he is a special guest in S04E05."
+    },
+    {
+      "id": "penny",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S04E09",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "Penny picks up the doll seen blown about the road from the sidewalk and then runs into her garden as Lynette, Bree, Susan and Gabrielle talk.",
+          "claim": "Penny Scavo appears on screen in S04E09"
+        },
+        {
+          "episode": "S04E10",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "A firefighter rescues Penny, the boys, Kayla, and Tom.",
+          "claim": "Penny is pulled from the rubble of Karen's house with her father and siblings"
+        }
+      ],
+      "note": "The graph starts Penny in season 5; she is on screen in season 4 as a small child (also credited in the S04E01 cast)."
+    },
+    {
+      "id": "phyllis",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S04E04",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "The guests include Bree's first mother-in-law, Phyllis.",
+          "claim": "Phyllis Van de Kamp appears at Bree's baby shower"
+        },
+        {
+          "episode": "S04E05",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "But Phyllis tells them Danielle's delivering the baby at her home, and then will be raising the baby with her.",
+          "claim": "Phyllis has taken Danielle in and wants to raise the baby with her"
+        }
+      ],
+      "note": "The graph has Phyllis in season 2 only; she drives the S04E04-S04E05 storyline about Danielle's baby."
+    },
+    {
+      "id": "rick",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S04E12",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Lynette is surprised when Rick returns to see her and announce that he is opening a new restaurant near Scavo's pizzeria.",
+          "claim": "Rick Coletti returns in S04E12, opening a rival restaurant"
+        }
+      ],
+      "note": "The graph has Rick in season 3 only, although it already places rick-tom-antagonistic in season 4; he appears in S04E12 and S04E13."
+    },
+    {
+      "id": "mj",
+      "verdict": "confirmed",
+      "proposed": {
+        "aliases": [
+          "Maynard"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "We then see Susan, with new baby Maynard next to her with a blanket on her shoulder as she raises a chip.",
+          "claim": "Susan's newborn son Maynard is on screen in the finale"
+        }
+      ],
+      "note": "The graph starts MJ in season 5; he is born in season 4 and seen as a baby, as Benjamin is. The season 4 files only call him Maynard, never MJ."
+    },
+    {
+      "id": "juanita2",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Epilogue",
+          "quote": "She is shocked and mad to see that her daughter, Juanita, has her face covered in make-up, Juanita says that they're playing fashion model.",
+          "claim": "Gabrielle's daughter Juanita appears in the five-years-later epilogue of the finale"
+        }
+      ],
+      "note": "The graph starts Juanita in season 5; she is first seen in the flash-forward that ends S04E17 (cast: Kaili Say - Juanita Solis)."
+    },
+    {
+      "id": "celia",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Epilogue",
+          "quote": "as Gaby's other daughter, Celia, runs out of the room in one of Gaby's designer dresses.",
+          "claim": "Gabrielle's daughter Celia appears in the five-years-later epilogue of the finale"
+        }
+      ],
+      "note": "The graph starts Celia in season 5; she is first seen in the flash-forward that ends S04E17 (cast: Daniella Baltodano - Celia Solis)."
+    },
+    {
+      "id": "jackson",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Cast",
+          "quote": "Gale Harold - Jackson Braddock",
+          "claim": "Jackson Braddock is in the guest cast of the finale"
+        }
+      ],
+      "note": "The graph starts Jackson in season 5. Only the cast list names him: the S04E17 epilogue says Susan kisses 'the man who is not her husband' without a name, so his appearance rests on the cast line."
+    },
+    {
+      "id": "crowley",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S04E11",
+          "source": "fandom",
+          "section": "Cast",
+          "quote": "Jeff Doucette - Father Crowley",
+          "claim": "Father Crowley is in the guest cast of S04E11"
+        }
+      ],
+      "note": "The graph has Father Crowley in season 2 only. The S04E11 plot says Gabrielle gets 'a priest' to marry her and Carlos but does not name him; only the cast list does."
+    },
+    {
+      "id": "lydia",
+      "verdict": "confirmed",
+      "proposed": {
+        "name": "Lydia Lindquist"
+      },
+      "evidence": [
+        {
+          "episode": "S04E07",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Lynette tries to get her other sister, Lydia, to take Stella back, but Lydia, who is still in therapy after the two years Stella spent with her, refuses.",
+          "claim": "Lynette's sister Lydia appears in S04E07 and refuses to take Stella in"
+        }
+      ],
+      "note": "The graph has Lydia in season 8 only and without a surname; the S04E07 cast list credits Sarah Paulson as Lydia Lindquist."
+    },
+    {
+      "id": "lucylindquist",
+      "verdict": "confirmed",
+      "proposed": {
+        "name": "Lucy Lindquist",
+        "group": "family"
+      },
+      "evidence": [
+        {
+          "episode": "S04E07",
+          "source": "fandom",
+          "section": "Summary",
+          "quote": "Lynette's sisters Lydia and Lucy come to visit.",
+          "claim": "Lynette's sister Lucy appears in S04E07"
+        }
+      ],
+      "note": "New. Lynette's other sister, credited as Lucy Lindquist in the S04E07 cast list. The id 'lucy' is already taken by Lucy Blackburn."
+    },
+    {
+      "id": "marisamayer",
+      "verdict": "confirmed",
+      "proposed": {
+        "name": "Marisa Mayer",
+        "group": "outsider"
+      },
+      "evidence": [
+        {
+          "episode": "S04E14",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "She and Julie meet Karl and his present wife Marisa at the class.",
+          "claim": "Marisa, Karl's new wife, appears with him at the Lamaze class"
+        }
+      ],
+      "note": "New. Karl's wife in S04E14 (cast: Sunny Mabrey - Marisa Mayer). Not the Marisa Sanchez the graph has in season 8."
+    },
+    {
+      "id": "michaelgreen",
+      "verdict": "confirmed",
+      "proposed": {
+        "name": "Reverend Michael Green",
+        "group": "outsider",
+        "aliases": [
+          "Reverend Green"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S04E16",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "She meets up with Reverend Green from church, and they have a nice chat at the Scavo's Pizzeria.",
+          "claim": "Reverend Green appears in S04E16"
+        }
+      ],
+      "note": "New. The reverend Bree passes off as her new man in S04E16 (cast: Bill Smitrovich - Reverend Michael Green)."
+    },
+    {
+      "id": "joshuadolan",
+      "verdict": "confirmed",
+      "proposed": {
+        "name": "Dr. Joshua Dolan",
+        "group": "outsider",
+        "aliases": [
+          "Dr. Dolan"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S04E15",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Lynette and Tom hire a family counselor, Dr. Dolan, to work things out within the family.",
+          "claim": "Dr. Dolan appears as the Scavos' family counselor"
+        }
+      ],
+      "note": "New. The counselor through whom Kayla accuses Lynette of abuse and through whom Tom exposes her (S04E15, S04E16; cast: Peter Birkenhead - Dr. Joshua Dolan)."
+    },
+    {
+      "id": "alkaminsky",
+      "verdict": "confirmed",
+      "proposed": {
+        "name": "Al Kaminsky",
+        "group": "outsider"
+      },
+      "evidence": [
+        {
+          "episode": "S04E09",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "Al Kaminsky then pulls up in his car and calls for Edie, thinking she's Gabrielle.",
+          "claim": "Al Kaminsky appears, mistaking Edie for Gabrielle as he delivers Carlos's papers"
+        }
+      ],
+      "note": "New. Carlos's accountant, in the cast of S04E02, S04E03 and S04E09; S04E10 reports that he died in the storm."
+    },
+    {
+      "id": "barrett",
+      "verdict": "confirmed",
+      "proposed": {
+        "name": "Barrett",
+        "group": "outsider"
+      },
+      "evidence": [
+        {
+          "episode": "S04E08",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Susan tries to set up Julie with Barrett, unaware that he is Mike's drug dealer.",
+          "claim": "Barrett, Mike's drug dealer, appears in S04E08; Susan takes him for a pre-med student and pushes him at Julie"
+        },
+        {
+          "episode": "S04E08",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Susan's happy to see Barrett and Julie getting along.",
+          "claim": "Barrett is on screen at Susan's house with Julie"
+        }
+      ],
+      "note": "New (audit). One episode, but the Susan/Mike storyline of S04E08 turns on him (cast: Armie Hammer - Barrett). No surname is given."
+    },
+    {
+      "id": "peteromslo",
+      "verdict": "confirmed",
+      "proposed": {
+        "name": "Detective Pete Romslo",
+        "group": "outsider",
+        "aliases": [
+          "Detective Romslo",
+          "Pete Romslo"
+        ]
+      },
+      "evidence": [
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "he introduces himself as Detective Romslo and he asks her if he may help her.",
+          "claim": "Detective Romslo appears, taking Katherine's report that Wayne has kidnapped Adam"
+        },
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "He tells her that this was obviously self-defense and tells the policeman to get the cuffs off and get her to the hospital.",
+          "claim": "Romslo is the detective who lets Katherine go after she shoots Wayne"
+        }
+      ],
+      "note": "New (audit). The Fairview detective, a friend of Wayne's, in three scenes of the finale (cast: Andy Umberger - Detective Pete Romslo)."
+    }
+  ],
+  "relationships": [
+    {
+      "id": "susan-lynette-friends",
+      "current": {
+        "source": "susan",
+        "target": "lynette",
+        "type": "neighbor",
+        "description": "Close friends, confide in each other throughout the series.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "friend"
+      },
+      "evidence": [
+        {
+          "episode": "S04E05",
+          "source": "fandom",
+          "section": "Katherine",
+          "quote": "Lynette's still mad at Susan, but Lynette can't deny that Susan shouldn't have to choose her friend over her husband.",
+          "claim": "Susan and Lynette fall out over the homeowners' election and make up as friends"
+        },
+        {
+          "episode": "S04E05",
+          "source": "fandom",
+          "section": "Katherine",
+          "quote": "As Susan comforts her friend, Katherine approaches and tells them she's letting Lynette keep the treehouse.",
+          "claim": "Susan comforts Lynette over what her cancer has cost her children"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "susan-bree-friends",
+      "current": {
+        "source": "susan",
+        "target": "bree",
+        "type": "neighbor",
+        "description": "Neighbors and friends; occasional clashes over morality and secrets.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "friend"
+      },
+      "evidence": [
+        {
+          "episode": "S04E03",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Later, Susan asks Bree if something's wrong with their friendship, and Bree covers by saying she had a problem with her pregnancy that's since been resolved.",
+          "claim": "Susan and Bree's friendship is strained by Bree's fake pregnancy, and mended"
+        },
+        {
+          "episode": "S04E10",
+          "source": "fandom",
+          "section": "Susan & Bree",
+          "quote": "Susan tells Bree she did what she did because she wants Bree to stay.",
+          "claim": "Bree and Orson live with Susan after the tornado, and Susan schemes to keep Bree there"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "susan-gabrielle-friends",
+      "current": {
+        "source": "susan",
+        "target": "gabrielle",
+        "type": "neighbor",
+        "description": "Friends who often tease each other; share relationship advice.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "friend"
+      },
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "Susan, Lynette and Gabrielle all put their hands together, agreeing not to keep their secrets to themselves.",
+          "claim": "Susan and Gabrielle are part of the circle of friends who make a no-secrets pact"
+        },
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "We see a bird's-eye view of the four ladies playing their weekly game of poker, Lynette begins to deal the deck of cards to Gaby, Susan and Bree in the latter's house.",
+          "claim": "Susan and Gabrielle still meet weekly at the friends' poker game"
+        }
+      ],
+      "note": "No season 4 storyline is about Susan and Gabrielle as a pair; the evidence is their place in the group of four."
+    },
+    {
+      "id": "lynette-bree-friends",
+      "current": {
+        "source": "lynette",
+        "target": "bree",
+        "type": "neighbor",
+        "description": "Friends with different parenting styles; frequent tension over control.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "friend"
+      },
+      "evidence": [
+        {
+          "episode": "S04E11",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Lynette later explains that she turned to religion to help her understand why she survived both her cancer and the tornado, and Bree apologizes for judging her earlier.",
+          "claim": "Lynette joins Bree at church, they quarrel over it and make up"
+        },
+        {
+          "episode": "S04E06",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Lynette wants help from Bree in getting rid of the possum, as nothing's working.",
+          "claim": "Lynette turns to Bree for help"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "lynette-gabrielle-friends",
+      "current": {
+        "source": "lynette",
+        "target": "gabrielle",
+        "type": "neighbor",
+        "description": "Friends whose class and work/life choices often clash.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "friend"
+      },
+      "evidence": [
+        {
+          "episode": "S04E02",
+          "source": "fandom",
+          "section": "Summary",
+          "quote": "Lynette realizes her friend Gabrielle doesn't want to accompany her during chemo, something which upsets her deeply.",
+          "claim": "Lynette asks her friend Gabrielle to come to chemotherapy with her; Gabrielle dreads it"
+        },
+        {
+          "episode": "S04E04",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Later, as Lynette and Gabrielle shop for wigs, Gabrielle convinces Lynette to buy a sexy red haired wig, in hopes of spicing up Lynette's sex life.",
+          "claim": "Gabrielle takes Lynette wig shopping"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "bree-gabrielle-friends",
+      "current": {
+        "source": "bree",
+        "target": "gabrielle",
+        "type": "neighbor",
+        "description": "Friends; Bree’s conservatism often contrasts Gaby’s hedonism.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "friend"
+      },
+      "evidence": [
+        {
+          "episode": "S04E15",
+          "source": "fandom",
+          "section": "Bree & Edie",
+          "quote": "Bree reveals Benjamin's true parentage to Lynette, Susan and Gabrielle explaining Edie's attempt to blackmail her.",
+          "claim": "Bree confides the secret of Benjamin's birth to her friends, Gabrielle among them"
+        },
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Bree needs all these wedding favors wrapped by tomorrow and she's really counting on me.",
+          "claim": "Gabrielle helps Bree cater Bob and Lee's ceremony"
+        }
+      ],
+      "note": "No season 4 storyline is about Bree and Gabrielle as a pair; the evidence is their place in the group of four."
+    },
+    {
+      "id": "maryalice-paul-marriage",
+      "current": {
+        "source": "maryalice",
+        "target": "paul",
+        "type": "family",
+        "description": "Married; central to the Season 1 mystery surrounding her past and death.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "absent",
+      "evidence": [],
+      "note": "Paul Young does not appear in season 4 and no season 4 episode file mentions him (the word 'Paul' occurs only in other people's names; the Character_appearances grid has no row for him in season 4). Mary Alice's only on-screen scenes are flashbacks with Katherine and Lillian (S04E17) and, per her character page, with Susan and Katherine (S04E02); neither involves Paul."
+    },
+    {
+      "id": "maryalice-zach-parent",
+      "current": {
+        "source": "maryalice",
+        "target": "zach",
+        "type": "family",
+        "description": "Adoptive mother and son; Mary Alice hides the truth about Zach's past.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "absent",
+      "evidence": [],
+      "note": "Zach does not appear in season 4. The only mention is a trivia line in S04E17 ('Mary Alice had adopted son Zach'); no episode depicts the relationship or builds a storyline on it."
+    },
+    {
+      "id": "paul-zach-parent",
+      "current": {
+        "source": "paul",
+        "target": "zach",
+        "type": "family",
+        "description": "Adoptive father-son; Paul sends Zach to a mental institution in S1.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "absent",
+      "evidence": [],
+      "note": "Neither Paul nor Zach appears in season 4 (no row for either in the season 4 Character_appearances grid; Paul Young is never mentioned in the episode files, Zach once in a trivia line)."
+    },
+    {
+      "id": "maryalice-susan-friends",
+      "current": {
+        "source": "maryalice",
+        "target": "susan",
+        "type": "neighbor",
+        "description": "Friends before Mary Alice's death; Susan is deeply affected by her loss and Mary Alice remains a guiding presence in her life.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "unverified",
+      "evidence": [],
+      "note": "Mary Alice is dead and otherwise only narrates. The S04E02 file says she 'makes a physical appearance' but its plot stops after Act I and never describes the scene. Her Fandom character page (a lead, not evidence) says that in 'Smiles of a Summer Night' she and Susan ask Katherine why she is leaving so suddenly, which would be a flashback of the two together. A full plot or transcript of S04E02 would settle it."
+    },
+    {
+      "id": "maryalice-lynette-friends",
+      "current": {
+        "source": "maryalice",
+        "target": "lynette",
+        "type": "neighbor",
+        "description": "Friends; Lynette is part of the core group Mary Alice narrates about across the series.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "absent",
+      "evidence": [],
+      "note": "Mary Alice is dead; in season 4 she narrates and is seen in two flashbacks (S04E02 and S04E17). The S04E17 flashback is with Katherine and Lillian; her character page describes the S04E02 one as her and Susan with Katherine. No season 4 scene shows her with Lynette and no storyline turns on their friendship. The friends invoke her once, in S04E01, when they are upset that Lynette hid her illness, 'especially with how things turned out with Mary Alice'."
+    },
+    {
+      "id": "maryalice-bree-friends",
+      "current": {
+        "source": "maryalice",
+        "target": "bree",
+        "type": "neighbor",
+        "description": "Friends; Bree struggles with the fallout from Mary Alice's death alongside her own problems, while Mary Alice continues to frame Bree's story as narrator.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "absent",
+      "evidence": [],
+      "note": "Mary Alice is dead; in season 4 she narrates and is seen in two flashbacks (S04E02 and S04E17), neither with Bree as far as the episode files and her character page say. No season 4 storyline turns on their friendship. The record's description (Bree struggling with the fallout from Mary Alice's death) is not something season 4 shows."
+    },
+    {
+      "id": "maryalice-gabrielle-friends",
+      "current": {
+        "source": "maryalice",
+        "target": "gabrielle",
+        "type": "neighbor",
+        "description": "Friends; Mary Alice watches over Gaby's secrets from beyond as she narrates the changing Solis family over the years.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "absent",
+      "evidence": [],
+      "note": "Mary Alice is dead; in season 4 she narrates and is seen in two flashbacks (S04E02 and S04E17), neither with Gabrielle as far as the episode files and her character page say. No season 4 storyline turns on their friendship."
+    },
+    {
+      "id": "mike-zach-family",
+      "current": {
+        "source": "mike",
+        "target": "zach",
+        "type": "family",
+        "description": "Have a hidden family connection that is uncovered over time.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "absent",
+      "evidence": [],
+      "note": "Zach does not appear in season 4 and no season 4 episode file mentions him in connection with Mike (the only mention of Zach is a trivia line about Mary Alice in S04E17)."
+    },
+    {
+      "id": "susan-julie-family",
+      "current": {
+        "source": "susan",
+        "target": "julie",
+        "type": "family",
+        "description": "Mother and daughter; Julie often parents Susan emotionally.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Susan is shocked and tells her daughter that she is so proud of her before the two embrace in a hug.",
+          "claim": "Susan is Julie's mother; Julie gets into Princeton"
+        },
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "She admits that she leans on Julie in ways that she just doesn't even know.",
+          "claim": "Susan tries to stop Julie leaving early for college because she depends on her"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "susan-mike-romantic",
+      "current": {
+        "source": "susan",
+        "target": "mike",
+        "type": "romantic",
+        "description": "On-off romance beginning in S1; they marry, divorce, and share a child.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "absent",
+      "evidence": [],
+      "note": "Not absent as a couple: Susan and Mike are husband and wife for the whole of season 4 (married at the end of season 3; S04E01 opens on their one-month anniversary), so by the README's rule (romantic until the wedding, family/spouse from then on) the dating record does not apply to this season. The marriage is added as susan-mike-spouse. Only the five-years-later epilogue of S04E17 shows them broken up."
+    },
+    {
+      "id": "susan-edie-rivals",
+      "current": {
+        "source": "susan",
+        "target": "edie",
+        "type": "antagonistic",
+        "description": "Romantic and professional rivals; frequent clashes over Mike and others.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "verdict": "absent",
+      "evidence": [],
+      "note": "Read all 17 episode files: season 4 has no rivalry between Susan and Edie, romantic or professional. Edie's storylines are with Carlos, Gabrielle, Orson and Bree; Susan is married to Mike throughout. Their only direct exchanges are Edie pointing out that Susan voted twice (S04E05) and Edie telling Susan to stop giving Lynette false hope (S04E10). In S04E15 Susan is one of the four friends who cut Edie off, but that is over Edie's blackmail of Bree (see edie-bree-enemy), not a rivalry of their own."
+    },
+    {
+      "id": "lynette-tom-marriage",
+      "current": {
+        "source": "lynette",
+        "target": "tom",
+        "type": "family",
+        "description": "Married couple navigating career shifts, parenthood, and infidelity.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "spouse"
+      },
+      "evidence": [
+        {
+          "episode": "S04E04",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Tom tells his wife he's been there for her, but she hasn't wondered how he's dealing with her cancer at all.",
+          "claim": "Tom and Lynette are married; her cancer strains them"
+        },
+        {
+          "episode": "S04E13",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Lynette and Tom argue over the fire and Rick's feelings for Lynette, culminating in a physical altercation between Tom and Rick at Scavo Pizzeria.",
+          "claim": "Rick's return makes Tom jealous and Lynette suspect him of arson"
+        },
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "Lynette and Tom stare at each other again and realize just how strong their relationship really is.",
+          "claim": "After the strain of sending Kayla away, they reaffirm the marriage"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "lynette-preston-parent",
+      "current": {
+        "source": "lynette",
+        "target": "preston",
+        "type": "family",
+        "description": "Mother-son; one of her rambunctious twins.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S04E13",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Porter and Preston confess to Lynette that they set Rick's restaurant on fire, after they overheard Tom saying that Rick would take Lynette away from her family.",
+          "claim": "Preston and his twin burn down Rick's restaurant to keep their mother, and confess to her"
+        },
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Trivia",
+          "quote": "Lynette had Preston, Porter, Parker and Penny, and stepdaughter Kayla",
+          "claim": "Preston is Lynette's son"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "lynette-porter-parent",
+      "current": {
+        "source": "lynette",
+        "target": "porter",
+        "type": "family",
+        "description": "Mother-son; the other rambunctious twin.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S04E13",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Porter and Preston confess to Lynette that they set Rick's restaurant on fire, after they overheard Tom saying that Rick would take Lynette away from her family.",
+          "claim": "Porter and his twin burn down Rick's restaurant to keep their mother, and confess to her"
+        },
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Trivia",
+          "quote": "Lynette had Preston, Porter, Parker and Penny, and stepdaughter Kayla",
+          "claim": "Porter is Lynette's son"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "lynette-parker-parent",
+      "current": {
+        "source": "lynette",
+        "target": "parker",
+        "type": "family",
+        "description": "Mother-son; younger child often seeking attention.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S04E06",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Lynette shows Parker the stuff she's brought home to kill the possum, which he's named Scruffles.",
+          "claim": "Lynette and Parker are at odds over the possum in the garden"
+        },
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Trivia",
+          "quote": "Lynette had Preston, Porter, Parker and Penny, and stepdaughter Kayla",
+          "claim": "Parker is Lynette's son"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "tom-preston-parent",
+      "current": {
+        "source": "tom",
+        "target": "preston",
+        "type": "family",
+        "description": "Father-son relationship.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S04E14",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Lynette notices Kayla's cold stares as she and Tom take Preston to the hospital.",
+          "claim": "Tom and Lynette take Preston to hospital with a broken arm"
+        },
+        {
+          "episode": "S04E10",
+          "source": "fandom",
+          "section": "Summary",
+          "quote": "Lynette's husband, Tom, and all their children survived",
+          "claim": "The Scavo children, Preston among them, are Tom's and Lynette's; he is trapped with them in Karen's basement"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "tom-porter-parent",
+      "current": {
+        "source": "tom",
+        "target": "porter",
+        "type": "family",
+        "description": "Father-son relationship.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S04E14",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "The twins, Preston and Porter are punished to do chores for burning Rick's restaurant. Tom suggested to take the boys to therapy, which Lynette is against.",
+          "claim": "Tom acts as Porter's father, wanting therapy for the twins after the arson"
+        },
+        {
+          "episode": "S04E10",
+          "source": "fandom",
+          "section": "Summary",
+          "quote": "Lynette's husband, Tom, and all their children survived",
+          "claim": "The Scavo children, Porter among them, are Tom's and Lynette's"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "tom-parker-parent",
+      "current": {
+        "source": "tom",
+        "target": "parker",
+        "type": "family",
+        "description": "Father-son relationship.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Lynette and Tom are asleep. Parker knocks on their bedroom door and asks if they're awake.",
+          "claim": "Parker comes to his parents' bedroom door"
+        },
+        {
+          "episode": "S04E10",
+          "source": "fandom",
+          "section": "Summary",
+          "quote": "Lynette's husband, Tom, and all their children survived",
+          "claim": "The Scavo children, Parker among them, are Tom's and Lynette's"
+        }
+      ],
+      "note": "The season 4 files never show Tom and Parker in a scene of their own; the tie is shown through the family as a whole."
+    },
+    {
+      "id": "lynette-stella-family",
+      "current": {
+        "source": "lynette",
+        "target": "stella",
+        "type": "family",
+        "description": "Mother and daughter; complicated relationship involving cancer, money, and care.",
+        "seasons": [
+          3,
+          4,
+          5,
+          7
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "stella",
+        "target": "lynette",
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Lynette and her mother, Stella, are attending a school production of Robin Hood.",
+          "claim": "Stella is Lynette's mother and is living with the Scavos during her chemotherapy"
+        },
+        {
+          "episode": "S04E07",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Lynette suggests it is time for Stella to leave, but she admits she has nowhere to go since her other daughter, Lucy, kicked her out and that she has no money since loaning it all to Lynette.",
+          "claim": "Once the cancer is gone Lynette wants her mother out; Stella overhears her daughters refusing to house her and leaves"
+        },
+        {
+          "episode": "S04E08",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Lynette wants Stella to come home with her but Stella doesn't want to screw up their relationship again.",
+          "claim": "Lynette finds Stella and they part on good terms; Stella goes to live with Glen"
+        }
+      ],
+      "note": "Direction: Stella is the parent, so by the parent rule she must be the source; the record has Lynette as source."
+    },
+    {
+      "id": "stella-glen-family",
+      "current": {
+        "source": "stella",
+        "target": "glen",
+        "type": "family",
+        "description": "Ex-husband and wife; Glen returns to help Lynette with Stella.",
+        "seasons": [
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "ex-spouse"
+      },
+      "evidence": [
+        {
+          "episode": "S04E08",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Glen confesses he left Stella because he's gay!",
+          "claim": "Glen is the husband who left Stella; he reveals that it was because he is gay"
+        },
+        {
+          "episode": "S04E08",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Glen wants Stella to live with him in his guest room, as he's been lonely before.",
+          "claim": "Glen takes Stella in at the end of S04E08"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "bree-andrew-family",
+      "current": {
+        "source": "bree",
+        "target": "andrew",
+        "type": "family",
+        "description": "Mother-son; highly conflictual, especially over his sexuality and rebellion.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S04E10",
+          "source": "fandom",
+          "section": "Susan & Bree",
+          "quote": "In private, Andrew confronts his mother, who admits what she wants and Andrew is shocked she's pimping him out.",
+          "claim": "Bree is Andrew's mother; she tries to pair him with a contractor to get her roof fixed"
+        },
+        {
+          "episode": "S04E08",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "He says her leaving him on the side of the road saved his life, and he thanks her for it.",
+          "claim": "Andrew moves out to be independent and makes peace with Bree"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "bree-danielle-family",
+      "current": {
+        "source": "bree",
+        "target": "danielle",
+        "type": "family",
+        "description": "Mother-daughter; frequent clashes over Danielle's behavior and secrets.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "Orson asks how Bree can say such harsh words about her own daughter and Bree tells him that she's Danielle's mother and that she knows what she has created.",
+          "claim": "Bree is Danielle's mother and will not let her raise the baby"
+        },
+        {
+          "episode": "S04E05",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Bree convinces Danielle to let her raise the baby and invites Phyllis to babysit on weekends.",
+          "claim": "Bree wins Danielle back from Phyllis and gets to raise her child"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "bree-orson-romantic",
+      "current": {
+        "source": "bree",
+        "target": "orson",
+        "type": "romantic",
+        "description": "Second marriage; complex relationship involving secrets and crimes.",
+        "seasons": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "verdict": "absent",
+      "evidence": [],
+      "note": "Not absent as a couple: Bree and Orson are husband and wife throughout season 4, so a record of type romantic does not fit this season (README: romantic until the wedding, family/spouse from then on). The marriage is added as bree-orson-spouse. This record's own description ('Second marriage') describes the marriage, so the orchestrator may prefer to retype it instead and merge the two."
+    },
+    {
+      "id": "gabrielle-carlos-marriage",
+      "current": {
+        "source": "gabrielle",
+        "target": "carlos",
+        "type": "family",
+        "description": "Marriage marked by infidelity, prison time, and later family life.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "spouse"
+      },
+      "evidence": [
+        {
+          "episode": "S04E11",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Gaby manages to convince a priest to marry her and Carlos after some initial awkwardness but Carlos fails to reveal he is blind",
+          "claim": "Gabrielle and Carlos remarry in S04E11, after Victor's death"
+        },
+        {
+          "episode": "S04E12",
+          "source": "fandom",
+          "section": "Summary",
+          "quote": "Gabrielle struggles with the reality of having a blind husband.",
+          "claim": "From S04E11 on they are husband and wife again, coping with his blindness and their lack of money"
+        }
+      ],
+      "note": "They are married only from S04E11. For S04E01-S04E10 they are divorced, Gabrielle is married to Victor, and the two are lovers: that phase is added as gabrielle-carlos-affair."
+    },
+    {
+      "id": "edie-gabrielle-friends",
+      "current": {
+        "source": "edie",
+        "target": "gabrielle",
+        "type": "neighbor",
+        "description": "Flirtatious neighbors; occasional confidantes and rivals.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "neighbor"
+      },
+      "evidence": [
+        {
+          "episode": "S04E09",
+          "source": "fandom",
+          "section": "Act V",
+          "quote": "Gabrielle asks if Edie really hates her and Edie says yes, but then changes her answer to no.",
+          "claim": "Sheltering together from the tornado, Gabrielle apologises to Edie and the two make a kind of peace"
+        },
+        {
+          "episode": "S04E13",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Edie drops by their house to bring them dog food, that Carlos had asked her to get, one day and tells Gabrielle to be more kind to Carlos since he has changed.",
+          "claim": "After the tornado Edie is on neighbourly terms with the Solises"
+        }
+      ],
+      "note": "For most of the season they are rivals over Carlos, recorded separately as edie-gabrielle-rival; this record is confirmed on the neighbourly terms they reach from the tornado on. The description's 'occasional confidantes and rivals' fits what season 4 shows, so no change is proposed."
+    },
+    {
+      "id": "edie-lynette-acquaintance",
+      "current": {
+        "source": "edie",
+        "target": "lynette",
+        "type": "neighbor",
+        "description": "Neighbors frequently trading barbs and gossip.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "neighbor"
+      },
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "Lynette and Bree rush over to hug Edie and welcome her back home, while Gabrielle walks over slowly, keeping her distance for obvious reasons.",
+          "claim": "Lynette welcomes Edie home from hospital"
+        },
+        {
+          "episode": "S04E15",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Bree, Susan, Lynette, and Gabrielle sever ties with Edie, who then decides to leave Wisteria Lane to spend time with Travers.",
+          "claim": "Lynette is one of the four who cut Edie off after she blackmails Bree"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "edie-bree-acquaintance",
+      "current": {
+        "source": "edie",
+        "target": "bree",
+        "type": "neighbor",
+        "description": "Neighbors with very different values; Bree disapproves of Edie’s lifestyle.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "neighbor"
+      },
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "Lynette and Bree rush over to hug Edie and welcome her back home, while Gabrielle walks over slowly, keeping her distance for obvious reasons.",
+          "claim": "Bree welcomes Edie home from hospital"
+        },
+        {
+          "episode": "S04E14",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Bree begs Edie to consider their friendship.",
+          "claim": "Bree appeals to their friendship when Edie takes Orson in"
+        }
+      ],
+      "note": "From S04E14 the tie turns into open war, added as edie-bree-enemy."
+    },
+    {
+      "id": "karen-lynette-neighbors",
+      "current": {
+        "source": "karen",
+        "target": "lynette",
+        "type": "neighbor",
+        "description": "Across-the-street neighbors; Karen often watches Lynette's kids.",
+        "seasons": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "friend"
+      },
+      "evidence": [
+        {
+          "episode": "S04E09",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "Karen asks if she thinks they're friends, because it seems to her they're only friends when Lynette needs something.",
+          "claim": "Karen lets the Scavos shelter in her basement but accuses Lynette of being a fair-weather friend"
+        },
+        {
+          "episode": "S04E10",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Lynette wants to get to know Mrs. McCluskey better and they're going to start now.",
+          "claim": "After Ida's death Lynette and Karen scatter her ashes together and Lynette resolves to be a real friend"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "karen-susan-neighbors",
+      "current": {
+        "source": "karen",
+        "target": "susan",
+        "type": "neighbor",
+        "description": "Neighbors sharing gossip and occasional favors.",
+        "seasons": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "neighbor"
+      },
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "Ida and Karen, along with a few other elderly Wisteria Lane residents, call her over saying they've saved her a place at their table.",
+          "claim": "Karen and the older neighbours invite Susan, who fears she is menopausal, to sit with them"
+        }
+      ],
+      "note": "This is the only exchange between the two that the season 4 files describe."
+    },
+    {
+      "id": "susan-karl-family",
+      "current": {
+        "source": "susan",
+        "target": "karl",
+        "type": "family",
+        "description": "Ex-husband; share custody of Julie. Frequent friction. Remarry in S2 (sham marriage for health insurance).",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "ex-spouse"
+      },
+      "evidence": [
+        {
+          "episode": "S04E14",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Susan reconnects with ex-husband Karl while she is in a Lamaze pregnancy class.",
+          "claim": "Susan runs into her ex-husband Karl, who needles her and shows off his new wife"
+        },
+        {
+          "episode": "S04E14",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "The next class Karl tells her that Mike tries to be honest as he loves her, unlike Karl who was always dishonest to her.",
+          "claim": "Karl ends up conceding that Mike is the better husband"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "karl-julie-parent",
+      "current": {
+        "source": "karl",
+        "target": "julie",
+        "type": "family",
+        "description": "Father-daughter.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "unverified",
+      "evidence": [],
+      "note": "Karl appears only in S04E14, where 'She and Julie meet Karl and his present wife Marisa at the class'. That puts father and daughter in one scene, but the file describes nothing between them and never calls him her father; in S04E17 Julie only mentions 'when dad left'. A transcript or fuller plot of the S04E14 Lamaze scenes would settle whether they interact as father and daughter."
+    },
+    {
+      "id": "tom-kayla-family",
+      "current": {
+        "source": "tom",
+        "target": "kayla",
+        "type": "family",
+        "description": "Father and daughter.",
+        "seasons": [
+          3,
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S04E16",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Tom talks to Kayla about Lynette, in which Kayla says she wants Lynette to leave so she and Tom can stay, but Tom says that Lynette is going to stay and Kayla needs to leave.",
+          "claim": "Kayla wants her father to herself; Tom chooses Lynette and sends Kayla to her maternal grandparents"
+        },
+        {
+          "episode": "S04E15",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Lynette is pushed to her limit by her evil stepdaughter Kayla, who threatens to break up their family",
+          "claim": "Kayla is Lynette's stepdaughter, that is, Tom's daughter"
+        },
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Tom says he can't because he's busy as he's taking the boxes containing Kayla's things to her as she lives four and a half hours away now.",
+          "claim": "After she is sent away Tom still looks after Kayla, driving her things to her new home"
+        }
+      ],
+      "note": "No season 4 file says 'Tom's daughter' in so many words; the tie follows from 'stepdaughter' of Tom's wife and from how Tom deals with her."
+    },
+    {
+      "id": "gabrielle-victor-romantic",
+      "current": {
+        "source": "gabrielle",
+        "target": "victor",
+        "type": "romantic",
+        "description": "Married the politician Victor Lang; tumultuous ending.",
+        "seasons": [
+          3,
+          4
+        ]
+      },
+      "verdict": "absent",
+      "evidence": [],
+      "note": "Not absent as a couple: Gabrielle and Victor are already married when season 4 opens (S04E01 begins on their wedding night), so a record of type romantic does not fit this season (README: romantic until the wedding, family/spouse from then on). The marriage is added as gabrielle-victor-spouse. This record's own description ('Married the politician Victor Lang') describes the marriage, so the orchestrator may prefer to retype it instead and merge the two."
+    },
+    {
+      "id": "katherine-lillian-family",
+      "current": {
+        "source": "katherine",
+        "target": "lillian",
+        "type": "family",
+        "description": "Aunt and niece; Lillian knows the truth about Dylan.",
+        "seasons": [
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "other-family"
+      },
+      "evidence": [
+        {
+          "episode": "S04E04",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Lillian feels guilty about what she and Katherine did concerning Dylan, years ago, and wants to come clean, but Katherine's against that.",
+          "claim": "Katherine brings her dying aunt home; Lillian wants to confess what the two of them did"
+        },
+        {
+          "episode": "S04E04",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Katherine brings her aunt Lillian home.",
+          "claim": "Lillian is Katherine's aunt"
+        },
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Aunt Lilly told me that I couldn't go to the police. She said you'd make it seem like I killed Dylan... to keep you from taking her. So I let her bury my baby in the woods...",
+          "claim": "Katherine tells how Lillian talked her out of reporting her daughter's accidental death and buried the body in the woods"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "dylan-lillian-family",
+      "current": {
+        "source": "dylan",
+        "target": "lillian",
+        "type": "family",
+        "description": "Great-aunt and niece.",
+        "seasons": [
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "other-family"
+      },
+      "evidence": [
+        {
+          "episode": "S04E04",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "While Katherine is out, Lillian starts to tell Dylan that what happened wasn't anyone's fault, but before Dylan can learn more, Katherine returns home and removes Dylan from the room.",
+          "claim": "Lillian, Katherine's aunt, tries to tell Dylan the truth about her past and is stopped"
+        },
+        {
+          "episode": "S04E10",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Dylan finds burned parts of Aunt Lillian's note, which contains the words \"Your father was murdered\".",
+          "claim": "The note Lillian wrote for Dylan before dying reaches her after all"
+        }
+      ],
+      "note": "Great-aunt by adoption only: this Dylan is the girl Katherine adopted (S04E17)."
+    },
+    {
+      "id": "katherine-adam-marriage",
+      "current": {
+        "source": "katherine",
+        "target": "adam",
+        "type": "family",
+        "description": "Married couple; Adam helps hide Katherine's secret.",
+        "seasons": [
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "spouse"
+      },
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Katherine then introduces her new husband, Adam, and daughter, Dylan.",
+          "claim": "Adam is Katherine's second husband"
+        },
+        {
+          "episode": "S04E10",
+          "source": "fandom",
+          "section": "Katherine",
+          "quote": "Adam tells Katherine he's walking out on her because of the note, which blames Katherine, not her ex-husband, as Adam believes.",
+          "claim": "Adam leaves Katherine on reading Lillian's note, which shows she lied to him about her past"
+        },
+        {
+          "episode": "S04E11",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "he calls Katherine and agrees to give her one last alibi, telling Dylan that her mother did not kill her father.",
+          "claim": "Even after leaving, Adam covers for Katherine with Dylan"
+        }
+      ],
+      "note": "The description's 'Adam helps hide Katherine's secret' holds only loosely: Adam covers for her, but S04E17 shows she had lied to him too ('I lied to Adam and said it was all your fault'). They are separated from S04E10; he comes back to rescue her in the finale."
+    },
+    {
+      "id": "katherine-dylan-family",
+      "current": {
+        "source": "katherine",
+        "target": "dylan",
+        "type": "family",
+        "description": "Mother and daughter; Dylan has no memory of her childhood.",
+        "seasons": [
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "parent",
+        "description": "Adoptive mother and daughter; Katherine adopted her to take the place of her dead daughter Dylan and raised her without telling her."
+      },
+      "evidence": [
+        {
+          "episode": "S04E17",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Katherine reveals that she adopted a Romanian orphan to replace the real Dylan, who died in an accident as a child.",
+          "claim": "Dylan is not Katherine's biological daughter but an orphan adopted to replace her"
+        },
+        {
+          "episode": "S04E02",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Bree overhears Katherine slapping Dylan for asking about her birth father.",
+          "claim": "Katherine fends off Dylan's questions about her past, to the point of slapping her"
+        },
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Dylan runs out from under the police tape and call for her mother, she runs up and hugs her, she apologizes and the two reconcile",
+          "claim": "Dylan runs away on learning the truth and comes back to Katherine at the end"
+        }
+      ],
+      "note": "Description: 'Mother and daughter; Dylan has no memory of her childhood' leaves out what the season reveals, that she is adopted and is not the Dylan who lived on the lane."
+    },
+    {
+      "id": "katherine-wayne-antagonistic",
+      "current": {
+        "source": "katherine",
+        "target": "wayne",
+        "type": "antagonistic",
+        "description": "Abusive ex-husband who tracks Katherine down.",
+        "seasons": [
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "killer",
+        "description": "Katherine's abusive ex-husband, a policeman, tracks her down and holds her hostage; she shoots him dead."
+      },
+      "evidence": [
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "Wayne grabs the gun and aims it at Katherine asking, \"What happened to my daughter?\"",
+          "claim": "Wayne breaks into Katherine's house and holds her at gunpoint"
+        },
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "They see Katherine, still aiming the gun at Wayne who is dying on the floor with a bloody gunshot on his heart.",
+          "claim": "Katherine shoots Wayne dead"
+        },
+        {
+          "episode": "S04E14",
+          "source": "fandom",
+          "section": "Katherine",
+          "quote": "Wayne tells Katherine that he has changed after 12 years, and she tells him she is no longer afraid of him anymore.",
+          "claim": "Wayne first reappears claiming to have changed; Katherine tells him she no longer fears him"
+        }
+      ],
+      "note": "Kind: Katherine (source) kills Wayne (target), so the direction already fits. Description: the old one leaves out the killing. Their past marriage is added as katherine-wayne-ex-spouse."
+    },
+    {
+      "id": "wayne-dylan-family",
+      "current": {
+        "source": "wayne",
+        "target": "dylan",
+        "type": "family",
+        "description": "Father and daughter; Wayne manipulates Dylan to get to Katherine.",
+        "seasons": [
+          4
+        ]
+      },
+      "verdict": "absent",
+      "evidence": [],
+      "note": "Contradicted by the season. The Dylan of this graph is not Wayne's daughter: his DNA test finds no relation (S04E15, 'The results reveal that her DNA sample has no relation') and Katherine reveals she is a Romanian orphan adopted after the real Dylan, Wayne's daughter, died (S04E17). Wayne and this Dylan do meet as father and daughter in S04E13-S04E15 while both believe it; that, and how it ends, is recorded under wayne-dylan-antagonistic. Wayne's real daughter is seen only as a child in the S04E17 flashback and has no node."
+    },
+    {
+      "id": "wayne-dylan-antagonistic",
+      "current": {
+        "source": "wayne",
+        "target": "dylan",
+        "type": "antagonistic",
+        "description": "Wayne emotionally manipulates Dylan to learn the truth about Katherine and the past abuse.",
+        "seasons": [
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "enemy",
+        "description": "Wayne seeks Dylan out believing she is the daughter Katherine took from him; when he learns she is not, he throws her out and threatens her life to make Katherine talk."
+      },
+      "evidence": [
+        {
+          "episode": "S04E13",
+          "source": "fandom",
+          "section": "Katherine",
+          "quote": "She meets the police officer again the next day, and he reveals that he is her father, Wayne Davis.",
+          "claim": "Wayne, having stopped Dylan as a police officer, tells her he is her father"
+        },
+        {
+          "episode": "S04E15",
+          "source": "fandom",
+          "section": "Katherine",
+          "quote": "Furious that she is not his daughter, Wayne yells at Dylan to get out of his apartment before he calls the police.",
+          "claim": "After a DNA test and a missing childhood scar, Wayne turns on Dylan"
+        },
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "He says he believes her but asks about Dylan, or, \"That girl that lives here with you.\" He says that he'd bet she'd care if he were to kill her.",
+          "claim": "Holding Katherine at gunpoint, Wayne threatens to kill Dylan to force the truth out of her"
+        }
+      ],
+      "note": "Description: the old one says Wayne manipulates Dylan to learn the truth about Katherine and the past abuse. The files show something else: he approaches her as a father, admits he was abusive, and becomes hostile only when he finds she is not his child."
+    },
+    {
+      "id": "adam-sylvia-antagonistic",
+      "current": {
+        "source": "adam",
+        "target": "sylvia",
+        "type": "antagonistic",
+        "description": "Sylvia stalked Adam and ruined his career in Chicago.",
+        "seasons": [
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "enemy",
+        "description": "Sylvia, a former patient who accused Adam of assault in Chicago and drove the Mayfairs to move, follows him to Fairview and will not leave him alone."
+      },
+      "evidence": [
+        {
+          "episode": "S04E08",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Adam answers his door to find a woman named Sylvia; he wants her to leave, as she ruined his life in Chicago.",
+          "claim": "Sylvia turns up at Adam's door and he sends her away"
+        },
+        {
+          "episode": "S04E09",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "when Adam told her otherwise, she had a breakdown and accused him of sexual assault. Bree asks what she did and she realises that this is the reason she moved back to Fairview.",
+          "claim": "By Katherine's account, Sylvia accused Adam of sexual assault when he rejected her, and that is why the Mayfairs left Chicago"
+        },
+        {
+          "episode": "S04E08",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Sylvia is still hanging out around Adam's place, stalking him.",
+          "claim": "Sylvia stalks Adam in Fairview"
+        }
+      ],
+      "note": "Description: reworded to say who Sylvia is. The affair behind it, which S04E09 shows was real, is added as adam-sylvia-affair."
+    },
+    {
+      "id": "bree-benjamin-family",
+      "current": {
+        "source": "bree",
+        "target": "benjamin",
+        "type": "family",
+        "description": "Grandmother; pretended to be his mother to hide Danielle's pregnancy.",
+        "seasons": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "other-family"
+      },
+      "evidence": [
+        {
+          "episode": "S04E07",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Bree gets her grandson, Benjamin, circumcised despite Orson's objections, since Benjamin is not related to Orson by blood.",
+          "claim": "Benjamin is Bree's grandson, whom she raises as her own son"
+        },
+        {
+          "episode": "S04E15",
+          "source": "fandom",
+          "section": "Bree & Edie",
+          "quote": "In the statement, it is revealed that Benjamin's biological parents are actually Austin and Danielle.",
+          "claim": "Edie finds out Bree is not his mother and blackmails her, so Bree tells her friends the truth"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "danielle-benjamin-family",
+      "current": {
+        "source": "danielle",
+        "target": "benjamin",
+        "type": "family",
+        "description": "Biological mother.",
+        "seasons": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S04E06",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Adam delivers Danielle's baby boy, named Benjamin Tyson Hodge, and Bree offers to take care of him when Danielle leaves for college.",
+          "claim": "Danielle gives birth to Benjamin and leaves him with Bree"
+        },
+        {
+          "episode": "S04E06",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "At first, she doesn't want to hold her baby son, but then she does, and is clearly becoming affected by this.",
+          "claim": "Danielle is moved on holding her son, but goes through with giving him up"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "gabrielle-ellie-employment",
+      "current": {
+        "source": "gabrielle",
+        "target": "ellie",
+        "type": "employment",
+        "description": "Ellie rented a room from the Solises; actually a drug dealer.",
+        "seasons": [
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "type": "neighbor",
+        "kind": "friend",
+        "description": "Ellie rents the Solises' guest room; Gabrielle grows fond of her and helps her get away from the police."
+      },
+      "evidence": [
+        {
+          "episode": "S04E14",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Gabrielle rents out her guest room to earn some money, and an art student named Ellie responds to the classified and moves in with the Solis's.",
+          "claim": "Ellie is the Solises' lodger"
+        },
+        {
+          "episode": "S04E16",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Gaby, who feels connected with Ellie, helps her escape by telling her to go through the back door.",
+          "claim": "Gabrielle bonds with Ellie and tips her off when the police close in"
+        }
+      ],
+      "note": "Type: a lodger is not an employee, an employer or a colleague, so no employment kind fits; what the season shows between them is a friendship ('having developed a strong bond with Ellie', S04E16 Wikipedia summary). Description: 'actually a drug dealer' is true (S04E14) but says nothing about the tie; how it sours is in gabrielle-ellie-antagonistic."
+    },
+    {
+      "id": "gabrielle-ellie-antagonistic",
+      "current": {
+        "source": "gabrielle",
+        "target": "ellie",
+        "type": "antagonistic",
+        "description": "Gaby cooperates with the police investigation into Ellie's drug dealing, trying to protect her family even as she sympathizes with Ellie.",
+        "seasons": [
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "enemy",
+        "description": "Gabrielle informs on Ellie to the police, then keeps the drug money Ellie left behind and fights her for it."
+      },
+      "evidence": [
+        {
+          "episode": "S04E15",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Gabrielle and Carlos discover that Ellie is a drug dealer, and the police ask the couple to pretend not to know anything so they can catch Ellie's supplier, in exchange of ending Carlos' probation.",
+          "claim": "The Solises report Ellie and then act as informants against her"
+        },
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "Ellie goes on to say, \"I'm coming to get my money. And if one dime is missing I will throw acid in your face!\"",
+          "claim": "When Gabrielle keeps the money hidden in Ellie's teddy bear, Ellie threatens her"
+        },
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Act V",
+          "quote": "Gaby grabs the bag in her arms, gets up, runs over to the door, opens it and alerts the police that Ellie is in the house.",
+          "claim": "The two fight over the money and Gabrielle sets the police on Ellie"
+        }
+      ],
+      "note": "Description: the old one stops at Gabrielle cooperating with the police while sympathising; it leaves out that she then warns Ellie (S04E16) and that the open conflict, in S04E17, is over the money."
+    },
+    {
+      "id": "kayla-lynette-antagonistic",
+      "current": {
+        "source": "kayla",
+        "target": "lynette",
+        "type": "antagonistic",
+        "description": "Kayla manipulates the family and falsely accuses Lynette of abuse.",
+        "seasons": [
+          3,
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "enemy"
+      },
+      "evidence": [
+        {
+          "episode": "S04E15",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "She tells her that she can convince Penny to jump off the roof, causing Lynette to slap Kayla in the face.",
+          "claim": "Kayla threatens Lynette's children to get her way and Lynette slaps her"
+        },
+        {
+          "episode": "S04E16",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Later on, Kayla burns herself with a curling iron and calls the police, saying that Lynette had burned her.",
+          "claim": "Kayla falsely accuses Lynette of abuse and gets her arrested"
+        },
+        {
+          "episode": "S04E14",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Upon learning that Kayla was the one who convinced Porter and Preston to burn down Rick's restaurant, Lynette takes Kayla to a therapist, but Kayla threatens to tell the police that the twins committed the crime.",
+          "claim": "The conflict starts when Lynette learns Kayla put the twins up to the arson"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "ida-karen-friends",
+      "current": {
+        "source": "ida",
+        "target": "karen",
+        "type": "neighbor",
+        "description": "Best friends and neighbors.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "friend"
+      },
+      "evidence": [
+        {
+          "episode": "S04E09",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Karen explains she has already invited Ida to stay and that she just wants to play cards and wait the tornado out in peace.",
+          "claim": "Karen invites Ida to sit out the tornado in her basement"
+        },
+        {
+          "episode": "S04E10",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Mrs. McCluskey recites a touching poem and then they go to leave to spread Ida's ashes.",
+          "claim": "After Ida's death Karen helps scatter her ashes on the baseball field"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "ida-lynette-hero",
+      "current": {
+        "source": "ida",
+        "target": "lynette",
+        "type": "neighbor",
+        "description": "Ida sacrifices herself to save the Scavo family during the tornado.",
+        "seasons": [
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "neighbor"
+      },
+      "evidence": [
+        {
+          "episode": "S04E10",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Lynette learns that Ida sacrificed herself to save her children and Tom.",
+          "claim": "Ida gives her life to save Lynette's children and husband in the tornado"
+        },
+        {
+          "episode": "S04E10",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Lynette tells she didn't do enough for Ida, who saved her kids.",
+          "claim": "Lynette repays her by scattering her ashes where she wanted them"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "rick-tom-antagonistic",
+      "current": {
+        "source": "rick",
+        "target": "tom",
+        "type": "antagonistic",
+        "description": "Rivals; Tom feels threatened by Rick's connection to Lynette.",
+        "seasons": [
+          3,
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "rival"
+      },
+      "evidence": [
+        {
+          "episode": "S04E12",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Rick Coletti opens a pizzeria across the street from the Scavos, angering Tom, who throws a brick through his window out of jealousy.",
+          "claim": "Rick returns as a business rival and Tom vandalises his restaurant out of jealousy over Lynette"
+        },
+        {
+          "episode": "S04E13",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Tom again denies that he committed the arson and the men start to fight.",
+          "claim": "Rick accuses Tom of burning his restaurant down and they come to blows"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "susan-katherine-friends",
+      "current": {
+        "source": "susan",
+        "target": "katherine",
+        "type": "neighbor",
+        "description": "Friends, though often competitive (e.g., over Mike later).",
+        "seasons": [
+          4,
+          5,
+          6
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "friend"
+      },
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "It's Katherine Mayfair, an old friend of Susan's who used to live on Wisteria Lane several years ago. The pair hug and laugh as Bree, Lynette and Gabrielle look on.",
+          "claim": "Susan and Katherine are old friends from Katherine's first stay on the lane"
+        },
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "Katherine turns back to her and tells susan that she and Dyaln had a big fight, Susan assures her that she will cool off and come home.",
+          "claim": "Katherine confides in Susan when Dylan runs away"
+        }
+      ],
+      "note": "The description's 'competitive (e.g., over Mike later)' is not in season 4. In S04E17 Susan says Katherine has changed and 'isn't that fun anymore', and after Tim's story in S04E11 she is afraid of her, so the friendship is cool for much of the season."
+    },
+    {
+      "id": "bree-katherine-business",
+      "current": {
+        "source": "bree",
+        "target": "katherine",
+        "type": "employment",
+        "description": "Catering partners; rivalry over recipes and leadership.",
+        "seasons": [
+          4,
+          5,
+          6
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "coworker"
+      },
+      "evidence": [
+        {
+          "episode": "S04E13",
+          "source": "fandom",
+          "section": "Katherine",
+          "quote": "Katherine decides to start a business as a caterer to earn some money and she asks Bree to join.",
+          "claim": "Katherine starts a catering business and Bree becomes her partner"
+        },
+        {
+          "episode": "S04E16",
+          "source": "fandom",
+          "section": "Katherine",
+          "quote": "Katherine is delighted, and says that she and Bree will be ready for duty.",
+          "claim": "The two are hired to cater Bob and Lee's ceremony"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "bree-katherine-friends-rivals",
+      "current": {
+        "source": "bree",
+        "target": "katherine",
+        "type": "antagonistic",
+        "description": "Friends turned rivals in business and romance (especially over Mike).",
+        "seasons": [
+          4,
+          5,
+          6
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "rival",
+        "description": "Rivals as the lane's two perfectionist homemakers, until they become friends and business partners."
+      },
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "This angers Bree, initiating the rivalry between the two.",
+          "claim": "The rivalry starts on Katherine's first day, over Bree's pine tree"
+        },
+        {
+          "episode": "S04E02",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Bree is infuriated when Katherine refuses to share her secret lemon meringue pie recipe with her, prompting Bree to sneak into Katherine's house and steal the recipe.",
+          "claim": "They compete over desserts; Bree breaks into Katherine's house for a recipe"
+        },
+        {
+          "episode": "S04E12",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Bree feels that Katherine is trying to steal the spotlight and purposely gives her food poisoning",
+          "claim": "Planning the Founders' Ball together, Bree lets Katherine eat spoiled dip"
+        }
+      ],
+      "note": "Description: in season 4 the order is the reverse of 'friends turned rivals' (rivals from S04E01, friends from the end of S04E12), and nothing involves Mike or any romance. The friendship is added as bree-katherine-friend."
+    },
+    {
+      "id": "susan-katherine-mike-triangle",
+      "current": {
+        "source": "susan",
+        "target": "katherine",
+        "type": "antagonistic",
+        "description": "Rivalry over Mike after Susan and Mike split.",
+        "seasons": [
+          4,
+          5,
+          6
+        ]
+      },
+      "verdict": "absent",
+      "evidence": [],
+      "note": "Read all 17 episode files: Susan and Mike are married for the whole of season 4 and Katherine shows no interest in Mike in any of them. The break-up of Susan and Mike appears only in the five-years-later epilogue of S04E17, which shows Susan with another man and says nothing about Katherine and Mike."
+    },
+    {
+      "id": "gabrielle-boblee-friends",
+      "current": {
+        "source": "gabrielle",
+        "target": "bob",
+        "type": "neighbor",
+        "description": "Neighbors; Bob and Lee often comment on Gaby’s drama.",
+        "seasons": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "neighbor"
+      },
+      "evidence": [
+        {
+          "episode": "S04E14",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Gabrielle then asks Bob to act as someone who wants to have sex with Ellie to catch her in the act.",
+          "claim": "Gabrielle ropes her neighbours Bob and Lee into testing whether Ellie is a prostitute"
+        }
+      ],
+      "note": "This is the only dealing between Gabrielle and Bob that the season 4 files describe."
+    },
+    {
+      "id": "bob-lee-married",
+      "current": {
+        "source": "bob",
+        "target": "lee",
+        "type": "family",
+        "description": "Married couple; the primary gay couple on Wisteria Lane.",
+        "seasons": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "spouse"
+      },
+      "evidence": [
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Act V",
+          "quote": "We see the people watch as Bob and Lee exchange the rings",
+          "claim": "Bob and Lee hold their commitment ceremony on the lane in the season finale"
+        },
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "they both say that they do and Lynette tells them to go out there and get committed",
+          "claim": "After nearly calling it off over an ice sculpture, they go through with it"
+        }
+      ],
+      "note": "Holds for season 4 only from the last act of the finale. Until then the files call them partners (S04E04: 'Bob Hunter and his partner Lee'), which is added as bob-lee-dating. The files call the event a commitment ceremony, a wedding and (Wikipedia) an engagement party."
+    },
+    {
+      "id": "bree-boblee-neighbors",
+      "current": {
+        "source": "bree",
+        "target": "bob",
+        "type": "neighbor",
+        "description": "Neighbors and occasional allies in neighborhood politics.",
+        "seasons": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "neighbor"
+      },
+      "evidence": [
+        {
+          "episode": "S04E06",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Bob and Lee invite Bree and her family to their costume party.",
+          "claim": "Bob and Lee invite Bree to their Halloween party"
+        },
+        {
+          "episode": "S04E10",
+          "source": "fandom",
+          "section": "Susan & Bree",
+          "quote": "But Bree has been introduced to a contractor by Bob and Lee so they won't be around long.",
+          "claim": "Bob and Lee find Bree a contractor after the tornado"
+        }
+      ],
+      "note": "The description's 'allies in neighborhood politics' is not shown in season 4."
+    },
+    {
+      "id": "victor-milton-family",
+      "current": {
+        "source": "victor",
+        "target": "milton",
+        "type": "family",
+        "description": "Father and son.",
+        "seasons": [
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "milton",
+        "target": "victor",
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S04E06",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Gabrielle leaves Victor a voicemail saying that she is leaving him, but is bribed with a large check by his father, Milton Lang, to stay married to Victor for 13 more months until he has been elected as governor.",
+          "claim": "Milton is Victor's father and protects his run for governor"
+        },
+        {
+          "episode": "S04E10",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Victor's father Milton Lang joins Gabrielle at the church for Victor's funeral.",
+          "claim": "Milton buries his son"
+        }
+      ],
+      "note": "Direction: Milton is the parent, so by the parent rule he must be the source; the record has Victor as source."
+    },
+    {
+      "id": "gabrielle-milton-antagonistic",
+      "current": {
+        "source": "gabrielle",
+        "target": "milton",
+        "type": "antagonistic",
+        "description": "Milton cuts Gaby out of Victor's will; views her as a gold digger.",
+        "seasons": [
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "enemy",
+        "description": "Victor's father offers Gabrielle money to stay in the marriage and, once Victor is dead, leaves her with nothing and orders her out of the funeral."
+      },
+      "evidence": [
+        {
+          "episode": "S04E10",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "He wants her to leave the funeral and threatens to reveal her affair to the congregation unless she exits.",
+          "claim": "Milton tells Gabrielle she inherits nothing and forces her out of Victor's funeral"
+        },
+        {
+          "episode": "S04E06",
+          "source": "fandom",
+          "section": "Gabrielle & Edie",
+          "quote": "He offers her a large check, which she can cash in 13 months -- if she stays married til Victor's been elected as governor.",
+          "claim": "Earlier, Milton intercepts her message to Victor and tries to buy her loyalty"
+        }
+      ],
+      "note": "Description: 'views her as a gold digger' is in no season 4 file, and on the money the two sources differ: Fandom says 'all of Victor's money was in Milton's name', Wikipedia that she was 'cut out of Victor's will, as Milton owns all of it'. The new wording keeps to what both support."
+    },
+    {
+      "id": "mike-adele-family",
+      "current": {
+        "source": "mike",
+        "target": "adele",
+        "type": "family",
+        "description": "Mother and son.",
+        "seasons": [
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "adele",
+        "target": "mike",
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S04E15",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Susan then goes into labor for real later at home when Mike confesses to his mother that certain things she had said hurt Susan's feelings.",
+          "claim": "Adele is Mike's mother; he finally stands up to her for Susan"
+        }
+      ],
+      "note": "Direction: Adele is the parent, so by the parent rule she must be the source; the record has Mike as source."
+    },
+    {
+      "id": "susan-adele-antagonistic",
+      "current": {
+        "source": "susan",
+        "target": "adele",
+        "type": "antagonistic",
+        "description": "Adele criticizes Susan's cooking and housekeeping.",
+        "seasons": [
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "type": "family",
+        "kind": "in-law",
+        "description": "Mother-in-law and daughter-in-law; Adele finds fault with Susan as a homemaker throughout her visit."
+      },
+      "evidence": [
+        {
+          "episode": "S04E15",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Susan is visited by Mike's mother, Adele, who happens to be very critical towards her daughter-in-law.",
+          "claim": "Adele is Susan's mother-in-law and criticises her"
+        },
+        {
+          "episode": "S04E15",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "As Adele rambles on about Susan's shortcomings, deciding that she would stay to spruce up the house, Susan fakes labor by spilling her club soda on her leg.",
+          "claim": "Susan fakes going into labour to escape Adele's criticism"
+        }
+      ],
+      "note": "Type: what ties them is that Adele is Susan's mother-in-law. Her carping during one visit (S04E15) is not a feud or a rivalry, so no antagonistic kind fits; in-law does, with the friction moved into the description."
+    },
+    {
+      "id": "mike-nick-family",
+      "current": {
+        "source": "mike",
+        "target": "nickdelfino",
+        "type": "family",
+        "description": "Father and son; Mike is estranged from him.",
+        "seasons": [
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "nickdelfino",
+        "target": "mike",
+        "kind": "parent",
+        "description": "Father and son; Nick is serving life for murder and Mike had told Susan he was dead."
+      },
+      "evidence": [
+        {
+          "episode": "S04E06",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Susan discovers that Mike's father, Nick, whom he claimed was dead, is actually in prison for murder.",
+          "claim": "Nick is Mike's father; Mike had hidden that he is alive and in prison"
+        },
+        {
+          "episode": "S04E06",
+          "source": "fandom",
+          "section": "Mike",
+          "quote": "She thinks his dad's an evil man, while Mike thinks his dad was a good person who snapped.",
+          "claim": "Mike visits Nick with Susan and defends him to her"
+        }
+      ],
+      "note": "Direction: Nick is the parent, so by the parent rule he must be the source. Description: 'estranged' is not what S04E06 shows (Mike visits him and speaks well of him); what he did was pass him off as dead."
+    },
+    {
+      "id": "susan-nick-antagonistic",
+      "current": {
+        "source": "susan",
+        "target": "nickdelfino",
+        "type": "antagonistic",
+        "description": "Susan confronts Nick in prison about being absent from Mike's life.",
+        "seasons": [
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "type": "family",
+        "kind": "in-law",
+        "description": "Father-in-law and daughter-in-law; Susan visits Nick in prison, troubled that her child's grandfather shows no remorse for the murder he committed."
+      },
+      "evidence": [
+        {
+          "episode": "S04E06",
+          "source": "fandom",
+          "section": "Mike",
+          "quote": "Mike's dad tells his daughter-in-law that if he thought about what he'd done, he'd go crazy.",
+          "claim": "Susan is Nick's daughter-in-law; she goes back alone to ask him about his conscience"
+        },
+        {
+          "episode": "S04E06",
+          "source": "fandom",
+          "section": "Mike",
+          "quote": "She's worried that her baby's grandfather lacks a conscience, and she doesn't know what she'd do if her baby had no soul like him.",
+          "claim": "Her worry is about what her baby may inherit"
+        }
+      ],
+      "note": "Type and description: the old description is wrong. Susan does not confront Nick about being absent from Mike's life; she asks whom he killed and whether he feels remorse, and he warns her to keep an eye on Mike. Two prison visits in one episode are not a conflict that lasts, so the tie is recorded as what it is, in-law."
+    },
+    {
+      "id": "katherine-tim-romantic",
+      "current": {
+        "source": "katherine",
+        "target": "tim",
+        "type": "romantic",
+        "description": "Affair; Tim is Susan's younger cousin.",
+        "seasons": [
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "affair",
+        "description": "Tim lost his virginity to Katherine as a teenager, during her first stay on Wisteria Lane; they sleep together again when he visits Susan twelve years later."
+      },
+      "evidence": [
+        {
+          "episode": "S04E11",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "While Mike is in rehab, Susan receives a visit from her handsome cousin Tim, whom she catches having sex with Katherine.",
+          "claim": "Katherine and Tim sleep together in S04E11, just after she has thrown Adam out"
+        },
+        {
+          "episode": "S04E11",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Tim reveals to Susan that he lost his virginity to Katherine when he was 16 but later witnessed her hitting her ex-husband with a candlestick during a heated argument.",
+          "claim": "They first slept together when Tim was 16"
+        }
+      ],
+      "note": "Description: no season 4 file says Tim is Susan's 'younger' cousin, and that fact belongs to susan-tim-family anyway."
+    },
+    {
+      "id": "susan-tim-family",
+      "current": {
+        "source": "susan",
+        "target": "tim",
+        "type": "family",
+        "description": "Cousins.",
+        "seasons": [
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "other-family"
+      },
+      "evidence": [
+        {
+          "episode": "S04E11",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Susan's cousin, Tim comes to town to help her with finances while Mike is in rehab.",
+          "claim": "Tim is Susan's cousin and helps her with her finances"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "lynette-glen-family",
+      "current": {
+        "source": "lynette",
+        "target": "glen",
+        "type": "family",
+        "description": "Stepfather and stepdaughter.",
+        "seasons": [
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "glen",
+        "target": "lynette",
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S04E08",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Lynette's surprised to find her stepfather Glen at her home. They haven't seen each other in years! They hug.",
+          "claim": "Glen is Lynette's former stepfather; they are fond of each other"
+        },
+        {
+          "episode": "S04E08",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Lynette tries to find Stella with the help of her stepfather, Glen, only to discover that Glen left Stella because he is gay.",
+          "claim": "Glen helps Lynette find Stella"
+        }
+      ],
+      "note": "Direction: Glen is the (step)parent, so by the parent rule he must be the source; the record has Lynette as source."
+    },
+    {
+      "id": "bree-sykes-neighbor",
+      "current": {
+        "source": "bree",
+        "target": "sykes",
+        "type": "neighbor",
+        "description": "Her minister; Bree often seeks his counsel.",
+        "seasons": [
+          3,
+          4,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "proposed": {
+        "type": "employment",
+        "kind": "professional"
+      },
+      "evidence": [
+        {
+          "episode": "S04E11",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Next Sunday, the minister asks where Lynette is because he liked the way she talked back and gives Bree credit for bringing such a nice new person.",
+          "claim": "The minister of Bree's church praises her for bringing Lynette"
+        },
+        {
+          "episode": "S04E11",
+          "source": "fandom",
+          "section": "Cast",
+          "quote": "Dakin Matthews - Reverend Sikes",
+          "claim": "The minister in this episode is Reverend Sikes (the plot does not name him)"
+        }
+      ],
+      "note": "Type: a minister and a member of his congregation is the kind of tie the README files under professional, which belongs to employment, not neighbor. Weak points: the plot calls him only 'the minister', so the name comes from the cast list; and season 4 shows nothing of Bree 'seeking his counsel'."
+    },
+    {
+      "id": "susan-mike-spouse",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "susan",
+        "target": "mike",
+        "type": "family",
+        "kind": "spouse",
+        "description": "Husband and wife; parents of a son."
+      },
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Susan presents Mike with a card to celebrate their one month anniversary.",
+          "claim": "Susan and Mike have been married for a month when the season opens"
+        },
+        {
+          "episode": "S04E09",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "She then tells Mike if he doesn't go to rehab immediately, that she will leave him and take the baby.",
+          "claim": "Susan forces Mike into rehab for his painkiller addiction"
+        },
+        {
+          "episode": "S04E16",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Lynette, Bree, and Gabrielle meet Susan and Mike's newborn son, whom Mike wants to name Maynard after his recently deceased grandfather.",
+          "claim": "Their son is born in S04E15 and named Maynard"
+        }
+      ],
+      "note": "New. The graph has only susan-mike-romantic for this pair; in season 4 they are married throughout, and the season's test of the marriage (Mike's addiction to painkillers) is in the evidence. The epilogue of S04E17, five years later, shows Susan with another man."
+    },
+    {
+      "id": "bree-orson-spouse",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "bree",
+        "target": "orson",
+        "type": "family",
+        "kind": "spouse",
+        "description": "Husband and wife; Orson is Bree's second husband."
+      },
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "wikipedia-article",
+          "section": "Plot",
+          "quote": "Bree and her husband, Orson (Kyle MacLachlan), find it increasingly difficult to stage her fake pregnancy.",
+          "claim": "Orson is Bree's husband and her accomplice in the pregnancy hoax"
+        },
+        {
+          "episode": "S04E13",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "When Mike and Susan learn the truth about the hit-and-run, Susan forbids Orson from coming near her family, while Bree throws him out of her house.",
+          "claim": "Bree throws Orson out over the hit-and-run"
+        },
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "she tells him, again, to turn himself into the police and let justice run its course.",
+          "claim": "At the end of the season they are still apart: Bree will take him back only if he turns himself in"
+        }
+      ],
+      "note": "New. The graph has only bree-orson-romantic (type romantic) for this pair; in season 4 they are married throughout, though separated from S04E13 over the hit-and-run. 'Second husband': S04E04 calls Phyllis 'Bree's first mother-in-law'."
+    },
+    {
+      "id": "gabrielle-victor-spouse",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "gabrielle",
+        "target": "victor",
+        "type": "family",
+        "kind": "spouse",
+        "description": "Husband and wife; Gabrielle is unfaithful with Carlos from their wedding night, and the marriage ends with Victor's death."
+      },
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Gabrielle angrily hangs up on Carlos and Victor asks her if she is coming to bed as after all, it is their wedding night.",
+          "claim": "Gabrielle and Victor are newly married; she had meant to run off with Carlos that very night"
+        },
+        {
+          "episode": "S04E07",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "During a boat trip, Gabrielle knocks Victor overboard after mistakenly assuming he was going to kill her for her affair with Carlos.",
+          "claim": "Once Victor knows about the affair, Gabrielle knocks him into the sea, twice, and leaves him for dead"
+        },
+        {
+          "episode": "S04E09",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Victor pursues Carlos with a gun, but is fatally impaled by a flying fence post",
+          "claim": "The marriage ends when Victor is killed in the tornado"
+        }
+      ],
+      "note": "New. The graph has only gabrielle-victor-romantic (type romantic) for this pair; in season 4 they are married from the first scene. The open conflict of S04E07-S04E09 is added as gabrielle-victor-enemy."
+    },
+    {
+      "id": "gabrielle-carlos-affair",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "gabrielle",
+        "target": "carlos",
+        "type": "romantic",
+        "kind": "affair",
+        "description": "Divorced from each other, they become lovers again behind the backs of Gabrielle's husband Victor and Carlos's girlfriend Edie."
+      },
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "Carlos then tells Gaby that he needs to be with her and the two of them then kiss behind his car.",
+          "claim": "The affair starts in S04E01, while she is married to Victor and he lives with Edie"
+        },
+        {
+          "episode": "S04E05",
+          "source": "fandom",
+          "section": "Gabrielle & Edie",
+          "quote": "As they kiss, a P.I. snaps pictures of them together.",
+          "claim": "Edie has them photographed; she later shows the pictures to Victor"
+        },
+        {
+          "episode": "S04E09",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "Gabrielle reveals to the girls that she and Carlos had finally gotten back together",
+          "claim": "By S04E09 they are openly together and about to leave town"
+        }
+      ],
+      "note": "New. The graph's gabrielle-carlos-marriage is a marriage record; for S04E01-S04E10 the two are ex-spouses having an affair, and they remarry in S04E11."
+    },
+    {
+      "id": "edie-carlos-dating",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "edie",
+        "target": "carlos",
+        "type": "romantic",
+        "kind": "dating",
+        "description": "Live-in couple; Edie holds on to Carlos with a staged suicide and then blackmail, until he walks out."
+      },
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Edie then blackmails Carlos into staying with her, or she'll tell the police about the account.",
+          "claim": "Edie keeps Carlos by threatening to expose his offshore account"
+        },
+        {
+          "episode": "S04E02",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Edie blackmails Carlos with the Cayman Islands account and forces him to get engaged to her.",
+          "claim": "She forces an engagement"
+        },
+        {
+          "episode": "S04E06",
+          "source": "fandom",
+          "section": "Gabrielle & Edie",
+          "quote": "Edie comes home to find Carlos moving out.",
+          "claim": "Carlos leaves her in S04E06, having moved the money out of her reach"
+        }
+      ],
+      "note": "New. The graph has no record at all of Edie and Carlos as a couple (it only has carlos-travers-family in season 3, 'while dating Edie'); in season 4 they live together until S04E06."
+    },
+    {
+      "id": "edie-gabrielle-rival",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "edie",
+        "target": "gabrielle",
+        "type": "antagonistic",
+        "kind": "rival",
+        "description": "Rivals for Carlos; Edie exposes Gabrielle's affair to her husband and the two fight over Carlos's hidden money."
+      },
+      "evidence": [
+        {
+          "episode": "S04E06",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Victor tells Gabrielle he is willing to do anything to save their marriage, before Edie vengefully exposes Gabrielle and Carlos' affair to Victor.",
+          "claim": "Edie takes revenge for the affair by telling Victor"
+        },
+        {
+          "episode": "S04E09",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Gabrielle and Edie fight for the only copy of the paperwork for Carlos' Cayman Islands account but lose it because of the tornado.",
+          "claim": "They fight over the papers to Carlos's offshore account"
+        }
+      ],
+      "note": "New. The graph's only Edie-Gabrielle record is a neighbor one; season 4 turns on their rivalry over Carlos (S04E01-S04E09)."
+    },
+    {
+      "id": "victor-carlos-enemy",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "victor",
+        "target": "carlos",
+        "type": "antagonistic",
+        "kind": "enemy",
+        "description": "Victor tries to kill Carlos for his affair with Gabrielle."
+      },
+      "evidence": [
+        {
+          "episode": "S04E07",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "After Gabrielle and Carlos bring Victor back on board, Victor threatens Carlos with a knife",
+          "claim": "Victor attacks Carlos on the boat"
+        },
+        {
+          "episode": "S04E09",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Victor then asks if Carlos is done, when he says yes, he suddenly, without any warning, takes a shot at Carlos with the gun.",
+          "claim": "Victor lies in wait for Carlos with a gun and shoots at him as the tornado arrives"
+        }
+      ],
+      "note": "New. Not a killer record: Victor is killed by the storm, not by Carlos."
+    },
+    {
+      "id": "edie-bree-enemy",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "edie",
+        "target": "bree",
+        "type": "antagonistic",
+        "kind": "enemy",
+        "description": "A feud that starts when Edie kisses Orson: Bree sabotages Edie's business, Edie blackmails Bree, and Bree's friends cut Edie off."
+      },
+      "evidence": [
+        {
+          "episode": "S04E15",
+          "source": "fandom",
+          "section": "Bree & Edie",
+          "quote": "When Bree slaps Edie across her face, this marks a full scale war between them.",
+          "claim": "Bree confronts Edie over the kiss with Orson and war breaks out"
+        },
+        {
+          "episode": "S04E15",
+          "source": "fandom",
+          "section": "Bree & Edie",
+          "quote": "Edie then blackmails Bree to be kind to her and do whatever she wants, or all her secrets will be exposed.",
+          "claim": "Edie learns the truth about Benjamin and blackmails Bree with it"
+        },
+        {
+          "episode": "S04E14",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Bree gives Orson an ultimatum to turn himself in for running over Mike, but he refuses and moves in with Edie, who kisses him while they are drunk; Bree sees them through a window.",
+          "claim": "The cause: Edie takes Orson in and kisses him"
+        }
+      ],
+      "note": "New. The graph's only Edie-Bree record is a neighbor one."
+    },
+    {
+      "id": "orson-mike-antagonistic",
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "enemy"
+      },
+      "evidence": [
+        {
+          "episode": "S04E12",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Orson starts sleepwalking because of his guilt over running over Mike and confesses the truth in front of Julie.",
+          "claim": "Orson's guilt over having run Mike down comes out in his sleep"
+        },
+        {
+          "episode": "S04E13",
+          "source": "fandom",
+          "section": "Susan & Bree",
+          "quote": "Mike learns the truth about his nearly fatal accident when he confronts Orson the next day, when Orson breaks into tears and asks him for his forgiveness.",
+          "claim": "Mike confronts Orson, who breaks down and asks his forgiveness"
+        },
+        {
+          "episode": "S04E08",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Mike brings up the accident that Orson caused and Orson hands over the prescription.",
+          "claim": "Earlier, Orson's guilt makes him write Mike a prescription for painkillers"
+        }
+      ],
+      "note": "The graph places this record in season 2 only. Season 4 builds a storyline on it (S04E08, S04E12-S04E14, S04E17): the hit-and-run comes to light and costs Orson his place in Bree's house."
+    },
+    {
+      "id": "gabrielle-johnrowland-affair",
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "affair"
+      },
+      "evidence": [
+        {
+          "episode": "S04E05",
+          "source": "fandom",
+          "section": "Gabrielle & Edie",
+          "quote": "He wants to start an affair again and kisses her. Gabrielle tries to shoo him away but he reminds her of how much she complained about Carlos and how they snuck around behind Carlos back.",
+          "claim": "John, now married, tries to restart the affair and Gabrielle turns him down"
+        },
+        {
+          "episode": "S04E03",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Katherine accuses Gabrielle of flirting with Adam and brings up Gabrielle's affair with John, upsetting Victor",
+          "claim": "The old affair is thrown at Gabrielle in front of Victor"
+        }
+      ],
+      "note": "The graph places this record in seasons 1 and 2. The affair is not resumed in season 4, but S04E03 and S04E05 build on it; whether a refused attempt counts as season 4 is the orchestrator's call."
+    },
+    {
+      "id": "carlos-johnrowland-conflict",
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "rival"
+      },
+      "evidence": [
+        {
+          "episode": "S04E05",
+          "source": "fandom",
+          "section": "Gabrielle & Edie",
+          "quote": "Carlos has forgiven John for sleeping with Gabrielle, and when John says he fell in love with Gabrielle, Carlos forgives him for that too.",
+          "claim": "Carlos goes to John's house and forgives him, which ends the old conflict"
+        }
+      ],
+      "note": "The graph places this record in seasons 1 and 2. Season 4 shows its end, in one scene of S04E05; whether that counts as season 4 is the orchestrator's call."
+    },
+    {
+      "id": "bree-phyllis-family",
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "in-law"
+      },
+      "evidence": [
+        {
+          "episode": "S04E04",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "The guests include Bree's first mother-in-law, Phyllis.",
+          "claim": "Phyllis, Rex's mother, comes to Bree's baby shower"
+        },
+        {
+          "episode": "S04E05",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Bree and Phyllis have a few moments together, as Phyllis declares she thought having the baby would be like having a part of Rex back.",
+          "claim": "They make peace over the baby, in whom Phyllis sees something of Rex"
+        }
+      ],
+      "note": "The graph places this record in season 2 only; Phyllis is back in S04E04 and S04E05."
+    },
+    {
+      "id": "bree-phyllis-antagonistic",
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "rival"
+      },
+      "evidence": [
+        {
+          "episode": "S04E04",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Nevertheless, Phyllis secretly takes Danielle away from the convent to help her raise the baby.",
+          "claim": "Phyllis discovers the fake pregnancy and takes Danielle away to raise the baby with her"
+        },
+        {
+          "episode": "S04E04",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "As usual, Bree and Phyllis argue, with their latest argument being over the sable coat Phyllis gave her years before.",
+          "claim": "The two quarrel whenever they meet"
+        }
+      ],
+      "note": "The graph places this record in season 2 only, with a description about Rex's death; in season 4 the quarrel is over who raises Danielle's baby (S04E04, S04E05)."
+    },
+    {
+      "id": "phyllis-danielle-other-family",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "phyllis",
+        "target": "danielle",
+        "type": "family",
+        "kind": "other-family",
+        "description": "Grandmother and granddaughter; Phyllis takes the pregnant Danielle in and wants to raise the baby with her."
+      },
+      "evidence": [
+        {
+          "episode": "S04E04",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Still later, Phyllis meets Danielle at the convent and says she's taking her away.",
+          "claim": "Phyllis takes Danielle out of the convent"
+        },
+        {
+          "episode": "S04E05",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Danielle says goodbye to her grandmother.",
+          "claim": "Phyllis is Danielle's grandmother; Danielle leaves her to go home with Bree"
+        }
+      ],
+      "note": "New."
+    },
+    {
+      "id": "lynette-penny-parent",
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Trivia",
+          "quote": "Lynette had Preston, Porter, Parker and Penny, and stepdaughter Kayla",
+          "claim": "Penny is Lynette's daughter"
+        },
+        {
+          "episode": "S04E15",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "When Kayla threatens to hurt Penny, Lynette slaps Kayla, who in turn calls to tell the counselor that Lynette has been hitting her.",
+          "claim": "Lynette lashes out at Kayla to protect Penny"
+        }
+      ],
+      "note": "The graph starts this record in season 5; Penny is on screen in season 4."
+    },
+    {
+      "id": "tom-penny-parent",
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S04E10",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "A firefighter rescues Penny, the boys, Kayla, and Tom.",
+          "claim": "Tom is buried with Penny and the other children in Karen's basement and rescued with them"
+        },
+        {
+          "episode": "S04E10",
+          "source": "fandom",
+          "section": "Summary",
+          "quote": "Lynette's husband, Tom, and all their children survived",
+          "claim": "The children in the basement, Penny among them, are Tom's and Lynette's"
+        }
+      ],
+      "note": "The graph starts this record in season 5; Penny is on screen in season 4. No season 4 file shows Tom and Penny in a scene of their own."
+    },
+    {
+      "id": "susan-mj-family",
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S04E15",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Susan asks Mike to make Adele apologize and goes into labor, giving birth to a baby boy.",
+          "claim": "Susan gives birth to her son in S04E15"
+        },
+        {
+          "episode": "S04E16",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Susan decides to change the name to Connor, and Mike finds out.",
+          "claim": "Susan fights the name Maynard before accepting it"
+        }
+      ],
+      "note": "The graph starts this record in season 5; the boy is born and named in season 4."
+    },
+    {
+      "id": "mike-mj-family",
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S04E16",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Lynette, Bree, and Gabrielle meet Susan and Mike's newborn son, whom Mike wants to name Maynard after his recently deceased grandfather.",
+          "claim": "Mike is the father and names the boy after his own grandfather"
+        }
+      ],
+      "note": "The graph starts this record in season 5; the boy is born and named in season 4."
+    },
+    {
+      "id": "gabrielle-juanita-family",
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Epilogue",
+          "quote": "She is shocked and mad to see that her daughter, Juanita, has her face covered in make-up, Juanita says that they're playing fashion model.",
+          "claim": "In the five-years-later epilogue Gabrielle is the mother of Juanita"
+        }
+      ],
+      "note": "The graph starts this record in season 5; it is first shown in the flash-forward that ends S04E17."
+    },
+    {
+      "id": "gabrielle-celia-family",
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "parent"
+      },
+      "evidence": [
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Epilogue",
+          "quote": "as Gaby's other daughter, Celia, runs out of the room in one of Gaby's designer dresses.",
+          "claim": "In the five-years-later epilogue Gabrielle is the mother of Celia"
+        }
+      ],
+      "note": "The graph starts this record in season 5; it is first shown in the flash-forward that ends S04E17."
+    },
+    {
+      "id": "lynette-lydia-family",
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "sibling"
+      },
+      "evidence": [
+        {
+          "episode": "S04E07",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Lynette tries to get her other sister, Lydia, to take Stella back, but Lydia, who is still in therapy after the two years Stella spent with her, refuses.",
+          "claim": "Lydia is Lynette's sister; Lynette asks her to take their mother in"
+        },
+        {
+          "episode": "S04E07",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "She tells them not to visit for a few years, since it will take that long for her to stop hating them.",
+          "claim": "Lynette falls out with both sisters over their refusal"
+        }
+      ],
+      "note": "The graph places this record in season 8 only, with a description about that season; Lydia also appears in S04E07."
+    },
+    {
+      "id": "lynette-lucylindquist-sibling",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "lynette",
+        "target": "lucylindquist",
+        "type": "family",
+        "kind": "sibling",
+        "description": "Sisters."
+      },
+      "evidence": [
+        {
+          "episode": "S04E07",
+          "source": "fandom",
+          "section": "Summary",
+          "quote": "Lynette's sisters Lydia and Lucy come to visit.",
+          "claim": "Lucy is Lynette's sister"
+        },
+        {
+          "episode": "S04E07",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Lynette's sisters say that they do not owe Stella anything since she was such a terrible mother to them and Lynette cannot believe they do not care.",
+          "claim": "Lynette quarrels with her sisters over who should take Stella"
+        }
+      ],
+      "note": "New."
+    },
+    {
+      "id": "stella-lydia-parent",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "stella",
+        "target": "lydia",
+        "type": "family",
+        "kind": "parent",
+        "description": "Mother and daughter; Lydia refuses to have Stella live with her again."
+      },
+      "evidence": [
+        {
+          "episode": "S04E07",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Lynette tries to get her other sister, Lydia, to take Stella back, but Lydia, who is still in therapy after the two years Stella spent with her, refuses.",
+          "claim": "Lydia, who had her mother Stella living with her for two years, will not take her back"
+        },
+        {
+          "episode": "S04E07",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Stella leaves after learning none of her daughters want her to live with them.",
+          "claim": "Stella is the mother of the three sisters and leaves when she overhears them"
+        }
+      ],
+      "note": "New."
+    },
+    {
+      "id": "stella-lucylindquist-parent",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "stella",
+        "target": "lucylindquist",
+        "type": "family",
+        "kind": "parent",
+        "description": "Mother and daughter; Lucy threw Stella out and refuses to take her back."
+      },
+      "evidence": [
+        {
+          "episode": "S04E07",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "she admits she has nowhere to go since her other daughter, Lucy, kicked her out",
+          "claim": "Lucy is Stella's daughter and has thrown her out"
+        },
+        {
+          "episode": "S04E07",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Lucy also refuses to take Stella in, having spent one year with her.",
+          "claim": "Lucy refuses to have Stella back"
+        }
+      ],
+      "note": "New."
+    },
+    {
+      "id": "lynette-kayla-parent",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "lynette",
+        "target": "kayla",
+        "type": "family",
+        "kind": "parent",
+        "description": "Stepmother and stepdaughter."
+      },
+      "evidence": [
+        {
+          "episode": "S04E15",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Lynette is pushed to her limit by her evil stepdaughter Kayla, who threatens to break up their family",
+          "claim": "Kayla is Lynette's stepdaughter and lives with the Scavos"
+        },
+        {
+          "episode": "S04E15",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Later, Dr. Dolan suggests that Lynette and Kayla should spend more time together as often as possible to have a parent-child bond.",
+          "claim": "A counselor pushes Lynette to act as a mother to Kayla"
+        }
+      ],
+      "note": "New. The graph has only the antagonistic record for this pair; the family tie it rests on is missing."
+    },
+    {
+      "id": "julie-dylan-friend",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "julie",
+        "target": "dylan",
+        "type": "neighbor",
+        "kind": "friend",
+        "description": "Friends; Julie, who was best friends as a child with the Dylan this girl replaced, helps her look into a past she cannot remember."
+      },
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "fandom",
+          "section": "Epilogue",
+          "quote": "\"It's just, Dylan and I used to be best friends. I mean we did everything together. Well, that girl I've been hanging out with...and I know this is going to sound crazy but, that's not the same girl,\"",
+          "claim": "Julie was the real Dylan's best friend and senses that this Dylan is someone else"
+        },
+        {
+          "episode": "S04E03",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Julie and Dylan break into Dylan's old room to investigate Dylan's past, but Katherine catches them and orders Dylan to stay away from Julie.",
+          "claim": "The two investigate Dylan's past together"
+        },
+        {
+          "episode": "S04E12",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Julie convinces Dylan to come to the Founder's Ball to enjoy herself and take her mind off her father.",
+          "claim": "They are still friends later in the season"
+        }
+      ],
+      "note": "New. The childhood friendship was with Katherine's biological daughter; the dylan node is the girl adopted in her place (see the note on dylan), so the description keeps the two apart."
+    },
+    {
+      "id": "adam-dylan-parent",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "adam",
+        "target": "dylan",
+        "type": "family",
+        "kind": "parent",
+        "description": "Stepfather and stepdaughter."
+      },
+      "evidence": [
+        {
+          "episode": "S04E11",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Dylan shows Julie the note (which states that her father was murdered) and tries to contact her stepfather to know more",
+          "claim": "Adam is Dylan's stepfather; she turns to him about Lillian's note"
+        },
+        {
+          "episode": "S04E10",
+          "source": "fandom",
+          "section": "Katherine",
+          "quote": "Dylan learns Adam's moving out and isn't happy.",
+          "claim": "Dylan is upset when Adam moves out"
+        }
+      ],
+      "note": "New."
+    },
+    {
+      "id": "mike-julie-parent",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "mike",
+        "target": "julie",
+        "type": "family",
+        "kind": "parent",
+        "description": "Stepfather and stepdaughter."
+      },
+      "evidence": [
+        {
+          "episode": "S04E02",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Susan tries to involve Mike as a parent in her house, but she becomes torn when he convinces her to forbid Julie from attending a wild house party.",
+          "claim": "Married to Susan, Mike starts acting as a parent to Julie"
+        },
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "he just inherited five grand from Grandpa Maynard and that he'd really like to use it to help out Julie.",
+          "claim": "Mike offers his inheritance to pay for Julie's internship"
+        }
+      ],
+      "note": "New. No season 4 file uses the word stepfather for Mike; the tie follows from his marriage to Julie's mother and from these scenes."
+    },
+    {
+      "id": "orson-benjamin-other-family",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "orson",
+        "target": "benjamin",
+        "type": "family",
+        "kind": "other-family",
+        "description": "Step-grandfather; Orson passes as the baby's father in Bree's pretence."
+      },
+      "evidence": [
+        {
+          "episode": "S04E07",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "He wants to know if she considers him to be the baby's father since he does not just want to be a glorified babysitter.",
+          "claim": "Orson wants a real say as Benjamin's father after Bree has him circumcised behind his back"
+        },
+        {
+          "episode": "S04E07",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Bree gets her grandson, Benjamin, circumcised despite Orson's objections, since Benjamin is not related to Orson by blood.",
+          "claim": "Orson is no blood relation of Benjamin"
+        }
+      ],
+      "note": "New."
+    },
+    {
+      "id": "andrew-danielle-sibling",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "andrew",
+        "target": "danielle",
+        "type": "family",
+        "kind": "sibling",
+        "description": "Brother and sister."
+      },
+      "evidence": [
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Trivia",
+          "quote": "Bree had Andrew and Danielle, and grandson Benjamin, who posed as her son",
+          "claim": "Andrew and Danielle are both Bree's children"
+        },
+        {
+          "episode": "S04E05",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Andrew knows what Danielle cares about: herself, and having fun.",
+          "claim": "Andrew works out how to lure his sister back from Phyllis"
+        }
+      ],
+      "note": "New. The graph has no sibling record for Andrew and Danielle in any season."
+    },
+    {
+      "id": "preston-porter-sibling",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "preston",
+        "target": "porter",
+        "type": "family",
+        "kind": "sibling",
+        "description": "Twin brothers."
+      },
+      "evidence": [
+        {
+          "episode": "S04E14",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "The twins, Preston and Porter are punished to do chores for burning Rick's restaurant.",
+          "claim": "Preston and Porter are twins and act together, here in setting fire to Rick's restaurant"
+        }
+      ],
+      "note": "New. The graph has no sibling records among the Scavo children; only the twins are proposed here."
+    },
+    {
+      "id": "adam-susan-professional",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "adam",
+        "target": "susan",
+        "type": "employment",
+        "kind": "professional",
+        "description": "Adam is Susan's gynecologist."
+      },
+      "evidence": [
+        {
+          "episode": "S04E01",
+          "source": "wikipedia-article",
+          "section": "Plot",
+          "quote": "However, Adam later informs Susan that his earlier assessment was a mistake and that she is pregnant.",
+          "claim": "Adam examines Susan, suspects menopause and then tells her she is pregnant"
+        },
+        {
+          "episode": "S04E03",
+          "source": "fandom",
+          "section": "Summary",
+          "quote": "Susan is uncomfortable having Adam as her gynecologist so she asks Bree for the number of hers.",
+          "claim": "Susan is uneasy about having a neighbour as her gynecologist"
+        }
+      ],
+      "note": "New."
+    },
+    {
+      "id": "adam-sylvia-affair",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "adam",
+        "target": "sylvia",
+        "type": "romantic",
+        "kind": "affair",
+        "description": "Adam had an affair with Sylvia when she was his patient in Chicago, which he had denied to Katherine."
+      },
+      "evidence": [
+        {
+          "episode": "S04E09",
+          "source": "fandom",
+          "section": "Act V",
+          "quote": "It soon becomes clear that Adam did have an affair and Bree apologizes to Katherine.",
+          "claim": "Sylvia's knowledge of a tattoo Adam has since had removed proves the affair was real"
+        },
+        {
+          "episode": "S04E10",
+          "source": "fandom",
+          "section": "Summary",
+          "quote": "Katherine kicks Adam out of their house after finding out that he lied about having an affair with the late Sylvia Green",
+          "claim": "The affair costs Adam his place in Katherine's house"
+        }
+      ],
+      "note": "New. The affair itself is in the past (Chicago); it is placed in season 4 because the S04E08-S04E10 storyline turns on it."
+    },
+    {
+      "id": "katherine-sylvia-rival",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "katherine",
+        "target": "sylvia",
+        "type": "antagonistic",
+        "kind": "rival",
+        "description": "Katherine confronts the woman who slept with her husband and has followed him to Fairview."
+      },
+      "evidence": [
+        {
+          "episode": "S04E09",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "When Sylvia insults Katherine, Katherine spits in her face and Bree is shocked.",
+          "claim": "Katherine and Sylvia argue in the street over whether Sylvia slept with Adam, and Katherine spits at her"
+        },
+        {
+          "episode": "S04E09",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "Sylvia then becomes hysterical and refuses to come out as long as Katherine is there.",
+          "claim": "Sylvia locks herself in Bree's bathroom and will deal only with Adam, not Katherine"
+        }
+      ],
+      "note": "New."
+    },
+    {
+      "id": "katherine-wayne-ex-spouse",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "katherine",
+        "target": "wayne",
+        "type": "family",
+        "kind": "ex-spouse",
+        "description": "Formerly married; Katherine fled with their daughter to escape his violence."
+      },
+      "evidence": [
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "The police woman rifles through papers and realizes that Katherine's husband is Wayne Davis, one of their patrolmen.",
+          "claim": "In a flashback, Katherine, then married to Wayne, reports his beatings and is advised to take her daughter and run"
+        },
+        {
+          "episode": "S04E15",
+          "source": "fandom",
+          "section": "Katherine",
+          "quote": "She tells him that she cheated on him during their marriage, and Dylan is not his daughter.",
+          "claim": "Katherine uses their past marriage to push Wayne away from Dylan"
+        }
+      ],
+      "note": "New. The graph has only the antagonistic record for this pair."
+    },
+    {
+      "id": "wayne-adam-enemy",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "wayne",
+        "target": "adam",
+        "type": "antagonistic",
+        "kind": "enemy",
+        "description": "Wayne kidnaps and beats Adam to learn the truth about Dylan; Adam escapes and overpowers him."
+      },
+      "evidence": [
+        {
+          "episode": "S04E16",
+          "source": "fandom",
+          "section": "Katherine",
+          "quote": "Wayne later hits him with a four way wrench, leaving him unconscious as he is dragged off to Wayne's car.",
+          "claim": "Wayne abducts Adam from the car park at Dylan's recital"
+        },
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Bree and Katherine are relieved to see that it's Adam who's holding Wayne's gun, having overpowered him.",
+          "claim": "Adam gets free, comes to Katherine's house and takes Wayne's gun from him"
+        }
+      ],
+      "note": "New."
+    },
+    {
+      "id": "wayne-ellie-killer",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "wayne",
+        "target": "ellie",
+        "type": "antagonistic",
+        "kind": "killer",
+        "description": "Wayne shoots Ellie dead when she takes cover in Katherine's house, meaning to use her as cover for killing Katherine."
+      },
+      "evidence": [
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Act V",
+          "quote": "Wayne quietly picks up a pillow and covers his gun with it, he then fires hitting Ellie in the chest.",
+          "claim": "Wayne shoots Ellie, who had walked in on him holding Katherine hostage"
+        },
+        {
+          "episode": "S04E17",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Taking cover in Katherine's house, Ellie is shot dead by Wayne to provide him an alibi after he murders Katherine.",
+          "claim": "Ellie dies; Wayne plans to blame Katherine's death on her"
+        }
+      ],
+      "note": "New. The two are strangers; the record exists for the killing."
+    },
+    {
+      "id": "bree-katherine-friend",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "bree",
+        "target": "katherine",
+        "type": "neighbor",
+        "kind": "friend",
+        "description": "Rivals who become close friends."
+      },
+      "evidence": [
+        {
+          "episode": "S04E12",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "the two ultimately realize they are more alike than they thought.",
+          "claim": "After the Founders' Ball, Bree and Katherine make friends"
+        },
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Bree says that she doesn't know what they're talking about as Katherine has all sorts of wonderful qualities.",
+          "claim": "Bree stands up for Katherine when the others do not want her at the poker game"
+        },
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "The shot moves to Bree is talking to a policeman on Katherine's porch, she says, \"...then he raised the gun and came toward us. Thank God Katherine grabbed his arm and got the gun away. That lunatic would have killed us all.\"",
+          "claim": "Bree lies to the police so that Katherine's shooting of Wayne passes as self-defence"
+        }
+      ],
+      "note": "New. The graph has the rivalry and the business; season 4 also shows the friendship that follows the rivalry."
+    },
+    {
+      "id": "lynette-katherine-neighbor",
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "neighbor"
+      },
+      "evidence": [
+        {
+          "episode": "S04E05",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Lynette runs against Katherine for president of Wisteria Lane's homeowners' association in order to protect her children's tree house",
+          "claim": "Lynette and Katherine stand against each other in the homeowners' election; Katherine wins and lets the tree house stay"
+        },
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Lynette says that Bree can talk Katherine up all she wants but she is never going to be one of them.",
+          "claim": "At the start of the finale Lynette still does not count Katherine as one of the friends"
+        }
+      ],
+      "note": "The graph places this record in season 8 only, with a description about that season ('Old friend who returns...'). In season 4 they are neighbours, not yet friends."
+    },
+    {
+      "id": "gabrielle-katherine-neighbor",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "gabrielle",
+        "target": "katherine",
+        "type": "neighbor",
+        "kind": "neighbor",
+        "description": "Neighbours who start on bad terms; Gabrielle later closes ranks with the other women of the lane to protect Katherine."
+      },
+      "evidence": [
+        {
+          "episode": "S04E03",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Katherine accuses Gabrielle of flirting with Adam and brings up Gabrielle's affair with John, upsetting Victor; Gabrielle, in turn, reveals that Bree heard Katherine slap Dylan",
+          "claim": "Gabrielle and Katherine humiliate each other at Susan's charades party"
+        },
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "The shot moves to Gabrielle talking to a policeman, she says, \"She was always telling us how terrified she was...\"",
+          "claim": "Gabrielle is one of the neighbours who cover for Katherine after she shoots Wayne"
+        }
+      ],
+      "note": "New. The graph links Katherine to Susan, Bree and (in season 8) Lynette, but not to Gabrielle."
+    },
+    {
+      "id": "bob-lee-dating",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "bob",
+        "target": "lee",
+        "type": "romantic",
+        "kind": "dating",
+        "description": "Partners who move to Wisteria Lane together and get engaged."
+      },
+      "evidence": [
+        {
+          "episode": "S04E04",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Bob Hunter and his partner Lee moved out of the city to Wisteria Lane.",
+          "claim": "Bob and Lee arrive as an unmarried couple"
+        },
+        {
+          "episode": "S04E16",
+          "source": "fandom",
+          "section": "Katherine",
+          "quote": "his actions are interrupted when Bob and Lee show up and need a caterer for their wedding ceremony.",
+          "claim": "They plan a ceremony, which takes place in the finale"
+        }
+      ],
+      "note": "New. Two records for the pair, per the README: partners until the ceremony at the end of S04E17, then bob-lee-married."
+    },
+    {
+      "id": "lynette-rick-romantic",
+      "verdict": "confirmed",
+      "proposed": {
+        "kind": "affair"
+      },
+      "evidence": [
+        {
+          "episode": "S04E13",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Rick expresses to Lynette that he missed her so much, and that makes Lynette uncomfortable so she barges into the investigation room.",
+          "claim": "Rick comes back still in love with Lynette, who keeps him at arm's length"
+        },
+        {
+          "episode": "S04E13",
+          "source": "fandom",
+          "section": "Summary",
+          "quote": "Lynette tries to deny her feelings for Rick.",
+          "claim": "Lynette's own feelings for Rick are not gone"
+        },
+        {
+          "episode": "S04E13",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Tom reveals that he did not trust her with Rick, even though Lynette assured him that nothing happened between them.",
+          "claim": "Tom's distrust over Rick drives the S04E12-S04E13 storyline"
+        }
+      ],
+      "note": "The graph places this record in season 3 only. Nothing happens between them in season 4, but the Rick storyline of S04E12-S04E14 turns on the attachment, so it is placed here; the kind follows the record's own description (an emotional affair), which season 3 has to bear out. The orchestrator may prefer to leave season 4 out."
+    },
+    {
+      "id": "karl-marisamayer-spouse",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "karl",
+        "target": "marisamayer",
+        "type": "family",
+        "kind": "spouse",
+        "description": "Karl's new wife, a law professor, who is expecting his child."
+      },
+      "evidence": [
+        {
+          "episode": "S04E14",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "She and Julie meet Karl and his present wife Marisa at the class.",
+          "claim": "Marisa is Karl's wife; they attend a Lamaze class together"
+        },
+        {
+          "episode": "S04E14",
+          "source": "fandom",
+          "section": "Summary",
+          "quote": "Susan meets her ex-husband, Karl, at a Lamaze class, and finds out that he has remarried and is having another child.",
+          "claim": "Karl has remarried and is expecting a child"
+        }
+      ],
+      "note": "New."
+    },
+    {
+      "id": "bree-michaelgreen-professional",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "bree",
+        "target": "michaelgreen",
+        "type": "employment",
+        "kind": "professional",
+        "description": "A reverend at Bree's church whom she passes off as her new man to keep Orson away; he turns on her when she rejects him."
+      },
+      "evidence": [
+        {
+          "episode": "S04E16",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Orson appears, and Bree asks the Reverend to hold her hand to make it seem like they were together.",
+          "claim": "Bree uses Reverend Green to make Orson think she has moved on"
+        },
+        {
+          "episode": "S04E16",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Later, the Reverend drives Bree home, and declares his love for her. Bree is shocked and rejects his advances.",
+          "claim": "He makes advances, is refused, and plans a sermon to shame her"
+        }
+      ],
+      "note": "New. One-episode tie (S04E16)."
+    },
+    {
+      "id": "lynette-joshuadolan-professional",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "lynette",
+        "target": "joshuadolan",
+        "type": "employment",
+        "kind": "professional",
+        "description": "Family counselor to the Scavos; Kayla uses him to accuse Lynette of abuse, and Tom uses him to expose Kayla."
+      },
+      "evidence": [
+        {
+          "episode": "S04E15",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Lynette and Tom hire a family counselor, Dr. Dolan, to work things out within the family.",
+          "claim": "Dr. Dolan is the counselor the Scavos hire"
+        },
+        {
+          "episode": "S04E16",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Tom then picks up the phone and asks Dr. Dolan if he heard everything Kayla had said, meaning he heard her saying she was lying.",
+          "claim": "Dr. Dolan hears Kayla admit her accusations were lies, which clears Lynette"
+        }
+      ],
+      "note": "New."
+    },
+    {
+      "id": "carlos-alkaminsky-professional",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "carlos",
+        "target": "alkaminsky",
+        "type": "employment",
+        "kind": "professional",
+        "description": "Carlos's accountant, who handles the paperwork for his offshore account."
+      },
+      "evidence": [
+        {
+          "episode": "S04E09",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Carlos relaxes her and then tells her that his accountant will be dropping of the paper work for his Cayman Island account.",
+          "claim": "Carlos's accountant holds the papers to his offshore account"
+        },
+        {
+          "episode": "S04E09",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "He says he has to go immediately, so he hands her some paper work as Carlos demanded. Edie asks what it is and Al explains it's for the Cayman Island account.",
+          "claim": "Al Kaminsky is that accountant; he delivers the papers, to the wrong woman"
+        }
+      ],
+      "note": "New. S04E03 says the man Carlos hired to deal with Edie is an accountant and S04E06 that the offshore money has been moved, but no file says in so many words that Al moved it."
+    },
+    {
+      "id": "katherine-maryalice-neighbor",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "katherine",
+        "target": "maryalice",
+        "type": "neighbor",
+        "kind": "neighbor",
+        "description": "Neighbours during Katherine's first stay on Wisteria Lane; Mary Alice babysat her daughter."
+      },
+      "evidence": [
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Katherine flashes back to Mary Alice emerging from Katherine's front door, smiling, having just babysat Dylan.",
+          "claim": "In a flashback Mary Alice babysits the real Dylan and unknowingly lets Wayne in to see her"
+        }
+      ],
+      "note": "New. One flashback scene, twelve years before season 4; it is the only relationship of Mary Alice's that the season 4 episode files depict."
+    },
+    {
+      "id": "gabrielle-victor-enemy",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "gabrielle",
+        "target": "victor",
+        "type": "antagonistic",
+        "kind": "enemy",
+        "description": "Once Victor learns of her affair with Carlos the marriage turns violent: Gabrielle knocks him into the sea and leaves him for dead, and he survives to come after her and Carlos."
+      },
+      "evidence": [
+        {
+          "episode": "S04E07",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Gabrielle assumes he has got a gun and knocks him overboard with an oar.",
+          "claim": "Alone at sea with Victor, who knows about the affair, Gabrielle thinks he means to kill her and knocks him overboard"
+        },
+        {
+          "episode": "S04E08",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "He asks her to come close, then whispers in her ear he remembers everything, and will rest now as he's going to need all his strength.",
+          "claim": "Found alive, Victor feigns amnesia to the police and privately lets Gabrielle know he remembers what she did"
+        },
+        {
+          "episode": "S04E09",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "She then points out that because of Victor's power and police and thugs at his disposal, they don't feel safe on the lane and they're leaving.",
+          "claim": "Gabrielle prepares to flee town with Carlos for fear of Victor"
+        }
+      ],
+      "note": "New (audit). README: a marriage that turns into open conflict is two records. From S04E07 to Victor's death in S04E09 husband and wife are enemies; gabrielle-victor-spouse keeps the marriage. Not a killer record: Victor is killed by the storm."
+    },
+    {
+      "id": "mike-barrett-professional",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "mike",
+        "target": "barrett",
+        "type": "employment",
+        "kind": "professional",
+        "description": "Barrett is the dealer who supplies Mike with painkillers."
+      },
+      "evidence": [
+        {
+          "episode": "S04E08",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Susan tries to set up Julie with Barrett, unaware that he is Mike's drug dealer.",
+          "claim": "Barrett is Mike's drug dealer"
+        },
+        {
+          "episode": "S04E08",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Mike gives him his money and says he's not to be around Julie. He threatens to tell Mike's family about Mike's drug habit.",
+          "claim": "Mike pays Barrett what he owes and tries to keep him away from his family; Barrett threatens to expose his habit"
+        }
+      ],
+      "note": "New (audit). One-episode tie (S04E08). Kind: a dealer and his customer is a business dealing, and professional is the nearest kind the README offers; the orchestrator may prefer another."
+    },
+    {
+      "id": "wayne-peteromslo-friend",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "wayne",
+        "target": "peteromslo",
+        "type": "neighbor",
+        "kind": "friend",
+        "description": "Friends; Romslo brushes off Katherine's report against Wayne and warns him of it."
+      },
+      "evidence": [
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "he says that it's just that he knows Wayne, they hung out together and he's a hell of a golfer.",
+          "claim": "Romslo tells Katherine that he and Wayne are friends"
+        },
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "he wants to give him a heads up that his ex came into the station and tried to file a report that he had kidnapped her new husband.",
+          "claim": "Romslo rings Wayne to warn him of Katherine's report"
+        }
+      ],
+      "note": "New (audit). One-episode tie (S04E17); it is why the police are no help to Katherine."
+    },
+    {
+      "id": "katherine-peteromslo-professional",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "katherine",
+        "target": "peteromslo",
+        "type": "employment",
+        "kind": "professional",
+        "description": "The detective Katherine reports Wayne to; he does not take her seriously, and after she shoots Wayne he rules it self-defense."
+      },
+      "evidence": [
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "They stare at each other with tension and he breaks it by leaning forward and saying he'll look into it. He asks her to fill out some paperwork.",
+          "claim": "Katherine reports Adam's kidnapping to Romslo, who fobs her off with paperwork"
+        },
+        {
+          "episode": "S04E17",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "He tells her that this was obviously self-defense and tells the policeman to get the cuffs off and get her to the hospital.",
+          "claim": "Persuaded by the neighbours' statements, Romslo frees Katherine after the shooting"
+        }
+      ],
+      "note": "New (audit). One-episode tie (S04E17): a detective and the person he deals with."
+    },
+    {
+      "id": "lydia-lucylindquist-sibling",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "lydia",
+        "target": "lucylindquist",
+        "type": "family",
+        "kind": "sibling",
+        "description": "Sisters."
+      },
+      "evidence": [
+        {
+          "episode": "S04E07",
+          "source": "fandom",
+          "section": "Summary",
+          "quote": "Lynette's sisters Lydia and Lucy come to visit.",
+          "claim": "Lydia and Lucy are both Lynette's sisters, and so each other's"
+        },
+        {
+          "episode": "S04E07",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Lynette's sisters say that they do not owe Stella anything since she was such a terrible mother to them and Lynette cannot believe they do not care.",
+          "claim": "The two share a mother, Stella, and side together against Lynette over housing her"
+        }
+      ],
+      "note": "New (audit). Completes the family recorded for the two sisters in S04E07."
+    }
+  ]
+}
