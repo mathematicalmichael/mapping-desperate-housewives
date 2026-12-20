@@ -361,6 +361,18 @@
   opacity: 0.05;
 }
 
+/* While a result is shown, only the result answers the pointer. A faded edge still has a
+   wide invisible hit area, and it sat on top of the highlighted one next to it. */
+#network.kg-on g.node:not(.kg-hit),
+#network.kg-on .link-group:not(.kg-hit) {
+  pointer-events: none;
+}
+
+/* ... and the highlighted edges are easier to land on. */
+#network.kg-on .link-group.kg-hit path:not(.visible-link) {
+  stroke-width: 18px;
+}
+
 #network.kg-on g.node.kg-hit circle {
   stroke: #ffd4e5;
   stroke-width: 3px;
