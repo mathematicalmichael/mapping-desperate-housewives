@@ -1,0 +1,5086 @@
+{
+  "season": 3,
+  "characters": [
+    {
+      "id": "susan",
+      "current": {
+        "name": "Susan Mayer",
+        "group": "housewife",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "At Fairview Memorial Hospital, Susan is in Mike's room, giving him a shave.",
+          "claim": "Susan sits at comatose Mike's bedside six months after the hit-and-run"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "lynette",
+      "current": {
+        "name": "Lynette Scavo",
+        "group": "housewife",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Over at the Scavo place, Lynette and the family are getting ready to have a Christmas photograph taken.",
+          "claim": "Lynette appears at home organising the family Christmas photo"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "aliases": [
+          "Mrs. Scavo"
+        ]
+      }
+    },
+    {
+      "id": "bree",
+      "current": {
+        "name": "Bree Van de Kamp",
+        "group": "housewife",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Later that evening, at the Van de Kamp house, Bree and Orson have just finished having a delicious dinner.",
+          "claim": "Bree appears at home with Orson on the evening he proposes"
+        },
+        {
+          "episode": "S03E12",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Alma moves into the Applewhites' old house, and Orson and Bree are less than thrilled.",
+          "claim": "Bree in the Alma storyline"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "aliases": [
+          "Bree Hodge",
+          "Mrs Van de Kamp"
+        ]
+      }
+    },
+    {
+      "id": "gabrielle",
+      "current": {
+        "name": "Gabrielle Solis",
+        "group": "housewife",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Meanwhile, Gabrielle waits on a heavily pregnant Xiao-Mei.",
+          "claim": "Gabrielle appears looking after her pregnant surrogate"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "aliases": [
+          "Gaby",
+          "Gabby",
+          "Mrs. Solis"
+        ]
+      }
+    },
+    {
+      "id": "edie",
+      "current": {
+        "name": "Edie Britt",
+        "group": "neighbor",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Edie is hosting an open-house event, where potential buyers of the Young property can have a look around.",
+          "claim": "Edie appears as the estate agent trying to sell the Young house"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "maryalice",
+      "current": {
+        "name": "Mary Alice Young",
+        "group": "narrator",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "At that same moment, Edie Britt was putting up a for-sale sign on the lawn of the house where I once lived.",
+          "claim": "Mary Alice is heard as the narrator, speaking in the first person about her former house"
+        },
+        {
+          "episode": "S03E07",
+          "source": "fandom",
+          "section": "Trivia",
+          "quote": "Mary Alice Young is seen in this episode, marking her only on-screen appearance in season 3.",
+          "claim": "Apart from narrating, Mary Alice is seen once in season 3, in Lynette's dream"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "aliases": [
+          "Mary Alice"
+        ]
+      }
+    },
+    {
+      "id": "mike",
+      "current": {
+        "name": "Mike Delfino",
+        "group": "romance",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E01",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "Of course, Mike lays there unresponsive and Susan hugs him lovingly before telling him that she'll see him tomorrow.",
+          "claim": "Mike is on screen in a coma in hospital"
+        },
+        {
+          "episode": "S03E03",
+          "source": "fandom",
+          "section": "Epilogue",
+          "quote": "And Edie stares at Mike, who has just opened his eyes, and awoken from his coma.",
+          "claim": "Mike wakes from his coma with Edie in the room"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "carlos",
+      "current": {
+        "name": "Carlos Solis",
+        "group": "spouse",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E01",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "Gabrielle visits Carlos at his apartment and asks if he has seen Xiao-Mei.",
+          "claim": "Carlos appears, living apart from Gabrielle in an apartment during the divorce"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "tom",
+      "current": {
+        "name": "Tom Scavo",
+        "group": "spouse",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E01",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Later on, Tom and Lynette are blowing up balloons and getting ready for Parker's birthday party.",
+          "claim": "Tom appears preparing Parker's birthday party with Lynette"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "zach",
+      "current": {
+        "name": "Zach Young",
+        "group": "child",
+        "seasons": [
+          1,
+          2,
+          3,
+          7
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E12",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Gabrielle waits for him at lunch, and runs into Zach. Gabrielle is shocked to learn that Zach is the secret admirer.",
+          "claim": "Zach first appears in season 3 as Gabrielle's rich secret admirer"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "julie",
+      "current": {
+        "name": "Julie Mayer",
+        "group": "child",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E01",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Bree is showing off her engagement ring to Julie and Karen McCluskey.",
+          "claim": "Julie appears as a guest at Bree and Orson's engagement party"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "andrew",
+      "current": {
+        "name": "Andrew Van de Kamp",
+        "group": "child",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E03",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "Bree spots Andrew. He asks what she is doing here and she tells him that she's been searching for him.",
+          "claim": "Andrew appears, homeless, at a soup kitchen where Bree finds him"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "danielle",
+      "current": {
+        "name": "Danielle Van de Kamp",
+        "group": "child",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E03",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Danielle and Bree argue about Andrew living on the streets and Danielle tells Bree it's her fault he's in this situation.",
+          "claim": "Danielle appears at home arguing with Bree"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "preston",
+      "current": {
+        "name": "Preston Scavo",
+        "group": "child",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E07",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Suddenly, Parker, Preston and Porter all come down Bree's stairs and ask Bree when their mum is returning.",
+          "claim": "The Scavo boys appear at Bree's house during the hostage crisis"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "porter",
+      "current": {
+        "name": "Porter Scavo",
+        "group": "child",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E07",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Suddenly, Parker, Preston and Porter all come down Bree's stairs and ask Bree when their mum is returning.",
+          "claim": "The Scavo boys appear at Bree's house during the hostage crisis"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "parker",
+      "current": {
+        "name": "Parker Scavo",
+        "group": "child",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E04",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Lynette takes Parker to the backyard to improve his batting, and Tom walks out of the backyard and sees.",
+          "claim": "Parker appears in the storyline about his wanting to quit baseball"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "karen",
+      "current": {
+        "name": "Karen McCluskey",
+        "group": "neighbor",
+        "seasons": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "She is handing out flyers, but overhears Karen McCluskey scaring away customers by telling them that Paul Young murdered Felicia Tilman",
+          "claim": "Karen appears at Edie's open house, scaring off buyers with the Young house's history"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "aliases": [
+          "Mrs. McCluskey",
+          "Mrs McCluskey"
+        ]
+      }
+    },
+    {
+      "id": "karl",
+      "current": {
+        "name": "Karl Mayer",
+        "group": "spouse",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E08",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Susan is concerned and gets Karl's help to set limits for Austin and Julie but Karl is much more concerned with Susan's relationship with Ian, and decides not to help.",
+          "claim": "Karl appears once in season 3, when Susan asks him to help lay down rules for Julie"
+        }
+      ],
+      "note": "Only season 3 appearance is S03E08 (the episode's notes say so)."
+    },
+    {
+      "id": "orson",
+      "current": {
+        "name": "Orson Hodge",
+        "group": "spouse",
+        "seasons": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Orson picks up the ring, and slides it onto Bree's finger.",
+          "claim": "Orson appears and gets engaged to Bree"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "xiaomei",
+      "current": {
+        "name": "Xiao-Mei",
+        "group": "outsider",
+        "seasons": [
+          2,
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E01",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "She thrusts open the door, and is shocked to see Xiao-Mei sitting inside eating the snacks Edie had put out for potential buyers.",
+          "claim": "Xiao-Mei appears: after running away she is found by Edie hiding in a closet of the Young house"
+        },
+        {
+          "episode": "S03E02",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "Xiao-Mei runs up to them screaming \"Mrs. Solis! Mrs. Solis!\" Gabrielle asks what's wrong just as Xiao-Mei's water breaks.",
+          "claim": "Xiao-Mei goes into labour at Bree's wedding reception; her last episode"
+        }
+      ],
+      "note": "Last seen in S03E02 (the episode's production note calls it her final appearance)."
+    },
+    {
+      "id": "ian",
+      "current": {
+        "name": "Ian Hainsworth",
+        "group": "romance",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E01",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "We are introduced to Ian Hainsworth, a British man, whose wife is in a coma at the same hospital Mike is being cared for.",
+          "claim": "Ian is introduced at the hospital where his wife lies in a coma"
+        },
+        {
+          "episode": "S03E20",
+          "source": "fandom",
+          "section": "Act V",
+          "quote": "Ian tells her that he is going home to England because this can't work.",
+          "claim": "Ian's last episode"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "austin",
+      "current": {
+        "name": "Austin McCann",
+        "group": "romance",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E02",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Edie recognizes the boy. It's Austin, her nephew. She invites him inside.",
+          "claim": "Austin first appears, caught climbing in through Edie's window"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "nora",
+      "current": {
+        "name": "Nora Huntington",
+        "group": "antagonist",
+        "seasons": [
+          2,
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Lynette is surprised when Nora sits down on the sofa ready to be in the photo too.",
+          "claim": "Nora appears, pushing her way into the Scavo family photo"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "kayla",
+      "current": {
+        "name": "Kayla Huntington",
+        "group": "child",
+        "seasons": [
+          3,
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E01",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "Kayla turns to Nora and happily says \"Oh Mommy, they have a pinata!\"",
+          "claim": "Kayla appears at Parker's birthday party"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "aliases": [
+          "Kayla Scavo"
+        ]
+      }
+    },
+    {
+      "id": "gloria",
+      "current": {
+        "name": "Gloria Hodge",
+        "group": "antagonist",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E08",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Bree travels to Lakeview to visit Gloria (Orson's mother) and discovers that she is perfectly fine.",
+          "claim": "Gloria first appears in the nursing home where Orson has put her"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "alma",
+      "current": {
+        "name": "Alma Hodge",
+        "group": "antagonist",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E01",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "We meet Orson's first wife Alma and see a glimpse of what her daily life is like.",
+          "claim": "Alma appears in the opening flashback to her marriage, in which she packs and leaves Orson"
+        },
+        {
+          "episode": "S03E10",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "This mysterious person comes to pick Gloria up — and it is revealed to be Alma, alive and well.",
+          "claim": "Alma turns up alive in the present and then moves onto Wisteria Lane"
+        },
+        {
+          "episode": "S03E15",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "While Alma's on her roof, she tries to get Danielle's attention, but accidentally loses her balance and falls off the roof, ultimately leading to her death.",
+          "claim": "Alma dies escaping from the attic Gloria locked her in"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "victor",
+      "current": {
+        "name": "Victor Lang",
+        "group": "spouse",
+        "seasons": [
+          3,
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E16",
+          "source": "fandom",
+          "section": "Victor",
+          "quote": "Victor Lang tells his chauffeur to rear-end Gabrielle's Aston Martin DB9 Convertible on purpose so he and Gabrielle can meet.",
+          "claim": "Victor first appears, engineering a meeting with Gabrielle"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "rick",
+      "current": {
+        "name": "Rick Coletti",
+        "group": "outsider",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E18",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "All applicants seem useless until Rick, who previously worked at a 4-star restaurant, comes along.",
+          "claim": "Rick first appears, applying for the job at the pizzeria"
+        },
+        {
+          "episode": "S03E21",
+          "source": "fandom",
+          "section": "Epilogue",
+          "quote": "Rick picked up his stuff and leaves the pizzeria",
+          "claim": "Rick leaves after Lynette fires him"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "aliases": [
+          "Rick Colleti"
+        ]
+      }
+    },
+    {
+      "id": "art",
+      "current": {
+        "name": "Art Shepherd",
+        "group": "neighbor",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E07",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Meanwhile, Lynette is also at the supermarket talking to the new neighbour, Arthur.",
+          "claim": "Art first appears as the new neighbour, among the supermarket hostages"
+        }
+      ],
+      "note": "The season 3 sources disagree on the surname: the Fandom cast lists (and its character page) have \"Art Shepard\", the Wikipedia summary of S03E08 has \"Art Shepherd\" as in graph.json. Listed as an alias; the corpus cannot say which spelling is right.",
+      "proposed": {
+        "aliases": [
+          "Arthur",
+          "Art Shepard"
+        ]
+      }
+    },
+    {
+      "id": "carolyn",
+      "current": {
+        "name": "Carolyn Bigsby",
+        "group": "antagonist",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E01",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Carolyn Bigsby, Orson's nosy ex-neighbor, is standing at the door, and asks Bree if she is indeed Bree Van de Kamp.",
+          "claim": "Carolyn appears, crashing the engagement party"
+        },
+        {
+          "episode": "S03E07",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Carolyn falls onto the floor motionlessly with blood pouring from her head.",
+          "claim": "Carolyn is shot dead by one of her hostages at the end of the siege"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "aliases": [
+          "Mrs. Bigsby"
+        ]
+      }
+    },
+    {
+      "id": "harvey",
+      "current": {
+        "name": "Harvey Bigsby",
+        "group": "neighbor",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E06",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "She answers, and it is Carolyn and her husband, Harvey. Harvey makes her apologize to Bree about all the stuff she told her about Orson.",
+          "claim": "Harvey first appears, bringing Carolyn to Bree's door to apologise"
+        }
+      ],
+      "note": "graph.json has group \"neighbor\", but Harvey does not live on Wisteria Lane: he owns the supermarket and is the husband of Carolyn, whom S03E01 calls \"Orson's nosy ex-neighbor\". \"outsider\" fits what season 3 shows.",
+      "proposed": {
+        "group": "outsider"
+      }
+    },
+    {
+      "id": "monique",
+      "current": {
+        "name": "Monique Polier",
+        "group": "outsider",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E06",
+          "source": "fandom",
+          "section": "Edie",
+          "quote": "Suddenly, Mike remembers a red-headed woman wearing a very similar outfit, leading him to believe he once knew Monique.",
+          "claim": "First flash of Monique in Mike's memory; otherwise she is the body found at the country club"
+        },
+        {
+          "episode": "S03E14",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Mike has been seeing a hypnotherapist to try to remember details of his relationship with Monique. He now recalls how they first met -- she needed a plumber.",
+          "claim": "Monique is seen alive in Mike's recovered memory of the day she died"
+        },
+        {
+          "episode": "S03E14",
+          "source": "fandom",
+          "section": "Cast",
+          "quote": "Kathleen York as Monique Polier",
+          "claim": "Monique is credited as a guest role in the episode with the hypnosis flashbacks"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "jane_h",
+      "current": {
+        "name": "Jane Hainsworth",
+        "group": "outsider",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E01",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "In shock, Susan accidentally spills her smoothie all over Jane and her bed.",
+          "claim": "Jane is on screen, comatose in her hospital bed"
+        },
+        {
+          "episode": "S03E13",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "At the end of the episode, we see Jane's corpse being wheeled out of her room, and into the morgue.",
+          "claim": "Jane dies in S03E13"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "graham",
+      "current": {
+        "name": "Graham Hainsworth",
+        "group": "family",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E17",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Susan meets Ian's parents, Graham and Dahlia, for the first time and accidentally sets fire to Dahlia's chiffon dress.",
+          "claim": "Graham appears when Ian's parents visit"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "travers",
+      "current": {
+        "name": "Travers McLain",
+        "group": "child",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E16",
+          "source": "fandom",
+          "section": "Carlos",
+          "quote": "Edie gets a visit from her ex-husband, Charles McLain (though he is not shown), and their 9-year-old son, Travers.",
+          "claim": "Travers appears, left with Edie for a month"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "faladi",
+      "current": {
+        "name": "Mr. Faladi",
+        "group": "outsider",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E04",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Mr. Faladi tells Bree that Danielle is his favorite student, and, noticing Andrew, asks where he's been during his absence.",
+          "claim": "Mr. Faladi appears at the school history fair"
+        },
+        {
+          "episode": "S03E05",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Bree orders Gus, a motel manager, to open the room Robert Falati and Danielle are in.",
+          "claim": "The Fandom text gives his full name as Robert Falati"
+        }
+      ],
+      "note": "The Fandom text and cast lists call him Robert Falati / Mr. Falati (its character page is \"Robert Falati\"); only the Wikipedia summaries use \"Mr. Faladi\", the name in graph.json. Both listed as aliases; the corpus cannot say which spelling is right.",
+      "proposed": {
+        "aliases": [
+          "Robert Falati",
+          "Mr. Falati"
+        ]
+      }
+    },
+    {
+      "id": "stella",
+      "current": {
+        "name": "Stella Wingfield",
+        "group": "family",
+        "seasons": [
+          3,
+          4,
+          5,
+          7
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E23",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "She orders her not to tell their mother, Stella, but she shows up anyway with her luggage.",
+          "claim": "Stella first appears, arriving uninvited when she hears of Lynette's lymphoma"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "sykes",
+      "current": {
+        "name": "Reverend Sykes",
+        "group": "outsider",
+        "seasons": [
+          3,
+          4,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E02",
+          "source": "fandom",
+          "section": "Cast",
+          "quote": "Dakin Matthews as Reverend Sikes",
+          "claim": "Cast list credits Reverend Sikes (so spelled) in the wedding episode"
+        }
+      ],
+      "note": "Rests on the S03E02 cast list alone, which spells him \"Reverend Sikes\"; \"Sykes\" never occurs in a season 3 episode file. The plot text of the wedding only says \"the priest\". (Lead, not evidence: the Fandom page \"Reverend Sikes\" says he was the celebrant at Bree and Orson's wedding.)",
+      "proposed": {
+        "aliases": [
+          "Reverend Sikes"
+        ]
+      }
+    },
+    {
+      "id": "ridley",
+      "current": {
+        "name": "Detective Ridley",
+        "group": "outsider",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E02",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Detective Ridley is at the morgue examining the body that was discovered at Fairview Country Club.",
+          "claim": "Ridley appears as the detective on the country-club body"
+        },
+        {
+          "episode": "S03E11",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Detective Ridley crashes the party to ask Orson some questions.",
+          "claim": "Ridley's last credited episode of the season"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "ida",
+      "current": {
+        "name": "Ida Greenberg",
+        "group": "neighbor",
+        "seasons": [
+          1,
+          3,
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E04",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "the nurse tells Mike's doctor, Lee Craig; Dr Craig rings his Aunt Ida; Ida tells Lynette; Lynette tells Tom",
+          "claim": "Ida Greenberg appears in the chain of neighbours passing on the news that Mike is awake"
+        },
+        {
+          "episode": "S03E19",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "While looking after the house, Ida Greenberg notices a strange smell and also discovers Gilbert's body",
+          "claim": "Named in full: Ida Greenberg, minding Karen's house, finds the body in the freezer"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "johnrowland",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E03",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "After her meal, she takes a stroll through the resort's grounds and bumps into John Rowland, her ex-lover and gardener.",
+          "claim": "John Rowland appears in season 3: Gabrielle runs into him at a spa hotel"
+        }
+      ],
+      "note": "In graph.json for seasons 1, 2 and 6 only; he guest-stars in S03E03."
+    },
+    {
+      "id": "rebeccashepard",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E10",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Art's sister, Rebecca, confronts Lynette by telling her that her and Art's lives are ruined because she couldn't keep her trap shut.",
+          "claim": "Rebecca appears, confronting Lynette at the block party"
+        }
+      ],
+      "note": "New. Art's invalid sister, who lives with him on the lane (credited in S03E09 and S03E10); her death during the protest is how the Art storyline ends.",
+      "proposed": {
+        "name": "Rebecca Shepard",
+        "group": "neighbor"
+      }
+    },
+    {
+      "id": "mona",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E10",
+          "source": "fandom",
+          "section": "Cast",
+          "quote": "Maria Cominis as Mona Clarke",
+          "claim": "Mona Clarke is credited in the block-party and protest episode"
+        }
+      ],
+      "note": "In graph.json for season 6 only. The S03E10 cast list credits her; the plot text does not name her, so this rests on the cast list alone."
+    },
+    {
+      "id": "paul",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E11",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Mike runs into Paul in prison. Paul tells him that he doesn't believe that he killed Monique.",
+          "claim": "Paul Young appears in season 3 as a fellow prisoner when Mike is jailed"
+        }
+      ],
+      "note": "In graph.json for seasons 1, 2 and 7 only. Mark Moses guest-stars as Paul in S03E11, S03E12 and S03E13 (prison scenes with Mike and Zach)."
+    },
+    {
+      "id": "billpearce",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E10",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "They meet with Amy's father, Bill, to tell him they're taking Amy off. Gabrielle immediately changes her mind because she has a crush on Bill and wants to date him.",
+          "claim": "Bill Pearce, widowed father of a pageant girl, appears"
+        }
+      ],
+      "note": "New. Gabrielle's first boyfriend after the divorce (S03E10 and S03E11).",
+      "proposed": {
+        "name": "Bill Pearce",
+        "group": "romance"
+      }
+    },
+    {
+      "id": "ed",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E13",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Ed goes to the street fair and fires Lynette, but Lynette begs and pleads and Ed decides to give her another chance.",
+          "claim": "Ed Ferrara appears in season 3 as Lynette's boss"
+        }
+      ],
+      "note": "In graph.json for season 2 only. Currie Graham is credited as Ed Ferrara in S03E13, the episode in which Lynette leaves her advertising job."
+    },
+    {
+      "id": "vern",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E09",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Gabrielle's personal shopper, Vern, convinces her to coach girls for the Snowflake Beauty Pageant.",
+          "claim": "Vern appears as Gabrielle's personal shopper"
+        }
+      ],
+      "note": "New. Gabrielle's personal shopper, who gets her into coaching pageant girls (credited in S03E09, S03E10 and S03E13).",
+      "proposed": {
+        "name": "Vern",
+        "group": "outsider"
+      }
+    },
+    {
+      "id": "rex",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E16",
+          "source": "fandom",
+          "section": "Intro",
+          "quote": "It is a male-focused episode narrated by Rex Van de Kamp.",
+          "claim": "Rex is heard as the narrator of S03E16 (Steven Culp is credited)"
+        }
+      ],
+      "note": "In graph.json for seasons 1 and 2 only. By the README's rule a narrating voice counts as appearing; he is dead and is not seen in the present."
+    },
+    {
+      "id": "dahliahainsworth",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E17",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Dahlia decides that Susan is not to be trusted and wants her to sign a pre-nup.",
+          "claim": "Dahlia, Ian's mother, appears and demands a prenuptial agreement"
+        }
+      ],
+      "note": "New. Ian's mother; she, not Graham, is the one who demands the prenup in S03E17, the only episode either parent appears in.",
+      "proposed": {
+        "name": "Dahlia Hainsworth",
+        "group": "family"
+      }
+    },
+    {
+      "id": "penny",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E19",
+          "source": "fandom",
+          "section": "Trivia",
+          "quote": "This episode features the first time Penny Scavo speaks on-screen, and one of the two times (the other being Now You Know) where she does so before the five year time jump.",
+          "claim": "Penny Scavo is on screen in season 3 (two infants are credited as Penny in S03E19)"
+        }
+      ],
+      "note": "In graph.json from season 5 only. The S03E19 cast list credits Darien and Kerstin Pinkerton as Penny."
+    },
+    {
+      "id": "charlesmclain",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E21",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Someone rings the door and it is Charles, Travers' father and Edie's ex.",
+          "claim": "Charles appears, back from Kenya to collect Travers"
+        }
+      ],
+      "note": "New. Edie's ex-husband and Travers's father; mentioned but not shown in S03E16, appears in S03E21 where Edie threatens a custody fight.",
+      "proposed": {
+        "name": "Charles McLain",
+        "group": "family"
+      }
+    },
+    {
+      "id": "lillian",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E22",
+          "source": "fandom",
+          "section": "Edie",
+          "quote": "In an attempt to undo this, Edie visits Lillian and lies about Carlos to get her to rip up the lease, which she does.",
+          "claim": "Lillian Simms appears in her nursing home, as the owner of the house Mike rents"
+        }
+      ],
+      "note": "In graph.json for season 4 only. Ellen Geer is credited as Lillian Simms in S03E22.",
+      "proposed": {
+        "aliases": [
+          "Mrs. Lily Sims"
+        ]
+      }
+    },
+    {
+      "id": "milton",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E23",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "The next morning Milton shows up early on her doorstep to apologize.",
+          "claim": "Milton Lang appears in the season 3 finale"
+        }
+      ],
+      "note": "In graph.json for season 4 only. Mike Farrell is credited as Milton Lang in S03E23."
+    }
+  ],
+  "relationships": [
+    {
+      "id": "susan-lynette-friends",
+      "current": {
+        "source": "susan",
+        "target": "lynette",
+        "type": "neighbor",
+        "description": "Close friends, confide in each other throughout the series.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E07",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "The next morning Lynette tells Gabrielle and Susan about the dream she had.",
+          "claim": "Lynette confides her recurring dream about Mary Alice to Susan and Gabrielle"
+        },
+        {
+          "episode": "S03E06",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Later that day, Susan, Lynette, and Gabrielle are sitting on Lynette's porch, drinking margaritas.",
+          "claim": "The friends drink together on Lynette's porch"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "friend"
+      }
+    },
+    {
+      "id": "susan-bree-friends",
+      "current": {
+        "source": "susan",
+        "target": "bree",
+        "type": "neighbor",
+        "description": "Neighbors and friends; occasional clashes over morality and secrets.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E02",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "Susan says that she can't just sit and watch as Bree makes the worst mistake of her life.",
+          "claim": "Susan, one of Bree's bridesmaids, is the friend most alarmed at her marrying Orson"
+        },
+        {
+          "episode": "S03E11",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Bree learns about Susan's talk with Detective Ridley. She feels betrayed and ends her friendship with Susan.",
+          "claim": "Bree breaks with Susan after Susan tells the police about Orson's affair with Monique"
+        },
+        {
+          "episode": "S03E15",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Bree's delighted that Susan's willing to be her friend again after telling Susan she knows Mike Delfino wasn't to blame but doesn't let on to Susan who really did it.",
+          "claim": "They make up after Bree's fall"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "friend"
+      }
+    },
+    {
+      "id": "susan-gabrielle-friends",
+      "current": {
+        "source": "susan",
+        "target": "gabrielle",
+        "type": "neighbor",
+        "description": "Friends who often tease each other; share relationship advice.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E20",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Gabrielle tells them that she betrayed her and Susan and Lynette are her best friends and they are going to support her.",
+          "claim": "Gabrielle counts Susan and Lynette as her best friends"
+        },
+        {
+          "episode": "S03E12",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Susan enlists Gabrielle's help to search Julie's bedroom for any evidence that she's sleeping with Austin.",
+          "claim": "Susan turns to Gabrielle for help with Julie"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "friend"
+      }
+    },
+    {
+      "id": "lynette-bree-friends",
+      "current": {
+        "source": "lynette",
+        "target": "bree",
+        "type": "neighbor",
+        "description": "Friends with different parenting styles; frequent tension over control.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E02",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "Bree explains that she and Orson think it's silly to wait at their age, and with Susan, Gaby and Lynette's help she can have a perfect wedding.",
+          "claim": "Bree counts on Lynette, Susan and Gabrielle (her bridesmaids) to help her put on the wedding"
+        },
+        {
+          "episode": "S03E07",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "At Bree's house, everyone sees Lynette has been injured, Bree closes her eyes sadly, and she blames herself.",
+          "claim": "Bree is stricken with guilt when Lynette is shot"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "friend"
+      }
+    },
+    {
+      "id": "lynette-gabrielle-friends",
+      "current": {
+        "source": "lynette",
+        "target": "gabrielle",
+        "type": "neighbor",
+        "description": "Friends whose class and work/life choices often clash.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E20",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Gabrielle tells them that she betrayed her and Susan and Lynette are her best friends and they are going to support her.",
+          "claim": "Gabrielle counts Susan and Lynette as her best friends"
+        },
+        {
+          "episode": "S03E02",
+          "source": "fandom",
+          "section": "Act V",
+          "quote": "Gaby tells Lynette that her and Tom will survive this because their marriage was built to last. Lynette finds comfort in Gabrielle's words.",
+          "claim": "Gabrielle comforts Lynette about Nora in the hospital waiting room"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "friend"
+      }
+    },
+    {
+      "id": "bree-gabrielle-friends",
+      "current": {
+        "source": "bree",
+        "target": "gabrielle",
+        "type": "neighbor",
+        "description": "Friends; Bree’s conservatism often contrasts Gaby’s hedonism.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E02",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "Bree explains that she and Orson think it's silly to wait at their age, and with Susan, Gaby and Lynette's help she can have a perfect wedding.",
+          "claim": "Bree counts on Gabrielle, Susan and Lynette (her bridesmaids) to help her put on the wedding"
+        },
+        {
+          "episode": "S03E23",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Gabrielle is ready to walk down the aisle but is freaking out because Bree is late bringing her \"something new\" which is a bracelet from her honeymoon trip to Switzerland.",
+          "claim": "Bree brings Gabrielle her \"something new\" for her own wedding"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "friend"
+      }
+    },
+    {
+      "id": "maryalice-paul-marriage",
+      "current": {
+        "source": "maryalice",
+        "target": "paul",
+        "type": "family",
+        "description": "Married; central to the Season 1 mystery surrounding her past and death.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "absent",
+      "evidence": [],
+      "note": "Mary Alice is dead and only narrates in season 3; her one on-screen appearance is Lynette's dream in S03E07 (the episode's trivia says it is her only one of the season), and Paul is not in it. Paul's own scenes (S03E11-13, in prison with Mike and Zach) do not depict or turn on the marriage."
+    },
+    {
+      "id": "maryalice-zach-parent",
+      "current": {
+        "source": "maryalice",
+        "target": "zach",
+        "type": "family",
+        "description": "Adoptive mother and son; Mary Alice hides the truth about Zach's past.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "absent",
+      "evidence": [],
+      "note": "Mary Alice is seen only in Lynette's dream (S03E07). Zach appears in S03E12-15 in storylines about Gabrielle, Mike and Paul; none of the season 3 episode files shows or mentions Mary Alice in connection with him."
+    },
+    {
+      "id": "paul-zach-parent",
+      "current": {
+        "source": "paul",
+        "target": "zach",
+        "type": "family",
+        "description": "Adoptive father-son; Paul sends Zach to a mental institution in S1.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E13",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "He asks Zach to visit Paul, for Paul wants to see him again and he never stopped loving him.",
+          "claim": "Paul, in prison, wants to see Zach again"
+        },
+        {
+          "episode": "S03E13",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Zach visits Paul, and Paul asks him a favor; to give him money so he can hire someone to track down Felicia. Zach refuses and walks away",
+          "claim": "Zach visits Paul in prison and refuses to pay for a hunt for Felicia"
+        }
+      ],
+      "note": "The season 3 episode text shows the two meeting in prison and Paul's attachment to Zach, but never uses the words father or son for them; that Paul is Zach's adoptive father is stated only in other seasons' files (for example S01E01 and S02E23).",
+      "proposed": {
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "maryalice-susan-friends",
+      "current": {
+        "source": "maryalice",
+        "target": "susan",
+        "type": "neighbor",
+        "description": "Friends before Mary Alice's death; Susan is deeply affected by her loss and Mary Alice remains a guiding presence in her life.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "absent",
+      "evidence": [],
+      "note": "Mary Alice only narrates; her single on-screen appearance (S03E07, per that episode's trivia) is with Lynette. Susan merely refers to her (suggesting the sale of her house triggered Lynette's dream; recalling that she met Mike at Mary Alice's wake). No season 3 episode depicts the friendship or builds a storyline on it."
+    },
+    {
+      "id": "maryalice-lynette-friends",
+      "current": {
+        "source": "maryalice",
+        "target": "lynette",
+        "type": "neighbor",
+        "description": "Friends; Lynette is part of the core group Mary Alice narrates about across the series.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E07",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Lynette feels guilty that she saw Mary Alice in pain and just walked away, but Susan says there was nothing she could have done.",
+          "claim": "Lynette's recurring dream replays her last conversation with Mary Alice, minutes before the suicide"
+        },
+        {
+          "episode": "S03E07",
+          "source": "fandom",
+          "section": "Epilogue",
+          "quote": "Lynette nods and breathes in the fresh air, now feeling relieved knowing that Mary Alice doesn't blame her for her death.",
+          "claim": "In a final dream Lynette offers Mary Alice help and is absolved"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "friend"
+      }
+    },
+    {
+      "id": "maryalice-bree-friends",
+      "current": {
+        "source": "maryalice",
+        "target": "bree",
+        "type": "neighbor",
+        "description": "Friends; Bree struggles with the fallout from Mary Alice's death alongside her own problems, while Mary Alice continues to frame Bree's story as narrator.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "absent",
+      "evidence": [],
+      "note": "Mary Alice only narrates; her single on-screen appearance (S03E07) is with Lynette. No season 3 episode file shows her with Bree or builds a Bree storyline on her."
+    },
+    {
+      "id": "maryalice-gabrielle-friends",
+      "current": {
+        "source": "maryalice",
+        "target": "gabrielle",
+        "type": "neighbor",
+        "description": "Friends; Mary Alice watches over Gaby's secrets from beyond as she narrates the changing Solis family over the years.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "absent",
+      "evidence": [],
+      "note": "Mary Alice only narrates; her single on-screen appearance (S03E07) is with Lynette. The S03E12 trivia says a flashback scene with Gabrielle was filmed but cut, so nothing of this friendship is on screen in season 3."
+    },
+    {
+      "id": "mike-zach-family",
+      "current": {
+        "source": "mike",
+        "target": "zach",
+        "type": "family",
+        "description": "Have a hidden family connection that is uncovered over time.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E13",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Mike confronts Paul about paying his attacker. Paul tells him the truth about their history, and that Zach is his biological son.",
+          "claim": "Paul tells amnesiac Mike that Zach is Mike's biological son"
+        },
+        {
+          "episode": "S03E13",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Mike comes home, and finds Zach on his doorstep. He thanks Zach, and Zach tells him that if there's anything else he needs, just let him know.",
+          "claim": "Zach posts Mike's bail and offers him further help"
+        }
+      ],
+      "note": "The current description (\"a hidden family connection\") does not say what the relationship is. In S03E13 Paul tells Mike outright that Zach is his biological son.",
+      "proposed": {
+        "kind": "parent",
+        "description": "Mike is Zach's biological father, which comes out over time."
+      }
+    },
+    {
+      "id": "susan-julie-family",
+      "current": {
+        "source": "susan",
+        "target": "julie",
+        "type": "family",
+        "description": "Mother and daughter; Julie often parents Susan emotionally.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E04",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "Julie then tries phoning her mother, Susan, who is away in a remote mountain lodge with her new boyfriend Ian.",
+          "claim": "Julie is Susan's daughter"
+        },
+        {
+          "episode": "S03E07",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Susan reminds Julie that she's the mother in this relationship but Julie says that last time she checked she was the daughter that didn't give Susan a reason to doubt her.",
+          "claim": "Mother and daughter, with Julie doing the mothering"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "susan-mike-romantic",
+      "current": {
+        "source": "susan",
+        "target": "mike",
+        "type": "romantic",
+        "description": "On-off romance beginning in S1; they marry, divorce, and share a child.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E01",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "She says she'd like nothing better than for Mike to just wake up from his coma right now and tell her not to go out with him.",
+          "claim": "Susan still treats comatose Mike as her partner; when he wakes in S03E04 he has no memory of her"
+        },
+        {
+          "episode": "S03E11",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Susan tells him that Ian doesn't want her seeing him anymore, and they say goodbye.",
+          "claim": "For the middle of the season they are apart: Mike is with Edie and then in jail, Susan with Ian"
+        },
+        {
+          "episode": "S03E22",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Mike proposes to Susan on the first anniversary of the day they were supposed to get engaged.",
+          "claim": "They reunite in S03E21 and become engaged in S03E22"
+        }
+      ],
+      "note": "The wedding (S03E23) is proposed as a separate record, susan-mike-spouse.",
+      "proposed": {
+        "kind": "dating"
+      }
+    },
+    {
+      "id": "susan-edie-rivals",
+      "current": {
+        "source": "susan",
+        "target": "edie",
+        "type": "antagonistic",
+        "description": "Romantic and professional rivals; frequent clashes over Mike and others.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E04",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Edie tries to steal Mike from Susan by lying about their relationship, telling him that Susan does not really love him.",
+          "claim": "Edie uses Mike's amnesia to take him from Susan"
+        },
+        {
+          "episode": "S03E05",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Susan and Edie both try to convince each other that Mike will end up with them.",
+          "claim": "Open rivalry over Mike: Susan smuggles him out of hospital to jog his memory, Edie has security bring him back"
+        },
+        {
+          "episode": "S03E12",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Susan butts heads with Edie when Edie provides contraceptive pills to Julie and Austin so that they can have sex.",
+          "claim": "They also clash over Julie and Austin: Edie takes Julie to get the pill behind Susan's back"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "rival"
+      }
+    },
+    {
+      "id": "lynette-tom-marriage",
+      "current": {
+        "source": "lynette",
+        "target": "tom",
+        "type": "family",
+        "description": "Married couple navigating career shifts, parenthood, and infidelity.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E03",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Lynette leaves her house with packed bags as Tom chases after her. Tom says that her going away and leaving him with the kids is unfair. She tells him that they're slowly running out of money and he's barely even looked for a job.",
+          "claim": "Married couple arguing about children and Tom's unemployment"
+        },
+        {
+          "episode": "S03E16",
+          "source": "fandom",
+          "section": "Tom",
+          "quote": "Tom Scavo makes a nice romantic gesture for his wife Lynette involving a horse and carriage ride for their ninth marriage anniversary.",
+          "claim": "Ninth wedding anniversary"
+        },
+        {
+          "episode": "S03E22",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Lynette and Tom's marriage continues to decline and Lynette doesn't speak to Tom for five days.",
+          "claim": "The marriage is in trouble after Rick"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "spouse"
+      }
+    },
+    {
+      "id": "lynette-preston-parent",
+      "current": {
+        "source": "lynette",
+        "target": "preston",
+        "type": "family",
+        "description": "Mother-son; one of her rambunctious twins.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E07",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "At Lynette's house, Lynette is about to drive off to the supermarket when Porter, Parker and Preston call over to her to show her their human pyramid.",
+          "claim": "Preston is one of the three boys at home with Lynette"
+        },
+        {
+          "episode": "S03E07",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Suddenly, Parker, Preston and Porter all come down Bree's stairs and ask Bree when their mum is returning.",
+          "claim": "While Lynette is held hostage the same boys ask when their mum is coming back"
+        }
+      ],
+      "note": "No season 3 episode file calls Preston Lynette's son in so many words. The two quotes together show it: the three boys at her house, and the same boys asking for their mum while she is the hostage.",
+      "proposed": {
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "lynette-porter-parent",
+      "current": {
+        "source": "lynette",
+        "target": "porter",
+        "type": "family",
+        "description": "Mother-son; the other rambunctious twin.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E07",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "At Lynette's house, Lynette is about to drive off to the supermarket when Porter, Parker and Preston call over to her to show her their human pyramid.",
+          "claim": "Porter is one of the three boys at home with Lynette"
+        },
+        {
+          "episode": "S03E07",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Suddenly, Parker, Preston and Porter all come down Bree's stairs and ask Bree when their mum is returning.",
+          "claim": "While Lynette is held hostage the same boys ask when their mum is coming back"
+        }
+      ],
+      "note": "No season 3 episode file calls Porter Lynette's son in so many words. The two quotes together show it: the three boys at her house, and the same boys asking for their mum while she is the hostage.",
+      "proposed": {
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "lynette-parker-parent",
+      "current": {
+        "source": "lynette",
+        "target": "parker",
+        "type": "family",
+        "description": "Mother-son; younger child often seeking attention.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E04",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "Parker walks in and asks if they are fighting. Lynette says they weren't fighting but rather celebrating because Parker can quit baseball.",
+          "claim": "Lynette and Tom as Parker's parents, arguing over whether he may quit his team"
+        },
+        {
+          "episode": "S03E07",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "At her house, Parker picks up the phone. Lynette quietly tells Parker that he needs to get Tom but he tells her that Porter is hogging all the Lego.",
+          "claim": "Lynette phones home from the hostage scene and gets Parker"
+        },
+        {
+          "episode": "S03E07",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Suddenly, Parker, Preston and Porter all come down Bree's stairs and ask Bree when their mum is returning.",
+          "claim": "While Lynette is held hostage Parker and his brothers ask when their mum is coming back"
+        }
+      ],
+      "note": "No season 3 episode file says \"her son Parker\" in so many words; the quotes show Lynette deciding for him as a parent, Parker at home in her house, and the boys asking for their mum while she is the hostage.",
+      "proposed": {
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "tom-preston-parent",
+      "current": {
+        "source": "tom",
+        "target": "preston",
+        "type": "family",
+        "description": "Father-son relationship.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E07",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "Suddenly, Tom bursts through the front door with his four children; he is unaware of the hostage situation.",
+          "claim": "Tom brings his children to Bree's (the quote does not name them)"
+        },
+        {
+          "episode": "S03E07",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Suddenly, Parker, Preston and Porter all come down Bree's stairs and ask Bree when their mum is returning.",
+          "claim": "The children Tom left at Bree's include Preston"
+        }
+      ],
+      "note": "No season 3 episode file names Preston with Tom in one sentence; the two quotes together show Tom bringing his children to Bree's and Preston being one of them.",
+      "proposed": {
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "tom-porter-parent",
+      "current": {
+        "source": "tom",
+        "target": "porter",
+        "type": "family",
+        "description": "Father-son relationship.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E07",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "Suddenly, Tom bursts through the front door with his four children; he is unaware of the hostage situation.",
+          "claim": "Tom brings his children to Bree's (the quote does not name them)"
+        },
+        {
+          "episode": "S03E07",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Suddenly, Parker, Preston and Porter all come down Bree's stairs and ask Bree when their mum is returning.",
+          "claim": "The children Tom left at Bree's include Porter"
+        }
+      ],
+      "note": "No season 3 episode file names Porter with Tom in one sentence; the two quotes together show Tom bringing his children to Bree's and Porter being one of them.",
+      "proposed": {
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "tom-parker-parent",
+      "current": {
+        "source": "tom",
+        "target": "parker",
+        "type": "family",
+        "description": "Father-son relationship.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E04",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Parker replies that he quit; he says he hates baseball and Tom said he could quit.",
+          "claim": "Tom, as Parker's father, lets him quit baseball"
+        },
+        {
+          "episode": "S03E07",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "Suddenly, Tom bursts through the front door with his four children; he is unaware of the hostage situation.",
+          "claim": "Tom brings his children to Bree's (the quote does not name them)"
+        },
+        {
+          "episode": "S03E07",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Suddenly, Parker, Preston and Porter all come down Bree's stairs and ask Bree when their mum is returning.",
+          "claim": "The children Tom left at Bree's include Parker"
+        }
+      ],
+      "note": "No season 3 episode file says \"his son Parker\" in so many words; the quotes show Tom deciding for him as a parent and Parker among the four children Tom brings to Bree's.",
+      "proposed": {
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "lynette-stella-family",
+      "current": {
+        "source": "lynette",
+        "target": "stella",
+        "type": "family",
+        "description": "Mother and daughter; complicated relationship involving cancer, money, and care.",
+        "seasons": [
+          3,
+          4,
+          5,
+          7
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E23",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "She orders her not to tell their mother, Stella, but she shows up anyway with her luggage.",
+          "claim": "Stella is Lynette's mother"
+        },
+        {
+          "episode": "S03E23",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Stella tells Lynette she can fight her, or she can fight the cancer, because she won't have the strength to do both.",
+          "claim": "Lynette, who thinks Stella was a terrible mother, tries to throw her out; Stella stays to see her through the cancer and pays the medical bills"
+        }
+      ],
+      "note": "Source and target swapped: Stella is the parent.",
+      "proposed": {
+        "source": "stella",
+        "target": "lynette",
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "bree-andrew-family",
+      "current": {
+        "source": "bree",
+        "target": "andrew",
+        "type": "family",
+        "description": "Mother-son; highly conflictual, especially over his sexuality and rebellion.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E03",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Bree cancels her honeymoon, much to Orson's dismay, when she learns that a reporter is covering a story of Andrew's life as a homeless teenager after he was abandoned by his alcoholic mother.",
+          "claim": "Bree is the mother who abandoned Andrew; she gives up her honeymoon to look for him"
+        },
+        {
+          "episode": "S03E03",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "Bree apologizes for kicking him out but Andrew rejects her apology and runs away, leaving Bree screaming after him down the street.",
+          "claim": "Bree finds her homeless son and begs him to come back; he returns home at the end of the episode"
+        },
+        {
+          "episode": "S03E04",
+          "source": "fandom",
+          "section": "Act V",
+          "quote": "Andrew tries to console Bree as she tells him that she's tired of feeling like the worst mom and that she's done the best she could to teach her kids right from wrong",
+          "claim": "Once he is home the two are reconciled: Andrew comforts his mother over Danielle"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "bree-danielle-family",
+      "current": {
+        "source": "bree",
+        "target": "danielle",
+        "type": "family",
+        "description": "Mother-daughter; frequent clashes over Danielle's behavior and secrets.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E04",
+          "source": "fandom",
+          "section": "Act V",
+          "quote": "Bree and Danielle are arguing about her relationship with Mr. Faladi. Danielle storms out of the house and Bree sits on the stairs, defeated.",
+          "claim": "Bree confronts her daughter over sleeping with her teacher"
+        },
+        {
+          "episode": "S03E15",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "When Bree's home, Andrew Goes to work at the Pizzeria's opening night and leaves Danielle to look after their mother.",
+          "claim": "Bree is Danielle's (and Andrew's) mother; Danielle is left to nurse her after her fall"
+        },
+        {
+          "episode": "S03E23",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Bree vows she's not coming home until after the baby is born but that they'll be up to visit her this weekend.",
+          "claim": "Bree hides pregnant Danielle in a convent and fakes a pregnancy of her own"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "bree-orson-romantic",
+      "current": {
+        "source": "bree",
+        "target": "orson",
+        "type": "romantic",
+        "description": "Second marriage; complex relationship involving secrets and crimes.",
+        "seasons": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "\"What do you say, Bree? Will you marry me?\" Orson asks her. Bree tells Orson that this is all very sudden, but after much hesitation and caution, she agrees to marry him.",
+          "claim": "After six months of dating Orson proposes and Bree accepts; they are engaged until the wedding in S03E02"
+        }
+      ],
+      "note": "graph.json types this record romantic but describes a marriage. In season 3 they are a dating, then engaged, couple only in S03E01; they marry in S03E02, which is proposed as the separate record bree-orson-spouse, as the README requires.",
+      "proposed": {
+        "kind": "dating",
+        "description": "Courtship and engagement before their wedding."
+      }
+    },
+    {
+      "id": "gabrielle-carlos-marriage",
+      "current": {
+        "source": "gabrielle",
+        "target": "carlos",
+        "type": "family",
+        "description": "Marriage marked by infidelity, prison time, and later family life.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E02",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Gabrielle and Carlos are having a meeting at the divorce lawyer's office.",
+          "claim": "Still married but dividing their property in divorce proceedings"
+        },
+        {
+          "episode": "S03E07",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "In a divorce office, Gabrielle and Carlos both sit with their lawyers in front of a judge. The judge asks if either of the parties have anything to add before he rules on the division of assets and alimony.",
+          "claim": "The divorce settlement is ruled on: Gabrielle gets the house and Carlos everything in it"
+        }
+      ],
+      "note": "Holds only up to S03E07, when the divorce is settled; S03E08 opens with \"Carlos and Gabrielle are divorced\". The rest of the season is proposed as gabrielle-carlos-ex-spouse.",
+      "proposed": {
+        "kind": "spouse"
+      }
+    },
+    {
+      "id": "edie-gabrielle-friends",
+      "current": {
+        "source": "edie",
+        "target": "gabrielle",
+        "type": "neighbor",
+        "description": "Flirtatious neighbors; occasional confidantes and rivals.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E18",
+          "source": "fandom",
+          "section": "Gabrielle & Edie",
+          "quote": "She turns to her friends for help and Edie suggests making him jealous.",
+          "claim": "Edie is among the friends Gabrielle asks for advice about Victor"
+        },
+        {
+          "episode": "S03E20",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Edie wants to know about what and Gabrielle tells her dating friends' exes.",
+          "claim": "After Edie tells her she is seeing Carlos, Gabrielle's complaint is that a friend is dating her ex"
+        },
+        {
+          "episode": "S03E20",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Gabrielle is unhappy when she learns about Edie's relationship with Carlos and asks Susan and Lynette to give her the cold shoulder",
+          "claim": "The friendship breaks: Gabrielle gets Susan and Lynette to freeze Edie out"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "friend"
+      }
+    },
+    {
+      "id": "edie-lynette-acquaintance",
+      "current": {
+        "source": "edie",
+        "target": "lynette",
+        "type": "neighbor",
+        "description": "Neighbors frequently trading barbs and gossip.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E20",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Edie wants to invite her and boys to Travers' birthday party and she will have a cool lizard guy. Lynette tells her that she has to work and Edie tells her that she had hoped that Lynette could cater.",
+          "claim": "Edie gets round Gabrielle's boycott by hiring Lynette to cater her son's party"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "neighbor"
+      }
+    },
+    {
+      "id": "edie-bree-acquaintance",
+      "current": {
+        "source": "edie",
+        "target": "bree",
+        "type": "neighbor",
+        "description": "Neighbors with very different values; Bree disapproves of Edie’s lifestyle.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E09",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Edie ends up showing them around a cheap house in a dangerous area of Fairview, but when Gloria ends up falling on the unstable kitchen floor, Bree demands that she continues to live with them",
+          "claim": "Edie acts as estate agent for Bree's family when they look for a house for Gloria"
+        },
+        {
+          "episode": "S03E07",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "Andrew suddenly returns from the phone and says it was Edie Britt, and she told him that she's at the store being held hostage.",
+          "claim": "Trapped in the supermarket office, Edie phones the Van de Kamp house, where the neighbours have gathered, to raise the alarm"
+        }
+      ],
+      "note": "Thin: the season 3 files show the two only in passing contact as neighbours (Edie phones Bree's house from the siege, shows Bree's family a house, comes to her wedding reception). Nothing in them shows Bree disapproving of Edie, which is the second half of the description.",
+      "proposed": {
+        "kind": "neighbor"
+      }
+    },
+    {
+      "id": "karen-lynette-neighbors",
+      "current": {
+        "source": "karen",
+        "target": "lynette",
+        "type": "neighbor",
+        "description": "Across-the-street neighbors; Karen often watches Lynette's kids.",
+        "seasons": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E09",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "She shares her suspicions with Mrs. McCluskey. She believes her and tries to convince the police as well.",
+          "claim": "Lynette confides her fears about Art to Karen, who takes her side"
+        },
+        {
+          "episode": "S03E13",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "All the kids except Kayla are there. Mrs. McCluskey is babysitting her.",
+          "claim": "Karen babysits for the Scavos"
+        },
+        {
+          "episode": "S03E20",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Lynette approaches and tells her that their new baby sitter isn't working very well and asks her if she would like to come back.",
+          "claim": "Lynette takes Karen back as babysitter after the freezer scandal"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "neighbor"
+      }
+    },
+    {
+      "id": "karen-susan-neighbors",
+      "current": {
+        "source": "karen",
+        "target": "susan",
+        "type": "neighbor",
+        "description": "Neighbors sharing gossip and occasional favors.",
+        "seasons": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E06",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Mrs. McCluskey comes along and loudly says \"hi\" to Susan, revealing to Ian that Susan's there.",
+          "claim": "Neighbourly contact on the street: Karen's greeting gives away Susan's hiding place"
+        },
+        {
+          "episode": "S03E20",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Susan, Lynette and Gabrielle are looking at Karen's house. Gabrielle asks them what kind of woman would keep her husband in a freezer and Susan adds that it is crazy and she had been holding him down there for ten years.",
+          "claim": "Susan gossips about Karen with the others after the body is found"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "neighbor"
+      }
+    },
+    {
+      "id": "susan-karl-family",
+      "current": {
+        "source": "susan",
+        "target": "karl",
+        "type": "family",
+        "description": "Ex-husband; share custody of Julie. Frequent friction. Remarry in S2 (sham marriage for health insurance).",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E08",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Susan is concerned and gets Karl's help to set limits for Austin and Julie but Karl is much more concerned with Susan's relationship with Ian, and decides not to help.",
+          "claim": "Susan turns to Karl over their daughter's boyfriend; he is more interested in her love life"
+        }
+      ],
+      "note": "Karl's single season 3 scene shows Susan calling on him over Julie, but no season 3 episode file says who he is to her; that he is her ex-husband is stated only in other seasons' files (for example S01E03 and S02E02). (S03E21 has a guide say Susan \"sleeps with her ex-husband\", without naming him.)",
+      "proposed": {
+        "kind": "ex-spouse"
+      }
+    },
+    {
+      "id": "karl-julie-parent",
+      "current": {
+        "source": "karl",
+        "target": "julie",
+        "type": "family",
+        "description": "Father-daughter.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E08",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Susan seeks Karl's help to set boundaries for Julie and Austin, who start dating after the supermarket incident.",
+          "claim": "Karl is called in as a parent to set limits for Julie"
+        }
+      ],
+      "note": "The season 3 text shows Karl asked to help set limits for Julie but never calls him her father; that is stated only in other seasons' files (for example S01E23 and S02E23).",
+      "proposed": {
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "gabrielle-xiaomei-employment",
+      "current": {
+        "source": "gabrielle",
+        "target": "xiaomei",
+        "type": "employment",
+        "description": "Maid and later surrogate mother.",
+        "seasons": [
+          2,
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Gabrielle Solis was conferring with with her new divorce lawyer and describing, in vivid detail, her husband's affair with their maid, who also happened to be their surrogate",
+          "claim": "The Solises' maid is also the surrogate carrying their baby"
+        },
+        {
+          "episode": "S03E01",
+          "source": "wikipedia-article",
+          "section": "Plot",
+          "quote": "Gabrielle (Eva Longoria) and Carlos Solis (Ricardo Antonio Chavira) elect their maid, Xiao-Mei (Gwendoline Yeo), as their surrogate.",
+          "claim": "The maid is Xiao-Mei (the article's recap of what leads into the episode)"
+        },
+        {
+          "episode": "S03E02",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "Xiao-Mei runs up to them screaming \"Mrs. Solis! Mrs. Solis!\" Gabrielle asks what's wrong just as Xiao-Mei's water breaks.",
+          "claim": "Xiao-Mei still addresses Gabrielle as her employer when she goes into labour"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "employer"
+      }
+    },
+    {
+      "id": "susan-ian-romantic",
+      "current": {
+        "source": "susan",
+        "target": "ian",
+        "type": "romantic",
+        "description": "Met at the hospital while their partners were in comas; engaged briefly.",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E01",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "From inside the bathroom, Ian proposes that him and Susan go out to a restaurant sometime on a date.",
+          "claim": "Ian, who befriended Susan at the hospital where both keep vigil, asks her out; by S03E04 he is her boyfriend"
+        },
+        {
+          "episode": "S03E15",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Ian proposes to Susan in a typical \"Susan Mayer moment\" and she agrees to marry him, leaving a watching Mike upset.",
+          "claim": "They become engaged at the pizzeria opening"
+        },
+        {
+          "episode": "S03E20",
+          "source": "fandom",
+          "section": "Act V",
+          "quote": "Ian tells her that he is going home to England because this can't work.",
+          "claim": "Ian ends it and leaves for England after seeing Susan replay Mike's farewell message"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "dating"
+      }
+    },
+    {
+      "id": "ian-mike-antagonistic",
+      "current": {
+        "source": "ian",
+        "target": "mike",
+        "type": "antagonistic",
+        "description": "Rivals for Susan's affection.",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E10",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Ian promises to get Mike a lawyer and pay every cent of it, as long as Susan agrees to never have contact with him again, otherwise he'll just fall in love with her again.",
+          "claim": "Ian pays for jailed Mike's lawyer on condition that Susan never sees Mike again"
+        },
+        {
+          "episode": "S03E16",
+          "source": "fandom",
+          "section": "Mike",
+          "quote": "Ian offers a new stake saying that if Mike wins the hand he can tell Susan whatever he likes, but if Ian wins Mike cannot utter a word.",
+          "claim": "Ian and Mike play poker for the right to tell Susan that Mike meant to propose"
+        },
+        {
+          "episode": "S03E20",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Ian throws the bouquet and he is about to fight with Mike but then Julie opens the door.",
+          "claim": "The rivals nearly come to blows on Susan's doorstep"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "rival"
+      }
+    },
+    {
+      "id": "julie-austin-romantic",
+      "current": {
+        "source": "julie",
+        "target": "austin",
+        "type": "romantic",
+        "description": "Teen romance; ended after Austin cheated with Danielle.",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E08",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Austin and Julie have begun a relationship.",
+          "claim": "Julie and Austin are a couple from S03E08, after being held hostage together"
+        },
+        {
+          "episode": "S03E12",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Susan confronts Julie about the pills, but in a gentle matter and also tells her about Austin and Danielle, and Julie is devastated.",
+          "claim": "Julie, who has slept with Austin, learns he has been sleeping with Danielle, and drops him"
+        },
+        {
+          "episode": "S03E16",
+          "source": "fandom",
+          "section": "Orson",
+          "quote": "Austin writes his ex-girlfriend Julie Mayer a heartfelt letter and she agrees to take him back, not knowing about Danielle's pregnancy.",
+          "claim": "Julie takes him back, but he is made to leave town in the same episode"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "dating"
+      }
+    },
+    {
+      "id": "edie-austin-family",
+      "current": {
+        "source": "edie",
+        "target": "austin",
+        "type": "family",
+        "description": "Aunt and nephew.",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E02",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Edie recognizes the boy. It's Austin, her nephew. She invites him inside.",
+          "claim": "Austin is Edie's nephew; she catches him breaking in and takes him in"
+        },
+        {
+          "episode": "S03E07",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "she gets a call on her mobile from Harvey Bigsby, she answers it and she acknowledges that she is Austin's aunt.",
+          "claim": "Edie is called to the supermarket as Austin's aunt when he is caught shoplifting"
+        },
+        {
+          "episode": "S03E14",
+          "source": "fandom",
+          "section": "Lynette & Edie",
+          "quote": "Edie begs Tom to hire her nephew, Austin, at the pizzeria, saying he's been depressed ever since Julie dumped him.",
+          "claim": "Edie gets her nephew a job"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "other-family"
+      }
+    },
+    {
+      "id": "austin-danielle-romantic",
+      "current": {
+        "source": "austin",
+        "target": "danielle",
+        "type": "romantic",
+        "description": "Affair that resulted in Danielle's pregnancy.",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E11",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "The following day, it is revealed that Austin has also been sleeping with Danielle Van De Kamp and Danielle gives him an ultimatum: either allow the affair to go on, or she will tell Julie",
+          "claim": "Austin is sleeping with Danielle behind Julie's back, and Danielle blackmails him into continuing"
+        },
+        {
+          "episode": "S03E12",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Susan and Edie take their argument into Edie's living room, and find Austin and Danielle having sex on the couch.",
+          "claim": "Susan and Edie catch them"
+        },
+        {
+          "episode": "S03E16",
+          "source": "fandom",
+          "section": "Orson",
+          "quote": "Danielle discovers she is pregnant and Austin is the father.",
+          "claim": "Danielle is pregnant by Austin"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "affair"
+      }
+    },
+    {
+      "id": "tom-nora-romantic",
+      "current": {
+        "source": "tom",
+        "target": "nora",
+        "type": "romantic",
+        "description": "Tom's one-night stand from 11 years ago; revealed in S2 finale; she had a child and contacts Tom; sets up S3 storyline.",
+        "seasons": [
+          2,
+          3
+        ]
+      },
+      "verdict": "absent",
+      "evidence": [
+        {
+          "episode": "S03E06",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "She kisses him, but Tom steps back and tells her that he's in love with Lynette.",
+          "claim": "Nora makes a pass at Tom at the pizzeria and he turns her down"
+        }
+      ],
+      "note": "The fling that produced Kayla happened years before and is not depicted in season 3. The only romantic content is one-sided: Nora schemes to win Tom (S03E05) and kisses him, and he rejects her (S03E06, quoted); she dies in S03E07. What season 3 does show of the two, co-parenting Kayla, is recorded under tom-nora-family."
+    },
+    {
+      "id": "tom-nora-family",
+      "current": {
+        "source": "tom",
+        "target": "nora",
+        "type": "family",
+        "description": "Former one-night stand; parents of Kayla.",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E07",
+          "source": "wikipedia-article",
+          "section": "Plot",
+          "quote": "Nora Huntington tells Lynette and her husband Tom that she is moving to Mexico with Kayla, her daughter with Tom, despite their opposition.",
+          "claim": "Nora is the mother of Tom's daughter"
+        },
+        {
+          "episode": "S03E07",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Nora then gives Tom the address to which he can send the child support.",
+          "claim": "Tom pays Nora child support for Kayla"
+        },
+        {
+          "episode": "S03E05",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "As Nora is tucking her daughter Kayla into bed, Kayla tells her that she wishes Tom could tuck her in every night, and Nora assures her that she is working on it.",
+          "claim": "Nora wants more than co-parenting and schemes to get Tom for herself and Kayla"
+        }
+      ],
+      "note": "Kept under type family as the nearest fit (kind other-family): they were never married and are tied only through their child. Description reworded because \"former one-night stand\" is the business of tom-nora-romantic.",
+      "proposed": {
+        "kind": "other-family",
+        "description": "Parents of Kayla, who was conceived in a fling before Tom's marriage."
+      }
+    },
+    {
+      "id": "tom-kayla-family",
+      "current": {
+        "source": "tom",
+        "target": "kayla",
+        "type": "family",
+        "description": "Father and daughter.",
+        "seasons": [
+          3,
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E01",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Lynette tries to stop Nora from forcing her way into the Scavo family while trying to keep Kayla, Tom's illegitimate daughter, close.",
+          "claim": "Kayla is Tom's daughter from before his marriage"
+        },
+        {
+          "episode": "S03E07",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Lynette then says that Kayla is Tom's daughter and she can't just take her away, to which Nora replies, \"watch me\".",
+          "claim": "Kayla is Tom's daughter; Tom and Lynette decide to seek custody when Nora plans to take her to Mexico"
+        },
+        {
+          "episode": "S03E11",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "As Tom tucks Kayla into bed, he asks her why she is giving Lynette a hard time.",
+          "claim": "Tom parenting Kayla once she lives with the Scavos"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "nora-kayla-family",
+      "current": {
+        "source": "nora",
+        "target": "kayla",
+        "type": "family",
+        "description": "Mother and daughter.",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E01",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "Kayla turns to Nora and happily says \"Oh Mommy, they have a pinata!\"",
+          "claim": "Kayla calls Nora her mother"
+        },
+        {
+          "episode": "S03E07",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Nora says Kayla is the only good thing she's ever done and that she wants Lynette to take really good care of her.",
+          "claim": "Nora's dying words are about her daughter"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "lynette-nora-antagonistic",
+      "current": {
+        "source": "lynette",
+        "target": "nora",
+        "type": "antagonistic",
+        "description": "Nora constantly intruded on the Scavos' life.",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E01",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Lynette tries to stop Nora from forcing her way into the Scavo family while trying to keep Kayla, Tom's illegitimate daughter, close.",
+          "claim": "Lynette fights Nora's intrusion into the family"
+        },
+        {
+          "episode": "S03E06",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "she whispers in her ear that she is now deprived from contact with her family. All she will do from now on is just drop Kayla off and drive away.",
+          "claim": "After Nora kisses Tom, Lynette kicks in Nora's door and bans her from the family"
+        },
+        {
+          "episode": "S03E07",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Nora says Kayla is the only good thing she's ever done and that she wants Lynette to take really good care of her.",
+          "claim": "The feud ends with dying Nora entrusting Kayla to Lynette"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "enemy"
+      }
+    },
+    {
+      "id": "lynette-rick-romantic",
+      "current": {
+        "source": "lynette",
+        "target": "rick",
+        "type": "romantic",
+        "description": "Emotional affair while working together at the pizzeria.",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E20",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Lynette lies to Tom to spend time with Rick at the pizzeria late one night, but causes a rift when Kayla tells Tom that Lynette might be attracted to Rick.",
+          "claim": "Lynette lies to her husband to have late dinners alone with Rick"
+        },
+        {
+          "episode": "S03E21",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "Lynette freaks out and Rick tells her that they had been flirting since they met and Lynette tells him that they were flirting and that is all.",
+          "claim": "Rick declares his feelings; Lynette admits to the flirting but says that is all, and fires him"
+        },
+        {
+          "episode": "S03E22",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "She goes to hospital for her injury and Tom finds out Lynette fell for Rick and misses him.",
+          "claim": "Lynette had fallen for Rick"
+        }
+      ],
+      "note": "An emotional affair only: in S03E21 Lynette says she never crossed the line, and in S03E23 she swears nothing happened.",
+      "proposed": {
+        "kind": "affair"
+      }
+    },
+    {
+      "id": "tom-rick-employment",
+      "current": {
+        "source": "tom",
+        "target": "rick",
+        "type": "employment",
+        "description": "Rick worked as a chef at Scavo's Pizzeria.",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E18",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Luckily, Rick is there to help and she gives him the job of assistant manager.",
+          "claim": "Lynette, running Tom's pizzeria while he is laid up, hires Rick as assistant manager and chef"
+        },
+        {
+          "episode": "S03E21",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Rick tells him that nothing has happened and Tom tells him that nothing is going to because he will quit. Rick tells him that if he wants him gone he can fire him.",
+          "claim": "Tom, the owner, could fire Rick but wants him to resign instead"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "employer"
+      }
+    },
+    {
+      "id": "gabrielle-victor-romantic",
+      "current": {
+        "source": "gabrielle",
+        "target": "victor",
+        "type": "romantic",
+        "description": "Married the politician Victor Lang; tumultuous ending.",
+        "seasons": [
+          3,
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E16",
+          "source": "fandom",
+          "section": "Victor",
+          "quote": "She agrees to go out with him, and though they have a pleasant date, she does not think he is the right man for her.",
+          "claim": "First date with Victor, a candidate for mayor"
+        },
+        {
+          "episode": "S03E19",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Gabrielle takes the stand and reveals he had proposed to her and she had said yes, reaffirming his good reputation.",
+          "claim": "Gabrielle announces their engagement at a press conference to rescue Victor's campaign"
+        }
+      ],
+      "note": "graph.json types this record romantic but describes the marriage. Season 3 shows the courtship (from S03E16) and engagement (S03E19); the wedding in S03E23 is proposed as the separate record gabrielle-victor-spouse.",
+      "proposed": {
+        "kind": "dating",
+        "description": "Victor, running for mayor, courts Gabrielle and they become engaged."
+      }
+    },
+    {
+      "id": "orson-gloria-family",
+      "current": {
+        "source": "orson",
+        "target": "gloria",
+        "type": "family",
+        "description": "Mother and son; deeply dysfunctional and abusive.",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E08",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Bree travels to Lakeview to visit Gloria (Orson's mother) and discovers that she is perfectly fine.",
+          "claim": "Gloria is Orson's mother; he has put her in a nursing home and told Bree she has dementia"
+        },
+        {
+          "episode": "S03E08",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Gloria tells Orson that if he doesn't agree with Bree and let her stay, she'll tell Bree his secret.",
+          "claim": "She blackmails her son into letting her move in"
+        },
+        {
+          "episode": "S03E15",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Gloria used Orson's father's alleged suicide as something against him, as she told him that he could have saved his father's life.",
+          "claim": "Gloria has held his father's death over Orson since boyhood"
+        }
+      ],
+      "note": "Source and target swapped: Gloria is the parent.",
+      "proposed": {
+        "source": "gloria",
+        "target": "orson",
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "orson-alma-romantic",
+      "current": {
+        "source": "orson",
+        "target": "alma",
+        "type": "romantic",
+        "description": "Ex-husband and wife.",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E01",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "We meet Orson's first wife Alma and see a glimpse of what her daily life is like.",
+          "claim": "Flashback to the marriage: Alma is Orson's first wife"
+        },
+        {
+          "episode": "S03E01",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Orson goes on to describe what happened; he was granted a divorce on grounds of abandonment.",
+          "claim": "Orson divorced Alma after she disappeared, so in the present she is his ex-wife"
+        },
+        {
+          "episode": "S03E10",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "He wanted to divorce her, but Gloria told him it was not the Christian thing to do. He lived in a loveless life until he met Monique.",
+          "claim": "Orson's account of the marriage: he married Alma because she was pregnant, never loved her, and stayed at his mother's insistence"
+        }
+      ],
+      "note": "graph.json types this romantic, but the description itself says ex-husband and wife: they were married (shown in flashbacks) and are divorced throughout the present of season 3, so type family, kind ex-spouse.",
+      "proposed": {
+        "type": "family",
+        "kind": "ex-spouse"
+      }
+    },
+    {
+      "id": "bree-gloria-antagonistic",
+      "current": {
+        "source": "bree",
+        "target": "gloria",
+        "type": "antagonistic",
+        "description": "Gloria plotted to kill Bree.",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E09",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Gloria, in the hopes of destroying the lives of Orson and Bree, tells Bree that Orson cheated on Alma, and his mistress was Monique.",
+          "claim": "Gloria sets out to wreck Bree's marriage by revealing Orson's affair"
+        },
+        {
+          "episode": "S03E15",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Gloria intends to murder Bree while making it look like a suicide, but Orson walks in when she is about to commit the crime.",
+          "claim": "Gloria drugs Bree and prepares to cut her wrists in the bath"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "enemy"
+      }
+    },
+    {
+      "id": "carolyn-harvey-family",
+      "current": {
+        "source": "carolyn",
+        "target": "harvey",
+        "type": "family",
+        "description": "Married couple whose relationship unravels in a supermarket hostage crisis.",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E06",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "She answers, and it is Carolyn and her husband, Harvey. Harvey makes her apologize to Bree about all the stuff she told her about Orson.",
+          "claim": "Carolyn and Harvey are husband and wife"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "spouse"
+      }
+    },
+    {
+      "id": "carolyn-nora-antagonistic",
+      "current": {
+        "source": "carolyn",
+        "target": "nora",
+        "type": "antagonistic",
+        "description": "Carolyn shoots Nora during the supermarket hostage crisis.",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E07",
+          "source": "fandom",
+          "section": "Act V",
+          "quote": "Carolyn says \"she put the moves on your husband, why didn't you say so?\" and then she aims the gun at Nora and shoots her in the chest.",
+          "claim": "Carolyn shoots Nora on hearing that Nora made a pass at Lynette's husband"
+        },
+        {
+          "episode": "S03E07",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "After Lynette quarrels with Carolyn for killing Nora, Carolyn shoots Lynette before Austin wrestles her to the ground",
+          "claim": "The shot is fatal: Carolyn killed Nora"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "killer"
+      }
+    },
+    {
+      "id": "carolyn-harvey-antagonistic",
+      "current": {
+        "source": "carolyn",
+        "target": "harvey",
+        "type": "antagonistic",
+        "description": "During the supermarket hostage crisis, Carolyn holds Harvey at gunpoint after learning of his affair with Monique.",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E07",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "Harvey reminds Carolyn that Monique is dead and Carolyn says \"I know\" and she pulls out a gun from her purse and takes a shot at Harvey.",
+          "claim": "Carolyn tries to shoot Harvey in his supermarket; he locks himself in the office and she takes his customers hostage to force him out"
+        }
+      ],
+      "note": "The current description says Carolyn holds Harvey at gunpoint. The Wikipedia summary puts it that way too, but the Fandom act-by-act account is more exact: she fires at him twice, he shuts himself in the staff office with Edie, and the people she holds at gunpoint are the shoppers.",
+      "proposed": {
+        "kind": "enemy",
+        "description": "On learning of his affair with Monique, Carolyn tries to shoot Harvey in his supermarket and takes his customers hostage when he locks himself in his office."
+      }
+    },
+    {
+      "id": "edie-mike-antagonistic",
+      "current": {
+        "source": "edie",
+        "target": "mike",
+        "type": "antagonistic",
+        "description": "Edie manipulates Mike while he has amnesia, lying that Susan treated him badly.",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "absent",
+      "evidence": [
+        {
+          "episode": "S03E04",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "Edie decides to lie to Mike and say Susan was a tramp who treated him like dirt and strung him along while sleeping with other guys.",
+          "claim": "Edie exploits Mike's amnesia to turn him against Susan"
+        }
+      ],
+      "note": "What the description says did happen (S03E04, quoted), but it is not an antagonistic tie: Edie lies to amnesiac Mike in order to become his girlfriend, they are a couple from S03E05 to S03E10, and no enmity or feud between them is shown. The season 3 material is recorded under edie-mike-romantic, which this review places in season 3; this record duplicates it under the wrong type."
+    },
+    {
+      "id": "art-lynette-antagonistic",
+      "current": {
+        "source": "art",
+        "target": "lynette",
+        "type": "antagonistic",
+        "description": "Lynette suspects Art is a pedophile.",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E08",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "However, Lynette worries that Art is a pedophile when she discovers a wall in his house plastered with photographs of shirtless young boys.",
+          "claim": "Lynette, delivering a thank-you cake, finds photos of shirtless boys in Art's basement"
+        },
+        {
+          "episode": "S03E10",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Art dresses as Santa Claus, but all the parents won't let their kids near him, because Mrs. McCluskey has spread the word that he's a pedophile.",
+          "claim": "Lynette's suspicion, passed on by Karen, turns the street against Art"
+        },
+        {
+          "episode": "S03E10",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "He tells Lynette to take care of her 'beautiful' family and informs her that he's moving away.",
+          "claim": "After his sister dies during the protest, Art hints to Lynette that the suspicion was right and leaves"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "enemy"
+      }
+    },
+    {
+      "id": "orson-monique-romantic",
+      "current": {
+        "source": "orson",
+        "target": "monique",
+        "type": "romantic",
+        "description": "Affair while Orson was married to Alma.",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E09",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Gloria, in the hopes of destroying the lives of Orson and Bree, tells Bree that Orson cheated on Alma, and his mistress was Monique.",
+          "claim": "Gloria reveals that Monique was Orson's mistress while he was married to Alma"
+        },
+        {
+          "episode": "S03E10",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "He knew having an affair was wrong, but he didn't care because he loved Monique more than he loved anyone else, until he met Bree.",
+          "claim": "Orson admits the affair and that he was in love with Monique"
+        },
+        {
+          "episode": "S03E02",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Bree leaves, but Orson quietly whispers \"Tu me manques, Monique\" under his breath before closing the door.",
+          "claim": "Shown the body, Orson denies knowing her but speaks to her tenderly once alone"
+        }
+      ],
+      "note": "Monique is dead before the season starts; the affair is established through revelations and flashbacks, and the season's mystery turns on it.",
+      "proposed": {
+        "kind": "affair"
+      }
+    },
+    {
+      "id": "mike-monique-antagonistic",
+      "current": {
+        "source": "mike",
+        "target": "monique",
+        "type": "antagonistic",
+        "description": "Mike's past connection with Monique draws police suspicion in her case.",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E05",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Detective Ridley and his partner call the number, and it is revealed to be Mike Delfino's number.",
+          "claim": "A phone number inked on Monique's hand turns out to be Mike's"
+        },
+        {
+          "episode": "S03E14",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Mike has been seeing a hypnotherapist to try to remember details of his relationship with Monique. He now recalls how they first met -- she needed a plumber.",
+          "claim": "Under hypnosis Mike remembers that Monique called him out as a plumber"
+        },
+        {
+          "episode": "S03E14",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Mike's memories return when he visits a hypnotherapist and discovers that he did not kill Monique, but had instead met Orson at her house the day she died.",
+          "claim": "The plumbing call was on the day she died, and Mike did not kill her"
+        }
+      ],
+      "note": "Not an antagonistic tie: season 3 shows no conflict between them. Their only connection is that she hired him as a plumber the day she died (S03E14), which is why his number was on her hand and his wrench was the murder weapon.",
+      "proposed": {
+        "type": "employment",
+        "kind": "professional",
+        "description": "Monique called Mike out as a plumber on the day she was killed; the traces of that visit make him the suspect in her murder."
+      }
+    },
+    {
+      "id": "mike-ridley-antagonistic",
+      "current": {
+        "source": "mike",
+        "target": "ridley",
+        "type": "antagonistic",
+        "description": "Detective Ridley investigates Monique's case and focuses increasingly on Mike.",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E06",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Mike is visited by two detectives, one of them being Detective Ridley, who have questions about Monique Polier's murder.",
+          "claim": "Ridley questions Mike in hospital after Mike's phone number is found written on the dead woman's hand"
+        },
+        {
+          "episode": "S03E09",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Detective Ridley tells Mike that the only piece of evidence they have yet to find to prosecute him for Monique's murder is the toolbox containing the wrench Mike is accused of killing her with.",
+          "claim": "Ridley treats Mike as the prime suspect, watches his house and catches him burying the toolbox"
+        }
+      ],
+      "note": "The README puts a detective and the person he deals with under type employment, kind professional; Ridley is the detective investigating Mike.",
+      "proposed": {
+        "type": "employment",
+        "kind": "professional"
+      }
+    },
+    {
+      "id": "orson-ridley-antagonistic",
+      "current": {
+        "source": "orson",
+        "target": "ridley",
+        "type": "antagonistic",
+        "description": "Ridley questions Orson about his connection to Monique, which Orson tries to hide.",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E06",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Detective Ridley gets an anonymous phone call from Orson. He learns that the woman is Monique Polier, and that Harvey Bigsby had an affair with her.",
+          "claim": "Orson anonymously tips Ridley off to the dead woman's name and points him at Harvey"
+        },
+        {
+          "episode": "S03E11",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Detective Ridley crashes the party to ask Orson some questions.",
+          "claim": "Tipped off by Susan, Ridley questions Orson about Monique"
+        },
+        {
+          "episode": "S03E02",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Detective Ridley closely observes Orson's reaction.",
+          "claim": "Ridley has Orson view the body at the morgue and watches him"
+        }
+      ],
+      "note": "The README puts a detective and the person he deals with under type employment, kind professional.",
+      "proposed": {
+        "type": "employment",
+        "kind": "professional"
+      }
+    },
+    {
+      "id": "ian-jane-family",
+      "current": {
+        "source": "ian",
+        "target": "jane_h",
+        "type": "family",
+        "description": "Married; Jane is in a coma.",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E01",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Ian Hainsworth had been miserable ever since a tragic horseback riding accident had left his wife, Jane, in a coma.",
+          "claim": "Jane is Ian's wife, comatose for three years after a riding accident"
+        },
+        {
+          "episode": "S03E13",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Susan puts the phone up to Jane's ear, and Ian says goodbye.",
+          "claim": "Jane dies while Ian is flying home; he says goodbye by phone"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "spouse"
+      }
+    },
+    {
+      "id": "susan-jane-neighbor",
+      "current": {
+        "source": "susan",
+        "target": "jane_h",
+        "type": "neighbor",
+        "description": "Susan visits Jane in the hospital.",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "absent",
+      "evidence": [],
+      "note": "Not a relationship. Jane is comatose in every scene (S03E01, S03E13) and dies in S03E13; Susan is in her room as Ian's friend and then girlfriend (she spills a smoothie on her; she sits with her as she dies at Ian's request; she attends the funeral in S03E14). The two never interact and nothing in the season 3 files makes them acquaintances."
+    },
+    {
+      "id": "kayla-lynette-antagonistic",
+      "current": {
+        "source": "kayla",
+        "target": "lynette",
+        "type": "antagonistic",
+        "description": "Kayla manipulates the family and falsely accuses Lynette of abuse.",
+        "seasons": [
+          3,
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E11",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Kayla tells him that she blames Lynette for the death of Nora. Tom asks her to be nicer to Lynette. Kayla says she will, but that doesn't mean she loves her.",
+          "claim": "Kayla blames Lynette for her mother's death and defies her"
+        },
+        {
+          "episode": "S03E13",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Mrs. McCluskey goes along with the lie and tells him she's at a doctor appointment, but Kayla, continuing to hate Lynette, tells him the truth.",
+          "claim": "Kayla gives Lynette away to her boss out of spite"
+        }
+      ],
+      "note": "The current description (manipulating the family, a false accusation of abuse) is not in any season 3 episode file. What season 3 shows is Kayla's resentment after Nora's death and her small betrayals of Lynette (telling Lynette's boss the truth, telling Tom that Lynette likes Rick).",
+      "proposed": {
+        "kind": "enemy",
+        "description": "Kayla resents her stepmother Lynette, blaming her for Nora's death, and works against her."
+      }
+    },
+    {
+      "id": "ida-karen-friends",
+      "current": {
+        "source": "ida",
+        "target": "karen",
+        "type": "neighbor",
+        "description": "Best friends and neighbors.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E19",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "While looking after the house, Ida Greenberg notices a strange smell and also discovers Gilbert's body, and Mrs. McCluskey awakens in the hospital to have two officers standing by her bed.",
+          "claim": "Ida minds Karen's house while Karen is in hospital, and so finds the body"
+        },
+        {
+          "episode": "S03E19",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Mrs. McCluskey swears Parker into secrecy when he discovers Gilbert's body, but she is sent to prison when her neighbor Ida also comes across it.",
+          "claim": "Ida is described as Karen's neighbour"
+        }
+      ],
+      "note": "Kind given as neighbor because that is all the season 3 files show: the Wikipedia summary calls Ida \"her neighbor\", and the Fandom text has her looking after Karen's house while Karen is in hospital. Neither uses the word friend, let alone best friend as in the description; if other seasons show the friendship, friend is the better kind for the record.",
+      "proposed": {
+        "kind": "neighbor"
+      }
+    },
+    {
+      "id": "rick-tom-antagonistic",
+      "current": {
+        "source": "rick",
+        "target": "tom",
+        "type": "antagonistic",
+        "description": "Rivals; Tom feels threatened by Rick's connection to Lynette.",
+        "seasons": [
+          3,
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E21",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Tom tells him that Lynette will never leave her family and Rick will catch her in a weak moment and he will leave a wound in her marriage that will never heal",
+          "claim": "Tom confronts Rick over Lynette and tries to make him quit"
+        },
+        {
+          "episode": "S03E19",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Kayla then finds a review of the pizzeria in the paper and reads the report on how they've become a much better place now that they've changed the menu to Tom, who feels threatened and inferior by this.",
+          "claim": "Tom also feels shown up professionally by Rick's cooking"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "rival"
+      }
+    },
+    {
+      "id": "ian-graham-family",
+      "current": {
+        "source": "ian",
+        "target": "graham",
+        "type": "family",
+        "description": "Father and son.",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E17",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Susan meets Ian's parents, Graham and Dahlia, for the first time and accidentally sets fire to Dahlia's chiffon dress.",
+          "claim": "Graham is Ian's father"
+        }
+      ],
+      "note": "Source and target swapped: Graham is the parent.",
+      "proposed": {
+        "source": "graham",
+        "target": "ian",
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "susan-graham-antagonistic",
+      "current": {
+        "source": "susan",
+        "target": "graham",
+        "type": "antagonistic",
+        "description": "Susan blackmails Graham over his cross-dressing secret to void a prenup.",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E17",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Susan later learns Graham, Ian's father, has a secret habit of wearing women's underwear, and she uses this to blackmail him into not letting her sign the prenup.",
+          "claim": "Susan uses Graham's secret to get out of the prenup"
+        },
+        {
+          "episode": "S03E17",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Before she signs the pre-nup, she indicates that she isn't the type of person to keep secrets. This alerts Graham, whom Susan caught wearing her clothes, who then declares that Susan is clearly not a gold digger and tears up the pre-nup.",
+          "claim": "The blackmail is a hint dropped at the signing; Graham tears the prenup up"
+        }
+      ],
+      "note": "A single episode (S03E17). \"enemy\" is the nearest kind for a blackmail; the Fandom account shows it as no more than a pointed hint at the signing.",
+      "proposed": {
+        "kind": "enemy"
+      }
+    },
+    {
+      "id": "danielle-faladi-romantic",
+      "current": {
+        "source": "danielle",
+        "target": "faladi",
+        "type": "romantic",
+        "description": "Student-teacher affair.",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E04",
+          "source": "fandom",
+          "section": "Act V",
+          "quote": "In turn, Vera tells Bree that she's been sitting on a secret about Bree's family: Danielle has been sleeping with her history teacher, Mr. Faladi.",
+          "claim": "Danielle is sleeping with her history teacher"
+        },
+        {
+          "episode": "S03E05",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "So he breaks up with Danielle. She gets her revenge by getting him fired and telling his wife about their relationship, resulting in him not getting anything in the divorce.",
+          "claim": "He ends it under pressure from Bree; Danielle retaliates by getting him fired and telling his wife"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "affair"
+      }
+    },
+    {
+      "id": "bree-faladi-antagonistic",
+      "current": {
+        "source": "bree",
+        "target": "faladi",
+        "type": "antagonistic",
+        "description": "Bree forces Mr. Faladi to end the affair with Danielle.",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E05",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Mr. Falati says no, and Bree, pretending to be angry, says Danielle would be devastated and he should break up with her. She threatens that if he tells Danielle she was behind this, she will tell his wife.",
+          "claim": "Bree manoeuvres the teacher into dumping Danielle and blackmails him into silence about her part in it"
+        },
+        {
+          "episode": "S03E05",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Bree orders Gus, a motel manager, to open the room Robert Falati and Danielle are in.",
+          "claim": "Bree bursts in on the two in a motel room"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "enemy"
+      }
+    },
+    {
+      "id": "edie-travers-family",
+      "current": {
+        "source": "edie",
+        "target": "travers",
+        "type": "family",
+        "description": "Mother and son.",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E16",
+          "source": "fandom",
+          "section": "Carlos",
+          "quote": "Edie gets a visit from her ex-husband, Charles McLain (though he is not shown), and their 9-year-old son, Travers.",
+          "claim": "Travers is Edie's son, who normally lives with his father"
+        },
+        {
+          "episode": "S03E21",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "Charles tells her that she is manipulating him and Edie tells him that she is also his mother and kids need both of their parents.",
+          "claim": "Edie, who had been content to see her son two weeks a year, demands joint custody"
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "carlos-travers-family",
+      "current": {
+        "source": "carlos",
+        "target": "travers",
+        "type": "family",
+        "description": "Father figure; Carlos bonds with Travers while dating Edie.",
+        "seasons": [
+          3
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E16",
+          "source": "fandom",
+          "section": "Carlos",
+          "quote": "As they are about to have sex, Carlos notices Travers playing outside by himself, in the dark. Carlos brings Travers inside, which causes Kelly to leave.",
+          "claim": "Carlos takes neglected Travers in for the evening"
+        },
+        {
+          "episode": "S03E17",
+          "source": "fandom",
+          "section": "Edie",
+          "quote": "Edie decides that Carlos doesn't just make a great fill-in father for her son, Travers, he'd be a great boyfriend too.",
+          "claim": "Carlos acts as a stand-in father to Travers before he and Edie are a couple"
+        },
+        {
+          "episode": "S03E21",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Travers and Carlos are playing video games and Travers is kicking his ass.",
+          "claim": "Carlos and Travers spend their time together until Travers's father takes him home"
+        }
+      ],
+      "note": "Not a family tie: Carlos is not related to Travers by blood, marriage or adoption. He is the neighbour, and later the mother's boyfriend, who looks after him; S03E17 calls him a \"fill-in father\". Also, the bond starts before Carlos dates Edie, not \"while dating\" her.",
+      "proposed": {
+        "type": "neighbor",
+        "kind": "friend",
+        "description": "Carlos becomes a stand-in father to Edie's son Travers while the boy stays with her."
+      }
+    },
+    {
+      "id": "bree-sykes-neighbor",
+      "current": {
+        "source": "bree",
+        "target": "sykes",
+        "type": "neighbor",
+        "description": "Her minister; Bree often seeks his counsel.",
+        "seasons": [
+          3,
+          4,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "unverified",
+      "evidence": [],
+      "note": "The S03E02 cast list credits \"Reverend Sikes\" and the plot text has \"the priest\" conduct Bree and Orson's wedding, but no season 3 episode file names the celebrant or shows Bree with her minister in any other scene, and a cast-list line cannot prove a relationship. What would settle it: an episode-level source (transcript or fuller synopsis of S03E02) naming Sikes as the officiant. The Fandom page \"Reverend Sikes\" (a lead) says he was the celebrant."
+    },
+    {
+      "id": "carolyn-orson-enemy",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E01",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "\"Does she know you killed your wife?\" Carolyn sternly asks Orson.",
+          "claim": "Carolyn, Orson's former neighbour, publicly accuses him of murdering Alma at his engagement party"
+        },
+        {
+          "episode": "S03E02",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "\"He killed her. What else do you need to know?\" Carolyn replies.",
+          "claim": "Carolyn tells Susan flatly that Orson killed Alma"
+        },
+        {
+          "episode": "S03E02",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Carolyn shouts that this doesn't change anything and that Orson is guilty as sin.",
+          "claim": "Even when the body proves not to be Alma's, Carolyn holds to her accusation"
+        }
+      ],
+      "note": "New.",
+      "proposed": {
+        "source": "carolyn",
+        "target": "orson",
+        "type": "antagonistic",
+        "kind": "enemy",
+        "description": "Carolyn, a former neighbour of the Hodges, is convinced Orson murdered his first wife and campaigns against him."
+      }
+    },
+    {
+      "id": "bree-orson-spouse",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E02",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "Bree reluctantly believes him, and they return to the alter and recite their vows.",
+          "claim": "Bree and Orson marry, after she stops the ceremony to ask him whether he killed Alma"
+        },
+        {
+          "episode": "S03E07",
+          "source": "wikipedia-article",
+          "section": "Plot",
+          "quote": "Earlier that morning, Bree Van de Kamp confronts her husband Orson Hodge about the police report from the night he supposedly beat his first wife Alma.",
+          "claim": "Orson is Bree's husband; the secrets of his first marriage start to strain theirs"
+        },
+        {
+          "episode": "S03E10",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Bree pays Orson a visit at his office and tells him that if he doesn't tell her the complete truth about Alma and Monique, she will divorce him.",
+          "claim": "Bree, having thrown Orson out, threatens divorce and takes him back once he tells her about Alma and Monique"
+        }
+      ],
+      "note": "New. graph.json has only bree-orson-romantic for this couple; the README asks for a separate spouse record from the wedding (S03E02) on.",
+      "proposed": {
+        "source": "bree",
+        "target": "orson",
+        "type": "family",
+        "kind": "spouse",
+        "description": "Married from season 3; the marriage is repeatedly shaken by the secrets of Orson's past."
+      }
+    },
+    {
+      "id": "gabrielle-johnrowland-affair",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E03",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "Gabrielle and John have just finished having sex. John's cellphone starts ringing and he answers it. It's his fiancé.",
+          "claim": "Gabrielle sleeps with John again at the spa hotel while he is engaged to Tammy Sinclair"
+        },
+        {
+          "episode": "S03E03",
+          "source": "fandom",
+          "section": "Act V",
+          "quote": "John tells her that he's married now and he doesn't want a marriage like Gaby had with Carlos. He wants to be faithful to Tammy.",
+          "claim": "John ends it for good the next day"
+        }
+      ],
+      "note": "In graph.json for seasons 1 and 2 only. S03E03 shows a one-night relapse (John is engaged, Gabrielle is mid-divorce), and in S03E04 Gabrielle uses it to wound Carlos.",
+      "proposed": {
+        "kind": "affair"
+      }
+    },
+    {
+      "id": "orson-andrew-parent",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E03",
+          "source": "fandom",
+          "section": "Act V",
+          "quote": "Andrew asks how Orson knew his name and figures out that Orson is the \"new husband\" and says that he doesn't want to talk to him.",
+          "claim": "Orson, Bree's new husband, seeks out his homeless stepson and talks him into coming home"
+        },
+        {
+          "episode": "S03E14",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "At the hospital, where they're told Bree suffered only a mild concussion, Andrew tells Orson he knows he's behind Bree's accident.",
+          "claim": "Andrew turns on his stepfather, believing he caused Bree's fall"
+        }
+      ],
+      "note": "New. Orson becomes Andrew's stepfather by marrying Bree in S03E02 and acts as one from S03E03; the season 3 text does not use the word stepfather.",
+      "proposed": {
+        "source": "orson",
+        "target": "andrew",
+        "type": "family",
+        "kind": "parent",
+        "description": "Stepfather and stepson."
+      }
+    },
+    {
+      "id": "edie-mike-romantic",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E05",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Edie has been passing herself off as Mike's girlfriend.",
+          "claim": "Edie tells the hospital staff she is amnesiac Mike's girlfriend, having told him lies about Susan"
+        },
+        {
+          "episode": "S03E06",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Susan visits Mike at the hospital, only to find him and Edie having sex.",
+          "claim": "By S03E06 Edie and Mike are lovers; they remain a couple once he is home"
+        },
+        {
+          "episode": "S03E10",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Edie splits up with Mike when he is sent to jail for Monique's murder.",
+          "claim": "Edie drops Mike as soon as he is arrested"
+        }
+      ],
+      "note": "In graph.json for season 1 only, where it describes Edie competing for Mike. In season 3 they are actually a couple from S03E05 to S03E10.",
+      "proposed": {
+        "kind": "dating"
+      }
+    },
+    {
+      "id": "harvey-monique-affair",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E06",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "While the women are in the restroom, Harvey confides in Orson that he had an affair with a woman named Monique.",
+          "claim": "Harvey admits to Orson that he had an affair with Monique Polier"
+        },
+        {
+          "episode": "S03E07",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "Carolyn then explains that Harvey cheated on her with a stewardess named Monique; she then tells them that everyone will now know of the affair.",
+          "claim": "The affair, once Carolyn learns of it, is what sets off the hostage-taking"
+        }
+      ],
+      "note": "New. Monique is dead when the season begins; the affair matters because its discovery sets off Carolyn's hostage-taking.",
+      "proposed": {
+        "source": "harvey",
+        "target": "monique",
+        "type": "romantic",
+        "kind": "affair",
+        "description": "Harvey had an affair with Monique in the months before her death."
+      }
+    },
+    {
+      "id": "carolyn-bree-enemy",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E06",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "She agrees, so Carolyn shows her a picture of a bruised up Alma and claims that Orson assaulted her.",
+          "claim": "Carolyn keeps working on Bree to turn her against Orson"
+        },
+        {
+          "episode": "S03E07",
+          "source": "fandom",
+          "section": "Act V",
+          "quote": "Bree continues to move around her food and she says that she had to tell Carolyn, as she hurt her so she wanted to hurt her back.",
+          "claim": "Bree hits back by telling Carolyn about Harvey's affair, which triggers the hostage-taking"
+        }
+      ],
+      "note": "New.",
+      "proposed": {
+        "source": "carolyn",
+        "target": "bree",
+        "type": "antagonistic",
+        "kind": "enemy",
+        "description": "Carolyn hounds Bree to leave Orson; Bree retaliates by telling her of Harvey's affair."
+      }
+    },
+    {
+      "id": "carolyn-lynette-enemy",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E07",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "After Lynette quarrels with Carolyn for killing Nora, Carolyn shoots Lynette before Austin wrestles her to the ground",
+          "claim": "Carolyn shoots Lynette when Lynette confronts her over Nora's death"
+        },
+        {
+          "episode": "S03E07",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Just as she's about to pull the trigger, Art throws the can at Carolyn, knocking her off her balance and making her only shoot Lynette in the arm.",
+          "claim": "She means to kill her; Art spoils her aim and Lynette is wounded in the arm"
+        }
+      ],
+      "note": "New. A single episode, but a crime against Lynette with consequences for the rest of the season (her injury, her trauma, her debt to Art).",
+      "proposed": {
+        "source": "carolyn",
+        "target": "lynette",
+        "type": "antagonistic",
+        "kind": "enemy",
+        "description": "Carolyn shoots and wounds Lynette during the supermarket hostage-taking."
+      }
+    },
+    {
+      "id": "gabrielle-carlos-ex-spouse",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E08",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Carlos and Gabrielle are divorced.",
+          "claim": "The divorce is final by S03E08"
+        },
+        {
+          "episode": "S03E15",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Gabrielle's a little taken aback when her ex-husband Carlos confesses to her that he's still not yet over her, but is stunned to learn that Zach spent the night with her.",
+          "claim": "Carlos, now her ex-husband, is still in love with her and still the one she turns to"
+        },
+        {
+          "episode": "S03E23",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Gabrielle discovers Victor married her to secure the Latino vote in his planned gubernatorial campaign and makes out with Carlos",
+          "claim": "On her wedding day to Victor, Gabrielle kisses her ex-husband"
+        }
+      ],
+      "note": "New. graph.json has one marriage record for all eight seasons, but from S03E08 to the end of season 3 they are divorced.",
+      "proposed": {
+        "source": "gabrielle",
+        "target": "carlos",
+        "type": "family",
+        "kind": "ex-spouse",
+        "description": "Divorced; Carlos stays in love with Gabrielle and the two keep being drawn back to each other."
+      }
+    },
+    {
+      "id": "carlos-mike-friend",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E09",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Mike doesn't remember Carlos at all, but Carlos tells him they were best friends, so Mike lets him stay.",
+          "claim": "Carlos, locked out of his condo, moves in with Mike on the strength of their old friendship"
+        },
+        {
+          "episode": "S03E21",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Carlos can't tell her because of the rule bros before hoes.",
+          "claim": "Carlos at first refuses to tell Susan where Mike has gone, out of loyalty to his friend"
+        }
+      ],
+      "note": "New.",
+      "proposed": {
+        "source": "carlos",
+        "target": "mike",
+        "type": "neighbor",
+        "kind": "friend",
+        "description": "Friends; Carlos lodges with Mike after his divorce."
+      }
+    },
+    {
+      "id": "art-rebeccashepard-sibling",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E10",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Art's sister, Rebecca, confronts Lynette by telling her that her and Art's lives are ruined because she couldn't keep her trap shut.",
+          "claim": "Rebecca is Art's sister"
+        },
+        {
+          "episode": "S03E10",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Art tells her that while he was taking care of Rebecca, he didn't want to do anything that would hurt her, saying he couldn't 'slip up'.",
+          "claim": "Art was his sister's carer until she died"
+        }
+      ],
+      "note": "New.",
+      "proposed": {
+        "source": "art",
+        "target": "rebeccashepard",
+        "type": "family",
+        "kind": "sibling",
+        "description": "Brother and sister; Art looks after the ailing Rebecca."
+      }
+    },
+    {
+      "id": "gloria-alma-in-law",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E10",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Orson tells her that he never loved Alma, as Gloria pushed the two together.",
+          "claim": "Gloria made the match between her son and Alma"
+        },
+        {
+          "episode": "S03E10",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "This mysterious person comes to pick Gloria up — and it is revealed to be Alma, alive and well.",
+          "claim": "Gloria is secretly in league with the supposedly dead Alma"
+        },
+        {
+          "episode": "S03E14",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Alma complains to Gloria she doesn't believe Orson will ever come back to her, so they might as well go to the police. To make sure she doesn't do that, Gloria locks her in an attic room.",
+          "claim": "The alliance breaks: Gloria locks Alma in the attic, and Alma dies escaping in S03E15"
+        }
+      ],
+      "note": "New.",
+      "proposed": {
+        "source": "gloria",
+        "target": "alma",
+        "type": "family",
+        "kind": "in-law",
+        "description": "Gloria is the mother of Alma's ex-husband Orson; she made the match and conspires with Alma to get her back with him."
+      }
+    },
+    {
+      "id": "paul-mike-enemy",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E12",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Paul pays a group of prisoners to attack Mike so he can pretend to save him, but Mike finds out about the scheme.",
+          "claim": "In prison Paul stages an attack on amnesiac Mike so as to pose as his protector"
+        },
+        {
+          "episode": "S03E13",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Mike confronts Paul about paying his attacker. Paul tells him the truth about their history, and that Zach is his biological son.",
+          "claim": "Mike confronts him; Paul's aim is to get Mike to bring Zach to him"
+        }
+      ],
+      "note": "New.",
+      "proposed": {
+        "source": "paul",
+        "target": "mike",
+        "type": "antagonistic",
+        "kind": "enemy",
+        "description": "In prison Paul manipulates the amnesiac Mike in order to reach Zach."
+      }
+    },
+    {
+      "id": "lynette-kayla-parent",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E11",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Kayla returns to Wisteria Lane, when she moves in with the Scavos full-time.",
+          "claim": "After Nora's death Kayla lives with Tom and Lynette"
+        },
+        {
+          "episode": "S03E11",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Kayla tells Lynette that she doesn't have to listen to her because she's not her mother.",
+          "claim": "Lynette is now the stepmother in charge of Kayla, who refuses her authority"
+        }
+      ],
+      "note": "New. The season 3 text does not use the word stepmother; S03E11 shows Kayla moving in and Lynette in the parental role.",
+      "proposed": {
+        "source": "lynette",
+        "target": "kayla",
+        "type": "family",
+        "kind": "parent",
+        "description": "Stepmother and stepdaughter; Kayla lives with the Scavos after her mother's death."
+      }
+    },
+    {
+      "id": "gabrielle-billpearce-dating",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E10",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Gabrielle's plan has worked, and now she can continue seeing Bill.",
+          "claim": "Gabrielle dates Bill and breaks up his daughter's friendship to keep doing so"
+        },
+        {
+          "episode": "S03E11",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Gabrielle decides not to discover who the sender is, but it is too late for the couple and Bill breaks up with her.",
+          "claim": "Bill ends it after seeing her lock up a florist to find out who is sending her flowers"
+        }
+      ],
+      "note": "New.",
+      "proposed": {
+        "source": "gabrielle",
+        "target": "billpearce",
+        "type": "romantic",
+        "kind": "dating",
+        "description": "Gabrielle briefly dates Bill, the father of one of her pageant pupils."
+      }
+    },
+    {
+      "id": "zach-gabrielle-friend",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E12",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Gabrielle is shocked to learn that Zach is the secret admirer.",
+          "claim": "Zach has been sending Gabrielle anonymous gifts"
+        },
+        {
+          "episode": "S03E13",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Gabrielle promises her friendship--a friendly one, not a romantic one. She sends him flowers.",
+          "claim": "Gabrielle, who went on a day of dates with him in return for Mike's bail, offers him friendship only"
+        },
+        {
+          "episode": "S03E15",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "She's absolutely horrified and takes Zach outside and tells him she doesn't want to be his friend anymore because she knows he'd always be wanting more than a friendship from her.",
+          "claim": "Zach proposes in public; Gabrielle ends the friendship"
+        }
+      ],
+      "note": "New. Typed as a friendship because the romance is entirely on Zach's side: Gabrielle never dates him.",
+      "proposed": {
+        "source": "zach",
+        "target": "gabrielle",
+        "type": "neighbor",
+        "kind": "friend",
+        "description": "Zach, now rich, pursues Gabrielle; she offers him friendship only and then ends even that."
+      }
+    },
+    {
+      "id": "alma-orson-enemy",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E12",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Alma warns him that if he ruins her life on Wisteria Lane, she will tell everyone what he \"did\" to Monique.",
+          "claim": "Alma moves in across the street and holds Monique's death over Orson"
+        },
+        {
+          "episode": "S03E13",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Alma tells Orson before he falls asleep that she has been injecting herself with hormones to help her get pregnant with his baby. She rapes him.",
+          "claim": "With Gloria's help Alma drugs Orson and rapes him in the hope of conceiving his child"
+        }
+      ],
+      "note": "New. Separate from the ex-spouse record because the README asks for two records when a tie changes its nature.",
+      "proposed": {
+        "source": "alma",
+        "target": "orson",
+        "type": "antagonistic",
+        "kind": "enemy",
+        "description": "Alma returns to force Orson back to her, by blackmail and then by drugging and raping him."
+      }
+    },
+    {
+      "id": "bree-alma-enemy",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E12",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Bree tells Orson to \"make\" Alma move from Wisteria Lane, but instead Alma threatens to reveal to Bree what Orson did to Monique.",
+          "claim": "Bree wants her husband's ex-wife off the street"
+        },
+        {
+          "episode": "S03E13",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "She finds Orson and Alma in bed, and discovers the drugs she gave him. Bree punches Alma in the face, calls Andrew, and tells him to bring a wheelbarrow.",
+          "claim": "Bree finds Alma in bed with the drugged Orson and punches her"
+        }
+      ],
+      "note": "New.",
+      "proposed": {
+        "source": "bree",
+        "target": "alma",
+        "type": "antagonistic",
+        "kind": "enemy",
+        "description": "Bree and her husband's ex-wife are enemies once Alma moves onto the lane to win Orson back."
+      }
+    },
+    {
+      "id": "lynette-ed-employment",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E13",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Lynette avoids work by going out to her front yard where her boss, Ed, and his assistant, Jerry, are waiting, and putting her cast back on and pretending to be miserable.",
+          "claim": "Ed is Lynette's boss at the advertising agency; she fakes continued injury to stay off work"
+        },
+        {
+          "episode": "S03E13",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Lynette eventually changes her mind and quits her job to help Tom run the pizzeria.",
+          "claim": "Lynette quits, ending the employment"
+        }
+      ],
+      "note": "In graph.json for season 2 only; S03E13 shows Ed still her boss until she quits. Source and target swapped because Ed is the employer.",
+      "proposed": {
+        "source": "ed",
+        "target": "lynette",
+        "kind": "employer"
+      }
+    },
+    {
+      "id": "tom-lynette-employer",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E13",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Lynette eventually changes her mind and quits her job to help Tom run the pizzeria.",
+          "claim": "Lynette leaves advertising to work in Tom's pizzeria"
+        },
+        {
+          "episode": "S03E14",
+          "source": "fandom",
+          "section": "Lynette & Edie",
+          "quote": "He tells her she can be the boss at home, but at work, he's the boss. She agrees to cooperate -- even so far as letting him yell at her in front of the entire staff.",
+          "claim": "Lynette is the manager but accepts that Tom is the boss at the pizzeria"
+        },
+        {
+          "episode": "S03E17",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Her partner, Tom, is her boss at work and orders her to wear the uniform.",
+          "claim": "Tom is Lynette's boss at the pizzeria"
+        }
+      ],
+      "note": "New. From S03E13 Lynette works at Scavo's Pizzeria, and who is boss there is a running conflict.",
+      "proposed": {
+        "source": "tom",
+        "target": "lynette",
+        "type": "employment",
+        "kind": "employer",
+        "description": "Lynette works for Tom as manager of his pizzeria."
+      }
+    },
+    {
+      "id": "gabrielle-vern-professional",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E09",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Gabrielle's personal shopper, Vern, convinces her to coach girls for the Snowflake Beauty Pageant.",
+          "claim": "Vern recruits Gabrielle as a pageant coach"
+        },
+        {
+          "episode": "S03E13",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "The Snowflake Beauty Pageant takes place, and Sheri Maltby, one of Gabrielle and Vern's students, wins.",
+          "claim": "The two coach the girls together up to the pageant"
+        },
+        {
+          "episode": "S03E21",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Gabrielle finished shopping with Vern and Vern can't believe that one dress could cost so much.",
+          "claim": "Vern still shops with Gabrielle late in the season"
+        }
+      ],
+      "note": "New.",
+      "proposed": {
+        "source": "gabrielle",
+        "target": "vern",
+        "type": "employment",
+        "kind": "professional",
+        "description": "Vern is Gabrielle's personal shopper and confidant; they coach pageant girls together."
+      }
+    },
+    {
+      "id": "orson-mike-antagonistic",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E01",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Six months have passed since Orson deliberately injured Mike in a hit-and-run, leaving him in a coma.",
+          "claim": "Mike spends the start of the season in the coma Orson put him in"
+        },
+        {
+          "episode": "S03E14",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Mike confronts Orson, resulting in a fight that causes Orson to fall off the hospital's roof.",
+          "claim": "Mike, remembering Orson at Monique's house, confronts him; they fight and Orson falls"
+        },
+        {
+          "episode": "S03E16",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Mike and Orson make a deal to keep each other's secrets safe.",
+          "claim": "The enmity ends in a truce"
+        }
+      ],
+      "note": "In graph.json for season 2 only. Season 3 opens on the consequence of the hit-and-run and comes back to the enmity in S03E14-15.",
+      "proposed": {
+        "kind": "enemy"
+      }
+    },
+    {
+      "id": "gloria-monique-killer",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E15",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "It is revealed that Gloria killed Monique and removed her teeth before burying her body with Orson's help, much to Orson's reluctance.",
+          "claim": "Gloria is Monique's killer; Orson helped her bury the body at the country club"
+        },
+        {
+          "episode": "S03E15",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Orson returns home to find Monique on the floor surrounded in blood, with his mother Gloria standing right next to her with one of Mike's plumbing tools.",
+          "claim": "Flashback: Gloria killed Monique with Mike's wrench in Orson's house"
+        }
+      ],
+      "note": "New. This is the solution of the season's mystery.",
+      "proposed": {
+        "source": "gloria",
+        "target": "monique",
+        "type": "antagonistic",
+        "kind": "killer",
+        "description": "Gloria murdered Monique, her son's mistress, and pulled her teeth so the body could not be identified."
+      }
+    },
+    {
+      "id": "gloria-orson-enemy",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E13",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Gloria offers Orson a drink, but the drink is full of drugs, which knocks him out.",
+          "claim": "Gloria drugs her son so that Alma can rape him"
+        },
+        {
+          "episode": "S03E15",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Orson comes to Andrew's rescue and confronts Gloria as she's about to slit Bree's wrists.",
+          "claim": "Orson stops his mother as she is about to murder his wife"
+        },
+        {
+          "episode": "S03E15",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Orson permanently paralyzes Gloria when he learns she killed his father.",
+          "claim": "Orson, realising she also staged his father's suicide, fights her; she has a stroke and is left paralysed"
+        }
+      ],
+      "note": "New. Separate from the parent record because the README asks for two records when a tie is of two kinds.",
+      "proposed": {
+        "source": "gloria",
+        "target": "orson",
+        "type": "antagonistic",
+        "kind": "enemy",
+        "description": "Gloria blackmails and drugs her son and tries to kill his wife; their last confrontation leaves her paralysed."
+      }
+    },
+    {
+      "id": "orson-danielle-parent",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E16",
+          "source": "fandom",
+          "section": "Orson",
+          "quote": "Orson and Bree decide that Danielle will go somewhere else to give birth to the baby and then give it up for adoption; the cover story being that she is taking a semester abroad.",
+          "claim": "Orson acts with Bree as a parent in deciding what happens about Danielle's pregnancy"
+        },
+        {
+          "episode": "S03E05",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "After this, Orson, Bree, Andrew, and Danielle all meet with a therapist.",
+          "claim": "Orson takes part in family therapy after Danielle's staged suicide attempt"
+        }
+      ],
+      "note": "New. Orson becomes Danielle's stepfather by marrying Bree in S03E02; the season 3 text does not use the word stepfather.",
+      "proposed": {
+        "source": "orson",
+        "target": "danielle",
+        "type": "family",
+        "kind": "parent",
+        "description": "Stepfather and stepdaughter."
+      }
+    },
+    {
+      "id": "dahliahainsworth-ian-parent",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E17",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Susan meets Ian's parents, Graham and Dahlia, for the first time and accidentally sets fire to Dahlia's chiffon dress.",
+          "claim": "Dahlia is Ian's mother"
+        }
+      ],
+      "note": "New.",
+      "proposed": {
+        "source": "dahliahainsworth",
+        "target": "ian",
+        "type": "family",
+        "kind": "parent",
+        "description": "Mother and son."
+      }
+    },
+    {
+      "id": "edie-carlos-dating",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E17",
+          "source": "fandom",
+          "section": "Edie",
+          "quote": "All her clothes, including her bra and underwear are piled, and she is hugged by Carlos. The two begin their relationship.",
+          "claim": "Edie and Carlos become a couple"
+        },
+        {
+          "episode": "S03E19",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "However, when Carlos reveals he doesn't want his ex-wife Gabrielle to find out, Edie is convinced he's still in love with her and puts an end to their relationship",
+          "claim": "Carlos keeps the relationship secret from Gabrielle; Edie suspects he still loves his ex-wife (they are together again in the next episode)"
+        },
+        {
+          "episode": "S03E23",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "makes out with Carlos, who angrily breaks up with Edie when he learns about the birth control pills",
+          "claim": "Carlos leaves Edie on finding the birth control pills she was secretly taking while pretending to try for a baby"
+        }
+      ],
+      "note": "New.",
+      "proposed": {
+        "source": "edie",
+        "target": "carlos",
+        "type": "romantic",
+        "kind": "dating",
+        "description": "Edie and Carlos date after his divorce; he ends it on finding that she lied about trying for a baby."
+      }
+    },
+    {
+      "id": "karen-parker-friend",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E19",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "While visiting, Parker reveals he saw the body, and she explains everything to him, making him fully satisfied.",
+          "claim": "Parker finds the body in Karen's freezer, keeps her secret and is told the truth"
+        },
+        {
+          "episode": "S03E20",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "Parker tells her that she has to come back and baby sits them because the new sitter stinks.",
+          "claim": "Parker stays loyal to Karen when the street shuns her and urges her to explain herself"
+        }
+      ],
+      "note": "New.",
+      "proposed": {
+        "source": "karen",
+        "target": "parker",
+        "type": "neighbor",
+        "kind": "friend",
+        "description": "Karen is Parker's babysitter and the two become friends; he keeps her secret about her husband's body."
+      }
+    },
+    {
+      "id": "edie-charlesmclain-ex-spouse",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E21",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Someone rings the door and it is Charles, Travers' father and Edie's ex.",
+          "claim": "Charles is Edie's ex-husband"
+        },
+        {
+          "episode": "S03E21",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "Charles is out and he is still screaming at Edie and tells her that he will destroy her at the court and she tells him that she will go for full custody and slams the door.",
+          "claim": "They fight over custody of Travers until Edie backs down"
+        }
+      ],
+      "note": "New.",
+      "proposed": {
+        "source": "edie",
+        "target": "charlesmclain",
+        "type": "family",
+        "kind": "ex-spouse",
+        "description": "Divorced; Charles has custody of their son Travers."
+      }
+    },
+    {
+      "id": "charlesmclain-travers-parent",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E21",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Someone rings the door and it is Charles, Travers' father and Edie's ex.",
+          "claim": "Charles is Travers's father"
+        },
+        {
+          "episode": "S03E21",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "Charles tells him that they live four hours away and Travers can't go to two different schools.",
+          "claim": "Travers lives with Charles, four hours from Fairview"
+        }
+      ],
+      "note": "New.",
+      "proposed": {
+        "source": "charlesmclain",
+        "target": "travers",
+        "type": "family",
+        "kind": "parent",
+        "description": "Father and son; Travers lives with Charles."
+      }
+    },
+    {
+      "id": "victor-milton-family",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E23",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "She tells him it's not his fault and he insists it is, since Victor has always been desperate for his father's approval, especially since he's never gotten it.",
+          "claim": "Milton is Victor's father"
+        },
+        {
+          "episode": "S03E23",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "she overhears Milton telling Victor that by marrying her, he's secured the Latino vote and the Governor's Mansion is \"as good as his\".",
+          "claim": "Father and son plan Victor's run for governor"
+        }
+      ],
+      "note": "In graph.json for season 4 only; S03E23 shows it. Source and target swapped because Milton is the parent.",
+      "proposed": {
+        "source": "milton",
+        "target": "victor",
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "gabrielle-victor-spouse",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E23",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Gabrielle discovers Victor married her to secure the Latino vote in his planned gubernatorial campaign",
+          "claim": "Gabrielle and Victor marry in the finale; at the reception she learns why he married her"
+        },
+        {
+          "episode": "S03E23",
+          "source": "fandom",
+          "section": "Trivia",
+          "quote": "Bree is married to Orson, Susan is married to Mike, Lynette is married to Tom, and Gabrielle is married to Victor.",
+          "claim": "At the end of season 3 Gabrielle is Victor's wife"
+        }
+      ],
+      "note": "New. The existing gabrielle-victor-romantic covers the courtship and engagement; the README asks for a separate spouse record from the wedding on.",
+      "proposed": {
+        "source": "gabrielle",
+        "target": "victor",
+        "type": "family",
+        "kind": "spouse",
+        "description": "Married in the season 3 finale."
+      }
+    },
+    {
+      "id": "susan-mike-spouse",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E23",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Under the stars, with Julie as their witness, Mike and Susan finally become married.",
+          "claim": "Susan and Mike marry at night in the woods in the season finale"
+        }
+      ],
+      "note": "New. The existing susan-mike-romantic is typed romantic; the README asks for a separate spouse record from the wedding on.",
+      "proposed": {
+        "source": "susan",
+        "target": "mike",
+        "type": "family",
+        "kind": "spouse",
+        "description": "Married in the season 3 finale."
+      }
+    },
+    {
+      "id": "andrew-danielle-sibling",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E15",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "When Bree's home, Andrew Goes to work at the Pizzeria's opening night and leaves Danielle to look after their mother.",
+          "claim": "Andrew and Danielle are Bree's children; he leaves his sister in charge of their mother"
+        },
+        {
+          "episode": "S03E04",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Andrew asks why he has to go to the history fair, since it's a dumb school contest and Danielle's not going to win, as she never wins anything.",
+          "claim": "The two bicker at the family breakfast table"
+        }
+      ],
+      "note": "New. graph.json has no record linking the Van de Kamp siblings.",
+      "proposed": {
+        "source": "andrew",
+        "target": "danielle",
+        "type": "family",
+        "kind": "sibling",
+        "description": "Brother and sister."
+      }
+    },
+    {
+      "id": "susan-orson-enemy",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S03E02",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "Susan tells Lynette and Gaby that she is concerned Bree might be marrying a \"homicidal dentist.\"",
+          "claim": "Susan suspects Orson of killing his first wife and tries to stop the wedding"
+        },
+        {
+          "episode": "S03E10",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Bree tells Susan that she won't help her with dinner, and Susan storms out, but not before she steals the key to Orson's dental office.",
+          "claim": "Convinced Orson, not Mike, killed Monique, Susan breaks into his office looking for evidence"
+        },
+        {
+          "episode": "S03E11",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Susan ends up calling Detective Ridley to tell him about Orson's affair with Monique, causing Bree to break her friendship with Susan.",
+          "claim": "Susan reports Orson to the police"
+        }
+      ],
+      "note": "New. Suspicion and investigation on Susan's side rather than open enmity; \"enemy\" is the nearest kind.",
+      "proposed": {
+        "source": "susan",
+        "target": "orson",
+        "type": "antagonistic",
+        "kind": "enemy",
+        "description": "Susan suspects Orson of murder and works to expose him."
+      }
+    }
+  ]
+}
