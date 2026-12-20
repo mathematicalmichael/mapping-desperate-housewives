@@ -1,0 +1,4922 @@
+{
+  "season": 1,
+  "characters": [
+    {
+      "id": "susan",
+      "current": {
+        "name": "Susan Mayer",
+        "group": "housewife",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "The door to 4353 Wisteria Lane opens up, and Susan Mayer and her daughter Julie walk out.",
+          "claim": "Susan appears from the pilot on, first seen leaving her house for Mary Alice's wake."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "lynette",
+      "current": {
+        "name": "Lynette Scavo",
+        "group": "housewife",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Close-up of a plate with fried chicken, wrapped in plastic. A frazzled-looking blonde, Lynette Scavo, is carrying it.",
+          "claim": "Lynette appears from the pilot on, introduced on her way to Mary Alice's wake."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "bree",
+      "current": {
+        "name": "Bree Van de Kamp",
+        "group": "housewife",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "The door to the Young house is opened, and we find Bree Van de Kamp waiting outside with a smile, as her frustrated family waits behind her.",
+          "claim": "Bree appears from the pilot on, arriving at Mary Alice's wake with her family."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "aliases": [
+          "Mrs. Van de Kamp",
+          "Bree Mason"
+        ]
+      }
+    },
+    {
+      "id": "gabrielle",
+      "current": {
+        "name": "Gabrielle Solis",
+        "group": "housewife",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "Gabrielle Solis is seen jogging in a pink exercise outfit.",
+          "claim": "Gabrielle appears from the first scene of the pilot."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "aliases": [
+          "Gaby",
+          "Gabby"
+        ]
+      }
+    },
+    {
+      "id": "edie",
+      "current": {
+        "name": "Edie Britt",
+        "group": "neighbor",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Susan and Mike hear a \"Hello, there\", and they turn to find Edie Britt marching over to them.",
+          "claim": "Edie first appears in the pilot, walking over to Susan and Mike."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "maryalice",
+      "current": {
+        "name": "Mary Alice Young",
+        "group": "narrator",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "Mary Alice gets out of the house, smiling, carrying with her a basket with gardening supplies and tools.",
+          "claim": "Mary Alice is seen on screen in the pilot, on the day of her suicide."
+        },
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "My name is Mary Alice Young. When you read this morning's paper, you may come across an article about the unusual day I last week.",
+          "claim": "Mary Alice narrates the series from the pilot on."
+        },
+        {
+          "episode": "S01E23",
+          "source": "fandom",
+          "section": "Mary Alice, Paul, Mike & Susan",
+          "quote": "My name is Mary Alice Young, and before I died my life was filled with love, laughter, friendship and sadly, secrets. The secrets had begun 15 years earlier when my name was Angela Forrest",
+          "claim": "The finale's flashbacks show her earlier life under her original name, Angela Forrest."
+        }
+      ],
+      "note": "'Angela' alone is how Felicia and Paul refer to her (S01E14, S01E16). It is a common first name, so it needs care if aliases are used to match text (S01E21 also mentions an invented 'Aunt Angela').",
+      "proposed": {
+        "aliases": [
+          "Mrs. Young",
+          "Angela Forrest",
+          "Angela",
+          "Mary-Alice"
+        ]
+      }
+    },
+    {
+      "id": "mike",
+      "current": {
+        "name": "Mike Delfino",
+        "group": "romance",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "He smiles and thanks her, and then introduces himself as Mike Delfino, who rented the Simms house next door.",
+          "claim": "Mike appears from the pilot on, as the new neighbour Susan meets at the wake."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "aliases": [
+          "Mr. Delfino"
+        ]
+      }
+    },
+    {
+      "id": "rex",
+      "current": {
+        "name": "Rex Van de Kamp",
+        "group": "spouse",
+        "seasons": [
+          1,
+          2
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "In the present, Bree and her family, consisting of husband Rex, son Andrew and daughter Danielle, let themselves in.",
+          "claim": "Rex appears from the pilot on, arriving at the wake with Bree and the children."
+        },
+        {
+          "episode": "S01E23",
+          "source": "fandom",
+          "section": "Bree & Rex",
+          "quote": "Bree receives a phone call from Dr. Craig while she is cleaning her silverwear, and he tells her that Rex had passed away ten minutes before.",
+          "claim": "Rex dies in the season 1 finale."
+        }
+      ],
+      "note": "Rex dies in S01E23; whether he is on screen in season 2 is for the season 2 review.",
+      "proposed": {
+        "aliases": [
+          "Dr. Van de Kamp"
+        ]
+      }
+    },
+    {
+      "id": "carlos",
+      "current": {
+        "name": "Carlos Solis",
+        "group": "spouse",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Carlos Solis is standing outside the house, as his wife Gabrielle walks out with a casserole of paella.",
+          "claim": "Carlos appears from the pilot on."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "aliases": [
+          "Mr. Solis"
+        ]
+      }
+    },
+    {
+      "id": "tom",
+      "current": {
+        "name": "Tom Scavo",
+        "group": "spouse",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "Tom walks in, carrying Parker and the other twin with him, as well as his bags.",
+          "claim": "Tom appears in the pilot, coming home with his bags."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "paul",
+      "current": {
+        "name": "Paul Young",
+        "group": "neighbor",
+        "seasons": [
+          1,
+          2,
+          7
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "The camera pans away to reveal Paul Young, leaning up against a pillar, next to them, overhearing their conversation and drinking alcohol, with a creepy look on his face.",
+          "claim": "Paul appears from the pilot on, at his wife's wake."
+        },
+        {
+          "episode": "S01E23",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Flashbacks reveal that Deirdre, a drug addict, sold her baby to Todd and Angela Forrest, after which the couple moved to Wisteria Lane, changing their names to Paul and Mary Alice Young.",
+          "claim": "Paul's original name was Todd Forrest."
+        }
+      ],
+      "note": "Alias 'Todd' is his former first name; the sources only write it as 'Todd and Angela Forrest', so 'Todd Forrest' itself is not a literal string in the season 1 files.",
+      "proposed": {
+        "aliases": [
+          "Todd"
+        ]
+      }
+    },
+    {
+      "id": "zach",
+      "current": {
+        "name": "Zach Young",
+        "group": "child",
+        "seasons": [
+          1,
+          2,
+          3,
+          7
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "Later that night, Zach Young is sleeping in his bed when he wakes up from a strange sound.",
+          "claim": "Zach appears from the pilot on."
+        },
+        {
+          "episode": "S01E18",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Felicia tells Zach more sinister details about his family's past, and he discovers that \"Dana\" was his birth name.",
+          "claim": "Zach's birth name was Dana."
+        }
+      ],
+      "note": "'Dana' is his birth name and a running clue of the season. It also matches unrelated real people in the corpus (the actress Dana Delany in the pilot's production notes, the presenter Dana Devon in S01E08 trivia), so it needs care if aliases are used to match text.",
+      "proposed": {
+        "aliases": [
+          "Dana"
+        ]
+      }
+    },
+    {
+      "id": "julie",
+      "current": {
+        "name": "Julie Mayer",
+        "group": "child",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "We hear a doorbell ringing, and the front door of Mike's house is opened to Julie Mayer, who greets him.",
+          "claim": "Julie appears from the pilot on."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "johnrowland",
+      "current": {
+        "name": "John Rowland",
+        "group": "romance",
+        "seasons": [
+          1,
+          2,
+          6
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Carlos leaves the house, and his young gardener, 17-year-old John Rowland, is tending to some rose bushes.",
+          "claim": "John appears from the pilot on as the Solises' teenage gardener."
+        }
+      ],
+      "note": "No alias proposed. Gabrielle calls him 'Jonathan' once (S01E02), but the season 1 cast lists also have an unrelated Jonathan Lisco, so the alias would mislead."
+    },
+    {
+      "id": "andrew",
+      "current": {
+        "name": "Andrew Van de Kamp",
+        "group": "child",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "She asks how the ossobucois, to which Andrew replies that it's okay, with little to no emotion.",
+          "claim": "Andrew appears in the pilot at the Van de Kamp dinner table."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "danielle",
+      "current": {
+        "name": "Danielle Van de Kamp",
+        "group": "child",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Danielle asks her mother why they can't ever have normal soup.",
+          "claim": "Danielle appears in the pilot at the Van de Kamp dinner table."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "preston",
+      "current": {
+        "name": "Preston Scavo",
+        "group": "child",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Lynette is seen walking in the street, strolling her baby, approximately 1-year-old Penny, and her three older boys, twins Preston and Porter (age +- 6), and youngest son Parker (age +-5), are feuding as they walk ahead of the trolley.",
+          "claim": "Lynette walks to Mary Alice's wake with her baby Penny and her three sons: the twins Preston and Porter and the younger Parker."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "porter",
+      "current": {
+        "name": "Porter Scavo",
+        "group": "child",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Lynette is seen walking in the street, strolling her baby, approximately 1-year-old Penny, and her three older boys, twins Preston and Porter (age +- 6), and youngest son Parker (age +-5), are feuding as they walk ahead of the trolley.",
+          "claim": "Lynette walks to Mary Alice's wake with her baby Penny and her three sons: the twins Preston and Porter and the younger Parker."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "parker",
+      "current": {
+        "name": "Parker Scavo",
+        "group": "child",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Lynette is seen walking in the street, strolling her baby, approximately 1-year-old Penny, and her three older boys, twins Preston and Porter (age +- 6), and youngest son Parker (age +-5), are feuding as they walk ahead of the trolley.",
+          "claim": "Lynette walks to Mary Alice's wake with her baby Penny and her three sons: the twins Preston and Porter and the younger Parker."
+        },
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "She then sends Parker an angry look and orders him to get out, and he does so on his own.",
+          "claim": "Parker is at the wake's pool scene in the pilot."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "karen",
+      "current": {
+        "name": "Karen McCluskey",
+        "group": "neighbor",
+        "seasons": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E14",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Lynette's neighbor across the street, Mrs. McCluskey, complains that her boys have been stealing from her.",
+          "claim": "Karen McCluskey first appears in S01E14, accusing the Scavo boys of stealing from her."
+        },
+        {
+          "episode": "S01E19",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Lynette surprisingly cares for Mrs. McCluskey after she collapses in front of her. Karen then thanks her for what she did and begins to start intruding on her life.",
+          "claim": "She appears again in S01E19, when Lynette helps her after a collapse."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "aliases": [
+          "Mrs. McCluskey"
+        ]
+      }
+    },
+    {
+      "id": "marthahuber",
+      "current": {
+        "name": "Martha Huber",
+        "group": "neighbor",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "Over at 4350 Wisteria Lane, in the kitchen, Martha Huber is seen licking some spilled tomato sauce, which she was in the process of cleaning up, using a sponge.",
+          "claim": "Martha Huber appears from the pilot on, first seen in her kitchen next door to the Youngs."
+        },
+        {
+          "episode": "S01E08",
+          "source": "fandom",
+          "section": "Martha, Edie, & Paul",
+          "quote": "Paul takes the blender that Martha borrowed from Mary Alice long time ago and hits her in the head.",
+          "claim": "She is killed by Paul in S01E08."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "aliases": [
+          "Mrs. Huber",
+          "Mrs. Martha Huber"
+        ]
+      }
+    },
+    {
+      "id": "felicia",
+      "current": {
+        "name": "Felicia Tilman",
+        "group": "antagonist",
+        "seasons": [
+          1,
+          2,
+          7
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E11",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "Edie meets Felicia Tilman coming out of a cab. Felicia introduces herself as Martha Huber's sister",
+          "claim": "Felicia first appears in S01E11, arriving by cab and introducing herself as Martha Huber's sister."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "aliases": [
+          "Felicia Tillman"
+        ]
+      }
+    },
+    {
+      "id": "karl",
+      "current": {
+        "name": "Karl Mayer",
+        "group": "spouse",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E03",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Outside of Susans House we see a baffled Karl Mayer asking the famous question \"A dinner party\" while grotesquely scratching his back.",
+          "claim": "Karl is on screen in S01E03, outside Susan's house."
+        }
+      ],
+      "note": "The pilot's trivia adds that Karl is first seen there, in a flashback, played by an uncredited extra; Richard Burgi plays him from S01E03 (also S01E11 and S01E23)."
+    },
+    {
+      "id": "george",
+      "current": {
+        "name": "George Williams",
+        "group": "antagonist",
+        "seasons": [
+          1,
+          2
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E11",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Bree greets George Williams, the pharmacist, while collecting medication for Rex.",
+          "claim": "George first appears in S01E11 as the pharmacist Bree asks out."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "justin",
+      "current": {
+        "name": "Justin",
+        "group": "neighbor",
+        "seasons": [
+          1,
+          2
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E15",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "John's roommate Justin tries to blackmail Gabrielle into having sex with him by becoming their new gardener.",
+          "claim": "Justin appears in S01E15 as John's roommate."
+        },
+        {
+          "episode": "S01E15",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Susan discovers Andrew and Justin making out in the pool, forcing Andrew to exclaim that he is not gay.",
+          "claim": "In the same episode he is caught kissing Andrew."
+        }
+      ],
+      "note": "Also in the cast lists of S01E09, E13, E22 and E23. Group 'neighbor' does not fit what season 1 shows: Justin is John's roommate, sharing John's apartment (S01E22), not a resident of the lane. His lasting role is as Andrew's love interest (they are caught kissing in S01E15), so 'romance' is proposed; 'outsider' would also be defensible.",
+      "proposed": {
+        "group": "romance"
+      }
+    },
+    {
+      "id": "deirdre",
+      "current": {
+        "name": "Deirdre Taylor",
+        "group": "outsider",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E23",
+          "source": "fandom",
+          "section": "Mary Alice, Paul, Mike & Susan",
+          "quote": "One night, Deirdre Taylor, a patient at a rehabiliation clinic where Mary Alice works, comes up to her and asks her for money in order to buy drugs.",
+          "claim": "Deirdre appears on screen in the finale's flashbacks, first as an addict at the clinic where Mary Alice (then Angela) worked."
+        }
+      ],
+      "note": "Her only on-screen appearance in season 1 is in the S01E23 flashbacks. The S01E14 cast list names her actress, but that episode's trivia says she is only seen in a picture. 'Dierdre' is a misspelling found in some of the season 1 fandom text.",
+      "proposed": {
+        "aliases": [
+          "Dierdre"
+        ]
+      }
+    },
+    {
+      "id": "noah",
+      "current": {
+        "name": "Noah Taylor",
+        "group": "outsider",
+        "seasons": [
+          1,
+          2
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E12",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Mike's reason for moving to Wisteria Lane is revealed when he meets with Noah Taylor, his employer, who wants him to find \"Deirdre\", who has been missing for more than 10 years.",
+          "claim": "Noah Taylor is Mike's employer: he has Mike on Wisteria Lane to find Deirdre, missing for over ten years."
+        }
+      ],
+      "note": "Also in the cast lists of S01E05, E15, E19 and E21."
+    },
+    {
+      "id": "juanita",
+      "current": {
+        "name": "Mama Juanita Solis",
+        "group": "family",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E05",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Gabrielle's mother-in-law, Juanita, arrives after being called by Carlos, who wanted her to help him find out if Gabrielle is cheating on him.",
+          "claim": "Juanita arrives in S01E05 to watch Gabrielle for Carlos."
+        },
+        {
+          "episode": "S01E17",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Juanita Solis finally awakens from her coma, but dies after falling down the stairs before she could reveal Gabrielle's affair with John to Carlos.",
+          "claim": "She dies in S01E17."
+        }
+      ],
+      "note": "The graph's name 'Mama Juanita Solis' is not a form the sources use. Season 1 cast lists credit her as Juanita \"Mama\" Solis; the plot text calls her Juanita, Juanita Solis or Mama Solis. The proposed name keeps her distinct from her granddaughter Juanita Solis (juanita2); for the same reason 'Juanita Solis' as an alias will collide with the granddaughter from season 5 on. 'Mrs. Solis' is used once for her (S01E08) but is left out because it would normally mean Gabrielle.",
+      "proposed": {
+        "name": "Juanita \"Mama\" Solis",
+        "aliases": [
+          "Mama Solis",
+          "Juanita Solis"
+        ]
+      }
+    },
+    {
+      "id": "sophie",
+      "current": {
+        "name": "Sophie Bremmer",
+        "group": "housewife",
+        "seasons": [
+          1,
+          2,
+          7
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E18",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Susan's eccentric mother, Sophie Bremmer, pays an unexpected visit after she and her boyfriend, Morty, break up.",
+          "claim": "Sophie, Susan's mother, first appears in S01E18, turning up at Susan's unannounced."
+        }
+      ],
+      "note": "Group 'housewife' is wrong for what season 1 shows: Sophie is Susan's visiting mother, a relative of a lead, not one of the women of the lane. 'family' proposed.",
+      "proposed": {
+        "group": "family"
+      }
+    },
+    {
+      "id": "morty",
+      "current": {
+        "name": "Morty Flickman",
+        "group": "spouse",
+        "seasons": [
+          1,
+          2
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E18",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "When she visits Morty, he tells her that Sophie made the first shot and that is why he threw a book at her.",
+          "claim": "Morty appears in S01E18 when Susan goes to see him about his break-up with Sophie."
+        },
+        {
+          "episode": "S01E21",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Sophie's boyfriend Morty proposes marriage to her and asks her to move out, which relieves Susan from taking care of her.",
+          "claim": "He returns in S01E21 to propose to Sophie."
+        }
+      ],
+      "note": "Group 'spouse' does not hold in season 1: Morty is Sophie's boyfriend, and from S01E21 her fiance; no wedding is shown. 'romance' is proposed for what this season shows. If the season 2 review confirms the marriage, 'family' (Susan's stepfather) would fit the whole series better than 'spouse', which the graph otherwise uses for the leads' husbands.",
+      "proposed": {
+        "group": "romance"
+      }
+    },
+    {
+      "id": "goldfine",
+      "current": {
+        "name": "Dr. Albert Goldfine",
+        "group": "outsider",
+        "seasons": [
+          1,
+          2
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E02",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Dr. Goldfine is scribbling when he hears a tap on the door. He gets up to answer it and meets Bree and Rex Van de Kamp.",
+          "claim": "Dr. Goldfine first appears in S01E02 as the Van de Kamps' marriage counselor."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "aliases": [
+          "Dr. Goldfine"
+        ]
+      }
+    },
+    {
+      "id": "helen",
+      "current": {
+        "name": "Helen Rowland",
+        "group": "outsider",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E09",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "John's mother, Helen, also finds out that he is seeing a housewife; however, she assumes it is Susan.",
+          "claim": "Helen Rowland, John's mother, appears in S01E09."
+        }
+      ],
+      "note": "Also in the S01E13 cast list, the episode in which John's parents call on Gabrielle."
+    },
+    {
+      "id": "maisy",
+      "current": {
+        "name": "Maisy Gibbons",
+        "group": "neighbor",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E06",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Lynette meets a new rival, Maisy Gibbons, while pitching in to help with a theatre rendition of Little Red Riding Hood at Barcliff Academy.",
+          "claim": "Maisy first appears in S01E06, at the school play at Barcliff Academy."
+        }
+      ],
+      "note": "She returns in S01E10 and S01E16 (see rex-maisy-affair and bree-maisy-rival)."
+    },
+    {
+      "id": "brandi",
+      "current": {
+        "name": "Brandi",
+        "group": "romance",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E03",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "As Julie hugs her mother as she walks off, Brandi attempts to throw her empty soda can into the bin but ultimately fails as the can falls onto the grass below.",
+          "claim": "Brandi appears in S01E03, waiting for Karl outside Susan's house."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "shaw",
+      "current": {
+        "name": "Mr. Shaw",
+        "group": "outsider",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E04",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "After the ladies finally tell Paul about the blackmail note, he hires a private investigator named Mr. Shaw to track down who sent it.",
+          "claim": "Mr. Shaw first appears in S01E04 as the private investigator Paul hires."
+        },
+        {
+          "episode": "S01E20",
+          "source": "fandom",
+          "section": "Cast",
+          "quote": "Richard Roundtree as Jerry Shaw",
+          "claim": "The cast lists of S01E20 and S01E21 give his full name, Jerry Shaw."
+        }
+      ],
+      "note": "The graph has only 'Mr. Shaw'. The cast lists of S01E20 and S01E21 credit the character as Jerry Shaw (earlier ones as Mr. Shaw), so the full name is proposed with 'Mr. Shaw' as an alias.",
+      "proposed": {
+        "name": "Jerry Shaw",
+        "aliases": [
+          "Mr. Shaw"
+        ]
+      }
+    },
+    {
+      "id": "rodney",
+      "current": {
+        "name": "Rodney Scavo",
+        "group": "family",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E13",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "When Lynette's father-in-law Rodney Scavo visits, she learns that he has been cheating on his wife and that Tom has known about it.",
+          "claim": "Rodney Scavo appears in S01E13, visiting the Scavos."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "ida",
+      "current": {
+        "name": "Ida Greenberg",
+        "group": "neighbor",
+        "seasons": [
+          1,
+          3,
+          4
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E05",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "the neighborhood holds a meeting to determine the next steps. Ida Greenberg announces that she has a peeper",
+          "claim": "Ida Greenberg appears in S01E05, speaking at the neighbourhood meeting."
+        }
+      ],
+      "note": "Also in the cast lists of S01E06, E11 and E16."
+    },
+    {
+      "id": "penny",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Lynette is seen walking in the street, strolling her baby, approximately 1-year-old Penny, and her three older boys, twins Preston and Porter (age +- 6), and youngest son Parker (age +-5), are feuding as they walk ahead of the trolley.",
+          "claim": "Lynette walks to Mary Alice's wake with her baby Penny and her three sons: the twins Preston and Porter and the younger Parker."
+        },
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "Lynette is seen spoon-feeding her youngest child, Penny.",
+          "claim": "Baby Penny is on screen in the pilot."
+        }
+      ],
+      "note": "The graph places Penny only in seasons 5-8, but she is on screen as a baby from the pilot (the Character_appearances grid lists her in 18 season 1 episodes)."
+    },
+    {
+      "id": "crowley",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E08",
+          "source": "fandom",
+          "section": "Bree & Gabrielle",
+          "quote": "Father Crowley comes to the hospital to visit Juanita and Gabrielle is there with her.",
+          "claim": "Father Crowley first appears in S01E08, visiting Juanita in hospital, where he meets Gabrielle."
+        }
+      ],
+      "note": "The graph places Father Crowley only in season 2; he appears in S01E08 (plot) and is in the cast lists of S01E17 and S01E20."
+    },
+    {
+      "id": "sykes",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E19",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Bree and Rex bring Andrew home from deprogramming camp and Bree arranges a dinner with their church's pastor, Reverend Sikes.",
+          "claim": "The Van de Kamps' pastor appears in S01E19 at the dinner Bree arranges."
+        },
+        {
+          "episode": "S01E19",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Andrew then goes to see Reverend Sikes who tells him to reflect and repent on his actions.",
+          "claim": "Andrew goes to see him in the same episode."
+        }
+      ],
+      "note": "The graph places him from season 3 on, but he first appears in S01E19. The season 1 file and the Fandom page title spell the name 'Reverend Sikes'; that page lists 'Reverend Sykes' only as a redirect. The graph's spelling is left for the orchestrator to settle across seasons.",
+      "proposed": {
+        "aliases": [
+          "Reverend Sikes"
+        ]
+      }
+    },
+    {
+      "id": "betty",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E22",
+          "source": "fandom",
+          "section": "The Applewhites",
+          "quote": "New neighbors Betty Applewhite and her son Matthew quietly move in during the night and unpack.",
+          "claim": "Betty Applewhite moves onto the lane at the end of S01E22."
+        },
+        {
+          "episode": "S01E23",
+          "source": "fandom",
+          "section": "Edie & The Applewhites",
+          "quote": "Edie welcomes new neighbor Betty Applewhite to the neighborhood.",
+          "claim": "She has a scene with Edie in the finale."
+        }
+      ],
+      "note": "The graph places Betty only in season 2; she is introduced in the last two episodes of season 1."
+    },
+    {
+      "id": "matthew",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E22",
+          "source": "fandom",
+          "section": "The Applewhites",
+          "quote": "New neighbors Betty Applewhite and her son Matthew quietly move in during the night and unpack.",
+          "claim": "Matthew Applewhite moves in with his mother at the end of S01E22."
+        },
+        {
+          "episode": "S01E23",
+          "source": "fandom",
+          "section": "Edie & The Applewhites",
+          "quote": "She becomes a little curious when Betty and her son, Matthew, appear to be standoffish when she asks to give them a tour of the house",
+          "claim": "He is with Betty when Edie calls on them in the finale."
+        }
+      ],
+      "note": "The graph places Matthew only in season 2; he is introduced in the last two episodes of season 1."
+    },
+    {
+      "id": "mona",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E16",
+          "source": "fandom",
+          "section": "Cast",
+          "quote": "Maria Cominis as Mona Clark",
+          "claim": "Mona is in the cast list of S01E16."
+        }
+      ],
+      "note": "The graph places Mona Clarke only in season 6. The S01E16 cast list credits Maria Cominis as 'Mona Clark' (the same actress and character per the Mona_Clarke page). The act-by-act plot of S01E16 is 'TBA' in the corpus, so the cast line is the only episode-file evidence; her page lists 'Mona Clark' as a redirect, gives S01E16 as her first appearance and says she is one of the housewives who learn of Maisy Gibbons's arrest.",
+      "proposed": {
+        "aliases": [
+          "Mona Clark"
+        ]
+      }
+    },
+    {
+      "id": "yaolin",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E03",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Gabrielle is seen reading the fashion section, while Yao Lin, her maid, pours her some coffee.",
+          "claim": "Yao Lin is Gabrielle's maid, first seen in S01E03."
+        },
+        {
+          "episode": "S01E14",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Gabrielle fires Yao-Lin and gets a job as a model at a mattress depot.",
+          "claim": "Gabrielle fires her in S01E14."
+        }
+      ],
+      "note": "New character. The Solises' maid, in six season 1 episodes (E03, E04, E06, E10, E11, E14): Gabrielle uses her as cover for John's sock (E04) and fires her in E14.",
+      "proposed": {
+        "name": "Yao Lin",
+        "group": "outsider",
+        "aliases": [
+          "Yao-Lin"
+        ]
+      }
+    },
+    {
+      "id": "kendrataylor",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E07",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Mike has an unexpected house guest named Kendra, causing him to cancel his date with Susan. Unknown to her, Kendra was sent by her father, who has hired Mike to find her missing sister.",
+          "claim": "Kendra stays with Mike; her father is the man who hired Mike, and the person Mike is looking for is her missing sister."
+        },
+        {
+          "episode": "S01E21",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "She then visits Kendra and Noah and Kendra secretly tells Susan that his cop killing was out of self-defense and that Mike was innocent.",
+          "claim": "Kendra returns in S01E21 and tells Susan the truth about Mike's conviction."
+        }
+      ],
+      "note": "New character. Noah Taylor's other daughter (credited as Kendra Taylor in S01E07 and S01E21): she checks on Mike's search for her sister and later clears Mike in Susan's eyes.",
+      "proposed": {
+        "name": "Kendra Taylor",
+        "group": "outsider"
+      }
+    },
+    {
+      "id": "claire",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E10",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "A jealous Lynette videotapes her new nanny Claire, fearing that she is getting along too well with her kids.",
+          "claim": "Claire is the nanny Lynette hires; in S01E10 Lynette spies on her with a camera."
+        },
+        {
+          "episode": "S01E11",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "After accidentally seeing Claire sneaking around the house naked, Tom is aroused and has sex with Lynette. When Lynette finds out about the incident, she fires Claire.",
+          "claim": "She is let go in S01E11 after Tom sees her naked."
+        }
+      ],
+      "note": "New character. The Scavos' nanny across S01E09-E11; the sources give her no surname.",
+      "proposed": {
+        "name": "Claire",
+        "group": "outsider"
+      }
+    },
+    {
+      "id": "annabelfoster",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E20",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Tom's ex-girlfriend, Annabel Foster, resurfaces at the firm which causes Lynette to become jealous when she fears her marriage is in jeopardy.",
+          "claim": "Annabel Foster, Tom's ex-girlfriend, appears from S01E20 as a new colleague at his firm."
+        }
+      ],
+      "note": "New character. In S01E20-E22; Lynette's efforts to keep her away from Tom end with Tom out of a job.",
+      "proposed": {
+        "name": "Annabel Foster",
+        "group": "romance"
+      }
+    },
+    {
+      "id": "leecraig",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E23",
+          "source": "fandom",
+          "section": "Bree & Rex",
+          "quote": "Rex learns from Dr. Craig that someone must have been poisoning him, and he suspects his wife did it.",
+          "claim": "Dr. Craig treats Rex in the finale and tells him he has been poisoned."
+        }
+      ],
+      "note": "New character. Rex's doctor, credited as Lee Craig / Dr. Lee Craig in S01E22 and S01E23; he is the one who makes Rex believe Bree poisoned him and who phones Bree with the news of Rex's death.",
+      "proposed": {
+        "name": "Dr. Lee Craig",
+        "group": "outsider",
+        "aliases": [
+          "Dr. Craig"
+        ]
+      }
+    },
+    {
+      "id": "copeland",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E15",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Later, Susan is asked to be interrogated at the police station by Detective Copeland who asks her if she knows about Mike's past.",
+          "claim": "Detective Copeland questions Susan at the police station about Mike, the suspect in Martha Huber's murder."
+        },
+        {
+          "episode": "S01E11",
+          "source": "fandom",
+          "section": "Cast",
+          "quote": "Conor O'Farrell as Detective Copeland",
+          "claim": "He is credited from S01E11, the episode of the search for the missing Martha Huber (also in the cast lists of S01E12 and S01E15)."
+        }
+      ],
+      "note": "New character, added in the audit. The detective on Martha Huber's disappearance and murder, credited in three episodes (S01E11, E12, E15); the sources give him no first name. Only S01E15 names him in plot text; the police who question Mike in S01E11 and arrest him in S01E15 are not named in the episode files. Id and name follow the graph's 'ridley' / 'Detective Ridley'.",
+      "proposed": {
+        "name": "Detective Copeland",
+        "group": "outsider"
+      }
+    },
+    {
+      "id": "hartley",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E11",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Gabrielle tells Mr. Hartley, Carlos's lawyer, that she is running out of money",
+          "claim": "Mr. Hartley is Carlos's lawyer; Gabrielle deals with him while Carlos is held without bail."
+        },
+        {
+          "episode": "S01E10",
+          "source": "fandom",
+          "section": "Cast",
+          "quote": "Shawn Doyle as Mr. Hartley",
+          "claim": "He is also in the cast list of S01E10, the episode of Carlos's bail hearing."
+        }
+      ],
+      "note": "New character, added in the audit. Carlos's defence lawyer in the two episodes after his arrest (S01E10, E11); the sources give him no first name. A small part, kept because Carlos's arrest and bail run through S01E09-E12 and the graph records the comparable season 2 lawyer (davidbradley).",
+      "proposed": {
+        "name": "Mr. Hartley",
+        "group": "outsider"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "susan-lynette-friends",
+      "current": {
+        "source": "susan",
+        "target": "lynette",
+        "type": "neighbor",
+        "description": "Close friends, confide in each other throughout the series.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act V",
+          "quote": "Susan walks up to her three best friends, Lynette, Gabrielle and Bree, who are discussing how Edie had nothing on, just in front of the yellow tape.",
+          "claim": "The pilot calls Lynette, Gabrielle and Bree Susan's three best friends."
+        },
+        {
+          "episode": "S01E08",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Lynette tells the pair about her addiction and apologizes that her kids have to have her as their mother. Susan and Bree both comfort Lynette, telling her about their \"moments\" when their kids were young.",
+          "claim": "When Lynette admits her addiction to the ADD medication, Susan (with Bree) comforts her."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "friend"
+      }
+    },
+    {
+      "id": "susan-bree-friends",
+      "current": {
+        "source": "susan",
+        "target": "bree",
+        "type": "neighbor",
+        "description": "Neighbors and friends; occasional clashes over morality and secrets.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Susan approaches her three friends, Bree, Gabrielle and Lynette (who's holding Penny), who are sitting at a round table.",
+          "claim": "At the wake Bree is one of the three friends Susan sits down with."
+        },
+        {
+          "episode": "S01E23",
+          "source": "fandom",
+          "section": "Production",
+          "quote": "The scene in which Susan, Lynette, and Gabrielle comfort Bree at the hospital was the last scene of the season involving the four principle characters.",
+          "claim": "In the finale the other three come to the hospital to comfort Bree while Rex is operated on."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "friend"
+      }
+    },
+    {
+      "id": "susan-gabrielle-friends",
+      "current": {
+        "source": "susan",
+        "target": "gabrielle",
+        "type": "neighbor",
+        "description": "Friends who often tease each other; share relationship advice.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act V",
+          "quote": "Susan walks up to her three best friends, Lynette, Gabrielle and Bree, who are discussing how Edie had nothing on, just in front of the yellow tape.",
+          "claim": "The pilot calls Lynette, Gabrielle and Bree Susan's three best friends."
+        },
+        {
+          "episode": "S01E02",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "Gabrielle and Susan enter the former's house, having come home from shopping. The rose that John gave Gaby is standing in a lean vase on a small table in front of the main door. They're discussing Susan's upcoming dinner date with Mike",
+          "claim": "The two go shopping together and talk over Susan's dinner with Mike."
+        },
+        {
+          "episode": "S01E09",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Meanwhile, Susan confronts Gabrielle after finding out about her and John, forcing her to come clean.",
+          "claim": "The friendship is strained in S01E09 when Susan learns of Gabrielle's affair with John."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "friend"
+      }
+    },
+    {
+      "id": "lynette-bree-friends",
+      "current": {
+        "source": "lynette",
+        "target": "bree",
+        "type": "neighbor",
+        "description": "Friends with different parenting styles; frequent tension over control.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E18",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Lynette's close friendship with Bree is tested after Bree spanks Porter while babysitting Lynette's children.",
+          "claim": "Lynette and Bree are close friends; Bree babysits for her, and spanking Porter causes a rift."
+        },
+        {
+          "episode": "S01E08",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Lynette tells the pair about her addiction and apologizes that her kids have to have her as their mother. Susan and Bree both comfort Lynette, telling her about their \"moments\" when their kids were young.",
+          "claim": "Bree (with Susan) comforts Lynette when she admits her addiction to the ADD medication."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "friend"
+      }
+    },
+    {
+      "id": "lynette-gabrielle-friends",
+      "current": {
+        "source": "lynette",
+        "target": "gabrielle",
+        "type": "neighbor",
+        "description": "Friends whose class and work/life choices often clash.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E03",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "the four remaining best friends are all together outside Lynette's property, and Susan asks how they could all have forgotten about it. Lynette says they didn't exactly forget, it's just when the hostess dies, the party is off. Bree is shocked by her candure, and Lynette explains that she's not being flip, she's just pointing out a reality. Gabrielle points out of the sadness of the situation",
+          "claim": "Susan, Lynette, Bree and Gabrielle are described as four best friends, planning together the dinner party Mary Alice had wanted."
+        },
+        {
+          "episode": "S01E11",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "This causes Lynette and Gabrielle to complain about Edie making the day about her.",
+          "claim": "At the meeting about the missing Mrs. Huber, Lynette and Gabrielle stand together grumbling about Edie."
+        }
+      ],
+      "note": "No season 1 passage is about these two alone; the evidence is the group of four best friends, with both named.",
+      "proposed": {
+        "kind": "friend"
+      }
+    },
+    {
+      "id": "bree-gabrielle-friends",
+      "current": {
+        "source": "bree",
+        "target": "gabrielle",
+        "type": "neighbor",
+        "description": "Friends; Bree’s conservatism often contrasts Gaby’s hedonism.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E10",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Gabrielle's car is impounded and she learns that the government is about to seize all of her personal property which it believes Carlos acquired by illegal means. She imposes on Bree and hides her stuff in Bree's garage.",
+          "claim": "When the government moves to seize the Solises' property, Gabrielle turns to Bree and hides her belongings in Bree's garage."
+        },
+        {
+          "episode": "S01E23",
+          "source": "fandom",
+          "section": "Production",
+          "quote": "The scene in which Susan, Lynette, and Gabrielle comfort Bree at the hospital was the last scene of the season involving the four principle characters.",
+          "claim": "In the finale the other three come to the hospital to comfort Bree while Rex is operated on."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "friend"
+      }
+    },
+    {
+      "id": "maryalice-paul-marriage",
+      "current": {
+        "source": "maryalice",
+        "target": "paul",
+        "type": "family",
+        "description": "Married; central to the Season 1 mystery surrounding her past and death.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "We flash to Thursday morning, when Mary Alice's husband, Paul, and 16-year-old son, Zach, are sitting at a small, round table in their house, near the window, that's filled with breakfast goods.",
+          "claim": "The pilot shows Mary Alice with her husband Paul and son Zach on the morning of her suicide."
+        },
+        {
+          "episode": "S01E23",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Flashbacks reveal that Deirdre, a drug addict, sold her baby to Todd and Angela Forrest, after which the couple moved to Wisteria Lane, changing their names to Paul and Mary Alice Young.",
+          "claim": "The finale's flashbacks show the couple years earlier, as Todd and Angela Forrest, buying a baby and taking new names."
+        }
+      ],
+      "note": "Mary Alice dies in the pilot; the marriage is depicted in season 1 in the pilot and in flashbacks (S01E03, S01E23).",
+      "proposed": {
+        "kind": "spouse"
+      }
+    },
+    {
+      "id": "maryalice-zach-parent",
+      "current": {
+        "source": "maryalice",
+        "target": "zach",
+        "type": "family",
+        "description": "Adoptive mother and son; Mary Alice hides the truth about Zach's past.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "We flash to Thursday morning, when Mary Alice's husband, Paul, and 16-year-old son, Zach, are sitting at a small, round table in their house, near the window, that's filled with breakfast goods.",
+          "claim": "Zach is Mary Alice's 16-year-old son, seen at home with her on her last morning."
+        },
+        {
+          "episode": "S01E23",
+          "source": "fandom",
+          "section": "Mary Alice, Paul, Mike & Susan",
+          "quote": "The Forrests refuse to give her any money, so she sells them her baby, Dana, because she knows they can't have children.",
+          "claim": "Zach is not her biological child: as Angela Forrest she bought him as a baby (then called Dana) from Deirdre."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "paul-zach-parent",
+      "current": {
+        "source": "paul",
+        "target": "zach",
+        "type": "family",
+        "description": "Adoptive father-son; Paul sends Zach to a mental institution in S1.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "Zach stands by the pool's edge, confused, and Paul is stopped by the sight of his son.",
+          "claim": "Zach is Paul's son; he comes upon his father at the pool at night."
+        },
+        {
+          "episode": "S01E06",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "The housewives discuss the sudden disappearance of Zach, who is later revealed to have been checked into a juvenile rehabilitation facility by Paul.",
+          "claim": "Paul has Zach committed to a juvenile rehabilitation facility in S01E06."
+        },
+        {
+          "episode": "S01E23",
+          "source": "wikipedia-article",
+          "section": "Plot",
+          "quote": "Felicia takes in Paul's son, Zach (Cody Kasch), informing him that Paul will not be returning.",
+          "claim": "Zach is still 'Paul's son' in the finale, after the truth about his birth is out."
+        }
+      ],
+      "note": "The description's 'mental institution' matches the sources (S01E06 fandom: 'Silvercrest Juvenile Rehabilitation Center, a mental institution').",
+      "proposed": {
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "maryalice-susan-friends",
+      "current": {
+        "source": "maryalice",
+        "target": "susan",
+        "type": "neighbor",
+        "description": "Friends before Mary Alice's death; Susan is deeply affected by her loss and Mary Alice remains a guiding presence in her life.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "In said flashback, Mary Alice sits down, and they are all at the same table. Mary Alice asks Susan what Karl said when she confronted him, and Susan confides in them that Karl said \"It didn't mean anything, it was just sex\"",
+          "claim": "A flashback shows Mary Alice alive among her friends, asking Susan about Karl's infidelity."
+        },
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "She tries hard to hold back her tears, and tells them she doesn't know how she will ever survive this. Mary Alice tells her they all have moments of desperation.",
+          "claim": "In the same flashback Mary Alice consoles the tearful Susan."
+        },
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act V",
+          "quote": "Susan then hands her a glass too, and then tells the ladies to lift them up. \"To Mary Alice, a good friend and neighbor\", she says, \"Wherever you are, we hope you've found peace.\"",
+          "claim": "Susan leads the toast to Mary Alice as 'a good friend and neighbor'."
+        }
+      ],
+      "note": "Mary Alice is dead from the pilot on; season 1 depicts the friendship in flashbacks and builds the whole mystery storyline on it.",
+      "proposed": {
+        "kind": "friend"
+      }
+    },
+    {
+      "id": "maryalice-lynette-friends",
+      "current": {
+        "source": "maryalice",
+        "target": "lynette",
+        "type": "neighbor",
+        "description": "Friends; Lynette is part of the core group Mary Alice narrates about across the series.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "The girls chuckle, and Mary Alice wonders if Lynette ever worries about that, given that her husband's always away on business trips.",
+          "claim": "In the pilot flashback Mary Alice chats with Lynette at the friends' table."
+        },
+        {
+          "episode": "S01E04",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "Like my friend Lynette. She used to see herself as a career woman, and a hugely successful one at that.",
+          "claim": "As narrator Mary Alice calls Lynette her friend."
+        }
+      ],
+      "note": "Depicted in season 1 through flashbacks and a dream sequence (S01E08); Mary Alice is dead from the pilot on.",
+      "proposed": {
+        "kind": "friend"
+      }
+    },
+    {
+      "id": "maryalice-bree-friends",
+      "current": {
+        "source": "maryalice",
+        "target": "bree",
+        "type": "neighbor",
+        "description": "Friends; Bree struggles with the fallout from Mary Alice's death alongside her own problems, while Mary Alice continues to frame Bree's story as narrator.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E03",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "A flashback ensues, and we are treated to a normal dinner party night over at the Van de Kamp household, in which they have invited Paul and Mary Alice Young over.",
+          "claim": "A flashback shows Bree hosting Mary Alice and Paul for dinner."
+        },
+        {
+          "episode": "S01E03",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "Like my friend, Bree Van de Kamp.",
+          "claim": "As narrator Mary Alice calls Bree her friend."
+        }
+      ],
+      "note": "Depicted in season 1 through flashbacks; Mary Alice is dead from the pilot on.",
+      "proposed": {
+        "kind": "friend"
+      }
+    },
+    {
+      "id": "maryalice-gabrielle-friends",
+      "current": {
+        "source": "maryalice",
+        "target": "gabrielle",
+        "type": "neighbor",
+        "description": "Friends; Mary Alice watches over Gaby's secrets from beyond as she narrates the changing Solis family over the years.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E02",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "Like my friend Gabrielle. I should've seen how unhappy she was.",
+          "claim": "As narrator Mary Alice calls Gabrielle her friend and regrets not seeing her unhappiness."
+        },
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act V",
+          "quote": "Gabrielle then asks them if they've checked out Mary Alice's clothes. She reveals their friend was a size 8, despite having always told her she was a size 6.",
+          "claim": "Going through Mary Alice's clothes, Gabrielle talks about what 'their friend' used to tell her."
+        }
+      ],
+      "note": "Depicted in season 1 through the pilot flashback and her narration; Mary Alice is dead from the pilot on.",
+      "proposed": {
+        "kind": "friend"
+      }
+    },
+    {
+      "id": "maryalice-deirdre-crime",
+      "current": {
+        "source": "maryalice",
+        "target": "deirdre",
+        "type": "antagonistic",
+        "description": "Mary Alice and Deirdre are linked by a dark incident in the past that drives the Season 1 mystery.",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E23",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Sometime later, a sober Deirdre tracked down the Youngs to take her son back, but Mary Alice stabbed and killed Deirdre to prevent her from taking Zach; the Youngs then buried Deirdre's body beneath their pool.",
+          "claim": "Mary Alice stabbed Deirdre to death when Deirdre came to reclaim her son; she and Paul buried the body under their pool."
+        },
+        {
+          "episode": "S01E23",
+          "source": "fandom",
+          "section": "Mary Alice, Paul, Mike & Susan",
+          "quote": "Mary Alice then grabs a knife and stabs Deirdre, ultimately killing her, cuts her up to bits and placed her in a toy chest, planning to bury it under the pool.",
+          "claim": "The flashback shows the killing and the body being put in a toy chest."
+        }
+      ],
+      "note": "The current description ('linked by a dark incident') hides what the finale states outright: Mary Alice killed Deirdre. Source and target already run killer to victim. The two first met when Deirdre was a patient at the clinic where Mary Alice (Angela) worked and sold her the baby.",
+      "proposed": {
+        "kind": "killer",
+        "description": "Mary Alice killed Deirdre, the birth mother of her adopted son, when Deirdre came to take him back."
+      }
+    },
+    {
+      "id": "paul-marthahuber-crime",
+      "current": {
+        "source": "paul",
+        "target": "marthahuber",
+        "type": "antagonistic",
+        "description": "Their conflict escalates dangerously after Martha blackmails Mary Alice.",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E08",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Paul confronts and bludgeons to death the remorseless Martha Huber with a blender for her involvement in Mary Alice's suicide.",
+          "claim": "Paul kills Martha in S01E08 after learning she was Mary Alice's blackmailer."
+        },
+        {
+          "episode": "S01E09",
+          "source": "fandom",
+          "section": "Synopsis",
+          "quote": "Paul buries Mrs. Huber, whom he murdered in the previous episode, along with the blender which she had stolen from his family in the first episode.",
+          "claim": "He buries her body in S01E09."
+        },
+        {
+          "episode": "S01E23",
+          "source": "wikipedia-article",
+          "section": "Plot",
+          "quote": "In previous episodes, Paul (Mark Moses) avenges his wife's suicide by killing their neighbor and her blackmailer, Martha Huber (Christine Estabrook).",
+          "claim": "The finale's recap states the motive: revenge for Mary Alice's suicide."
+        }
+      ],
+      "note": "The current description ('conflict escalates dangerously') avoids the fact: Paul murders Martha. Source and target already run killer to victim.",
+      "proposed": {
+        "kind": "killer",
+        "description": "Paul murders Martha for blackmailing Mary Alice, which drove her to suicide."
+      }
+    },
+    {
+      "id": "mike-deirdre-romantic",
+      "current": {
+        "source": "mike",
+        "target": "deirdre",
+        "type": "romantic",
+        "description": "Former lovers; Mike came to the lane to find her.",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E23",
+          "source": "wikipedia-article",
+          "section": "Plot",
+          "quote": "Additionally, Mike investigates the years-long disappearance of his girlfriend, Deirdre Taylor (Jolie Jenkins), whom he suspects Paul murdered.",
+          "claim": "Deirdre was Mike's girlfriend; his season-long secret mission is to find out what happened to her."
+        },
+        {
+          "episode": "S01E23",
+          "source": "fandom",
+          "section": "Mary Alice, Paul, Mike & Susan",
+          "quote": "Paul asks Mike why he's doing what he's doing, and Mike shows him a picture of him and Deirdre.",
+          "claim": "Holding Paul at gunpoint, Mike shows him a photograph of himself with Deirdre."
+        }
+      ],
+      "note": "Deirdre died years before the series; the two are never shown together in season 1 except in a photograph. The record belongs in season 1 because Mike's storyline is built on the relationship.",
+      "proposed": {
+        "kind": "dating"
+      }
+    },
+    {
+      "id": "mike-zach-family",
+      "current": {
+        "source": "mike",
+        "target": "zach",
+        "type": "family",
+        "description": "Have a hidden family connection that is uncovered over time.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "absent",
+      "evidence": [],
+      "note": "No season 1 episode file says Mike is Zach's father. The closest is the finale, where Mike only learns that Deirdre had a child (S01E23: Mike asks \"Deirdre... had a baby?\"). In season 1 the two interact as neighbours (S01E10: Mike returns the runaway Zach to Paul) and at the end Zach lies in wait to kill Mike (S01E23: 'Mike arrives home, with Zach waiting there to kill him'). The finale is covered in detail by three sources and none states the paternity; the Zach_Young page places the discovery in season 2 ('We're Gonna Be All Right'). Checked: all 23 episode files, Zach_Young, Noah_Taylor and Deirdre_Taylor pages."
+    },
+    {
+      "id": "zach-deirdre-family",
+      "current": {
+        "source": "zach",
+        "target": "deirdre",
+        "type": "family",
+        "description": "Biological mother.",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E23",
+          "source": "fandom",
+          "section": "Mary Alice, Paul, Mike & Susan",
+          "quote": "Young Zach (guest star Tanner Maguire) watched his biological mother's dead body as his foster parents decided what to do with it.",
+          "claim": "Deirdre is Zach's biological mother; as a small child he saw her body after Mary Alice killed her."
+        },
+        {
+          "episode": "S01E23",
+          "source": "fandom",
+          "section": "Mary Alice, Paul, Mike & Susan",
+          "quote": "The Forrests refuse to give her any money, so she sells them her baby, Dana, because she knows they can't have children.",
+          "claim": "She sold him as a baby, then named Dana, to the couple who became the Youngs."
+        }
+      ],
+      "note": "Direction is reversed in the graph: Deirdre is the parent, so she must be the source and Zach the target. Deirdre is dead throughout season 1; the relationship is depicted in the S01E23 flashbacks and is the heart of the season's mystery.",
+      "proposed": {
+        "source": "deirdre",
+        "target": "zach",
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "noah-deirdre-family",
+      "current": {
+        "source": "noah",
+        "target": "deirdre",
+        "type": "family",
+        "description": "Father-daughter.",
+        "seasons": [
+          1,
+          2
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E07",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Mike has an unexpected house guest named Kendra, causing him to cancel his date with Susan. Unknown to her, Kendra was sent by her father, who has hired Mike to find her missing sister.",
+          "claim": "Kendra stays with Mike; her father is the man who hired Mike, and the person Mike is looking for is her missing sister."
+        },
+        {
+          "episode": "S01E12",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Mike's reason for moving to Wisteria Lane is revealed when he meets with Noah Taylor, his employer, who wants him to find \"Deirdre\", who has been missing for more than 10 years.",
+          "claim": "Noah Taylor is Mike's employer: he has Mike on Wisteria Lane to find Deirdre, missing for over ten years."
+        }
+      ],
+      "note": "No single season 1 sentence says 'Noah is Deirdre's father'; it follows from the two quotes together (the man who hired Mike is the father of Kendra and of her missing sister; Mike's employer is Noah Taylor and the missing woman is Deirdre). Deirdre is long dead; the relationship is in season 1 as the motive for Noah's search.",
+      "proposed": {
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "noah-mike-employment",
+      "current": {
+        "source": "noah",
+        "target": "mike",
+        "type": "employment",
+        "description": "Noah hires Mike to find Deirdre.",
+        "seasons": [
+          1,
+          2
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E12",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Mike's reason for moving to Wisteria Lane is revealed when he meets with Noah Taylor, his employer, who wants him to find \"Deirdre\", who has been missing for more than 10 years.",
+          "claim": "Noah Taylor is Mike's employer: he has Mike on Wisteria Lane to find Deirdre, missing for over ten years."
+        },
+        {
+          "episode": "S01E07",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Mike has an unexpected house guest named Kendra, causing him to cancel his date with Susan. Unknown to her, Kendra was sent by her father, who has hired Mike to find her missing sister.",
+          "claim": "Kendra stays with Mike; her father is the man who hired Mike, and the person Mike is looking for is her missing sister."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "employer"
+      }
+    },
+    {
+      "id": "noah-zach-family",
+      "current": {
+        "source": "noah",
+        "target": "zach",
+        "type": "family",
+        "description": "Grandfather and grandson (biological).",
+        "seasons": [
+          1,
+          2
+        ]
+      },
+      "verdict": "absent",
+      "evidence": [],
+      "note": "Noah and Zach never meet in the season 1 episode files and none mentions that Zach is Noah's grandson; Noah's side does not even know Deirdre had a child until Mike hears it from Paul in the finale (S01E23). The Noah_Taylor page says Noah learns he has a grandson in season 2. Checked: all 23 episode files (Noah is in E05, E12, E15, E19, E21) and the Noah_Taylor and Zach_Young pages."
+    },
+    {
+      "id": "susan-julie-family",
+      "current": {
+        "source": "susan",
+        "target": "julie",
+        "type": "family",
+        "description": "Mother and daughter; Julie often parents Susan emotionally.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "The door to 4353 Wisteria Lane opens up, and Susan Mayer and her daughter Julie walk out.",
+          "claim": "Julie is Susan's daughter and lives with her."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "susan-mike-romantic",
+      "current": {
+        "source": "susan",
+        "target": "mike",
+        "type": "romantic",
+        "description": "On-off romance beginning in S1; they marry, divorce, and share a child.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E05",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "Mike and Susan start dating.",
+          "claim": "Susan and Mike become a couple in S01E05, after their first kiss."
+        },
+        {
+          "episode": "S01E15",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Susan bails him out by telling the police that they were together on the night of the murder, but is later heartbroken when she discovers his criminal record and soon breaks up with him.",
+          "claim": "Susan breaks up with Mike in S01E15 on learning he has a criminal record."
+        },
+        {
+          "episode": "S01E22",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Edie is annoyed when Susan and Mike move in together, and tries to intervene via the other wives.",
+          "claim": "By S01E22 they are back together and moving in together."
+        }
+      ],
+      "note": "Kind 'dating' is what season 1 shows. They reconcile in S01E21, when Susan learns Mike shot the policeman in self-defence. The description also speaks of marriage and divorce, which by the README's rule belong to a separate spouse record; left for the reviewers of those seasons.",
+      "proposed": {
+        "kind": "dating"
+      }
+    },
+    {
+      "id": "susan-edie-rivals",
+      "current": {
+        "source": "susan",
+        "target": "edie",
+        "type": "antagonistic",
+        "description": "Romantic and professional rivals; frequent clashes over Mike and others.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Susan and Edie Britt fight over the new neighborhood resident and plumber Mike Delfino.",
+          "claim": "From the pilot Susan and Edie compete for Mike."
+        },
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "And just like that, the race for Mike Delfino had begun. For a moment, Susan wondered if her rivalry with Edie would remain friendly.",
+          "claim": "The narration names it a rivalry."
+        },
+        {
+          "episode": "S01E16",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Depressed over her break-up with Mike, Susan bonds with Edie.",
+          "claim": "Later in the season, with Mike out of the picture, the two briefly become allies."
+        }
+      ],
+      "note": "Season 1 shows only the romantic rivalry over Mike (Edie is again 'annoyed when Susan and Mike move in together', S01E22); the 'professional' rivalry of the description does not appear this season.",
+      "proposed": {
+        "kind": "rival"
+      }
+    },
+    {
+      "id": "julie-zach-romance",
+      "current": {
+        "source": "julie",
+        "target": "zach",
+        "type": "romantic",
+        "description": "Teen romance in S1; Julie becomes frightened by Zach’s instability.",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E09",
+          "source": "fandom",
+          "section": "Synopsis",
+          "quote": "Julie lies to Paul, and her mother Susan, and says she doesn't know where Zach is although she has been harboring him, resulting in a new teen romance.",
+          "claim": "Julie secretly shelters the runaway Zach and a romance begins."
+        },
+        {
+          "episode": "S01E15",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "While Zach is throwing a pool party for the neighborhood teenagers, Julie is disturbed by his sadistic mentality and ends their relationship.",
+          "claim": "Julie ends it in S01E15, disturbed by his behaviour."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "dating"
+      }
+    },
+    {
+      "id": "susan-zach-conflict",
+      "current": {
+        "source": "susan",
+        "target": "zach",
+        "type": "antagonistic",
+        "description": "Susan is wary of Zach's behavior and forbids him from seeing Julie.",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E13",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "When Zach comes over to apologize to Susan and to bring Julie flowers, he has an outburst which gets him banned from seeing Julie--ever.",
+          "claim": "After an outburst in her house Susan bans Zach from seeing Julie."
+        },
+        {
+          "episode": "S01E23",
+          "source": "wikipedia-article",
+          "section": "Plot",
+          "quote": "Later that day, Susan goes to Mike's house to feed his dog and discovers Zach waiting with a gun. He holds Susan hostage and explains his plan to kill Mike when he returns home.",
+          "claim": "In the finale Zach holds Susan hostage at gunpoint in Mike's house."
+        }
+      ],
+      "note": "Zach also sets fire to Susan's kitchen (S01E20, 'Later on we find out that it was Zach who started the fire').",
+      "proposed": {
+        "kind": "enemy"
+      }
+    },
+    {
+      "id": "susan-paul-neighbors",
+      "current": {
+        "source": "susan",
+        "target": "paul",
+        "type": "neighbor",
+        "description": "Neighbors on Wisteria Lane.",
+        "seasons": [
+          1,
+          2
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E02",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Susan says she just wanted to come by, say hello and see how he and his son were doing. Paul says they've been trying to move on, which has been pretty tough.",
+          "claim": "Early in the season Susan calls on Paul as a concerned neighbour after Mary Alice's death."
+        },
+        {
+          "episode": "S01E01",
+          "source": "wikipedia-article",
+          "section": "Plot",
+          "quote": "Paul asks Susan, Lynette, Bree, and Gabrielle to sort through Mary Alice's belongings, as he cannot bear to do so himself.",
+          "claim": "Paul asks Susan and the others to pack up his late wife's things."
+        }
+      ],
+      "note": "The neighbourly tie holds in the first half of the season; from S01E13 on it turns into the suspicion recorded in susan-paul-conflict.",
+      "proposed": {
+        "kind": "neighbor"
+      }
+    },
+    {
+      "id": "susan-paul-conflict",
+      "current": {
+        "source": "susan",
+        "target": "paul",
+        "type": "antagonistic",
+        "description": "Suspicion over the blackmail note and Mary Alice's past.",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E16",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "She confides in her grief with Edie and suggests to her they break into Paul's house to find evidence about his involvement in Martha Huber's murder.",
+          "claim": "Susan suspects Paul of involvement in Martha Huber's murder and proposes breaking into his house to look for evidence."
+        },
+        {
+          "episode": "S01E20",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Paul questions her about breaking into his house, causing him to lie to Susan and fabricate a false history about Mary Alice, which she does not believe. When Susan's kitchen catches fire, she blames Paul as the arsonist.",
+          "claim": "Paul lies to Susan about Mary Alice's past, she does not believe him, and she blames him for the fire in her kitchen."
+        }
+      ],
+      "note": "The current description puts the suspicion down to the blackmail note. In season 1 the note is something the women keep from Paul and then hand over to him (S01E04); what sets Susan against him later is Martha Huber's murder and his lies about Mary Alice and 'Dana' (S01E13-E21). Description reworded.",
+      "proposed": {
+        "kind": "enemy",
+        "description": "Susan suspects Paul of Martha Huber's murder and of lying about Mary Alice's past."
+      }
+    },
+    {
+      "id": "paul-shaw-employment",
+      "current": {
+        "source": "paul",
+        "target": "shaw",
+        "type": "employment",
+        "description": "Paul hires Mr. Shaw to investigate who sent the blackmail note to Mary Alice.",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E04",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "After the ladies finally tell Paul about the blackmail note, he hires a private investigator named Mr. Shaw to track down who sent it.",
+          "claim": "Paul hires Mr. Shaw to find the author of the blackmail note."
+        },
+        {
+          "episode": "S01E08",
+          "source": "fandom",
+          "section": "Martha, Edie, & Paul",
+          "quote": "Paul and Mr. Shaw are together and they know that it was Martha Huber all along and Edie moved in with Martha after Mary Alice received the blackmail note. Paul is in shock that they almost killed an innocent lady and Mr. Shaw tells him that he doesn't do refunds but he will pay Martha a visit.",
+          "claim": "Paul also paid Shaw to kill the blackmailer; they nearly kill Edie by mistake before learning it was Martha Huber."
+        }
+      ],
+      "note": "The description covers only the investigation. In S01E08 the job becomes a contract killing ('He gave him 10 000$ already'), aimed first at Edie; the description is extended.",
+      "proposed": {
+        "kind": "employer",
+        "description": "Paul hires Mr. Shaw to find out who sent the blackmail note to Mary Alice, and then pays him to kill the sender."
+      }
+    },
+    {
+      "id": "lynette-tom-marriage",
+      "current": {
+        "source": "lynette",
+        "target": "tom",
+        "type": "family",
+        "description": "Married couple navigating career shifts, parenthood, and infidelity.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "We then flash to find Lynette and her husband, Tom Scavo, during the former's first sonogram.",
+          "claim": "Tom is Lynette's husband."
+        },
+        {
+          "episode": "S01E23",
+          "source": "fandom",
+          "section": "Lynette & Tom",
+          "quote": "Tom arrives home and tells Lynette that she will be going back to work, and he will be staying home and taking care of the kids.",
+          "claim": "The season ends with Tom deciding that Lynette will go back to work and he will stay home with the children."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "spouse"
+      }
+    },
+    {
+      "id": "lynette-preston-parent",
+      "current": {
+        "source": "lynette",
+        "target": "preston",
+        "type": "family",
+        "description": "Mother-son; one of her rambunctious twins.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Lynette is seen walking in the street, strolling her baby, approximately 1-year-old Penny, and her three older boys, twins Preston and Porter (age +- 6), and youngest son Parker (age +-5), are feuding as they walk ahead of the trolley.",
+          "claim": "Lynette walks to Mary Alice's wake with her baby Penny and her three sons: the twins Preston and Porter and the younger Parker."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "lynette-porter-parent",
+      "current": {
+        "source": "lynette",
+        "target": "porter",
+        "type": "family",
+        "description": "Mother-son; the other rambunctious twin.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Lynette is seen walking in the street, strolling her baby, approximately 1-year-old Penny, and her three older boys, twins Preston and Porter (age +- 6), and youngest son Parker (age +-5), are feuding as they walk ahead of the trolley.",
+          "claim": "Lynette walks to Mary Alice's wake with her baby Penny and her three sons: the twins Preston and Porter and the younger Parker."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "lynette-parker-parent",
+      "current": {
+        "source": "lynette",
+        "target": "parker",
+        "type": "family",
+        "description": "Mother-son; younger child often seeking attention.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Lynette is seen walking in the street, strolling her baby, approximately 1-year-old Penny, and her three older boys, twins Preston and Porter (age +- 6), and youngest son Parker (age +-5), are feuding as they walk ahead of the trolley.",
+          "claim": "Lynette walks to Mary Alice's wake with her baby Penny and her three sons: the twins Preston and Porter and the younger Parker."
+        },
+        {
+          "episode": "S01E12",
+          "source": "fandom",
+          "section": "Synopsis",
+          "quote": "Lynette tries to get into a yoga class by claiming that her son, Parker, has cancer.",
+          "claim": "In S01E12 Lynette claims that her son Parker has cancer to get into a yoga class."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "tom-preston-parent",
+      "current": {
+        "source": "tom",
+        "target": "preston",
+        "type": "family",
+        "description": "Father-son relationship.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Production",
+          "quote": "Additionally, Brent Kinsman, Shane Kinsman and Zane Huett were cast respectively as Preston, Porter and Parker Scavo, Lynette and Tom's three sons.",
+          "claim": "Preston, Porter and Parker are the three sons of Lynette and Tom."
+        },
+        {
+          "episode": "S01E05",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Lynette and Tom consider enrolling the twins into Barcliff Academy, a private school.",
+          "claim": "Tom and Lynette act together as the twins' parents in getting them into Barcliff Academy."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "tom-porter-parent",
+      "current": {
+        "source": "tom",
+        "target": "porter",
+        "type": "family",
+        "description": "Father-son relationship.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Production",
+          "quote": "Additionally, Brent Kinsman, Shane Kinsman and Zane Huett were cast respectively as Preston, Porter and Parker Scavo, Lynette and Tom's three sons.",
+          "claim": "Preston, Porter and Parker are the three sons of Lynette and Tom."
+        },
+        {
+          "episode": "S01E05",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Lynette and Tom consider enrolling the twins into Barcliff Academy, a private school.",
+          "claim": "Tom and Lynette act together as the twins' parents in getting them into Barcliff Academy."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "tom-parker-parent",
+      "current": {
+        "source": "tom",
+        "target": "parker",
+        "type": "family",
+        "description": "Father-son relationship.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Production",
+          "quote": "Additionally, Brent Kinsman, Shane Kinsman and Zane Huett were cast respectively as Preston, Porter and Parker Scavo, Lynette and Tom's three sons.",
+          "claim": "Preston, Porter and Parker are the three sons of Lynette and Tom."
+        },
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "the twin reveals that his father's home. Tom walks in, carrying Parker and the other twin with him, as well as his bags.",
+          "claim": "Tom, the twins' father, comes home with his bags and carries Parker and one of the twins in."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "bree-rex-marriage",
+      "current": {
+        "source": "bree",
+        "target": "rex",
+        "type": "family",
+        "description": "Married in S1; troubled marriage with infidelity and Rex's health issues.",
+        "seasons": [
+          1,
+          2
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Bree's husband Rex collapses from an allergic reaction at a diner, shortly after asking her for a divorce.",
+          "claim": "Rex is Bree's husband; he asks for a divorce in the pilot."
+        },
+        {
+          "episode": "S01E23",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "He writes her a note saying that he understands and forgives her, and dies from a heart attack a few minutes later.",
+          "claim": "The marriage ends with Rex's death in the finale."
+        }
+      ],
+      "note": "'Married in S1' reads as if they wed in season 1; they have been married about twenty years (S01E02: Rex asks what he has done 'over the past 20 years'). The description is reworded. Rex dies in S01E23, so the record's season 2 placement needs the season 2 review.",
+      "proposed": {
+        "kind": "spouse",
+        "description": "Long-married couple; the marriage is strained by separation, counselling, Rex's infidelity and his heart trouble, and ends with his death."
+      }
+    },
+    {
+      "id": "bree-rex-conflict",
+      "current": {
+        "source": "bree",
+        "target": "rex",
+        "type": "antagonistic",
+        "description": "Troubled marriage with divorce proceedings; Rex blames Bree, Bree wants revenge for his infidelity.",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E10",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "she is going to find the most vindictive lawyer she can and eviscerate him, taking his money, his family and his dignity. She leaves hurt and gloating and files for divorce.",
+          "claim": "After learning Rex has been paying Maisy Gibbons for sex, Bree promises to destroy him in a divorce and files."
+        },
+        {
+          "episode": "S01E13",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Bree ignores Rex's attempts to resolve things, while their divorce lawyers sort out their possessions, claiming she wants \"revenge\" for him cheating on her.",
+          "claim": "During the divorce proceedings Bree says she wants revenge."
+        },
+        {
+          "episode": "S01E14",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Bree reconciles her relationship with Rex, saying that she is ready to work on improving their marriage and sex life",
+          "claim": "The hostilities end in S01E14 when they reconcile."
+        }
+      ],
+      "note": "The hostile phase runs from Rex's request for a divorce (pilot) to the reconciliation in S01E14.",
+      "proposed": {
+        "kind": "enemy"
+      }
+    },
+    {
+      "id": "bree-goldfine-employment",
+      "current": {
+        "source": "bree",
+        "target": "goldfine",
+        "type": "employment",
+        "description": "Marriage counselor for the Van de Kamps; Bree and Rex attend sessions to work on their troubled marriage; continues counseling Bree after Rex's death.",
+        "seasons": [
+          1,
+          2
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E02",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Bree suggests to Rex that they should enroll in marriage counselling; Rex blames Bree for their marital problems in their first counselling session with Dr. Goldfine.",
+          "claim": "Dr. Goldfine is the marriage counselor Bree and Rex see from S01E02."
+        },
+        {
+          "episode": "S01E02",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "In Dr. Goldfine's office, Bree is sewing his button back on the coat, properly.",
+          "claim": "Bree also sees him alone; in S01E02 she ends up mending his coat."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "professional"
+      }
+    },
+    {
+      "id": "rex-goldfine-employment",
+      "current": {
+        "source": "rex",
+        "target": "goldfine",
+        "type": "employment",
+        "description": "Marriage counselor; attends sessions with Bree to work on their troubled marriage.",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E02",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Bree suggests to Rex that they should enroll in marriage counselling; Rex blames Bree for their marital problems in their first counselling session with Dr. Goldfine.",
+          "claim": "Rex attends counselling with Dr. Goldfine from S01E02."
+        },
+        {
+          "episode": "S01E06",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "During couples therapy with Dr. Goldfine, Rex suggests that he and Bree seek the advice of a sex surrogate in order to keep their relationship alive.",
+          "claim": "In S01E06 Rex raises the idea of a sex surrogate in a session."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "professional"
+      }
+    },
+    {
+      "id": "bree-andrew-family",
+      "current": {
+        "source": "bree",
+        "target": "andrew",
+        "type": "family",
+        "description": "Mother-son; highly conflictual, especially over his sexuality and rebellion.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E04",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Bree struggles with her rebellious son, Andrew, who is angry about Rex moving out.",
+          "claim": "Andrew is Bree's son, in open rebellion from S01E04."
+        },
+        {
+          "episode": "S01E19",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "The following day, Bree tells Andrew if he doesn't change he will go to hell. Andrew then goes to see Reverend Sikes who tells him to reflect and repent on his actions.",
+          "claim": "After he comes home from the camp, Bree tells Andrew he will go to hell if he does not change."
+        },
+        {
+          "episode": "S01E19",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "At his mother's request, Andrew consults with a priest, to whom he reveals his sadistic ideas to emotionally destroy his mother.",
+          "claim": "Andrew tells the minister he means to destroy his mother emotionally."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "bree-danielle-family",
+      "current": {
+        "source": "bree",
+        "target": "danielle",
+        "type": "family",
+        "description": "Mother-daughter; frequent clashes over Danielle's behavior and secrets.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E02",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Bree is telling the therapist all sorts of meaningless info regarding her family, including that her son Andrew is 16 and her daughter Danielle is 15.",
+          "claim": "Danielle is Bree's 15-year-old daughter."
+        },
+        {
+          "episode": "S01E15",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "After finding a condom in the laundry, Bree discovers that Danielle is planning to lose her virginity to John, and persuades him to break up with her.",
+          "claim": "In S01E15 Bree steps in to end Danielle's relationship with John."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "rex-andrew-parent",
+      "current": {
+        "source": "rex",
+        "target": "andrew",
+        "type": "family",
+        "description": "Father-son relationship; Rex is often caught between Bree and Andrew.",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Rex and his children also show up, and while he and Andrew are confused, Danielle seems to be enjoying herself.",
+          "claim": "Andrew and Danielle are Rex's children; the three watch the pool scene at the wake."
+        },
+        {
+          "episode": "S01E18",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Bree and Rex visit Andrew at Camp Hennessy where Andrew refuses to talk to Bree. Bree marches in the room just as Andrew announces to his dad that he might be gay.",
+          "claim": "At the camp Andrew confides in his father that he might be gay."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "rex-danielle-parent",
+      "current": {
+        "source": "rex",
+        "target": "danielle",
+        "type": "family",
+        "description": "Father-daughter relationship.",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Rex and his children also show up, and while he and Andrew are confused, Danielle seems to be enjoying herself.",
+          "claim": "Andrew and Danielle are Rex's children; the three watch the pool scene at the wake."
+        },
+        {
+          "episode": "S01E07",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Rex reveals to Bree that he has filed for a divorce and tries to win over the children with gifts.",
+          "claim": "During the separation Rex courts both children with presents."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "gabrielle-carlos-marriage",
+      "current": {
+        "source": "gabrielle",
+        "target": "carlos",
+        "type": "family",
+        "description": "Marriage marked by infidelity, prison time, and later family life.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Carlos Solis is standing outside the house, as his wife Gabrielle walks out with a casserole of paella.",
+          "claim": "Gabrielle is Carlos's wife."
+        },
+        {
+          "episode": "S01E22",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Carlos' prison sentence is increased to eight years after he beats up Justin, thinking that he is the one having an affair with his wife, while Gabrielle decides to leave Carlos after discovering he was really the one who tampered with her pills.",
+          "claim": "By S01E22 the marriage is close to breaking: Gabrielle decides to leave after learning Carlos tampered with her birth control, and Carlos faces prison."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "spouse"
+      }
+    },
+    {
+      "id": "gabrielle-johnrowland-affair",
+      "current": {
+        "source": "gabrielle",
+        "target": "johnrowland",
+        "type": "romantic",
+        "description": "Affair with her teenage gardener; key S1 scandal.",
+        "seasons": [
+          1,
+          2
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Gabrielle is having an affair with her teenage gardener John Rowland, because she is neglected and treated condescendingly by her busy husband, Carlos.",
+          "claim": "The affair is already under way in the pilot."
+        },
+        {
+          "episode": "S01E19",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Gabrielle resumes her affair with John after being financially declined by Carlos.",
+          "claim": "After a break the affair resumes in S01E19."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "affair"
+      }
+    },
+    {
+      "id": "carlos-johnrowland-conflict",
+      "current": {
+        "source": "carlos",
+        "target": "johnrowland",
+        "type": "antagonistic",
+        "description": "Carlos violently reacts upon learning of John’s affair with Gaby.",
+        "seasons": [
+          1,
+          2
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E23",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "When Carlos is being tried in court for assaulting Justin, John finally tells him that he was the one having an affair with Gabrielle.",
+          "claim": "Carlos learns of the affair from John himself, in court, in the finale."
+        },
+        {
+          "episode": "S01E23",
+          "source": "fandom",
+          "section": "Gabrielle, Carlos & John",
+          "quote": "The judge calls for order and Carlos is restrained by court officers, screaming: \"I AM GOING TO KILL YOU!!\" to John.",
+          "claim": "Carlos lunges and threatens to kill John."
+        }
+      ],
+      "note": "The enmity begins only in the finale (S01E23); for the rest of the season John is Carlos's trusted gardener (see carlos-johnrowland-employer).",
+      "proposed": {
+        "kind": "enemy"
+      }
+    },
+    {
+      "id": "edie-mike-romantic",
+      "current": {
+        "source": "edie",
+        "target": "mike",
+        "type": "romantic",
+        "description": "Competes with Susan for Mike’s affection in S1.",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E04",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Edie attempts to arouse Mike by seductively washing her car, but Susan ultimately wins him over when he asks her out.",
+          "claim": "Edie tries to attract Mike, but he asks Susan out instead."
+        },
+        {
+          "episode": "S01E01",
+          "source": "wikipedia-article",
+          "section": "Plot",
+          "quote": "Though wracked with guilt, Susan is relieved to learn that Mike was not the man with whom Edie was fornicating.",
+          "claim": "The man Susan feared was with Edie on the night of the fire was not Mike."
+        },
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Edie asks him, \"Do you think you could stop by later tonight and take a look at my pipes?\", to which he replies, \"Sure\".",
+          "claim": "In the pilot Edie flirts with her new neighbour."
+        }
+      ],
+      "note": "Type 'romantic' is wrong for season 1: Edie pursues Mike, but they never date or sleep together; Mike dates Susan. Neither romantic kind (dating, affair) applies, so the record is retyped as neighbours with a description that says what happens. The pursuit itself is covered by susan-edie-rivals. If the orchestrator prefers not to keep a neighbour edge, the alternative is to drop season 1 from this record. The description says only what season 1 shows and makes no claim about how Mike responds in later seasons.",
+      "proposed": {
+        "type": "neighbor",
+        "kind": "neighbor",
+        "description": "Neighbours; Edie sets her sights on Mike and competes with Susan for him."
+      }
+    },
+    {
+      "id": "edie-gabrielle-friends",
+      "current": {
+        "source": "edie",
+        "target": "gabrielle",
+        "type": "neighbor",
+        "description": "Flirtatious neighbors; occasional confidantes and rivals.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E11",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Edie thanks the neighbors for coming and then breaks into tears after describing her last conversation with Martha Huber. This causes Lynette and Gabrielle to complain about Edie making the day about her.",
+          "claim": "Gabrielle is among the neighbours at Edie's search meeting and mutters that Edie is making the day about herself."
+        },
+        {
+          "episode": "S01E11",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "Edie Britt could never understand why she didn't have any female friends.",
+          "claim": "Season 1 presents Edie as having no female friends on the lane apart from Martha Huber."
+        }
+      ],
+      "note": "In season 1 the two are neighbours, not friends: the sources show Edie kept at a distance by the other women and say she has no female friends. Kind 'neighbor' accordingly; no season 1 file shows the two as 'confidantes' or as 'flirtatious', as the description has it.",
+      "proposed": {
+        "kind": "neighbor"
+      }
+    },
+    {
+      "id": "edie-lynette-acquaintance",
+      "current": {
+        "source": "edie",
+        "target": "lynette",
+        "type": "neighbor",
+        "description": "Neighbors frequently trading barbs and gossip.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E10",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Edie asks Lynette if she has a key to Mrs. Huber's house, saying that she left her laptop there with personal information she doesn't want other to see. Lynette doesn't help her.",
+          "claim": "Edie asks Lynette for a key to Mrs. Huber's house and is turned down."
+        },
+        {
+          "episode": "S01E20",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Lynette is jealous when an ex-girlfriend of Tom's is now working in his company and asks Edie for advice.",
+          "claim": "Lynette turns to Edie for advice about Tom's ex-girlfriend."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "neighbor"
+      }
+    },
+    {
+      "id": "edie-bree-acquaintance",
+      "current": {
+        "source": "edie",
+        "target": "bree",
+        "type": "neighbor",
+        "description": "Neighbors with very different values; Bree disapproves of Edie’s lifestyle.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E21",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Edie spies on Bree having dinner with George and confronts her about it, making her feel guilty about being close with him.",
+          "claim": "Edie sees Bree dining with George and confronts her about it."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "neighbor"
+      }
+    },
+    {
+      "id": "karen-lynette-neighbors",
+      "current": {
+        "source": "karen",
+        "target": "lynette",
+        "type": "neighbor",
+        "description": "Across-the-street neighbors; Karen often watches Lynette's kids.",
+        "seasons": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E14",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Lynette's neighbor across the street, Mrs. McCluskey, complains that her boys have been stealing from her.",
+          "claim": "Mrs. McCluskey is Lynette's neighbour across the street; they clash over the boys' thefts."
+        },
+        {
+          "episode": "S01E19",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Lynette befriends Mrs. McCluskey after saving her from a collapse. However, she starts to regret it when Mrs. McCluskey does not leave her alone.",
+          "claim": "In S01E19 Lynette helps her after a collapse and then finds her hard to shake off."
+        }
+      ],
+      "note": "In season 1 the two are hostile neighbours who reach a grudging truce (S01E14 calls her 'Lynette's archrival'); Karen watching the children, in the description, is not shown this season.",
+      "proposed": {
+        "kind": "neighbor"
+      }
+    },
+    {
+      "id": "karen-susan-neighbors",
+      "current": {
+        "source": "karen",
+        "target": "susan",
+        "type": "neighbor",
+        "description": "Neighbors sharing gossip and occasional favors.",
+        "seasons": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "absent",
+      "evidence": [],
+      "note": "Karen McCluskey appears in only two season 1 episodes (S01E14 and S01E19), and in both her scenes are with Lynette and the Scavo boys; no episode file shows or mentions her with Susan. Checked: all 23 episode files, the Character_appearances grid and the season 1 section of the Karen_McCluskey page."
+    },
+    {
+      "id": "marthahuber-susan-conflict",
+      "current": {
+        "source": "marthahuber",
+        "target": "susan",
+        "type": "antagonistic",
+        "description": "Martha suspects Susan of burning down Edie’s house; leads to blackmail.",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E04",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Martha Huber uses Susan's measuring cup as her involvement in Edie's house fire to blackmail her, causing Susan to compromise her relationship with Mike.",
+          "claim": "Martha uses Susan's measuring cup, proof of her part in the fire at Edie's house, to blackmail her."
+        },
+        {
+          "episode": "S01E04",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "When Susan calls her crazy, Martha Huber pulls out Susan's burnt measuring cup that she found in Edie's home as evidence.",
+          "claim": "Martha confronts Susan with the burnt cup she found in Edie's house."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "enemy"
+      }
+    },
+    {
+      "id": "marthahuber-edie-neighbors",
+      "current": {
+        "source": "marthahuber",
+        "target": "edie",
+        "type": "neighbor",
+        "description": "Neighbors; Martha uses Edie’s misfortune to stir trouble.",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E11",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "Yes, Mrs. Huber could be cruel, offensive and downright mean. But Edie didn't care, because she was the first real friend Edie had ever had.",
+          "claim": "Martha is Edie's only real friend."
+        },
+        {
+          "episode": "S01E02",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "so she asks if she can stay with her for a few more weeks. Martha says, \"Of course. What kind of Christian would I be if I denied shelter to a friend in need?\"",
+          "claim": "Martha puts Edie up after the fire."
+        },
+        {
+          "episode": "S01E08",
+          "source": "fandom",
+          "section": "Martha, Edie, & Paul",
+          "quote": "Martha tells her that she can tolerate her debauchery and food theft but she will not tolerate spying and she wants her out of the house by the time she is back from her sister.",
+          "claim": "They fall out in S01E08 and Martha tells Edie to move out."
+        }
+      ],
+      "note": "Season 1 shows a friendship, not mere neighbours, so kind 'friend'. The current description ('Martha uses Edie's misfortune to stir trouble') is misleading: Martha uses the fire to blackmail Susan, not against Edie.",
+      "proposed": {
+        "kind": "friend",
+        "description": "Friends; Martha takes Edie in after her house burns down."
+      }
+    },
+    {
+      "id": "felicia-marthahuber-family",
+      "current": {
+        "source": "felicia",
+        "target": "marthahuber",
+        "type": "family",
+        "description": "Sisters; Felicia holds Paul responsible for what happened to Martha and targets him in return.",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E11",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Edie organizes a neighborhood search for Martha Huber, while her sinister sister Felicia Tillman comes to Wisteria Lane to investigate her disappearance.",
+          "claim": "Felicia is Martha's sister and comes to the lane because Martha has vanished."
+        },
+        {
+          "episode": "S01E11",
+          "source": "fandom",
+          "section": "Quotes",
+          "quote": "Loved one? Oh, Edie, let me be clear about this. I hated Martha.",
+          "claim": "Felicia says outright that she hated her sister."
+        }
+      ],
+      "note": "Martha is already dead when Felicia arrives, so the sisters never share a scene in the present; the record is in season 1 because Felicia's whole storyline is built on it.",
+      "proposed": {
+        "kind": "sibling"
+      }
+    },
+    {
+      "id": "felicia-maryalice-employment",
+      "current": {
+        "source": "felicia",
+        "target": "maryalice",
+        "type": "employment",
+        "description": "Worked together as nurses at a Utah hospital in the past; Felicia recognizes Mary Alice (Angela) from their time there.",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "unverified",
+      "evidence": [],
+      "note": "The season 1 episode files only say that Felicia recognizes Mary Alice in a photograph as 'Angela', a Utah hospital nurse (S01E14 Wikipedia summary; S01E16 recap: she 'tells Paul she knows her and she's called Angela'). None says the two worked together, and they never share a scene. The claim is probably true: the Felicia_Tilman page says she was a nurse at the Dorothy Drake Rehabilitation Center in Utah, where she 'met and befriended Angela Forrest', and cites S01E16 for it; but a character page is not evidence for a season, and the act-by-act plot of S01E16 is 'TBA' in the corpus. What would settle it: a transcript or full plot summary of S01E14 or S01E16 with Felicia's account of how she knew Angela."
+    },
+    {
+      "id": "susan-karl-family",
+      "current": {
+        "source": "susan",
+        "target": "karl",
+        "type": "family",
+        "description": "Ex-husband; share custody of Julie. Frequent friction. Remarry in S2 (sham marriage for health insurance).",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E03",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Susan calls her ex-husband Karl over to talk about their problems, which eventually results in her locking herself out of her house naked.",
+          "claim": "Karl is Susan's ex-husband."
+        },
+        {
+          "episode": "S01E11",
+          "source": "fandom",
+          "section": "Act V",
+          "quote": "When Susan asks what it is he is getting at he tells her that he wants to give their relationship another shot.",
+          "claim": "In S01E11 Karl tells Susan he wants to give their relationship another try (she turns him down in the same scene)."
+        }
+      ],
+      "note": "The description's remarriage in season 2 would, by the README's rule, be a separate spouse record; left for the season 2 review.",
+      "proposed": {
+        "kind": "ex-spouse"
+      }
+    },
+    {
+      "id": "susan-karl-conflict",
+      "current": {
+        "source": "susan",
+        "target": "karl",
+        "type": "antagonistic",
+        "description": "Divorce conflict; Karl's affair with Brandi ended their marriage.",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E03",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Susan resentedly asks \"You can afford a cabin but you can't scrape up child support?\"",
+          "claim": "Susan needles Karl about unpaid child support when he comes to collect Julie."
+        },
+        {
+          "episode": "S01E11",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "during the song she screams at Karl and tells the audience of his disgusting behaviour during their marriage much to Karl's embarrassment and Mike's amusement.",
+          "claim": "On stage in S01E11 Susan screams at Karl and tells the audience how he behaved during their marriage."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "enemy"
+      }
+    },
+    {
+      "id": "karl-brandi-romantic",
+      "current": {
+        "source": "karl",
+        "target": "brandi",
+        "type": "romantic",
+        "description": "Karl's lover who was involved in ending his marriage to Susan; apologizes to Susan.",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Julie wonders if she means like her dad's girlfriend, Brandi, who is always smiling and says nice things, but deep down one just knows she's a bitch.",
+          "claim": "Brandi is Karl's girlfriend when the series begins."
+        },
+        {
+          "episode": "S01E11",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Karl then confides in Susan that he and Brandi are no longer together after he caught her in bed with another man.",
+          "claim": "They have split by S01E11, after Karl found her with another man."
+        }
+      ],
+      "note": "It began as an affair while he was married to Susan (S01E03 calls Brandi 'his secretary and dirty mistress'); in season 1's present they are an open couple, hence 'dating'.",
+      "proposed": {
+        "kind": "dating"
+      }
+    },
+    {
+      "id": "susan-brandi-antagonistic",
+      "current": {
+        "source": "susan",
+        "target": "brandi",
+        "type": "antagonistic",
+        "description": "Brandi was Karl's lover who helped end Susan's marriage; she apologizes to Susan.",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E03",
+          "source": "fandom",
+          "section": "Divised recap",
+          "quote": "Later, Karl visits Susan (who has just gotten out of the shower) and asks why she does not like Brandi and for her harsh treatment of him.",
+          "claim": "Susan openly dislikes Brandi, the woman Karl left her for."
+        },
+        {
+          "episode": "S01E03",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Susan tells Karl that she is over him, with his lover Brandi apologizing to her about her involvement in ending their marriage.",
+          "claim": "The episode ends with the two making peace and Brandi apologizing."
+        }
+      ],
+      "note": "Brandi appears in one episode only (S01E03).",
+      "proposed": {
+        "kind": "rival"
+      }
+    },
+    {
+      "id": "karl-julie-parent",
+      "current": {
+        "source": "karl",
+        "target": "julie",
+        "type": "family",
+        "description": "Father-daughter.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E23",
+          "source": "fandom",
+          "section": "Mary Alice, Paul, Mike & Susan",
+          "quote": "Julie is being taken by her father for the weekend. Karl tells Susan that he doesn't like the idea of having an ex-con around his daughter, but Julie ends their talk.",
+          "claim": "Karl is Julie's father and has her at weekends."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "bree-george-romantic",
+      "current": {
+        "source": "bree",
+        "target": "george",
+        "type": "romantic",
+        "description": "Pharmacist who dates Bree; becomes obsessively dangerous.",
+        "seasons": [
+          1,
+          2
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E11",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Now separated from Rex, Bree asks the local pharmacist George Williams out on a date, much to Rex's envy.",
+          "claim": "Bree, separated from Rex, starts dating George in S01E11."
+        },
+        {
+          "episode": "S01E12",
+          "source": "fandom",
+          "section": "Synopsis",
+          "quote": "Bree gets closer to George but decides to call if off after she sends him to the hospital.",
+          "claim": "She breaks it off in S01E12."
+        },
+        {
+          "episode": "S01E20",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "George Williams returns and tries to steal Bree away from Rex. Bree is unaware that George has an ulterior motive.",
+          "claim": "George comes back in S01E20 and keeps pursuing her after she has returned to Rex."
+        }
+      ],
+      "note": "They date in S01E11-E12, while Bree is separated from Rex (Rex says she is 'only dating him in revenge for Rex's affair', S01E11). From S01E20 the pursuit is one-sided.",
+      "proposed": {
+        "kind": "dating"
+      }
+    },
+    {
+      "id": "george-rex-antagonistic",
+      "current": {
+        "source": "george",
+        "target": "rex",
+        "type": "antagonistic",
+        "description": "George tampers with Rex's medication out of jealousy.",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E13",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Rex tries to reconcile with Bree who is not budging and warns George to stay away from Bree.",
+          "claim": "Rex warns George off Bree."
+        },
+        {
+          "episode": "S01E21",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Rex's health starts to deteriorate after George tampers with his heart medication.",
+          "claim": "George tampers with Rex's heart medication."
+        },
+        {
+          "episode": "S01E22",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "George continues to poison Rex by putting potassium pills in his prescription capsules.",
+          "claim": "He keeps poisoning Rex with potassium."
+        }
+      ],
+      "note": "Kind 'enemy' for season 1. Rex dies of a heart attack in S01E23 after learning he was poisoned, but no season 1 file states that George killed him, so 'killer' is not proposed here; the season 2 review may be able to support it.",
+      "proposed": {
+        "kind": "enemy"
+      }
+    },
+    {
+      "id": "johnrowland-justin-friends",
+      "current": {
+        "source": "johnrowland",
+        "target": "justin",
+        "type": "neighbor",
+        "description": "Roommates and friends.",
+        "seasons": [
+          1,
+          2
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E15",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "John's roommate Justin tries to blackmail Gabrielle into having sex with him by becoming their new gardener.",
+          "claim": "Justin is John's roommate."
+        },
+        {
+          "episode": "S01E15",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Meanwhile, Gabrielle gets a visit from John's friend Justin and asks if she would like to have a gardener again.",
+          "claim": "He is also described as John's friend."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "friend"
+      }
+    },
+    {
+      "id": "juanita-gabrielle-antagonistic",
+      "current": {
+        "source": "juanita",
+        "target": "gabrielle",
+        "type": "antagonistic",
+        "description": "Carlos's mother; suspects Gaby's affair.",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E05",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "In reality Carlos Solis suspects Gaby is cheating, so he had asked his mother to come stay and keep an eye on her.",
+          "claim": "Juanita moves in to watch Gabrielle for Carlos."
+        },
+        {
+          "episode": "S01E07",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Juanita discovers that Gabrielle is seeing John and becomes more determined to catch them together.",
+          "claim": "She works out that John is the lover and sets out to catch them."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "enemy"
+      }
+    },
+    {
+      "id": "juanita-carlos-family",
+      "current": {
+        "source": "juanita",
+        "target": "carlos",
+        "type": "family",
+        "description": "Mother-son.",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E05",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "Shen then prayed to God to help her out of her problem and found out she was pregnant with Carlos. He was her pride and joy.",
+          "claim": "Juanita is Carlos's mother."
+        },
+        {
+          "episode": "S01E17",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Carlos takes the news of his mother's death hard since she died so suddenly.",
+          "claim": "Carlos grieves when she dies in S01E17."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "andrew-juanita-antagonistic",
+      "current": {
+        "source": "andrew",
+        "target": "juanita",
+        "type": "antagonistic",
+        "description": "Andrew's drunk driving accident seriously injures Mama Juanita and has lasting consequences.",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E07",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "An intoxicated Andrew runs over Juanita, moments after she photographed John and Gabrielle having sex.",
+          "claim": "A drunk Andrew runs Juanita over in S01E07."
+        },
+        {
+          "episode": "S01E08",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Bree discovers that Andrew's drunk driving has put Juanita in a coma, and she and Rex try to save him from prosecution by covering up the crime. Later, Bree is shocked when Andrew shows no remorse for what he has done.",
+          "claim": "She is left in a coma; the Van de Kamps cover it up and Andrew shows no remorse."
+        },
+        {
+          "episode": "S01E17",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Juanita Solis finally awakens from her coma, but dies after falling down the stairs before she could reveal Gabrielle's affair with John to Carlos.",
+          "claim": "She wakes from the coma in S01E17 and dies after falling down the stairs."
+        }
+      ],
+      "note": "Kind 'enemy' is the nearest available for a hit-and-run; the two never interact otherwise. 'killer' is not proposed: in season 1 Juanita dies from a fall in the hospital after waking from the coma. The S01E17 trivia notes that season 7 later treats Andrew as having killed her; that is for the season 7 review.",
+      "proposed": {
+        "kind": "enemy"
+      }
+    },
+    {
+      "id": "susan-sophie-family",
+      "current": {
+        "source": "susan",
+        "target": "sophie",
+        "type": "family",
+        "description": "Mother-daughter; Sophie often acts more like the child.",
+        "seasons": [
+          1,
+          2,
+          7
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E18",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Susan's eccentric mother, Sophie Bremmer, pays an unexpected visit after she and her boyfriend, Morty, break up.",
+          "claim": "Sophie is Susan's mother and comes to stay with her from S01E18."
+        }
+      ],
+      "note": "Direction is reversed in the graph: Sophie is the parent, so she must be the source and Susan the target.",
+      "proposed": {
+        "source": "sophie",
+        "target": "susan",
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "sophie-morty-romantic",
+      "current": {
+        "source": "sophie",
+        "target": "morty",
+        "type": "romantic",
+        "description": "Boyfriend and later husband.",
+        "seasons": [
+          1,
+          2
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E18",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Susan's eccentric mother, Sophie Bremmer, pays an unexpected visit after she and her boyfriend, Morty, break up.",
+          "claim": "Morty is Sophie's boyfriend; they have just broken up when she arrives."
+        },
+        {
+          "episode": "S01E21",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Sophie's boyfriend Morty proposes marriage to her and asks her to move out, which relieves Susan from taking care of her.",
+          "claim": "They get back together in S01E21 when he proposes."
+        }
+      ],
+      "note": "Season 1 ends with the two engaged; the 'later husband' of the description is not shown this season.",
+      "proposed": {
+        "kind": "dating"
+      }
+    },
+    {
+      "id": "helen-johnrowland-family",
+      "current": {
+        "source": "helen",
+        "target": "johnrowland",
+        "type": "family",
+        "description": "John's mother; discovers he's seeing a housewife (initially thinks it's Susan); asks Gabrielle to convince John to go to college.",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E09",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "John's mother, Helen, also finds out that he is seeing a housewife; however, she assumes it is Susan.",
+          "claim": "Helen is John's mother; she learns he is involved with a married woman."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "gabrielle-helen-antagonistic",
+      "current": {
+        "source": "gabrielle",
+        "target": "helen",
+        "type": "antagonistic",
+        "description": "John's parents confront Gabrielle about the affair and ask her to convince John to go to college.",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E09",
+          "source": "fandom",
+          "section": "Synopsis",
+          "quote": "Susan warns Gabrielle to come clean about her affair to Helen. When Gabrielle does, Helen threatens her.",
+          "claim": "When Gabrielle admits the affair, Helen threatens her."
+        },
+        {
+          "episode": "S01E13",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Gabrielle is asked by John's parents to persuade him to go to college and move back home or they will go to the authorities.",
+          "claim": "In S01E13 John's parents hold the threat of the authorities over her."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "enemy"
+      }
+    },
+    {
+      "id": "lynette-maisy-antagonistic",
+      "current": {
+        "source": "lynette",
+        "target": "maisy",
+        "type": "antagonistic",
+        "description": "Lynette clashes with Maisy over a 'politically correct' school play at Barcliff Academy.",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E06",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Lynette meets a new rival, Maisy Gibbons, while pitching in to help with a theatre rendition of Little Red Riding Hood at Barcliff Academy.",
+          "claim": "Maisy is introduced as Lynette's rival on the school play committee."
+        },
+        {
+          "episode": "S01E06",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "finishing the costumes in time as well as putting Maisy Gibbons in her place on opening night.",
+          "claim": "Lynette gets the better of her on opening night."
+        }
+      ],
+      "note": "The clash is confined to S01E06.",
+      "proposed": {
+        "kind": "rival"
+      }
+    },
+    {
+      "id": "tom-rodney-family",
+      "current": {
+        "source": "tom",
+        "target": "rodney",
+        "type": "family",
+        "description": "Tom's father who visits; Lynette learns he's been cheating on his wife and that Tom knew about it.",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E13",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "When Lynette's father-in-law Rodney Scavo visits, she learns that he has been cheating on his wife and that Tom has known about it.",
+          "claim": "Rodney is the father of Lynette's husband Tom; Tom has long known about his affairs."
+        },
+        {
+          "episode": "S01E13",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "After Tom manages to get things smoothed over he tells Rodney that everyone makes mistakes-- including himself.",
+          "claim": "Tom smooths things over and tells his father that everyone makes mistakes, himself included."
+        }
+      ],
+      "note": "Direction is reversed in the graph: Rodney is the parent, so he must be the source and Tom the target.",
+      "proposed": {
+        "source": "rodney",
+        "target": "tom",
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "lynette-rodney-family",
+      "current": {
+        "source": "lynette",
+        "target": "rodney",
+        "type": "family",
+        "description": "Lynette's father-in-law; she discovers he's been cheating and that Tom knew about it.",
+        "seasons": [
+          1
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E13",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "When Lynette's father-in-law Rodney Scavo visits, she learns that he has been cheating on his wife and that Tom has known about it.",
+          "claim": "Rodney is Lynette's father-in-law."
+        },
+        {
+          "episode": "S01E13",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "However when Lynette catches Rodney fooling around on their couch with another woman, she throws him out on the street.",
+          "claim": "She throws him out after catching him with another woman."
+        }
+      ],
+      "note": "",
+      "proposed": {
+        "kind": "in-law"
+      }
+    },
+    {
+      "id": "ida-karen-friends",
+      "current": {
+        "source": "ida",
+        "target": "karen",
+        "type": "neighbor",
+        "description": "Best friends and neighbors.",
+        "seasons": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "verdict": "absent",
+      "evidence": [],
+      "note": "Ida and Karen are never in the same season 1 episode: Ida appears in S01E05, E06, E11 and E16, Karen only in S01E14 and E19, and no episode file mentions one in connection with the other. Checked: all 23 episode files, the Character_appearances grid, and the Ida_Greenberg and Karen_McCluskey pages (which describe the friendship without placing it in season 1)."
+    },
+    {
+      "id": "felicia-paul-antagonistic",
+      "current": {
+        "source": "felicia",
+        "target": "paul",
+        "type": "antagonistic",
+        "description": "Felicia once framed Paul for a serious crime and later returns seeking revenge.",
+        "seasons": [
+          1,
+          2,
+          7
+        ]
+      },
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E21",
+          "source": "fandom",
+          "section": "Paul",
+          "quote": "When Paul comes to pick him up, Felicia warns him to leave since she knows that he killed Martha.",
+          "claim": "Felicia tells Paul she knows he killed her sister and warns him to leave."
+        },
+        {
+          "episode": "S01E21",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Felicia plots to drive Paul out of the neighborhood, to help Zach know the truth about his family.",
+          "claim": "She schemes to drive him out of the neighbourhood."
+        },
+        {
+          "episode": "S01E23",
+          "source": "wikipedia-article",
+          "section": "Plot",
+          "quote": "As a result, Martha's sister, Felicia Tilman (Harriet Sansom Harris), asks Mike Delfino (James Denton) to kill Paul.",
+          "claim": "She hands Paul over to Mike, asking Mike to kill him."
+        }
+      ],
+      "note": "The current description starts from a framing ('once framed Paul for a serious crime and later returns'), which is not in season 1. Here the feud begins: Felicia works out that Paul murdered Martha and moves against him. A description that covers the origin is proposed.",
+      "proposed": {
+        "kind": "enemy",
+        "description": "Felicia learns that Paul killed her sister Martha and sets out to destroy him."
+      }
+    },
+    {
+      "id": "lynette-penny-parent",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "Lynette is seen spoon-feeding her youngest child, Penny.",
+          "claim": "Penny is Lynette's youngest child, a baby in season 1."
+        },
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Lynette is seen walking in the street, strolling her baby, approximately 1-year-old Penny, and her three older boys, twins Preston and Porter (age +- 6), and youngest son Parker (age +-5), are feuding as they walk ahead of the trolley.",
+          "claim": "Lynette walks to Mary Alice's wake with her baby Penny and her three sons: the twins Preston and Porter and the younger Parker."
+        }
+      ],
+      "note": "The graph places this record only in seasons 5-8; Penny is Lynette's baby from the pilot.",
+      "proposed": {
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "tom-penny-parent",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "wikipedia-article",
+          "section": "Plot",
+          "quote": "Meanwhile, Lynette, a former career woman, is frustrated with raising four young children while her husband, Tom (Doug Savant), is constantly away on business.",
+          "claim": "Lynette and her husband Tom have four young children, of whom baby Penny is the fourth."
+        },
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Lynette jokes that he's gotten her pregnant three times in four years, so she wishes he was having sex with someone else.",
+          "claim": "Lynette jokes that her husband has got her pregnant three times in four years."
+        },
+        {
+          "episode": "S01E02",
+          "source": "fandom",
+          "section": "Bloopers and continuity errors",
+          "quote": "The names noted under the Scavo residence correctly include Tom, Lynette, Porter, Parker, and Preston. However, the baby is listed as Daisy, although her name is Penny.",
+          "claim": "Penny is the baby of the Scavo household, which is Tom, Lynette and their children."
+        }
+      ],
+      "note": "The graph places this record only in seasons 5-8. Evidence is thinner than for lynette-penny-parent: the season 1 files say that Lynette and her husband Tom have four young children (three pregnancies: the twins, Parker and Penny, on my reading), that Penny is the youngest, and that she is the baby of the household headed by Tom and Lynette (S01E02), but no episode file shows Tom and Penny in a scene together (the Penny_Scavo page says she sits on his lap in S01E20, which the episode file does not cover). Confirmed on that basis; the weakest confirmed entry in this file.",
+      "proposed": {
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "betty-matthew-family",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E22",
+          "source": "fandom",
+          "section": "The Applewhites",
+          "quote": "New neighbors Betty Applewhite and her son Matthew quietly move in during the night and unpack.",
+          "claim": "Matthew is Betty's son; they move onto the lane together at the end of S01E22."
+        }
+      ],
+      "note": "The graph places this record only in season 2; mother and son arrive in the last two episodes of season 1.",
+      "proposed": {
+        "kind": "parent"
+      }
+    },
+    {
+      "id": "andrew-justin-romantic",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E15",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Susan discovers Andrew and Justin making out in the pool, forcing Andrew to exclaim that he is not gay.",
+          "claim": "Susan catches Andrew and Justin kissing in the pool."
+        },
+        {
+          "episode": "S01E15",
+          "source": "fandom",
+          "section": "Pool Party",
+          "quote": "She then spots two people making out in the pool who she believes are Julie and Zach. The two duck under the pool however are soon discovered to be Andrew and Justin.",
+          "claim": "The couple Susan finds making out in the pool turn out to be Andrew and Justin."
+        },
+        {
+          "episode": "S01E15",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Gabrielle then asks if he has been acting on his feelings. Justin answers that he has a friend who he \"fools around with\".",
+          "claim": "Earlier in the episode Justin, who thinks he may be gay, says he has a friend he fools around with."
+        }
+      ],
+      "note": "The graph places this record only in season 2. In season 1 it is a secret fling, seen once (S01E15), rather than the 'first serious boyfriend' of the description; 'dating' is the nearest kind.",
+      "proposed": {
+        "kind": "dating"
+      }
+    },
+    {
+      "id": "edie-karl-romantic",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E11",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "At Julies party Susan congratulates Julie on her fantastic singing when to her disgust Edie enters as Karl's date.",
+          "claim": "Edie comes to Julie's party as Karl's date."
+        },
+        {
+          "episode": "S01E11",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "Karl says he deserves credit for the thirteen years of loyalty beforehand. However Edie overhears and corrects him by reminding him of the night they spent together years ago.",
+          "claim": "When Karl claims thirteen faithful years of marriage, Edie reminds him of a night the two of them spent together years ago."
+        }
+      ],
+      "note": "The graph places this record only in season 2 (the engagement). Season 1 shows a single date in S01E11 and reveals a past one-night stand; that is slight, and the orchestrator may prefer to keep the record to season 2 only.",
+      "proposed": {
+        "kind": "dating"
+      }
+    },
+    {
+      "id": "gabrielle-crowley-employment",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E08",
+          "source": "fandom",
+          "section": "Bree & Gabrielle",
+          "quote": "She tells him that she knows that he knows about the affair but she and John are over. He tells her that if she commits a mortal sin and dies without repenting she will go to hell.",
+          "claim": "Father Crowley knows about the affair and warns Gabrielle to repent."
+        },
+        {
+          "episode": "S01E08",
+          "source": "fandom",
+          "section": "Bree & Gabrielle",
+          "quote": "Father Crowley comes to the hospital to visit Juanita and Gabrielle is there with her.",
+          "claim": "He visits Juanita in hospital, where the conversation takes place."
+        },
+        {
+          "episode": "S01E08",
+          "source": "fandom",
+          "section": "Bree & Gabrielle",
+          "quote": "John tells her that that is not what father Crowley thinks.",
+          "claim": "He knows because John went to him for confession."
+        }
+      ],
+      "note": "The graph places this record only in season 2, and its description is about season 2 events (Sister Mary). The tie starts in S01E08: Crowley hears of the affair from John in confession and then presses Gabrielle about it; she tells him that confession is not her thing. A description that fits that is proposed. It leaves out 'Catholic', a word no season 1 episode file uses, and does not call him her confessor.",
+      "proposed": {
+        "kind": "professional",
+        "description": "A priest who knows of Gabrielle's affair and presses her to repent."
+      }
+    },
+    {
+      "id": "bree-sykes-neighbor",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E19",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Bree and Rex bring Andrew home from deprogramming camp and Bree arranges a dinner with their church's pastor, Reverend Sikes.",
+          "claim": "He is the pastor of the Van de Kamps' church; Bree brings him in to deal with Andrew."
+        }
+      ],
+      "note": "The graph places this record from season 3 on; the tie starts in S01E19. Type 'neighbor' is questionable: he is Bree's minister, not a neighbour or friend, which matches the 'professional' kind (and the graph's own gabrielle-crowley-employment for a priest). Type and kind proposed accordingly; the orchestrator should check that the later seasons agree.",
+      "proposed": {
+        "type": "employment",
+        "kind": "professional"
+      }
+    },
+    {
+      "id": "marthahuber-maryalice-enemy",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E08",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "After a confrontation with Edie, Mr. Shaw learns that Martha Huber was Mary Alice's blackmailer.",
+          "claim": "Martha Huber was Mary Alice's blackmailer."
+        },
+        {
+          "episode": "S01E08",
+          "source": "fandom",
+          "section": "Martha, Edie, & Paul",
+          "quote": "Martha tells Paul that her husband died and left her with a worthless pension and she was desperate for money and it was better to take it from a bad person then a good one and she didn't know that she would kill herself.",
+          "claim": "Martha tells Paul she did it for money and did not expect Mary Alice to kill herself."
+        },
+        {
+          "episode": "S01E23",
+          "source": "wikipedia-article",
+          "section": "Plot",
+          "quote": "In previous episodes, Paul (Mark Moses) avenges his wife's suicide by killing their neighbor and her blackmailer, Martha Huber (Christine Estabrook).",
+          "claim": "The finale's recap calls Martha Mary Alice's neighbour and blackmailer and ties the blackmail to the suicide."
+        }
+      ],
+      "note": "New record. The blackmail is the trigger of the season's mystery and the motive for Martha's murder, but the graph has no edge between the two women. They were also next-door neighbours (pilot: 'my neighbor, Mrs. Martha Huber').",
+      "proposed": {
+        "source": "marthahuber",
+        "target": "maryalice",
+        "type": "antagonistic",
+        "kind": "enemy",
+        "description": "Martha blackmailed Mary Alice over her secret, driving her to suicide."
+      }
+    },
+    {
+      "id": "mike-paul-enemy",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E11",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Paul plants Martha's stolen jewelry in Mike's garage, fearing that the police may discover his secret.",
+          "claim": "Paul plants the murdered Martha Huber's jewelry in Mike's garage to turn suspicion on him."
+        },
+        {
+          "episode": "S01E22",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "When Mike comes to visit Felicia she tells him that Paul Young will be at the park on Thursday evening if he wants to make a move. Mike does so and manages to capture Paul and drag him into his car.",
+          "claim": "Mike abducts Paul in S01E22."
+        },
+        {
+          "episode": "S01E23",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "In the present, Mike brings Paul to a desert quarry and interrogates him about killing Deirdre.",
+          "claim": "In the finale Mike takes Paul to the desert at gunpoint over Deirdre's death, then lets him live."
+        }
+      ],
+      "note": "New record. The two are on opposite sides of the season's mystery, from Paul framing Mike (S01E11) to Mike abducting Paul (S01E22-E23).",
+      "proposed": {
+        "source": "mike",
+        "target": "paul",
+        "type": "antagonistic",
+        "kind": "enemy",
+        "description": "Mike hunts Paul over Deirdre's death, and Paul tries to pin Martha Huber's murder on Mike."
+      }
+    },
+    {
+      "id": "felicia-zach-neighbor",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E18",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Felicia tells Zach more sinister details about his family's past, and he discovers that \"Dana\" was his birth name.",
+          "claim": "Felicia tells Zach about his family's past, and he learns that Dana was his own birth name."
+        },
+        {
+          "episode": "S01E22",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Felicia takes Zach into her home, while Martha Huber's journal lands in the hands of Susan and Julie.",
+          "claim": "She takes him in once she has driven Paul away."
+        },
+        {
+          "episode": "S01E23",
+          "source": "fandom",
+          "section": "Mary Alice, Paul, Mike & Susan",
+          "quote": "Felicia convinces Zach his father is not coming back, and in a fit of rage, he attacks her with a hockey stick, demanding to know where his father is.",
+          "claim": "In the finale Zach beats her with a hockey stick to make her say where Paul is."
+        }
+      ],
+      "note": "New record. A storyline of the last six episodes (S01E18-E23): Felicia cultivates Zach, separates him from Paul and is attacked by him.",
+      "proposed": {
+        "source": "felicia",
+        "target": "zach",
+        "type": "neighbor",
+        "kind": "neighbor",
+        "description": "Felicia draws Zach in with the truth about his family and takes him into her home once Paul is gone."
+      }
+    },
+    {
+      "id": "carlos-johnrowland-employer",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Carlos leaves the house, and his young gardener, 17-year-old John Rowland, is tending to some rose bushes.",
+          "claim": "John works as Carlos's gardener."
+        },
+        {
+          "episode": "S01E21",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Carlos, oblivious to their encounter, invites John back to be their gardener.",
+          "claim": "Unaware of the affair, Carlos rehires John in S01E21."
+        }
+      ],
+      "note": "New record. John is the Solises' gardener for most of the season, which is how the affair is possible; the graph only has the later conflict between the two men.",
+      "proposed": {
+        "source": "carlos",
+        "target": "johnrowland",
+        "type": "employment",
+        "kind": "employer",
+        "description": "John is the Solises' teenage gardener."
+      }
+    },
+    {
+      "id": "gabrielle-yaolin-employer",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E03",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Gabrielle is seen reading the fashion section, while Yao Lin, her maid, pours her some coffee.",
+          "claim": "Yao Lin is Gabrielle's maid."
+        },
+        {
+          "episode": "S01E14",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Gabrielle fires Yao-Lin and gets a job as a model at a mattress depot.",
+          "claim": "Gabrielle fires her in S01E14."
+        }
+      ],
+      "note": "New record, for the new character yaolin.",
+      "proposed": {
+        "source": "gabrielle",
+        "target": "yaolin",
+        "type": "employment",
+        "kind": "employer",
+        "description": "Yao Lin is the Solises' maid until Gabrielle has to let her go."
+      }
+    },
+    {
+      "id": "lynette-claire-employer",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E10",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "A jealous Lynette videotapes her new nanny Claire, fearing that she is getting along too well with her kids.",
+          "claim": "Claire is the nanny Lynette has hired; Lynette spies on her with a hidden camera."
+        },
+        {
+          "episode": "S01E11",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "When Lynette finds out about the incident, she fires Claire.",
+          "claim": "Lynette fires her after Tom sees her naked."
+        }
+      ],
+      "note": "New record, for the new character claire (S01E09-E11).",
+      "proposed": {
+        "source": "lynette",
+        "target": "claire",
+        "type": "employment",
+        "kind": "employer",
+        "description": "Claire is the nanny Lynette hires for her children and soon lets go."
+      }
+    },
+    {
+      "id": "tom-annabelfoster-coworker",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E20",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Tom's ex-girlfriend, Annabel Foster, resurfaces at the firm which causes Lynette to become jealous when she fears her marriage is in jeopardy.",
+          "claim": "Annabel, Tom's ex-girlfriend, now works at his firm."
+        },
+        {
+          "episode": "S01E20",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Lynette is jealous when an ex-girlfriend of Tom's is now working in his company and asks Edie for advice.",
+          "claim": "The Wikipedia summary says the same: Tom's ex-girlfriend is now working in his company."
+        }
+      ],
+      "note": "New record, for the new character annabelfoster. The romance is in the past; what season 1 shows is the two as colleagues.",
+      "proposed": {
+        "source": "tom",
+        "target": "annabelfoster",
+        "type": "employment",
+        "kind": "coworker",
+        "description": "Annabel, Tom's ex-girlfriend, works alongside him at his firm."
+      }
+    },
+    {
+      "id": "lynette-annabelfoster-rival",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E22",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Lynette tries to keep Tom's ex-girlfriend Annabel from coming between them, and her actions result in him losing his job.",
+          "claim": "Lynette treats Annabel as a threat to her marriage, and her interference costs Tom his job."
+        },
+        {
+          "episode": "S01E20",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Tom's ex-girlfriend, Annabel Foster, resurfaces at the firm which causes Lynette to become jealous when she fears her marriage is in jeopardy.",
+          "claim": "Lynette is jealous of Annabel from the moment she reappears."
+        }
+      ],
+      "note": "New record, for the new character annabelfoster (S01E20-E22).",
+      "proposed": {
+        "source": "lynette",
+        "target": "annabelfoster",
+        "type": "antagonistic",
+        "kind": "rival",
+        "description": "Lynette sees Tom's ex-girlfriend Annabel as a threat to her marriage."
+      }
+    },
+    {
+      "id": "noah-kendrataylor-parent",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E07",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Mike has an unexpected house guest named Kendra, causing him to cancel his date with Susan. Unknown to her, Kendra was sent by her father, who has hired Mike to find her missing sister.",
+          "claim": "Kendra stays with Mike; her father is the man who hired Mike, and the person Mike is looking for is her missing sister."
+        },
+        {
+          "episode": "S01E12",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Mike's reason for moving to Wisteria Lane is revealed when he meets with Noah Taylor, his employer, who wants him to find \"Deirdre\", who has been missing for more than 10 years.",
+          "claim": "Noah Taylor is Mike's employer: he has Mike on Wisteria Lane to find Deirdre, missing for over ten years."
+        }
+      ],
+      "note": "New record, for the new character kendrataylor. As with noah-deirdre-family, the parentage follows from the two quotes together: Kendra's father is the man who hired Mike, and that man is Noah Taylor. S01E21 shows father and daughter together ('She then visits Kendra and Noah').",
+      "proposed": {
+        "source": "noah",
+        "target": "kendrataylor",
+        "type": "family",
+        "kind": "parent",
+        "description": "Father and daughter."
+      }
+    },
+    {
+      "id": "susan-shaw-employer",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E21",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Susan hires Mr. Shaw to investigate the Young family, unaware that he is already working for Paul.",
+          "claim": "Susan hires Mr. Shaw to look into the Youngs, not knowing he works for Paul."
+        },
+        {
+          "episode": "S01E21",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Susan then asks Shaw to look into Mike's background to see if he is really as the police portrayed him.",
+          "claim": "She also asks him to look into Mike's background."
+        }
+      ],
+      "note": "New record. Susan goes to Shaw after the kitchen fire (S01E20) and in S01E21 he reports back with a version that backs up Paul's story.",
+      "proposed": {
+        "source": "susan",
+        "target": "shaw",
+        "type": "employment",
+        "kind": "employer",
+        "description": "Susan hires Mr. Shaw to investigate the Youngs, unaware he is already working for Paul."
+      }
+    },
+    {
+      "id": "rex-maisy-affair",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E10",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Maisy Gibbons returns, and her secret life of being the neighborhood prostitute intersects with Bree's, when she finds out Rex has been seeing her after he has a heart attack.",
+          "claim": "Rex has been seeing Maisy, who works as a prostitute; Bree finds out after he has a heart attack."
+        },
+        {
+          "episode": "S01E10",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Having felt snubbed by Bree a few years earlier when her husband had lost his job and they could no longer afford the country club, she gloats that one of her customers is Bree's husband Rex.",
+          "claim": "Maisy, who sells sex, has Rex as a customer and relishes it because of an old snub from Bree."
+        }
+      ],
+      "note": "New record. Rex's adultery is with Maisy as a paying client (S01E10; her client book threatens to expose him in S01E16). 'affair' is the closest kind; the sources themselves call it Rex's affair (S01E11).",
+      "proposed": {
+        "source": "rex",
+        "target": "maisy",
+        "type": "romantic",
+        "kind": "affair",
+        "description": "Rex is a paying client of Maisy, who secretly works as a prostitute."
+      }
+    },
+    {
+      "id": "bree-maisy-rival",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E10",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Having felt snubbed by Bree a few years earlier when her husband had lost his job and they could no longer afford the country club, she gloats that one of her customers is Bree's husband Rex.",
+          "claim": "Maisy, who sells sex, has Rex as a customer and relishes it because of an old snub from Bree."
+        },
+        {
+          "episode": "S01E16",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "When Maisy Gibbons is arrested for solicitation, Bree attempts to bribe her to remove Rex's name from her book of clients before it goes public.",
+          "claim": "After Maisy's arrest Bree tries to buy Rex's name out of her client book."
+        }
+      ],
+      "note": "New record. Bree and Maisy face off twice (S01E10, S01E16) over Rex and over Bree's old snub.",
+      "proposed": {
+        "source": "bree",
+        "target": "maisy",
+        "type": "antagonistic",
+        "kind": "rival",
+        "description": "Maisy resents an old snub from Bree and holds Rex's visits over her; Bree confronts her."
+      }
+    },
+    {
+      "id": "juanita-gabrielle-in-law",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E05",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Gabrielle's mother-in-law, Juanita, arrives after being called by Carlos, who wanted her to help him find out if Gabrielle is cheating on him.",
+          "claim": "Juanita is Gabrielle's mother-in-law."
+        }
+      ],
+      "note": "New record. The graph has only the antagonism between the two; the family tie is a separate relationship under the README's rule (compare lynette-rodney-family).",
+      "proposed": {
+        "source": "juanita",
+        "target": "gabrielle",
+        "type": "family",
+        "kind": "in-law",
+        "description": "Mother-in-law and daughter-in-law."
+      }
+    },
+    {
+      "id": "johnrowland-danielle-dating",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E06",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Gabrielle worries that John may be losing interest in her when she sees him with Bree's daughter, Danielle.",
+          "claim": "John takes up with Danielle in S01E06."
+        },
+        {
+          "episode": "S01E08",
+          "source": "fandom",
+          "section": "Bree & Gabrielle",
+          "quote": "He tells her that they are finished and he is sticking up with Danielle.",
+          "claim": "After Juanita's accident John tells Gabrielle he is staying with Danielle."
+        },
+        {
+          "episode": "S01E15",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "After finding a condom in the laundry, Bree discovers that Danielle is planning to lose her virginity to John, and persuades him to break up with her.",
+          "claim": "Bree gets John to break up with Danielle in S01E15."
+        }
+      ],
+      "note": "New record. A teenage romance running from S01E06 to S01E15 that feeds both the Solis and the Van de Kamp storylines. It overlaps with the affair rather than replacing it: Gabrielle and John are still sleeping together in S01E07, and John ends the affair in S01E08.",
+      "proposed": {
+        "source": "johnrowland",
+        "target": "danielle",
+        "type": "romantic",
+        "kind": "dating",
+        "description": "Teenage couple; John dates Danielle, Bree's daughter, for a time."
+      }
+    },
+    {
+      "id": "carlos-justin-enemy",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E22",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Carlos' prison sentence is increased to eight years after he beats up Justin, thinking that he is the one having an affair with his wife",
+          "claim": "Carlos beats up Justin, wrongly taking him for Gabrielle's lover, and faces eight years in prison for it."
+        },
+        {
+          "episode": "S01E22",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "When Gabrielle leaves and hugs Justin, Carlos runs to the apartment and proceeds to beat Justin badly.",
+          "claim": "Carlos attacks him after seeing Gabrielle hug him."
+        },
+        {
+          "episode": "S01E23",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "When Carlos is being tried in court for assaulting Justin, John finally tells him that he was the one having an affair with Gabrielle.",
+          "claim": "He is tried for the assault in the finale."
+        }
+      ],
+      "note": "New record. A one-sided assault rather than a feud, but it drives Carlos's storyline over the last two episodes; 'enemy' is the nearest kind.",
+      "proposed": {
+        "source": "carlos",
+        "target": "justin",
+        "type": "antagonistic",
+        "kind": "enemy",
+        "description": "Carlos beats Justin, wrongly believing he is Gabrielle's lover."
+      }
+    },
+    {
+      "id": "rex-leecraig-professional",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E23",
+          "source": "fandom",
+          "section": "Bree & Rex",
+          "quote": "Rex learns from Dr. Craig that someone must have been poisoning him, and he suspects his wife did it.",
+          "claim": "Dr. Craig tells Rex he has been poisoned."
+        },
+        {
+          "episode": "S01E23",
+          "source": "wikipedia-article",
+          "section": "Plot",
+          "quote": "Before the operation, Rex's doctor suggests that Bree may have been poisoning him, citing their marital issues as a possible motive.",
+          "claim": "As Rex's doctor he points to Bree as the likely poisoner."
+        }
+      ],
+      "note": "New record, for the new character leecraig.",
+      "proposed": {
+        "source": "rex",
+        "target": "leecraig",
+        "type": "employment",
+        "kind": "professional",
+        "description": "Dr. Craig is Rex's doctor."
+      }
+    },
+    {
+      "id": "kendrataylor-deirdre-sibling",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E07",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Mike has an unexpected house guest named Kendra, causing him to cancel his date with Susan. Unknown to her, Kendra was sent by her father, who has hired Mike to find her missing sister.",
+          "claim": "Kendra stays with Mike; her father is the man who hired Mike, and the person Mike is looking for is her missing sister."
+        },
+        {
+          "episode": "S01E12",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Mike's reason for moving to Wisteria Lane is revealed when he meets with Noah Taylor, his employer, who wants him to find \"Deirdre\", who has been missing for more than 10 years.",
+          "claim": "Noah Taylor is Mike's employer: he has Mike on Wisteria Lane to find Deirdre, missing for over ten years."
+        }
+      ],
+      "note": "New record, for the new character kendrataylor. The S01E07 quote says the person Mike was hired to find is Kendra's missing sister; the S01E12 quote names the missing woman as Deirdre. No single season 1 sentence names both. Deirdre is long dead, but Kendra's whole part in season 1 turns on the search for her sister.",
+      "proposed": {
+        "source": "kendrataylor",
+        "target": "deirdre",
+        "type": "family",
+        "kind": "sibling",
+        "description": "Sisters; Kendra follows Mike's search for the missing Deirdre."
+      }
+    },
+    {
+      "id": "andrew-danielle-sibling",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Danielle begs her brother to apologize to their mom right then to avoid any further discussions",
+          "claim": "Andrew is Danielle's brother; at the family dinner she begs him to apologize to their mother."
+        },
+        {
+          "episode": "S01E15",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Andrew denies that the condom is his and points the finger at his younger sister, Danielle.",
+          "claim": "Danielle is Andrew's younger sister; he gives her away to their parents over the condom Bree found."
+        }
+      ],
+      "note": "New record, added in the audit. The graph links each of the two to both parents but not to each other, although it does record siblings elsewhere (matthew-caleb-family). They act as brother and sister throughout the Van de Kamp storyline.",
+      "proposed": {
+        "source": "andrew",
+        "target": "danielle",
+        "type": "family",
+        "kind": "sibling",
+        "description": "Brother and sister."
+      }
+    },
+    {
+      "id": "preston-porter-sibling",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "her three older boys, twins Preston and Porter (age +- 6), and youngest son Parker (age +-5), are feuding as they walk ahead of the trolley",
+          "claim": "Preston and Porter are twins, the eldest of Lynette's children."
+        },
+        {
+          "episode": "S01E04",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "Lynette is called to school once more, as her twins refuse to be separated. She struggles to separate them, as their teacher watches.",
+          "claim": "When the school puts the twins in separate classes they refuse to be parted."
+        }
+      ],
+      "note": "New record, added in the audit. The twins act as a pair in most of Lynette's season 1 storylines (school, the ADD medication, Barcliff Academy), and S01E04 turns on separating them. The other sibling pairs among the Scavo children (with Parker and Penny) follow from the parent records and have no storyline of their own this season, so they are not added.",
+      "proposed": {
+        "source": "preston",
+        "target": "porter",
+        "type": "family",
+        "kind": "sibling",
+        "description": "Twin brothers."
+      }
+    },
+    {
+      "id": "susan-copeland-professional",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E15",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Later, Susan is asked to be interrogated at the police station by Detective Copeland who asks her if she knows about Mike's past.",
+          "claim": "Detective Copeland interrogates Susan, who has given Mike an alibi, and asks what she knows of Mike's past."
+        }
+      ],
+      "note": "New record, added in the audit, for the new character copeland. It rests on one interrogation (S01E15), in which Susan learns of Mike's conviction and which leads to their break-up; the orchestrator may prefer to keep the character without this edge. Copeland's dealings with Mike, his suspect, would be the stronger tie, but no episode file names him in them.",
+      "proposed": {
+        "source": "susan",
+        "target": "copeland",
+        "type": "employment",
+        "kind": "professional",
+        "description": "Detective Copeland questions Susan about Mike while investigating Martha Huber's murder."
+      }
+    },
+    {
+      "id": "carlos-hartley-professional",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E11",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Gabrielle tells Mr. Hartley, Carlos's lawyer, that she is running out of money",
+          "claim": "Mr. Hartley is Carlos's lawyer."
+        },
+        {
+          "episode": "S01E11",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "she phones the lawyer and tells him to start working on Carlos's bail since she has just remember where his passport is",
+          "claim": "He is the one who works on getting Carlos out on bail."
+        }
+      ],
+      "note": "New record, added in the audit, for the new character hartley (S01E10-E11).",
+      "proposed": {
+        "source": "carlos",
+        "target": "hartley",
+        "type": "employment",
+        "kind": "professional",
+        "description": "Mr. Hartley is Carlos's lawyer after his arrest."
+      }
+    }
+  ]
+}
