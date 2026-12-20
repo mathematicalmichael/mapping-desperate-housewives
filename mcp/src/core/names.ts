@@ -32,7 +32,12 @@ export function norm(s: string): string {
     .trim();
 }
 
-const untitled = (tokens: string[]) => tokens.filter((t) => !TITLES.has(t));
+/** Drop leading titles only: in "andrew father" the second word is not a title. */
+const untitled = (tokens: string[]) => {
+  let i = 0;
+  while (i < tokens.length && TITLES.has(tokens[i]!)) i++;
+  return tokens.slice(i);
+};
 
 interface Entry {
   character: Character;
@@ -200,6 +205,8 @@ export function findMentions(kg: KnowledgeGraph, text: string): Mention[] {
       const bare = untitled(key.split(" ")).join(" ");
       if (!bare) continue;
       let entries = idx.keys.get(key) ?? (bare !== key ? idx.keys.get(bare) : undefined);
+      // "gabys husband", "andrews dad": a possessive typed without its apostrophe.
+      if (!entries && key.length > 3 && key.endsWith("s")) entries = idx.keys.get(key.slice(0, -1));
       if (len === 1) {
         entries = entries?.filter((e) => e.weight >= 0.75);
         const capitalised = /^[A-Z]/.test(raw[i]!) && i > 0;

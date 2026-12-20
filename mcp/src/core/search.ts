@@ -2,7 +2,7 @@
 // Small enough to rebuild on load: one document per relationship.
 
 import type { KnowledgeGraph, Relationship } from "./types.ts";
-import { isStopword, stem, words } from "./vocab.ts";
+import { isStopword, stem, toKind, words, type KindFilter } from "./vocab.ts";
 
 interface Doc {
   rel: Relationship;
@@ -71,6 +71,17 @@ export function searchRelationships(kg: KnowledgeGraph, query: string, opts: { s
   if (!base.length) return [];
   // Each query word scores as its best-matching variant, synonyms at a discount.
   const groups = base.map((t) => [{ t, w: 1 }, ...(SYNONYMS.get(t) ?? []).map((s) => ({ t: s, w: 0.6 }))]);
+  // A word that names a kind of relationship ("murdered", "affair") favours relationships
+  // recorded as that kind over ones that merely use a similar word.
+  const kinds = base.map((t) => toKind(t)).filter((k): k is KindFilter => !!k);
+  const kindBoost = (rel: Relationship) => {
+    let boost = 1;
+    for (const k of kinds) {
+      if (rel.kind && k.kinds?.includes(rel.kind)) boost = Math.max(boost, 1.6);
+      else if (rel.type === k.type) boost = Math.max(boost, 1.15);
+    }
+    return boost;
+  };
   const N = idx.docs.length;
   const k1 = 1.2;
   const b = 0.6;
@@ -91,8 +102,10 @@ export function searchRelationships(kg: KnowledgeGraph, query: string, opts: { s
       if (best) matched++;
       score += best;
     }
-    // Reward covering more of the question's words over repeating one of them.
-    if (matched) hits.push({ rel: d.rel, score: score * (matched / groups.length) });
+    // Reward covering more of the question's words over repeating one of them, and drop
+    // documents that share only a minority of them ("weather like today" is not a hit
+    // because some description says "like").
+    if (matched * 2 >= groups.length) hits.push({ rel: d.rel, score: score * (matched / groups.length) * kindBoost(d.rel) });
   }
   hits.sort((x, y) => y.score - x.score);
   const top = hits[0]?.score ?? 0;

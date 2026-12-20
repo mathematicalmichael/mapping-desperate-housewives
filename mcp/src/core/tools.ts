@@ -25,16 +25,19 @@ export const TOOLS: ToolDef[] = [
   {
     name: "relationships_of",
     description:
-      "Look up one character: who they are and who they are connected to. Covers their family, marriages, romances and affairs, friends, enemies and work ties.",
+      "Look up one named character: who they are and who they are connected to. Covers their family, marriages, romances and affairs, friends, enemies and work ties.",
     parameters: {
       type: "object",
       properties: {
         character: { type: "string", description: "the character's name as written in the request, e.g. Gaby, Mrs. McCluskey" },
-        kind: { type: "string", description: "the kind of relationship asked about, as worded in the request, e.g. affair, married, family, enemies, friends, boss" },
+        kind: { type: "string", description: "the kind of relationship asked about, as worded in the request, e.g. affair, married, family, enemies, friends, worked for, killed" },
         season,
       },
       required: ["character"],
     },
+    // "who is Orson?", "tell me about Edie Britt": but not "who is in season 4?" and not
+    // a question about two people, which the next tool owns.
+    triggers: ["^\\s*(who\\s+(is|was)|who's|tell me about|what about|describe)\\s+(?!in\\b|the\\b|a\\b)(?![\\s\\S]*\\b(and|between)\\b)"],
     run: (kg, a) => relationshipsOf(kg, a),
   },
   {
@@ -48,16 +51,17 @@ export const TOOLS: ToolDef[] = [
       },
       required: ["first", "second"],
     },
+    triggers: ["\\bbetween\\b[\\s\\S]*\\band\\b", "\\band\\b[\\s\\S]*\\b(related|connected|linked|know each other)\\b"],
     run: (kg, a) => connectionBetween(kg, a),
   },
   {
     name: "list_characters",
-    description: "List the characters of the show, optionally only those appearing in one season or belonging to one group.",
+    description: "List a whole group of characters when the request names no character: the kids, the villains, the husbands, the housewives, the neighbors, or everyone in one season.",
     parameters: {
       type: "object",
       properties: {
         season,
-        group: { type: "string", description: "the group asked about, as worded in the request, e.g. kids, villains, husbands, housewives, neighbors" },
+        group: { type: "string", description: "one of these words, as written in the request: kids, villains, husbands, housewives, neighbors, lovers, family, bosses" },
       },
     },
     run: (kg, a) => listCharacters(kg, a),
@@ -85,12 +89,16 @@ export function callTool(kg: KnowledgeGraph, call: ToolCall): Result {
   if (!tool) {
     return {
       tool: call.name, ok: false, summary: `There is no tool called "${call.name}".`, understood: {}, characters: [], relationships: [],
-      notes: [`Available tools: ${TOOLS.map((t) => t.name).join(", ")}.`], highlight: { nodes: [], edges: [] },
+      notes: [`Available tools: ${TOOLS.map((t) => t.name).join(", ")}.`], misread: [], highlight: { nodes: [], edges: [] },
     };
   }
   const args = call.arguments && typeof call.arguments === "object" ? call.arguments : {};
   return tool.run(kg, args);
 }
+
+/** Should a caller that guessed this call trust it? No, if a name matched nothing or an
+ *  argument was not understood: better to route the question another way. */
+export const trustworthy = (r: Result) => r.ok && r.misread.length === 0;
 
 /** The shape Needle's engine takes (also the OpenAI "function" shape, unwrapped). */
 export const needleTools = () => TOOLS.map(({ name, description, parameters, triggers }) => ({ name, description, parameters, ...(triggers ? { triggers } : {}) }));

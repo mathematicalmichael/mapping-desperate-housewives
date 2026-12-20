@@ -1,0 +1,218 @@
+import { describe, expect, test } from "bun:test";
+import { callTool, connectionBetween, listCharacters, relationshipsOf, renderResult, searchStory, seasonRange, toKind, toSeason } from "../src/core/index.ts";
+import { loadFromDisk } from "../src/node/disk.ts";
+import { fixture } from "./fixture.ts";
+
+const kg = fixture();
+const ids = (r: { relationships: { id: string }[] }) => r.relationships.map((x) => x.id);
+
+describe("relationships_of", () => {
+  test("all relationships, family first", () => {
+    const r = relationshipsOf(kg, { character: "Addie" });
+    expect(r.ok).toBe(true);
+    expect(r.understood).toEqual({ character: "Ada Vale" });
+    expect(ids(r)).toEqual(["ada-ben-spouse", "ada-cal-parent", "ada-ben2-affair", "ada-dee-friend"]);
+    expect(r.highlight.nodes.sort()).toEqual(["ada", "ben", "ben2", "cal", "dee"]);
+    expect(r.highlight.edges).toEqual(ids(r));
+  });
+
+  test.each([
+    ["married", ["ada-ben-spouse"]],
+    ["husband", ["ada-ben-spouse"]],
+    ["kids", ["ada-cal-parent"]],
+    ["family", ["ada-ben-spouse", "ada-cal-parent"]],
+    ["affair", ["ada-ben2-affair"]],
+    ["romantic (affair)", ["ada-ben2-affair"]], // the label the UI shows round-trips
+    ["friends", ["ada-dee-friend"]],
+    ["enemies", []],
+  ])("kind %s", (kind, expected) => {
+    expect(ids(relationshipsOf(kg, { character: "Ada", kind }))).toEqual(expected);
+  });
+
+  test("season filter, as a number or as words", () => {
+    expect(ids(relationshipsOf(kg, { character: "Ada", season: 3 }))).toEqual(["ada-cal-parent", "ada-ben2-affair", "ada-dee-friend"]);
+    expect(ids(relationshipsOf(kg, { character: "Ada", season: "season three" }))).toEqual(["ada-cal-parent", "ada-ben2-affair", "ada-dee-friend"]);
+    expect(ids(relationshipsOf(kg, { character: "Ada", kind: "married", season: 3 }))).toEqual([]);
+  });
+
+  test("an unrecognised kind is ignored with a note, not an empty answer", () => {
+    const r = relationshipsOf(kg, { character: "Ada", kind: "zorblax" });
+    expect(r.relationships.length).toBe(4);
+    expect(r.notes.join(" ")).toContain("zorblax");
+  });
+
+  test("an out-of-range season is ignored with a note", () => {
+    const r = relationshipsOf(kg, { character: "Ada", season: 12 });
+    expect(r.relationships.length).toBe(4);
+    expect(r.notes.join(" ")).toContain("12");
+  });
+
+  test("an unknown name fails with suggestions", () => {
+    const r = relationshipsOf(kg, { character: "Zebediah" });
+    expect(r.ok).toBe(false);
+    expect(r.summary).toContain("Zebediah");
+    expect(r.relationships).toEqual([]);
+    expect(relationshipsOf(kg, {}).ok).toBe(false);
+  });
+
+  test("ambiguous names are flagged", () => {
+    const r = relationshipsOf(kg, { character: "Ben" });
+    expect(r.understood.character).toBe("Ben Vale");
+    expect(r.notes.join(" ")).toContain("Ben Moreno");
+  });
+
+  test("a directed kind is found from the target's side too", () => {
+    expect(ids(relationshipsOf(kg, { character: "Ben Vale", kind: "killed" }))).toEqual(["fay-ben-killer"]);
+    expect(ids(relationshipsOf(kg, { character: "Gus", kind: "boss" }))).toEqual(["fay-gus-employer"]);
+  });
+
+  test("role words pick a side of a directed kind", () => {
+    // Ada is Cal's parent: Cal has a mother and no children; Ada has a son and no parents.
+    expect(ids(relationshipsOf(kg, { character: "Cal", kind: "mom" }))).toEqual(["ada-cal-parent"]);
+    expect(ids(relationshipsOf(kg, { character: "Cal", kind: "parents" }))).toEqual(["ada-cal-parent"]);
+    expect(ids(relationshipsOf(kg, { character: "Cal", kind: "kids" }))).toEqual([]);
+    expect(ids(relationshipsOf(kg, { character: "Ada", kind: "son" }))).toEqual(["ada-cal-parent"]);
+    expect(ids(relationshipsOf(kg, { character: "Ada", kind: "mother" }))).toEqual([]);
+    // Fay employs Gus.
+    expect(ids(relationshipsOf(kg, { character: "Fay", kind: "employees" }))).toEqual(["fay-gus-employer"]);
+    expect(ids(relationshipsOf(kg, { character: "Fay", kind: "boss" }))).toEqual([]);
+    expect(ids(relationshipsOf(kg, { character: "Fay", kind: "victims" }))).toEqual(["fay-ben-killer"]);
+    expect(ids(relationshipsOf(kg, { character: "Ben Vale", kind: "victims" }))).toEqual([]);
+  });
+
+  test("a role the descriptions cannot settle keeps the candidates and says so", () => {
+    const r = relationshipsOf(kg, { character: "Cal", kind: "dad" });
+    expect(ids(r)).toEqual(["ada-cal-parent"]); // described as "Mother and son."
+    expect(r.understood.kind).toBe("family (father)");
+    expect(r.notes.join(" ")).toContain("do not say which of these is the father");
+  });
+
+  test("the label shown for a role reads back as the same filter", () => {
+    for (const word of ["dad", "mom", "parents", "son", "kids", "husband", "boss", "employees", "victims"]) {
+      const first = toKind(word)!;
+      const again = toKind(first.label)!;
+      expect([again.label, again.side, again.role?.label]).toEqual([first.label, first.side, first.role?.label]);
+    }
+  });
+});
+
+describe("connection_between", () => {
+  test("direct relationships", () => {
+    const r = connectionBetween(kg, { first: "Ada", second: "Ben Vale" });
+    expect(ids(r)).toEqual(["ada-ben-spouse"]);
+    expect(r.paths).toBeUndefined();
+  });
+
+  test("no direct tie: the shortest chain", () => {
+    const r = connectionBetween(kg, { first: "Cal", second: "Gus" });
+    expect(r.paths).toEqual([["ada-cal-parent", "ada-ben-spouse", "fay-ben-killer", "fay-gus-employer"]]);
+    expect(r.notes[0]).toBe("Path: Cal Vale – Ada Vale – Ben Vale – Fay Brook – Gus");
+    expect(r.highlight.nodes.sort()).toEqual(["ada", "ben", "cal", "fay", "gus"]);
+  });
+
+  test("unconnected characters", () => {
+    const r = connectionBetween(kg, { first: "Ada", second: "Hal" });
+    expect(r.ok).toBe(true);
+    expect(r.relationships).toEqual([]);
+    expect(r.summary).toContain("not connected");
+  });
+
+  test("an unknown name fails and names it", () => {
+    const r = connectionBetween(kg, { first: "Ada", second: "Zebediah" });
+    expect(r.ok).toBe(false);
+    expect(r.summary).toContain("Zebediah");
+  });
+});
+
+describe("list_characters", () => {
+  test("by season and by a worded group", () => {
+    expect(listCharacters(kg, { season: 3 }).characters.map((c) => c.id).sort()).toEqual(["ada", "ben2", "cal", "dee", "fay", "gus"]);
+    expect(listCharacters(kg, { group: "kids" }).characters.map((c) => c.id)).toEqual(["cal"]);
+    expect(listCharacters(kg, { group: "villains", season: 3 }).characters.map((c) => c.id)).toEqual(["fay"]);
+    expect(listCharacters(kg, { group: "villains", season: 1 }).characters).toEqual([]);
+  });
+
+  test("everyone, best connected first", () => {
+    const r = listCharacters(kg, {});
+    expect(r.characters.length).toBe(9);
+    expect(r.characters[0]!.id).toBe("ada");
+  });
+});
+
+describe("search_story", () => {
+  test("matches descriptions and evidence quotes, with stemming", () => {
+    expect(ids(searchStory(kg, { text: "poisoning" }))).toEqual(["fay-ben-killer"]);
+    expect(ids(searchStory(kg, { text: "block party" }))).toEqual(["ada-ben-spouse"]);
+  });
+
+  test("synonyms: murder finds a killing", () => {
+    expect(ids(searchStory(kg, { text: "who murdered Ben" }))[0]).toBe("fay-ben-killer");
+  });
+
+  test("season filter and no hits", () => {
+    expect(ids(searchStory(kg, { text: "poison", season: 1 }))).toEqual([]);
+    expect(searchStory(kg, { text: "zeppelin" }).relationships).toEqual([]);
+    expect(searchStory(kg, {}).ok).toBe(false);
+  });
+});
+
+describe("callTool and rendering", () => {
+  test("unknown tool is a result, not a throw", () => {
+    const r = callTool(kg, { name: "delete_everything", arguments: {} });
+    expect(r.ok).toBe(false);
+    expect(r.notes[0]).toContain("relationships_of");
+  });
+
+  test("text carries the quote, its source and the status", () => {
+    const text = renderResult(relationshipsOf(kg, { character: "Ada" }), kg);
+    expect(text).toContain("Ada Vale has 4 relationships.");
+    expect(text).toContain('evidence: S01E01, fandom, Act I: "Ada and her husband Ben host the block party." (shows: They are married in season 1.)');
+    expect(text).toContain("[family/spouse, S1-2]");
+    expect(text).toContain("status: partial");
+    expect(text).toContain("UNVERIFIED: no evidence on record.");
+  });
+
+  test("legacy cites are labelled unverified and capped", () => {
+    const real = loadFromDisk();
+    const text = renderResult(callTool(real, { name: "connection_between", arguments: { first: "Susan", second: "Lynette" } }), real);
+    expect(text.length).toBeLessThan(1500);
+    if (real.relationships.every((r) => r.evidence.every((e) => e.auto))) expect(text).toContain("UNVERIFIED");
+  });
+});
+
+describe("vocabulary", () => {
+  test("seasons", () => {
+    expect(toSeason(3)).toBe(3);
+    expect(toSeason("season 3")).toBe(3);
+    expect(toSeason("six")).toBe(6);
+    expect(toSeason("the final season")).toBe(8);
+    expect(toSeason("soon")).toBeUndefined();
+    expect(seasonRange([1, 2, 3, 5, 7, 8])).toBe("S1-3, S5, S7-8");
+  });
+
+  test("kinds: null for no particular kind, undefined for unrecognised", () => {
+    expect(toKind("relationships")).toBeNull();
+    expect(toKind(undefined)).toBeNull();
+    expect(toKind("zorblax")).toBeUndefined();
+    expect(toKind("ex-husband")?.kinds).toEqual(["ex-spouse"]);
+    expect(toKind("worked for")?.type).toBe("employment");
+  });
+});
+
+// Facts that will hold whatever the review changes.
+describe("the real graph", () => {
+  const real = loadFromDisk();
+  test("loads without problems", () => {
+    expect(real.problems).toEqual([]);
+    expect(real.characters.length).toBeGreaterThan(100);
+  });
+  test("Gabrielle and Carlos are connected", () => {
+    const r = connectionBetween(real, { first: "Gaby", second: "Carlos" });
+    expect(r.understood).toEqual({ first: "Gabrielle Solis", second: "Carlos Solis" });
+    expect(r.relationships.length).toBeGreaterThan(0);
+  });
+  test("the four housewives are listed", () => {
+    const names = listCharacters(real, { group: "housewives" }).characters.map((c) => c.name);
+    for (const n of ["Susan Mayer", "Lynette Scavo", "Bree Van de Kamp", "Gabrielle Solis"]) expect(names).toContain(n);
+  });
+});

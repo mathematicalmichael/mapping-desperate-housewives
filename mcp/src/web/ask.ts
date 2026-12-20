@@ -5,7 +5,7 @@
 // Built to web/ask.js. Hooks into index.html through window.dhGraph (filter state and a
 // refresh function) and otherwise only reads the DOM that D3 produced.
 
-import { buildGraph, callTool, routeByRules, seasonRange, TOOLS } from "../core/index.ts";
+import { buildGraph, callTool, routeByRules, routeWithModel, seasonRange, TOOLS } from "../core/index.ts";
 import type { Evidence, KnowledgeGraph, RelationshipHit, Result, ToolCall } from "../core/index.ts";
 import type { NeedleResponse } from "../needle/engine.ts";
 import type { FromWorker, ToWorker } from "./worker.ts";
@@ -274,11 +274,11 @@ async function ask(question: string) {
     if (needle === "ready") {
       try {
         const { response, ms } = await askNeedle(q);
-        source = { via: "needle", response, ms };
-        const tried = run(response.function_calls);
-        // Use the model's calls only if every one of them found something to look up.
-        if (tried.length && tried.every((a) => a.result.ok)) calls = response.function_calls;
-        else source.fellBack = tried.length ? "its call matched nothing in the graph" : "it declined to call a tool";
+        // The model's calls are used only if they are grounded in the question and the
+        // graph; otherwise the question is routed by the lookup rules.
+        const routed = routeWithModel(kg, q, response.function_calls, response.suppressed_calls);
+        source = { via: "needle", response, ms, ...(routed.via === "rules" ? { fellBack: routed.doubt ?? "it was unsure" } : {}) };
+        calls = routed.calls;
       } catch (err) {
         source = { via: "rules" };
         console.warn("Needle failed, using lookup rules:", err);
@@ -472,7 +472,7 @@ function sourceLine(): HTMLElement {
   const r = source.response;
   const conf = typeof r.confidence === "number" ? ` · confidence ${r.confidence.toFixed(2)}` : "";
   return h("div", { class: "kg-source" },
-    source.fellBack ? `The model was unsure (${source.fellBack}), so this was matched by name and keyword.` : `Read by Needle 3 in ${(source.ms / 1000).toFixed(1)} s${conf}.`,
+    source.fellBack ? `Needle's reading was set aside (${source.fellBack}), so this was matched by name and keyword.` : `Read by Needle 3 in ${(source.ms / 1000).toFixed(1)} s${conf}.`,
     r.reasoning && !source.fellBack ? h("span", { class: "kg-reasoning", title: "The model's own account of where each argument came from" }, ` ${r.reasoning}`) : null,
   );
 }

@@ -10,6 +10,8 @@ const STOP = new Set(
     "who whom whose what which when where why how me my i you your it its this that these those there here " +
     "show tell give list find get see please can could would should will all any some each every " +
     "happen happened happens between during season seasons episode episodes character characters " +
+    "anything something anyone someone like know known tell told want everything " +
+    "back around ever again still also just really go going went get got " +
     "s").split(" "),
 );
 export const isStopword = (t: string) => STOP.has(t);
@@ -78,12 +80,41 @@ export interface KindFilter {
   kinds?: string[];
   /** Fallback for data without `kind`: match against the description and id. */
   pattern?: RegExp;
+  /** For a directed kind, which end the character asked about is on. "Andrew's dad":
+   *  Andrew is the target of a parent relationship; "Bree's son": Bree is the source. */
+  side?: "source" | "target";
+  /** A narrower word within the kind (father, not mother), matched against descriptions
+   *  because the graph does not record it. */
+  role?: { label: string; pattern: RegExp };
 }
+
+interface Role {
+  kind: string;
+  label: string;
+  side?: "source" | "target";
+  pattern?: RegExp;
+}
+
+const ROLES: [words: string, role: Role][] = [
+  ["father dad daddy stepfather", { kind: "parent", side: "target", label: "father", pattern: /father|\bdad/i }],
+  ["mother mom mum mommy stepmother", { kind: "parent", side: "target", label: "mother", pattern: /mother|\bmom\b|\bmum\b/i }],
+  ["parent parents", { kind: "parent", side: "target", label: "parents" }],
+  ["son sons stepson", { kind: "parent", side: "source", label: "son", pattern: /\bsons?\b/i }],
+  ["daughter daughters stepdaughter", { kind: "parent", side: "source", label: "daughter", pattern: /daughter/i }],
+  ["child children kid kids baby babies", { kind: "parent", side: "source", label: "children" }],
+  ["husband husbands", { kind: "spouse", label: "husband", pattern: /husband/i }],
+  ["wife wives", { kind: "spouse", label: "wife", pattern: /\bwife\b|\bwives\b/i }],
+  ["sister sisters", { kind: "sibling", label: "sister", pattern: /sister/i }],
+  ["brother brothers", { kind: "sibling", label: "brother", pattern: /brother/i }],
+  ["boss bosses employer employers", { kind: "employer", side: "target", label: "boss" }],
+  ["employee employees staff", { kind: "employer", side: "source", label: "employees" }],
+  ["victim victims", { kind: "killer", side: "source", label: "victims" }],
+];
 
 const KINDS: { words: string; filter: Omit<KindFilter, "label">; label: string }[] = [
   { words: "married marry marriage husband wife wives spouse wed wedding", label: "family (spouse)", filter: { type: "family", kinds: ["spouse"], pattern: /marri|husband|wife|spouse|\bwed/i } },
   { words: "ex divorce divorced exhusband exwife former", label: "family (ex-spouse)", filter: { type: "family", kinds: ["ex-spouse"], pattern: /\bex\b|ex-|divorc|former/i } },
-  { words: "parent mother father mom mum dad son daughter child children kid kids baby stepmother stepfather stepson stepdaughter adopted", label: "family (parent and child)", filter: { type: "family", kinds: ["parent"], pattern: /parent|mother|father|\bmom\b|\bdad\b|\bson\b|daughter|child|adopt|step/i } },
+  { words: "parent mother father mom mum mommy dad daddy son daughter child children kid kids baby babies stepmother stepfather stepson stepdaughter adopted", label: "family (parent and child)", filter: { type: "family", kinds: ["parent"], pattern: /parent|mother|father|\bmom\b|\bdad\b|\bson\b|daughter|child|adopt|step/i } },
   { words: "sibling sister brother twin", label: "family (sibling)", filter: { type: "family", kinds: ["sibling"], pattern: /sibling|sister|brother|twin/i } },
   { words: "inlaw inlaws", label: "family (in-law)", filter: { type: "family", kinds: ["in-law"], pattern: /in-law/i } },
   { words: "family families relative relatives related relation relations", label: "family", filter: { type: "family" } },
@@ -102,6 +133,8 @@ const KINDS: { words: string; filter: Omit<KindFilter, "label">; label: string }
 
 const KIND_BY_WORD = new Map<string, KindFilter>();
 for (const k of KINDS) for (const w of k.words.split(" ")) KIND_BY_WORD.set(stem(w), { label: k.label, ...k.filter });
+const ROLE_BY_WORD = new Map<string, Role>();
+for (const [ws, role] of ROLES) for (const w of ws.split(" ")) ROLE_BY_WORD.set(stem(w), role);
 
 /** Words that ask for relationships in general and so filter nothing. */
 const ANY_KIND = new Set(["relationship", "relationships", "connection", "connections", "connected", "tie", "ties", "link", "links", "everyone", "all", "any", "people"].map(stem));
@@ -116,8 +149,18 @@ export function toKind(v: unknown): KindFilter | null | undefined {
   // "romantic affair", "family (spouse)": the more specific word wins.
   const found = content.map((t) => KIND_BY_WORD.get(t)).filter((k): k is KindFilter => !!k);
   const best = found.find((k) => k.kinds) ?? found[0];
-  if (best) return best;
-  return content.every((t) => ANY_KIND.has(t)) ? null : undefined;
+  if (!best) return content.every((t) => ANY_KIND.has(t)) ? null : undefined;
+  // "dad", "sons", "boss": a role within the kind. The labels below read back to the
+  // same filter, so the form in the web app can show and resubmit them.
+  const roles = content.map((t) => ROLE_BY_WORD.get(t)).filter((r): r is Role => !!r && !!best.kinds?.includes(r.kind));
+  const role = roles.find((r) => r.pattern) ?? roles[0];
+  if (!role) return best;
+  return {
+    ...best,
+    label: `${best.label.split(" (")[0]} (${role.label})`,
+    ...(role.side ? { side: role.side } : {}),
+    ...(role.pattern ? { role: { label: role.label, pattern: role.pattern } } : {}),
+  };
 }
 
 // ---- character groups ----

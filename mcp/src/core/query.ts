@@ -59,6 +59,7 @@ function result(tool: string, partial: Partial<Result> & { summary: string }): R
     relationships,
     ...(partial.paths ? { paths: partial.paths } : {}),
     notes: partial.notes ?? [],
+    misread: partial.misread ?? [],
     highlight: { nodes: [...nodes], edges: relationships.map((r) => r.id) },
   };
 }
@@ -73,21 +74,31 @@ function unknownName(kg: KnowledgeGraph, tool: string, asked: unknown): Result {
   });
 }
 
-function seasonArg(v: unknown, notes: string[]): number | undefined {
+function seasonArg(v: unknown, notes: string[], misread: string[]): number | undefined {
   if (v === undefined || v === null || v === "") return undefined;
   const s = toSeason(v);
   if (s === undefined || s < 1 || s > 8) {
+    misread.push("season");
     notes.push(`Season ${JSON.stringify(v)} is not one of 1 to 8, so all seasons are shown.`);
     return undefined;
   }
   return s;
 }
 
-function applyKind(rels: Relationship[], k: KindFilter, notes: string[]): Relationship[] {
+function applyKind(rels: Relationship[], k: KindFilter, self: string, notes: string[]): Relationship[] {
   const ofType = rels.filter((r) => r.type === k.type);
   if (!k.kinds && !k.pattern) return ofType;
-  const fine = ofType.filter((r) => (r.kind ? k.kinds?.includes(r.kind) : k.pattern?.test(`${r.description} ${r.id}`)));
-  if (fine.length || !ofType.length) return fine;
+  let fine = ofType.filter((r) => (r.kind ? k.kinds?.includes(r.kind) : k.pattern?.test(`${r.description} ${r.id}`)));
+  // Direction is only meaningful where the data states the kind (source -> target).
+  if (k.side) fine = fine.filter((r) => !r.kind || (k.side === "source" ? r.source : r.target) === self);
+  if (k.role && fine.length) {
+    const narrowed = fine.filter((r) => k.role!.pattern.test(r.description));
+    if (narrowed.length) fine = narrowed;
+    else notes.push(`The descriptions do not say which of these is the ${k.role.label}.`);
+  }
+  // Where the data states the kind, "none" is the answer. Where it does not, the wording
+  // of a description is a weak signal, so a miss falls back to the whole type and says so.
+  if (fine.length || !ofType.length || ofType.some((r) => r.kind)) return fine;
   notes.push(`Nothing is recorded specifically as ${k.label}; showing every ${k.type} relationship instead.`);
   return ofType;
 }
@@ -103,20 +114,22 @@ export function relationshipsOf(kg: KnowledgeGraph, args: { character?: unknown;
   if (!m) return unknownName(kg, tool, args.character);
   const c = m.character;
   const notes: string[] = [];
+  const misread: string[] = [];
   const understood: Result["understood"] = { character: c.name };
   if (m.alternatives.length) notes.push(also(m.alternatives));
 
   let rels = kg.edgesOf.get(c.id) ?? [];
-  const season = seasonArg(args.season, notes);
+  const season = seasonArg(args.season, notes, misread);
   if (season !== undefined) {
     rels = rels.filter((r) => r.seasons.includes(season));
     understood.season = season;
   }
   const kind = toKind(args.kind);
   if (kind) {
-    rels = applyKind(rels, kind, notes);
+    rels = applyKind(rels, kind, c.id, notes);
     understood.kind = kind.label;
   } else if (kind === undefined) {
+    misread.push("kind");
     notes.push(`"${String(args.kind)}" is not a kind of relationship I recognise, so every kind is shown.`);
   }
 
@@ -129,6 +142,7 @@ export function relationshipsOf(kg: KnowledgeGraph, args: { character?: unknown;
     characters: [charHit(c)],
     relationships: sorted.map((r) => relHit(kg, r, season)),
     notes,
+    misread,
   });
 }
 
@@ -228,9 +242,10 @@ export function connectionBetween(kg: KnowledgeGraph, args: { first?: unknown; s
 export function listCharacters(kg: KnowledgeGraph, args: { season?: unknown; group?: unknown }): Result {
   const tool = "list_characters";
   const notes: string[] = [];
+  const misread: string[] = [];
   const understood: Result["understood"] = {};
   let chars = kg.characters;
-  const season = seasonArg(args.season, notes);
+  const season = seasonArg(args.season, notes, misread);
   if (season !== undefined) {
     chars = chars.filter((c) => c.seasons.includes(season));
     understood.season = season;
@@ -242,6 +257,7 @@ export function listCharacters(kg: KnowledgeGraph, args: { season?: unknown; gro
       chars = chars.filter((c) => c.group === group);
       understood.group = group;
     } else {
+      misread.push("group");
       notes.push(`"${args.group}" is not a character group I recognise, so every group is shown. Groups: ${[...new Set(kg.characters.map((c) => c.group))].join(", ")}.`);
     }
   }
@@ -252,6 +268,7 @@ export function listCharacters(kg: KnowledgeGraph, args: { season?: unknown; gro
     understood,
     characters: sorted.map(charHit),
     notes,
+    misread,
   });
 }
 
@@ -261,10 +278,11 @@ export function searchStory(kg: KnowledgeGraph, args: { text?: unknown; season?:
   const tool = "search_story";
   const text = typeof args.text === "string" ? args.text.trim() : "";
   const notes: string[] = [];
-  const season = seasonArg(args.season, notes);
+  const misread: string[] = [];
+  const season = seasonArg(args.season, notes, misread);
   const understood: Result["understood"] = { text };
   if (season !== undefined) understood.season = season;
-  if (!text) return result(tool, { ok: false, summary: "No search words were given.", understood, notes });
+  if (!text) return result(tool, { ok: false, summary: "No search words were given.", understood, notes, misread });
   const hits = searchRelationships(kg, text, season !== undefined ? { season } : {});
   return result(tool, {
     summary: hits.length
@@ -273,5 +291,6 @@ export function searchStory(kg: KnowledgeGraph, args: { text?: unknown; season?:
     understood,
     relationships: hits.map((h) => ({ ...relHit(kg, h.rel, season), score: Math.round(h.score * 100) / 100 })),
     notes,
+    misread,
   });
 }

@@ -101,6 +101,9 @@ export interface Result {
   /** For connection_between with no direct tie: each path is a chain of relationship ids. */
   paths?: string[][];
   notes: string[];
+  /** Arguments that were given but could not be understood (and were therefore ignored).
+   *  A caller that guessed the arguments, such as a small model, should distrust the call. */
+  misread: string[];
   highlight: { nodes: string[]; edges: string[] };
 }
 
