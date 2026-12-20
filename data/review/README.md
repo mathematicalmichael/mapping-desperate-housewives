@@ -101,10 +101,35 @@ a note explaining why:
 "note": "Current description says they divorce, but S01E23 ends with Rex's death."
 ```
 
-- Characters: `name`, `group`. Relationships: `source`, `target`, `type`, `description`.
+- Characters: `name`, `group`, `aliases`. Relationships: `source`, `target`, `type`,
+  `kind`, `description`.
 - You see one season; other reviewers see the others. Propose a change only where the
   current value is wrong or misleading for what your season shows, and say so in the
   note. Reconciling the seasons is the orchestrator's job.
+- `kind` and `aliases` are new fields the graph does not have yet, so filling them in
+  needs no note.
+
+**`kind` is required for every relationship you confirm.** It says what the tie is,
+more precisely than `type`, and each kind belongs to one type:
+
+| type | kinds |
+| --- | --- |
+| `family` | `spouse`, `ex-spouse`, `parent`, `sibling`, `in-law`, `other-family` |
+| `romantic` | `dating` (includes engaged), `affair` |
+| `neighbor` | `friend`, `neighbor` (neighbours and acquaintances who are not friends) |
+| `antagonistic` | `rival`, `enemy`, `killer` |
+| `employment` | `employer`, `coworker` (includes business partners), `professional` (doctor, therapist, lawyer, teacher, detective and the person they deal with) |
+
+Three kinds have a direction, always source to target: the source is the `parent` of
+the target (biological, adoptive or step), the source is the `employer` of the target,
+the source is the `killer` of the target. If a record has them the other way round,
+propose the swapped `source` and `target` (with a note). If the kind you need does not
+go with the record's current `type`, the type is wrong too: propose both.
+
+**`aliases`** are the other names the sources use for a character in your season:
+nicknames ("Gaby"), married and maiden names ("Bree Hodge"), forms of address
+("Mrs. McCluskey"). List only names that appear in your season's episode files; the
+checker verifies that they do.
 - `description` is one sentence about the relationship as a whole. Keep it general; the
   specifics go in the evidence claims.
 - When a relationship changes its nature (friends who become enemies, a marriage that
@@ -125,8 +150,10 @@ needs every field in `proposed`:
 }
 ```
 
+- A new character needs `name` and `group`; a new relationship needs `source`,
+  `target`, `type`, `kind` and `description`.
 - New character id: the full name in lower case with nothing else, e.g. `carolprudy`.
-  New relationship id: `source-target-word`, e.g. `addison-carolprudy-marriage`. Other
+  New relationship id: `source-target-kind`, e.g. `addison-carolprudy-spouse`. Other
   reviewers may propose the same record, and matching ids make that easy to merge.
 - Add a character who has a name and matters to a storyline of the season. Skip
   walk-ons. Add a relationship that is a real tie (family, romance, employment, a
@@ -142,7 +169,10 @@ Allowed values:
   contacts), `outsider` (everyone else from outside the lane), `narrator`.
 - `type`: `family` (blood, marriage, adoption), `romantic` (dating, affairs, flings),
   `neighbor` (friends, neighbours and other general ties), `antagonistic` (enemies,
-  feuds, crimes against each other), `employment` (works for or with).
+  feuds, crimes against each other), `employment` (works for or with). A couple who
+  marry are `romantic` until the wedding and `family` (`spouse`) from then on: two
+  records.
+- `kind`: see the table above.
 
 ## Workflow
 

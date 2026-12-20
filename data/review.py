@@ -27,8 +27,21 @@ VERDICTS = {
 GROUPS = {"housewife", "neighbor", "spouse", "child", "romance", "antagonist",
           "family", "employer", "outsider", "narrator"}
 TYPES = {"neighbor", "family", "romantic", "antagonistic", "employment"}
-CHARACTER_FIELDS = ("name", "group")
-RELATIONSHIP_FIELDS = ("source", "target", "type", "description")
+# kind refines type. For the kinds marked "source ->" the direction matters:
+# source is the parent / employer / killer of target.
+KINDS = {
+    "spouse": "family", "ex-spouse": "family", "parent": "family", "sibling": "family",
+    "in-law": "family", "other-family": "family",
+    "dating": "romantic", "affair": "romantic",
+    "friend": "neighbor", "neighbor": "neighbor",
+    "rival": "antagonistic", "enemy": "antagonistic", "killer": "antagonistic",
+    "employer": "employment", "coworker": "employment", "professional": "employment",
+}
+# *_FIELDS may be proposed by a review; *_REQUIRED must all be given for a new record.
+CHARACTER_FIELDS = ("name", "group", "aliases")
+CHARACTER_REQUIRED = ("name", "group")
+RELATIONSHIP_FIELDS = ("source", "target", "type", "kind", "description")
+RELATIONSHIP_REQUIRED = RELATIONSHIP_FIELDS
 QUOTE_LENGTH = (15, 500)
 
 
@@ -96,7 +109,26 @@ def check_evidence(entry, season, where, problems):
             problems.append(f"{at}: {problem}")
 
 
-def check_entries(review, kind, records, fields, allowed, season, known_characters, problems):
+def season_text(season, _cache={}):
+    """All episode text of a season, normalised, for checking that an alias is used."""
+    if season not in _cache:
+        _cache[season] = " ".join(
+            corpus.normalize(text)
+            for episode_id, entry in corpus.episodes().items() if entry["season"] == season
+            for text in corpus.sections(episode_id).values())
+    return _cache[season]
+
+
+def check_aliases(aliases, season, where, problems):
+    if not isinstance(aliases, list) or not all(isinstance(a, str) and a.strip() for a in aliases):
+        problems.append(f"{where}: proposed aliases must be a list of names")
+        return
+    for alias in aliases:
+        if corpus.normalize(alias) not in season_text(season):
+            problems.append(f"{where}: alias {alias!r} is not used in any season {season} episode file")
+
+
+def check_entries(review, kind, records, fields, required, allowed, season, known_characters, problems):
     by_id = {r["id"]: r for r in records}
     seen = set()
     for entry in review.get(kind, []):
@@ -127,13 +159,28 @@ def check_entries(review, kind, records, fields, allowed, season, known_characte
         for field, value in proposed.items():
             if field in allowed and value not in allowed[field]:
                 problems.append(f"{where}: proposed {field} {value!r} is not one of {sorted(allowed[field])}")
-        if proposed and not entry.get("note", "").strip():
-            problems.append(f"{where}: a proposed change needs a note saying why")
+        if "aliases" in proposed:
+            check_aliases(proposed["aliases"], season, where, problems)
 
         record = by_id.get(entry_id)
+        # Filling in a field the graph does not have yet (kind, aliases) needs no
+        # justification; changing a value it has, or adding a record, does.
+        changed = [f for f in proposed if record is None or (f in record and record[f] != proposed[f])]
+        if changed and not entry.get("note", "").strip():
+            problems.append(f"{where}: proposing {', '.join(changed)} needs a note saying why")
+
+        if kind == "relationships":
+            merged = {**(record or {}), **proposed}
+            if verdict == "confirmed" and not merged.get("kind"):
+                problems.append(f"{where}: a confirmed relationship needs proposed kind")
+            if merged.get("kind") in KINDS and merged.get("type") in TYPES \
+                    and KINDS[merged["kind"]] != merged["type"]:
+                problems.append(f"{where}: kind {merged['kind']!r} goes with type "
+                                f"{KINDS[merged['kind']]!r}, not {merged['type']!r}")
+
         if record is None:
             # A record the graph does not have yet: must be fully defined here.
-            missing = [f for f in fields if not proposed.get(f)]
+            missing = [f for f in required if not proposed.get(f)]
             if missing:
                 problems.append(f"{where}: not in graph.json, so proposed must give {', '.join(missing)}")
             if verdict != "confirmed":
@@ -167,10 +214,10 @@ def check_file(path, graph):
 
     known = {c["id"] for c in graph["characters"]}
     known |= {e.get("id") for e in review.get("characters", []) if e.get("verdict") == "confirmed"}
-    check_entries(review, "characters", graph["characters"], CHARACTER_FIELDS,
+    check_entries(review, "characters", graph["characters"], CHARACTER_FIELDS, CHARACTER_REQUIRED,
                   {"group": GROUPS}, season, known, problems)
     check_entries(review, "relationships", graph["relationships"], RELATIONSHIP_FIELDS,
-                  {"type": TYPES}, season, known, problems)
+                  RELATIONSHIP_REQUIRED, {"type": TYPES, "kind": set(KINDS)}, season, known, problems)
     return review, problems
 
 
