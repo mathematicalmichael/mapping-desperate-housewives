@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { callTool, connectionBetween, listCharacters, relationshipsOf, renderResult, searchStory, seasonRange, toKind, toSeason } from "../src/core/index.ts";
+import { buildGraph, callTool, connectionBetween, listCharacters, relationshipsOf, renderResult, searchStory, seasonRange, toKind, toSeason } from "../src/core/index.ts";
 import { loadFromDisk } from "../src/node/disk.ts";
 import { fixture } from "./fixture.ts";
 
@@ -93,6 +93,39 @@ describe("relationships_of", () => {
       const again = toKind(first.label)!;
       expect([again.label, again.side, again.role?.label]).toEqual([first.label, first.side, first.role?.label]);
     }
+  });
+});
+
+describe("parent and child, in data that records no direction", () => {
+  // Today's graph.json: no `kind`, and "Mother and daughter" does not say who is which.
+  const person = (id: string, name: string, group: string) => ({ id, name, seasons: [1], group });
+  const family = (source: string, target: string, description: string) => ({ id: `${source}-${target}`, source, target, type: "family", seasons: [1], description });
+  const legacy = buildGraph({
+    characters: [person("sue", "Sue Marsh", "housewife"), person("jo", "Jo Marsh", "child"), person("sol", "Sol Brenner", "housewife"), person("al", "Al Prue", "family"), person("ann", "Ann Marsh", "family")],
+    relationships: [
+      family("sue", "jo", "Mother and daughter."),
+      family("sue", "sol", "Mother-daughter; Sol often acts more like the child."),
+      family("sue", "al", "Sue's biological father; he is reluctant to know her."),
+      family("sue", "ann", "Mother-in-law; they clash."),
+    ],
+  });
+
+  test("a child is not offered as the mother; what cannot be told is kept and flagged", () => {
+    const r = relationshipsOf(legacy, { character: "Sue", kind: "mom" });
+    expect(ids(r)).toEqual(["sue-sol"]);
+    expect(r.notes.join(" ")).toContain("other way round");
+  });
+
+  test("a possessive in the description settles it", () => {
+    const r = relationshipsOf(legacy, { character: "Sue", kind: "dad" });
+    expect(ids(r)).toEqual(["sue-al"]);
+    expect(r.notes).toEqual([]);
+  });
+
+  test("children: the known parent is dropped, the undecided one stays", () => {
+    expect(ids(relationshipsOf(legacy, { character: "Sue", kind: "kids" })).sort()).toEqual(["sue-jo", "sue-sol"]);
+    expect(ids(relationshipsOf(legacy, { character: "Jo", kind: "kids" }))).toEqual([]);
+    expect(ids(relationshipsOf(legacy, { character: "Jo", kind: "mother" }))).toEqual(["sue-jo"]);
   });
 });
 

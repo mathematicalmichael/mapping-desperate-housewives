@@ -85,20 +85,62 @@ function seasonArg(v: unknown, notes: string[], misread: string[]): number | und
   return s;
 }
 
-function applyKind(rels: Relationship[], k: KindFilter, self: string, notes: string[]): Relationship[] {
+const PARENT_WORD = "father|mother|dad|mom|mum|parents?|stepfather|stepmother";
+const CHILD_WORD = "sons?|daughters?|child|children|kids?|baby|stepson|stepdaughter";
+
+/** For a parent-and-child relationship recorded without a direction ("Mother and son"):
+ *  is `self` the child? Undefined when nothing in the data says. Two signals: a
+ *  possessive in the description ("Susan's biological father"), and one of the two being
+ *  in the "child" group while the other is not. */
+function selfIsChild(kg: KnowledgeGraph, r: Relationship, self: string): boolean | undefined {
+  const me = kg.byId.get(self)!;
+  const them = kg.byId.get(r.source === self ? r.target : r.source)!;
+  const tokens = (c: Character) => c.name.split(/\s+/).map((t) => t.replace(/[^\p{L}]/gu, "")).filter((t) => t.length > 1);
+  // What the description calls the other person, relative to `c`: "<c>'s father" -> parent.
+  const calledBy = (c: Character, other: Character) => {
+    const own = tokens(c).filter((t) => !tokens(other).includes(t));
+    if (!own.length) return undefined;
+    const m = new RegExp(`\\b(?:${own.join("|")})['’]s\\s+(?:[\\w-]+\\s+){0,2}?(?:(${PARENT_WORD})|(${CHILD_WORD}))\\b(?!-in-law)`, "i").exec(r.description);
+    return m ? (m[1] ? "parent" : "child") : undefined;
+  };
+  const toMe = calledBy(me, them);
+  if (toMe) return toMe === "parent";
+  const toThem = calledBy(them, me);
+  if (toThem) return toThem === "child";
+  if ((me.group === "child") !== (them.group === "child")) return me.group === "child";
+  return undefined;
+}
+
+function applyKind(kg: KnowledgeGraph, rels: Relationship[], k: KindFilter, self: string, notes: string[]): Relationship[] {
   const ofType = rels.filter((r) => r.type === k.type);
   if (!k.kinds && !k.pattern) return ofType;
   let fine = ofType.filter((r) => (r.kind ? k.kinds?.includes(r.kind) : k.pattern?.test(`${r.description} ${r.id}`)));
-  // Direction is only meaningful where the data states the kind (source -> target).
+  const worded = fine.length > 0;
+  // Direction is recorded where the data states the kind (source -> target).
   if (k.side) fine = fine.filter((r) => !r.kind || (k.side === "source" ? r.source : r.target) === self);
+  // Where it does not, "Susan's mom" still should not answer with Susan's children:
+  // drop the ones the data shows to be the wrong way round, and say so about the rest.
+  const unsure = new Set<Relationship>();
+  if (k.side && k.kinds?.includes("parent")) {
+    const wantChild = k.side === "target";
+    fine = fine.filter((r) => {
+      if (r.kind) return true;
+      const child = selfIsChild(kg, r, self);
+      if (child === undefined) unsure.add(r);
+      return child === undefined || child === wantChild;
+    });
+  }
   if (k.role && fine.length) {
     const narrowed = fine.filter((r) => k.role!.pattern.test(r.description));
     if (narrowed.length) fine = narrowed;
     else notes.push(`The descriptions do not say which of these is the ${k.role.label}.`);
   }
+  const open = fine.filter((r) => unsure.has(r)).length;
+  if (open) notes.push(`${open === fine.length ? (open === 1 ? "This relationship is" : "These relationships are") : `${open} of these ${open === 1 ? "is" : "are"}`} recorded without saying who is the parent and who the child, so ${open === 1 ? "it" : "they"} may be the other way round.`);
   // Where the data states the kind, "none" is the answer. Where it does not, the wording
   // of a description is a weak signal, so a miss falls back to the whole type and says so.
-  if (fine.length || !ofType.length || ofType.some((r) => r.kind)) return fine;
+  // (Parent-and-child relationships that all point the other way are not a miss.)
+  if (fine.length || worded || !ofType.length || ofType.some((r) => r.kind)) return fine;
   notes.push(`Nothing is recorded specifically as ${k.label}; showing every ${k.type} relationship instead.`);
   return ofType;
 }
@@ -126,7 +168,7 @@ export function relationshipsOf(kg: KnowledgeGraph, args: { character?: unknown;
   }
   const kind = toKind(args.kind);
   if (kind) {
-    rels = applyKind(rels, kind, c.id, notes);
+    rels = applyKind(kg, rels, kind, c.id, notes);
     understood.kind = kind.label;
   } else if (kind === undefined) {
     misread.push("kind");
