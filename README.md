@@ -102,6 +102,16 @@ A relationship is in a season if the sources show it being lived in that season,
 
 Three kinds have a direction: the `source` is the `parent`, the `employer` or the `killer` of the `target`. The others read the same both ways.
 
+| `kind` | read from source to target | read from target to source |
+| --- | --- | --- |
+| `parent` (biological, adoptive or step; the description says which when it is not the plain case) | is a parent of | is a child of |
+| `employer` | employs | works for |
+| `killer` | killed | was killed by |
+
+Each fact is stored once. Two people have at most one relationship of each kind, and the reverse reading ("child of", "works for", "killed by") is never a record of its own. Only `employer` may exist in both directions for one pair, when the boss changes. `make check` enforces this.
+
+Ties that follow from other records are not added for completeness either: siblings share a parent, a grandparent is a parent's parent, an in-law is a spouse's relative. A `sibling`, `in-law` or `other-family` record is for a pair the show gives a story of their own.
+
 When a relationship changes its nature, it is two records, not one with a compromise type: a couple is `dating` until the wedding and `spouse` from then on; friends who fall out get a `friend` record and an `enemy` record, each with the seasons it holds in.
 
 ### Evidence
