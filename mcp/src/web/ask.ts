@@ -48,7 +48,7 @@ interface Answer {
   call: ToolCall;
   result: Result;
 }
-type Source = { via: "rules" } | { via: "needle"; response: NeedleResponse; ms: number; fellBack?: string };
+type Source = { via: "rules" } | { via: "needle"; response: NeedleResponse; ms: number; agreed: boolean; fellBack?: string };
 
 let kg: KnowledgeGraph;
 let answers: Answer[] = [];
@@ -274,10 +274,10 @@ async function ask(question: string) {
     if (needle === "ready") {
       try {
         const { response, ms } = await askNeedle(q);
-        // The model's calls are used only if they are grounded in the question and the
-        // graph; otherwise the question is routed by the lookup rules.
+        // The lookup rules read the question too; the model's reading is used where it
+        // tells them something they cannot see (see core/router.ts).
         const routed = routeWithModel(kg, q, response.function_calls, response.suppressed_calls);
-        source = { via: "needle", response, ms, ...(routed.via === "rules" ? { fellBack: routed.doubt ?? "it was unsure" } : {}) };
+        source = { via: "needle", response, ms, agreed: routed.via === "both", ...(routed.via === "rules" ? { fellBack: routed.doubt ?? "it was unsure" } : {}) };
         calls = routed.calls;
       } catch (err) {
         source = { via: "rules" };
@@ -471,8 +471,11 @@ function sourceLine(): HTMLElement {
   if (source.via === "rules") return h("div", { class: "kg-source" }, "Matched by name and keyword.");
   const r = source.response;
   const conf = typeof r.confidence === "number" ? ` · confidence ${r.confidence.toFixed(2)}` : "";
+  const took = `${(source.ms / 1000).toFixed(1)} s${conf}`;
   return h("div", { class: "kg-source" },
-    source.fellBack ? `Needle's reading was set aside (${source.fellBack}), so this was matched by name and keyword.` : `Read by Needle 3 in ${(source.ms / 1000).toFixed(1)} s${conf}.`,
+    source.fellBack ? `Needle's reading was set aside (${source.fellBack}), so this was matched by name and keyword.`
+      : source.agreed ? `Needle 3 and the name-and-keyword match read it the same way (${took}).`
+      : `Read by Needle 3 in ${took}; matching by name and keyword alone would have read it differently.`,
     r.reasoning && !source.fellBack ? h("span", { class: "kg-reasoning", title: "The model's own account of where each argument came from" }, ` ${r.reasoning}`) : null,
   );
 }

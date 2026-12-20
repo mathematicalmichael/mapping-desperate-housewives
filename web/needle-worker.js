@@ -165,11 +165,13 @@
   var COMMON_WORDS = new Set(["art", "rose", "grace", "penny", "young", "stone", "hunter", "will", "may"]);
 
   // src/core/vocab.ts
-  var STOP = new Set(("a an the of in on at to for from by with about and or but is are was were be been being do does did has have had " + "who whom whose what which when where why how me my i you your it its this that these those there here " + "show tell give list find get see please can could would should will all any some each every " + "happen happened happens between during season seasons episode episodes character characters " + "anything something anyone someone like know known tell told want everything " + "back around ever again still also just really go going went get got " + "s").split(" "));
+  var STOP = new Set(("a an the of in on at to for from by with about and or but is are was were be been being do does did has have had " + "who whom whose what which when where why how me my i you your it its this that these those there here " + "show tell give list find get see please can could would should will all any some each every " + "happen happened happens between during season seasons episode episodes character characters " + "anything something anyone someone like know known tell told want everything " + "back around ever again still also just really go going went get got " + "he she him her his hers they them their we us our " + "hey hi ok okay so well anyway thanks thank exactly actually up out " + "s").split(" "));
   var isStopword = (t) => STOP.has(t);
   function stem(t) {
     if (t.length <= 3)
       return t;
+    if (t.endsWith("ically"))
+      return t.slice(0, -4);
     if (t.endsWith("ies") || t.endsWith("ied"))
       return t.slice(0, -3) + "y";
     for (const suf of ["ing", "ed", "es", "s"]) {
@@ -219,8 +221,8 @@
     return;
   }
   var ROLES = [
-    ["father dad daddy stepfather", { kind: "parent", side: "target", label: "father", pattern: /father|\bdad/i }],
-    ["mother mom mum mommy stepmother", { kind: "parent", side: "target", label: "mother", pattern: /mother|\bmom\b|\bmum\b/i }],
+    ["father dad daddy stepfather", { kind: "parent", side: "target", label: "father", pattern: /\b(step)?father\b(?!-in-law)|\bdad\b/i }],
+    ["mother mom mum mommy stepmother", { kind: "parent", side: "target", label: "mother", pattern: /\b(step)?mother\b(?!-in-law)|\bmom\b|\bmum\b/i }],
     ["parent parents", { kind: "parent", side: "target", label: "parents" }],
     ["son sons stepson", { kind: "parent", side: "source", label: "son", pattern: /\bsons?\b/i }],
     ["daughter daughters stepdaughter", { kind: "parent", side: "source", label: "daughter", pattern: /daughter/i }],
@@ -236,7 +238,7 @@
   var KINDS = [
     { words: "married marry marriage husband wife wives spouse wed wedding", label: "family (spouse)", filter: { type: "family", kinds: ["spouse"], pattern: /marri|husband|wife|spouse|\bwed/i } },
     { words: "ex divorce divorced exhusband exwife former", label: "family (ex-spouse)", filter: { type: "family", kinds: ["ex-spouse"], pattern: /\bex\b|ex-|divorc|former/i } },
-    { words: "parent mother father mom mum mommy dad daddy son daughter child children kid kids baby babies stepmother stepfather stepson stepdaughter adopted", label: "family (parent and child)", filter: { type: "family", kinds: ["parent"], pattern: /parent|mother|father|\bmom\b|\bdad\b|\bson\b|daughter|child|adopt|step/i } },
+    { words: "parent mother father mom mum mommy dad daddy son daughter child children kid kids baby babies stepmother stepfather stepson stepdaughter adopted", label: "family (parent and child)", filter: { type: "family", kinds: ["parent"], pattern: /\bparents?\b|\b(step)?(mother|father)\b(?!-in-law)|\bmom\b|\bdad\b|\b(step)?(son|daughter)\b|child|adopt/i } },
     { words: "sibling sister brother twin", label: "family (sibling)", filter: { type: "family", kinds: ["sibling"], pattern: /sibling|sister|brother|twin/i } },
     { words: "inlaw inlaws", label: "family (in-law)", filter: { type: "family", kinds: ["in-law"], pattern: /in-law/i } },
     { words: "family families relative relatives related relation relations", label: "family", filter: { type: "family" } },
@@ -359,10 +361,14 @@
     const avgLength = docs.reduce((n, d) => n + d.length, 0) / Math.max(1, docs.length);
     return { docs, df, avgLength };
   }
-  function searchRelationships(kg, query, opts = {}) {
+  function indexOf(kg) {
     let idx = indexes2.get(kg);
     if (!idx)
       indexes2.set(kg, idx = build(kg));
+    return idx;
+  }
+  function searchRelationships(kg, query, opts = {}) {
+    const idx = indexOf(kg);
     const base = [...new Set(terms(query))];
     if (!base.length)
       return [];
@@ -481,13 +487,49 @@
     }
     return s;
   }
-  function applyKind(rels, k, self2, notes) {
+  var PARENT_WORD = "father|mother|dad|mom|mum|parents?|stepfather|stepmother";
+  var CHILD_WORD = "sons?|daughters?|child|children|kids?|baby|stepson|stepdaughter";
+  function selfIsChild(kg, r, self2) {
+    const me = kg.byId.get(self2);
+    const them = kg.byId.get(r.source === self2 ? r.target : r.source);
+    const tokens = (c) => c.name.split(/\s+/).map((t) => t.replace(/[^\p{L}]/gu, "")).filter((t) => t.length > 1);
+    const calledBy = (c, other) => {
+      const own = tokens(c).filter((t) => !tokens(other).includes(t));
+      if (!own.length)
+        return;
+      const m = new RegExp(`\\b(?:${own.join("|")})['’]s\\s+(?:[\\w-]+\\s+){0,2}?(?:(${PARENT_WORD})|(${CHILD_WORD}))\\b(?!-in-law)`, "i").exec(r.description);
+      return m ? m[1] ? "parent" : "child" : undefined;
+    };
+    const toMe = calledBy(me, them);
+    if (toMe)
+      return toMe === "parent";
+    const toThem = calledBy(them, me);
+    if (toThem)
+      return toThem === "child";
+    if (me.group === "child" !== (them.group === "child"))
+      return me.group === "child";
+    return;
+  }
+  function applyKind(kg, rels, k, self2, notes) {
     const ofType = rels.filter((r) => r.type === k.type);
     if (!k.kinds && !k.pattern)
       return ofType;
     let fine = ofType.filter((r) => r.kind ? k.kinds?.includes(r.kind) : k.pattern?.test(`${r.description} ${r.id}`));
+    const worded = fine.length > 0;
     if (k.side)
       fine = fine.filter((r) => !r.kind || (k.side === "source" ? r.source : r.target) === self2);
+    const unsure = new Set;
+    if (k.side && k.kinds?.includes("parent")) {
+      const wantChild = k.side === "target";
+      fine = fine.filter((r) => {
+        if (r.kind)
+          return true;
+        const child = selfIsChild(kg, r, self2);
+        if (child === undefined)
+          unsure.add(r);
+        return child === undefined || child === wantChild;
+      });
+    }
     if (k.role && fine.length) {
       const narrowed = fine.filter((r) => k.role.pattern.test(r.description));
       if (narrowed.length)
@@ -495,7 +537,10 @@
       else
         notes.push(`The descriptions do not say which of these is the ${k.role.label}.`);
     }
-    if (fine.length || !ofType.length || ofType.some((r) => r.kind))
+    const open = fine.filter((r) => unsure.has(r)).length;
+    if (open)
+      notes.push(`${open === fine.length ? open === 1 ? "This relationship is" : "These relationships are" : `${open} of these ${open === 1 ? "is" : "are"}`} recorded without saying who is the parent and who the child, so ${open === 1 ? "it" : "they"} may be the other way round.`);
+    if (fine.length || worded || !ofType.length || ofType.some((r) => r.kind))
       return fine;
     notes.push(`Nothing is recorded specifically as ${k.label}; showing every ${k.type} relationship instead.`);
     return ofType;
@@ -521,7 +566,7 @@
     }
     const kind = toKind(args.kind);
     if (kind) {
-      rels = applyKind(rels, kind, c.id, notes);
+      rels = applyKind(kg, rels, kind, c.id, notes);
       understood.kind = kind.label;
     } else if (kind === undefined) {
       misread.push("kind");
@@ -728,6 +773,7 @@
           group: { type: "string", description: "one of these words, as written in the request: kids, villains, husbands, housewives, neighbors, lovers, family, bosses" }
         }
       },
+      needle: false,
       run: (kg, a) => listCharacters(kg, a)
     },
     {
@@ -745,7 +791,7 @@
     }
   ];
   var byName = new Map(TOOLS.map((t) => [t.name, t]));
-  var needleTools = () => TOOLS.map(({ name, description, parameters, triggers }) => ({ name, description, parameters, ...triggers ? { triggers } : {} }));
+  var needleTools = () => TOOLS.filter((t) => t.needle !== false).map(({ name, description, parameters, triggers }) => ({ name, description, parameters, ...triggers ? { triggers } : {} }));
 
   // src/needle/engine.ts
   var OUT_CAPACITY = 1 << 16;

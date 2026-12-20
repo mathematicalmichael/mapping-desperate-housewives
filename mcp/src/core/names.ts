@@ -121,6 +121,13 @@ export function editDistance(a: string, b: string, max: number): number {
   return prev[b.length]!;
 }
 
+/** Is this word part of some character's name or alias? */
+export function isNameWord(kg: KnowledgeGraph, word: string): boolean {
+  const w = norm(word);
+  for (const set of nameIndex(kg).tokens.values()) if (set.has(w)) return true;
+  return false;
+}
+
 export interface NameMatch {
   character: Character;
   /** 1 = the exact name; below about 0.7 the match rests on spelling tolerance. */
@@ -183,6 +190,9 @@ export interface Mention {
   start: number;
   end: number;
   text: string;
+  /** Written as a possessive ("Bree's", "brees"): in "Bree's husband Orson" the question
+   *  is about Orson. */
+  possessive: boolean;
 }
 
 // Names that are also ordinary words; as a lone lowercase word in a sentence they are
@@ -206,7 +216,11 @@ export function findMentions(kg: KnowledgeGraph, text: string): Mention[] {
       if (!bare) continue;
       let entries = idx.keys.get(key) ?? (bare !== key ? idx.keys.get(bare) : undefined);
       // "gabys husband", "andrews dad": a possessive typed without its apostrophe.
-      if (!entries && key.length > 3 && key.endsWith("s")) entries = idx.keys.get(key.slice(0, -1));
+      let possessive = /['’]s?$/.test(raw[i + len - 1]!.replace(/[^\w'’]+$/, ""));
+      if (!entries && key.length > 3 && key.endsWith("s")) {
+        entries = idx.keys.get(key.slice(0, -1));
+        possessive = true;
+      }
       if (len === 1) {
         entries = entries?.filter((e) => e.weight >= 0.75);
         const capitalised = /^[A-Z]/.test(raw[i]!) && i > 0;
@@ -216,7 +230,7 @@ export function findMentions(kg: KnowledgeGraph, text: string): Mention[] {
       const m = rank(kg, new Map(entries.map((e) => [e.character, e.weight])));
       if (!m) continue;
       for (let k = i; k < i + len; k++) used[k] = true;
-      out.push({ character: m.character, alternatives: m.alternatives, start: i, end: i + len, text: raw.slice(i, i + len).join(" ") });
+      out.push({ character: m.character, alternatives: m.alternatives, start: i, end: i + len, text: raw.slice(i, i + len).join(" "), possessive });
     }
   }
   return out.sort((a, b) => a.start - b.start);

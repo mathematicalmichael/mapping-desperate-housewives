@@ -1,11 +1,18 @@
-// Turn a typed question into a tool call without any model: find the character names,
-// the season and the kind of relationship by lookup. This is what the web app uses when
-// the on-device model is not loaded, the fallback when the model declines to call
-// anything, and the baseline the model is measured against in the eval.
+// Turn a typed question into a tool call.
+//
+// routeByRules needs no model: it finds the character names, the season and the kind of
+// relationship by lookup. It is what the web app uses when the on-device model is not
+// loaded, and the baseline the model is measured against in the eval.
+//
+// routeWithModel adds a small model's reading of the same question. The rules are exact
+// where they can be (a name spelt as the graph spells it, "season 3", "affair"), so the
+// model is listened to only on what lookup cannot decide: which of two named people the
+// question is about, and which misspelt word inside a sentence is meant as a name.
 
-import { findMentions, resolveName } from "./names.ts";
+import { findMentions, isNameWord, resolveName, type Mention } from "./names.ts";
+import { inStory } from "./search.ts";
 import { callTool, trustworthy } from "./tools.ts";
-import type { KnowledgeGraph, ToolCall } from "./types.ts";
+import type { Character, KnowledgeGraph, ToolCall } from "./types.ts";
 import { isStopword, seasonInText, stem, toGroup, toKind, words } from "./vocab.ts";
 
 const SEASON_PHRASE = /\b(seasons?\s+(\d+|one|two|three|four|five|six|seven|eight)|(first|second|third|fourth|fifth|sixth|seventh|eighth|final|last)\s+season|s\d)\b/gi;
@@ -13,124 +20,194 @@ const SEASON_PHRASE = /\b(seasons?\s+(\d+|one|two|three|four|five|six|seven|eigh
 /** Words that mean "list them" rather than naming a topic to search for. */
 const LISTING = new Set(["cast", "everyone", "everybody", "people", "new", "appear", "appears", "appeared", "introduced", "name", "names"].map(stem));
 
-export function routeByRules(kg: KnowledgeGraph, question: string): ToolCall[] {
-  const season = seasonInText(question);
-  const withSeason = <T extends Record<string, unknown>>(args: T) => (season !== undefined ? { ...args, season } : args);
+/** What lookup alone can tell about a question. */
+interface Reading {
+  season: number | undefined;
+  /** The question's words, season phrase removed. */
+  raw: string[];
+  mentions: Mention[];
+  /** One mention per character, in the order they appear. */
+  people: Mention[];
+  /** The words that are neither names nor filler. */
+  content: string[];
+  /** The first of them that names a kind of relationship. */
+  kind: string | undefined;
+}
+
+function read(kg: KnowledgeGraph, question: string): Reading {
   const text = question.replace(SEASON_PHRASE, " ");
-
   const mentions = findMentions(kg, text);
-  const distinct = mentions.filter((m, i) => mentions.findIndex((o) => o.character === m.character) === i);
-
-  if (distinct.length >= 2) {
-    return [{ name: "connection_between", arguments: { first: distinct[0]!.character.name, second: distinct[1]!.character.name } }];
-  }
-
-  // What is left once names and filler are removed.
   const raw = text.split(/\s+/).filter(Boolean);
   const inMention = (i: number) => mentions.some((m) => i >= m.start && i < m.end);
   const content = raw.flatMap((w, i) => (inMention(i) ? [] : words(w))).filter((w) => !isStopword(w));
+  return {
+    season: seasonInText(question),
+    raw,
+    mentions,
+    people: mentions.filter((m, i) => mentions.findIndex((o) => o.character === m.character) === i),
+    content,
+    kind: content.find((w) => toKind(w)),
+  };
+}
 
-  if (distinct.length === 1) {
+/** A word that could be a misspelt name: long enough, and not a word the graph's own
+ *  vocabulary or story text already explains ("arson" is one letter from Orson). */
+const nameLike = (kg: KnowledgeGraph, w: string) =>
+  w.length >= 4 && !isStopword(w) && !toKind(w) && !toGroup(w) && !LISTING.has(stem(w)) && (isNameWord(kg, w) || isNameWord(kg, stem(w)) || !inStory(kg, w));
+
+const relationshipsOf = (r: Reading, c: Character, kind: string | undefined): ToolCall => ({
+  name: "relationships_of",
+  arguments: { character: c.name, ...(kind ? { kind } : {}), ...(r.season !== undefined ? { season: r.season } : {}) },
+});
+const connectionBetween = (a: Character, b: Character): ToolCall => ({ name: "connection_between", arguments: { first: a.name, second: b.name } });
+
+function byRules(kg: KnowledgeGraph, r: Reading): ToolCall[] {
+  const withSeason = <T extends Record<string, unknown>>(args: T) => (r.season !== undefined ? { ...args, season: r.season } : args);
+
+  if (r.people.length >= 2) return [connectionBetween(r.people[0]!.character, r.people[1]!.character)];
+
+  if (r.people.length === 1) {
     // "orsen and bree", "suzan and mike": a word joined to a known name by "and" is very
-    // likely a second, misspelt name. Only there is spelling tolerance safe inside a
-    // sentence ("arson" is one letter from Orson).
-    const only = distinct[0]!;
-    const toks = raw.map((w) => words(w).join(" "));
+    // likely a second, misspelt name. Without a model, only there is spelling tolerance
+    // safe inside a sentence.
+    const only = r.people[0]!;
+    const toks = r.raw.map((w) => words(w).join(" "));
     const neighbour = toks[only.start - 1] === "and" ? only.start - 2 : toks[only.end] === "and" ? only.end + 1 : -1;
     const word = toks[neighbour];
-    if (word && word.length >= 4 && !isStopword(word) && !toKind(word)) {
+    if (word && nameLike(kg, word)) {
       const m = resolveName(kg, word);
       if (m && m.score >= 0.55 && m.character !== only.character) {
-        const pair = neighbour < only.start ? [m.character, only.character] : [only.character, m.character];
-        return [{ name: "connection_between", arguments: { first: pair[0]!.name, second: pair[1]!.name } }];
+        return [neighbour < only.start ? connectionBetween(m.character, only.character) : connectionBetween(only.character, m.character)];
       }
     }
-    const kind = content.find((w) => toKind(w));
-    return [{ name: "relationships_of", arguments: withSeason({ character: distinct[0]!.character.name, ...(kind ? { kind } : {}) }) }];
+    return [relationshipsOf(r, only.character, r.kind)];
   }
 
   const groups = new Set(kg.characters.map((c) => c.group));
-  const groupWord = content.find((w) => toGroup(w, groups));
-  if (content.every((w) => toGroup(w, groups) || LISTING.has(stem(w))) && (content.length || season !== undefined)) {
+  const groupWord = r.content.find((w) => toGroup(w, groups));
+  if (r.content.every((w) => toGroup(w, groups) || LISTING.has(stem(w))) && (r.content.length || r.season !== undefined)) {
     return [{ name: "list_characters", arguments: withSeason(groupWord ? { group: groupWord } : {}) }];
   }
 
   // A short question that is just a misspelt or uncapitalised name: "orsen hodge", "rose".
-  if (content.length && content.length <= 3) {
-    const m = resolveName(kg, content.join(" "));
-    if (m && m.score >= 0.55) return [{ name: "relationships_of", arguments: withSeason({ character: m.character.name }) }];
+  if (r.content.length && r.content.length <= 3) {
+    const m = resolveName(kg, r.content.join(" "));
+    if (m && (m.score >= 0.7 || (m.score >= 0.55 && r.content.some((w) => nameLike(kg, w))))) return [relationshipsOf(r, m.character, undefined)];
   }
 
-  if (!content.length) return [];
-  return [{ name: "search_story", arguments: withSeason({ text: content.join(" ") }) }];
+  if (!r.content.length) return [];
+  return [{ name: "search_story", arguments: withSeason({ text: r.content.join(" ") }) }];
 }
 
-// ---- checking a model's call against the question ----
-
-/** Question words that ask for a connection or a listing without being a topic. */
-const FRAMING = new Set(
-  ["relationship", "relationships", "connection", "connections", "connected", "related", "relate", "link", "linked", "tie", "ties", "story", "deal", "involved", ...LISTING].map(stem),
-);
-
-export interface Vetted {
-  /** The call, with optional arguments the question does not support removed. */
-  call: ToolCall;
-  /** Undefined when the call can be used; otherwise why not. */
-  doubt?: string;
+export function routeByRules(kg: KnowledgeGraph, question: string): ToolCall[] {
+  return byRules(kg, read(kg, question));
 }
 
-/** A small model's call is only as good as its grounding. Keep it when every argument
- *  comes from the question and names something in the graph; otherwise say why, so the
- *  caller can route the question by rules instead. */
-export function vetCall(kg: KnowledgeGraph, question: string, call: ToolCall): Vetted {
-  const asked = new Set(words(question).map(stem));
-  const inQuestion = (v: unknown) => typeof v === "string" && words(v).length > 0 && words(v).every((w) => asked.has(stem(w)));
-  const args: Record<string, unknown> = { ...call.arguments };
+// ---- adding a model's reading ----
 
-  // A season the question never mentions is an invention; one it does mention wins.
-  const season = seasonInText(question);
-  if (season === undefined) delete args.season;
-  else if ("season" in args) args.season = season;
-  for (const optional of ["kind", "group"]) if (optional in args && !inQuestion(args[optional])) delete args[optional];
-  const vetted: ToolCall = { name: call.name, arguments: args };
+const distinct = <T>(xs: T[]) => xs.filter((x, i) => xs.indexOf(x) === i);
 
-  for (const key of ["character", "first", "second", "text"]) {
-    if (key in args && !inQuestion(args[key])) return { call: vetted, doubt: `"${String(args[key])}" is not in the question` };
+/** The characters a model's name argument refers to. The model copies a span out of the
+ *  question and is loose about where it ends ("bree's husband orson", "plumber mike",
+ *  "brie ever"), so look for names inside the span; spelling tolerance is safe here in a
+ *  way it is not across a whole sentence, because the model has said the span is a name. */
+function peopleIn(kg: KnowledgeGraph, span: unknown): Character[] {
+  if (typeof span !== "string") return [];
+  const mentions = findMentions(kg, span);
+  if (mentions.length) {
+    const own = mentions.filter((m) => !m.possessive);
+    return distinct((own.length ? own : mentions).map((m) => m.character));
   }
-
-  // Content words of the question that no argument accounts for.
-  const used = new Set(Object.values(args).flatMap((v) => (typeof v === "string" ? words(v).map(stem) : [])));
-  const rest = words(question.replace(SEASON_PHRASE, " ")).filter((w) => !isStopword(w) && !used.has(stem(w)) && !FRAMING.has(stem(w)));
-  if (call.name === "relationships_of" && !("kind" in args)) {
-    // The model often names the character and drops "worked for" or "dad": put it back.
-    const kind = rest.find((w) => toKind(w));
-    if (kind) args.kind = kind;
-  }
-  if (call.name === "list_characters" && rest.length) {
-    // Listing is what the model reaches for when unsure: "the fire in season 1" is not
-    // a request to list season 1.
-    return { call: vetted, doubt: `it left out "${rest.join(" ")}"` };
-  }
-
-  if (!trustworthy(callTool(kg, vetted))) return { call: vetted, doubt: "its reading did not match the graph" };
-  return { call: vetted };
+  const toks = words(span).filter((w) => nameLike(kg, w));
+  if (!toks.length) return [];
+  const whole = resolveName(kg, toks.join(" "));
+  if (whole && whole.score >= 0.52) return [whole.character];
+  return distinct(toks.flatMap((t) => {
+    const m = resolveName(kg, t);
+    return m && m.score >= 0.52 ? [m.character] : [];
+  }));
 }
 
 export interface Routed {
   calls: ToolCall[];
-  via: "model" | "rules";
-  /** When the model's calls were set aside: why. */
+  /** Whose reading this is: the model's where it told the rules something they could not
+   *  see, "both" where the two agree, the rules' where the model's was set aside. */
+  via: "model" | "rules" | "both";
+  /** When the model's reading was set aside: why. */
   doubt?: string;
 }
 
-/** What the web app does with a model's answer: use its calls if every one of them
- *  survives vetting, otherwise fall back to the rules. `withheld` are calls the engine
- *  produced but held back for low confidence; vetting is strict enough to consider them. */
+/** Combine the rules with a model's calls. `calls` are the ones the engine stands behind;
+ *  `withheld` are ones it produced but held back for low confidence, which are worth
+ *  reading all the same because nothing is taken from the model unchecked. */
 export function routeWithModel(kg: KnowledgeGraph, question: string, calls: ToolCall[], withheld: ToolCall[] = []): Routed {
-  const candidates = calls.length ? calls : withheld;
-  if (!candidates.length) return { calls: routeByRules(kg, question), via: "rules", doubt: "it declined to call a tool" };
-  const vetted = candidates.map((c) => vetCall(kg, question, c));
-  const doubt = vetted.find((v) => v.doubt)?.doubt;
-  if (doubt) return { calls: routeByRules(kg, question), via: "rules", doubt };
-  return { calls: vetted.map((v) => v.call), via: "model" };
+  const r = read(kg, question);
+  const rules = byRules(kg, r);
+  const set = (doubt: string): Routed => ({ calls: rules, via: "rules", doubt });
+
+  const offered = calls.length ? calls : withheld;
+  const call = offered[0];
+  if (!call) return set("it declined to call a tool");
+  const args = call.arguments ?? {};
+  const known = r.people.map((m) => m.character);
+
+  // Everything the model passes must be words of the question: it copies, and what it
+  // did not copy it made up ("who got shot" -> character "Gaby").
+  const asked = new Set(words(question).map(stem));
+  const said = (v: unknown) => typeof v === "string" && words(v).length > 0 && words(v).every((w) => asked.has(stem(w)));
+  for (const key of ["character", "first", "second"]) {
+    if (key in args && !said(args[key])) return set(`"${String(args[key])}" is not in the question`);
+  }
+  const ownKind = said(args.kind) && toKind(args.kind) ? String(args.kind) : undefined;
+  const kind = ownKind ?? r.kind;
+
+  let proposal: ToolCall | undefined;
+  if (call.name === "relationships_of") {
+    const subject = peopleIn(kg, args.character)[0];
+    if (!subject) return set(`"${String(args.character ?? "")}" is not a character I know`);
+    if (known.length >= 2) {
+      // Two people are named. The rules can only pair them; the model may have seen that
+      // the question is about one of them ("who did Gaby cheat on Carlos with").
+      // That reading is believed only when the model also picked out the kind of
+      // relationship asked about; its confidence score did not separate right from wrong.
+      const others = distinct(offered.filter((c) => c.name === "relationships_of").flatMap((c) => peopleIn(kg, c.arguments?.character).slice(0, 1)));
+      if (others.length > 1) proposal = rules[0]; // one lookup each: it is asking about the pair
+      else if (!known.includes(subject)) return set(`${subject.name} is not named in the question`);
+      else if (!ownKind) return set("two people are named, and it did not say what kind of relationship one of them is asked about");
+      else proposal = relationshipsOf(r, subject, ownKind);
+    } else if (known.length === 1 && subject !== known[0]) {
+      // The model's subject is a name the rules could not match ("has brie ever fought
+      // with her son andrew" -> "brie"), so two people are named after all.
+      proposal = ownKind ? relationshipsOf(r, subject, ownKind) : connectionBetween(subject, known[0]!);
+    } else if (known.length === 1) {
+      proposal = rules[0]?.name === "relationships_of" ? relationshipsOf(r, subject, kind) : rules[0];
+    } else {
+      if (rules[0]?.name === "list_characters") return set("the question asks for a group, not one character");
+      proposal = relationshipsOf(r, subject, kind);
+    }
+  } else if (call.name === "connection_between") {
+    const named = distinct([...peopleIn(kg, args.first), ...peopleIn(kg, args.second)]);
+    if (known.length >= 2) {
+      const both = named.filter((c) => known.includes(c));
+      proposal = both.length >= 2 ? connectionBetween(both[0]!, both[1]!) : rules[0];
+    } else if (known.length === 1) {
+      // The second name may be one the rules could not match: "has brie fought with andrew".
+      const other = named.find((c) => c !== known[0]);
+      if (!other) return set("it named only one character I know");
+      proposal = named.indexOf(other) < named.indexOf(known[0]!) || !named.includes(known[0]!) ? connectionBetween(other, known[0]!) : connectionBetween(known[0]!, other);
+    } else {
+      if (rules[0]?.name === "list_characters") return set("the question asks for a group, not two characters");
+      if (!named.length) return set("it named no character I know");
+      proposal = named.length >= 2 ? connectionBetween(named[0]!, named[1]!) : relationshipsOf(r, named[0]!, kind);
+    }
+  } else if (rules[0]?.name === call.name) {
+    proposal = rules[0]; // searching or listing: the rules' own arguments are the careful ones
+  } else {
+    return set(known.length ? `it chose ${call.name} though ${known[0]!.name} is named` : `it chose ${call.name}`);
+  }
+
+  if (!proposal) return set("it declined to call a tool");
+  const same = JSON.stringify(proposal) === JSON.stringify(rules[0]);
+  if (!same && !trustworthy(callTool(kg, proposal))) return set("its reading did not match the graph");
+  return { calls: [proposal], via: same ? "both" : "model" };
 }

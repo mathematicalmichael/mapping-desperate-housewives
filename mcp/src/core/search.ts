@@ -59,14 +59,26 @@ function build(kg: KnowledgeGraph): SearchIndex {
   return { docs, df, avgLength };
 }
 
+function indexOf(kg: KnowledgeGraph): SearchIndex {
+  let idx = indexes.get(kg);
+  if (!idx) indexes.set(kg, (idx = build(kg)));
+  return idx;
+}
+
+/** Does this word, or a synonym of it, occur anywhere in the story text? A word that
+ *  does is a topic to search for, not a misspelt name ("arson" is one letter from Orson). */
+export function inStory(kg: KnowledgeGraph, word: string): boolean {
+  const idx = indexOf(kg);
+  return terms(word).some((t) => idx.df.has(t) || (SYNONYMS.get(t) ?? []).some((s) => idx.df.has(s)));
+}
+
 export interface SearchHit {
   rel: Relationship;
   score: number;
 }
 
 export function searchRelationships(kg: KnowledgeGraph, query: string, opts: { season?: number; limit?: number } = {}): SearchHit[] {
-  let idx = indexes.get(kg);
-  if (!idx) indexes.set(kg, (idx = build(kg)));
+  const idx = indexOf(kg);
   const base = [...new Set(terms(query))];
   if (!base.length) return [];
   // Each query word scores as its best-matching variant, synonyms at a discount.

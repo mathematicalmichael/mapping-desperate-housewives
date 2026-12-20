@@ -16,6 +16,8 @@ export interface ToolDef {
   };
   /** Needle only: case-insensitive regexes; a match forces a call to one of the matching tools. */
   triggers?: string[];
+  /** False to keep the tool from Needle. Agents over MCP and the rules still use it. */
+  needle?: false;
   run(kg: KnowledgeGraph, args: Record<string, unknown>): Result;
 }
 
@@ -64,6 +66,9 @@ export const TOOLS: ToolDef[] = [
         group: { type: "string", description: "one of these words, as written in the request: kids, villains, husbands, housewives, neighbors, lovers, family, bosses" },
       },
     },
+    // Needle chose this tool whenever it was unsure (a third of the eval questions), and
+    // the rules recognise a request for a group exactly, so it is not offered the choice.
+    needle: false,
     run: (kg, a) => listCharacters(kg, a),
   },
   {
@@ -101,7 +106,8 @@ export function callTool(kg: KnowledgeGraph, call: ToolCall): Result {
 export const trustworthy = (r: Result) => r.ok && r.misread.length === 0;
 
 /** The shape Needle's engine takes (also the OpenAI "function" shape, unwrapped). */
-export const needleTools = () => TOOLS.map(({ name, description, parameters, triggers }) => ({ name, description, parameters, ...(triggers ? { triggers } : {}) }));
+export const needleTools = () =>
+  TOOLS.filter((t) => t.needle !== false).map(({ name, description, parameters, triggers }) => ({ name, description, parameters, ...(triggers ? { triggers } : {}) }));
 
 /** The shape MCP's tools/list returns. */
 export const mcpTools = () => TOOLS.map(({ name, description, parameters }) => ({ name, description, inputSchema: parameters }));

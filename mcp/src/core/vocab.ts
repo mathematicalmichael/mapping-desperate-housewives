@@ -12,6 +12,8 @@ const STOP = new Set(
     "happen happened happens between during season seasons episode episodes character characters " +
     "anything something anyone someone like know known tell told want everything " +
     "back around ever again still also just really go going went get got " +
+    "he she him her his hers they them their we us our " +
+    "hey hi ok okay so well anyway thanks thank exactly actually up out " +
     "s").split(" "),
 );
 export const isStopword = (t: string) => STOP.has(t);
@@ -19,6 +21,7 @@ export const isStopword = (t: string) => STOP.has(t);
 /** Light stemmer: enough that poisoned/poisoning/poisons and marry/married/marries meet. */
 export function stem(t: string): string {
   if (t.length <= 3) return t;
+  if (t.endsWith("ically")) return t.slice(0, -4); // romantically -> romantic
   if (t.endsWith("ies") || t.endsWith("ied")) return t.slice(0, -3) + "y";
   for (const suf of ["ing", "ed", "es", "s"]) {
     if (t.endsWith(suf) && t.length - suf.length >= 3 && !(suf === "s" && t.endsWith("ss"))) {
@@ -96,8 +99,9 @@ interface Role {
 }
 
 const ROLES: [words: string, role: Role][] = [
-  ["father dad daddy stepfather", { kind: "parent", side: "target", label: "father", pattern: /father|\bdad/i }],
-  ["mother mom mum mommy stepmother", { kind: "parent", side: "target", label: "mother", pattern: /mother|\bmom\b|\bmum\b/i }],
+  // Not a grandfather and not a father-in-law.
+  ["father dad daddy stepfather", { kind: "parent", side: "target", label: "father", pattern: /\b(step)?father\b(?!-in-law)|\bdad\b/i }],
+  ["mother mom mum mommy stepmother", { kind: "parent", side: "target", label: "mother", pattern: /\b(step)?mother\b(?!-in-law)|\bmom\b|\bmum\b/i }],
   ["parent parents", { kind: "parent", side: "target", label: "parents" }],
   ["son sons stepson", { kind: "parent", side: "source", label: "son", pattern: /\bsons?\b/i }],
   ["daughter daughters stepdaughter", { kind: "parent", side: "source", label: "daughter", pattern: /daughter/i }],
@@ -114,7 +118,7 @@ const ROLES: [words: string, role: Role][] = [
 const KINDS: { words: string; filter: Omit<KindFilter, "label">; label: string }[] = [
   { words: "married marry marriage husband wife wives spouse wed wedding", label: "family (spouse)", filter: { type: "family", kinds: ["spouse"], pattern: /marri|husband|wife|spouse|\bwed/i } },
   { words: "ex divorce divorced exhusband exwife former", label: "family (ex-spouse)", filter: { type: "family", kinds: ["ex-spouse"], pattern: /\bex\b|ex-|divorc|former/i } },
-  { words: "parent mother father mom mum mommy dad daddy son daughter child children kid kids baby babies stepmother stepfather stepson stepdaughter adopted", label: "family (parent and child)", filter: { type: "family", kinds: ["parent"], pattern: /parent|mother|father|\bmom\b|\bdad\b|\bson\b|daughter|child|adopt|step/i } },
+  { words: "parent mother father mom mum mommy dad daddy son daughter child children kid kids baby babies stepmother stepfather stepson stepdaughter adopted", label: "family (parent and child)", filter: { type: "family", kinds: ["parent"], pattern: /\bparents?\b|\b(step)?(mother|father)\b(?!-in-law)|\bmom\b|\bdad\b|\b(step)?(son|daughter)\b|child|adopt/i } },
   { words: "sibling sister brother twin", label: "family (sibling)", filter: { type: "family", kinds: ["sibling"], pattern: /sibling|sister|brother|twin/i } },
   { words: "inlaw inlaws", label: "family (in-law)", filter: { type: "family", kinds: ["in-law"], pattern: /in-law/i } },
   { words: "family families relative relatives related relation relations", label: "family", filter: { type: "family" } },

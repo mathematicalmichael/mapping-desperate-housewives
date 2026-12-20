@@ -25,38 +25,81 @@ describe("routeByRules", () => {
   });
 });
 
-describe("vetting a model's call", () => {
+describe("routeByRules: spelling tolerance", () => {
+  test("a word the story uses is a topic, not a misspelt name", () => {
+    // "tee" would be one letter from Dee; "tea" is in a quote, "garden" in another
+    expect(routeByRules(kg, "garden")).toEqual([{ name: "search_story", arguments: { text: "garden" } }]);
+  });
+
+  test("role words and chatty filler do not hide the name", () => {
+    expect(routeByRules(kg, "hey so who exactly is Fay anyway")).toEqual([{ name: "relationships_of", arguments: { character: "Fay Brook" } }]);
+  });
+});
+
+describe("adding a model's reading", () => {
   const routed = (q: string, name: string, args: Record<string, unknown>) => routeWithModel(kg, q, [{ name, arguments: args }]);
+  const relationships = (character: string, kind?: string) => [{ name: "relationships_of", arguments: { character, ...(kind ? { kind } : {}) } }];
+  const connection = (first: string, second: string) => [{ name: "connection_between", arguments: { first, second } }];
 
-  test("a grounded call is used as it is", () => {
-    expect(routed("what happened between Ada and Fay?", "connection_between", { first: "Ada", second: "Fay" })).toEqual({
-      calls: [{ name: "connection_between", arguments: { first: "Ada", second: "Fay" } }], via: "model",
-    });
+  test("where the two agree, the rules' exact arguments are used", () => {
+    expect(routed("what happened between Ada and Fay?", "connection_between", { first: "Ada", second: "Fay" })).toEqual({ calls: connection("Ada Vale", "Fay Brook"), via: "both" });
+    expect(routed("who worked for Fay", "relationships_of", { character: "Fay" })).toEqual({ calls: relationships("Fay Brook", "worked"), via: "both" });
   });
 
-  test("an invented season is dropped", () => {
-    expect(routed("show all the villains", "list_characters", { group: "villains", season: 1 }).calls).toEqual([{ name: "list_characters", arguments: { group: "villains" } }]);
+  test("the season always comes from the question", () => {
+    expect(routed("Ada's friends in season 2", "relationships_of", { character: "Ada", kind: "friends", season: 5 }).calls).toEqual([
+      { name: "relationships_of", arguments: { character: "Ada Vale", kind: "friends", season: 2 } },
+    ]);
+    expect(routed("Ada's friends", "relationships_of", { character: "Ada", kind: "friends", season: 1 }).calls).toEqual(relationships("Ada Vale", "friends"));
   });
 
-  test("a kind the model dropped is put back from the question", () => {
-    expect(routed("who worked for Fay", "relationships_of", { character: "Fay" }).calls).toEqual([{ name: "relationships_of", arguments: { character: "Fay", kind: "worked" } }]);
+  test("two people named, and the model says which one the question is about", () => {
+    const q = "who did Ada cheat on Ben Vale with";
+    expect(routeByRules(kg, q)).toEqual(connection("Ada Vale", "Ben Vale"));
+    expect(routed(q, "relationships_of", { character: "Ada", kind: "cheat" })).toEqual({ calls: relationships("Ada Vale", "cheat"), via: "model" });
+  });
+
+  test("in a loose span the name that is not a possessive is the subject", () => {
+    const q = "who are the enemies of Ada's husband Ben Vale";
+    expect(routed(q, "relationships_of", { character: "Ada's husband Ben Vale", kind: "enemies" })).toEqual({ calls: relationships("Ben Vale", "enemies"), via: "model" });
+  });
+
+  test("two people named and no kind from the model: the pair stands", () => {
+    const q = "is Ada on good terms with her son Cal";
+    const r = routed(q, "relationships_of", { character: "Ada" });
+    expect(r.via).toBe("rules");
+    expect(r.calls).toEqual(connection("Ada Vale", "Cal Vale"));
+  });
+
+  test("a misspelt name the model put in a name slot counts as a second person", () => {
+    const q = "has faye ever fought with Cal";
+    expect(routeByRules(kg, q)).toEqual(relationships("Cal Vale", "fought"));
+    expect(routed(q, "connection_between", { first: "faye", second: "Cal" })).toEqual({ calls: connection("Fay Brook", "Cal Vale"), via: "model" });
+    expect(routed(q, "relationships_of", { character: "faye" })).toEqual({ calls: connection("Fay Brook", "Cal Vale"), via: "model" });
+  });
+
+  test("a misspelt name inside a sentence, where the rules can only search", () => {
+    const q = "does faye have any enemies";
+    expect(routeByRules(kg, q)[0]!.name).toBe("search_story");
+    expect(routed(q, "relationships_of", { character: "faye", kind: "enemies" })).toEqual({ calls: relationships("Fay Brook", "enemies"), via: "model" });
   });
 
   test.each([
-    ["a name that is not in the question", "who is Fay?", "relationships_of", { character: "Ada" }],
+    ["a name that is not in the question", "who was poisoned?", "relationships_of", { character: "Ada" }],
     ["a name that matches no one", "who was poisoned?", "relationships_of", { character: "poisoned" }],
-    ["listing when the question has a topic", "the poison in season 2", "list_characters", { season: 2 }],
-    ["a group that is not one", "Ada's friends in season 2", "list_characters", { season: 2, group: "friends" }],
-  ])("falls back to the rules on %s", (_why, q, name, args) => {
+    ["one character when a group is asked for", "show all the villains", "relationships_of", { character: "villains" }],
+    ["a search when a character is named", "who is Fay?", "search_story", { text: "Fay" }],
+    ["a tool it was not given", "who is Fay?", "book_flight", { to: "Fay" }],
+  ])("the rules stand on %s", (_why, q, name, args) => {
     const r = routed(q, name, args);
     expect(r.via).toBe("rules");
     expect(r.doubt).toBeTruthy();
     expect(r.calls).toEqual(routeByRules(kg, q));
   });
 
-  test("no call at all falls back; a withheld call is considered", () => {
+  test("no call at all falls back; a withheld call is read all the same", () => {
     expect(routeWithModel(kg, "who is Fay?", []).via).toBe("rules");
-    expect(routeWithModel(kg, "Ada's family", [], [{ name: "relationships_of", arguments: { character: "Ada", kind: "family" } }]).via).toBe("model");
+    expect(routeWithModel(kg, "Ada's family", [], [{ name: "relationships_of", arguments: { character: "Ada", kind: "family" } }]).via).toBe("both");
   });
 });
 
