@@ -43,5 +43,3 @@ Previous Residents -
 - The audience never sees what's behind the door at the foot of the staircase.
 - Is dubbed the "Allison Home" on the Universal back lot.
 - Was originally constructed for filming in 1946.
-
-es:4349 Wisteria Lane

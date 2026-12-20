@@ -43,5 +43,3 @@ The morning after, Bree tells Orson that Alma raped him, and he finally tells he
 ### Post-Death
 
 When Susan Delfino decides to leave Wisteria Lane with her children, MJ Delfino and Julie Mayer, and granddaughter, Alma's ghost appeared alongside Martha Huber and Bradley Scott, in front of 4351 Wisteria Lane, and they watched the family as they drove away from the lane and began their new lives together. ("Finishing the Hat")
-
-de:Alma Hodge

@@ -145,7 +145,3 @@ Bree tells Karl about Orson's shady blackmail scheme, and Karl finds a way to sc
 ## See also
 
 - Desperate Housewives: The Complete Fifth Season
-
-fr:Saison 5
-pl:Sezon piąty
-ro:Sezonul 5

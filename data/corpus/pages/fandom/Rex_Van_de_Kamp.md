@@ -56,7 +56,7 @@ Bree comes home from somewhere, mad at Rex, but she assures him she isn't. He ev
 
 ### Season 1
 
-{{Quote|I know you still love me. Maisy told me. As of this moment, Rex, I am no longer your wife. I am going to find the most vindictive lawyer I can find. And together, we will eviscerate you. I will take away your money, your family, and your dignity. And I am thrilled you still love me. Because I want what's going to happen to you to hurt as much as humanly possible. I'm just so glad you didn't die before I told you that.|Bree Van de Kamp}}
+I know you still love me. Maisy told me. As of this moment, Rex, I am no longer your wife. I am going to find the most vindictive lawyer I can find. And together, we will eviscerate you. I will take away your money, your family, and your dignity. And I am thrilled you still love me. Because I want what's going to happen to you to hurt as much as humanly possible. I'm just so glad you didn't die before I told you that. — Bree Van de Kamp
 
 Rex attends Mary Alice's wake with Bree, Andrew and Danielle, while looking miserable. Later, at dinner, Andrew and Danielle complain about how they always have to have cuisine and never any normal food, Bree asks Rex to step in but he merely says "Pass the salt". The next night, Bree takes them out to a restaurant for a change. Whilst there, Rex tells her that he wants a divorce. She refuses to discuss her marriage in that place and goes to get him a salad. He eats it, chokes, and passes out as she put onions on it (which he is very allergic to). He has to go to the hospital and explais to Bree that he doesn't like this perfect version of her and much preferred her when she was loose and free. ("Pilot")
 

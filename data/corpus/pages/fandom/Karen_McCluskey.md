@@ -237,6 +237,3 @@ When Susan Delfino decides to leave Wisteria Lane with her children, MJ Delfino 
 ## Gallery
 
 Gallery of photographic stills released to promote the character.
-
-de:Karen McCluskey
-fr:Mary Alice Young

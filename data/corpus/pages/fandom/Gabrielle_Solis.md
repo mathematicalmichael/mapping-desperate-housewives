@@ -614,7 +614,8 @@ Gaby, Lynette and Bree are shocked to learn that Susan is moving from Wisteria L
 
 ### Later life
 
-<small>{{Quote|Gabrielle and Carlos Solis left the neighborhood the following year. This was after Carlos helped her develop a personal shopping website, which led to Gabrielle getting her own show on the Home Shopping Network. They soon bought a mansion in California, where they argued happily ever after."|Mary Alice Young}}</small>
+<small>Gabrielle and Carlos Solis left the neighborhood the following year. This was after Carlos helped her develop a personal shopping website, which led to Gabrielle getting her own show on the Home Shopping Network. They soon bought a mansion in California, where they argued happily ever after." — Mary Alice Young
+</small>
 
 Gabrielle's job led to Carlos helping her to develop her own personal shopping website as an extension of her current career. The website was such a success that Gaby was offered her own show called "Gabrielle's Closet''" where she would work as a TV personality on the Home Shopping Network. This show was also a smash success and led to Gaby becoming excessively rich, her, Carlos, Juanita and Celia then moved to a Californian mansion where her and Carlos argued happily ever after.("Finishing the Hat")
 
@@ -657,8 +658,3 @@ For a full list of Gabrielle's relationships, visit Gabrielle's family, Gabriell
 Gallery of photographic stills released to promote the character.
 
 <small>
-
-de:Gabrielle Solis
-es:Gabrielle Solis
-fr:Gabrielle Solis
-pl:Gabrielle Solis

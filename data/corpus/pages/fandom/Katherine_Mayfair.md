@@ -206,9 +206,3 @@ When Cherry was developing Katherine, a character with "a lot of Alpha female qu
 - Katherine is the only housewife to return after departing from the series and main cast.
 
 ## Gallery
-
-de:Katherine Mayfair
-fr:Katherine Simms
-es:Katherine Mayfair
-ro:Katherine Mayfair
-pl:Katherine Mayfair

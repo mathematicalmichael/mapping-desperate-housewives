@@ -27,6 +27,3 @@ Pete Romslo later calls Susan and Mike to the morge to identify a body who was t
 Romslo (now promoted to detective) is who Katherine goes to report that Wayne Davis had kidnapped her husband Adam Mayfair. Pete tells Katherine that he and Wayne are good friends and that he would never hurt anyone. He later calls Wayne and tells him that Katherine had stopped by and that she was crazy just like he said she was.
 
 After Katherine killed Wayne, Romslo(now realizing that Wayne was a bad person and Katherine was not crazy) told Katherine that it was obviously self-defense and she should go to the hospital right away. ("Free")
-
-fr:Pete Romslo
-ro:Pete Romslo

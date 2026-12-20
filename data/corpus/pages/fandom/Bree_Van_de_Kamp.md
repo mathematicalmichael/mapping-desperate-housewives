@@ -537,8 +537,3 @@ Gallery of photographic stills released to promote the character.
 
 And she's happy living off with her third husband and the show in she moved to Williams she is running for the mayor position she is in the Kentucky state senator now and we don't know her kids are but now
 And all I can think about is why do people not do this properly now everything is collapsed but this is this when we say woman's name her name is Billy Weston
-
-de:Bree Van de Kamp
-es:Bree Van de Kamp
-fr:Bree Van de Kamp
-pl:Bree Van de Kamp

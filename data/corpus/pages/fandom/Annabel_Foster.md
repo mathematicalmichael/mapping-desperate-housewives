@@ -23,5 +23,3 @@ Lynette is extremely jealous of her and has been doing anything she can to break
 ## Trivia
 
 - She had no relation with Melanie Foster as far as we know, except that they both lived in Chicago.
-
-de:Annabel Foster

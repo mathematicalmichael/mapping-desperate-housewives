@@ -40,7 +40,8 @@ Lynette brought Penny home one day in the car, but she got a call from work. She
 
 ### Season 1
 
-> I love my kids so much, I'm so sorry they have me as a mother.|Lynette Scavo}}
+> I love my kids so much, I'm so sorry they have me as a mother. — Lynette Scavo
+
 > A one-year-old Penny is taken to Mary Alice's wake after her suicide. On the journey to the house, Penny's mother, Lynette, struggles to push the buggy, hold food and control Penny's three brothers. When the boys misbehave during the wake, Lynette gives Penny to a stranger while she controls them. Three days later, Lynette takes Penny to the supermarket when her mother lies about how much she enjoys parenting. Later at home, Lynette attempts to feed Penny, but Penny accidentally throws baby food at Lynette's face. Lynette is then relieved when Tom returns home from work and they leave Penny downstairs in her high chair whilst they go upstairs to have sex. ("Pilot")
 > Penny is with Lynette, Porter, Preston and Parker when they go for a car journey one day. ("Ah, But Underneath") Penny is later seen being fed by Lynette. ("Who's That Woman?") Penny is later taken to the park by Lynette. During their trip Lynette runs into Jordana Geist, the woman who suggested taking ADD medication to keep her energy up. ("Anything You Can Do") When left alone with her children, Lynette becomes overwhelmed with the stress and noise that her children are making. She imagines herself having a nervous breakdown, in which Penny starts to cry. Lynette leaves Penny with Susan when she goes to a park where she begins to cry and explains to Bree and Susan, who left Danielle with the children, that she's a bad mother. Later, Penny is with Lynette at a park as she watches her children playing. ("Guilty")
 > After the current stress she's been induced to, Lynette demands a nanny to help care for Penny and her brothers. Tom looks after the kids for a while, allowing Lynette to have some time to rest. Lynette later takes Penny to the park when she comes across Claire, a seemingly perfect nanny. She tries to persuade Claire to be her nanny, and she agrees. ("Suspicious Minds") Worried about leaving her children with Claire, the new nanny, Lynette sets up cameras to see how good she is with them. After being assured they're in good hands, Lynette gets jealous because Claire seems to be a better mother than her. As Lynette leaves the house one day, Claire holds Penny and she and the children wave goodbye to their mother, who seems reluctant to leave them with Claire. ("Come Back to Me")
@@ -51,7 +52,7 @@ Lynette brought Penny home one day in the car, but she got a call from work. She
 > Lynette is forced to take Penny to her job interview at Parcher & Murphy and leave her with a receptionist while she has her meeting with future bosses Ed Ferrara and Nina Fletcher. However, during the interview, she notices that the receptionist has left Penny lying on his desk, crying helplessly, while he flirted with a co-worker. Lynette rushes to get Penny back and is forced to change her diaper during the remainder of the interview. Lynette shows she can multi-task by making her pitch and whiping off her daughter's bottom. Ed is impressed and hires her on the spot, much to Nina's displeasure. ("Next")
 > While Lynette has her morning tea in the kitchen, Penny sits in her high chair, Tom does the newspaper puzzles, and Parker handles some drawings of his. Later, after Penny spits up on some sheets, Lynette and Tom fight over cleaning them. ("You Could Drive a Person Crazy") Penny is in her playpen on the front porch of her house when her mother, Lynette, brings Parker a backpack and tells him Tom will be taking him to school. ("You'll Never Get Away from Me")
 > ### Season 3
-> {{Quote|More, please.
+> More, please.
 
 ### Season 4
 
@@ -72,7 +73,7 @@ After Tom is forced to let go of his entire staff at the pizza place because he 
 
 ### Season 6
 
-> You forgot my birthday. Wow...}}
+> You forgot my birthday. Wow...
 > Penny attends the wedding of Mike and Susan Delfino in the season premiere, along with her family. In "Never Judge a Lady by Her Lover", she is told by her parents that they are expecting a new set of twins. Just like her pre-existing siblings, Penny doesn't take the news well: she tells her parents that if the twins are boys, she is outta there!
 > When Carlos finds out that Lynette had been concealing her pregnancy from him in order to hold on to a promotion, he challenges her to work on a difficult task overnight, thus forcing her to miss Penny's Christmas pageant at school, which she attends every year. Penny is saddened by this, and after the family's headed out of the house, Lynette feels remorseful and tells them to wait up. She is fired the following day, after she fails to complete her task, and Carlos tells her that if she hadn't gone to Penny's pageant she might be able to pull it off.
 > After she lost her job, Lynette and her daughter cut coupons because they need to save up money now. Penny's excited by this.
@@ -95,7 +96,7 @@ After Tom is forced to let go of his entire staff at the pizza place because he 
 > In the season finale, Lynette is applying make-up in her bathroom and sprinkles some powder on Penny's nose as a joke. She tells her mom she looks really pretty, and Lynette thanks her and asks her whether his father is dressed yet, to which she responds that he's not back yet. She asks her from where, and she says she doesn't know, he left while Lynette was in the shower. Lynette puts away her make-up and walks into her bedroom, noticing Tom's suitcase isn't where he had left it anymore, thus giving her the impression that he had finally left her. She asks her daughter if she's seen it, and Penny says she hasn't. Lynette gets sad. Penny asks her if she can try on her lipgloss, to which her mom says "Sure" as she continues to look to the wall in front of her, with nothing leaning against it.
 > Lynette then arrives at Renee's house for the first part of the progressive dinner party, and Susan tells her she should have a talk with Penny, who was over watching MJ that day and seemed to be a little upset. Lynette asks her about what, and Susan says that she's not sure if she'd seen her parents arguing, but she had it in her mind that they were splitting up, and Susan reassured her that nothing would ever happen to break her parents up. However, she then notices her friend's reaction, and realizes what is going on. Lynette tells Susan that Tom left her, and her friend is shocked.
 > ### Season 8
-> {{Quote|He loves you Penny...we both do. There's no bad guys here, there's just people trying to figure things out. And there's one of those people, and I know he would love to play catch with his daughter.
+> He loves you Penny...we both do. There's no bad guys here, there's just people trying to figure things out. And there's one of those people, and I know he would love to play catch with his daughter.
 
 In the eighth season premiere, it is revealed that Tom has been sleeping in Bree Van de Kamp's office, trying to keep from his kids the fact that he and his wife have separated. However, by the end of the episode, the Scavo couple decides to come clean to Penny and Parker.
 Afterwards, Tom moves out, and Lynette is left at their house with the kids, including Penny, who seems to adjust well to the new lifestyle brought on by her parents' separation. Penny often goes on visitations with her father. In "School of Hard Knocks", she is given a tablet by her mother, who'd recently started to suspect that her husband was seeing someone else. The purpose of this gift was to get Penny to give her mother a virtual tour of Tom's new bachelor pad, which allowed Lynette to get a glimpse of him talking to a beautiful young woman. Lynette is devastated, and won't even stay logged on long enough to help her daughter with her math homework.
@@ -120,5 +121,3 @@ After being offered a job in New York by Katherine Mayfair, Lynette accepts it a
 ## Gallery
 
 Gallery of photographic stills released to promote the character.
-
-de:Penny Scavo

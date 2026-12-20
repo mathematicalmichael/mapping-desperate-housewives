@@ -56,5 +56,3 @@ When Gabrielle sees John dropping her off after work, she is furious with John f
 John Rowland was viewed as a sex symbol for the show during its first season. John, who USA Today described as "buff 'n' sweaty", became popular with mothers who watched the show and helped Metcalfe become established as "the [show's] hottest sex symbol". Longoria attributed John's appeal to the fact that he was seen shirtless in every episode, also describing him as "a really innocent young kid who hasn't been tainted by the world. And I think that's very endearing to people who watch." While reviewing the first season finale, Ann Hodgman of Entertainment Weekly stated that her interest in the Gabrielle and Carlos storyline was ruined by John telling Carlos about the affair rather than Carlos discovering it himself.
 
 ## References
-
-pl:Znajomi Gabrielle Solis#John Rowland

@@ -26,7 +26,7 @@ Last: "Finishing the Hat"
 Count: 45
 Seasons: S7 • S8
 
-> I hate to see people crying. It reminds me how little I actually care about others.}}
+> I hate to see people crying. It reminds me how little I actually care about others.
 > Renee Faulkner (previously Perry) is one of the main protagonists and titular characters of Desperate Housewives. A narcissistic diva from Manhattan, Renee is a sexy and sophisticated party-girl by nature who became disenchanted with her humdrum lifestyle and decided to move to Wisteria Lane, in close proximity to her sorority sister from college, Lynette. Renee ruffles the other housewives' feathers with her aggressive behavior but eventually develops close friendships with her neighbors.
 > ## Biography
 > ### Early life
@@ -55,7 +55,7 @@ Seasons: S7 • S8
 > Renee and Lynette design Tom's office however Lynette wants to design it differently to how Tom wants it, Renee changes Lynette's design to Tom's under her nose and Tom is thankful that at least one of them understood him. ("I'll Swallow Poison on Sunday") Renee thinks it's a bad idea that Bree is going on a date with Chuck without knowing anything about him beforehand, she convinces Bree to find out more. Renee does all of the research on him and hands it to Bree, she finds out that he is still married. ("Then I Really Got Scared")
 > Renee helps Bree and goes to Chuck's ex-wife's shop in order to make her happy with purchases and sign the divorce papers. Renee reveals to the girls after receiving a text from Doug that he has been hassling her. She assumes it is because he wants to get back together with her, however, Bob reveals to her that Doug is actually marring Tina as he is a sports fan. Renee then has a very brief, albeit, very full, relationship with her bartender, Edgar. She is the first to find out that Tom and Lynette are separated, to which she offers her consolment. ("Come on Over for Dinner")
 > ### Season 8
-> {{Quote|Renee Perry waited many months for a proposal, and for many months she had been disappointed. There had been a cozy evening by the fire that didn’t go the way she had hoped. A romantic moment in Wisteria Park that wasn’t so romantic after all. And a beautiful picnic by a lake that turned out to be nothing more than a picnic. So, when disappointment struck again, Renee decided to speak up.
+> Renee Perry waited many months for a proposal, and for many months she had been disappointed. There had been a cozy evening by the fire that didn’t go the way she had hoped. A romantic moment in Wisteria Park that wasn’t so romantic after all. And a beautiful picnic by a lake that turned out to be nothing more than a picnic. So, when disappointment struck again, Renee decided to speak up.
 > — Mary Alice Young
 
 Ben Faulkner arrives on the lane and he is Renee's first order of business. She immediately hits on him however, he strangely turns her down, which Renee is not used to. ("Secrets That I Never Want to Know")
@@ -119,6 +119,3 @@ When the character's multi-arc ongoing storyline involing Tom was revealed, crit
 ## Gallery
 
 Gallery of photographic stills released to promote the character.
-
-fr:Renée Perry
-de:Renee Perry

@@ -991,8 +991,7 @@
     "[fandom] Susan",
     "[fandom] Cast",
     "[fandom] Trivia",
-    "[fandom] Other Languages",
-    "[fandom] Video"
+    "[fandom] Other Languages"
    ],
    "sources": {
     "wikipedia": {
@@ -4944,6 +4943,13 @@
     "[fandom] Intro",
     "[fandom] Summary",
     "[fandom] Synopsis",
+    "[fandom] Teaser",
+    "[fandom] Act I",
+    "[fandom] Act II",
+    "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Epilogue",
     "[fandom] Notes",
     "[fandom] Quotes",
     "[fandom] Cast"
@@ -5607,6 +5613,9 @@
     "[fandom] Act I",
     "[fandom] Act II",
     "[fandom] Act III",
+    "[fandom] Act IV",
+    "[fandom] Act V",
+    "[fandom] Act VI",
     "[fandom] Production",
     "[fandom] Trivia",
     "[fandom] Goofs",

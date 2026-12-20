@@ -50,5 +50,3 @@ Former Residents
 - This house as appeared in a number of other films and television series including: One Desire (1955), The Car (1977), Dragnet, and Adam 12.
 - Referred to as the "Cromwell Home" on the Universal back lot.
 - House has an unknown date of construction for filming.
-
-es:4350 Wisteria Lane

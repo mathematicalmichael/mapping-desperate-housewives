@@ -65,5 +65,3 @@ The wedding day has arrived and Renee is being Bridezilla towards everyone as sh
 ## Gallery
 
 Gallery of photographic stills released to promote the character.
-
-de:Ben Faulkner

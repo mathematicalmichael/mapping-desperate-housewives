@@ -40,5 +40,3 @@ The vast majority of the episodes are titled after lyrics by composer/lyricist S
 ## References
 
 ## External links
-
-it:Desperate Housewives#Episodi

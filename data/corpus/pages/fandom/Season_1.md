@@ -144,8 +144,3 @@ In the first season finale, Bree and Rex make amends but tragedy hits the Van De
 ## See Also
 
 - Desperate Housewives: The Complete First Season
-
-de:1.Staffel
-fr:Saison 1
-pl:Sezon pierwszy
-ro:Sezonul 1

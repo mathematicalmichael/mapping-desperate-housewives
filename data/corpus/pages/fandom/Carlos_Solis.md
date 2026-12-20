@@ -146,5 +146,3 @@ Carlos helps his wife Gabrielle to develop her own personal shopping website as 
 ## Gallery
 
 Gallery of photographic stills released to promote the character.
-
-es:Carlos Solis

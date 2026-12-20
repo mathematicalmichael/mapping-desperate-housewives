@@ -31,7 +31,7 @@ Last: "Finishing the Hat"
 Count: 179; (17 physical appearances)
 Seasons: S1 • S2 • S3 • S4 • S5 • S6 • S7 • S8
 
-{{quote|Oh, Mary Alice, what did you do?|Susan Mayer}}
+Oh, Mary Alice, what did you do? — Susan Mayer
 
 Mary Alice Young (formerly Angela Forrest) (November 18, 1965 — September 26, 2004) is the omniscient narrator of Desperate Housewives, as well as one of its titular characters and occasional protagonists. A warm, seemingly happy suburban housewife, Mary Alice broke the thin layer of perfection covering Wisteria Lane the day she put a gun to her head and shot herself. From then on, and from her elevated state of point of view, Mary Alice has been waxing poetic on the not-so-perfect lives of all of her friends, neighbors and family members, as well as other residents of Wisteria Lane. No one there is safe from Mary Alice's insightful observations and intimate knowledge.
 
@@ -176,8 +176,3 @@ The character is played by actress Brenda Strong, and narrates the series from b
 ## Gallery
 
 Gallery of photographic stills released to promote the character.
-
-de:Mary Alice Young
-fr:Mary Alice Young
-pl:Mary Alice Young
-ro:Mary Alice Young

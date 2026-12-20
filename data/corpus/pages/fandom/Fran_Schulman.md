@@ -11,7 +11,7 @@ Place: USA
 Profession: Socialite
 Family: Mark Schulman - Late Husband
 
-{{Quote|Truth is, we're all just an accident or a tumor or a bad investment away from standing in line for free soup.}}
+Truth is, we're all just an accident or a tumor or a bad investment away from standing in line for free soup.
 
 Fran Schulman was the once beautiful and rich friend of Gabrielle Solis, but she became homeless after her husband, Mark, passed away.
 

@@ -15,7 +15,7 @@ Residence: Fairview, Eagle State, USA (formerly); Salt Lake City, Utah, USA (for
 House: 4350 Wisteria Lane; 4356 Wisteria Lane
 Occupation: Retired; Nurse at Dorothy Drake Rehabilitation Center
 Relatives: Millicent Tilman † (mother); Beth Young † (daughter); Martha Huber † (sister); Mason Huber † (brother-in-law); Paul Young (former son-in-law)
-Enemies: Paul Young; Mary Alice Young †; [Susan Delfino]]; Mike Delfino †; Zach Young; Karen McCluskey †; Martha Huber † (formerly)
+Enemies: Paul Young; Mary Alice Young †; [Susan Delfino; Mike Delfino †; Zach Young; Karen McCluskey †; Martha Huber † (formerly)
 Height: 5 ft 8 in (173 cm)
 Eyes: Blue
 Hair: Brown

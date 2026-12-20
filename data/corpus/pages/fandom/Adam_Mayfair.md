@@ -47,5 +47,3 @@ In the Season 4 finale, Adam and Katherine seemed to have re-kindled their marri
 ## Season 8
 
 Adam is briefly seen in a flashback of Mike's in You Take for Granted.
-
-de:Adam Mayfair
