@@ -36,4 +36,5 @@ Attribution-ShareAlike terms as its sources (not under this repository's MIT lic
 which covers the code and the graph's structure). Each corpus file names the page and
 revision it came from and links to it; the revision history at that link lists the
 authors. The text was converted from wiki markup to plain text and regrouped by
-episode; nothing was reworded.
+episode; nothing was reworded. The same holds for the quotes copied from the corpus into
+the evidence; [`../LICENSE.md`](../LICENSE.md) sets out which text is under which licence.

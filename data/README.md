@@ -17,6 +17,6 @@ make review-check                # validate the season reviews
 make review-merge                # rebuild graph.json from the reviews
 ```
 
-The text under `corpus/` comes from Wikipedia and the Desperate Housewives Wiki and is
-under their Creative Commons Attribution-ShareAlike licences, not this repository's MIT
-licence; `sources/README.md` has the details.
+The text under `corpus/` and the quotes in the evidence come from Wikipedia and the
+Desperate Housewives Wiki and are under their Creative Commons Attribution-ShareAlike
+licences, not this repository's MIT licence; see [`LICENSE.md`](LICENSE.md).
