@@ -291,7 +291,7 @@
           "source": "fandom",
           "section": "Susan",
           "quote": "Julie plans to leave town, as Karl has left her a substantial amount of money in his will, and she wants to visit with cousins on the East coast",
-          "claim": "She leaves town in S06E12; after that she is seen only in the S06E20 flashbacks."
+          "claim": "She plans to leave town in S06E12 and is not credited again until S06E20, where she is seen only in flashbacks."
         }
       ],
       "note": ""
@@ -1471,6 +1471,84 @@
       "proposed": {
         "name": "Paige Scavo",
         "group": "child"
+      }
+    },
+    {
+      "id": "lukerayfield",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S06E17",
+          "source": "fandom",
+          "section": "Gabrielle and Angie",
+          "quote": "Heidi then walks away, and Gaby sees her former agent, Luke Rayfield, who is happy to see her, but tells her that Ana is a spoiled diva who needs to work on her attitude. He also says she walked out of her latest job with her boyfriend.",
+          "claim": "Luke Rayfield, Gabrielle's former agent, appears in S06E17 in New York, where he now represents Ana."
+        },
+        {
+          "episode": "S06E17",
+          "source": "fandom",
+          "section": "Gabrielle and Angie",
+          "quote": "Gaby admits to Luke she was a little bitchy, but not any more than the other girls, but he lets her know she was the queen, no one was as bad as she was, which is why she went down so fast.",
+          "claim": "He is the one who tells Gabrielle the truth about how her modelling career ended."
+        }
+      ],
+      "note": "New character (added in audit). He is named in S06E15 as the contact through whom Gabrielle gets Ana to New York and appears in S06E17 only. A minor figure: he has no wiki page of his own in the corpus.",
+      "proposed": {
+        "name": "Luke Rayfield",
+        "group": "employer"
+      }
+    },
+    {
+      "id": "brentavedon",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S06E16",
+          "source": "fandom",
+          "section": "Katherine",
+          "quote": "Katherine discusses the dream with Dr. Avedon, worried about her possible attraction to Robin. Dr. Avedon tells her she should instead focus on getting better, as she is still fragile from her nervous breakdown, and suggests she ask Robin to move out of her house.",
+          "claim": "Dr. Avedon is Katherine's psychiatrist; in S06E16 he advises her to have Robin move out."
+        },
+        {
+          "episode": "S06E13",
+          "source": "fandom",
+          "section": "Cast",
+          "quote": "Richard Gilliland - Dr. Brent Avedon",
+          "claim": "He is also credited in S06E13, the episode in which Katherine talks to her psychiatrist at the clinic."
+        }
+      ],
+      "note": "New character (added in audit): Katherine's psychiatrist, in S06E13 and S06E16.",
+      "proposed": {
+        "name": "Dr. Brent Avedon",
+        "group": "outsider",
+        "aliases": [
+          "Dr. Avedon"
+        ]
+      }
+    },
+    {
+      "id": "teresapruitt",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S06E23",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "She is visited by a priest on her death bed, and lets him know she did not retire from her job, she quit out of guilt over something awful she did.",
+          "claim": "Teresa Pruitt, a dying former maternity nurse at Fairview Memorial, confesses to a priest that she did something terrible there."
+        },
+        {
+          "episode": "S06E23",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "One of the men of the board says he knows one of the families involved, as they live next to him, on Wisteria Lane. Mr. Chase then tells him maybe he should be the one to break the news to the family, but the man doesn't how he could go about saying the child they’ve raised and loved for years isn’t really their own?",
+          "claim": "What she did concerns a family on Wisteria Lane whose child is not really theirs; the season ends without saying which family."
+        }
+      ],
+      "note": "New character (added in audit). She appears only in the finale, but her deathbed confession runs through it (Acts I, III and VI) and is the mystery the season closes on. Season 6 shows no tie between her and any other character in the graph, so no relationship is proposed.",
+      "proposed": {
+        "name": "Teresa Pruitt",
+        "group": "outsider"
       }
     }
   ],
@@ -3541,10 +3619,10 @@
       "evidence": [
         {
           "episode": "S06E17",
-          "source": "wikipedia",
-          "section": "Summary",
-          "quote": "After finding a picture of Sam as a toddler with Rex, Bree discovers that Sam is Rex's illegitimate son.",
-          "claim": "Sam is the son of Bree's late first husband Rex."
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "She is appalled to see a photograph of a younger Sam accompanied by her late first husband, Rex. Sam walks in and finds Bree holding the picture. She asks him what it’s all about, and Sam reveals to her that Rex was his father, and that he never intended for Bree to find out this way.",
+          "claim": "Sam is the son of Rex, Bree's late first husband, which is what makes Bree his stepmother."
         },
         {
           "episode": "S06E18",
@@ -5264,7 +5342,7 @@
         "target": "andrew",
         "type": "neighbor",
         "kind": "friend",
-        "description": "Close friends since their teens; Andrew is Julie's confidant."
+        "description": "Close friends over the years; Andrew is Julie's confidant."
       }
     },
     {
@@ -5356,6 +5434,244 @@
         "type": "family",
         "kind": "sibling",
         "description": "Twin brothers."
+      }
+    },
+    {
+      "id": "orson-andrew-parent",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S06E19",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "At home, Orson prepares some hot cocoa for his wife, and Bree is depressed because she knows her son tried to ruin her. However, her husband points out that the ruse meant to sabotage her is way too clever to have been thought out by Andrew, implying Sam might be behind it.",
+          "claim": "Orson is the husband of Andrew's mother, that is, Andrew's stepfather; here he defends Andrew to Bree and points at Sam instead."
+        },
+        {
+          "episode": "S06E18",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Andrew and Orson later team up to expose Sam's true intentions.",
+          "claim": "The two join forces against Sam."
+        },
+        {
+          "episode": "S06E23",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Andrew tells her she can’t do this, and Orson backs him up.",
+          "claim": "In the finale Orson sides with Andrew against Bree's decision to give in to Sam's blackmail."
+        }
+      ],
+      "note": "New record (added in audit); the graph has no tie between Orson and Andrew. Kind 'parent' is used in its step-parent sense (Orson, the source, is married to Andrew's mother). No S06 episode file uses the word stepfather: the tie follows from the S06E19 quote, and the two act together as family in the Sam Allen storyline (S06E18-E23).",
+      "proposed": {
+        "source": "orson",
+        "target": "andrew",
+        "type": "family",
+        "kind": "parent",
+        "description": "Stepfather and stepson."
+      }
+    },
+    {
+      "id": "lynette-julie-friend",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S06E02",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "At the hospital, Lynette tells Susan that Julie had confided in her that she might be pregnant.",
+          "claim": "Julie had confided her pregnancy scare to Lynette rather than to her mother."
+        },
+        {
+          "episode": "S06E07",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Julie reluctantly reveals to Lynette that Nick is the man she was having the affair with. Lynette tells Julie she will take care of it and promises not to tell Susan.",
+          "claim": "Julie tells Lynette that her married lover was Nick; Lynette keeps it from Susan and warns Nick off."
+        },
+        {
+          "episode": "S06E07",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "After learning of Julie's past affair with Nick, Lynette and Tom, suspecting that Nick strangled Julie, inform the police about the affair.",
+          "claim": "Out of concern for Julie, Lynette and Tom report Nick to the police."
+        }
+      ],
+      "note": "New record (added in audit). Lynette is the adult Julie confides in during the attack storyline (S06E02, S06E07), which is how the affair with Nick reaches the police.",
+      "proposed": {
+        "source": "lynette",
+        "target": "julie",
+        "type": "neighbor",
+        "kind": "friend",
+        "description": "Julie confides in Lynette, her mother's friend, about things she keeps from Susan."
+      }
+    },
+    {
+      "id": "susan-angie-neighbor",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S06E03",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Susan confronts Danny about Julie and pins him underneath a car he is fixing, prompting Angie to threaten Susan. After evidence of Danny's innocence surfaces, Susan makes amends with Angie.",
+          "claim": "Susan accuses Angie's son of attacking Julie and Angie threatens her; once Danny is cleared Susan makes amends."
+        },
+        {
+          "episode": "S06E06",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "As Katherine begins to question Angie's past, Angie convinces Susan that Katherine may have strangled Julie as an act of revenge.",
+          "claim": "Later Angie turns Susan's suspicion onto Katherine."
+        }
+      ],
+      "note": "New record (added in audit). The graph links Angie, the season's new housewife, to none of the other leads; season 6 shows her and Susan as neighbours who fall out over Danny and make up (S06E02-E06), not as close friends.",
+      "proposed": {
+        "source": "susan",
+        "target": "angie",
+        "type": "neighbor",
+        "kind": "neighbor",
+        "description": "Neighbours; they clash when Susan accuses Angie's son of attacking Julie, then make peace."
+      }
+    },
+    {
+      "id": "gabrielle-eddie-friend",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S06E20",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Later, he becomes her helper with all sorts of chores, including painting nails, and also becomes her confidant and closest friend, as Gaby can't stand the women on the street.",
+          "claim": "In the flashback to Gabrielle's first summer on the lane, nine-year-old Eddie becomes her helper, confidant and closest friend."
+        },
+        {
+          "episode": "S06E20",
+          "source": "fandom",
+          "section": "Gabrielle",
+          "quote": "Gaby comes outside, where Eddie is striking a bush with a stick repeatedly, and lets him down gently, telling him they should make new friends in their own age brackets. Eddie storms off angrily.",
+          "claim": "At Carlos's urging she ends the friendship gently; Eddie takes it badly."
+        }
+      ],
+      "note": "New record (added in audit). It is shown only in the S06E20 flashbacks; no S06 file describes the two together in the present. It belongs to the season because the episode depicts it, as one of the ways the women of the lane shaped Eddie.",
+      "proposed": {
+        "source": "gabrielle",
+        "target": "eddie",
+        "type": "neighbor",
+        "kind": "friend",
+        "description": "When Gaby was new to the lane, the young Eddie was her helper and closest friend until she let him down."
+      }
+    },
+    {
+      "id": "bree-eddie-employer",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S06E20",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Bree hired Eddie to do some house work on a Wednesday. He painted the exterior of the house. Bree gives him some money for a job well done, and Eddie notices she's given him extra.",
+          "claim": "In the flashback Bree hires the teenage Eddie to paint her house and pays him."
+        },
+        {
+          "episode": "S06E20",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Eddie comes back to work for Bree, but solely because he needs the money. She takes the opportunity to apologize to him, and reassures him he will find some girl out there.",
+          "claim": "He goes on working for her after her visit to his mother about his crush on Danielle ends in his humiliation."
+        }
+      ],
+      "note": "New record (added in audit). It is shown only in the S06E20 flashbacks, and it is odd-job work, not a lasting post; it is recorded because the episode builds Bree's part in Eddie's story on it. Drop it if casual work is below the bar.",
+      "proposed": {
+        "source": "bree",
+        "target": "eddie",
+        "type": "employment",
+        "kind": "employer",
+        "description": "Bree hired the teenage Eddie for work around her house."
+      }
+    },
+    {
+      "id": "katherine-brentavedon-professional",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S06E13",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "Meanwhile, Katherine speaks to her psychiatrist at a mental clinic. She says the medicine is working, but she now realizes the person she has become and how much she has hurt her neighbors and friends.",
+          "claim": "Katherine is treated by a psychiatrist at the clinic after her breakdown (the S06E13 cast list credits Dr. Brent Avedon)."
+        },
+        {
+          "episode": "S06E16",
+          "source": "fandom",
+          "section": "Katherine",
+          "quote": "Katherine discusses the dream with Dr. Avedon, worried about her possible attraction to Robin. Dr. Avedon tells her she should instead focus on getting better, as she is still fragile from her nervous breakdown, and suggests she ask Robin to move out of her house.",
+          "claim": "Back on the lane she still sees Dr. Avedon, who advises her to have Robin move out."
+        }
+      ],
+      "note": "New record (added in audit), with the new character brentavedon.",
+      "proposed": {
+        "source": "katherine",
+        "target": "brentavedon",
+        "type": "employment",
+        "kind": "professional",
+        "description": "Katherine's psychiatrist after her breakdown."
+      }
+    },
+    {
+      "id": "gabrielle-lukerayfield-professional",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S06E15",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "She says she just got a call from her good friend, Luke Rayfield, the man who picked Gaby up when she was a struggling model and he was a struggling photographer.",
+          "claim": "Luke worked with Gabrielle when she was starting out as a model; she turns to him to get Ana to New York."
+        },
+        {
+          "episode": "S06E17",
+          "source": "fandom",
+          "section": "Gabrielle and Angie",
+          "quote": "Gaby admits to Luke she was a little bitchy, but not any more than the other girls, but he lets her know she was the queen, no one was as bad as she was, which is why she went down so fast.",
+          "claim": "Luke, called her former agent in this episode, tells her that her own behaviour ended her career."
+        }
+      ],
+      "note": "New record (added in audit), with the new character lukerayfield. Kind 'professional' follows S06E17's 'her former agent'; S06E15 also has Gabrielle call him her good friend.",
+      "proposed": {
+        "source": "gabrielle",
+        "target": "lukerayfield",
+        "type": "employment",
+        "kind": "professional",
+        "description": "Luke was Gaby's agent in her modelling days and still does her favours."
+      }
+    },
+    {
+      "id": "lukerayfield-ana-professional",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S06E17",
+          "source": "fandom",
+          "section": "Gabrielle and Angie",
+          "quote": "Heidi then walks away, and Gaby sees her former agent, Luke Rayfield, who is happy to see her, but tells her that Ana is a spoiled diva who needs to work on her attitude. He also says she walked out of her latest job with her boyfriend.",
+          "claim": "Luke is managing Ana's modelling work in New York and complains about her attitude."
+        },
+        {
+          "episode": "S06E17",
+          "source": "fandom",
+          "section": "Gabrielle and Angie",
+          "quote": "Gaby finds Ana and admits that she only sent him to New York to be away from Danny, and Luke was doing her a favor, but it also turned out she did him a favor because he believes Ana has a lot of potential.",
+          "claim": "He took Ana on as a favour to Gabrielle but thinks she has real potential."
+        }
+      ],
+      "note": "New record (added in audit), with the new character lukerayfield.",
+      "proposed": {
+        "source": "lukerayfield",
+        "target": "ana",
+        "type": "employment",
+        "kind": "professional",
+        "description": "Luke represents Ana as a model in New York."
       }
     }
   ]
