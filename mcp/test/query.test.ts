@@ -78,6 +78,13 @@ describe("relationships_of", () => {
     expect(ids(relationshipsOf(kg, { character: "Fay", kind: "boss" }))).toEqual([]);
     expect(ids(relationshipsOf(kg, { character: "Fay", kind: "victims" }))).toEqual(["fay-ben-killer"]);
     expect(ids(relationshipsOf(kg, { character: "Ben Vale", kind: "victims" }))).toEqual([]);
+    // The inverse readings: the same records, asked for from the target's end.
+    expect(ids(relationshipsOf(kg, { character: "Ben Vale", kind: "killed by" }))).toEqual(["fay-ben-killer"]);
+    expect(ids(relationshipsOf(kg, { character: "Fay", kind: "killed by" }))).toEqual([]);
+    expect(ids(relationshipsOf(kg, { character: "Ben Vale", kind: "killer" }))).toEqual(["fay-ben-killer"]);
+    expect(ids(relationshipsOf(kg, { character: "Gus", kind: "works for" }))).toEqual(["fay-gus-employer"]);
+    expect(ids(relationshipsOf(kg, { character: "Fay", kind: "works for" }))).toEqual([]);
+    expect(ids(relationshipsOf(kg, { character: "Gus", kind: "hired by" }))).toEqual(["fay-gus-employer"]);
   });
 
   test("a role the descriptions cannot settle keeps the candidates and says so", () => {
@@ -88,11 +95,22 @@ describe("relationships_of", () => {
   });
 
   test("the label shown for a role reads back as the same filter", () => {
-    for (const word of ["dad", "mom", "parents", "son", "kids", "husband", "boss", "employees", "victims"]) {
+    for (const word of ["dad", "mom", "parents", "son", "kids", "husband", "boss", "employees", "victims", "killed by", "works for", "grandma", "grandkids", "mother-in-law", "cousins"]) {
       const first = toKind(word)!;
       const again = toKind(first.label)!;
-      expect([again.label, again.side, again.role?.label]).toEqual([first.label, first.side, first.role?.label]);
+      expect([again.label, again.side, again.role?.label, again.derive]).toEqual([first.label, first.side, first.role?.label, first.derive]);
     }
+  });
+
+  test("a kind's own label asks for the whole kind, not one end of it", () => {
+    // The Ask panel shows the label in an editable field and submits it back.
+    for (const word of ["adopted", "killed", "hired", "married", "siblings"]) {
+      const first = toKind(word)!;
+      const again = toKind(first.label)!;
+      expect([again.label, again.side, again.role]).toEqual([first.label, undefined, undefined]);
+    }
+    expect(toKind("family (parent and child)")!.side).toBeUndefined();
+    expect(toKind("employment (employer)")!.side).toBeUndefined();
   });
 });
 
@@ -205,11 +223,43 @@ describe("callTool and rendering", () => {
     expect(text).toContain("UNVERIFIED: no evidence on record.");
   });
 
-  test("legacy cites are labelled unverified and capped", () => {
+  test("a directed kind names its source and points at its target", () => {
+    const text = renderResult(relationshipsOf(kg, { character: "Ben Vale" }), kg);
+    expect(text).toContain("- Fay Brook (killer) → Ben Vale [antagonistic/killer, S2]");
+    expect(text).toContain("- Ada Vale ↔ Ben Vale [family/spouse, S1-2]");
+    expect(renderResult(relationshipsOf(kg, { character: "Cal" }), kg)).toContain("- Ada Vale (parent) → Cal Vale [family/parent, S1-3]");
+  });
+
+  test("the more relationships match, the less of each one's evidence is quoted", () => {
+    // One character tied to n others, each tie with five citations.
+    const crowd = (n: number) => buildGraph({
+      characters: [{ id: "hub", name: "Hub", seasons: [1], group: "housewife" }, ...Array.from({ length: n }, (_, i) => ({ id: `p${i}`, name: `Person ${i}`, seasons: [1], group: "neighbor" }))],
+      relationships: Array.from({ length: n }, (_, i) => ({
+        id: `hub-p${i}`, source: "hub", target: `p${i}`, type: i % 2 ? "neighbor" : "family", kind: i % 2 ? "friend" : "other-family", seasons: [1],
+        description: `Tie number ${i}.`, status: "verified",
+        evidence: Array.from({ length: 5 }, (_, j) => ({ episode: `S01E0${j + 1}`, source: "fandom", section: "Act I", quote: `Quote ${j} of tie ${i}, long enough to cost something when repeated.` })),
+      })),
+    });
+    const text = (n: number) => renderResult(relationshipsOf(crowd(n), { character: "Hub" }));
+    const quotes = (s: string) => s.split("\n").filter((l) => l.includes("evidence:")).length;
+    expect(quotes(text(2))).toBe(6);
+    expect(quotes(text(5))).toBe(10);
+    expect(quotes(text(10))).toBe(10);
+    const big = text(70);
+    expect(quotes(big)).toBe(8);
+    expect(big.split("\n").filter((l) => l.startsWith("- ")).length).toBe(30);
+    expect(big).toContain("… and 40 more not listed (");
+    expect(big).toContain("Ask again with a kind");
+    expect(big.length).toBeLessThan(6000);
+  });
+
+  test("on the real graph a well-connected character still gives a short answer", () => {
     const real = loadFromDisk();
-    const text = renderResult(callTool(real, { name: "connection_between", arguments: { first: "Susan", second: "Lynette" } }), real);
-    expect(text.length).toBeLessThan(1500);
-    if (real.relationships.every((r) => r.evidence.every((e) => e.auto))) expect(text).toContain("UNVERIFIED");
+    const busiest = [...real.characters].sort((a, b) => (real.edgesOf.get(b.id)?.length ?? 0) - (real.edgesOf.get(a.id)?.length ?? 0))[0]!;
+    expect(renderResult(callTool(real, { name: "relationships_of", arguments: { character: busiest.id } }), real).length).toBeLessThan(12000);
+    if (real.relationships.every((r) => r.evidence.every((e) => e.auto))) {
+      expect(renderResult(callTool(real, { name: "connection_between", arguments: { first: "Susan", second: "Lynette" } }), real)).toContain("UNVERIFIED");
+    }
   });
 });
 

@@ -10,7 +10,19 @@ describe("routeByRules", () => {
     ["Addie", [{ name: "relationships_of", arguments: { character: "Ada Vale" } }]],
     ["Who was Ada married to in season 2?", [{ name: "relationships_of", arguments: { character: "Ada Vale", kind: "married", season: 2 } }]],
     ["Ada's kids", [{ name: "relationships_of", arguments: { character: "Ada Vale", kind: "kids" } }]],
-    ["who killed Ben Vale", [{ name: "relationships_of", arguments: { character: "Ben Vale", kind: "killed" } }]],
+    // One record (Fay is the killer of Ben, Fay the employer of Gus) answers a question
+    // from either end; the sentence says which end is wanted.
+    ["who killed Ben Vale", [{ name: "relationships_of", arguments: { character: "Ben Vale", kind: "killed by" } }]],
+    ["who was Ben Vale killed by", [{ name: "relationships_of", arguments: { character: "Ben Vale", kind: "killed by" } }]],
+    ["was Ben Vale murdered", [{ name: "relationships_of", arguments: { character: "Ben Vale", kind: "killed by" } }]],
+    ["who did Fay kill", [{ name: "relationships_of", arguments: { character: "Fay Brook", kind: "victims" } }]],
+    ["who was killed by Fay", [{ name: "relationships_of", arguments: { character: "Fay Brook", kind: "victims" } }]],
+    ["who does Gus work for", [{ name: "relationships_of", arguments: { character: "Gus", kind: "boss" } }]],
+    ["who works for Fay", [{ name: "relationships_of", arguments: { character: "Fay Brook", kind: "employees" } }]],
+    ["who hired Gus", [{ name: "relationships_of", arguments: { character: "Gus", kind: "boss" } }]],
+    ["who did Fay hire in season 3", [{ name: "relationships_of", arguments: { character: "Fay Brook", kind: "employees", season: 3 } }]],
+    ["where does Gus work", [{ name: "relationships_of", arguments: { character: "Gus", kind: "work" } }]],
+    ["Ada's mother-in-law", [{ name: "relationships_of", arguments: { character: "Ada Vale", kind: "in-law" } }]],
     ["what happened between Ada and Mrs. O'Hara?", [{ name: "connection_between", arguments: { first: "Ada Vale", second: "Mrs. Dee O'Hara" } }]],
     ["how is cal related to gus", [{ name: "connection_between", arguments: { first: "Cal Vale", second: "Gus" } }]],
     ["list the kids in season two", [{ name: "list_characters", arguments: { group: "kids", season: 2 } }]],
@@ -43,7 +55,9 @@ describe("adding a model's reading", () => {
 
   test("where the two agree, the rules' exact arguments are used", () => {
     expect(routed("what happened between Ada and Fay?", "connection_between", { first: "Ada", second: "Fay" })).toEqual({ calls: connection("Ada Vale", "Fay Brook"), via: "both" });
-    expect(routed("who worked for Fay", "relationships_of", { character: "Fay" })).toEqual({ calls: relationships("Fay Brook", "worked"), via: "both" });
+    expect(routed("who worked for Fay", "relationships_of", { character: "Fay" })).toEqual({ calls: relationships("Fay Brook", "employees"), via: "both" });
+    // The model copies the verb; which end of the record is wanted is read from the sentence either way.
+    expect(routed("who killed Ben Vale", "relationships_of", { character: "Ben Vale", kind: "killed" })).toEqual({ calls: relationships("Ben Vale", "killed by"), via: "both" });
   });
 
   test("the season always comes from the question", () => {

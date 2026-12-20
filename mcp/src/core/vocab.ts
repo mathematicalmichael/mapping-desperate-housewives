@@ -89,7 +89,14 @@ export interface KindFilter {
   /** A narrower word within the kind (father, not mother), matched against descriptions
    *  because the graph does not record it. */
   role?: { label: string; pattern: RegExp };
+  /** Required of the description as well, where the recorded kind is broader than the
+   *  word asked: a grandparent is recorded as other-family, and so is a cousin. */
+  must?: RegExp;
+  /** Kin that follows from other relationships, worked out where it is not recorded. */
+  derive?: Kin;
 }
+
+export type Kin = "sibling" | "grandparent" | "grandchild" | "in-law";
 
 interface Role {
   kind: string;
@@ -113,14 +120,19 @@ const ROLES: [words: string, role: Role][] = [
   ["boss bosses employer employers", { kind: "employer", side: "target", label: "boss" }],
   ["employee employees staff", { kind: "employer", side: "source", label: "employees" }],
   ["victim victims", { kind: "killer", side: "source", label: "victims" }],
+  ["killer killers murderer murderers", { kind: "killer", side: "target", label: "killed by" }],
 ];
 
 const KINDS: { words: string; filter: Omit<KindFilter, "label">; label: string }[] = [
   { words: "married marry marriage husband wife wives spouse wed wedding", label: "family (spouse)", filter: { type: "family", kinds: ["spouse"], pattern: /marri|husband|wife|spouse|\bwed/i } },
   { words: "ex divorce divorced exhusband exwife former", label: "family (ex-spouse)", filter: { type: "family", kinds: ["ex-spouse"], pattern: /\bex\b|ex-|divorc|former/i } },
   { words: "parent mother father mom mum mommy dad daddy son daughter child children kid kids baby babies stepmother stepfather stepson stepdaughter adopted", label: "family (parent and child)", filter: { type: "family", kinds: ["parent"], pattern: /\bparents?\b|\b(step)?(mother|father)\b(?!-in-law)|\bmom\b|\bdad\b|\b(step)?(son|daughter)\b|child|adopt/i } },
-  { words: "sibling sister brother twin", label: "family (sibling)", filter: { type: "family", kinds: ["sibling"], pattern: /sibling|sister|brother|twin/i } },
-  { words: "inlaw inlaws", label: "family (in-law)", filter: { type: "family", kinds: ["in-law"], pattern: /in-law/i } },
+  // "siblings" is listed because the stemmer takes "sibling" for a verb form (sibl-ing).
+  { words: "sibling siblings sister brother twin", label: "family (sibling)", filter: { type: "family", kinds: ["sibling"], pattern: /sibling|sister|brother|twin/i, derive: "sibling" } },
+  { words: "inlaw inlaws", label: "family (in-law)", filter: { type: "family", kinds: ["in-law"], pattern: /in-law/i, derive: "in-law" } },
+  { words: "grandparent grandparents grandmother grandfather grandma grandpa granny granddad", label: "family (grandparents)", filter: { type: "family", kinds: ["other-family"], pattern: /\bgrand|grand(mother|father|parent|son|daughter|child)/i, must: /grand/i, derive: "grandparent" } },
+  { words: "grandchild grandchildren grandson grandsons granddaughter granddaughters grandkid grandkids", label: "family (grandchildren)", filter: { type: "family", kinds: ["other-family"], pattern: /\bgrand|grand(mother|father|parent|son|daughter|child)/i, must: /grand/i, derive: "grandchild" } },
+  { words: "aunt aunts uncle uncles niece nieces nephew nephews cousin cousins", label: "family (aunts, uncles and cousins)", filter: { type: "family", kinds: ["other-family"], pattern: /\baunt|\buncle|\bniece|\bnephew|\bcousin/i, must: /\baunt|\buncle|\bniece|\bnephew|\bcousin/i } },
   { words: "family families relative relatives related relation relations", label: "family", filter: { type: "family" } },
   { words: "affair affairs cheat cheated cheating mistress slept sleep sleeping fling hookup adultery", label: "romantic (affair)", filter: { type: "romantic", kinds: ["affair"], pattern: /affair|cheat|mistress|sle(ep|pt)|fling|adulter/i } },
   { words: "date dated dating boyfriend girlfriend engaged fiance fiancee", label: "romantic (dating)", filter: { type: "romantic", kinds: ["dating"], pattern: /dat(e|ed|es|ing)\b|boyfriend|girlfriend|engag|fianc/i } },
@@ -140,6 +152,9 @@ for (const k of KINDS) for (const w of k.words.split(" ")) KIND_BY_WORD.set(stem
 const ROLE_BY_WORD = new Map<string, Role>();
 for (const [ws, role] of ROLES) for (const w of ws.split(" ")) ROLE_BY_WORD.set(stem(w), role);
 
+/** "mother-in-law", "brother in law", "in-laws": one kind, however it is hyphenated. */
+export const IN_LAW = /\b(?:(?:step)?(?:mother|father|sister|brother|son|daughter|parents?)[- ]in[- ]laws?|in-?laws?)\b/gi;
+
 /** Words that ask for relationships in general and so filter nothing. */
 const ANY_KIND = new Set(["relationship", "relationships", "connection", "connections", "connected", "tie", "ties", "link", "links", "everyone", "all", "any", "people"].map(stem));
 
@@ -147,7 +162,19 @@ const ANY_KIND = new Set(["relationship", "relationships", "connection", "connec
  *  particular kind; `undefined` = there were words but none was recognised. */
 export function toKind(v: unknown): KindFilter | null | undefined {
   if (typeof v !== "string") return null;
-  const toks = words(v.replace(/ex-(husband|wife|spouse)/gi, "ex").replace(/in-laws?/gi, "inlaw").replace(/co-work/gi, "cowork")).map(stem);
+  // A kind's own label reads back as that kind, whatever narrower words it contains
+  // ("family (parent and child)" is not a request for parents only).
+  const own = KINDS.find((k) => k.label === v.trim().toLowerCase());
+  if (own) return { label: own.label, ...own.filter };
+  const text = v
+    .replace(/ex-(husband|wife|spouse)/gi, "ex")
+    .replace(IN_LAW, "inlaw")
+    .replace(/co-work/gi, "cowork")
+    // The other end of a directed kind: "killed by", "works for".
+    .replace(/\b(kill|murder)\w*\s+by\b/gi, "killer")
+    .replace(/\bwork\w*\s+(for|under)\b/gi, "boss")
+    .replace(/\b(hired|employed)\s+by\b/gi, "boss");
+  const toks = words(text).map(stem);
   const content = toks.filter((t) => !isStopword(t));
   if (!content.length) return null;
   // "romantic affair", "family (spouse)": the more specific word wins.

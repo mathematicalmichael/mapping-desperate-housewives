@@ -37,7 +37,13 @@ interface Case {
 /** What is wrong with the answer itself, if the case says what it should contain. */
 function wrongAnswer(res: Result | undefined, c: Case): string | undefined {
   if (!c.has && !c.not) return undefined;
-  const names = new Set((res?.relationships ?? []).flatMap((r) => [r.source.name, r.target.name]).concat((res?.characters ?? []).map((ch) => ch.name)));
+  // The people the answer names: both ends of each relationship found and of each inferred
+  // tie. The relationships an inferred tie rests on are its evidence, not part of the answer.
+  const names = new Set([
+    ...(res?.relationships ?? []).flatMap((r) => [r.source.name, r.target.name]),
+    ...(res?.inferred ?? []).flatMap((i) => [i.self.name, i.other.name]),
+    ...(res?.characters ?? []).map((ch) => ch.name),
+  ]);
   const missing = (c.has ?? []).filter((n) => !names.has(n));
   const extra = (c.not ?? []).filter((n) => names.has(n));
   if (!missing.length && !extra.length) return undefined;

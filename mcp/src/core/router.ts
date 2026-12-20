@@ -13,7 +13,7 @@ import { findMentions, isNameWord, resolveName, type Mention } from "./names.ts"
 import { inStory } from "./search.ts";
 import { callTool, trustworthy } from "./tools.ts";
 import type { Character, KnowledgeGraph, ToolCall } from "./types.ts";
-import { isStopword, seasonInText, stem, toGroup, toKind, words } from "./vocab.ts";
+import { IN_LAW, isStopword, seasonInText, stem, toGroup, toKind, words } from "./vocab.ts";
 
 const SEASON_PHRASE = /\b(seasons?\s+(\d+|one|two|three|four|five|six|seven|eight)|(first|second|third|fourth|fifth|sixth|seventh|eighth|final|last)\s+season|s\d)\b/gi;
 
@@ -46,8 +46,45 @@ function read(kg: KnowledgeGraph, question: string): Reading {
     mentions,
     people: mentions.filter((m, i) => mentions.findIndex((o) => o.character === m.character) === i),
     content,
-    kind: content.find((w) => toKind(w)),
+    // "mother-in-law" is one kind, not the word "mother".
+    kind: new RegExp(IN_LAW.source, "i").test(text) ? "in-law" : content.find((w) => toKind(w)),
   };
+}
+
+// ---- which end of a directed relationship the question asks for ----
+//
+// "who killed Martha" and "who did Paul kill" use the same verb and want opposite ends of
+// one record (the killer is its source). The graph stores the record once, so the reading
+// has to come from the sentence: is the named person the one acting?
+
+/** Verbs whose subject is the source of the record (the killer, the employer). */
+const ACTS = new Set(["kill", "murder", "hire", "employ"].map(stem));
+const PASSIVE = new Set(["was", "were", "is", "are", "been", "being", "got", "get", "gets"]);
+/** What to ask for when the named person is the one acting, and when acted upon. */
+const ENDS: Record<string, [acting: string, actedOn: string]> = {
+  [stem("kill")]: ["victims", "killed by"],
+  [stem("murder")]: ["victims", "killed by"],
+  [stem("hire")]: ["employees", "boss"],
+  [stem("employ")]: ["employees", "boss"],
+  // "work for" runs the other way: its subject is the employee.
+  [stem("work")]: ["boss", "employees"],
+};
+
+function directed(r: Reading, c: Character, kind: string | undefined): string | undefined {
+  if (!kind) return kind;
+  const verb = words(kind).map(stem).find((w) => w in ENDS);
+  const m = r.mentions.find((x) => x.character === c);
+  if (!verb || !m || m.possessive) return kind;
+  const toks = r.raw.map((w) => words(w).join(" "));
+  const at = toks.findIndex((t) => stem(t) === verb);
+  if (at < 0) return kind;
+  if (!ACTS.has(verb) && !["for", "under"].includes(toks[at + 1] ?? "")) return kind; // "works with", "where does she work"
+  const before = m.end <= at;
+  const by = toks[at + 1] === "by";
+  // "was Rex killed", "Rex got killed", "who was Martha killed by" - but not "is Paul killing".
+  const passive = by || (!toks[at]!.endsWith("ing") && (PASSIVE.has(toks[m.start - 1] ?? "") || toks.slice(m.end, at).some((t) => PASSIVE.has(t))));
+  const acting = before ? !passive : by;
+  return ENDS[verb]![acting ? 0 : 1];
 }
 
 /** A word that could be a misspelt name: long enough, and not a word the graph's own
@@ -55,10 +92,10 @@ function read(kg: KnowledgeGraph, question: string): Reading {
 const nameLike = (kg: KnowledgeGraph, w: string) =>
   w.length >= 4 && !isStopword(w) && !toKind(w) && !toGroup(w) && !LISTING.has(stem(w)) && (isNameWord(kg, w) || isNameWord(kg, stem(w)) || !inStory(kg, w));
 
-const relationshipsOf = (r: Reading, c: Character, kind: string | undefined): ToolCall => ({
-  name: "relationships_of",
-  arguments: { character: c.name, ...(kind ? { kind } : {}), ...(r.season !== undefined ? { season: r.season } : {}) },
-});
+const relationshipsOf = (r: Reading, c: Character, word: string | undefined): ToolCall => {
+  const kind = directed(r, c, word);
+  return { name: "relationships_of", arguments: { character: c.name, ...(kind ? { kind } : {}), ...(r.season !== undefined ? { season: r.season } : {}) } };
+};
 const connectionBetween = (a: Character, b: Character): ToolCall => ({ name: "connection_between", arguments: { first: a.name, second: b.name } });
 
 function byRules(kg: KnowledgeGraph, r: Reading): ToolCall[] {
@@ -159,7 +196,9 @@ export function routeWithModel(kg: KnowledgeGraph, question: string, calls: Tool
     if (key in args && !said(args[key])) return set(`"${String(args[key])}" is not in the question`);
   }
   const ownKind = said(args.kind) && toKind(args.kind) ? String(args.kind) : undefined;
-  const kind = ownKind ?? r.kind;
+  // Where one person is asked about, the kind is the rules' to read: they see "mother-in-law"
+  // as one kind where the model copies "mother".
+  const kind = r.kind ?? ownKind;
 
   let proposal: ToolCall | undefined;
   if (call.name === "relationships_of") {

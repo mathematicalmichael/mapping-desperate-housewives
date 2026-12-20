@@ -1,5 +1,170 @@
 // Generated from mcp/src by "make -C mcp build". Do not edit.
 (() => {
+  // src/core/kin.ts
+  var edges = (kg, id) => kg.edgesOf.get(id) ?? [];
+  var parentEdges = (kg, id) => edges(kg, id).filter((r) => r.kind === "parent" && r.target === id);
+  var childEdges = (kg, id) => edges(kg, id).filter((r) => r.kind === "parent" && r.source === id);
+  var spouseEdges = (kg, id) => edges(kg, id).filter((r) => r.kind === "spouse");
+  var otherEnd = (r, id) => r.source === id ? r.target : r.source;
+  var who = (kg, id) => kg.byId.get(id);
+  function parentQualifier(r) {
+    if (/\bstep-?\s?(mother|father|parent|son|daughter|child|mom|dad)/i.test(r.description))
+      return "step";
+    if (/adopt|foster|\braised\b/i.test(r.description))
+      return "adoptive";
+    if (/biological|birth (mother|father|parent)/i.test(r.description))
+      return "biological";
+    return "";
+  }
+  var asParent = (r) => {
+    const q = parentQualifier(r);
+    return q === "step" ? "step-parent" : q ? `${q} parent` : "parent";
+  };
+  var list = (xs) => xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
+  function siblingTies(kg, id) {
+    const me = who(kg, id);
+    const stored = new Map;
+    for (const r of edges(kg, id))
+      if (r.kind === "sibling")
+        stored.set(otherEnd(r, id), r);
+    const shared = new Map;
+    for (const mine of parentEdges(kg, id)) {
+      for (const theirs of childEdges(kg, mine.source)) {
+        if (theirs.target === id)
+          continue;
+        const pairs = shared.get(theirs.target) ?? [];
+        pairs.push([mine, theirs]);
+        shared.set(theirs.target, pairs);
+      }
+    }
+    const derived = [];
+    for (const [other, pairs] of shared) {
+      if (stored.has(other))
+        continue;
+      const them = who(kg, other);
+      const step = pairs.every(([mine, theirs]) => parentQualifier(mine) === "step" || parentQualifier(theirs) === "step");
+      const parents = pairs.map(([mine, theirs]) => {
+        const p = who(kg, mine.source).name;
+        const a = asParent(mine);
+        const b = asParent(theirs);
+        if (a === "parent" && b === "parent")
+          return p;
+        return a === b ? `${p} (${a} of both)` : `${p} (${a} of ${me.name}, ${b} of ${them.name})`;
+      });
+      derived.push({
+        other,
+        via: pairs.flat(),
+        step,
+        basis: `${me.name} and ${them.name} have ${pairs.length === 1 ? "a parent" : `${pairs.length} parents`} in common on record: ${list(parents)}.`
+      });
+    }
+    return { stored, derived };
+  }
+  function siblings(kg, self2) {
+    return siblingTies(kg, self2.id).derived.map((t) => ({
+      kin: "sibling",
+      label: t.step ? "step-sibling" : "sibling",
+      self: self2,
+      other: who(kg, t.other),
+      via: t.via,
+      basis: t.basis
+    }));
+  }
+  function grand(kg, self2, up) {
+    const out = [];
+    const near = up ? parentEdges(kg, self2.id) : childEdges(kg, self2.id);
+    for (const first of near) {
+      const middle = up ? first.source : first.target;
+      for (const second of up ? parentEdges(kg, middle) : childEdges(kg, middle)) {
+        const other = up ? second.source : second.target;
+        if (other === self2.id)
+          continue;
+        const [upper, lower] = up ? [second, first] : [first, second];
+        const step = parentQualifier(upper) === "step" || parentQualifier(lower) === "step";
+        const [old, young] = up ? [who(kg, other), self2] : [self2, who(kg, other)];
+        out.push({
+          kin: up ? "grandparent" : "grandchild",
+          label: `${step ? "step-" : ""}${up ? "grandparent" : "grandchild"}`,
+          self: self2,
+          other: who(kg, other),
+          via: [upper, lower],
+          basis: `${old.name} is on record as ${asParent(upper)} of ${who(kg, middle).name}, who is on record as ${asParent(lower)} of ${young.name}.`
+        });
+      }
+    }
+    return out;
+  }
+  function inLaws(kg, self2, season) {
+    const out = [];
+    const during = (r) => season === undefined || r.seasons.includes(season);
+    const add = (label, other, marriage, rest, basis) => {
+      if (other === self2.id)
+        return;
+      out.push({ kin: "in-law", label, self: self2, other: who(kg, other), via: [marriage, ...rest], basis, seasons: marriage.seasons });
+    };
+    for (const m of spouseEdges(kg, self2.id).filter(during)) {
+      const spouse = who(kg, otherEnd(m, self2.id));
+      for (const p of parentEdges(kg, spouse.id)) {
+        add("parent-in-law", p.source, m, [p], `${self2.name} is on record as married to ${spouse.name}, and ${who(kg, p.source).name} as ${asParent(p)} of ${spouse.name}.`);
+      }
+      const sib = siblingTies(kg, spouse.id);
+      for (const [other, r] of sib.stored)
+        add("sibling-in-law", other, m, [r], `${self2.name} is on record as married to ${spouse.name}, and ${who(kg, other).name} as ${spouse.name}'s sibling.`);
+      for (const t of sib.derived)
+        add("sibling-in-law", t.other, m, t.via, `${self2.name} is on record as married to ${spouse.name}. ${t.basis}`);
+    }
+    for (const c of childEdges(kg, self2.id)) {
+      const child = who(kg, c.target);
+      for (const m of spouseEdges(kg, child.id).filter(during)) {
+        const other = otherEnd(m, child.id);
+        add("child-in-law", other, m, [c], `${self2.name} is on record as ${asParent(c)} of ${child.name}, and ${child.name} as married to ${who(kg, other).name}.`);
+      }
+    }
+    const mine = siblingTies(kg, self2.id);
+    const sibs = [
+      ...[...mine.stored].map(([id, r]) => [id, [r], `${who(kg, id).name} is on record as ${self2.name}'s sibling`]),
+      ...mine.derived.map((t) => [t.other, t.via, t.basis.replace(/\.$/, "")])
+    ];
+    for (const [id, via, basis] of sibs) {
+      for (const m of spouseEdges(kg, id).filter(during)) {
+        const other = otherEnd(m, id);
+        add("sibling-in-law", other, m, via, `${basis}, and ${who(kg, id).name} is on record as married to ${who(kg, other).name}.`);
+      }
+    }
+    return out;
+  }
+  var isGrandparentOf = (kg, elder, younger) => parentEdges(kg, younger).some((p) => parentEdges(kg, p.source).some((g) => g.source === elder));
+  function recordedKin(kg, kin, a, b) {
+    return edges(kg, a).find((r) => {
+      if (otherEnd(r, a) !== b)
+        return false;
+      if (kin === "sibling")
+        return r.kind === "sibling";
+      if (kin === "in-law")
+        return r.kind === "in-law";
+      return r.kind === "other-family" && /grand/i.test(r.description);
+    });
+  }
+  function inferKin(kg, self2, kin, season) {
+    const found = kin === "sibling" ? siblings(kg, self2) : kin === "in-law" ? inLaws(kg, self2, season) : grand(kg, self2, kin === "grandparent");
+    const seen = new Set;
+    return found.filter((i) => {
+      if (seen.has(i.other.id) || recordedKin(kg, kin, self2.id, i.other.id))
+        return false;
+      seen.add(i.other.id);
+      return season === undefined || i.other.seasons.includes(season);
+    });
+  }
+  var ALL = ["sibling", "grandparent", "grandchild", "in-law"];
+  function inferBetween(kg, a, b) {
+    for (const kin of ALL) {
+      const hit = inferKin(kg, a, kin).find((i) => i.other === b);
+      if (hit)
+        return hit;
+    }
+    return;
+  }
+
   // src/core/load.ts
   var degree = (kg, id) => kg.edgesOf.get(id)?.length ?? 0;
 
@@ -233,14 +398,18 @@
     ["brother brothers", { kind: "sibling", label: "brother", pattern: /brother/i }],
     ["boss bosses employer employers", { kind: "employer", side: "target", label: "boss" }],
     ["employee employees staff", { kind: "employer", side: "source", label: "employees" }],
-    ["victim victims", { kind: "killer", side: "source", label: "victims" }]
+    ["victim victims", { kind: "killer", side: "source", label: "victims" }],
+    ["killer killers murderer murderers", { kind: "killer", side: "target", label: "killed by" }]
   ];
   var KINDS = [
     { words: "married marry marriage husband wife wives spouse wed wedding", label: "family (spouse)", filter: { type: "family", kinds: ["spouse"], pattern: /marri|husband|wife|spouse|\bwed/i } },
     { words: "ex divorce divorced exhusband exwife former", label: "family (ex-spouse)", filter: { type: "family", kinds: ["ex-spouse"], pattern: /\bex\b|ex-|divorc|former/i } },
     { words: "parent mother father mom mum mommy dad daddy son daughter child children kid kids baby babies stepmother stepfather stepson stepdaughter adopted", label: "family (parent and child)", filter: { type: "family", kinds: ["parent"], pattern: /\bparents?\b|\b(step)?(mother|father)\b(?!-in-law)|\bmom\b|\bdad\b|\b(step)?(son|daughter)\b|child|adopt/i } },
-    { words: "sibling sister brother twin", label: "family (sibling)", filter: { type: "family", kinds: ["sibling"], pattern: /sibling|sister|brother|twin/i } },
-    { words: "inlaw inlaws", label: "family (in-law)", filter: { type: "family", kinds: ["in-law"], pattern: /in-law/i } },
+    { words: "sibling siblings sister brother twin", label: "family (sibling)", filter: { type: "family", kinds: ["sibling"], pattern: /sibling|sister|brother|twin/i, derive: "sibling" } },
+    { words: "inlaw inlaws", label: "family (in-law)", filter: { type: "family", kinds: ["in-law"], pattern: /in-law/i, derive: "in-law" } },
+    { words: "grandparent grandparents grandmother grandfather grandma grandpa granny granddad", label: "family (grandparents)", filter: { type: "family", kinds: ["other-family"], pattern: /\bgrand|grand(mother|father|parent|son|daughter|child)/i, must: /grand/i, derive: "grandparent" } },
+    { words: "grandchild grandchildren grandson grandsons granddaughter granddaughters grandkid grandkids", label: "family (grandchildren)", filter: { type: "family", kinds: ["other-family"], pattern: /\bgrand|grand(mother|father|parent|son|daughter|child)/i, must: /grand/i, derive: "grandchild" } },
+    { words: "aunt aunts uncle uncles niece nieces nephew nephews cousin cousins", label: "family (aunts, uncles and cousins)", filter: { type: "family", kinds: ["other-family"], pattern: /\baunt|\buncle|\bniece|\bnephew|\bcousin/i, must: /\baunt|\buncle|\bniece|\bnephew|\bcousin/i } },
     { words: "family families relative relatives related relation relations", label: "family", filter: { type: "family" } },
     { words: "affair affairs cheat cheated cheating mistress slept sleep sleeping fling hookup adultery", label: "romantic (affair)", filter: { type: "romantic", kinds: ["affair"], pattern: /affair|cheat|mistress|sle(ep|pt)|fling|adulter/i } },
     { words: "date dated dating boyfriend girlfriend engaged fiance fiancee", label: "romantic (dating)", filter: { type: "romantic", kinds: ["dating"], pattern: /dat(e|ed|es|ing)\b|boyfriend|girlfriend|engag|fianc/i } },
@@ -262,11 +431,16 @@
   for (const [ws, role] of ROLES)
     for (const w of ws.split(" "))
       ROLE_BY_WORD.set(stem(w), role);
+  var IN_LAW = /\b(?:(?:step)?(?:mother|father|sister|brother|son|daughter|parents?)[- ]in[- ]laws?|in-?laws?)\b/gi;
   var ANY_KIND = new Set(["relationship", "relationships", "connection", "connections", "connected", "tie", "ties", "link", "links", "everyone", "all", "any", "people"].map(stem));
   function toKind(v) {
     if (typeof v !== "string")
       return null;
-    const toks = words(v.replace(/ex-(husband|wife|spouse)/gi, "ex").replace(/in-laws?/gi, "inlaw").replace(/co-work/gi, "cowork")).map(stem);
+    const own = KINDS.find((k) => k.label === v.trim().toLowerCase());
+    if (own)
+      return { label: own.label, ...own.filter };
+    const text = v.replace(/ex-(husband|wife|spouse)/gi, "ex").replace(IN_LAW, "inlaw").replace(/co-work/gi, "cowork").replace(/\b(kill|murder)\w*\s+by\b/gi, "killer").replace(/\bwork\w*\s+(for|under)\b/gi, "boss").replace(/\b(hired|employed)\s+by\b/gi, "boss");
+    const toks = words(text).map(stem);
     const content = toks.filter((t) => !isStopword(t));
     if (!content.length)
       return null;
@@ -407,7 +581,7 @@
           matched++;
         score += best;
       }
-      if (matched * 2 >= groups.length)
+      if (matched * 2 > groups.length)
         hits.push({ rel: d.rel, score: score * (matched / groups.length) * kindBoost(d.rel) });
     }
     hits.sort((x, y) => y.score - x.score);
@@ -448,12 +622,35 @@
     const i = REL_TYPES.indexOf(t);
     return i < 0 ? REL_TYPES.length : i;
   };
+  function inferredHits(kg, found, listed, season) {
+    if (!found.length)
+      return {};
+    const have = new Set(listed.map((r) => r.id));
+    const support = new Map;
+    for (const i of found)
+      for (const r of i.via)
+        if (!have.has(r.id))
+          support.set(r.id, r);
+    const inferred = found.map((i) => ({
+      label: i.label,
+      self: charHit(i.self),
+      other: charHit(i.other),
+      basis: i.basis,
+      via: i.via.map((r) => r.id),
+      ...i.seasons ? { seasons: i.seasons } : {}
+    }));
+    return { inferred, support: [...support.values()].map((r) => relHit(kg, r, season)) };
+  }
   function result(tool, partial) {
     const relationships = partial.relationships ?? [];
     const characters = partial.characters ?? [];
+    const inferred = partial.inferred ?? [];
+    const support = partial.support ?? [];
     const nodes = new Set(characters.map((c) => c.id));
-    for (const r of relationships)
+    for (const r of [...relationships, ...support])
       nodes.add(r.source.id).add(r.target.id);
+    for (const i of inferred)
+      nodes.add(i.self.id).add(i.other.id);
     return {
       tool,
       ok: partial.ok ?? true,
@@ -461,10 +658,11 @@
       understood: partial.understood ?? {},
       characters,
       relationships,
+      ...inferred.length ? { inferred, support } : {},
       ...partial.paths ? { paths: partial.paths } : {},
       notes: partial.notes ?? [],
       misread: partial.misread ?? [],
-      highlight: { nodes: [...nodes], edges: relationships.map((r) => r.id) }
+      highlight: { nodes: [...nodes], edges: [...new Set([...relationships, ...support].map((r) => r.id))] }
     };
   }
   function unknownName(kg, tool, asked) {
@@ -514,7 +712,7 @@
     const ofType = rels.filter((r) => r.type === k.type);
     if (!k.kinds && !k.pattern)
       return ofType;
-    let fine = ofType.filter((r) => r.kind ? k.kinds?.includes(r.kind) : k.pattern?.test(`${r.description} ${r.id}`));
+    let fine = ofType.filter((r) => r.kind ? k.kinds?.includes(r.kind) && (!k.must || k.must.test(r.description)) : k.pattern?.test(`${r.description} ${r.id}`));
     const worded = fine.length > 0;
     if (k.side)
       fine = fine.filter((r) => !r.kind || (k.side === "source" ? r.source : r.target) === self2);
@@ -573,13 +771,41 @@
       notes.push(`"${String(args.kind)}" is not a kind of relationship I recognise, so every kind is shown.`);
     }
     const other = (r) => r.source === c.id ? r.target : r.source;
-    const sorted = [...rels].sort((a, b) => typeOrder(a.type) - typeOrder(b.type) || degree(kg, other(b)) - degree(kg, other(a)));
-    const scope = `${kind ? `${kind.label} ` : ""}relationship${sorted.length === 1 ? "" : "s"}${season !== undefined ? ` in season ${season}` : ""}`;
+    let found = [];
+    if (kind?.derive) {
+      if (kind.derive === "grandparent" || kind.derive === "grandchild") {
+        const wantElder = kind.derive === "grandparent";
+        rels = rels.filter((r) => {
+          const them = kg.byId.get(other(r));
+          const elder = isGrandparentOf(kg, them.id, c.id) ? true : isGrandparentOf(kg, c.id, them.id) ? false : them.group === "child" !== (c.group === "child") ? c.group === "child" : undefined;
+          return elder === undefined || elder === wantElder;
+        });
+      }
+      found = inferKin(kg, c, kind.derive, season);
+    }
+    const step = (r) => r.kind === "parent" && parentQualifier(r) === "step";
+    if (kind?.side && kind.kinds?.includes("parent")) {
+      const word = /\((.+)\)$/.exec(kind.label)?.[1] ?? "parent";
+      const stepWord = { father: "stepfather", mother: "stepmother", parents: "step-parent", son: "stepson", daughter: "stepdaughter", children: "stepchild" };
+      for (const r of rels) {
+        const q = r.kind === "parent" ? parentQualifier(r) : "";
+        if (q !== "step" && q !== "adoptive")
+          continue;
+        const them = kg.byId.get(other(r));
+        const what = q === "step" ? stepWord[word] ?? "step-parent" : `adoptive ${word === "parents" ? "parent" : word === "children" ? "child" : word}`;
+        notes.push(`${them.name} is ${c.name}'s ${what}, going by the description.`);
+      }
+    }
+    const sorted = [...rels].sort((a, b) => typeOrder(a.type) - typeOrder(b.type) || Number(step(a)) - Number(step(b)) || degree(kg, other(b)) - degree(kg, other(a)));
+    const total = sorted.length + found.length;
+    const scope = `${kind ? `${kind.label} ` : ""}relationship${total === 1 ? "" : "s"}${season !== undefined ? ` in season ${season}` : ""}`;
+    const split = !found.length ? "" : sorted.length ? `: ${sorted.length} on record, ${found.length} inferred from other relationships` : `, none on record: ${found.length === 1 ? "it is" : "they are"} inferred from other relationships`;
     return result(tool, {
-      summary: `${c.name} has ${sorted.length || "no"} ${scope}.`,
+      summary: `${c.name} has ${total || "no"} ${scope}${split}.`,
       understood,
       characters: [charHit(c)],
       relationships: sorted.map((r) => relHit(kg, r, season)),
+      ...inferredHits(kg, found, sorted, season),
       notes,
       misread
     });
@@ -647,13 +873,25 @@
       notes.push(also(otherB));
     const understood = { first: a.name, second: b.name };
     const direct = (kg.edgesOf.get(a.id) ?? []).filter((r) => r.source === b.id || r.target === b.id);
+    const kin = inferBetween(kg, a, b);
+    const byInference = kin ? `It follows from other relationships that ${b.name} is ${a.name}'s ${kin.label}.` : "";
     if (direct.length) {
       const sorted = [...direct].sort((x, y) => (x.seasons[0] ?? 9) - (y.seasons[0] ?? 9) || typeOrder(x.type) - typeOrder(y.type));
       return result(tool, {
-        summary: `${a.name} and ${b.name} are directly connected by ${plural(sorted.length, "relationship")}.`,
+        summary: `${a.name} and ${b.name} are directly connected by ${plural(sorted.length, "relationship")}.${byInference && ` ${byInference}`}`,
         understood,
         characters: [charHit(a), charHit(b)],
         relationships: sorted.map((r) => relHit(kg, r)),
+        ...inferredHits(kg, kin ? [kin] : [], sorted),
+        notes
+      });
+    }
+    if (kin) {
+      return result(tool, {
+        summary: `${a.name} and ${b.name} have no relationship recorded between them. ${byInference}`,
+        understood,
+        characters: [charHit(a), charHit(b)],
+        ...inferredHits(kg, [kin], []),
         notes
       });
     }

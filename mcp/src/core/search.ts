@@ -115,9 +115,10 @@ export function searchRelationships(kg: KnowledgeGraph, query: string, opts: { s
       score += best;
     }
     // Reward covering more of the question's words over repeating one of them, and drop
-    // documents that share only a minority of them ("weather like today" is not a hit
-    // because some description says "like").
-    if (matched * 2 >= groups.length) hits.push({ rel: d.rel, score: score * (matched / groups.length) * kindBoost(d.rel) });
+    // documents that do not share most of them: with every quote indexed, some
+    // relationship contains almost any one word ("weather today" is not a hit because a
+    // quote says "today").
+    if (matched * 2 > groups.length) hits.push({ rel: d.rel, score: score * (matched / groups.length) * kindBoost(d.rel) });
   }
   hits.sort((x, y) => y.score - x.score);
   const top = hits[0]?.score ?? 0;

@@ -279,6 +279,24 @@
 .kg-type-antagonistic { color: #ff3366; }
 .kg-type-employment { color: #c9a8c0; }
 
+/* A tie worked out from other relationships: dashed, since no line on the graph is its own. */
+.kg-inferred {
+  border-style: dashed;
+}
+
+.kg-badge-inferred {
+  color: #e8c98a;
+  border-style: dashed;
+}
+
+.kg-subhead {
+  margin: 0.5rem 0 0.3rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #a08a9c;
+}
+
 .kg-seasons {
   margin-left: auto;
   font-size: 0.7rem;

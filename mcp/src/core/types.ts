@@ -6,6 +6,12 @@ export type RelType = (typeof REL_TYPES)[number];
 
 export type Status = "verified" | "partial" | "unverified";
 
+/** Kinds recorded once, from source to target: the source is the parent, the employer or
+ *  the killer of the target. The inverse (child of, works for, killed by) is never stored;
+ *  it is the same record read from the other end. Every other kind is symmetric. */
+export const DIRECTED_KINDS: readonly string[] = ["parent", "employer", "killer"];
+export const isDirected = (kind: string | undefined): boolean => !!kind && DIRECTED_KINDS.includes(kind);
+
 /** One citation. `auto` marks a legacy `cite` entry produced by name matching: an episode
  *  in which both names occur, never checked against the text. */
 export interface Evidence {
@@ -87,6 +93,21 @@ export interface RelationshipHit {
   score?: number;
 }
 
+/** A family tie that is not recorded as a relationship of its own but follows from ones
+ *  that are: two people with a parent in common are siblings. */
+export interface InferredHit {
+  /** What `other` is to `self`: "sibling", "step-sibling", "grandparent", "parent-in-law", ... */
+  label: string;
+  self: CharacterHit;
+  other: CharacterHit;
+  /** One sentence naming the recorded relationships it follows from. */
+  basis: string;
+  /** Their ids; each is in the result's `support` or `relationships`. */
+  via: string[];
+  /** For an in-law: the seasons of the marriage it rests on. */
+  seasons?: number[];
+}
+
 /** What a tool returns. `highlight` is what the web app lights up; the text rendering
  *  for agents is derived from the rest (see render.ts). */
 export interface Result {
@@ -98,6 +119,10 @@ export interface Result {
   understood: Record<string, string | number>;
   characters: CharacterHit[];
   relationships: RelationshipHit[];
+  /** Ties worked out from recorded relationships rather than recorded themselves. */
+  inferred?: InferredHit[];
+  /** The recorded relationships the inferred ties rest on, with their evidence. */
+  support?: RelationshipHit[];
   /** For connection_between with no direct tie: each path is a chain of relationship ids. */
   paths?: string[][];
   notes: string[];

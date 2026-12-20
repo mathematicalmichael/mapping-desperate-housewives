@@ -5,8 +5,8 @@
 // Built to web/ask.js. Hooks into index.html through window.dhGraph (filter state and a
 // refresh function) and otherwise only reads the DOM that D3 produced.
 
-import { buildGraph, callTool, routeByRules, routeWithModel, seasonRange, TOOLS } from "../core/index.ts";
-import type { Evidence, KnowledgeGraph, RelationshipHit, Result, ToolCall } from "../core/index.ts";
+import { buildGraph, callTool, isDirected, routeByRules, routeWithModel, seasonRange, TOOLS } from "../core/index.ts";
+import type { Evidence, InferredHit, KnowledgeGraph, RelationshipHit, Result, ToolCall } from "../core/index.ts";
 import type { NeedleResponse } from "../needle/engine.ts";
 import type { FromWorker, ToWorker } from "./worker.ts";
 
@@ -386,12 +386,36 @@ function relationshipRow(r: RelationshipHit): HTMLElement {
       },
     },
     h("div", { class: "kg-row-head" },
-      h("span", { class: "kg-names" }, `${r.source.name} ↔ ${r.target.name}`),
-      h("span", { class: `kg-badge kg-type-${r.type}` }, r.kind ?? r.type),
+      // A directed kind reads from the first name to the second: "Paul Young → Martha
+      // Huber · killer of". Every other kind is mutual.
+      h("span", { class: "kg-names" }, `${r.source.name} ${isDirected(r.kind) ? "→" : "↔"} ${r.target.name}`),
+      h("span", { class: `kg-badge kg-type-${r.type}` }, isDirected(r.kind) ? `${r.kind} of` : r.kind ?? r.type),
       h("span", { class: "kg-seasons" }, seasonRange(r.seasons)),
     ),
     r.description ? h("div", { class: "kg-desc" }, r.description) : null,
     evidenceNode(r),
+  );
+}
+
+/** A tie that is not in the graph as a relationship but follows from ones that are. */
+function inferredRow(i: InferredHit): HTMLElement {
+  const mine = { nodes: new Set([i.self.id, i.other.id]), edges: new Set(i.via) };
+  return h("li", {
+      class: "kg-row kg-inferred", tabIndex: 0,
+      onmouseenter: () => ((focus = mine), paint()),
+      onmouseleave: () => ((focus = undefined), paint()),
+      onclick: () => {
+        cancelFit();
+        zoomTo(mine.nodes);
+      },
+    },
+    h("div", { class: "kg-row-head" },
+      h("span", { class: "kg-names" }, `${i.self.name} ↔ ${i.other.name}`),
+      h("span", { class: "kg-badge kg-type-family" }, i.label),
+      h("span", { class: "kg-badge kg-badge-inferred", title: "Not recorded as a relationship of its own: it follows from the relationships below" }, "inferred"),
+      i.seasons ? h("span", { class: "kg-seasons" }, seasonRange(i.seasons)) : null,
+    ),
+    h("div", { class: "kg-desc" }, i.basis),
   );
 }
 
@@ -487,7 +511,7 @@ function renderAnswers(message?: string) {
     h("div", { class: "kg-answers-head" }, sourceLine(), h("button", { class: "kg-clear", onclick: clearAll, title: "Clear the result and restore the filters" }, "Clear ✕")),
     ...answers.map((a, i) => {
       const res = a.result;
-      const list = res.tool === "list_characters" || !res.relationships.length;
+      const list = res.tool === "list_characters" || (!res.relationships.length && !res.inferred?.length);
       return h("section", { class: "kg-answer" },
         h("div", { class: "kg-understood" }, h("span", { class: "kg-label" }, "Understood as"), callForm(i, a)),
         // Caveats come before the count they qualify: "49 characters" reads as an answer
@@ -496,6 +520,9 @@ function renderAnswers(message?: string) {
         h("div", { class: `kg-summary${res.ok ? "" : " kg-miss"}` }, res.summary),
         list && res.characters.length ? h("div", { class: "kg-chips" }, ...res.characters.map(characterChip)) : null,
         res.relationships.length ? h("ul", { class: "kg-rows" }, ...res.relationships.map(relationshipRow)) : null,
+        res.inferred?.length ? h("ul", { class: "kg-rows" }, ...res.inferred.map(inferredRow)) : null,
+        res.support?.length ? h("div", { class: "kg-subhead" }, "The recorded relationships these follow from") : null,
+        res.support?.length ? h("ul", { class: "kg-rows" }, ...res.support.map(relationshipRow)) : null,
       );
     }),
   );

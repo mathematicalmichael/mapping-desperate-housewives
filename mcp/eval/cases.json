@@ -8,8 +8,8 @@
     { "split": "dev", "q": "show me Mrs. McCluskey's enemies", "accept": [{ "tool": "relationships_of", "character": "Karen McCluskey", "kind": "antagonistic" }] },
     { "split": "dev", "q": "Who is Bree married to in season 3?", "accept": [{ "tool": "relationships_of", "character": "Bree Van de Kamp", "kind": "family (spouse)", "season": 3 }] },
     { "split": "dev", "q": "Lynette's family", "accept": [{ "tool": "relationships_of", "character": "Lynette Scavo", "kind": "family" }] },
-    { "split": "dev", "q": "who worked for Gabrielle", "accept": [{ "tool": "relationships_of", "character": "Gabrielle Solis", "kind": "employment" }, { "tool": "relationships_of", "character": "Gabrielle Solis", "kind": "employment (employer)" }] },
-    { "split": "dev", "q": "who killed Martha Huber", "accept": [{ "tool": "relationships_of", "character": "Martha Huber", "kind": "antagonistic (killer)" }, { "tool": "relationships_of", "character": "Martha Huber" }, { "tool": "search_story", "text~": "martha" }] },
+    { "split": "dev", "q": "who worked for Gabrielle", "accept": [{ "tool": "relationships_of", "character": "Gabrielle Solis", "kind": "employment (employees)" }] },
+    { "split": "dev", "q": "who killed Martha Huber", "accept": [{ "tool": "relationships_of", "character": "Martha Huber", "kind": "antagonistic (killed by)" }, { "tool": "relationships_of", "character": "Martha Huber" }, { "tool": "search_story", "text~": "martha" }] },
     { "split": "dev", "q": "Susan's friends in season 5", "accept": [{ "tool": "relationships_of", "character": "Susan Mayer", "kind": "friends and neighbors (friend)", "season": 5 }] },
     { "split": "dev", "q": "how are Bree and Orson related", "accept": [{ "tool": "connection_between", "first": "Bree Van de Kamp", "second": "Orson Hodge" }] },
     { "split": "dev", "q": "what happened between Susan and Edie", "accept": [{ "tool": "connection_between", "first": "Susan Mayer", "second": "Edie Britt" }] },
@@ -44,7 +44,7 @@
     { "split": "test", "q": "Bree's children", "accept": [{ "tool": "relationships_of", "character": "Bree Van de Kamp", "kind": "family (children)" }] },
     { "split": "test", "q": "who was Edie romantically involved with", "accept": [{ "tool": "relationships_of", "character": "Edie Britt", "kind": "romantic" }] },
     { "split": "test", "q": "Mike Delfino in season 8", "accept": [{ "tool": "relationships_of", "character": "Mike Delfino", "season": 8 }] },
-    { "split": "test", "q": "who murdered Rex?", "accept": [{ "tool": "relationships_of", "character": "Rex Van de Kamp", "kind": "antagonistic (killer)" }, { "tool": "relationships_of", "character": "Rex Van de Kamp" }, { "tool": "search_story", "text~": "rex" }] },
+    { "split": "test", "q": "who murdered Rex?", "accept": [{ "tool": "relationships_of", "character": "Rex Van de Kamp", "kind": "antagonistic (killed by)" }, { "tool": "relationships_of", "character": "Rex Van de Kamp" }, { "tool": "search_story", "text~": "rex" }] },
     { "split": "test", "q": "how do Lynette and Tom know each other?", "accept": [{ "tool": "connection_between", "first": "Lynette Scavo", "second": "Tom Scavo" }] },
     { "split": "test", "q": "connection between Karl Mayer and Bree", "accept": [{ "tool": "connection_between", "first": "Karl Mayer", "second": "Bree Van de Kamp" }] },
     { "split": "test", "q": "what is the story with Mike and Paul?", "accept": [{ "tool": "connection_between", "first": "Mike Delfino", "second": "Paul Young" }] },
@@ -126,6 +126,13 @@
     { "split": "answers", "q": "who are gabrielle's daughters", "accept": [{ "tool": "relationships_of", "character": "Gabrielle Solis", "kind": "family (daughter)" }], "has": ["Juanita Solis", "Celia Solis"], "not": ["Carlos Solis"] },
     { "split": "answers", "q": "zach young's parents", "accept": [{ "tool": "relationships_of", "character": "Zach Young", "kind": "family (parents)" }], "has": ["Paul Young", "Mary Alice Young"], "not": ["Noah Taylor"] },
     { "split": "answers", "q": "who was bree married to in season 1", "accept": [{ "tool": "relationships_of", "character": "Bree Van de Kamp", "kind": "family (spouse)", "season": 1 }], "has": ["Rex Van de Kamp"], "not": ["Orson Hodge"] },
-    { "split": "answers", "q": "who killed martha huber", "accept": [{ "tool": "relationships_of", "character": "Martha Huber", "kind": "antagonistic (killer)" }, { "tool": "search_story", "text~": "martha" }], "has": ["Paul Young"] }
+    { "split": "answers", "q": "who killed martha huber", "accept": [{ "tool": "relationships_of", "character": "Martha Huber", "kind": "antagonistic (killed by)" }, { "tool": "search_story", "text~": "martha" }], "has": ["Paul Young"] },
+    { "split": "answers", "q": "who did paul young kill", "accept": [{ "tool": "relationships_of", "character": "Paul Young", "kind": "antagonistic (victims)" }], "has": ["Martha Huber"], "not": ["Felicia Tilman"] },
+    { "split": "answers", "q": "who does lynette work for", "accept": [{ "tool": "relationships_of", "character": "Lynette Scavo", "kind": "employment (boss)" }], "has": ["Ed Ferrara", "Nina Fletcher", "Carlos Solis"], "not": ["Susan Mayer"] },
+    { "split": "answers", "q": "who works for bree", "accept": [{ "tool": "relationships_of", "character": "Bree Van de Kamp", "kind": "employment (employees)" }], "has": ["Andrew Van de Kamp", "Orson Hodge"], "not": ["Trip Weston"] },
+    { "split": "answers", "q": "porter scavo's siblings", "accept": [{ "tool": "relationships_of", "character": "Porter Scavo", "kind": "family (sibling)" }], "has": ["Preston Scavo", "Parker Scavo", "Penny Scavo", "Paige Scavo"], "not": ["Lynette Scavo", "Tom Scavo"] },
+    { "split": "answers", "q": "who are julie mayer's grandparents", "accept": [{ "tool": "relationships_of", "character": "Julie Mayer", "kind": "family (grandparents)" }], "has": ["Sophie Bremmer", "Addison Prudy"], "not": ["Susan Mayer", "Karl Mayer"] },
+    { "split": "answers", "q": "bree's grandchildren", "accept": [{ "tool": "relationships_of", "character": "Bree Van de Kamp", "kind": "family (grandchildren)" }], "has": ["Benjamin Katz"], "not": ["Andrew Van de Kamp", "Danielle Van de Kamp"] },
+    { "split": "answers", "q": "who is gabrielle's mother-in-law", "accept": [{ "tool": "relationships_of", "character": "Gabrielle Solis", "kind": "family (in-law)" }], "has": ["Juanita \"Mama\" Solis"], "not": ["Juanita Solis", "Celia Solis"] }
   ]
 }

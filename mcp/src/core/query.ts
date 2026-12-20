@@ -2,10 +2,11 @@
 // person typed them), says how it understood them, and returns the matching part of the
 // graph together with its evidence.
 
+import { inferBetween, inferKin, isGrandparentOf, parentQualifier, type Inferred } from "./kin.ts";
 import { degree } from "./load.ts";
 import { resolveName } from "./names.ts";
 import { searchRelationships } from "./search.ts";
-import type { Character, CharacterHit, KnowledgeGraph, Relationship, RelationshipHit, Result } from "./types.ts";
+import type { Character, CharacterHit, InferredHit, KnowledgeGraph, Relationship, RelationshipHit, Result } from "./types.ts";
 import { REL_TYPES } from "./types.ts";
 import { toGroup, toKind, toSeason, type KindFilter } from "./vocab.ts";
 
@@ -45,11 +46,32 @@ const typeOrder = (t: string) => {
   return i < 0 ? REL_TYPES.length : i;
 };
 
+/** Inferred ties as a result carries them: the ties, and the recorded relationships they
+ *  rest on that the result does not already list. */
+function inferredHits(kg: KnowledgeGraph, found: Inferred[], listed: Relationship[], season?: number): Pick<Result, "inferred" | "support"> {
+  if (!found.length) return {};
+  const have = new Set(listed.map((r) => r.id));
+  const support = new Map<string, Relationship>();
+  for (const i of found) for (const r of i.via) if (!have.has(r.id)) support.set(r.id, r);
+  const inferred = found.map((i): InferredHit => ({
+    label: i.label,
+    self: charHit(i.self),
+    other: charHit(i.other),
+    basis: i.basis,
+    via: i.via.map((r) => r.id),
+    ...(i.seasons ? { seasons: i.seasons } : {}),
+  }));
+  return { inferred, support: [...support.values()].map((r) => relHit(kg, r, season)) };
+}
+
 function result(tool: string, partial: Partial<Result> & { summary: string }): Result {
   const relationships = partial.relationships ?? [];
   const characters = partial.characters ?? [];
+  const inferred = partial.inferred ?? [];
+  const support = partial.support ?? [];
   const nodes = new Set<string>(characters.map((c) => c.id));
-  for (const r of relationships) nodes.add(r.source.id).add(r.target.id);
+  for (const r of [...relationships, ...support]) nodes.add(r.source.id).add(r.target.id);
+  for (const i of inferred) nodes.add(i.self.id).add(i.other.id);
   return {
     tool,
     ok: partial.ok ?? true,
@@ -57,10 +79,11 @@ function result(tool: string, partial: Partial<Result> & { summary: string }): R
     understood: partial.understood ?? {},
     characters,
     relationships,
+    ...(inferred.length ? { inferred, support } : {}),
     ...(partial.paths ? { paths: partial.paths } : {}),
     notes: partial.notes ?? [],
     misread: partial.misread ?? [],
-    highlight: { nodes: [...nodes], edges: relationships.map((r) => r.id) },
+    highlight: { nodes: [...nodes], edges: [...new Set([...relationships, ...support].map((r) => r.id))] },
   };
 }
 
@@ -114,7 +137,7 @@ function selfIsChild(kg: KnowledgeGraph, r: Relationship, self: string): boolean
 function applyKind(kg: KnowledgeGraph, rels: Relationship[], k: KindFilter, self: string, notes: string[]): Relationship[] {
   const ofType = rels.filter((r) => r.type === k.type);
   if (!k.kinds && !k.pattern) return ofType;
-  let fine = ofType.filter((r) => (r.kind ? k.kinds?.includes(r.kind) : k.pattern?.test(`${r.description} ${r.id}`)));
+  let fine = ofType.filter((r) => (r.kind ? k.kinds?.includes(r.kind) && (!k.must || k.must.test(r.description)) : k.pattern?.test(`${r.description} ${r.id}`)));
   const worded = fine.length > 0;
   // Direction is recorded where the data states the kind (source -> target).
   if (k.side) fine = fine.filter((r) => !r.kind || (k.side === "source" ? r.source : r.target) === self);
@@ -176,13 +199,47 @@ export function relationshipsOf(kg: KnowledgeGraph, args: { character?: unknown;
   }
 
   const other = (r: Relationship) => (r.source === c.id ? r.target : r.source);
-  const sorted = [...rels].sort((a, b) => typeOrder(a.type) - typeOrder(b.type) || degree(kg, other(b)) - degree(kg, other(a)));
-  const scope = `${kind ? `${kind.label} ` : ""}relationship${sorted.length === 1 ? "" : "s"}${season !== undefined ? ` in season ${season}` : ""}`;
+
+  // Kin that follows from other relationships: worked out where it is not on record.
+  let found: Inferred[] = [];
+  if (kind?.derive) {
+    if (kind.derive === "grandparent" || kind.derive === "grandchild") {
+      // A recorded grandparent tie does not say who is the elder; the parent records may.
+      const wantElder = kind.derive === "grandparent";
+      rels = rels.filter((r) => {
+        const them = kg.byId.get(other(r))!;
+        const elder = isGrandparentOf(kg, them.id, c.id) ? true : isGrandparentOf(kg, c.id, them.id) ? false : (them.group === "child") !== (c.group === "child") ? c.group === "child" : undefined;
+        return elder === undefined || elder === wantElder;
+      });
+    }
+    found = inferKin(kg, c, kind.derive, season);
+  }
+
+  // "Andrew's dad" matches his father and his stepfather: the plain parent goes first and
+  // the other is named for what the description says he is.
+  const step = (r: Relationship) => r.kind === "parent" && parentQualifier(r) === "step";
+  if (kind?.side && kind.kinds?.includes("parent")) {
+    const word = /\((.+)\)$/.exec(kind.label)?.[1] ?? "parent";
+    const stepWord: Record<string, string> = { father: "stepfather", mother: "stepmother", parents: "step-parent", son: "stepson", daughter: "stepdaughter", children: "stepchild" };
+    for (const r of rels) {
+      const q = r.kind === "parent" ? parentQualifier(r) : "";
+      if (q !== "step" && q !== "adoptive") continue;
+      const them = kg.byId.get(other(r))!;
+      const what = q === "step" ? stepWord[word] ?? "step-parent" : `adoptive ${word === "parents" ? "parent" : word === "children" ? "child" : word}`;
+      notes.push(`${them.name} is ${c.name}'s ${what}, going by the description.`);
+    }
+  }
+
+  const sorted = [...rels].sort((a, b) => typeOrder(a.type) - typeOrder(b.type) || Number(step(a)) - Number(step(b)) || degree(kg, other(b)) - degree(kg, other(a)));
+  const total = sorted.length + found.length;
+  const scope = `${kind ? `${kind.label} ` : ""}relationship${total === 1 ? "" : "s"}${season !== undefined ? ` in season ${season}` : ""}`;
+  const split = !found.length ? "" : sorted.length ? `: ${sorted.length} on record, ${found.length} inferred from other relationships` : `, none on record: ${found.length === 1 ? "it is" : "they are"} inferred from other relationships`;
   return result(tool, {
-    summary: `${c.name} has ${sorted.length || "no"} ${scope}.`,
+    summary: `${c.name} has ${total || "no"} ${scope}${split}.`,
     understood,
     characters: [charHit(c)],
     relationships: sorted.map((r) => relHit(kg, r, season)),
+    ...inferredHits(kg, found, sorted, season),
     notes,
     misread,
   });
@@ -247,13 +304,27 @@ export function connectionBetween(kg: KnowledgeGraph, args: { first?: unknown; s
   const understood = { first: a.name, second: b.name };
 
   const direct = (kg.edgesOf.get(a.id) ?? []).filter((r) => r.source === b.id || r.target === b.id);
+  // Siblings, grandparents and in-laws are mostly not recorded: they follow from parent
+  // and spouse records, and are reported as inferred.
+  const kin = inferBetween(kg, a, b);
+  const byInference = kin ? `It follows from other relationships that ${b.name} is ${a.name}'s ${kin.label}.` : "";
   if (direct.length) {
     const sorted = [...direct].sort((x, y) => (x.seasons[0] ?? 9) - (y.seasons[0] ?? 9) || typeOrder(x.type) - typeOrder(y.type));
     return result(tool, {
-      summary: `${a.name} and ${b.name} are directly connected by ${plural(sorted.length, "relationship")}.`,
+      summary: `${a.name} and ${b.name} are directly connected by ${plural(sorted.length, "relationship")}.${byInference && ` ${byInference}`}`,
       understood,
       characters: [charHit(a), charHit(b)],
       relationships: sorted.map((r) => relHit(kg, r)),
+      ...inferredHits(kg, kin ? [kin] : [], sorted),
+      notes,
+    });
+  }
+  if (kin) {
+    return result(tool, {
+      summary: `${a.name} and ${b.name} have no relationship recorded between them. ${byInference}`,
+      understood,
+      characters: [charHit(a), charHit(b)],
+      ...inferredHits(kg, [kin], []),
       notes,
     });
   }
