@@ -4,6 +4,7 @@
 // free text instead of enums, descriptions that state what the tool covers.
 
 import { connectionBetween, listCharacters, listRelationships, relationshipsOf, searchStory } from "./query.ts";
+import { PERIOD } from "./schema.ts";
 import type { KnowledgeGraph, Result, ToolCall } from "./types.ts";
 
 interface Param {
@@ -31,7 +32,7 @@ export interface ToolDef {
   run(kg: KnowledgeGraph, args: Record<string, unknown>): Result;
 }
 
-const season = { type: "integer", minimum: 1, maximum: 8, description: "season number, 1 to 8" } as const;
+const season: Param = { type: "integer", minimum: PERIOD.first, maximum: PERIOD.last, description: `${PERIOD.name} number, ${PERIOD.first} to ${PERIOD.last}` };
 
 export const TOOLS: ToolDef[] = [
   {

@@ -172,29 +172,389 @@
 
   // src/core/load.ts
   var degree = (kg, id) => kg.edgesOf.get(id)?.length ?? 0;
+  // ../data/schema.json
+  var schema_default = {
+    about: "The vocabulary of this graph: what data/graph.json may contain and the words people use for it. Read by data/graphdb.py (make check) and by the query core in mcp/. To use the code on another dataset, rewrite this file.",
+    period: {
+      name: "season",
+      first: 1,
+      last: 8
+    },
+    groups: {
+      child: "child children kid kids teen teens teenager teenagers son sons daughter daughters",
+      antagonist: "antagonist antagonists villain villains baddie baddies bad enemy enemies criminal criminals killer killers",
+      spouse: "spouse spouses husband husbands wife wives partner partners",
+      housewife: "housewife housewives main lead leads protagonist protagonists",
+      neighbor: "neighbor neighbors neighbour neighbours resident residents",
+      romance: "romance romances lover lovers boyfriend boyfriends girlfriend girlfriends",
+      family: "family families relative relatives parent parents",
+      employer: "employer employers boss bosses coworker coworkers colleague colleagues",
+      outsider: "outsider outsiders other others",
+      narrator: "narrator narrators"
+    },
+    types: [
+      "family",
+      "romantic",
+      "neighbor",
+      "antagonistic",
+      "employment"
+    ],
+    kinds: {
+      spouse: {
+        type: "family"
+      },
+      "ex-spouse": {
+        type: "family"
+      },
+      parent: {
+        type: "family",
+        directed: true,
+        forward: "is a parent of",
+        reverse: "is a child of"
+      },
+      sibling: {
+        type: "family"
+      },
+      "in-law": {
+        type: "family"
+      },
+      "other-family": {
+        type: "family"
+      },
+      dating: {
+        type: "romantic"
+      },
+      affair: {
+        type: "romantic"
+      },
+      friend: {
+        type: "neighbor"
+      },
+      neighbor: {
+        type: "neighbor"
+      },
+      rival: {
+        type: "antagonistic"
+      },
+      enemy: {
+        type: "antagonistic"
+      },
+      killer: {
+        type: "antagonistic",
+        directed: true,
+        forward: "killed",
+        reverse: "was killed by"
+      },
+      employer: {
+        type: "employment",
+        directed: true,
+        both_ways: true,
+        forward: "employs",
+        reverse: "works for"
+      },
+      coworker: {
+        type: "employment"
+      },
+      professional: {
+        type: "employment"
+      }
+    },
+    terms: [
+      {
+        label: "family (spouse)",
+        words: "married marry marriage husband wife wives spouse wed wedding",
+        type: "family",
+        kinds: [
+          "spouse"
+        ],
+        pattern: "marri|husband|wife|spouse|\\bwed",
+        mention: "\\b(re)?marr(y|ies|ied)\\b|\\bwedding|\\bweds?\\b"
+      },
+      {
+        label: "family (ex-spouse)",
+        words: "ex divorce divorced exhusband exwife former",
+        type: "family",
+        kinds: [
+          "ex-spouse"
+        ],
+        pattern: "\\bex\\b|ex-|divorc|former",
+        mention: "divorc|\\bex-(husband|wife|spouse)"
+      },
+      {
+        label: "family (parent and child)",
+        words: "parent mother father mom mum mommy dad daddy son daughter child children kid kids baby babies stepmother stepfather stepson stepdaughter adopted",
+        type: "family",
+        kinds: [
+          "parent"
+        ],
+        pattern: "\\bparents?\\b|\\b(step)?(mother|father)\\b(?!-in-law)|\\bmom\\b|\\bdad\\b|\\b(step)?(son|daughter)\\b|child|adopt"
+      },
+      {
+        label: "family (sibling)",
+        words: "sibling siblings sister brother twin",
+        type: "family",
+        kinds: [
+          "sibling"
+        ],
+        pattern: "sibling|sister|brother|twin",
+        derive: "sibling"
+      },
+      {
+        label: "family (in-law)",
+        words: "inlaw inlaws",
+        type: "family",
+        kinds: [
+          "in-law"
+        ],
+        pattern: "in-law",
+        derive: "in-law"
+      },
+      {
+        label: "family (grandparents)",
+        words: "grandparent grandparents grandmother grandfather grandma grandpa granny granddad",
+        type: "family",
+        kinds: [
+          "other-family"
+        ],
+        pattern: "\\bgrand|grand(mother|father|parent|son|daughter|child)",
+        must: "grand",
+        derive: "grandparent"
+      },
+      {
+        label: "family (grandchildren)",
+        words: "grandchild grandchildren grandson grandsons granddaughter granddaughters grandkid grandkids",
+        type: "family",
+        kinds: [
+          "other-family"
+        ],
+        pattern: "\\bgrand|grand(mother|father|parent|son|daughter|child)",
+        must: "grand",
+        derive: "grandchild"
+      },
+      {
+        label: "family (aunts, uncles and cousins)",
+        words: "aunt aunts uncle uncles niece nieces nephew nephews cousin cousins",
+        type: "family",
+        kinds: [
+          "other-family"
+        ],
+        pattern: "\\baunt|\\buncle|\\bniece|\\bnephew|\\bcousin",
+        must: "\\baunt|\\buncle|\\bniece|\\bnephew|\\bcousin"
+      },
+      {
+        label: "family",
+        words: "family families relative relatives related relation relations",
+        type: "family"
+      },
+      {
+        label: "romantic (affair)",
+        words: "affair affairs cheat cheated cheating mistress slept sleep sleeping fling hookup adultery",
+        type: "romantic",
+        kinds: [
+          "affair"
+        ],
+        pattern: "affair|cheat|mistress|sle(ep|pt)|fling|adulter",
+        mention: "\\baffair|\\bcheat|mistress|\\bsle(eps?|pt) with|\\bflings?\\b|adulter|unfaithful|infidel"
+      },
+      {
+        label: "romantic (dating)",
+        words: "date dated dating boyfriend girlfriend engaged fiance fiancee",
+        type: "romantic",
+        kinds: [
+          "dating"
+        ],
+        pattern: "dat(e|ed|es|ing)\\b|boyfriend|girlfriend|engag|fianc",
+        mention: "\\bdat(es|ed|ing)\\b|boyfriend|girlfriend|\\bengaged\\b|fianc"
+      },
+      {
+        label: "romantic",
+        words: "romantic romance romances love loved lover lovers crush kiss kissed interest interests",
+        type: "romantic"
+      },
+      {
+        label: "friends and neighbors (friend)",
+        words: "friend friends friendship friendships ally allies",
+        type: "neighbor",
+        kinds: [
+          "friend"
+        ],
+        pattern: "friend|ally|allies|confid"
+      },
+      {
+        label: "friends and neighbors",
+        words: "neighbor neighbors neighbour neighbours",
+        type: "neighbor"
+      },
+      {
+        label: "antagonistic (killer)",
+        words: "kill killed killer kills murder murdered murderer murders victim victims",
+        type: "antagonistic",
+        kinds: [
+          "killer"
+        ],
+        pattern: "kill|murder|strangl|shot|shoot|poison|stab|\\bdeath\\b|\\bdies\\b",
+        mention: "\\bkill|\\bmurder|strangl|\\bshot\\b|\\bshoots?\\b|poison|\\bstab(s|bed)?\\b|\\bdeath\\b|\\bdies\\b|\\bdied\\b|suicide"
+      },
+      {
+        label: "antagonistic",
+        words: "enemy enemies rival rivals rivalry feud feuds nemesis antagonist antagonists antagonistic conflict conflicts hate hated hates fight fights fought villain villains blackmail blackmailed threat threatened",
+        type: "antagonistic"
+      },
+      {
+        label: "employment (employer)",
+        words: "boss bosses employer employers employee employees employs employed hire hired hires staff",
+        type: "employment",
+        kinds: [
+          "employer"
+        ],
+        pattern: "employ|boss|hire|work(s|ed|ing)? for|nanny|maid|gardener|assistant"
+      },
+      {
+        label: "employment (coworker)",
+        words: "coworker coworkers colleague colleagues business partner partners",
+        type: "employment",
+        kinds: [
+          "coworker"
+        ],
+        pattern: "cowork|co-work|colleague|business|partner"
+      },
+      {
+        label: "employment (professional)",
+        words: "doctor doctors therapist lawyer attorney teacher detective patient client counselor",
+        type: "employment",
+        kinds: [
+          "professional"
+        ],
+        pattern: "doctor|\\bdr\\b|therap|lawyer|attorney|teach|detective|patient|client|counsel"
+      },
+      {
+        label: "employment",
+        words: "work works worked working job jobs employment professional career",
+        type: "employment"
+      }
+    ],
+    roles: [
+      {
+        label: "father",
+        words: "father dad daddy stepfather",
+        kind: "parent",
+        side: "target",
+        pattern: "\\b(step)?father\\b(?!-in-law)|\\bdad\\b"
+      },
+      {
+        label: "mother",
+        words: "mother mom mum mommy stepmother",
+        kind: "parent",
+        side: "target",
+        pattern: "\\b(step)?mother\\b(?!-in-law)|\\bmom\\b|\\bmum\\b"
+      },
+      {
+        label: "parents",
+        words: "parent parents",
+        kind: "parent",
+        side: "target"
+      },
+      {
+        label: "son",
+        words: "son sons stepson",
+        kind: "parent",
+        side: "source",
+        pattern: "\\bsons?\\b"
+      },
+      {
+        label: "daughter",
+        words: "daughter daughters stepdaughter",
+        kind: "parent",
+        side: "source",
+        pattern: "daughter"
+      },
+      {
+        label: "children",
+        words: "child children kid kids baby babies",
+        kind: "parent",
+        side: "source"
+      },
+      {
+        label: "husband",
+        words: "husband husbands",
+        kind: "spouse",
+        pattern: "husband"
+      },
+      {
+        label: "wife",
+        words: "wife wives",
+        kind: "spouse",
+        pattern: "\\bwife\\b|\\bwives\\b"
+      },
+      {
+        label: "sister",
+        words: "sister sisters",
+        kind: "sibling",
+        pattern: "sister"
+      },
+      {
+        label: "brother",
+        words: "brother brothers",
+        kind: "sibling",
+        pattern: "brother"
+      },
+      {
+        label: "boss",
+        words: "boss bosses employer employers",
+        kind: "employer",
+        side: "target"
+      },
+      {
+        label: "employees",
+        words: "employee employees staff",
+        kind: "employer",
+        side: "source"
+      },
+      {
+        label: "victims",
+        words: "victim victims",
+        kind: "killer",
+        side: "source"
+      },
+      {
+        label: "killed by",
+        words: "killer killers murderer murderers",
+        kind: "killer",
+        side: "target"
+      }
+    ],
+    questions: {
+      whole_kind: "affair affairs cheat cheated cheating fling flings marriage marriages married marry wedding weddings divorce divorces divorced dating dated romance romances romantic murder murders murdered murderer murderers kill killed killing killings victim victims sibling siblings friendship friendships friends rivalry rivalries rival rivals feud feuds family families relatives coworker coworkers colleague colleagues employee employees hired"
+    },
+    names: {
+      titles: "mr mrs ms miss dr doctor detective det father sister reverend rev judge principal mama officer nurse aunt uncle",
+      common_words: "art rose grace penny young stone hunter will may"
+    },
+    search: {
+      synonyms: [
+        "kill murder murdered strangle shot shoot death dead die died",
+        "cheat affair lover",
+        "marry wed wedding husband wife marriage",
+        "divorce ex",
+        "steal stole theft rob",
+        "jail prison arrest",
+        "baby pregnant pregnancy birth",
+        "fire arson burn burned"
+      ]
+    }
+  };
+
+  // src/core/schema.ts
+  var SCHEMA = schema_default;
+  var PERIOD = SCHEMA.period;
+  var TYPES = SCHEMA.types;
+  var KIND_DEFS = SCHEMA.kinds;
+  var DIRECTED_KINDS = Object.keys(SCHEMA.kinds).filter((k) => SCHEMA.kinds[k].directed);
+  var pattern = (source) => source ? new RegExp(source, "i") : undefined;
+  var wordList = (s) => s.split(/\s+/).filter(Boolean);
 
   // src/core/names.ts
-  var TITLES = new Set([
-    "mr",
-    "mrs",
-    "ms",
-    "miss",
-    "dr",
-    "doctor",
-    "detective",
-    "det",
-    "father",
-    "sister",
-    "reverend",
-    "rev",
-    "judge",
-    "principal",
-    "mama",
-    "officer",
-    "nurse",
-    "aunt",
-    "uncle"
-  ]);
+  var TITLES = new Set(wordList(SCHEMA.names.titles));
   function norm(s) {
     return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/['’]s\b/g, "").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
   }
@@ -326,7 +686,7 @@
     }
     return rank(kg, found);
   }
-  var COMMON_WORDS = new Set(["art", "rose", "grace", "penny", "young", "stone", "hunter", "will", "may"]);
+  var COMMON_WORDS = new Set(wordList(SCHEMA.names.common_words));
 
   // src/core/vocab.ts
   var STOP = new Set(("a an the of in on at to for from by with about and or but is are was were be been being do does did has have had " + "who whom whose what which when where why how me my i you your it its this that these those there here " + "show tell give list find get see please can could would should will all any some each every " + "happen happened happens between during season seasons episode episodes character characters " + "anything something anyone someone like know known tell told want everything " + "back around ever again still also just really go going went get got " + "he she him her his hers they them their we us our " + "hey hi ok okay so well anyway thanks thank exactly actually up out " + "s").split(" "));
@@ -351,26 +711,16 @@
   function words(s) {
     return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/['’]s\b/g, "").replace(/[^a-z0-9]+/g, " ").split(" ").filter(Boolean);
   }
-  var NUMBER_WORDS = {
-    one: 1,
-    two: 2,
-    three: 3,
-    four: 4,
-    five: 5,
-    six: 6,
-    seven: 7,
-    eight: 8,
-    first: 1,
-    second: 2,
-    third: 3,
-    fourth: 4,
-    fifth: 5,
-    sixth: 6,
-    seventh: 7,
-    eighth: 8,
-    final: 8,
-    last: 8
-  };
+  var CARDINALS = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"].slice(0, PERIOD.last);
+  var ORDINALS = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth"].slice(0, PERIOD.last);
+  var NUMBER_WORDS = { final: PERIOD.last, last: PERIOD.last };
+  CARDINALS.forEach((w, i) => NUMBER_WORDS[w] = i + 1);
+  ORDINALS.forEach((w, i) => NUMBER_WORDS[w] = i + 1);
+  var NUMBERED = `${PERIOD.name}s?\\s+(\\d+|${CARDINALS.join("|")})`;
+  var ORDERED = `(${ORDINALS.join("|")}|final|last)\\s+${PERIOD.name}`;
+  var SHORT = `${PERIOD.name[0]}(\\d)`;
+  var PERIOD_PHRASE = new RegExp(`\\b(?:${NUMBERED}|${ORDERED}|${SHORT})\\b`, "gi");
+  var inPeriod = (n) => Number.isInteger(n) && n >= PERIOD.first && n <= PERIOD.last;
   function toSeason(v) {
     if (typeof v === "number")
       return Number.isInteger(v) ? v : undefined;
@@ -384,44 +734,25 @@
         return NUMBER_WORDS[w];
     return;
   }
-  var ROLES = [
-    ["father dad daddy stepfather", { kind: "parent", side: "target", label: "father", pattern: /\b(step)?father\b(?!-in-law)|\bdad\b/i }],
-    ["mother mom mum mommy stepmother", { kind: "parent", side: "target", label: "mother", pattern: /\b(step)?mother\b(?!-in-law)|\bmom\b|\bmum\b/i }],
-    ["parent parents", { kind: "parent", side: "target", label: "parents" }],
-    ["son sons stepson", { kind: "parent", side: "source", label: "son", pattern: /\bsons?\b/i }],
-    ["daughter daughters stepdaughter", { kind: "parent", side: "source", label: "daughter", pattern: /daughter/i }],
-    ["child children kid kids baby babies", { kind: "parent", side: "source", label: "children" }],
-    ["husband husbands", { kind: "spouse", label: "husband", pattern: /husband/i }],
-    ["wife wives", { kind: "spouse", label: "wife", pattern: /\bwife\b|\bwives\b/i }],
-    ["sister sisters", { kind: "sibling", label: "sister", pattern: /sister/i }],
-    ["brother brothers", { kind: "sibling", label: "brother", pattern: /brother/i }],
-    ["boss bosses employer employers", { kind: "employer", side: "target", label: "boss" }],
-    ["employee employees staff", { kind: "employer", side: "source", label: "employees" }],
-    ["victim victims", { kind: "killer", side: "source", label: "victims" }],
-    ["killer killers murderer murderers", { kind: "killer", side: "target", label: "killed by" }]
-  ];
-  var KINDS = [
-    { words: "married marry marriage husband wife wives spouse wed wedding", label: "family (spouse)", filter: { type: "family", kinds: ["spouse"], pattern: /marri|husband|wife|spouse|\bwed/i, mention: /\b(re)?marr(y|ies|ied)\b|\bwedding|\bweds?\b/i } },
-    { words: "ex divorce divorced exhusband exwife former", label: "family (ex-spouse)", filter: { type: "family", kinds: ["ex-spouse"], pattern: /\bex\b|ex-|divorc|former/i, mention: /divorc|\bex-(husband|wife|spouse)/i } },
-    { words: "parent mother father mom mum mommy dad daddy son daughter child children kid kids baby babies stepmother stepfather stepson stepdaughter adopted", label: "family (parent and child)", filter: { type: "family", kinds: ["parent"], pattern: /\bparents?\b|\b(step)?(mother|father)\b(?!-in-law)|\bmom\b|\bdad\b|\b(step)?(son|daughter)\b|child|adopt/i } },
-    { words: "sibling siblings sister brother twin", label: "family (sibling)", filter: { type: "family", kinds: ["sibling"], pattern: /sibling|sister|brother|twin/i, derive: "sibling" } },
-    { words: "inlaw inlaws", label: "family (in-law)", filter: { type: "family", kinds: ["in-law"], pattern: /in-law/i, derive: "in-law" } },
-    { words: "grandparent grandparents grandmother grandfather grandma grandpa granny granddad", label: "family (grandparents)", filter: { type: "family", kinds: ["other-family"], pattern: /\bgrand|grand(mother|father|parent|son|daughter|child)/i, must: /grand/i, derive: "grandparent" } },
-    { words: "grandchild grandchildren grandson grandsons granddaughter granddaughters grandkid grandkids", label: "family (grandchildren)", filter: { type: "family", kinds: ["other-family"], pattern: /\bgrand|grand(mother|father|parent|son|daughter|child)/i, must: /grand/i, derive: "grandchild" } },
-    { words: "aunt aunts uncle uncles niece nieces nephew nephews cousin cousins", label: "family (aunts, uncles and cousins)", filter: { type: "family", kinds: ["other-family"], pattern: /\baunt|\buncle|\bniece|\bnephew|\bcousin/i, must: /\baunt|\buncle|\bniece|\bnephew|\bcousin/i } },
-    { words: "family families relative relatives related relation relations", label: "family", filter: { type: "family" } },
-    { words: "affair affairs cheat cheated cheating mistress slept sleep sleeping fling hookup adultery", label: "romantic (affair)", filter: { type: "romantic", kinds: ["affair"], pattern: /affair|cheat|mistress|sle(ep|pt)|fling|adulter/i, mention: /\baffair|\bcheat|mistress|\bsle(eps?|pt) with|\bflings?\b|adulter|unfaithful|infidel/i } },
-    { words: "date dated dating boyfriend girlfriend engaged fiance fiancee", label: "romantic (dating)", filter: { type: "romantic", kinds: ["dating"], pattern: /dat(e|ed|es|ing)\b|boyfriend|girlfriend|engag|fianc/i, mention: /\bdat(es|ed|ing)\b|boyfriend|girlfriend|\bengaged\b|fianc/i } },
-    { words: "romantic romance romances love loved lover lovers crush kiss kissed interest interests", label: "romantic", filter: { type: "romantic" } },
-    { words: "friend friends friendship friendships ally allies", label: "friends and neighbors (friend)", filter: { type: "neighbor", kinds: ["friend"], pattern: /friend|ally|allies|confid/i } },
-    { words: "neighbor neighbors neighbour neighbours", label: "friends and neighbors", filter: { type: "neighbor" } },
-    { words: "kill killed killer kills murder murdered murderer murders victim victims", label: "antagonistic (killer)", filter: { type: "antagonistic", kinds: ["killer"], pattern: /kill|murder|strangl|shot|shoot|poison|stab|\bdeath\b|\bdies\b/i, mention: /\bkill|\bmurder|strangl|\bshot\b|\bshoots?\b|poison|\bstab(s|bed)?\b|\bdeath\b|\bdies\b|\bdied\b|suicide/i } },
-    { words: "enemy enemies rival rivals rivalry feud feuds nemesis antagonist antagonists antagonistic conflict conflicts hate hated hates fight fights fought villain villains blackmail blackmailed threat threatened", label: "antagonistic", filter: { type: "antagonistic" } },
-    { words: "boss bosses employer employers employee employees employs employed hire hired hires staff", label: "employment (employer)", filter: { type: "employment", kinds: ["employer"], pattern: /employ|boss|hire|work(s|ed|ing)? for|nanny|maid|gardener|assistant/i } },
-    { words: "coworker coworkers colleague colleagues business partner partners", label: "employment (coworker)", filter: { type: "employment", kinds: ["coworker"], pattern: /cowork|co-work|colleague|business|partner/i } },
-    { words: "doctor doctors therapist lawyer attorney teacher detective patient client counselor", label: "employment (professional)", filter: { type: "employment", kinds: ["professional"], pattern: /doctor|\bdr\b|therap|lawyer|attorney|teach|detective|patient|client|counsel/i } },
-    { words: "work works worked working job jobs employment professional career", label: "employment", filter: { type: "employment" } }
-  ];
+  var ROLES = SCHEMA.roles.map((r) => {
+    const p = pattern(r.pattern);
+    return [r.words, { kind: r.kind, label: r.label, ...r.side ? { side: r.side } : {}, ...p ? { pattern: p } : {} }];
+  });
+  var KINDS = SCHEMA.terms.map((t) => {
+    const [p, mention, must] = [pattern(t.pattern), pattern(t.mention), pattern(t.must)];
+    return {
+      words: t.words,
+      label: t.label,
+      filter: {
+        type: t.type,
+        ...t.kinds ? { kinds: t.kinds } : {},
+        ...p ? { pattern: p } : {},
+        ...mention ? { mention } : {},
+        ...must ? { must } : {},
+        ...t.derive ? { derive: t.derive } : {}
+      }
+    };
+  });
   var KIND_BY_WORD = new Map;
   for (const k of KINDS)
     for (const w of k.words.split(" "))
@@ -458,18 +789,7 @@
       ...role.pattern ? { role: { label: role.label, pattern: role.pattern } } : {}
     };
   }
-  var GROUPS = [
-    ["child", "child children kid kids teen teens teenager teenagers son sons daughter daughters"],
-    ["antagonist", "antagonist antagonists villain villains baddie baddies bad enemy enemies criminal criminals killer killers"],
-    ["spouse", "spouse spouses husband husbands wife wives partner partners"],
-    ["housewife", "housewife housewives main lead leads protagonist protagonists"],
-    ["neighbor", "neighbor neighbors neighbour neighbours resident residents"],
-    ["romance", "romance romances lover lovers boyfriend boyfriends girlfriend girlfriends"],
-    ["family", "family families relative relatives parent parents"],
-    ["employer", "employer employers boss bosses coworker coworkers colleague colleagues"],
-    ["outsider", "outsider outsiders other others"],
-    ["narrator", "narrator narrators"]
-  ];
+  var GROUPS = Object.entries(SCHEMA.groups);
   var GROUP_BY_WORD = new Map;
   for (const [g, ws] of GROUPS)
     for (const w of ws.split(" "))
@@ -488,16 +808,7 @@
   }
 
   // src/core/search.ts
-  var SYNONYM_GROUPS = [
-    "kill murder murdered strangle shot shoot death dead die died",
-    "cheat affair lover",
-    "marry wed wedding husband wife marriage",
-    "divorce ex",
-    "steal stole theft rob",
-    "jail prison arrest",
-    "baby pregnant pregnancy birth",
-    "fire arson burn burned"
-  ];
+  var SYNONYM_GROUPS = SCHEMA.search.synonyms;
   var SYNONYMS = new Map;
   for (const g of SYNONYM_GROUPS) {
     const ws = [...new Set(g.split(" ").map(stem))];
@@ -592,7 +903,7 @@
   }
 
   // src/core/types.ts
-  var REL_TYPES = ["family", "romantic", "neighbor", "antagonistic", "employment"];
+  var REL_TYPES = TYPES;
 
   // src/core/query.ts
   var EVIDENCE_CAP = 6;
@@ -683,9 +994,9 @@
     if (v === undefined || v === null || v === "")
       return;
     const s = toSeason(v);
-    if (s === undefined || s < 1 || s > 8) {
+    if (s === undefined || !inPeriod(s)) {
       misread.push("season");
-      notes.push(`Season ${JSON.stringify(v)} is not one of 1 to 8, so all seasons are shown.`);
+      notes.push(`Season ${JSON.stringify(v)} is not one of ${PERIOD.first} to ${PERIOD.last}, so all seasons are shown.`);
       return;
     }
     return s;
@@ -1045,7 +1356,7 @@
   }
 
   // src/core/tools.ts
-  var season = { type: "integer", minimum: 1, maximum: 8, description: "season number, 1 to 8" };
+  var season = { type: "integer", minimum: PERIOD.first, maximum: PERIOD.last, description: `${PERIOD.name} number, ${PERIOD.first} to ${PERIOD.last}` };
   var TOOLS = [
     {
       name: "relationships_of",

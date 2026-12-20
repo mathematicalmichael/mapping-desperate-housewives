@@ -3,6 +3,7 @@
 // picks badly from closed enums when the question uses a synonym, so the tools take
 // free text and normalise it here.
 
+import { PERIOD, SCHEMA, pattern } from "./schema.ts";
 import type { RelType } from "./types.ts";
 
 const STOP = new Set(
@@ -48,10 +49,22 @@ export function words(s: string): string[] {
 
 // ---- seasons ----
 
-const NUMBER_WORDS: Record<string, number> = {
-  one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8,
-  first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, final: 8, last: 8,
-};
+// Relationships are dated by a numbered period: here the season, 1 to 8. Its name and
+// range come from data/schema.json, so the words below follow the dataset.
+const CARDINALS = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"].slice(0, PERIOD.last);
+const ORDINALS = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth"].slice(0, PERIOD.last);
+const NUMBER_WORDS: Record<string, number> = { final: PERIOD.last, last: PERIOD.last };
+CARDINALS.forEach((w, i) => (NUMBER_WORDS[w] = i + 1));
+ORDINALS.forEach((w, i) => (NUMBER_WORDS[w] = i + 1));
+
+const NUMBERED = `${PERIOD.name}s?\\s+(\\d+|${CARDINALS.join("|")})`;
+const ORDERED = `(${ORDINALS.join("|")}|final|last)\\s+${PERIOD.name}`;
+const SHORT = `${PERIOD.name[0]}(\\d)`;
+/** Every way a question names one period: "season 3", "third season", "s3". */
+export const PERIOD_PHRASE = new RegExp(`\\b(?:${NUMBERED}|${ORDERED}|${SHORT})\\b`, "gi");
+
+/** Is this number one of the dataset's periods? */
+export const inPeriod = (n: number): boolean => Number.isInteger(n) && n >= PERIOD.first && n <= PERIOD.last;
 
 /** 3, "3", "season 3", "s3", "three", "third" -> 3. Undefined when there is no season in it. */
 export function toSeason(v: unknown): number | undefined {
@@ -66,10 +79,7 @@ export function toSeason(v: unknown): number | undefined {
 /** Find "season 3" / "season three" / "third season" / "s3" in a question. */
 export function seasonInText(text: string): number | undefined {
   const t = text.toLowerCase();
-  const m =
-    /\bseasons?\s+(\d+|one|two|three|four|five|six|seven|eight)\b/.exec(t) ??
-    /\b(first|second|third|fourth|fifth|sixth|seventh|eighth|final|last)\s+season\b/.exec(t) ??
-    /\bs(\d)\b/.exec(t);
+  const m = new RegExp(`\\b${NUMBERED}\\b`).exec(t) ?? new RegExp(`\\b${ORDERED}\\b`).exec(t) ?? new RegExp(`\\b${SHORT}\\b`).exec(t);
   return m ? toSeason(m[1]) : undefined;
 }
 
@@ -109,47 +119,27 @@ interface Role {
   pattern?: RegExp;
 }
 
-const ROLES: [words: string, role: Role][] = [
-  // Not a grandfather and not a father-in-law.
-  ["father dad daddy stepfather", { kind: "parent", side: "target", label: "father", pattern: /\b(step)?father\b(?!-in-law)|\bdad\b/i }],
-  ["mother mom mum mommy stepmother", { kind: "parent", side: "target", label: "mother", pattern: /\b(step)?mother\b(?!-in-law)|\bmom\b|\bmum\b/i }],
-  ["parent parents", { kind: "parent", side: "target", label: "parents" }],
-  ["son sons stepson", { kind: "parent", side: "source", label: "son", pattern: /\bsons?\b/i }],
-  ["daughter daughters stepdaughter", { kind: "parent", side: "source", label: "daughter", pattern: /daughter/i }],
-  ["child children kid kids baby babies", { kind: "parent", side: "source", label: "children" }],
-  ["husband husbands", { kind: "spouse", label: "husband", pattern: /husband/i }],
-  ["wife wives", { kind: "spouse", label: "wife", pattern: /\bwife\b|\bwives\b/i }],
-  ["sister sisters", { kind: "sibling", label: "sister", pattern: /sister/i }],
-  ["brother brothers", { kind: "sibling", label: "brother", pattern: /brother/i }],
-  ["boss bosses employer employers", { kind: "employer", side: "target", label: "boss" }],
-  ["employee employees staff", { kind: "employer", side: "source", label: "employees" }],
-  ["victim victims", { kind: "killer", side: "source", label: "victims" }],
-  ["killer killers murderer murderers", { kind: "killer", side: "target", label: "killed by" }],
-];
+// The words for kinds and roles are data: data/schema.json, "terms" and "roles".
+const ROLES: [words: string, role: Role][] = SCHEMA.roles.map((r) => {
+  const p = pattern(r.pattern);
+  return [r.words, { kind: r.kind, label: r.label, ...(r.side ? { side: r.side } : {}), ...(p ? { pattern: p } : {}) }];
+});
 
-const KINDS: { words: string; filter: Omit<KindFilter, "label">; label: string }[] = [
-  { words: "married marry marriage husband wife wives spouse wed wedding", label: "family (spouse)", filter: { type: "family", kinds: ["spouse"], pattern: /marri|husband|wife|spouse|\bwed/i, mention: /\b(re)?marr(y|ies|ied)\b|\bwedding|\bweds?\b/i } },
-  { words: "ex divorce divorced exhusband exwife former", label: "family (ex-spouse)", filter: { type: "family", kinds: ["ex-spouse"], pattern: /\bex\b|ex-|divorc|former/i, mention: /divorc|\bex-(husband|wife|spouse)/i } },
-  { words: "parent mother father mom mum mommy dad daddy son daughter child children kid kids baby babies stepmother stepfather stepson stepdaughter adopted", label: "family (parent and child)", filter: { type: "family", kinds: ["parent"], pattern: /\bparents?\b|\b(step)?(mother|father)\b(?!-in-law)|\bmom\b|\bdad\b|\b(step)?(son|daughter)\b|child|adopt/i } },
-  // "siblings" is listed because the stemmer takes "sibling" for a verb form (sibl-ing).
-  { words: "sibling siblings sister brother twin", label: "family (sibling)", filter: { type: "family", kinds: ["sibling"], pattern: /sibling|sister|brother|twin/i, derive: "sibling" } },
-  { words: "inlaw inlaws", label: "family (in-law)", filter: { type: "family", kinds: ["in-law"], pattern: /in-law/i, derive: "in-law" } },
-  { words: "grandparent grandparents grandmother grandfather grandma grandpa granny granddad", label: "family (grandparents)", filter: { type: "family", kinds: ["other-family"], pattern: /\bgrand|grand(mother|father|parent|son|daughter|child)/i, must: /grand/i, derive: "grandparent" } },
-  { words: "grandchild grandchildren grandson grandsons granddaughter granddaughters grandkid grandkids", label: "family (grandchildren)", filter: { type: "family", kinds: ["other-family"], pattern: /\bgrand|grand(mother|father|parent|son|daughter|child)/i, must: /grand/i, derive: "grandchild" } },
-  { words: "aunt aunts uncle uncles niece nieces nephew nephews cousin cousins", label: "family (aunts, uncles and cousins)", filter: { type: "family", kinds: ["other-family"], pattern: /\baunt|\buncle|\bniece|\bnephew|\bcousin/i, must: /\baunt|\buncle|\bniece|\bnephew|\bcousin/i } },
-  { words: "family families relative relatives related relation relations", label: "family", filter: { type: "family" } },
-  { words: "affair affairs cheat cheated cheating mistress slept sleep sleeping fling hookup adultery", label: "romantic (affair)", filter: { type: "romantic", kinds: ["affair"], pattern: /affair|cheat|mistress|sle(ep|pt)|fling|adulter/i, mention: /\baffair|\bcheat|mistress|\bsle(eps?|pt) with|\bflings?\b|adulter|unfaithful|infidel/i } },
-  { words: "date dated dating boyfriend girlfriend engaged fiance fiancee", label: "romantic (dating)", filter: { type: "romantic", kinds: ["dating"], pattern: /dat(e|ed|es|ing)\b|boyfriend|girlfriend|engag|fianc/i, mention: /\bdat(es|ed|ing)\b|boyfriend|girlfriend|\bengaged\b|fianc/i } },
-  { words: "romantic romance romances love loved lover lovers crush kiss kissed interest interests", label: "romantic", filter: { type: "romantic" } },
-  { words: "friend friends friendship friendships ally allies", label: "friends and neighbors (friend)", filter: { type: "neighbor", kinds: ["friend"], pattern: /friend|ally|allies|confid/i } },
-  { words: "neighbor neighbors neighbour neighbours", label: "friends and neighbors", filter: { type: "neighbor" } },
-  { words: "kill killed killer kills murder murdered murderer murders victim victims", label: "antagonistic (killer)", filter: { type: "antagonistic", kinds: ["killer"], pattern: /kill|murder|strangl|shot|shoot|poison|stab|\bdeath\b|\bdies\b/i, mention: /\bkill|\bmurder|strangl|\bshot\b|\bshoots?\b|poison|\bstab(s|bed)?\b|\bdeath\b|\bdies\b|\bdied\b|suicide/i } },
-  { words: "enemy enemies rival rivals rivalry feud feuds nemesis antagonist antagonists antagonistic conflict conflicts hate hated hates fight fights fought villain villains blackmail blackmailed threat threatened", label: "antagonistic", filter: { type: "antagonistic" } },
-  { words: "boss bosses employer employers employee employees employs employed hire hired hires staff", label: "employment (employer)", filter: { type: "employment", kinds: ["employer"], pattern: /employ|boss|hire|work(s|ed|ing)? for|nanny|maid|gardener|assistant/i } },
-  { words: "coworker coworkers colleague colleagues business partner partners", label: "employment (coworker)", filter: { type: "employment", kinds: ["coworker"], pattern: /cowork|co-work|colleague|business|partner/i } },
-  { words: "doctor doctors therapist lawyer attorney teacher detective patient client counselor", label: "employment (professional)", filter: { type: "employment", kinds: ["professional"], pattern: /doctor|\bdr\b|therap|lawyer|attorney|teach|detective|patient|client|counsel/i } },
-  { words: "work works worked working job jobs employment professional career", label: "employment", filter: { type: "employment" } },
-];
+const KINDS: { words: string; filter: Omit<KindFilter, "label">; label: string }[] = SCHEMA.terms.map((t) => {
+  const [p, mention, must] = [pattern(t.pattern), pattern(t.mention), pattern(t.must)];
+  return {
+    words: t.words,
+    label: t.label,
+    filter: {
+      type: t.type,
+      ...(t.kinds ? { kinds: t.kinds } : {}),
+      ...(p ? { pattern: p } : {}),
+      ...(mention ? { mention } : {}),
+      ...(must ? { must } : {}),
+      ...(t.derive ? { derive: t.derive as Kin } : {}),
+    },
+  };
+});
 
 const KIND_BY_WORD = new Map<string, KindFilter>();
 for (const k of KINDS) for (const w of k.words.split(" ")) KIND_BY_WORD.set(stem(w), { label: k.label, ...k.filter });
@@ -200,18 +190,7 @@ export function toKind(v: unknown): KindFilter | null | undefined {
 
 // ---- character groups ----
 
-const GROUPS: [group: string, words: string][] = [
-  ["child", "child children kid kids teen teens teenager teenagers son sons daughter daughters"],
-  ["antagonist", "antagonist antagonists villain villains baddie baddies bad enemy enemies criminal criminals killer killers"],
-  ["spouse", "spouse spouses husband husbands wife wives partner partners"],
-  ["housewife", "housewife housewives main lead leads protagonist protagonists"],
-  ["neighbor", "neighbor neighbors neighbour neighbours resident residents"],
-  ["romance", "romance romances lover lovers boyfriend boyfriends girlfriend girlfriends"],
-  ["family", "family families relative relatives parent parents"],
-  ["employer", "employer employers boss bosses coworker coworkers colleague colleagues"],
-  ["outsider", "outsider outsiders other others"],
-  ["narrator", "narrator narrators"],
-];
+const GROUPS: [group: string, words: string][] = Object.entries(SCHEMA.groups);
 const GROUP_BY_WORD = new Map<string, string>();
 for (const [g, ws] of GROUPS) for (const w of ws.split(" ")) GROUP_BY_WORD.set(stem(w), g);
 

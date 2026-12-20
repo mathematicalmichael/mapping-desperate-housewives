@@ -1,15 +1,19 @@
 // Shapes shared by the loader, the queries, the MCP server and the browser demo.
 // Nothing in src/core may import a Node, Bun or DOM API: the same code runs in all three.
 
-export const REL_TYPES = ["family", "romantic", "neighbor", "antagonistic", "employment"] as const;
-export type RelType = (typeof REL_TYPES)[number];
+import { DIRECTED_KINDS, TYPES } from "./schema.ts";
+
+/** The relationship types, in the order results list them (data/schema.json). */
+export const REL_TYPES: readonly string[] = TYPES;
+export type RelType = string;
 
 export type Status = "verified" | "partial" | "unverified";
 
-/** Kinds recorded once, from source to target: the source is the parent, the employer or
- *  the killer of the target. The inverse (child of, works for, killed by) is never stored;
- *  it is the same record read from the other end. Every other kind is symmetric. */
-export const DIRECTED_KINDS: readonly string[] = ["parent", "employer", "killer"];
+/** Kinds recorded once, from source to target: in this dataset the source is the parent,
+ *  the employer or the killer of the target. The inverse (child of, works for, killed by)
+ *  is never stored; it is the same record read from the other end. Every other kind is
+ *  symmetric. Which kinds these are is stated in data/schema.json. */
+export { DIRECTED_KINDS };
 export const isDirected = (kind: string | undefined): boolean => !!kind && DIRECTED_KINDS.includes(kind);
 
 /** One citation. `auto` marks a legacy `cite` entry produced by name matching: an episode

@@ -3,6 +3,7 @@
 | Path | What it is |
 | --- | --- |
 | `graph.json` | The graph: characters and relationships, each with its evidence. The page loads this file. The format is described in the [main README](../README.md#data-format). |
+| `schema.json` | The vocabulary: groups, relationship types and kinds, which kinds have a direction and how each reads, the season range, and the words people use for all of these. `graphdb.py` validates the graph against it and the query code in `../mcp/` reads the same file. |
 | `graphdb.py` | Reads, writes and validates `graph.json` (`make check`): ids, groups, types and kinds, seasons, the evidence quotes, and that two people have one relationship of each kind, stored once. |
 | `corpus/` | The sources as plain text: `episodes/S01E01.md` … one file per episode, `episodes.json` (titles, air dates, source URLs), `pages/` (character and other articles). Evidence quotes these files word for word. |
 | `corpus.py` | Looks things up in the corpus: `python3 corpus.py find "words" [season]`, `python3 corpus.py sections S03E07`. |

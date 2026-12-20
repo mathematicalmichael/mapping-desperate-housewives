@@ -1,6 +1,7 @@
 // Keyword search over relationship descriptions and their evidence (BM25).
 // Small enough to rebuild on load: one document per relationship.
 
+import { SCHEMA } from "./schema.ts";
 import type { KnowledgeGraph, Relationship } from "./types.ts";
 import { isStopword, stem, toKind, words, type KindFilter } from "./vocab.ts";
 
@@ -17,16 +18,7 @@ interface SearchIndex {
 }
 
 // Query-side expansion for the words plots turn on.
-const SYNONYM_GROUPS = [
-  "kill murder murdered strangle shot shoot death dead die died",
-  "cheat affair lover",
-  "marry wed wedding husband wife marriage",
-  "divorce ex",
-  "steal stole theft rob",
-  "jail prison arrest",
-  "baby pregnant pregnancy birth",
-  "fire arson burn burned",
-];
+const SYNONYM_GROUPS = SCHEMA.search.synonyms;
 const SYNONYMS = new Map<string, string[]>();
 for (const g of SYNONYM_GROUPS) {
   const ws = [...new Set(g.split(" ").map(stem))];
