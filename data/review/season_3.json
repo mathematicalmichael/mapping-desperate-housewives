@@ -1108,7 +1108,7 @@
           "source": "fandom",
           "section": "Bree",
           "quote": "Detective Ridley crashes the party to ask Orson some questions.",
-          "claim": "Ridley's last credited episode of the season"
+          "claim": "Ridley turns up at Bree's dinner party to question Orson"
         }
       ],
       "note": ""
@@ -1187,7 +1187,12 @@
           "claim": "Mona Clarke is credited in the block-party and protest episode"
         }
       ],
-      "note": "In graph.json for season 6 only. The S03E10 cast list credits her; the plot text does not name her, so this rests on the cast list alone."
+      "note": "In graph.json for season 6 only. The S03E10 cast list credits her; the plot text does not name her, so this rests on the cast list alone. S03E20 only mentions her (as \"Mona Clark\", the neighbour who saw Mike leave).",
+      "proposed": {
+        "aliases": [
+          "Mona Clark"
+        ]
+      }
     },
     {
       "id": "paul",
@@ -1247,7 +1252,7 @@
           "claim": "Vern appears as Gabrielle's personal shopper"
         }
       ],
-      "note": "New. Gabrielle's personal shopper, who gets her into coaching pageant girls (credited in S03E09, S03E10 and S03E13).",
+      "note": "New. Gabrielle's personal shopper, who gets her into coaching pageant girls (credited in S03E09, S03E10, S03E13 and S03E21).",
       "proposed": {
         "name": "Vern",
         "group": "outsider"
@@ -1349,6 +1354,31 @@
         }
       ],
       "note": "In graph.json for season 4 only. Mike Farrell is credited as Milton Lang in S03E23."
+    },
+    {
+      "id": "gilbertmccluskey",
+      "verdict": "confirmed",
+      "proposed": {
+        "name": "Gilbert McCluskey",
+        "group": "spouse"
+      },
+      "evidence": [
+        {
+          "episode": "S03E18",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "we see the body of Mrs McCluskey's husband lying at the bottom of her freezer in the basement",
+          "claim": "Karen's dead husband is on screen as a body in her basement freezer"
+        },
+        {
+          "episode": "S03E18",
+          "source": "fandom",
+          "section": "Cast",
+          "quote": "John Harnagel as Gilbert McCluskey",
+          "claim": "The body is a credited role, named Gilbert McCluskey (credited again in S03E19)"
+        }
+      ],
+      "note": "New. Karen's husband, dead for ten years; he is on screen only as a body in her freezer (S03E18, S03E19), and her storyline in S03E18-20 turns on him. Whether a corpse counts as appearing is a judgement call: the Fandom appearances grid counts it, and the README's definition (\"in person\") does not exclude it."
     }
   ],
   "relationships": [
@@ -1678,7 +1708,7 @@
           "claim": "Zach visits Paul in prison and refuses to pay for a hunt for Felicia"
         }
       ],
-      "note": "The season 3 episode text shows the two meeting in prison and Paul's attachment to Zach, but never uses the words father or son for them; that Paul is Zach's adoptive father is stated only in other seasons' files (for example S01E01 and S02E23).",
+      "note": "The season 3 episode text shows the two meeting in prison and Paul's attachment to Zach, but never uses the words father or son for them; that Paul is Zach's father is stated only in other seasons' files (for example S01E01 \"his father, Paul\" and S02E23 \"Paul urges his son\").",
       "proposed": {
         "kind": "parent"
       }
@@ -2234,28 +2264,21 @@
       "verdict": "confirmed",
       "evidence": [
         {
+          "episode": "S03E07",
+          "source": "fandom",
+          "section": "Act III",
+          "quote": "Parker says he already said that but Porter insisted he needed them for his robot. Lynette then says if he puts Tom on the phone she'd buy him a real robot. As he goes to find his father",
+          "claim": "Asked to put Tom on the phone, Parker goes to find \"his father\""
+        },
+        {
           "episode": "S03E04",
           "source": "fandom",
           "section": "Act I",
           "quote": "Parker replies that he quit; he says he hates baseball and Tom said he could quit.",
           "claim": "Tom, as Parker's father, lets him quit baseball"
-        },
-        {
-          "episode": "S03E07",
-          "source": "fandom",
-          "section": "Act IV",
-          "quote": "Suddenly, Tom bursts through the front door with his four children; he is unaware of the hostage situation.",
-          "claim": "Tom brings his children to Bree's (the quote does not name them)"
-        },
-        {
-          "episode": "S03E07",
-          "source": "fandom",
-          "section": "Act VI",
-          "quote": "Suddenly, Parker, Preston and Porter all come down Bree's stairs and ask Bree when their mum is returning.",
-          "claim": "The children Tom left at Bree's include Parker"
         }
       ],
-      "note": "No season 3 episode file says \"his son Parker\" in so many words; the quotes show Tom deciding for him as a parent and Parker among the four children Tom brings to Bree's.",
+      "note": "S03E07 has Parker go \"to find his father\" when Lynette asks him to put Tom on the phone; S03E04 shows Tom deciding for him as a parent.",
       "proposed": {
         "kind": "parent"
       }
@@ -2683,7 +2706,7 @@
           "source": "fandom",
           "section": "Susan",
           "quote": "Susan is concerned and gets Karl's help to set limits for Austin and Julie but Karl is much more concerned with Susan's relationship with Ian, and decides not to help.",
-          "claim": "Susan turns to Karl over their daughter's boyfriend; he is more interested in her love life"
+          "claim": "Susan asks Karl to help her set limits for Julie and Austin; he is more interested in her relationship with Ian (the quote does not say what Karl is to either of them)"
         }
       ],
       "note": "Karl's single season 3 scene shows Susan calling on him over Julie, but no season 3 episode file says who he is to her; that he is her ex-husband is stated only in other seasons' files (for example S01E03 and S02E02). (S03E21 has a guide say Susan \"sleeps with her ex-husband\", without naming him.)",
@@ -2716,7 +2739,7 @@
           "source": "wikipedia",
           "section": "Summary",
           "quote": "Susan seeks Karl's help to set boundaries for Julie and Austin, who start dating after the supermarket incident.",
-          "claim": "Karl is called in as a parent to set limits for Julie"
+          "claim": "Susan asks Karl to help set boundaries for Julie (the quote does not say he is her father; see the note)"
         }
       ],
       "note": "The season 3 text shows Karl asked to help set limits for Julie but never calls him her father; that is stated only in other seasons' files (for example S01E23 and S02E23).",
@@ -3751,10 +3774,10 @@
           "claim": "Kayla gives Lynette away to her boss out of spite"
         }
       ],
-      "note": "The current description (manipulating the family, a false accusation of abuse) is not in any season 3 episode file. What season 3 shows is Kayla's resentment after Nora's death and her small betrayals of Lynette (telling Lynette's boss the truth, telling Tom that Lynette likes Rick).",
+      "note": "The current description (manipulating the family, a false accusation of abuse) is not in any season 3 episode file. What season 3 shows is Kayla's resentment after Nora's death and her small betrayals of Lynette (telling Lynette's boss the truth, telling Tom that Lynette likes Rick). The proposed wording is kept general so that it can also cover season 4.",
       "proposed": {
         "kind": "enemy",
-        "description": "Kayla resents her stepmother Lynette, blaming her for Nora's death, and works against her."
+        "description": "Kayla resents Lynette, her father's wife, and works against her."
       }
     },
     {
@@ -4196,9 +4219,10 @@
           "claim": "Edie drops Mike as soon as he is arrested"
         }
       ],
-      "note": "In graph.json for season 1 only, where it describes Edie competing for Mike. In season 3 they are actually a couple from S03E05 to S03E10.",
+      "note": "In graph.json for season 1 only, where it describes Edie competing for Mike. In season 3 they are actually a couple from S03E05 to S03E10. The current description (\"Competes with Susan for Mike's affection in S1\") names season 1 only and is misleading for season 3, so a general one is proposed.",
       "proposed": {
-        "kind": "dating"
+        "kind": "dating",
+        "description": "Edie pursues Mike in rivalry with Susan and is briefly his girlfriend."
       }
     },
     {
@@ -4226,7 +4250,7 @@
         "target": "monique",
         "type": "romantic",
         "kind": "affair",
-        "description": "Harvey had an affair with Monique in the months before her death."
+        "description": "Harvey had an affair with Monique while married to Carolyn."
       }
     },
     {
@@ -4430,13 +4454,13 @@
           "claim": "Mike confronts him; Paul's aim is to get Mike to bring Zach to him"
         }
       ],
-      "note": "New.",
+      "note": "New. Season 3 shows it in prison (S03E11-13), where Mike has amnesia; the description is kept general because their history goes back to earlier seasons.",
       "proposed": {
         "source": "paul",
         "target": "mike",
         "type": "antagonistic",
         "kind": "enemy",
-        "description": "In prison Paul manipulates the amnesiac Mike in order to reach Zach."
+        "description": "Adversaries with a shared history over Zach; Paul manipulates Mike in order to reach Zach."
       }
     },
     {
@@ -4893,6 +4917,13 @@
       "verdict": "confirmed",
       "evidence": [
         {
+          "episode": "S03E16",
+          "source": "fandom",
+          "section": "Carlos",
+          "quote": "Edie gets a visit from her ex-husband, Charles McLain (though he is not shown), and their 9-year-old son, Travers.",
+          "claim": "Charles McLain is Edie's ex-husband and the father of her son"
+        },
+        {
           "episode": "S03E21",
           "source": "fandom",
           "section": "Act I",
@@ -5081,6 +5112,76 @@
         "kind": "enemy",
         "description": "Susan suspects Orson of murder and works to expose him."
       }
+    },
+    {
+      "id": "karen-gilbertmccluskey-spouse",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "karen",
+        "target": "gilbertmccluskey",
+        "type": "family",
+        "kind": "spouse",
+        "description": "Married for thirty-four years; after Gilbert died Karen hid his body in her freezer and went on cashing his pension checks."
+      },
+      "evidence": [
+        {
+          "episode": "S03E19",
+          "source": "fandom",
+          "section": "Plot",
+          "quote": "At first, she refuses because she's worried about Gilbert, her husband, thawing",
+          "claim": "Gilbert is Karen's husband, whose body she keeps in her basement freezer"
+        },
+        {
+          "episode": "S03E20",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "He had been married to her for two years while Karen and Gilbert were in marriage for thirty-four years and he forgot to change it.",
+          "claim": "Karen tells the neighbours they were married thirty-four years; his pension still named his first wife"
+        },
+        {
+          "episode": "S03E20",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Mrs. McCluskey reveals that she froze Gilbert's dead body so that she could cash in his pension checks, which would otherwise have gone to his first wife after his death.",
+          "claim": "She did not kill him: she hid his death to keep his pension"
+        }
+      ],
+      "note": "New. Gilbert is dead before the season starts, but S03E18-20 build a storyline on the marriage (the body in the freezer, Karen's arrest, her explanation to the neighbours)."
+    },
+    {
+      "id": "lynette-karen-employer",
+      "verdict": "confirmed",
+      "proposed": {
+        "source": "lynette",
+        "target": "karen",
+        "type": "employment",
+        "kind": "employer",
+        "description": "Karen works for Lynette as her children's babysitter."
+      },
+      "evidence": [
+        {
+          "episode": "S03E18",
+          "source": "fandom",
+          "section": "Lynette",
+          "quote": "Tom becomes a burden for Mrs McCluskey and she takes the kids to the pizzeria, telling Lynette she quits.",
+          "claim": "Karen quits the babysitting job"
+        },
+        {
+          "episode": "S03E20",
+          "source": "wikipedia",
+          "section": "Summary",
+          "quote": "Realizing her motives, Lynette agrees to rehire Mrs. McClusky as her babysitter.",
+          "claim": "Lynette rehires Karen after the freezer scandal"
+        },
+        {
+          "episode": "S03E20",
+          "source": "fandom",
+          "section": "Act VI",
+          "quote": "Karen tells her that she will need a raise though because she is strapped a little bit now.",
+          "claim": "It is paid work: Karen asks for a raise"
+        }
+      ],
+      "note": "New. The existing karen-lynette-neighbors mentions the babysitting only in passing; in season 3 it is a paid job that Karen quits (S03E18), loses to a new sitter and is rehired for with a raise (S03E20). If the orchestrator prefers one record for the pair, this folds into that one."
     }
   ]
 }
