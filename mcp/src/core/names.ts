@@ -3,12 +3,11 @@
 // all of the tolerance has to live here.
 
 import { degree } from "./load.ts";
+import { SCHEMA, wordList } from "./schema.ts";
 import type { Character, KnowledgeGraph } from "./types.ts";
 
-const TITLES = new Set([
-  "mr", "mrs", "ms", "miss", "dr", "doctor", "detective", "det", "father", "sister", "reverend", "rev",
-  "judge", "principal", "mama", "officer", "nurse", "aunt", "uncle",
-]);
+/** Forms of address that precede a name ("Mrs.", "Detective"): data/schema.json. */
+const TITLES = new Set(wordList(SCHEMA.names.titles));
 
 /** Lowercase, strip accents and possessives, punctuation to spaces. */
 export function norm(s: string): string {
@@ -188,7 +187,7 @@ export interface Mention {
 
 // Names that are also ordinary words; as a lone lowercase word in a sentence they are
 // more likely the word. "Rose's enemies" still matches because the name is capitalised.
-const COMMON_WORDS = new Set(["art", "rose", "grace", "penny", "young", "stone", "hunter", "will", "may"]);
+const COMMON_WORDS = new Set(wordList(SCHEMA.names.common_words));
 
 /** Find character names inside a free-text question, longest spans first. */
 export function findMentions(kg: KnowledgeGraph, text: string): Mention[] {

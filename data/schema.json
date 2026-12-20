@@ -1,0 +1,370 @@
+{
+  "about": "The vocabulary of this graph: what data/graph.json may contain and the words people use for it. Read by data/graphdb.py (make check) and by the query core in mcp/. To use the code on another dataset, rewrite this file.",
+  "period": {
+    "name": "season",
+    "first": 1,
+    "last": 8
+  },
+  "groups": {
+    "child": "child children kid kids teen teens teenager teenagers son sons daughter daughters",
+    "antagonist": "antagonist antagonists villain villains baddie baddies bad enemy enemies criminal criminals killer killers",
+    "spouse": "spouse spouses husband husbands wife wives partner partners",
+    "housewife": "housewife housewives main lead leads protagonist protagonists",
+    "neighbor": "neighbor neighbors neighbour neighbours resident residents",
+    "romance": "romance romances lover lovers boyfriend boyfriends girlfriend girlfriends",
+    "family": "family families relative relatives parent parents",
+    "employer": "employer employers boss bosses coworker coworkers colleague colleagues",
+    "outsider": "outsider outsiders other others",
+    "narrator": "narrator narrators"
+  },
+  "types": [
+    "family",
+    "romantic",
+    "neighbor",
+    "antagonistic",
+    "employment"
+  ],
+  "kinds": {
+    "spouse": {
+      "type": "family"
+    },
+    "ex-spouse": {
+      "type": "family"
+    },
+    "parent": {
+      "type": "family",
+      "directed": true,
+      "forward": "is a parent of",
+      "reverse": "is a child of"
+    },
+    "sibling": {
+      "type": "family"
+    },
+    "in-law": {
+      "type": "family"
+    },
+    "other-family": {
+      "type": "family"
+    },
+    "dating": {
+      "type": "romantic"
+    },
+    "affair": {
+      "type": "romantic"
+    },
+    "friend": {
+      "type": "neighbor"
+    },
+    "neighbor": {
+      "type": "neighbor"
+    },
+    "rival": {
+      "type": "antagonistic"
+    },
+    "enemy": {
+      "type": "antagonistic"
+    },
+    "killer": {
+      "type": "antagonistic",
+      "directed": true,
+      "forward": "killed",
+      "reverse": "was killed by"
+    },
+    "employer": {
+      "type": "employment",
+      "directed": true,
+      "both_ways": true,
+      "forward": "employs",
+      "reverse": "works for"
+    },
+    "coworker": {
+      "type": "employment"
+    },
+    "professional": {
+      "type": "employment"
+    }
+  },
+  "terms": [
+    {
+      "label": "family (spouse)",
+      "words": "married marry marriage husband wife wives spouse wed wedding",
+      "type": "family",
+      "kinds": [
+        "spouse"
+      ],
+      "pattern": "marri|husband|wife|spouse|\\bwed",
+      "mention": "\\b(re)?marr(y|ies|ied)\\b|\\bwedding|\\bweds?\\b"
+    },
+    {
+      "label": "family (ex-spouse)",
+      "words": "ex divorce divorced exhusband exwife former",
+      "type": "family",
+      "kinds": [
+        "ex-spouse"
+      ],
+      "pattern": "\\bex\\b|ex-|divorc|former",
+      "mention": "divorc|\\bex-(husband|wife|spouse)"
+    },
+    {
+      "label": "family (parent and child)",
+      "words": "parent mother father mom mum mommy dad daddy son daughter child children kid kids baby babies stepmother stepfather stepson stepdaughter adopted",
+      "type": "family",
+      "kinds": [
+        "parent"
+      ],
+      "pattern": "\\bparents?\\b|\\b(step)?(mother|father)\\b(?!-in-law)|\\bmom\\b|\\bdad\\b|\\b(step)?(son|daughter)\\b|child|adopt"
+    },
+    {
+      "label": "family (sibling)",
+      "words": "sibling siblings sister brother twin",
+      "type": "family",
+      "kinds": [
+        "sibling"
+      ],
+      "pattern": "sibling|sister|brother|twin",
+      "derive": "sibling"
+    },
+    {
+      "label": "family (in-law)",
+      "words": "inlaw inlaws",
+      "type": "family",
+      "kinds": [
+        "in-law"
+      ],
+      "pattern": "in-law",
+      "derive": "in-law"
+    },
+    {
+      "label": "family (grandparents)",
+      "words": "grandparent grandparents grandmother grandfather grandma grandpa granny granddad",
+      "type": "family",
+      "kinds": [
+        "other-family"
+      ],
+      "pattern": "\\bgrand|grand(mother|father|parent|son|daughter|child)",
+      "must": "grand",
+      "derive": "grandparent"
+    },
+    {
+      "label": "family (grandchildren)",
+      "words": "grandchild grandchildren grandson grandsons granddaughter granddaughters grandkid grandkids",
+      "type": "family",
+      "kinds": [
+        "other-family"
+      ],
+      "pattern": "\\bgrand|grand(mother|father|parent|son|daughter|child)",
+      "must": "grand",
+      "derive": "grandchild"
+    },
+    {
+      "label": "family (aunts, uncles and cousins)",
+      "words": "aunt aunts uncle uncles niece nieces nephew nephews cousin cousins",
+      "type": "family",
+      "kinds": [
+        "other-family"
+      ],
+      "pattern": "\\baunt|\\buncle|\\bniece|\\bnephew|\\bcousin",
+      "must": "\\baunt|\\buncle|\\bniece|\\bnephew|\\bcousin"
+    },
+    {
+      "label": "family",
+      "words": "family families relative relatives related relation relations",
+      "type": "family"
+    },
+    {
+      "label": "romantic (affair)",
+      "words": "affair affairs cheat cheated cheating mistress slept sleep sleeping fling hookup adultery",
+      "type": "romantic",
+      "kinds": [
+        "affair"
+      ],
+      "pattern": "affair|cheat|mistress|sle(ep|pt)|fling|adulter",
+      "mention": "\\baffair|\\bcheat|mistress|\\bsle(eps?|pt) with|\\bflings?\\b|adulter|unfaithful|infidel"
+    },
+    {
+      "label": "romantic (dating)",
+      "words": "date dated dating boyfriend girlfriend engaged fiance fiancee",
+      "type": "romantic",
+      "kinds": [
+        "dating"
+      ],
+      "pattern": "dat(e|ed|es|ing)\\b|boyfriend|girlfriend|engag|fianc",
+      "mention": "\\bdat(es|ed|ing)\\b|boyfriend|girlfriend|\\bengaged\\b|fianc"
+    },
+    {
+      "label": "romantic",
+      "words": "romantic romance romances love loved lover lovers crush kiss kissed interest interests",
+      "type": "romantic"
+    },
+    {
+      "label": "friends and neighbors (friend)",
+      "words": "friend friends friendship friendships ally allies",
+      "type": "neighbor",
+      "kinds": [
+        "friend"
+      ],
+      "pattern": "friend|ally|allies|confid"
+    },
+    {
+      "label": "friends and neighbors",
+      "words": "neighbor neighbors neighbour neighbours",
+      "type": "neighbor"
+    },
+    {
+      "label": "antagonistic (killer)",
+      "words": "kill killed killer kills murder murdered murderer murders victim victims",
+      "type": "antagonistic",
+      "kinds": [
+        "killer"
+      ],
+      "pattern": "kill|murder|strangl|shot|shoot|poison|stab|\\bdeath\\b|\\bdies\\b",
+      "mention": "\\bkill|\\bmurder|strangl|\\bshot\\b|\\bshoots?\\b|poison|\\bstab(s|bed)?\\b|\\bdeath\\b|\\bdies\\b|\\bdied\\b|suicide"
+    },
+    {
+      "label": "antagonistic",
+      "words": "enemy enemies rival rivals rivalry feud feuds nemesis antagonist antagonists antagonistic conflict conflicts hate hated hates fight fights fought villain villains blackmail blackmailed threat threatened",
+      "type": "antagonistic"
+    },
+    {
+      "label": "employment (employer)",
+      "words": "boss bosses employer employers employee employees employs employed hire hired hires staff",
+      "type": "employment",
+      "kinds": [
+        "employer"
+      ],
+      "pattern": "employ|boss|hire|work(s|ed|ing)? for|nanny|maid|gardener|assistant"
+    },
+    {
+      "label": "employment (coworker)",
+      "words": "coworker coworkers colleague colleagues business partner partners",
+      "type": "employment",
+      "kinds": [
+        "coworker"
+      ],
+      "pattern": "cowork|co-work|colleague|business|partner"
+    },
+    {
+      "label": "employment (professional)",
+      "words": "doctor doctors therapist lawyer attorney teacher detective patient client counselor",
+      "type": "employment",
+      "kinds": [
+        "professional"
+      ],
+      "pattern": "doctor|\\bdr\\b|therap|lawyer|attorney|teach|detective|patient|client|counsel"
+    },
+    {
+      "label": "employment",
+      "words": "work works worked working job jobs employment professional career",
+      "type": "employment"
+    }
+  ],
+  "roles": [
+    {
+      "label": "father",
+      "words": "father dad daddy stepfather",
+      "kind": "parent",
+      "side": "target",
+      "pattern": "\\b(step)?father\\b(?!-in-law)|\\bdad\\b"
+    },
+    {
+      "label": "mother",
+      "words": "mother mom mum mommy stepmother",
+      "kind": "parent",
+      "side": "target",
+      "pattern": "\\b(step)?mother\\b(?!-in-law)|\\bmom\\b|\\bmum\\b"
+    },
+    {
+      "label": "parents",
+      "words": "parent parents",
+      "kind": "parent",
+      "side": "target"
+    },
+    {
+      "label": "son",
+      "words": "son sons stepson",
+      "kind": "parent",
+      "side": "source",
+      "pattern": "\\bsons?\\b"
+    },
+    {
+      "label": "daughter",
+      "words": "daughter daughters stepdaughter",
+      "kind": "parent",
+      "side": "source",
+      "pattern": "daughter"
+    },
+    {
+      "label": "children",
+      "words": "child children kid kids baby babies",
+      "kind": "parent",
+      "side": "source"
+    },
+    {
+      "label": "husband",
+      "words": "husband husbands",
+      "kind": "spouse",
+      "pattern": "husband"
+    },
+    {
+      "label": "wife",
+      "words": "wife wives",
+      "kind": "spouse",
+      "pattern": "\\bwife\\b|\\bwives\\b"
+    },
+    {
+      "label": "sister",
+      "words": "sister sisters",
+      "kind": "sibling",
+      "pattern": "sister"
+    },
+    {
+      "label": "brother",
+      "words": "brother brothers",
+      "kind": "sibling",
+      "pattern": "brother"
+    },
+    {
+      "label": "boss",
+      "words": "boss bosses employer employers",
+      "kind": "employer",
+      "side": "target"
+    },
+    {
+      "label": "employees",
+      "words": "employee employees staff",
+      "kind": "employer",
+      "side": "source"
+    },
+    {
+      "label": "victims",
+      "words": "victim victims",
+      "kind": "killer",
+      "side": "source"
+    },
+    {
+      "label": "killed by",
+      "words": "killer killers murderer murderers",
+      "kind": "killer",
+      "side": "target"
+    }
+  ],
+  "questions": {
+    "whole_kind": "affair affairs cheat cheated cheating fling flings marriage marriages married marry wedding weddings divorce divorces divorced dating dated romance romances romantic murder murders murdered murderer murderers kill killed killing killings victim victims sibling siblings friendship friendships friends rivalry rivalries rival rivals feud feuds family families relatives coworker coworkers colleague colleagues employee employees hired"
+  },
+  "names": {
+    "titles": "mr mrs ms miss dr doctor detective det father sister reverend rev judge principal mama officer nurse aunt uncle",
+    "common_words": "art rose grace penny young stone hunter will may"
+  },
+  "search": {
+    "synonyms": [
+      "kill murder murdered strangle shot shoot death dead die died",
+      "cheat affair lover",
+      "marry wed wedding husband wife marriage",
+      "divorce ex",
+      "steal stole theft rob",
+      "jail prison arrest",
+      "baby pregnant pregnancy birth",
+      "fire arson burn burned"
+    ]
+  }
+}

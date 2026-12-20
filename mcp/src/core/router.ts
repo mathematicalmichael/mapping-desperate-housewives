@@ -13,9 +13,10 @@ import { findMentions, isNameWord, resolveName, type Mention } from "./names.ts"
 import { inStory } from "./search.ts";
 import { callTool, trustworthy } from "./tools.ts";
 import type { Character, KnowledgeGraph, ToolCall } from "./types.ts";
-import { IN_LAW, isStopword, seasonInText, stem, toGroup, toKind, words } from "./vocab.ts";
+import { SCHEMA, wordList } from "./schema.ts";
+import { IN_LAW, PERIOD_PHRASE, isStopword, seasonInText, stem, toGroup, toKind, words } from "./vocab.ts";
 
-const SEASON_PHRASE = /\b(seasons?\s+(\d+|one|two|three|four|five|six|seven|eight)|(first|second|third|fourth|fifth|sixth|seventh|eighth|final|last)\s+season|s\d)\b/gi;
+const SEASON_PHRASE = PERIOD_PHRASE;
 
 /** Words that mean "list them" rather than naming a topic to search for. */
 const LISTING = new Set(["cast", "everyone", "everybody", "people", "new", "appear", "appears", "appeared", "introduced", "name", "names"].map(stem));
@@ -23,12 +24,7 @@ const LISTING = new Set(["cast", "everyone", "everybody", "people", "new", "appe
 /** Words that name a whole kind of relationship, so that on their own they ask for all of
  *  it. Many more words imply a kind ("blackmail" is antagonistic, "doctor" professional)
  *  and those stay topics to search for: "blackmail" is not a request for every enmity. */
-const WHOLE_KIND = new Set(
-  ("affair affairs cheat cheated cheating fling flings marriage marriages married marry wedding weddings divorce divorces divorced " +
-    "dating dated romance romances romantic murder murders murdered murderer murderers kill killed killing killings victim victims " +
-    "sibling siblings friendship friendships friends rivalry rivalries rival rivals feud feuds " +
-    "family families relatives coworker coworkers colleague colleagues employee employees hired").split(" ").map(stem),
-);
+const WHOLE_KIND = new Set(wordList(SCHEMA.questions.whole_kind).map(stem));
 
 /** What lookup alone can tell about a question. */
 interface Reading {

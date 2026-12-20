@@ -16,27 +16,54 @@ import sys
 from pathlib import Path
 
 GRAPH_PATH = Path(__file__).resolve().parent / "graph.json"
+SCHEMA_PATH = Path(__file__).resolve().parent / "schema.json"
 
-GROUPS = {"housewife", "neighbor", "spouse", "child", "romance", "antagonist",
-          "family", "employer", "outsider", "narrator"}
-TYPES = {"neighbor", "family", "romantic", "antagonistic", "employment"}
-# kind refines type. parent, employer and killer are directed: the source is
-# the parent / employer / killer of the target.
-KINDS = {
-    "spouse": "family", "ex-spouse": "family", "parent": "family", "sibling": "family",
-    "in-law": "family", "other-family": "family",
-    "dating": "romantic", "affair": "romantic",
-    "friend": "neighbor", "neighbor": "neighbor",
-    "rival": "antagonistic", "enemy": "antagonistic", "killer": "antagonistic",
-    "employer": "employment", "coworker": "employment", "professional": "employment",
-}
-# Two people have at most one relationship of each kind, and it is stored once:
-# "child of", "works for" and "killed by" are read off the parent, employer and
-# killer edges, never stored. Only an employer edge may exist both ways round
-# (the boss can change); a parent or a killer cannot.
-DIRECTED = {"parent", "employer", "killer"}
-BOTH_WAYS = {"employer"}
+# What the graph may contain is stated once, in schema.json: the query code in
+# mcp/ reads the same file. Change the vocabulary there, not here.
+with open(SCHEMA_PATH, encoding="utf-8") as _f:
+    SCHEMA = json.load(_f)
+
+GROUPS = set(SCHEMA["groups"])
+TYPES = set(SCHEMA["types"])
+# kind refines type: kind -> the type it goes with.
+KINDS = {kind: spec["type"] for kind, spec in SCHEMA["kinds"].items()}
+# A directed kind reads from source to target (here the source is the parent,
+# the employer or the killer of the target). Two people have at most one
+# relationship of each kind, and it is stored once: the reverse reading
+# ("child of", "works for", "killed by") is never a record of its own. Only a
+# kind marked both_ways may exist both ways round for one pair (the boss can
+# change); the others cannot.
+DIRECTED = {kind for kind, spec in SCHEMA["kinds"].items() if spec.get("directed")}
+BOTH_WAYS = {kind for kind, spec in SCHEMA["kinds"].items() if spec.get("both_ways")}
+# Relationships and characters are dated by a numbered period (here the season).
+PERIODS = set(range(SCHEMA["period"]["first"], SCHEMA["period"]["last"] + 1))
 EVIDENCE_KEYS = ("episode", "source", "section", "quote", "claim")
+
+
+def schema_problems(schema=SCHEMA):
+    """Problems in schema.json itself (empty when it is sound)."""
+    found = []
+    types = set(schema["types"])
+    for kind, spec in schema["kinds"].items():
+        if spec["type"] not in types:
+            found.append(f"schema: kind {kind!r} has unknown type {spec['type']!r}")
+        if spec.get("directed") and not (spec.get("forward") and spec.get("reverse")):
+            found.append(f"schema: directed kind {kind!r} needs a forward and a reverse reading")
+        if spec.get("both_ways") and not spec.get("directed"):
+            found.append(f"schema: kind {kind!r} is both_ways but not directed")
+    for term in schema["terms"]:
+        if term["type"] not in types:
+            found.append(f"schema: term {term['label']!r} has unknown type {term['type']!r}")
+        for kind in term.get("kinds", []):
+            if schema["kinds"].get(kind, {}).get("type") != term["type"]:
+                found.append(f"schema: term {term['label']!r} names kind {kind!r}, which is not a {term['type']} kind")
+    for role in schema["roles"]:
+        spec = schema["kinds"].get(role["kind"])
+        if spec is None:
+            found.append(f"schema: role {role['label']!r} names unknown kind {role['kind']!r}")
+        elif role.get("side") and not spec.get("directed"):
+            found.append(f"schema: role {role['label']!r} has a side, but {role['kind']!r} is not directed")
+    return found
 
 
 def load(path=GRAPH_PATH):
@@ -122,8 +149,8 @@ def problems(graph):
         seen.add(c["id"])
         if c["group"] not in GROUPS:
             found.append(f"{where}: unknown group {c['group']!r}")
-        if c["seasons"] != sorted(set(c["seasons"])) or not set(c["seasons"]) <= set(range(1, 9)):
-            found.append(f"{where}: seasons must be sorted, unique and within 1-8")
+        if c["seasons"] != sorted(set(c["seasons"])) or not set(c["seasons"]) <= PERIODS:
+            found.append(f"{where}: seasons must be sorted, unique and within {min(PERIODS)}-{max(PERIODS)}")
         if "evidence" in c:
             found += _evidence_problems(c, where)
     characters = {c["id"]: c for c in graph["characters"]}
@@ -152,8 +179,8 @@ def problems(graph):
             found.append(f"{where}: unknown type {r['type']!r}")
         if "kind" in r and KINDS.get(r["kind"]) != r["type"]:
             found.append(f"{where}: kind {r['kind']!r} does not go with type {r['type']!r}")
-        if r["seasons"] != sorted(set(r["seasons"])) or not set(r["seasons"]) <= set(range(1, 9)):
-            found.append(f"{where}: seasons must be sorted, unique and within 1-8")
+        if r["seasons"] != sorted(set(r["seasons"])) or not set(r["seasons"]) <= PERIODS:
+            found.append(f"{where}: seasons must be sorted, unique and within {min(PERIODS)}-{max(PERIODS)}")
         if "evidence" in r:
             found += _evidence_problems(r, where)
     return found
@@ -179,7 +206,7 @@ def offscreen(graph):
 if __name__ == "__main__":
     graph = load()
     save(graph)
-    issues = problems(graph)
+    issues = schema_problems() + problems(graph)
     for issue in issues:
         print(issue, file=sys.stderr)
     print(

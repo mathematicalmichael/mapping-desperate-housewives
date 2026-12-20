@@ -100,6 +100,8 @@ A relationship is in a season if the sources show it being lived in that season,
 | `antagonistic` (red) | `rival`, `enemy`, `killer` |
 | `employment` (purple, dotted) | `employer`, `coworker` (includes business partners), `professional` (doctor, lawyer, detective, clergy and the person they deal with) |
 
+The groups, types and kinds, and which kinds have a direction, are stated in one file, [`data/schema.json`](data/schema.json); `make check` and the query code in `mcp/` both read it, and this table describes it.
+
 Three kinds have a direction: the `source` is the `parent`, the `employer` or the `killer` of the `target`. The others read the same both ways.
 
 | `kind` | read from source to target | read from target to source |
@@ -169,6 +171,17 @@ The page (`index.html`, `web/`) knows nothing about the show beyond the number o
 1. **Sources**: list the wiki pages to use in `data/sources/fetch.py` (it speaks the MediaWiki API, so Wikipedia and any Fandom wiki work) and adjust `data/sources/build_corpus.py` to the templates those pages use for episode tables and infoboxes.
 2. **First draft**: any list of characters and relationships in the `graph.json` shape will do as a starting point, however rough.
 3. **Review**: `data/review/README.md` is the brief a reviewer (a person or an LLM) works from, one season at a time; `make review-check` verifies their quotes and `make review-merge` folds the reviews into the graph.
+4. **Vocabulary**: rewrite [`data/schema.json`](data/schema.json). It holds everything the validator and the question answering in `mcp/` know about the dataset:
+
+   | Key | What it states |
+   | --- | --- |
+   | `period` | what relationships are dated by, and its range (here `season`, 1 to 8) |
+   | `groups` | the character groups, each with the words people use for it ("kids", "villains") |
+   | `types`, `kinds` | the relationship types and the kinds within each; for a directed kind, how it reads in each direction |
+   | `terms`, `roles` | the words that ask for a kind ("affair", "married to") or for one end of it ("dad", "boss"), with the wording to look for in descriptions |
+   | `names`, `search`, `questions` | forms of address ("Mrs."), names that are also ordinary words, synonyms for the search |
+
+   What stays in code: the colours and line styles of the types in `index.html`, the examples in the tool descriptions (`mcp/src/core/tools.ts`), and the family reasoning (step-parents, half-siblings, in-laws) in `mcp/src/core/kin.ts` and `query.ts`.
 
 ## License
 

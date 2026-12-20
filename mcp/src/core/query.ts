@@ -8,7 +8,8 @@ import { resolveName } from "./names.ts";
 import { searchRelationships } from "./search.ts";
 import type { Character, CharacterHit, InferredHit, KnowledgeGraph, Relationship, RelationshipHit, Result } from "./types.ts";
 import { REL_TYPES } from "./types.ts";
-import { toGroup, toKind, toSeason, type KindFilter } from "./vocab.ts";
+import { PERIOD } from "./schema.ts";
+import { inPeriod, toGroup, toKind, toSeason, type KindFilter } from "./vocab.ts";
 
 /** Evidence entries carried per relationship in a result. Legacy name-matched cites run
  *  to 170 per relationship; quoted evidence is what a reader needs, a few at a time. */
@@ -103,9 +104,9 @@ function unknownName(kg: KnowledgeGraph, tool: string, asked: unknown): Result {
 function seasonArg(v: unknown, notes: string[], misread: string[]): number | undefined {
   if (v === undefined || v === null || v === "") return undefined;
   const s = toSeason(v);
-  if (s === undefined || s < 1 || s > 8) {
+  if (s === undefined || !inPeriod(s)) {
     misread.push("season");
-    notes.push(`Season ${JSON.stringify(v)} is not one of 1 to 8, so all seasons are shown.`);
+    notes.push(`Season ${JSON.stringify(v)} is not one of ${PERIOD.first} to ${PERIOD.last}, so all seasons are shown.`);
     return undefined;
   }
   return s;
