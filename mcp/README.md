@@ -372,6 +372,52 @@ goes to the best connected, which is now Caleb).
 Needle's responses are cached in `eval/.cache` per set of tool definitions, so changing the
 routing code and re-scoring takes a second.
 
+## The benchmark
+
+The eval above asks whether a question was read as the right lookup. The benchmark asks what
+the visitor got: the right answer, an admission that the question was not understood, or an
+answer that looks fine and is wrong. Its questions are in `../eval/questions.jsonl`, each with
+a gold answer computed from the graph by the second implementation (`../eval/build_forms.py`,
+`../data/queryref.py`) and worded by writers who had not read this code (`../eval/WRITING.md`).
+
+```sh
+make bench                                           # the dev split, all three ways
+bun eval/bench.ts --mode rules --family chain2 --verbose
+bun eval/bench.ts --style plain,chatty --json out.json
+bun eval/bench.ts --split test                       # final numbers only
+```
+
+Each question is routed by the rules, by Needle alone and by the hybrid; the first call is
+run; and the result is read as an answer of the gold's type (`eval/score.ts` says exactly
+how, tool by tool):
+
+| Gold | The system's answer |
+| --- | --- |
+| people | the people a chain reaches, has in common or lists; the other end of every relationship and inferred tie `relationships_of` returns; the characters `list_characters` returns |
+| count | the number `follow_relationships` gives for its one start member; otherwise the size of the people answer |
+| top | everyone tied for first place in a ranking, with their number |
+| relationships | the relationships listed; for `connection_between` the direct ones, and none when it reports a path through other people |
+
+Every question then gets one of three outcomes:
+
+- **abstained**: no call, a result that is not ok, an argument the result says it did not
+  understand, or a topic search (no question in the set is one). This is decided first: a
+  result that lists the right people and says the season was not read is an abstention.
+- **correct**: the answer equals the gold. Sets are compared as sets; a top must match in its
+  people and in their number.
+- **wrong**: everything else, including a result that holds no answer of the gold's type.
+  This is the number to bring down.
+
+The report gives, for each way of routing, the share of each outcome, the mean F1 over the
+questions whose gold is a set of ids (empty against empty is 1; no answer of the gold's type
+is 0), and how often the tool called was one the question can be answered with; then the
+same by family of question and by style of wording.
+
+The `test` split is held out. For its questions the benchmark prints totals and nothing else,
+with or without `--verbose`, and writes no question, call or answer to the JSON; Needle's
+answers to them are cached in a file of their own (`eval/.cache/needle-*.test.json`). Tune on
+`dev`, and read `test` for a final number.
+
 ## Limits
 
 - **Whether a parent is a birth parent, a step-parent or an adoptive one is in the description,
@@ -415,5 +461,6 @@ src/needle/    wrapper over the Cactus WebAssembly engine
 src/web/       Ask panel and its worker (bundled into ../web/)
 scripts/       build.ts (bundles), vendor.sh (model download and checksums)
 test/          unit tests on an invented graph, plus a few stable facts of the real one
-eval/          cases.json and run.ts
+eval/          cases.json and run.ts (was the question read as the right lookup);
+               bench.ts and score.ts (was the answer right), needle.ts (the model, cached)
 ```

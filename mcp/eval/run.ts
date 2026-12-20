@@ -15,13 +15,12 @@
 // Needle's answers are cached per tool-definition set, so changing the routing code and
 // re-scoring costs nothing; changing the tool definitions asks the model again.
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { createRequire } from "node:module";
-import { join, resolve } from "node:path";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { callTool, needleTools, routeByRules, routeWithModel, RULES } from "../src/core/index.ts";
 import type { KnowledgeGraph, Result, ToolCall } from "../src/core/index.ts";
-import { NeedleEngine, type CreateCactus, type NeedleResponse } from "../src/needle/engine.ts";
-import { loadFromDisk, REPO_ROOT } from "../src/node/disk.ts";
+import { loadFromDisk } from "../src/node/disk.ts";
+import { needleAsker } from "./needle.ts";
 
 interface Outcome {
   tool: string | null;
@@ -93,30 +92,9 @@ const show = (calls: ToolCall[]) => calls.map((c) => `${c.name}(${JSON.stringify
 // ---- Needle, with its answers cached on disk ----
 
 const tools: unknown[] = arg("--tools") ? JSON.parse(readFileSync(arg("--tools")!, "utf8")) : needleTools();
-const cacheDir = join(import.meta.dir, ".cache");
 const system = arg("--system");
-const cacheFile = join(cacheDir, `needle-${Bun.hash(JSON.stringify([tools, system])).toString(36)}.json`);
-const cache: Record<string, NeedleResponse> = !process.argv.includes("--no-cache") && existsSync(cacheFile) ? JSON.parse(readFileSync(cacheFile, "utf8")) : {};
-let needle: NeedleEngine | undefined;
-let asked = 0;
-let askedMs = 0;
-
-async function askNeedle(q: string): Promise<NeedleResponse> {
-  const hit = cache[q];
-  if (hit) return hit;
-  if (!needle) {
-    const vendor = resolve(REPO_ROOT, "web/vendor/cactus");
-    const createCactus = createRequire(import.meta.url)(join(vendor, "cactus.js")) as CreateCactus;
-    const t0 = performance.now();
-    needle = await NeedleEngine.load(createCactus, { wasmBinary: readFileSync(join(vendor, "cactus.wasm")), model: readFileSync(join(vendor, "needle3.cact")), tools, ...(system ? { system } : {}) });
-    console.log(`Needle 3 loaded: ${needle.prefixTokens} tool-prefix tokens, ${((performance.now() - t0) / 1000).toFixed(1)} s`);
-  }
-  const t0 = performance.now();
-  const r = needle.complete(q);
-  askedMs += performance.now() - t0;
-  asked++;
-  return (cache[q] = r);
-}
+const needle = needleAsker({ tools, ...(system ? { system } : {}), noCache: process.argv.includes("--no-cache") });
+const askNeedle = (q: string) => needle.ask(q);
 
 // ---- the ways of routing being compared ----
 
@@ -162,10 +140,9 @@ for (const mode of modes) {
   if (mode === "hybrid") console.log(`  hybrid answers: ${via.model} from Needle's reading, ${via.both} where Needle and the rules agreed, ${via.rules} from the rules alone`);
 }
 
-if (asked) {
-  mkdirSync(cacheDir, { recursive: true });
-  writeFileSync(cacheFile, JSON.stringify(cache));
-  console.log(`\nNeedle answered ${asked} new questions at ${(askedMs / asked / 1000).toFixed(2)} s each (the rest came from ${cacheFile}).`);
+if (needle.asked) {
+  needle.save();
+  console.log(`\nNeedle answered ${needle.asked} new questions at ${(needle.ms / needle.asked / 1000).toFixed(2)} s each (the rest came from ${needle.file}).`);
 }
 console.log();
 console.table(table);
