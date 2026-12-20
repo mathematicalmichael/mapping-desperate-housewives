@@ -1,7 +1,8 @@
 import re
-import json
 import os
 from bs4 import BeautifulSoup
+
+import graphdb
 
 def get_season_summaries(data_dir):
     # Read from SUMMARIES.md to ensure consistency with the generated file
@@ -25,41 +26,6 @@ def get_season_summaries(data_dir):
                         continue
     
     return season_data
-
-def parse_index_html(file_path):
-    with open(file_path, 'r') as f:
-        content = f.read()
-
-    relationships = []
-    rel_pattern = re.compile(r'const relationships = (\[.*?\]);', re.DOTALL)
-    match = rel_pattern.search(content)
-    if match:
-        rel_block = match.group(1)
-        obj_strings = re.findall(r'\{[^{}]+\}', rel_block)
-        for obj_str in obj_strings:
-            rel = {}
-            for key in ['id', 'source', 'target', 'type', 'description']:
-                m = re.search(r'\b' + key + r':\s*"([^"]+)"', obj_str)
-                if m:
-                    rel[key] = m.group(1)
-            m_season = re.search(r'seasons:\s*\[([\d,\s]+)\]', obj_str)
-            if m_season:
-                rel['seasons'] = [int(x.strip()) for x in m_season.group(1).split(',')]
-            relationships.append(rel)
-            
-    char_map = {}
-    node_pattern = re.compile(r'const characters = (\[.*?\]);', re.DOTALL)
-    match_nodes = node_pattern.search(content)
-    if match_nodes:
-        node_block = match_nodes.group(1)
-        obj_strings = re.findall(r'\{[^{}]+\}', node_block)
-        for obj_str in obj_strings:
-            n_id = re.search(r'id:\s*"([^"]+)"', obj_str)
-            n_name = re.search(r'name:\s*"([^"]+)"', obj_str)
-            if n_id and n_name:
-                char_map[n_id.group(1)] = n_name.group(1)
-
-    return char_map, relationships
 
 def parse_html_episodes(data_dir):
     episodes = [] 
@@ -117,8 +83,7 @@ def find_citations(relationship, char_map, episodes, season_summaries):
     if "juanita" in source_id: source_tokens.append("Juanita")
     if "juanita" in target_id: target_tokens.append("Juanita")
     
-    valid_seasons = relationship.get('seasons', [])
-    valid_seasons.sort()
+    valid_seasons = sorted(relationship.get('seasons', []))
 
     citations = []
     
@@ -150,35 +115,20 @@ def find_citations(relationship, char_map, episodes, season_summaries):
     # Just sort lexically
     return sorted(list(set(citations)))
 
-def update_index_html(input_file, char_map, relationships, episodes, season_summaries):
-    with open(input_file, 'r') as f:
-        lines = f.readlines()
-    output_lines = []
-    current_rel_id = None
-    
-    for line in lines:
-        m_id = re.search(r'id:\s*"([^"]+)"', line)
-        if m_id:
-            current_rel_id = m_id.group(1)
-        if 'cite:' in line:
-            continue
-        if 'description:' in line and current_rel_id:
-            rel = next((r for r in relationships if r['id'] == current_rel_id), None)
-            if rel:
-                cites = find_citations(rel, char_map, episodes, season_summaries)
-                cite_str = ', '.join([f'"{c}"' for c in cites])
-                indent = line[:line.find('description')]
-                output_lines.append(f'{indent}cite: [{cite_str}],\n')
-            output_lines.append(line)
-            current_rel_id = None
-        else:
-            output_lines.append(line)
-            
-    with open(input_file, 'w') as f:
-        f.writelines(output_lines)
+def update_graph(graph, episodes, season_summaries):
+    char_map = {c['id']: c['name'] for c in graph['characters']}
+    for i, rel in enumerate(graph['relationships']):
+        cites = find_citations(rel, char_map, episodes, season_summaries)
+        # Keep "cite" right before "description", as in the canonical layout.
+        updated = {k: v for k, v in rel.items() if k not in ('cite', 'description')}
+        updated['cite'] = cites
+        if 'description' in rel:
+            updated['description'] = rel['description']
+        graph['relationships'][i] = updated
 
 if __name__ == "__main__":
-    char_map, relationships = parse_index_html('../index.html')
+    graph = graphdb.load()
     episodes = parse_html_episodes('.')
     season_summaries = get_season_summaries('.')
-    update_index_html('../index.html', char_map, relationships, episodes, season_summaries)
+    update_graph(graph, episodes, season_summaries)
+    graphdb.save(graph)

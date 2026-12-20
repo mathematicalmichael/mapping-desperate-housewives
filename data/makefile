@@ -4,29 +4,25 @@ run:
 clean:
 	rm -f *.csv
 
+# Validate graph.json (unique ids, relationship endpoints exist) and rewrite
+# it in the canonical layout. Run this after editing graph.json by hand.
+check:
+	python3 graphdb.py
+
 # Extract season-level summaries from HTML files and generate SUMMARIES.md
 # This is a prerequisite for extract_citations.py
 summaries:
 	uv run --with beautifulsoup4 --with lxml extract_summaries.py
 
-# Improved citation finder: uses SUMMARIES.md + HTML episode parsing
+# Citation finder: uses SUMMARIES.md + HTML episode parsing
 # - Includes season-level citations (X.0 format)
-# - More sophisticated name token matching
-# - Updates index.html in place
+# - Name token matching on both characters of a relationship
+# - Updates graph.json in place
 # Run 'make summaries' first to generate SUMMARIES.md
 citations:
 	uv run --with beautifulsoup4 --with lxml extract_citations.py
 
-# Original/first version citation finder (kept for reference)
-# - Uses README.md (CSV table) for episode data
-# - Only checks episodes, not season summaries
-# - Simpler name matching (first names only)
-# - Writes to index_updated.html (doesn't update in place)
-# Use extract_citations.py instead for better results
-citation-finder:
-	uv run --with beautifulsoup4 --with lxml citation_finder.py
-
-.PHONY: README.md run summaries citations citation-finder
+.PHONY: README.md run clean check summaries citations
 README.md: run
 	@echo "# Desperate Housewives Episode Summaries" > README.md
 	@echo "\nSource: Wikipedia; Retrieved: " >> README.md

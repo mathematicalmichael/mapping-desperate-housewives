@@ -1,6 +1,6 @@
 # Desperate Housewives Knowledge Graph: Mapping Relationships over Time
 
-An interactive network visualization (knowledge graph) of character relationships from the television series *Desperate Housewives*. This single-file HTML application displays characters as nodes and their relationships as edges, with filtering capabilities by season, character type, and relationship type.
+An interactive network visualization (knowledge graph) of character relationships from the television series *Desperate Housewives*. A single-page HTML application displays characters as nodes and their relationships as edges, with filtering capabilities by season, character type, and relationship type.
 
 > **Note**: This is a knowledge graph—a structured representation of entities (characters) and their relationships. The graph is continuously refined through community contributions to improve accuracy and completeness.
 
@@ -22,7 +22,14 @@ An interactive network visualization (knowledge graph) of character relationship
 ## Usage
 
 Visit [https://mathematicalmichael.github.io/mapping-desperate-housewives/](https://mathematicalmichael.github.io/mapping-desperate-housewives/) to view the graph.
-Open `index.html` in a modern web browser. No build process or dependencies required.
+
+To run it locally, serve the repository over HTTP and open [http://localhost:8000](http://localhost:8000):
+
+```bash
+make serve   # python3 -m http.server 8000
+```
+
+There is no build process. The page loads its data from `data/graph.json`, which browsers refuse to fetch from a `file://` page, so opening `index.html` straight from disk shows an empty graph.
 
 Use the controls in the sidebar to:
 - Select seasons to display
@@ -33,7 +40,7 @@ Hover over edges (lines) between characters to see relationship details.
 
 ## Contributing
 
-**We welcome and encourage contributions from the community!** This knowledge graph is designed to be easily extended and refined. All data and code are contained in a single `index.html` file, making it simple to add new characters, relationships, or improve existing data.
+**We welcome and encourage contributions from the community!** This knowledge graph is designed to be easily extended and refined. All graph data lives in a single JSON file, [`data/graph.json`](data/graph.json), separate from the visualization code in `index.html`, making it simple to add new characters, relationships, or improve existing data.
 
 ### How You Can Help
 
@@ -50,14 +57,14 @@ Every contribution, no matter how small, helps make this knowledge graph more ac
 
 ### Character Schema
 
-Characters are defined in the `characters` array. Each character object has the following structure:
+Characters are defined in the `characters` array of `data/graph.json`. Each character object has the following structure (comments are for illustration only; JSON does not allow them):
 
-```javascript
+```jsonc
 {
-  id: "unique-id",           // Unique identifier (lowercase, no spaces)
-  name: "Display Name",      // Full name as displayed in the graph
-  seasons: [1,2,3],          // Array of season numbers (1-8) the character appears in
-  group: "group-type"        // Character category (see below)
+  "id": "unique-id",           // Unique identifier (lowercase, no spaces)
+  "name": "Display Name",      // Full name as displayed in the graph
+  "seasons": [1, 2, 3],        // Array of season numbers (1-8) the character appears in
+  "group": "group-type"        // Character category (see below)
 }
 ```
 
@@ -75,17 +82,17 @@ Characters are defined in the `characters` array. Each character object has the 
 
 ### Relationship Schema
 
-Relationships are defined in the `relationships` array. Each relationship object has the following structure:
+Relationships are defined in the `relationships` array of `data/graph.json`. Each relationship object has the following structure:
 
-```javascript
+```jsonc
 {
-  id: "unique-relationship-id",     // Unique identifier (e.g., "susan-mike-romantic")
-  source: "character-id",            // Source character ID (must match a character.id)
-  target: "character-id",            // Target character ID (must match a character.id)
-  type: "relationship-type",        // Relationship type (see below)
-  seasons: [1,2,3],                 // Array of season numbers when this relationship exists
-  cite: ["1.0", "1.01", "2.05"],   // Optional: Array of citation references (see below)
-  description: "Optional description" // Optional: Description shown in tooltip
+  "id": "unique-relationship-id",       // Unique identifier (e.g., "susan-mike-romantic")
+  "source": "character-id",             // Source character ID (must match a character id)
+  "target": "character-id",             // Target character ID (must match a character id)
+  "type": "relationship-type",          // Relationship type (see below)
+  "seasons": [1, 2, 3],                 // Array of season numbers when this relationship exists
+  "cite": ["1.0", "1.01", "2.05"],      // Optional: Array of citation references (see below)
+  "description": "Optional description" // Optional: Description shown in tooltip
 }
 ```
 
@@ -107,8 +114,8 @@ Citations are automatically generated by analyzing episode summaries and season 
 ### Adding a New Character
 
 1. Add a new object to the `characters` array:
-```javascript
-{ id: "newcharacter", name: "New Character", seasons: [1,2], group: "neighbor" }
+```json
+{"id": "newcharacter", "name": "New Character", "seasons": [1, 2], "group": "neighbor"}
 ```
 
 2. The character will automatically appear in the graph when their seasons are selected.
@@ -116,15 +123,15 @@ Citations are automatically generated by analyzing episode summaries and season 
 ### Adding a New Relationship
 
 1. Add a new object to the `relationships` array:
-```javascript
+```json
 {
-  id: "character1-character2-type",
-  source: "character1",
-  target: "character2",
-  type: "neighbor",
-  seasons: [1,2,3],
-  cite: ["1.0", "1.05", "2.12"],  // Optional: Citation references
-  description: "Optional description of the relationship"
+  "id": "character1-character2-type",
+  "source": "character1",
+  "target": "character2",
+  "type": "neighbor",
+  "seasons": [1, 2, 3],
+  "cite": ["1.0", "1.05", "2.12"],
+  "description": "Optional description of the relationship"
 }
 ```
 
@@ -135,7 +142,7 @@ Citations are automatically generated by analyzing episode summaries and season 
    - Both characters are visible (based on group filters)
    - The relationship type is enabled
 
-4. **Citations**: Citations can be automatically generated using the scripts in `data/` (see `data/makefile`). Run `make citations` to update citations for all relationships. Citations are a starting point and should be reviewed and refined manually for accuracy.
+4. **Citations**: Citations can be automatically generated using the scripts in `data/` (see `data/makefile`). Run `make citations` there to update citations for all relationships in `data/graph.json`. Citations are a starting point and should be reviewed and refined manually for accuracy.
 
 ### Tips for Contributors
 
@@ -154,28 +161,32 @@ A more convenient workflow for handling this could be implemented in the future.
 
 ### Example: Adding a Complete Character with Relationships
 
-```javascript
-// Add to characters array
-{ id: "example", name: "Example Person", seasons: [5,6], group: "neighbor" },
+Add to the `characters` array:
 
-// Add relationships to relationships array
+```json
+{"id": "example", "name": "Example Person", "seasons": [5, 6], "group": "neighbor"}
+```
+
+Add to the `relationships` array:
+
+```json
 {
-  id: "susan-example-neighbor",
-  source: "susan",
-  target: "example",
-  type: "neighbor",
-  seasons: [5,6],
-  cite: ["5.0", "5.03", "6.01"],
-  description: "Susan befriends Example in Season 5."
+  "id": "susan-example-neighbor",
+  "source": "susan",
+  "target": "example",
+  "type": "neighbor",
+  "seasons": [5, 6],
+  "cite": ["5.0", "5.03", "6.01"],
+  "description": "Susan befriends Example in Season 5."
 },
 {
-  id: "example-bree-antagonistic",
-  source: "example",
-  target: "bree",
-  type: "antagonistic",
-  seasons: [6],
-  cite: ["6.05", "6.12"],
-  description: "Example and Bree clash over neighborhood issues."
+  "id": "example-bree-antagonistic",
+  "source": "example",
+  "target": "bree",
+  "type": "antagonistic",
+  "seasons": [6],
+  "cite": ["6.05", "6.12"],
+  "description": "Example and Bree clash over neighborhood issues."
 }
 ```
 
@@ -183,13 +194,14 @@ The graph will automatically update to show these additions when the appropriate
 
 ### Contributing Workflow
 
-1. **Fork the repository** and make your changes to `index.html`
-2. **Test your changes** by opening `index.html` in a browser and verifying:
+1. **Fork the repository** and make your changes to `data/graph.json`
+2. **Validate the file** with `make check`, which reports duplicate ids and relationships that point at unknown characters, and rewrites the file in its canonical layout
+3. **Test your changes** by running `make serve`, opening [http://localhost:8000](http://localhost:8000) and verifying:
    - Characters appear correctly
    - Relationships display properly
    - Citations are accurate (if you modified them)
    - No JavaScript errors in the console
-3. **Submit a pull request** with a clear description of your changes
+4. **Submit a pull request** with a clear description of your changes
 
 **Quality Guidelines:**
 - Verify character names and spellings against the show
@@ -215,13 +227,13 @@ To adapt this knowledge graph approach to other television shows:
 
 2. **Data Extraction**: Modify `extract_episodes.awk` and `extract_all.sh` to parse episode data from the show's Wikipedia pages. Update `extract_summaries.py` to extract season summaries based on the page's HTML structure.
 
-3. **Schema Customization**: Adjust character groups and relationship types in `index.html` to match the show's context (e.g., different character categories, show-specific relationship types).
+3. **Schema Customization**: Adjust character groups and relationship types in `data/graph.json` and `index.html` to match the show's context (e.g., different character categories, show-specific relationship types).
 
 4. **Citation Format**: The citation format (`X.YY` for season.episode) is flexible—adapt episode numbering conventions as needed.
 
 5. **Character/Relationship Extraction**: Use the extracted structured data (CSV, markdown) as context for LLM-assisted character and relationship identification, similar to the original workflow.
 
-The core architecture (single-file HTML, D3.js visualization, filtering system) can be reused with minimal changes. It is relatively agnostic to the names of nodes and edges, though things like the number of seasons and relationship types may require some minor adaptation.
+The core architecture (one HTML page, one JSON data file, D3.js visualization, filtering system) can be reused with minimal changes. It is relatively agnostic to the names of nodes and edges, though things like the number of seasons and relationship types may require some minor adaptation.
 
 ## License
 
