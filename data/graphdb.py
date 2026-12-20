@@ -43,6 +43,16 @@ EVIDENCE_KEYS = ("episode", "source", "section", "quote", "claim")
 def schema_problems(schema=SCHEMA):
     """Problems in schema.json itself (empty when it is sound)."""
     found = []
+    period = schema["period"]
+    name, first, last = period.get("name"), period.get("first"), period.get("last")
+    if not (isinstance(name, str) and name.isascii() and name.isalpha() and name.islower()):
+        found.append(f"schema: period name {name!r} must be one word of lower-case letters")
+    if not all(type(n) is int for n in (first, last)) or not 0 <= first <= last:
+        found.append(f"schema: period range {first!r} to {last!r} must be whole numbers from 0 up, first not after last")
+    for key in ("terms", "roles"):
+        labels = [entry["label"] for entry in schema[key]]
+        for label in sorted({l for l in labels if labels.count(l) > 1}):
+            found.append(f"schema: {key} has more than one entry labelled {label!r}")
     types = set(schema["types"])
     for kind, spec in schema["kinds"].items():
         if spec["type"] not in types:

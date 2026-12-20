@@ -181,7 +181,9 @@ The page (`index.html`, `web/`) knows nothing about the show beyond the number o
    | `terms`, `roles` | the words that ask for a kind ("affair", "married to") or for one end of it ("dad", "boss"), with the wording to look for in descriptions |
    | `names`, `search`, `questions` | forms of address ("Mrs."), names that are also ordinary words, synonyms for the search |
 
-   What stays in code: the colours and line styles of the types in `index.html`, the examples in the tool descriptions (`mcp/src/core/tools.ts`), and the family reasoning (step-parents, half-siblings, in-laws) in `mcp/src/core/kin.ts` and `query.ts`.
+   What stays in code: the colours and line styles of the types in `index.html`, the examples in the tool descriptions (`mcp/src/core/tools.ts`), the family reasoning (step-parents, half-siblings, in-laws) in `mcp/src/core/kin.ts` and `query.ts`, and the phrases a single word cannot hold ("killed by", "works for", "ex-husband", "in-law") in `mcp/src/core/vocab.ts` and `router.ts`. The argument names `season` and `seasons`, the `seasons` field of the graph and some notes keep the word "season" whatever `period.name` is.
+
+   After editing the file, run `make check` and then `make -C mcp build test`. The page reads the schema from the built bundle (`web/ask.js`), so a change reaches it only after the build; the MCP server reads the file when it starts.
 
 ## License
 

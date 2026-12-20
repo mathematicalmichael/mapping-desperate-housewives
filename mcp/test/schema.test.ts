@@ -3,7 +3,7 @@
 
 import { expect, test } from "bun:test";
 import { DIRECTED_KINDS, KIND_DEFS, PERIOD, SCHEMA, TYPES, pattern, wordList } from "../src/core/schema.ts";
-import { toGroup, toKind } from "../src/core/vocab.ts";
+import { KIN, PERIOD_PHRASE, stem, toGroup, toKind, toSeasons } from "../src/core/vocab.ts";
 
 test("every kind belongs to a declared type, and a directed kind reads both ways", () => {
   for (const [kind, def] of Object.entries(KIND_DEFS)) {
@@ -45,7 +45,58 @@ test("every group can be asked for by its own name and by its words", () => {
   }
 });
 
-test("the period has a name and a range", () => {
-  expect(PERIOD.name.length).toBeGreaterThan(0);
+test("the period's name is one lower-case word and its range is whole numbers", () => {
+  // The name goes into regular expressions unescaped, and its first letter is the short
+  // form ("s3").
+  expect(PERIOD.name).toMatch(/^[a-z]+$/);
+  expect([Number.isInteger(PERIOD.first), Number.isInteger(PERIOD.last)]).toEqual([true, true]);
+  expect(PERIOD.first).toBeGreaterThanOrEqual(0);
   expect(PERIOD.first).toBeLessThanOrEqual(PERIOD.last);
+});
+
+test("ordinals count from the first period and the short form takes any number", () => {
+  expect(toSeasons(`the first ${PERIOD.name}`)).toEqual([PERIOD.first]);
+  expect(toSeasons(`the last ${PERIOD.name}`)).toEqual([PERIOD.last]);
+  expect(toSeasons(`${PERIOD.name[0]}${PERIOD.last}`)).toEqual([PERIOD.last]);
+  // A number past the range is still read whole, so that it can be reported as out of range.
+  const beyond = `${PERIOD.name[0]}${PERIOD.last + 10}`;
+  expect(toSeasons(beyond)).toEqual([PERIOD.last + 10]);
+  expect(`in ${beyond} only`.match(PERIOD_PHRASE)).toEqual([beyond]);
+});
+
+test("term and role labels are unique", () => {
+  // A label is how a filter is said back and how it is read again.
+  const repeated = (labels: string[]) => labels.filter((l, i) => labels.indexOf(l) !== i);
+  expect(repeated(SCHEMA.terms.map((t) => t.label))).toEqual([]);
+  expect(repeated(SCHEMA.roles.map((r) => r.label))).toEqual([]);
+});
+
+test("a word belongs to one term only, and to one role only", () => {
+  // Words are looked up by stem, and a stem listed twice would silently mean the later one.
+  const clashes = (lists: { label: string; words: string }[]) => {
+    const owner = new Map<string, string>();
+    const found: string[] = [];
+    for (const { label, words } of lists)
+      for (const s of new Set(wordList(words).map(stem))) {
+        if (owner.has(s)) found.push(`${s}: ${owner.get(s)} and ${label}`);
+        owner.set(s, label);
+      }
+    return found;
+  };
+  expect(clashes(SCHEMA.terms)).toEqual([]);
+  expect(clashes(SCHEMA.roles)).toEqual([]);
+});
+
+test("every role word reads as its role", () => {
+  // A role applies only within a term that holds its kind, so each of its words must
+  // also be a word of such a term.
+  for (const r of SCHEMA.roles)
+    for (const word of wordList(r.words)) {
+      const found = toKind(word);
+      expect([word, found?.kinds?.includes(r.kind), found?.label.endsWith(`(${r.label})`)]).toEqual([word, true, true]);
+    }
+});
+
+test("a term derives only kin the code can work out", () => {
+  for (const t of SCHEMA.terms) if (t.derive !== undefined) expect(KIN as readonly string[], t.label).toContain(t.derive);
 });

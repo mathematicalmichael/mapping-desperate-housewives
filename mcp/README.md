@@ -45,7 +45,10 @@ Every argument is free text. Names can be nicknames, partial or misspelt (`Gaby`
 `Mrs. McCluskey`, `orsen`); `kind` and `group` take ordinary words (`affair`, `married`, `dad`,
 `worked for`, `villains`) that `src/core/vocab.ts` maps onto the graph's vocabulary. The word
 tables themselves are data: `../data/schema.json`, which also tells the validator which kinds
-exist and which have a direction (see "Adapting this to another show" in the main README). Each result
+exist and which have a direction (see "Adapting this to another show" in the main README). That
+file is bound into the browser bundle when it is built, so run `make build` after editing it;
+the server and the CLI read it when they start. `--graph` chooses another graph, not another
+schema. Each result
 states how it understood the arguments, lists the matching relationships with their evidence
 (episode id, source, section, quote), and says so when an argument was not understood or when a
 relationship has no checked evidence behind it.
