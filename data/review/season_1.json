@@ -1324,6 +1324,56 @@
           "Dr. Craig"
         ]
       }
+    },
+    {
+      "id": "copeland",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E15",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Later, Susan is asked to be interrogated at the police station by Detective Copeland who asks her if she knows about Mike's past.",
+          "claim": "Detective Copeland questions Susan at the police station about Mike, the suspect in Martha Huber's murder."
+        },
+        {
+          "episode": "S01E11",
+          "source": "fandom",
+          "section": "Cast",
+          "quote": "Conor O'Farrell as Detective Copeland",
+          "claim": "He is credited from S01E11, the episode of the search for the missing Martha Huber (also in the cast lists of S01E12 and S01E15)."
+        }
+      ],
+      "note": "New character, added in the audit. The detective on Martha Huber's disappearance and murder, credited in three episodes (S01E11, E12, E15); the sources give him no first name. Only S01E15 names him in plot text; the police who question Mike in S01E11 and arrest him in S01E15 are not named in the episode files. Id and name follow the graph's 'ridley' / 'Detective Ridley'.",
+      "proposed": {
+        "name": "Detective Copeland",
+        "group": "outsider"
+      }
+    },
+    {
+      "id": "hartley",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E11",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Gabrielle tells Mr. Hartley, Carlos's lawyer, that she is running out of money",
+          "claim": "Mr. Hartley is Carlos's lawyer; Gabrielle deals with him while Carlos is held without bail."
+        },
+        {
+          "episode": "S01E10",
+          "source": "fandom",
+          "section": "Cast",
+          "quote": "Shawn Doyle as Mr. Hartley",
+          "claim": "He is also in the cast list of S01E10, the episode of Carlos's bail hearing."
+        }
+      ],
+      "note": "New character, added in the audit. Carlos's defence lawyer in the two episodes after his arrest (S01E10, E11); the sources give him no first name. A small part, kept because Carlos's arrest and bail run through S01E09-E12 and the graph records the comparable season 2 lawyer (davidbradley).",
+      "proposed": {
+        "name": "Mr. Hartley",
+        "group": "outsider"
+      }
     }
   ],
   "relationships": [
@@ -3111,11 +3161,11 @@
           "claim": "In the pilot Edie flirts with her new neighbour."
         }
       ],
-      "note": "Type 'romantic' is wrong for season 1: Edie pursues Mike, but they never date or sleep together; Mike dates Susan. Neither romantic kind (dating, affair) applies, so the record is retyped as neighbours with a description that says what happens. The pursuit itself is covered by susan-edie-rivals. If the orchestrator prefers not to keep a neighbour edge, the alternative is to drop season 1 from this record.",
+      "note": "Type 'romantic' is wrong for season 1: Edie pursues Mike, but they never date or sleep together; Mike dates Susan. Neither romantic kind (dating, affair) applies, so the record is retyped as neighbours with a description that says what happens. The pursuit itself is covered by susan-edie-rivals. If the orchestrator prefers not to keep a neighbour edge, the alternative is to drop season 1 from this record. The description says only what season 1 shows and makes no claim about how Mike responds in later seasons.",
       "proposed": {
         "type": "neighbor",
         "kind": "neighbor",
-        "description": "Neighbours; Edie pursues Mike, who does not return her interest."
+        "description": "Neighbours; Edie sets her sights on Mike and competes with Susan for him."
       }
     },
     {
@@ -4123,9 +4173,16 @@
           "section": "Act I",
           "quote": "Lynette jokes that he's gotten her pregnant three times in four years, so she wishes he was having sex with someone else.",
           "claim": "Lynette jokes that her husband has got her pregnant three times in four years."
+        },
+        {
+          "episode": "S01E02",
+          "source": "fandom",
+          "section": "Bloopers and continuity errors",
+          "quote": "The names noted under the Scavo residence correctly include Tom, Lynette, Porter, Parker, and Preston. However, the baby is listed as Daisy, although her name is Penny.",
+          "claim": "Penny is the baby of the Scavo household, which is Tom, Lynette and their children."
         }
       ],
-      "note": "The graph places this record only in seasons 5-8. Evidence is thinner than for lynette-penny-parent: the season 1 files say that Lynette and her husband Tom have four young children (three pregnancies: the twins, Parker and Penny, on my reading), and Penny is named as the youngest, but no episode file has a sentence with Tom and Penny together (the Penny_Scavo page says she sits on his lap in S01E20, which the episode file does not cover). Confirmed on that basis; the weakest confirmed entry in this file.",
+      "note": "The graph places this record only in seasons 5-8. Evidence is thinner than for lynette-penny-parent: the season 1 files say that Lynette and her husband Tom have four young children (three pregnancies: the twins, Parker and Penny, on my reading), that Penny is the youngest, and that she is the baby of the household headed by Tom and Lynette (S01E02), but no episode file shows Tom and Penny in a scene together (the Penny_Scavo page says she sits on his lap in S01E20, which the episode file does not cover). Confirmed on that basis; the weakest confirmed entry in this file.",
       "proposed": {
         "kind": "parent"
       }
@@ -4228,10 +4285,10 @@
           "claim": "He knows because John went to him for confession."
         }
       ],
-      "note": "The graph places this record only in season 2, and its description is about season 2 events (Sister Mary). The priest-and-parishioner tie starts in S01E08. A description that covers both seasons is proposed.",
+      "note": "The graph places this record only in season 2, and its description is about season 2 events (Sister Mary). The tie starts in S01E08: Crowley hears of the affair from John in confession and then presses Gabrielle about it; she tells him that confession is not her thing. A description that fits that is proposed. It leaves out 'Catholic', a word no season 1 episode file uses, and does not call him her confessor.",
       "proposed": {
         "kind": "professional",
-        "description": "Gabrielle's Catholic priest, who knows her secrets and presses her to repent."
+        "description": "A priest who knows of Gabrielle's affair and presses her to repent."
       }
     },
     {
@@ -4331,7 +4388,7 @@
           "source": "wikipedia",
           "section": "Summary",
           "quote": "Felicia tells Zach more sinister details about his family's past, and he discovers that \"Dana\" was his birth name.",
-          "claim": "Felicia befriends Zach and feeds him the truth about his origins."
+          "claim": "Felicia tells Zach about his family's past, and he learns that Dana was his own birth name."
         },
         {
           "episode": "S01E22",
@@ -4656,13 +4713,13 @@
           "claim": "Bree gets John to break up with Danielle in S01E15."
         }
       ],
-      "note": "New record. A teenage romance running from S01E06 to S01E15 that feeds both the Solis and the Van de Kamp storylines.",
+      "note": "New record. A teenage romance running from S01E06 to S01E15 that feeds both the Solis and the Van de Kamp storylines. It overlaps with the affair rather than replacing it: Gabrielle and John are still sleeping together in S01E07, and John ends the affair in S01E08.",
       "proposed": {
         "source": "johnrowland",
         "target": "danielle",
         "type": "romantic",
         "kind": "dating",
-        "description": "Teenage couple; John dates Danielle while his affair with Gabrielle is on hold."
+        "description": "Teenage couple; John dates Danielle, Bree's daughter, for a time."
       }
     },
     {
@@ -4754,6 +4811,111 @@
         "type": "family",
         "kind": "sibling",
         "description": "Sisters; Kendra follows Mike's search for the missing Deirdre."
+      }
+    },
+    {
+      "id": "andrew-danielle-sibling",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act II",
+          "quote": "Danielle begs her brother to apologize to their mom right then to avoid any further discussions",
+          "claim": "Andrew is Danielle's brother; at the family dinner she begs him to apologize to their mother."
+        },
+        {
+          "episode": "S01E15",
+          "source": "fandom",
+          "section": "Bree",
+          "quote": "Andrew denies that the condom is his and points the finger at his younger sister, Danielle.",
+          "claim": "Danielle is Andrew's younger sister; he gives her away to their parents over the condom Bree found."
+        }
+      ],
+      "note": "New record, added in the audit. The graph links each of the two to both parents but not to each other, although it does record siblings elsewhere (matthew-caleb-family). They act as brother and sister throughout the Van de Kamp storyline.",
+      "proposed": {
+        "source": "andrew",
+        "target": "danielle",
+        "type": "family",
+        "kind": "sibling",
+        "description": "Brother and sister."
+      }
+    },
+    {
+      "id": "preston-porter-sibling",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E01",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "her three older boys, twins Preston and Porter (age +- 6), and youngest son Parker (age +-5), are feuding as they walk ahead of the trolley",
+          "claim": "Preston and Porter are twins, the eldest of Lynette's children."
+        },
+        {
+          "episode": "S01E04",
+          "source": "fandom",
+          "section": "Teaser",
+          "quote": "Lynette is called to school once more, as her twins refuse to be separated. She struggles to separate them, as their teacher watches.",
+          "claim": "When the school puts the twins in separate classes they refuse to be parted."
+        }
+      ],
+      "note": "New record, added in the audit. The twins act as a pair in most of Lynette's season 1 storylines (school, the ADD medication, Barcliff Academy), and S01E04 turns on separating them. The other sibling pairs among the Scavo children (with Parker and Penny) follow from the parent records and have no storyline of their own this season, so they are not added.",
+      "proposed": {
+        "source": "preston",
+        "target": "porter",
+        "type": "family",
+        "kind": "sibling",
+        "description": "Twin brothers."
+      }
+    },
+    {
+      "id": "susan-copeland-professional",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E15",
+          "source": "fandom",
+          "section": "Susan",
+          "quote": "Later, Susan is asked to be interrogated at the police station by Detective Copeland who asks her if she knows about Mike's past.",
+          "claim": "Detective Copeland interrogates Susan, who has given Mike an alibi, and asks what she knows of Mike's past."
+        }
+      ],
+      "note": "New record, added in the audit, for the new character copeland. It rests on one interrogation (S01E15), in which Susan learns of Mike's conviction and which leads to their break-up; the orchestrator may prefer to keep the character without this edge. Copeland's dealings with Mike, his suspect, would be the stronger tie, but no episode file names him in them.",
+      "proposed": {
+        "source": "susan",
+        "target": "copeland",
+        "type": "employment",
+        "kind": "professional",
+        "description": "Detective Copeland questions Susan about Mike while investigating Martha Huber's murder."
+      }
+    },
+    {
+      "id": "carlos-hartley-professional",
+      "verdict": "confirmed",
+      "evidence": [
+        {
+          "episode": "S01E11",
+          "source": "fandom",
+          "section": "Act I",
+          "quote": "Gabrielle tells Mr. Hartley, Carlos's lawyer, that she is running out of money",
+          "claim": "Mr. Hartley is Carlos's lawyer."
+        },
+        {
+          "episode": "S01E11",
+          "source": "fandom",
+          "section": "Act IV",
+          "quote": "she phones the lawyer and tells him to start working on Carlos's bail since she has just remember where his passport is",
+          "claim": "He is the one who works on getting Carlos out on bail."
+        }
+      ],
+      "note": "New record, added in the audit, for the new character hartley (S01E10-E11).",
+      "proposed": {
+        "source": "carlos",
+        "target": "hartley",
+        "type": "employment",
+        "kind": "professional",
+        "description": "Mr. Hartley is Carlos's lawyer after his arrest."
       }
     }
   ]
