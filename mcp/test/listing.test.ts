@@ -63,6 +63,10 @@ describe("words about the list itself name no topic", () => {
     // A preposition or conjunction alone.
     ["who is listed as a villain", characters({ group: "villain" })],
     ["the marriages across seasons 1 to 2", relationships({ kind: "marriages", season: "1-2" })],
+    // What a kind ended in is the kind; two kinds of different types are not one.
+    ["which marriages ended in divorce", relationships({ kind: "divorce" })],
+    ["list every marriage that ended in a divorce in season 2", relationships({ kind: "divorce", season: 2 })],
+    ["which marriages ended in an affair", search("marriages ended affair")],
   ])("%s", (question, expected) => {
     expect(routeByRules(kg, question)).toEqual(expected);
   });

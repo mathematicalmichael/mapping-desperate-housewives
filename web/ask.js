@@ -3128,6 +3128,8 @@
   declare(OWNERS);
   var AT_LARGE_TOO = new Set(["people", "person", "persons", "characters", "character", "ones", "folks", "individuals"]);
   var MEANS = new Set(["through", "via", "by"]);
+  var ENDED = new Set(["ended", "ends", "ending", "end"]);
+  var ENDED_IN = new Set(["in", "with"]);
   var LIVED = new Set(["went", "go", "goes", "going", "gone", "been", "got", "get", "came", "come"]);
   function describing(toks) {
     const plain = (t) => !!t && !t.kind && !t.inMention;
@@ -3158,6 +3160,18 @@
       if (before && !namesPeople(before.text) && a?.kinds && b?.kinds && String(a.kinds) === String(b.kinds))
         clear(said);
     }
+    phrasesOf(toks).forEach((now, n, all) => {
+      let j = now.start - 1;
+      while (j >= 0 && plain(toks[j]) && ARTICLES.has(toks[j].word))
+        j--;
+      if (j < 1 || !plain(toks[j]) || !plain(toks[j - 1]) || !ENDED_IN.has(toks[j].word) || !ENDED.has(toks[j - 1].word))
+        return;
+      const b = toKind(now.text);
+      const was = all.slice(0, n).reverse().find((p) => toKind(p.text)?.type === b?.type);
+      const a = was && toKind(was.text);
+      if (was && a?.kinds && b?.kinds && String(a.kinds) !== String(b.kinds))
+        clear(was);
+    });
     const from = toks.findIndex((t, i) => plain(t) && t.word === "including" && toks.slice(0, i).some((x) => x.kind && !x.inMention));
     if (from >= 0)
       phrasesOf(toks).filter((p) => p.start > from).forEach(clear);
@@ -4155,6 +4169,17 @@
           pairs = true;
         i += n;
         continue;
+      }
+      if (ENDED.has(ws[i]) && ENDED_IN.has(ws[i + 1] ?? "")) {
+        let k = i + 2;
+        while (ARTICLES.has(ws[k] ?? ""))
+          k++;
+        const [was, now] = [named[named.length - 1], toKind(ws[k] ?? "")];
+        if (was?.kind?.kinds && now?.kinds && was.kind.type === now.type && String(was.kind.kinds) !== String(now.kinds)) {
+          named.pop();
+          i = k;
+          continue;
+        }
       }
       if (NO_TOPIC_ALONE.has(ws[i]) || UNNAMED.has(ws[i]) || ws[i] === "else" && UNNAMED.has(ws[i - 1] ?? "")) {
         i++;

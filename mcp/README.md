@@ -367,6 +367,7 @@ It is read by where it stands:
 | --- | --- | --- |
 | names no people and follows "through", "via" or "by", once a kind has been said: how that came about | "ex-wives of Carlos through divorce", "the former spouse, by divorce, of someone employed by Katherine", "friends through work" | the ex-wives; employees, then former spouse; the friends |
 | follows "including", once a kind has been said: an example of it | "the kids of the housewives, including step-kids and adopted ones", "family to Orson, including spouses and in-laws" | the kids; the family |
+| is followed by "ended in" or "ending with" and another kind of its type: what it was before | "which marriages ended in divorce", "a marriage to one of the housewives that ended in divorce" | the divorces; those divorced from a housewife |
 | is a verb that names only the type, said with a noun for one kind of that type | "worked alongside as colleagues", "worked with the most coworkers" | the colleagues, the coworkers |
 | says the same kind again after "as", when a verb has said it | "who did Tom work for as an employee" | Tom's boss |
 

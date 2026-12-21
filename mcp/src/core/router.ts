@@ -389,6 +389,10 @@ const AT_LARGE_TOO = new Set(["people", "person", "persons", "characters", "char
 /** Before a kind word, these say how the step before it came about: "through", "via",
  *  and "by" where it is no part of a phrase ("killed by"). */
 const MEANS = new Set(["through", "via", "by"]);
+/** The verb, and what follows it, that say what a relationship has become: "ended in
+ *  divorce", "ending with a divorce". */
+const ENDED = new Set(["ended", "ends", "ending", "end"]);
+const ENDED_IN = new Set(["in", "with"]);
 /** With "through" these say what someone lived through, not how: "went through a divorce". */
 const LIVED = new Set(["went", "go", "goes", "going", "gone", "been", "got", "get", "came", "come"]);
 
@@ -404,6 +408,8 @@ const LIVED = new Set(["went", "go", "goes", "going", "gone", "been", "got", "ge
  *      kids of the housewives, including step-kids and adopted ones" asks for the kids,
  *      and the tool's kind already holds the examples or it does not; either way they
  *      are no further step.
+ *    - What it was before: a kind word, when "ended in" and another kind of its type
+ *      follow: "a marriage that ended in divorce" is a divorce.
  *    - A verb that names only the type, with a noun for one kind of that type said
  *      with it: "worked alongside as colleagues", "worked with the most coworkers". The
  *      noun is the kind and the verb adds nothing. Not where the noun is someone's
@@ -434,6 +440,19 @@ function describing(toks: Tok[]): Tok[] {
     // "one of the kids as a parent" is not this: there "as" follows the people themselves.
     if (before && !namesPeople(before.text) && a?.kinds && b?.kinds && String(a.kinds) === String(b.kinds)) clear(said);
   }
+  // What it ended in: "a marriage that ended in divorce" is a divorce, and the kind it
+  // was before adds nothing.
+  phrasesOf(toks).forEach((now, n, all) => {
+    let j = now.start - 1;
+    while (j >= 0 && plain(toks[j]) && ARTICLES.has(toks[j]!.word)) j--;
+    if (j < 1 || !plain(toks[j]) || !plain(toks[j - 1]) || !ENDED_IN.has(toks[j]!.word) || !ENDED.has(toks[j - 1]!.word)) return;
+    // The last kind word of its type before it: "a marriage to one of the villains that
+    // ended in divorce".
+    const b = toKind(now.text);
+    const was = all.slice(0, n).reverse().find((p) => toKind(p.text)?.type === b?.type);
+    const a = was && toKind(was.text);
+    if (was && a?.kinds && b?.kinds && String(a.kinds) !== String(b.kinds)) clear(was);
+  });
   // Examples of what has been said: every kind word after "including", to the end.
   const from = toks.findIndex((t, i) => plain(t) && t.word === "including" && toks.slice(0, i).some((x) => x.kind && !x.inMention));
   if (from >= 0) phrasesOf(toks).filter((p) => p.start > from).forEach(clear);
@@ -1690,6 +1709,18 @@ function listCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
       if (what === "pairs") pairs = true;
       i += n;
       continue;
+    }
+    // "marriages that ended in divorce": what a kind ended in is the kind, and what it
+    // was before adds nothing (see `describing`).
+    if (ENDED.has(ws[i]!) && ENDED_IN.has(ws[i + 1] ?? "")) {
+      let k = i + 2;
+      while (ARTICLES.has(ws[k] ?? "")) k++;
+      const [was, now] = [named[named.length - 1], toKind(ws[k] ?? "")];
+      if (was?.kind?.kinds && now?.kinds && was.kind.type === now.type && String(was.kind.kinds) !== String(now.kinds)) {
+        named.pop();
+        i = k;
+        continue;
+      }
     }
     // "someone else": the word after an unnamed person adds nothing.
     if (NO_TOPIC_ALONE.has(ws[i]!) || UNNAMED.has(ws[i]!) || (ws[i] === "else" && UNNAMED.has(ws[i - 1] ?? ""))) {

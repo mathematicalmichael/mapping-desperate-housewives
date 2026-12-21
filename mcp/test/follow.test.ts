@@ -646,6 +646,10 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["who took the lives of Ada Vale's friends", form({ start: "Ada Vale", steps: "friends, killed by" })],
     ["who dated someone whose life was taken by Fay Brook", form({ start: "Fay Brook", steps: "victims, dated" })],
     ["which people had their lives taken by a friend of Ada Vale", form({ start: "Ada Vale", steps: "friend, victims" })],
+    // what a relationship ended in is what it is, and the kind it was before adds nothing
+    ["whose marriage to Ben Vale ended in divorce", [{ name: "relationships_of", arguments: { character: "Ben Vale", kind: "divorce" } }]],
+    ["which people had a marriage to one of the villains that ended in divorce", form({ start: "antagonist", steps: "divorce" })],
+    ["how many of the housewives' marriages ended with a divorce", form({ start: "housewife", steps: "divorce", show: "count" })],
     // a noun with its article straight after the person word is the subject of the verb after the name
     ["who was in conflict with anyone that a child of Ben Vale has dated", form({ start: "Ben Vale", steps: "child, dated, conflict" })],
     ["who killed anyone that a friend of Ada Vale worked for", form({ start: "Ada Vale", steps: "friend, boss, killed by" })],
