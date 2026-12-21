@@ -5,7 +5,8 @@
 // build_forms.py there). Each is routed three ways, as in run.ts:
 //   rules   the model-free router (core/router.ts)
 //   needle  Needle 3 alone
-//   hybrid  what the web app does with Needle switched on
+//   hybrid  the rules with the untuned Needle's reading added (routeWithModel): what the
+//           web app did before it shipped a tuned model, which train/bench.ts scores
 // The first call is run, its result is read as an answer of the gold's type, and the
 // question is scored correct, abstained or wrong. score.ts says exactly how.
 //

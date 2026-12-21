@@ -2,6 +2,8 @@ export * from "./types.ts";
 export { buildGraph, degree, episodeId, legacyCite, type LoadOptions } from "./load.ts";
 export { findMentions, resolveName, type Mention, type NameMatch } from "./names.ts";
 export { connectionBetween, listCharacters, listRelationships, relationshipsOf, searchStory } from "./query.ts";
+export { abstains, asTool, rulesThenModel, runTuned, type Answered, type Lookup } from "./fallback.ts";
+export { MODEL_BYTES, MODEL_MAX_NEW_TOKENS, modelCalls, type ModelResponse } from "./model.ts";
 export { followRelationships, toShow } from "./follow.ts";
 export { inferBetween, inferKin, type Inferred } from "./kin.ts";
 export { evidenceLine, relationshipHead, renderResult, seasonRange } from "./render.ts";

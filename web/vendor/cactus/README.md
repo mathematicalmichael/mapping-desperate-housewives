@@ -9,6 +9,10 @@ declares the same licence and ships no licence file; its source repository
 (`github.com/cactus-compute/cactus`) carries the same text. Neither ships a `NOTICE` file
 at these revisions (checked 2026-12-20), so there is none to pass on.
 
+The Ask panel loads the engine from here (`cactus.js`, `cactus.wasm`).
+It does not load `needle3.cact`: the weights it runs are a tuned copy, [`../../model/needle3-housewives.cact`](../../model/), described in the README beside them.
+The published weights stay here unmodified because the tuned copy is made from them (`train/pack.py` reads this file) and the eval in `mcp/eval/` measures them.
+
 | File | What it is | Source |
 | --- | --- | --- |
 | `needle3.cact` | Needle 3 weights, 20 layers, 35 MB | `huggingface.co/Cactus-Compute/needle3` at `c95d25b4efa1e9601e785d92438e4ade0dbddbf8` |
@@ -21,3 +25,4 @@ at these revisions (checked 2026-12-20), so there is none to pass on.
 To update: change the revisions in `mcp/scripts/vendor.sh`, delete the old files, run the
 target, replace `SHA256SUMS` with the new checksums, and bump `CACHE` in
 `mcp/src/web/worker.ts` so browsers drop their cached copy.
+A new engine or new published weights also mean packing the tuned copy again (`web/model/README.md`).

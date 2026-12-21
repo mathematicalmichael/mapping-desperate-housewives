@@ -3,28 +3,13 @@
 // are always "seasons", a yes-or-no question about two people carries the kind asked
 // about, and a group with no steps is asked of follow_relationships.
 
-import { callTool, resolveName, type KnowledgeGraph, type Result, type ToolCall } from "../mcp/src/core/index.ts";
+import { asTool, callTool, resolveName, runTuned, type KnowledgeGraph, type ToolCall } from "../mcp/src/core/index.ts";
 
 type Args = Record<string, unknown>;
 
-/** The call as the tools take it. */
-export function asTool(call: ToolCall): ToolCall {
-  const { seasons, ...rest } = (call.arguments ?? {}) as Args;
-  const season = seasons === undefined ? {} : { season: seasons };
-  switch (call.name) {
-    case "follow_relationships":
-      return { name: call.name, arguments: { ...rest, ...(seasons === undefined ? {} : { seasons }) } };
-    case "connection_between": {
-      const { kind: _asked, ...pair } = rest;
-      return { name: call.name, arguments: { ...pair, ...season } };
-    }
-    default:
-      return { name: call.name, arguments: { ...rest, ...season } };
-  }
-}
-
-/** Run a taught call. */
-export const runTuned = (kg: KnowledgeGraph, call: ToolCall): Result => callTool(kg, asTool(call));
+// asTool and runTuned live in the core (mcp/src/core/fallback.ts), beside the function the
+// Ask panel answers with, and are passed on from here.
+export { asTool, runTuned };
 
 /** A yes-or-no question about two people: is the second one of the first's `kind`?
  *  Undefined when a name or the kind was not understood. */

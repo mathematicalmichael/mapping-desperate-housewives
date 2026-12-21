@@ -2,7 +2,9 @@
 // lookup against eval/cases.json:
 //   rules   the model-free router (core/router.ts)
 //   needle  Needle 3 alone, through the same engine build the browser uses
-//   hybrid  what the web app does with Needle switched on (core/router.ts, routeWithModel)
+//   hybrid  the rules with the untuned Needle's reading added (core/router.ts,
+//           routeWithModel): what the web app did before it shipped a tuned model, which
+//           train/bench.ts scores
 //
 //   bun eval/run.ts [--split dev,hard-dev] [--mode rules,needle,hybrid] [--verbose]
 //                   [--tools variant.json]   try other tool definitions on Needle: a JSON

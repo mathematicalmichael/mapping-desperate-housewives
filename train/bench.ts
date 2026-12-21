@@ -27,7 +27,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
-import { callTool, routeByRules, type Result, type ToolCall } from "../mcp/src/core/index.ts";
+import { MODEL_MAX_NEW_TOKENS, modelCalls, rulesThenModel, type Result, type ToolCall } from "../mcp/src/core/index.ts";
 import { NeedleEngine, type CreateCactus, type NeedleResponse } from "../mcp/src/needle/engine.ts";
 import { loadFromDisk, REPO_ROOT } from "../mcp/src/node/disk.ts";
 import { abstains, score, table, totals, totalsBy, type Row, type Scored, type Totals } from "../mcp/eval/score.ts";
@@ -66,7 +66,7 @@ if (!rulesOnly && !answers && !existsSync(weights)) throw new Error("--weights t
 const tools = JSON.parse(readFileSync(arg("--tools") ?? join(import.meta.dir, "out", "closed.tools.json"), "utf8")) as unknown[];
 const split = arg("--split") ?? "dev";
 const jobs = Number(arg("--jobs") ?? 3);
-const maxNew = Number(arg("--max-new") ?? 384);
+const maxNew = Number(arg("--max-new") ?? MODEL_MAX_NEW_TOKENS);
 const verbose = process.argv.includes("--verbose");
 
 const rows: Row[] = readFileSync(arg("--questions") ?? resolve(REPO_ROOT, "eval/questions.jsonl"), "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l));
@@ -113,14 +113,16 @@ interface Entry {
 }
 const entry = (row: Row, calls: ToolCall[], res: Result | undefined): Entry => ({ row, calls, res, scored: score(row, calls, res) });
 
-/** The model's calls. The engine withholds a call when the request reads as "do not do
- *  this" ("which housewives never…"), which no question here means, so a withheld call
- *  is taken when it is all there is. */
-const callsOf = (r: Withheld): ToolCall[] => (r.function_calls.length ? r.function_calls : (r.suppressed_calls ?? []));
+/** The model's calls: a withheld call is taken when it is all there is (modelCalls in
+ *  mcp/src/core/model.ts, which the Ask panel goes by too). */
+const callsOf = (r: Withheld): ToolCall[] => modelCalls(r);
 
 const second = arg("--agree") ? (JSON.parse(readFileSync(arg("--agree")!, "utf8")) as Record<string, Withheld>) : undefined;
 const tuned: Entry[] = [];
 const rules: Entry[] = [];
+// "rules>tuned" is what the Ask panel does, and is scored through the function the panel
+// calls, so the two cannot drift apart.
+const rulesThenTuned: Entry[] = [];
 let withheld = 0;
 let failed = 0;
 for (const row of selected) {
@@ -130,11 +132,12 @@ for (const row of selected) {
   let mine = callsOf(r);
   if (second && JSON.stringify(mine[0]) !== JSON.stringify(callsOf(second[row.q] ?? { function_calls: [] })[0])) mine = [];
   tuned.push(entry(row, mine, mine[0] ? runTuned(kg, mine[0]) : undefined));
-  const theirs = routeByRules(kg, row.q);
-  rules.push(entry(row, theirs, theirs[0] ? callTool(kg, theirs[0]) : undefined));
+  const answered = rulesThenModel(kg, row.q, { function_calls: mine });
+  rules.push(entry(row, answered.rules.calls, answered.rules.result));
+  rulesThenTuned.push(entry(row, answered.calls, answered.result));
 }
 const first = (a: Entry[], b: Entry[]) => a.map((e, i) => (abstains(e.res) ? b[i]! : e));
-const ways: [string, Entry[]][] = rulesOnly ? [["rules", rules]] : [["tuned", tuned], ["rules", rules], ["rules>tuned", first(rules, tuned)], ["tuned>rules", first(tuned, rules)]];
+const ways: [string, Entry[]][] = rulesOnly ? [["rules", rules]] : [["tuned", tuned], ["rules", rules], ["rules>tuned", rulesThenTuned], ["tuned>rules", first(tuned, rules)]];
 
 const splits = [...new Set(selected.map((r) => r.split))].sort((a, b) => Number(a === HELD_OUT) - Number(b === HELD_OUT));
 const written = (e: Entry) => e.row.style !== "template";

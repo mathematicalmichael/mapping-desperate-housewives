@@ -1,13 +1,16 @@
 // Turn a typed question into a tool call.
 //
 // routeByRules needs no model: it finds the character names, the season and the kind of
-// relationship by lookup. It is what the web app uses when the on-device model is not
-// loaded, and the baseline the model is measured against in the eval.
+// relationship by lookup. It is what the web app answers with, and the baseline a model
+// is measured against in the eval. Where it has no answer the app may ask a tuned model
+// instead: that is fallback.ts, not this file.
 //
-// routeWithModel adds a small model's reading of the same question. The rules are exact
-// where they can be (a name spelt as the graph spells it, "season 3", "affair"), so the
-// model is listened to only on what lookup cannot decide: which of two named people the
-// question is about, and which misspelt word inside a sentence is meant as a name.
+// routeWithModel adds the untuned Needle's reading of the same question. The rules are
+// exact where they can be (a name spelt as the graph spells it, "season 3", "affair"), so
+// that model is listened to only on what lookup cannot decide: which of two named people
+// the question is about, and which misspelt word inside a sentence is meant as a name.
+// The web app did this until the tuned model replaced it; it is kept for eval/run.ts and
+// eval/bench.ts, which score it as "hybrid" beside the rules.
 
 import { isRead, reads } from "./lexicon.ts";
 import { bears, familyMembersNear, familyNameAlone, familyNameNear, findMentions, isNameWord, norm, resolveName, type Mention } from "./names.ts";

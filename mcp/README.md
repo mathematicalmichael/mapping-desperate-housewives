@@ -529,7 +529,7 @@ Results are compact text, sized for a model with a small context window.
 `index.html` loads `web/ask.js`, which adds the panel.
 A typed question becomes one tool call; the call is shown as a form the visitor can correct; the result is listed and lit up on the graph.
 Each row quotes one passage; clicking it opens the page's evidence panel (`web/evidence.js`) with everything behind that relationship.
-Without any model the question is read by lookup rules (`routeByRules` in `src/core/router.ts`): find the character names, the season and the kind of relationship, and choose the tool from what was found.
+The question is read by lookup rules (`routeByRules` in `src/core/router.ts`), with no model: find the character names, the season and the kind of relationship, and choose the tool from what was found.
 
 For a chain, a ranking or a comparison the form shows the reading as editable fields: who to start from, the steps in order (`family (husband) > antagonistic (killed by)`), and how to show the result, a choice that runs again when changed.
 Each person reached is listed with the path that reaches them, and hovering a row lights that path on the graph; for `common` only the overlap is lit, with a path from each start.
@@ -539,14 +539,35 @@ The relationships the paths go by follow with their evidence, folded away when t
 When a question names seasons, the sidebar's season selection is set to them, so the graph shows the seasons the answer is about.
 "Clear" puts back the selection the visitor had.
 
-The "Use the Needle model" checkbox loads [Needle 3](https://cactuscompute.com/needle), a 35 MB tool-calling model, into a Web Worker (`web/needle-worker.js`, engine and weights in `web/vendor/cactus`).
-It is opt-in: nothing is downloaded until the box is ticked, then the files are kept in the browser's Cache Storage.
-Warm-up takes about 8 seconds and each question 1 to 2 seconds, all on the visitor's device.
+### The on-device model, behind the rules
+
+The switch under the question box ("Ask an on-device AI model when the lookup rules cannot read a question") loads a tuned copy of [Needle 3](https://cactuscompute.com/needle), a 35 MB tool-calling model, into a Web Worker (`web/needle-worker.js`).
+The weights and the tool definitions they were trained with are in `web/model/`, the engine in `web/vendor/cactus/`.
+It is off by default: nothing is downloaded until the box is ticked, then the files are kept in the browser's Cache Storage.
+Everything runs on the visitor's device.
+
+The rules read every question first, and the model is a fallback behind them (`rulesThenModel` in `src/core/fallback.ts`):
+
+1. The rules route the question and their first call is run.
+2. If that is no answer (no call, a call an argument of which was not understood, or a topic search), the model is asked.
+   Its first call is taken, a call the engine withheld when that is all there is; it is turned into the tools' own arguments (`asTool`) and run.
+3. If the model has no call, or its call is no answer either, the panel shows what the rules alone show.
+
+A question the rules answer costs no model time, and with the switch off or the model still loading the panel is the rules-only panel.
+An answer that came from the model is marked: "The lookup rules had no answer for this. This one is the on-device model's reading of your question."
+The model is given `web/model/tools.json` exactly, no system prompt, and may write up to 384 tokens.
+
+`train/bench.ts` scores this same function as "rules>tuned", so what is measured is what the panel does.
+On the 732 written questions kept out of every training file (correct / abstained / wrong): the rules alone 95.2 / 2.0 / 2.7, the model alone 94.7 / 0.1 / 5.2, the rules with the model behind them 97.0 / 0.0 / 3.0.
+[`web/model/README.md`](../web/model/README.md) has the model's origin, and `train/README.md` the study behind the figures.
 
 `web/ask.js` and `web/needle-worker.js` are build output and are committed, because the site has no build step.
 After changing anything under `src/`, run `make build` and commit the result; a unit test fails if they are stale.
 
 ## Designing for Needle
+
+This section is about the published Needle 3, untuned, which the Ask panel loaded before it shipped the tuned copy above.
+The panel no longer uses it; the eval below still measures it, and what it taught shaped the tools.
 
 Needle is a router, not a chat model: one request and a list of tool schemas in, tool calls out.
 What we learned by measuring it (see the eval below), and what the code does about it:
@@ -568,8 +589,8 @@ What we learned by measuring it (see the eval below), and what the code does abo
 - **Rewording the tool descriptions moved single answers, not the totals.**
   Five sets of descriptions for the three tools, and a system prompt, gave the hybrid 19 to 21 of 22 on `hard-dev`, each failing a different question.
 
-Alone, Needle reads far fewer questions correctly than the rules do.
-So the rules come first (`routeWithModel` in `src/core/router.ts`) and Needle's reading is used for the two things lookup cannot decide:
+Alone, the untuned Needle reads far fewer questions correctly than the rules do.
+So in the eval's "hybrid" reader the rules come first (`routeWithModel` in `src/core/router.ts`) and Needle's reading is used for the two things lookup cannot decide:
 
 1. **Which of two named people the question is about.**
    "Who did Gaby cheat on Carlos with" names two people; the rules can only pair them.
@@ -578,12 +599,13 @@ So the rules come first (`routeWithModel` in `src/core/router.ts`) and Needle's 
    Spelling tolerance across a whole sentence is unsafe ("arson" is one letter from Orson).
    Inside a span Needle has marked as a name it is safe, so "who is lynnette married to" resolves.
 
-Anything else Needle says is set aside, and the panel says why.
+Anything else Needle says is set aside, with the reason.
+`routeWithModel` and the three tool definitions the untuned model is given (`needleTools()`) are kept for the eval only.
 
 ## The eval
 
 `eval/cases.json` holds questions with the lookup each should become.
-`eval/run.ts` scores three readers against them: the rules, Needle alone, and the hybrid the Ask panel uses.
+`eval/run.ts` scores three readers against them: the rules, the untuned Needle alone, and the hybrid of the two that the Ask panel used before the tuned model.
 
 ```sh
 make vendor                                   # once: fetch and verify the model
@@ -690,7 +712,7 @@ Tune on `dev`, and read `test` for a final number.
   A graph without `kind`, direction, `aliases` or quoted `evidence` (the file before its review) is read as before: kinds are matched against descriptions, parent and child are told apart where the data allows, nothing is inferred, and relationships show as unverified.
 - **A chain is read by the signs in the table above and by nothing else.**
   "The enemies of Bree's husband", "who killed Bree's husband" and "the people Bree has been married to" are followed; a clause on a noun that names no people ("the people who work for the firm Gaby hired") is not.
-  A chain that also names its middle ("the enemies of Bree's husband Orson") is still read as a question about two people, unless Needle is on and picks the one it is about.
+  A chain that also names its middle ("the enemies of Bree's husband Orson") is still read as a question about two people; the rules answer it, so the on-device model is not asked.
   A follow-up that changes one slot of the last question is not read.
 - **"None" is about the record.**
   "Which housewives never had an affair" lists those with no relationship of kind `affair`; a liaison recorded as dating or as a marriage is not counted, and the result says that none on record does not mean it did not happen.
@@ -699,7 +721,8 @@ Tune on `dev`, and read `test` for a final number.
 ## Layout
 
 ```
-src/core/      the retrieval: no Node, Bun or DOM APIs
+src/core/      the retrieval: no Node, Bun or DOM APIs (fallback.ts: the rules, then
+               the tuned model where they have no answer)
 src/node/      reading graph.json from disk
 src/server.ts  MCP server      src/cli.ts  shell front end
 src/needle/    wrapper over the Cactus WebAssembly engine

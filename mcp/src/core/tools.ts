@@ -188,7 +188,9 @@ function schema(parameters: ToolDef["parameters"], forNeedle: boolean) {
   return { ...parameters, properties };
 }
 
-/** The shape Needle's engine takes (also the OpenAI "function" shape, unwrapped). */
+/** The shape Needle's engine takes (also the OpenAI "function" shape, unwrapped): the
+ *  definitions the untuned model is given in the eval. The tuned model the web app loads
+ *  is given the ones it was trained with, web/model/tools.json, and not these. */
 export const needleTools = () =>
   TOOLS.filter((t) => t.needle !== false).map(({ name, description, parameters, triggers }) => ({ name, description, parameters: schema(parameters, true), ...(triggers ? { triggers } : {}) }));
 

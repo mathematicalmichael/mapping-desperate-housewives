@@ -48,6 +48,7 @@
 // relationships). Empty against empty is 1. A question with no answer of the gold's
 // type, abstained or not, scores 0: F1 is over what the visitor was given.
 
+import { abstains } from "../src/core/index.ts";
 import type { Result, ToolCall } from "../src/core/index.ts";
 
 export type Gold =
@@ -170,8 +171,9 @@ export function answerOf(res: Result, type: Gold["type"]): Answer | undefined {
   throw new Error(`unknown gold type ${JSON.stringify(type)}`);
 }
 
-/** The system did not claim an answer. */
-export const abstains = (res: Result | undefined): boolean => !res || !res.ok || res.misread.length > 0 || res.tool === "search_story";
+// The system did not claim an answer. It lives in the core, where the Ask panel's
+// fallback to the tuned model goes by the same test.
+export { abstains };
 
 const sameSet = (a: string[], b: string[]) => {
   const x = new Set(a);

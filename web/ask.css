@@ -144,8 +144,10 @@
   color: #a08a9c;
 }
 
-.kg-reasoning {
-  font-style: italic;
+/* The answer is the on-device model's reading, not the lookup rules': said in the colour
+   of a caveat, so it is not taken for the rules' exact match. */
+.kg-source.kg-source-model {
+  color: #e8c98a;
 }
 
 #kg-ask .kg-clear {
