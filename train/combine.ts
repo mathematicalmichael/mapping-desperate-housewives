@@ -47,7 +47,15 @@ interface Entry {
 const none = (row: Row): Entry => ({ res: undefined, scored: score(row, [], undefined) });
 const entry = (row: Row, calls: ToolCall[], res: Result | undefined): Entry => ({ res, scored: score(row, calls, res) });
 const has = (e: Entry) => !abstains(e.res);
-const same = (a: Entry, b: Entry) => has(a) && has(b) && JSON.stringify(a.scored.answer) === JSON.stringify(b.scored.answer);
+// Two results with no answer of the gold's type (a list where a ranking was asked for) are the same only
+// when the results themselves are.
+const same = (a: Entry, b: Entry) =>
+  has(a) && has(b) &&
+  (a.scored.answer === undefined && b.scored.answer === undefined
+    ? JSON.stringify(a.res) === JSON.stringify(b.res)
+    : JSON.stringify(a.scored.answer) === JSON.stringify(b.scored.answer));
+/** The answer is nobody or zero: one that two different wrong readings can both arrive at. */
+const empty = (e: Entry) => e.scored.answer !== undefined && (e.scored.answer.ids ? e.scored.answer.ids.length === 0 : e.scored.answer.n === 0);
 
 const rules: Entry[] = selected.map((row) => {
   const calls = routeByRules(kg, row.q);
@@ -109,6 +117,8 @@ if (a) {
   console.log(`\nThe rules answer ${answered.length}. A agrees on ${agreed.length} (the rules right on ${right(agreed)}), differs on ${differed.length} (the rules right on ${right(differed)}, ` +
     `A right on ${differed.filter((i) => a.entries[i]!.scored.outcome === "correct").length}), has no answer on ${silent.length} (the rules right on ${right(silent)}).`);
 
+  const agreedEmpty = agreed.filter((i) => empty(rules[i]!));
+  console.log(`Of the ${agreed.length} answers they agree on, ${agreedEmpty.length} are "nobody" or zero (right on ${right(agreedEmpty)}) and ${agreed.length - agreedEmpty.length} name someone or a number (right on ${right(agreed) - right(agreedEmpty)}).`);
   // Where the rules have no answer: what does the first model do there? The rules are "wrongly silent" on a
   // question that has an answer, and "rightly silent" on one that has none.
   const out = (e: Entry) => e.scored.outcome;
