@@ -16,7 +16,7 @@ import { respell, type Spelt } from "./spelling.ts";
 import { callTool, trustworthy } from "./tools.ts";
 import type { Character, KnowledgeGraph, ToolCall } from "./types.ts";
 import { SCHEMA, formerOf, wordList } from "./schema.ts";
-import { IN_LAW, groupPhraseLength, groupPhrasesJoined, inPeriod, inflected, isStopword, looseSeasonWord, namesPeople, otherEnd, phraseLength, phraseWordOnly, rolePhrase, roleWord, seasonsInText, seasonsText, stem, takesKindBefore, toGroup, toKind, unhyphened, words } from "./vocab.ts";
+import { IN_LAW, actEnds, groupPhraseLength, groupPhrasesJoined, inPeriod, inflected, isStopword, looseSeasonWord, namesPeople, otherEnd, phraseLength, phraseWordOnly, rolePhrase, roleWord, seasonsInText, seasonsText, stem, takesKindBefore, toGroup, toKind, unhyphened, words } from "./vocab.ts";
 
 /** The words the rules in this file read by name: declared to the speller, and kept here
  *  to tell them from the words the schema has only inside a phrase. */
@@ -179,15 +179,6 @@ const PASSIVE = new Set(["was", "were", "is", "are", "been", "being", "got", "ge
 /** Straight before a verb in -ed these make it a perfect, not a passive: "is on record
  *  as having killed", where "has been killed" is one. */
 const PERFECT = new Set(["have", "has", "had", "having"]);
-/** Verbs whose subject is the source of the record (the killer, the employer): what to
- *  ask for when the named person is the one acting, and when acted upon. */
-const ENDS: Record<string, [acting: string, actedOn: string]> = {
-  [stem("kill")]: ["victims", "killed by"],
-  [stem("murder")]: ["victims", "killed by"],
-  [stem("hire")]: ["employees", "boss"],
-  [stem("employ")]: ["employees", "boss"],
-};
-
 /** A role's phrase from the schema ("works for", "killed by", "at the hands of") names
  *  that role of the person it is said of, who comes before it: "who does Bree work for"
  *  asks for Bree's boss. Of a person who comes after it, it asks for the other end: "who
@@ -227,28 +218,38 @@ function subjectBefore(ws: string[], k: number): number {
   return j >= 0 && SOMEONE.has(ws[j]!) ? j : -1;
 }
 
-/** The verb in these words whose subject is the source of a record. "employees" is not
- *  "employ": a word that names people is not the verb. */
-const actOf = (text: string): string | undefined => words(text).filter((w) => !roleWord(w)).map(stem).find((w) => w in ENDS);
+/** The verb or phrase of a directed kind in these words, where the schema says which end
+ *  of the record its subject is ("killed", "took the life of": the killer): the two
+ *  ends it may ask for, where it stands in `ws` from `from` on, and where it ends.
+ *  "employees" is not "employ": a word that names an end is not the verb. */
+function actAt(ws: string[], text: string, from = 0): { ends: [acting: string, actedOn: string]; at: number; end: number } | undefined {
+  const ends = actEnds(text);
+  if (!ends) return undefined;
+  const said = words(text).filter((w) => !isStopword(w)).map(stem);
+  const at = ws.findIndex((w, k) => k >= from && !!w && said.includes(stem(w)));
+  return at < 0 ? undefined : { ends, at, end: at + Math.max(phraseLength(ws, at), 1) };
+}
 
 function directed(r: Reading, c: Character, kind: string | undefined): string | undefined {
   if (!kind) return kind;
-  const verb = actOf(kind);
   const m = r.mentions.find((x) => x.character === c);
   if (!m || m.possessive) return kind;
   const toks = r.raw.map((w) => words(w).join(" "));
   const end = phraseEnd(toks, kind, 0, toks.length, (k) => m.end <= k && subjectBefore(toks, k) < m.end);
   if (end) return end;
-  if (!verb) return kind;
-  const at = toks.findIndex((t) => stem(t) === verb);
-  if (at < 0) return kind;
+  const act = actAt(toks, kind);
+  if (!act) return kind;
+  const at = act.at;
   const before = m.end <= at;
-  const by = toks[at + 1] === "by";
+  const by = toks[act.end] === "by";
   // "was Rex killed", "Rex got killed", "who was Martha killed by": the verb in -ed, which
   // "is Paul killing" and "is the one with the most kills" are not.
-  const passive = by || (toks[at]!.endsWith("ed") && !PERFECT.has(toks[at - 1] ?? "") && (PASSIVE.has(toks[m.start - 1] ?? "") || toks.slice(m.end, at).some((t) => PASSIVE.has(t))));
+  // And a participle that is not in -ed, where "be" stands straight before it or
+  // straight before the name with the verb straight after: "was slain", "was Rex slain".
+  const strict = !toks[at]!.endsWith("ing") && !PERFECT.has(toks[at - 1] ?? "") && (PASSIVE.has(toks[at - 1] ?? "") || (PASSIVE.has(toks[m.start - 1] ?? "") && m.end === at));
+  const passive = by || strict || (toks[at]!.endsWith("ed") && !PERFECT.has(toks[at - 1] ?? "") && (PASSIVE.has(toks[m.start - 1] ?? "") || toks.slice(m.end, at).some((t) => PASSIVE.has(t))));
   const acting = before ? !passive : by;
-  return ENDS[verb]![acting ? 0 : 1];
+  return act.ends[acting ? 0 : 1];
 }
 
 /** A word that could be a misspelt name: long enough, and not a word the graph's own
@@ -861,15 +862,18 @@ function sided(toks: Tok[], text: string, of?: { start: number; end: number }, f
   const ws = toks.map((t) => (t.inMention ? "" : t.word));
   const end = phraseEnd(ws, text, from, from + 8, (k) => (of ? of.end <= k && subjectBefore(ws, k) < of.end : undefined));
   if (end) return end;
-  const verb = actOf(text);
-  if (!verb) return text;
-  const at = toks.findIndex((t, k) => k >= from && !t.inMention && stem(t.word) === verb);
-  if (at < 0) return text;
-  const by = toks[at + 1]?.word === "by";
-  if (!of) return ENDS[verb]![by || PASSIVE.has(toks[at - 1]?.word ?? "") ? 1 : 0]!;
+  const act = actAt(ws, text, from);
+  if (!act) return text;
+  const at = act.at;
+  const by = toks[act.end]?.word === "by";
+  if (!of) return act.ends[by || PASSIVE.has(toks[at - 1]?.word ?? "") ? 1 : 0]!;
   const before = of.end <= at;
-  const passive = by || (toks[at]!.word.endsWith("ed") && !PERFECT.has(toks[at - 1]?.word ?? "") && (PASSIVE.has(toks[of.start - 1]?.word ?? "") || toks.slice(of.end, at).some((t) => PASSIVE.has(t.word))));
-  return ENDS[verb]![(before ? !passive : by) ? 0 : 1]!;
+  // A participle that is not in -ed is a passive where "be" stands straight before it,
+  // or straight before what it is said of with the verb straight after: "were slain",
+  // "were the villains slain". Not "is Paul killing".
+  const strict = !toks[at]!.word.endsWith("ing") && !PERFECT.has(toks[at - 1]?.word ?? "") && (PASSIVE.has(toks[at - 1]?.word ?? "") || (PASSIVE.has(toks[of.start - 1]?.word ?? "") && of.end === at));
+  const passive = by || strict || (toks[at]!.word.endsWith("ed") && !PERFECT.has(toks[at - 1]?.word ?? "") && (PASSIVE.has(toks[of.start - 1]?.word ?? "") || toks.slice(of.end, at).some((t) => PASSIVE.has(t.word))));
+  return act.ends[(before ? !passive : by) ? 0 : 1]!;
 }
 
 /** Does the question say this role of the thing itself, and so ask for the other end of

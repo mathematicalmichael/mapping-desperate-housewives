@@ -182,7 +182,7 @@ The page (`index.html`, `web/`) knows nothing about the show beyond the number o
    | `names`, `search` | forms of address ("Mrs."), names that are also ordinary words, synonyms for the search |
    | `questions` | how some words behave in a question: `whole_kind`, the words that on their own ask for every relationship of their kind ("affairs"); `takes_kind_before`, the words that take their kind from the kind word before them ("affair partner", "business partner") and alone are not understood, with a note that says which kinds they could be |
 
-   What stays in code: the colours and line styles of the types in `index.html`, the examples in the tool descriptions (`mcp/src/core/tools.ts`), the family reasoning (step-parents, half-siblings, in-laws) in `mcp/src/core/kin.ts` and `query.ts`, the two spellings a word list cannot hold ("ex-husband", "in-law") in `mcp/src/core/vocab.ts`, and the four verbs whose subject is the source of a directed record (kill, murder, hire, employ) in `mcp/src/core/router.ts`.
+   What stays in code: the colours and line styles of the types in `index.html`, the examples in the tool descriptions (`mcp/src/core/tools.ts`), the family reasoning (step-parents, half-siblings, in-laws) in `mcp/src/core/kin.ts` and `query.ts`, and the two spellings a word list cannot hold ("ex-husband", "in-law") in `mcp/src/core/vocab.ts`.
    The argument names `season` and `seasons`, the `seasons` field of the graph and some notes keep the word "season" whatever `period.name` is.
 
    After editing the file, run `make check` and then `make -C mcp build test`. The page reads the schema from the built bundle (`web/ask.js`), so a change reaches it only after the build; the MCP server reads the file when it starts.

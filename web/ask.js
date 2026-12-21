@@ -1303,7 +1303,6 @@
     for (const w of ws.split(" "))
       ROLE_BY_WORD.set(stem(w), role);
   var ROLE_WORDS = new Set(ROLES.flatMap(([ws]) => ws.split(" ")));
-  var roleWord = (w) => ROLE_WORDS.has(w.toLowerCase());
   var firstWord = (ws) => stem(ws.split(" ")[0]);
   var PHRASES = [
     ...SCHEMA.terms.flatMap((t) => (t.phrases ?? []).map((p) => ({ stems: words(p).map(stem), word: firstWord(t.words) }))),
@@ -1341,6 +1340,14 @@
   });
   var ACT_BY_STEM = new Map(ACTING.flatMap(({ term, ends }) => term.words.split(" ").filter((w) => !ROLE_WORDS.has(w)).map((w) => [stem(w), ends])));
   var ACT_PHRASES = ACTING.flatMap(({ term, ends }) => (term.phrases ?? []).map((p) => ({ stems: words(p).map(stem), ends })));
+  function actEnds(text) {
+    const typed = words(text);
+    const stems = typed.map(stem);
+    if (typed.some((w) => ROLE_WORDS.has(w)) || stems.some((_, i) => phraseAt(stems, i)?.role))
+      return;
+    const phrase = ACT_PHRASES.find((p) => stems.some((_, i) => p.stems.every((s, k) => stems[i + k] === s)));
+    return phrase?.ends ?? stems.map((s) => ACT_BY_STEM.get(s)).find((ends) => !!ends);
+  }
   var TAKES_KIND_BEFORE = new Set((SCHEMA.questions.takes_kind_before ?? "").split(/\s+/).filter(Boolean).map(stem));
   var takesKindBefore = (v) => TAKES_KIND_BEFORE.has(stem(words(v).pop() ?? ""));
   function kindWordAlone(v) {
@@ -2950,12 +2957,6 @@
   }
   var PASSIVE = new Set(["was", "were", "is", "are", "been", "being", "got", "get", "gets"]);
   var PERFECT = new Set(["have", "has", "had", "having"]);
-  var ENDS = {
-    [stem("kill")]: ["victims", "killed by"],
-    [stem("murder")]: ["victims", "killed by"],
-    [stem("hire")]: ["employees", "boss"],
-    [stem("employ")]: ["employees", "boss"]
-  };
   function phraseEnd(ws, text, from, to, before) {
     const said = words(text).map(stem);
     for (let k = from;k < ws.length && k < to; k++) {
@@ -2981,11 +2982,17 @@
       j--;
     return j >= 0 && SOMEONE.has(ws[j]) ? j : -1;
   }
-  var actOf = (text) => words(text).filter((w) => !roleWord(w)).map(stem).find((w) => w in ENDS);
+  function actAt(ws, text, from = 0) {
+    const ends = actEnds(text);
+    if (!ends)
+      return;
+    const said = words(text).filter((w) => !isStopword(w)).map(stem);
+    const at = ws.findIndex((w, k) => k >= from && !!w && said.includes(stem(w)));
+    return at < 0 ? undefined : { ends, at, end: at + Math.max(phraseLength(ws, at), 1) };
+  }
   function directed(r, c, kind) {
     if (!kind)
       return kind;
-    const verb = actOf(kind);
     const m = r.mentions.find((x) => x.character === c);
     if (!m || m.possessive)
       return kind;
@@ -2993,16 +3000,16 @@
     const end = phraseEnd(toks, kind, 0, toks.length, (k) => m.end <= k && subjectBefore(toks, k) < m.end);
     if (end)
       return end;
-    if (!verb)
+    const act = actAt(toks, kind);
+    if (!act)
       return kind;
-    const at = toks.findIndex((t) => stem(t) === verb);
-    if (at < 0)
-      return kind;
+    const at = act.at;
     const before = m.end <= at;
-    const by = toks[at + 1] === "by";
-    const passive = by || toks[at].endsWith("ed") && !PERFECT.has(toks[at - 1] ?? "") && (PASSIVE.has(toks[m.start - 1] ?? "") || toks.slice(m.end, at).some((t) => PASSIVE.has(t)));
+    const by = toks[act.end] === "by";
+    const strict = !toks[at].endsWith("ing") && !PERFECT.has(toks[at - 1] ?? "") && (PASSIVE.has(toks[at - 1] ?? "") || PASSIVE.has(toks[m.start - 1] ?? "") && m.end === at);
+    const passive = by || strict || toks[at].endsWith("ed") && !PERFECT.has(toks[at - 1] ?? "") && (PASSIVE.has(toks[m.start - 1] ?? "") || toks.slice(m.end, at).some((t) => PASSIVE.has(t)));
     const acting = before ? !passive : by;
-    return ENDS[verb][acting ? 0 : 1];
+    return act.ends[acting ? 0 : 1];
   }
   var nameLike = (kg, w) => w.length >= 4 && !isStopword(w) && !toKind(w) && !toGroup(w) && !LISTING.has(stem(w)) && (isNameWord(kg, w) || isNameWord(kg, stem(w)) || !inStory(kg, w));
   var relationshipsOf2 = (r, c, word) => {
@@ -3433,18 +3440,17 @@
     const end = phraseEnd(ws, text, from, from + 8, (k) => of ? of.end <= k && subjectBefore(ws, k) < of.end : undefined);
     if (end)
       return end;
-    const verb = actOf(text);
-    if (!verb)
+    const act = actAt(ws, text, from);
+    if (!act)
       return text;
-    const at = toks.findIndex((t, k) => k >= from && !t.inMention && stem(t.word) === verb);
-    if (at < 0)
-      return text;
-    const by = toks[at + 1]?.word === "by";
+    const at = act.at;
+    const by = toks[act.end]?.word === "by";
     if (!of)
-      return ENDS[verb][by || PASSIVE.has(toks[at - 1]?.word ?? "") ? 1 : 0];
+      return act.ends[by || PASSIVE.has(toks[at - 1]?.word ?? "") ? 1 : 0];
     const before = of.end <= at;
-    const passive = by || toks[at].word.endsWith("ed") && !PERFECT.has(toks[at - 1]?.word ?? "") && (PASSIVE.has(toks[of.start - 1]?.word ?? "") || toks.slice(of.end, at).some((t) => PASSIVE.has(t.word)));
-    return ENDS[verb][(before ? !passive : by) ? 0 : 1];
+    const strict = !toks[at].word.endsWith("ing") && !PERFECT.has(toks[at - 1]?.word ?? "") && (PASSIVE.has(toks[at - 1]?.word ?? "") || PASSIVE.has(toks[of.start - 1]?.word ?? "") && of.end === at);
+    const passive = by || strict || toks[at].word.endsWith("ed") && !PERFECT.has(toks[at - 1]?.word ?? "") && (PASSIVE.has(toks[of.start - 1]?.word ?? "") || toks.slice(of.end, at).some((t) => PASSIVE.has(t.word)));
+    return act.ends[(before ? !passive : by) ? 0 : 1];
   }
   function ownRole(toks, p, of) {
     if (!namesPeople(p.text))

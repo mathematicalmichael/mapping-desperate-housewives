@@ -342,7 +342,8 @@ A question whose answer would be members of the group, with no "most", "never" o
 
 Which end of a directed kind is asked for comes from where the words stand:
 
-- a verb before what it is said of asks who did it ("who killed the villains"), and after it who it was done to ("who did the villains kill"); a passive is the verb in "-ed" after "was", "were", "got" or before "by";
+- a verb before what it is said of asks who did it ("who killed the villains"), and after it who it was done to ("who did the villains kill"); a passive is the verb in "-ed" after "was", "were", "got" or before "by", and a participle that is not in "-ed" where one of those stands straight before it, or straight before what it is said of with the verb straight after ("were slain", "were the villains slain");
+- which verbs and phrases those are, and which end their subject is, the schema says of a term (`subject`): every verb and phrase of such a term is read so ("slew", "bumped off", "took the life of", "did away with", as "killed" is), and a word that names an end itself ("victims", "employees") is not;
 - a role's phrase from the schema names that role of whoever comes before it ("who does Bree work for": her boss) and the other end of whoever comes after it ("who works for Bree");
 - with "have", the verb in "-ing" and a pronoun for the subject after it, the phrase says what others are to the subject, so the other end is asked for ("who did Bree have working for her", "who had the most people working for them": employees); not with the person named between the two ("who had Bree working for them": her boss);
 - a role said of the person inside a clause that ends on "of", "to" or "for" makes the person word the other end ("anyone Lynette was the boss of": her employees, "whoever they were a mother to": their children);
