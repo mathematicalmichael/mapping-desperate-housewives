@@ -544,9 +544,14 @@ describe("vocabulary", () => {
     expect(toKind("dating partner")?.kinds).toEqual(["dating"]);
     expect(toKind("romantic partners")?.label).toBe("romantic");
     expect(toKind("business partners")?.kinds).toEqual(["coworker"]);
-    // Alone, and after a word that is no kind word, it means what its own term says.
-    expect(toKind("partners")?.kinds).toEqual(["coworker"]);
-    expect(toKind("her partners")?.kinds).toEqual(["coworker"]);
+    // Alone, and after a word that is no kind word, it does not say which kind, and the
+    // tool says what it could be.
+    expect(toKind("partners")).toBeUndefined();
+    expect(toKind("her partners")).toBeUndefined();
+    const r = relationshipsOf(kg, { character: "Ada", kind: "partners" });
+    expect(r.misread).toEqual(["kind"]);
+    expect(r.notes.join(" ")).toContain('"business partners" is employment (coworker)');
+    expect(r.notes.join(" ")).toContain("romantic");
   });
 
   test("what sort of word a kind word is: one that names people, an -ed or -ing form", () => {

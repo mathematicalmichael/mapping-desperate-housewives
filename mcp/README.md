@@ -114,7 +114,7 @@ The phrases are built from the `period` entry of `../data/schema.json` (its name
 | a season by number or by place | that season | "season 3", "s3", "the third season", "the final season" |
 | a count from either end | that many | "the first four seasons", "the last two seasons, 7 and 8" |
 | two seasons and a word that runs from one to the other | every season between | "seasons 1 to 4", "from the second season to the fifth", "between the fourth and seventh seasons", "season 4 through the end of the show in season 8" |
-| a word before a season that makes a range of it | from it or up to it | "after season 5" (6-8), "prior to season 5" (1-4), "since the second season" (2-8), "by the third season" (1-3), "no later than season 5" (1-5) |
+| a word before a season that makes a range of it | from it or up to it | "after season 5" (6-8), "prior to season 5" (1-4), "since the second season" (2-8), "by the third season" (1-3), "no later than season 5" (1-5); "from season 3" is a range only with "on", "onward" or "to" after it, and alone is season 3 ("the villain from season 3") |
 | a word after a season that makes a range of it | from it or up to it | "season 3 or later", "the fourth season onward", "season 5 on" where the sentence ends, "season 6 through the end", "season 2 or earlier" |
 | seasons joined by "and", "or" or a comma | each of them | "seasons 2 and 5", "the third and sixth seasons", "the second season or the sixth", "two seasons, 3 and 7" |
 | a word before a season that leaves it out | every other season, or the others named | "except season 3" (1-2, 4-8), "all but the first season", "seasons 1 to 4 except season 3" |
@@ -227,6 +227,7 @@ A kind word said before the question opens is not one of them: "I adore my siste
 The question opens at the first question word that begins a clause ("..., so who", "by whom"); with none, at a verb that begins a clause the way a question does ("..., does Karl or Tom have more relatives"); then at "how".
 A question word anywhere else may be a relative ("the friend who works there") and sets no scene.
 The same holds inside one kind argument: words for two different kinds ("sister friends") are not read as either.
+A word that takes its kind from the word before it does not say which kind alone: "partners" is not understood, and the note says that "business partners" is one kind and names the other types it could be.
 A pronoun is read as the person named only where nothing else could be meant: after a step that names a kind of person ("Bree's husband, who are his enemies") the reading stays with the chain.
 
 ### Size

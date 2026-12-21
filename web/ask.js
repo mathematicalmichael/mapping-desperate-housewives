@@ -1044,10 +1044,13 @@
       [rx(`\\b${lead}(${NUM})\\s+(?:through|thru|until|till|up\\s+to)\\s+${words_(1, 6)}${PERIOD.name}\\s+(${NUM})\\b`), (m) => span(num(m[1]), num(m[2]))],
       [rx(`\\bfrom\\s+${lead}(${NUM})\\s+${words_(0, 3)}to\\s+${words_(0, 6)}${PERIOD.name}\\s+(${NUM})\\b`), (m) => span(num(m[1]), num(m[2]))],
       [rx(`\\b(?:from\\s+)?${one}\\s+(?:to|through|thru|until|till|up\\s+to)\\s+the\\s+(?:very\\s+)?(?:end|finale|last)\\b`), (m) => from(num(m[1] ?? m[2]))],
-      [rx(`\\b(${BEFORE_A_PERIOD.map(([w]) => w).join("|")})\\s+${one}(?:\\s+${ON}\\b)?`), (m) => {
+      [rx(`\\b(${BEFORE_A_PERIOD.map(([w]) => w).join("|")})\\s+${one}(\\s+${ON}\\b)?`), (m) => {
         const word = m[1].replace(/\s+/g, " ");
+        const n = num(m[2] ?? m[3]);
+        if (word === "from" && !m[4])
+          return [n];
         const range = BEFORE_A_PERIOD.find(([w]) => new RegExp(`^(?:${w})$`).test(word))?.[1] ?? "upTo";
-        return ranged(range, num(m[2] ?? m[3]));
+        return ranged(range, n);
       }],
       [rx(`\\b${one}\\s+(?:(${ONWARD})\\b|(?:and|or)\\s+(later|after|up|on|onward|onwards|beyond|above|earlier|before|below)\\b|on${END})`), (m) => ["earlier", "before", "below"].includes(m[4] ?? "") ? upTo(num(m[1] ?? m[2])) : from(num(m[1] ?? m[2]))],
       [rx(`\\b${NUM}\\s+${PERIOD.name}s(?:\\s+[a-z]+)?\\s*[,:]\\s*(?:so\\s+)?(${NUM}(?:${SEP}${NUM})+)\\b`), (m) => numbersIn(m[1])],
@@ -1213,6 +1216,19 @@
   }
   var TAKES_KIND_BEFORE = new Set((SCHEMA.questions.takes_kind_before ?? "").split(/\s+/).filter(Boolean).map(stem));
   var takesKindBefore = (v) => TAKES_KIND_BEFORE.has(stem(words(v).pop() ?? ""));
+  function kindWordAlone(v) {
+    if (typeof v !== "string")
+      return;
+    const said = words(v).filter((w) => !isStopword(w));
+    const word = said.find((w) => TAKES_KIND_BEFORE.has(stem(w)));
+    if (!word || said.some((w) => !TAKES_KIND_BEFORE.has(stem(w)) && KIND_BY_WORD.has(stem(w))))
+      return;
+    const own = SCHEMA.terms.find((t) => t.words.split(" ").some((w) => stem(w) === stem(word)));
+    const listed = own?.words.split(" ") ?? [];
+    const before = listed[listed.findIndex((w) => stem(w) === stem(word)) - 1];
+    const others = [...new Set(SCHEMA.terms.map((t) => t.type))].filter((t) => t !== own?.type);
+    return `"${word}" on its own does not say which kind of relationship. It takes its kind from the word before it${own && before ? `: "${before} ${word}" is ${own.label}` : ""}; other readings are ${others.join(", ")}. Say which.`;
+  }
   var IN_LAW = /\b(?:(?:step)?(?:mother|father|sister|brother|son|daughter|parents?)[- ]in[- ]laws?|in-?laws?)\b/gi;
   var ANY_KIND = new Set(["relationship", "relationships", "connection", "connections", "connected", "tie", "ties", "link", "links", "everyone", "all", "any", "people"].map(stem));
   function toKind(v) {
@@ -1277,6 +1293,8 @@
     const content = toks.filter((t) => !isStopword(t)).filter((t, i, all) => !(i > 0 && TAKES_KIND_BEFORE.has(t) && KIND_BY_WORD.has(all[i - 1]) && !TAKES_KIND_BEFORE.has(all[i - 1])));
     if (!content.length)
       return null;
+    if (content.some((t) => TAKES_KIND_BEFORE.has(t)) && !content.some((t) => !TAKES_KIND_BEFORE.has(t) && KIND_BY_WORD.has(t)))
+      return;
     const found = content.map((t) => KIND_BY_WORD.get(t)).filter((k) => !!k);
     let best = found.find((k) => k.kinds) ?? found[0];
     if (!best)
@@ -1659,7 +1677,7 @@
       understood.kind = kind.label;
     } else if (kind === undefined) {
       misread.push("kind");
-      notes.push(`"${String(args.kind)}" is not a kind of relationship I recognise, so every kind is shown.`);
+      notes.push(kindWordAlone(args.kind) ?? `"${String(args.kind)}" is not a kind of relationship I recognise, so every kind is shown.`);
     }
     const { rels, found } = tiesOf(kg, c, kind ?? null, season, notes);
     const other = (r) => r.source === c.id ? r.target : r.source;
@@ -1874,7 +1892,7 @@
       return result(tool, {
         ok: false,
         summary: `"${String(args.kind)}" is not a kind of relationship I recognise.`,
-        notes: ["Kinds: married, divorced, parents, siblings, in-laws, dating, affairs, friends, neighbors, rivals, enemies, killed, employers, coworkers; or a type: family, romantic, antagonistic, employment."],
+        notes: [...kindWordAlone(args.kind) ? [kindWordAlone(args.kind)] : [], "Kinds: married, divorced, parents, siblings, in-laws, dating, affairs, friends, neighbors, rivals, enemies, killed, employers, coworkers; or a type: family, romantic, antagonistic, employment."],
         misread: ["kind"]
       });
     }
@@ -2095,7 +2113,7 @@
     understood.start = start.said;
     const given = stepsOf(args.steps);
     if (typeof given === "string") {
-      return fail(`"${given}" is not a kind of relationship I recognise.`, "steps", ["Steps are kind words in order, separated by commas: married, kids, parents, siblings, affair, dating, friends, enemies, victims, killed by, boss, employees, coworkers, family, romantic, work; or any."]);
+      return fail(`"${given}" is not a kind of relationship I recognise.`, "steps", [...kindWordAlone(given) ? [kindWordAlone(given)] : [], "Steps are kind words in order, separated by commas: married, kids, parents, siblings, affair, dating, friends, enemies, victims, killed by, boss, employees, coworkers, family, romantic, work; or any."]);
     }
     let show = "list";
     if (args.show !== undefined && args.show !== null && args.show !== "") {
@@ -2468,7 +2486,7 @@
       const inMention = r.mentions.some((m) => i >= m.start && i < m.end);
       const less = !inMention && /.less$/i.test(whole) && !toKind(whole) && !!toKind(whole.slice(0, -4));
       const core = less ? whole.slice(0, -4) : whole;
-      return { word: words(core).join(" "), core, possessive, inMention, ...less ? { less } : {}, kind: !inMention && !!toKind(core), comma: /,\W*$/.test(raw), breaks: /[,;:.?!]\W*$/.test(raw) && !r.mentions.some((m) => i >= m.start && i < m.end - 1) };
+      return { word: words(core).join(" "), core, possessive, inMention, ...less ? { less } : {}, kind: !inMention && (!!toKind(core) || takesKindBefore(core)), comma: /,\W*$/.test(raw), breaks: /[,;:.?!]\W*$/.test(raw) && !r.mentions.some((m) => i >= m.start && i < m.end - 1) };
     });
     const ws = toks.map((t) => t.word);
     for (let i = 0;i < toks.length; i++) {
@@ -2825,7 +2843,7 @@
     }
     if (first && (first.listed || toks[first.start].joins))
       return first.text;
-    return first && phrases.length < all.length ? first.text : r.kind;
+    return first && (phrases.length < all.length || !toKind(first.text)) ? first.text : r.kind;
   }
   function formCall(kg, r) {
     const toks = tokens(r);
