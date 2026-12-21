@@ -21,6 +21,8 @@ in both.
                                        # she wed' -> married"), to see what that line is worth.
                                        # The engine always opens a reasoning block, so the
                                        # line is not left out but is a single dash.
+    python3 train/render.py --more     # also train/out/closed-x2.jsonl: with the questions of
+                                       # the second draw of forms, batches b16 and b17 apart
     python3 train/render.py --typos    # also train/out/{closed,spans}-typos.jsonl: the same
                                        # examples, and each question on a form twice more
                                        # with typing errors in it (see with_typos below)
@@ -50,6 +52,10 @@ YESNO = {"married": "married", "dated": "dating", "had an affair": "affair", "fr
 SHOWS = ["list", "count", "rank", "common", "none"]
 SEASONS = {"type": "string", "description": "the seasons, as worded in the request"}
 NAME = "a name as written in the request"
+
+
+# Batches of the second draw that are kept out of every training file.
+FRESH = ("b16", "b17")
 
 
 def tools(closed):
@@ -257,7 +263,13 @@ def main():
     if "--bare" in sys.argv:
         sets += [("closed-bare", rows)]
     if "--more" in sys.argv:
-        sets += [("closed-x2", everything)]
+        # Two batches of the second draw are never trained on: train/fresh.py makes a
+        # benchmark of them that no model and no rule has seen.
+        kept_back = set()
+        for batch in FRESH:
+            with open(os.path.join(HERE, "batches", f"{batch}.jsonl"), encoding="utf-8") as f:
+                kept_back |= {json.loads(line)["id"] for line in f}
+        sets += [("closed-x2", [row for row in everything if row["form"] not in kept_back and row["id"][2:5] not in FRESH])]
     for variant, rows in sets:
         closed = variant.startswith("closed")
         offered = tools(closed)
