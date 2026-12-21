@@ -302,6 +302,11 @@ export function readSeasons(v: unknown): { seasons: number[] | undefined; unread
   const found = periodPhrases(v, BARE_RULES);
   // "every season", "any season": all of them, which is no limit at all.
   if (found.length) return { seasons: periodsOf(found), unread: unreadSeasonWords(without(v, found)), ...(found.every((f) => f.every) ? { every: true } : {}) };
+  // A number straight before the period's name counts periods and names none: "three
+  // seasons" is not season 3, and nor is "three season". Where it does name some, a
+  // phrase above has read it ("the last three seasons").
+  const counted = new RegExp(`\\b${NUM}\\s+${NAME}\\b`, "i").exec(v);
+  if (counted) return { seasons: undefined, unread: counted[0] };
   const one = toSeason(v);
   return { seasons: one === undefined ? undefined : [one], unread: "" };
 }

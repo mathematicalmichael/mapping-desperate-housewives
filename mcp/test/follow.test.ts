@@ -87,6 +87,26 @@ describe("several seasons", () => {
     }
   });
 
+  test("a count of seasons that names none is not a season: it is said, not read as a number", () => {
+    // "two seasons" counts them; only a phrase such as "the last two seasons" says which.
+    for (const said of ["two season", "two seasons", "2 seasons", "four season who", "three seasons in all"]) {
+      expect(toSeasons(said)).toBeUndefined();
+      const r = follow({ start: "Ada", steps: "kids", seasons: said });
+      expect(r.misread).toEqual(["seasons"]);
+      expect(relationshipsOf(kg, { character: "Ada", season: said }).misread).toContain("season");
+    }
+    // The number alone, the number after the name, and a count from either end still name seasons.
+    expect(toSeasons("two")).toEqual([2]);
+    expect(toSeasons("season two")).toEqual([2]);
+    expect(toSeasons("the first two seasons")).toEqual([1, 2]);
+    expect(toSeasons("two seasons, 1 and 6")).toEqual([1, 6]);
+    // In a question the count is passed on as said, and the tool says it was not read.
+    for (const q of ["who was Ada's friend in two season", "who was Ada's friend for two seasons"]) {
+      const [call] = routeByRules(kg, q);
+      expect(relationshipsOf(kg, call!.arguments).misread).toContain("season");
+    }
+  });
+
   test("a season phrase is taken out of a question, short forms included", () => {
     const s = seasonsInText("ada's relationships s1-2");
     expect(s.seasons).toEqual([1, 2]);

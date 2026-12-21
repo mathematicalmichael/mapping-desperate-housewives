@@ -230,6 +230,64 @@ function tokens(r: Reading): Tok[] {
     });
     i += n - 1;
   }
+  return describing(toks);
+}
+
+/** Before a kind word, these say how the step before it came about: "through", "via",
+ *  and "by" where it is no part of a phrase ("killed by"). */
+const MEANS = new Set(["through", "via", "by"]);
+/** With "through" these say what someone lived through, not how: "went through a divorce". */
+const LIVED = new Set(["went", "go", "goes", "going", "gone", "been", "got", "get", "came", "come"]);
+
+/** The kind words that are no step of their own, because they only say more of the step
+ *  beside them. Their `kind` is taken off, so that nothing reads them as one.
+ *    - How it came about: a kind word that names no people, after "through", "via" or
+ *      "by", once a kind has been said: "ex-wives of Bree through divorce", "the former
+ *      spouse, by divorce, of ...", "friends through work".
+ *    - The same kind again after "as", when a verb has said it: "who did Gus work for as
+ *      an employee" says Gus's end of what "work for" asked for.
+ *    - Examples: every kind word after "including", once a kind has been said. "The
+ *      kids of the housewives, including step-kids and adopted ones" asks for the kids,
+ *      and the tool's kind already holds the examples or it does not; either way they
+ *      are no further step.
+ *    - A verb that names only the type, with a noun for one kind of that type said
+ *      with it: "worked alongside as colleagues", "worked with the most coworkers". The
+ *      noun is the kind and the verb adds nothing. Not where the noun is someone's
+ *      ("worked with Bree's coworkers"), which is a step from them. */
+function describing(toks: Tok[]): Tok[] {
+  const plain = (t: Tok | undefined): t is Tok => !!t && !t.kind && !t.inMention;
+  const clear = (p: Phrase) => {
+    for (let k = p.start; k < p.end; k++) {
+      toks[k]!.kind = false;
+      delete toks[k]!.joins;
+    }
+  };
+  const oneClause = (a: number, b: number) => !toks.slice(a, b).some((t) => t.breaks);
+  for (let i = 1; i < toks.length; i++) {
+    const t = toks[i]!;
+    if (!plain(t) || !toks.slice(0, i).some((x) => x.kind && !x.inMention)) continue;
+    let k = i + 1;
+    while (plain(toks[k]) && (ARTICLES.has(toks[k]!.word) || QUANTIFIERS.has(toks[k]!.word) || toks[k]!.word === "of")) k++;
+    if (!toks[k]?.kind || toks[k]!.inMention) continue;
+    const said = phraseAt(toks, k);
+    if (MEANS.has(t.word) && !LIVED.has(toks[i - 1]!.word) && !namesPeople(said.text)) clear(said);
+    if (t.word !== "as") continue;
+    const before = phrasesOf(toks).filter((p) => p.end <= i && oneClause(p.end - 1, i)).pop();
+    const [a, b] = [before && toKind(before.text), toKind(said.text)];
+    // "one of the kids as a parent" is not this: there "as" follows the people themselves.
+    if (before && !namesPeople(before.text) && a?.kinds && b?.kinds && String(a.kinds) === String(b.kinds)) clear(said);
+  }
+  // Examples of what has been said: every kind word after "including", to the end.
+  const from = toks.findIndex((t, i) => plain(t) && t.word === "including" && toks.slice(0, i).some((x) => x.kind && !x.inMention));
+  if (from >= 0) phrasesOf(toks).filter((p) => p.start > from).forEach(clear);
+  const phrases = phrasesOf(toks);
+  phrases.forEach((verb, n) => {
+    const noun = phrases[n + 1];
+    if (!noun || verb.end - verb.start !== 1 || !inflected(verb.text) || !namesPeople(noun.text) || noun.possessive || toks[noun.end]?.word === "of") return;
+    const [a, b] = [toKind(verb.text), toKind(noun.text)];
+    if (!a || a.kinds || !b?.kinds || a.type !== b.type || !oneClause(verb.end - 1, noun.start)) return;
+    if (toks.slice(verb.end, noun.start).every((t) => plain(t) && !t.possessive && !PRONOUNS.has(t.word) && !THEY.has(t.word))) clear(verb);
+  });
   return toks;
 }
 
@@ -657,10 +715,19 @@ function bareRun(toks: Tok[], m: Thing): string[] {
  *  ended ("divorced ... spouses"). Otherwise they are passed together, and the tool
  *  says whether one filter holds them or it could not tell what was asked. */
 function kindSaid(r: Reading): string | undefined {
-  if (r.kind === "in-law") return r.kind;
   const toks = tokens(r);
   const all = phrasesOf(toks);
   const phrases = asked(toks, all);
+  // "mother-in-law", "brother in law": one kind however it is written, so it is found in
+  // the text and not in the words. It counts where the question says it: not in the
+  // scene before the question opens, and not as an example of another kind ("family,
+  // including in-laws").
+  if (r.kind === "in-law") {
+    const { at, sure } = opening(toks);
+    const from = sure && all.some((p) => p.start > at) ? at : 0;
+    const said = toks.slice(from).map((t) => (!t.kind && !t.inMention && toKind(t.core) ? "" : t.core)).join(" ");
+    if (new RegExp(IN_LAW.source, "i").test(said)) return r.kind;
+  }
   const first = phrases[0];
   const read = phrases.map((p) => ({ text: p.text, kind: toKind(p.text) }));
   const distinct = read.filter((x, i) => read.findIndex((o) => o.kind?.label === x.kind?.label) === i);
@@ -689,7 +756,10 @@ function kindSaid(r: Reading): string | undefined {
   if (first && (first.listed || toks[first.start]!.joins)) return first.text;
   // With the scene left out, the kind is the first one the question itself says. So is
   // a word that does not say which kind alone ("partners"): the tool says what it could be.
-  return first && (phrases.length < all.length || !toKind(first.text)) ? first.text : r.kind;
+  // And where the first kind word typed only describes the one asked ("worked alongside
+  // as colleagues").
+  const other = !!first && !!r.kind && stem(words(first.text)[0] ?? "") !== stem(r.kind);
+  return first && (phrases.length < all.length || !toKind(first.text) || other) ? first.text : r.kind;
 }
 
 function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
@@ -1132,7 +1202,7 @@ reads([
   ...LISTING_WORDS, ...PASSIVE, ...PERFECT, ...OPENING_VERBS, ...ONE_TIE, ...BIGGEST, ...SMALLEST, ...BIGGER, ...SMALLER, ...NUMBER, ...EVERYONE, ...NONE,
   ...BEFORE_A_NAME, ...SEVERAL, ...ARTICLES, ...AUXILIARY, ...LIGHT, ...PERSON_WORDS, ...SOMEONE, ...QUANTIFIERS, ...RELATIVE, ...PREPOSITIONS,
   ...PRONOUNS.keys(), ...THEY.keys(), ...DEMONSTRATIVES, ...QUESTION_WORDS, ...OPENERS, ...SPOKEN_OF, ...FURTHER,
-  ..."most fewest least many than both common mutual same share shares shared each other single among with without whose out not children people men women during".split(" "),
+  ..."most fewest least many than both common mutual same share shares shared each other single among with without whose out not children people men women during including".split(" "),
   // Of the phrases that name no topic, the words that are not filler anywhere else:
   // "snow" is not "show" mistyped because "show up" is listed.
   ...AT_LARGE, ...Object.values(NO_TOPIC).flat(2).filter((w) => !isStopword(w)),

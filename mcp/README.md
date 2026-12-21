@@ -186,6 +186,7 @@ The phrases are built from the `period` entry of `../data/schema.json` (its name
 
 Whatever is not understood in a season phrase is said and never dropped: "seasons 1 to 4 and 12" answers for seasons 1-4 with the note `"12" was not understood`, and "the early seasons" answers for every season and says the phrase was not read.
 The same goes for a word that makes a range or leaves a season out, when it stands beside a phrase that was read without it: "season 4 through the middle of the show" and "every season except the last" are said back as not understood.
+A count of seasons that names none is not a season either: "two seasons", or the slip "two season", is said back as not understood and is not read as season 2, while "season two", "two" alone and "the last two seasons" are read as before.
 A caller that guessed the argument sees it in `misread`.
 
 `connection_between` takes a season too: "were Susan and Mike married in season 8" lists what holds between the two in season 8 and notes how many relationships in other seasons it left out.
@@ -286,6 +287,18 @@ A question that one of the other five tools answers stays with it: "Bree's husba
 When a question about one person holds two kind phrases that none of these signs joins, they count as one kind if they say the same thing ("her victims, the people she killed"), if one narrows the other ("which of her husbands did she marry first"), if one is the other ended ("which spouses is she divorced from"), or if one is the whole type and the rest are examples of it ("work ties, such as bosses or doctors").
 Otherwise both are passed to `relationships_of`, which says it did not understand the kind and filters nothing by it: "which sister is Bree married to" is not answered with Bree's sisters.
 A kind word said before the question opens is not one of them: "I adore my sister, so who is Bree married to" asks who Bree is married to.
+
+Nor is a kind word that only says more of the step beside it, in a chain or out of one.
+It is read by where it stands:
+
+| The word | Example | Read as |
+| --- | --- | --- |
+| names no people and follows "through", "via" or "by", once a kind has been said: how that came about | "ex-wives of Carlos through divorce", "the former spouse, by divorce, of someone employed by Katherine", "friends through work" | the ex-wives; employees, then former spouse; the friends |
+| follows "including", once a kind has been said: an example of it | "the kids of the housewives, including step-kids and adopted ones", "family to Orson, including spouses and in-laws" | the kids; the family |
+| is a verb that names only the type, said with a noun for one kind of that type | "worked alongside as colleagues", "worked with the most coworkers" | the colleagues, the coworkers |
+| says the same kind again after "as", when a verb has said it | "who did Tom work for as an employee" | Tom's boss |
+
+"Through his boss" names a person and is a step; so is what someone "went through"; and in "worked with Bree's coworkers" the noun is someone's, which makes it a step from them.
 The question opens at the first question word that begins a clause ("..., so who", "by whom"); with none, at a verb that begins a clause the way a question does ("..., does Karl or Tom have more relatives"); then at "how".
 A question word anywhere else may be a relative ("the friend who works there") and sets no scene.
 The same holds inside one kind argument: words for two different kinds ("sister friends") are not read as either.
@@ -329,7 +342,7 @@ A word that is near filler words only is passed over as it was before, mistyped 
 What this cannot see is a slip that makes another word the system knows: "ben" for "been" is a name, and "season" for "seasons" is a season.
 
 The story's text is the only dictionary there is, so a real word that it does not use and that is one slip from a word the rules read is taken for that word: "chat" for "cheat", "shade" for "share".
-On 7,476 questions written without typing errors (`train/questions.jsonl`) that happens in 16, and about 20 more have a real typing error or another spelling in them ("wich", "conection", "counsellor", "Gabriele", "McDermot").
+On 7,476 questions written without typing errors (`train/questions.jsonl`) that happens in 17, and about 20 more have a real typing error or another spelling in them ("wich", "conection", "counsellor", "Gabriele", "McDermot").
 In a further 20 or so, most of them not about the show at all, a word such as "fan" or "page" in a question that names no one is said back as not understood.
 
 A hyphen is a spelling too.
