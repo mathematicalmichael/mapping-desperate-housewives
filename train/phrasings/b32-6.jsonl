@@ -1,0 +1,72 @@
+{"form": "v-relationships-027", "style": "plain", "q": "Which divorced couples are there in the first three seasons?", "spans": {"steps": ["divorced"], "seasons": "the first three seasons"}}
+{"form": "v-relationships-027", "style": "chatty", "q": "trying to keep straight who used to be married to who. what are all the ex-spouse pairs in seasons 1 through 3?", "spans": {"steps": ["ex-spouse"], "seasons": "seasons 1 through 3"}}
+{"form": "v-relationships-027", "style": "terse", "q": "divorces s1-3", "spans": {"steps": ["divorces"], "seasons": "s1-3"}}
+{"form": "v-relationships-027", "style": "reworded", "q": "Before season 4, who stood as a former husband or wife to whom?", "spans": {"steps": ["former husband or wife"], "seasons": "Before season 4"}}
+{"form": "v-relationships-027", "style": "casual-names", "q": "who's divorced from who in s1 to s3", "spans": {"steps": ["divorced from"], "seasons": "s1 to s3"}}
+{"form": "v-relationships-027", "style": "free", "q": "List the divorces on record for seasons one, two and three.", "spans": {"steps": ["divorces"], "seasons": "seasons one, two and three"}}
+{"form": "v-kin-001", "style": "plain", "q": "Does Roy Bender have any brothers or sisters, and who are they?", "spans": {"people": ["Roy Bender"], "steps": ["brothers or sisters"]}}
+{"form": "v-kin-001", "style": "chatty", "q": "he's such a sweetheart and I realise I know nothing about his family. who are the siblings of Roy Bender, half and step ones included?", "spans": {"people": ["Roy Bender"], "steps": ["siblings"]}}
+{"form": "v-kin-001", "style": "terse", "q": "roy bender siblings", "spans": {"people": ["roy bender"], "steps": ["siblings"]}}
+{"form": "v-kin-001", "style": "reworded", "q": "Which people share a parent or step-parent with Roy Bender?", "spans": {"people": ["Roy Bender"], "steps": ["share a parent or step-parent with"]}}
+{"form": "v-kin-001", "style": "casual-names", "q": "roy's brothers and sisters?", "spans": {"people": ["roy"], "steps": ["brothers and sisters"]}}
+{"form": "v-kin-001", "style": "free", "q": "Roy Bender is a brother to whom?", "spans": {"people": ["Roy Bender"], "steps": ["brother to"]}}
+{"form": "v-kin-032", "style": "plain", "q": "Who are Karl Mayer's grandchildren?", "spans": {"people": ["Karl Mayer"], "steps": ["grandchildren"]}}
+{"form": "v-kin-032", "style": "chatty", "q": "he's hardly grandpa material if you ask me, but does Karl Mayer end up with any grandkids, and who?", "spans": {"people": ["Karl Mayer"], "steps": ["grandkids"]}}
+{"form": "v-kin-032", "style": "terse", "q": "karl mayer grandchildren", "spans": {"people": ["karl mayer"], "steps": ["grandchildren"]}}
+{"form": "v-kin-032", "style": "reworded", "q": "To whom is Karl Mayer a grandfather?", "spans": {"people": ["Karl Mayer"], "steps": ["grandfather"]}}
+{"form": "v-kin-032", "style": "casual-names", "q": "who are karl's grandsons and granddaughters", "spans": {"people": ["karl"], "steps": ["grandsons and granddaughters"]}}
+{"form": "v-kin-032", "style": "free", "q": "Karl Mayer. Who calls him grandpa?", "spans": {"people": ["Karl Mayer"], "steps": ["calls him grandpa"]}}
+{"form": "v-kin-036", "style": "plain", "q": "Who are Mike Delfino's in-laws?", "spans": {"people": ["Mike Delfino"], "steps": ["in-laws"]}}
+{"form": "v-kin-036", "style": "chatty", "q": "between all the weddings he ends up with quite an extended family. who are the relatives by marriage of Mike Delfino?", "spans": {"people": ["Mike Delfino"], "steps": ["relatives by marriage"]}}
+{"form": "v-kin-036", "style": "terse", "q": "mike delfino in-laws", "spans": {"people": ["mike delfino"], "steps": ["in-laws"]}}
+{"form": "v-kin-036", "style": "reworded", "q": "Which people are family through marriage to Mike Delfino?", "spans": {"people": ["Mike Delfino"], "steps": ["family through marriage"]}}
+{"form": "v-kin-036", "style": "casual-names", "q": "mr. delfino's in laws, who are they", "spans": {"people": ["mr. delfino"], "steps": ["in laws"]}}
+{"form": "v-kin-036", "style": "free", "q": "Who would Mike Delfino introduce as a mother-in-law, brother-in-law and the like?", "spans": {"people": ["Mike Delfino"], "steps": ["mother-in-law, brother-in-law and the like"]}}
+{"form": "v-yesno-012", "style": "plain", "q": "Is Gabrielle Solis related to Juanita \"Mama\" Solis?", "spans": {"people": ["Gabrielle Solis", "Juanita \"Mama\" Solis"], "steps": ["related to"]}}
+{"form": "v-yesno-012", "style": "chatty", "q": "I always assumed so because of the surname, but are Gabrielle Solis and Mama Solis actually family?", "spans": {"people": ["Gabrielle Solis", "Mama Solis"], "steps": ["family"]}}
+{"form": "v-yesno-012", "style": "terse", "q": "gabrielle solis mama solis related or not", "spans": {"people": ["gabrielle solis", "mama solis"], "steps": ["related"]}}
+{"form": "v-yesno-012", "style": "reworded", "q": "Does any family tie exist between Gabrielle Solis and Juanita \"Mama\" Solis?", "spans": {"people": ["Gabrielle Solis", "Juanita \"Mama\" Solis"], "steps": ["family tie"]}}
+{"form": "v-yesno-012", "style": "casual-names", "q": "are gaby and mama solis relatives", "spans": {"people": ["gaby", "mama solis"], "steps": ["relatives"]}}
+{"form": "v-yesno-012", "style": "free", "q": "Would Gabrielle Solis list Juanita Solis Sr. among her relatives?", "spans": {"people": ["Gabrielle Solis", "Juanita Solis Sr."], "steps": ["relatives"]}}
+{"form": "v-yesno-016", "style": "plain", "q": "Are Gabrielle Solis and Lucia Marquez related to each other?", "spans": {"people": ["Gabrielle Solis", "Lucia Marquez"], "steps": ["related"]}}
+{"form": "v-yesno-016", "style": "chatty", "q": "ok this came up at dinner and nobody was sure: is Gabrielle Solis a relative of Lucia Marquez or not?", "spans": {"people": ["Gabrielle Solis", "Lucia Marquez"], "steps": ["a relative of"]}}
+{"form": "v-yesno-016", "style": "terse", "q": "gabrielle solis lucia marquez family yes/no", "spans": {"people": ["gabrielle solis", "lucia marquez"], "steps": ["family"]}}
+{"form": "v-yesno-016", "style": "reworded", "q": "Is there kinship between Gabrielle Solis and Lucia Marquez?", "spans": {"people": ["Gabrielle Solis", "Lucia Marquez"], "steps": ["kinship"]}}
+{"form": "v-yesno-016", "style": "casual-names", "q": "is gabby related to lucia", "spans": {"people": ["gabby", "lucia"], "steps": ["related to"]}}
+{"form": "v-yesno-016", "style": "free", "q": "Tell me whether Gabrielle Solis and Lucia Marquez are relations.", "spans": {"people": ["Gabrielle Solis", "Lucia Marquez"], "steps": ["relations"]}}
+{"form": "v-yesno-022", "style": "plain", "q": "Was Deirdre Taylor ever married to Rex Van de Kamp?", "spans": {"people": ["Deirdre Taylor", "Rex Van de Kamp"], "steps": ["married to"]}}
+{"form": "v-yesno-022", "style": "chatty", "q": "I have a feeling I'm mixing up two storylines here, but were Deirdre Taylor and Rex Van de Kamp husband and wife at any point?", "spans": {"people": ["Deirdre Taylor", "Rex Van de Kamp"], "steps": ["husband and wife"]}}
+{"form": "v-yesno-022", "style": "terse", "q": "deirdre taylor rex van de kamp married ever", "spans": {"people": ["deirdre taylor", "rex van de kamp"], "steps": ["married"]}}
+{"form": "v-yesno-022", "style": "reworded", "q": "Did a marriage ever exist between Deirdre Taylor and Rex Van de Kamp?", "spans": {"people": ["Deirdre Taylor", "Rex Van de Kamp"], "steps": ["marriage"]}}
+{"form": "v-yesno-022", "style": "casual-names", "q": "did dierdre ever marry rex", "spans": {"people": ["dierdre", "rex"], "steps": ["marry"]}}
+{"form": "v-yesno-022", "style": "free", "q": "Deirdre Taylor as Rex Van de Kamp's wife. Did that ever happen?", "spans": {"people": ["Deirdre Taylor", "Rex Van de Kamp"], "steps": ["wife"]}}
+{"form": "v-yesno-032", "style": "plain", "q": "Did Alma Hodge and Carolyn Bigsby date in season 2?", "spans": {"people": ["Alma Hodge", "Carolyn Bigsby"], "steps": ["date"], "seasons": "season 2"}}
+{"form": "v-yesno-032", "style": "chatty", "q": "this would be a wild pairing, I know, but in season 2 were Alma Hodge and Carolyn Bigsby going out with each other?", "spans": {"people": ["Alma Hodge", "Carolyn Bigsby"], "steps": ["going out with"], "seasons": "season 2"}}
+{"form": "v-yesno-032", "style": "terse", "q": "alma hodge carolyn bigsby dating s2", "spans": {"people": ["alma hodge", "carolyn bigsby"], "steps": ["dating"], "seasons": "s2"}}
+{"form": "v-yesno-032", "style": "reworded", "q": "Were Alma Hodge and Carolyn Bigsby a dating couple during the second season?", "spans": {"people": ["Alma Hodge", "Carolyn Bigsby"], "steps": ["dating couple"], "seasons": "the second season"}}
+{"form": "v-yesno-032", "style": "casual-names", "q": "did alma and mrs. bigsby date in season 2", "spans": {"people": ["alma", "mrs. bigsby"], "steps": ["date"], "seasons": "season 2"}}
+{"form": "v-yesno-032", "style": "free", "q": "Season two. Alma Hodge and Carolyn Bigsby seeing each other, did that happen?", "spans": {"people": ["Alma Hodge", "Carolyn Bigsby"], "steps": ["seeing each other"], "seasons": "Season two"}}
+{"form": "v-yesno-033", "style": "plain", "q": "Did Xiao-Mei have an affair with Carlos Solis?", "spans": {"people": ["Xiao-Mei", "Carlos Solis"], "steps": ["have an affair with"]}}
+{"form": "v-yesno-033", "style": "chatty", "q": "my friend swears something was going on in that house. were Xiao-Mei and Carlos Solis ever having an affair?", "spans": {"people": ["Xiao-Mei", "Carlos Solis"], "steps": ["having an affair"]}}
+{"form": "v-yesno-033", "style": "terse", "q": "xiao-mei carlos solis affair", "spans": {"people": ["xiao-mei", "carlos solis"], "steps": ["affair"]}}
+{"form": "v-yesno-033", "style": "reworded", "q": "Was there ever an adulterous relationship between Xiao-Mei and Carlos Solis?", "spans": {"people": ["Xiao-Mei", "Carlos Solis"], "steps": ["adulterous relationship"]}}
+{"form": "v-yesno-033", "style": "casual-names", "q": "did carlos cheat with xiao mei", "spans": {"people": ["xiao mei", "carlos"], "steps": ["cheat with"]}}
+{"form": "v-yesno-033", "style": "free", "q": "Is it true that Xiao-Mei was Carlos Solis's mistress?", "spans": {"people": ["Xiao-Mei", "Carlos Solis"], "steps": ["mistress"]}}
+{"form": "v-yesno-037", "style": "plain", "q": "Were Robin Gallagher and Katherine Mayfair dating in season 8?", "spans": {"people": ["Robin Gallagher", "Katherine Mayfair"], "steps": ["dating"], "seasons": "season 8"}}
+{"form": "v-yesno-037", "style": "chatty", "q": "I stopped watching for a while so I'm fuzzy on the ending. did Robin Gallagher and Katherine Mayfair date during season 8?", "spans": {"people": ["Robin Gallagher", "Katherine Mayfair"], "steps": ["date"], "seasons": "season 8"}}
+{"form": "v-yesno-037", "style": "terse", "q": "robin gallagher katherine mayfair dated season 8", "spans": {"people": ["robin gallagher", "katherine mayfair"], "steps": ["dated"], "seasons": "season 8"}}
+{"form": "v-yesno-037", "style": "reworded", "q": "In the final season, was Robin Gallagher the girlfriend of Katherine Mayfair?", "spans": {"people": ["Robin Gallagher", "Katherine Mayfair"], "steps": ["girlfriend of"], "seasons": "the final season"}}
+{"form": "v-yesno-037", "style": "casual-names", "q": "is robin going out with kathy in s8", "spans": {"people": ["robin", "kathy"], "steps": ["going out with"], "seasons": "s8"}}
+{"form": "v-yesno-037", "style": "free", "q": "Robin Gallagher and Katherine Mayfair, an item in season eight? I mean as dating partners.", "spans": {"people": ["Robin Gallagher", "Katherine Mayfair"], "steps": ["dating partners"], "seasons": "season eight"}}
+{"form": "v-yesno-053", "style": "plain", "q": "Is Alex Cominis friends with Juanita Solis?", "spans": {"people": ["Alex Cominis", "Juanita Solis"], "steps": ["friends with"]}}
+{"form": "v-yesno-053", "style": "chatty", "q": "they'd have barely any scenes together as far as I recall, but are Alex Cominis and Juanita Solis friends on the show?", "spans": {"people": ["Alex Cominis", "Juanita Solis"], "steps": ["friends"]}}
+{"form": "v-yesno-053", "style": "terse", "q": "alex cominis juanita solis friends", "spans": {"people": ["alex cominis", "juanita solis"], "steps": ["friends"]}}
+{"form": "v-yesno-053", "style": "reworded", "q": "Does a friendship link Alex Cominis and Juanita Solis?", "spans": {"people": ["Alex Cominis", "Juanita Solis"], "steps": ["friendship"]}}
+{"form": "v-yesno-053", "style": "casual-names", "q": "are alex and juanita friends", "spans": {"people": ["alex", "juanita"], "steps": ["friends"]}}
+{"form": "v-yesno-053", "style": "free", "q": "Does Alex Cominis count Juanita Solis as a friend? Just checking.", "spans": {"people": ["Alex Cominis", "Juanita Solis"], "steps": ["a friend"]}}
+{"form": "v-topic-029", "style": "plain", "q": "Who is somebody's second husband on the show?", "spans": {"topic": "second husband"}}
+{"form": "v-topic-029", "style": "chatty", "q": "I'm fascinated by couples who hide things from each other. which marriage on the show kept getting rocked by secrets from the husband's past?", "spans": {"topic": "secrets from the husband's past"}}
+{"form": "v-topic-029", "style": "terse", "q": "second husbands on the show", "spans": {"topic": "second husbands"}}
+{"form": "v-topic-029", "style": "reworded", "q": "Which marriage was troubled again and again by one partner's hidden past?", "spans": {"topic": "hidden past"}}
+{"form": "v-topic-029", "style": "casual-names", "q": "any hubby number two on the show?", "spans": {"topic": "hubby number two"}}
+{"form": "v-topic-029", "style": "free", "q": "Show me marriages that were shaken by old secrets.", "spans": {"topic": "old secrets"}}

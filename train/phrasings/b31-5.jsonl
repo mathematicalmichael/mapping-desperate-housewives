@@ -1,0 +1,72 @@
+{"form": "v-characters-008", "style": "plain", "q": "Which villains appear in seasons 6 through 8?", "spans": {"group": "villains", "seasons": "seasons 6 through 8"}}
+{"form": "v-characters-008", "style": "chatty", "q": "I never finished the show, so fill me in on who the villains were in season 6, season 7 and season 8?", "spans": {"group": "the villains", "seasons": "season 6, season 7 and season 8"}}
+{"form": "v-characters-008", "style": "terse", "q": "villains seasons 6-8 list", "spans": {"group": "villains", "seasons": "seasons 6-8"}}
+{"form": "v-characters-008", "style": "reworded", "q": "Who served as antagonists over the final three seasons?", "spans": {"group": "antagonists", "seasons": "the final three seasons"}}
+{"form": "v-characters-008", "style": "casual-names", "q": "who's in the rogues' gallery for s6 to s8", "spans": {"group": "the rogues' gallery", "seasons": "s6 to s8"}}
+{"form": "v-characters-008", "style": "free", "q": "Season 6 on: every villain, go.", "spans": {"group": "villain", "seasons": "Season 6 on"}}
+{"form": "v-characters-017", "style": "plain", "q": "Who are the housewives in seasons 5 and 6?", "spans": {"group": "the housewives", "seasons": "seasons 5 and 6"}}
+{"form": "v-characters-017", "style": "chatty", "q": "the lineup shifted a bit over the years, so which characters counted as housewives in season 5 and season 6?", "spans": {"group": "housewives", "seasons": "season 5 and season 6"}}
+{"form": "v-characters-017", "style": "terse", "q": "housewives s5 s6", "spans": {"group": "housewives", "seasons": "s5 s6"}}
+{"form": "v-characters-017", "style": "reworded", "q": "Which main women were on the show during the fifth and sixth seasons?", "spans": {"group": "main women", "seasons": "the fifth and sixth seasons"}}
+{"form": "v-characters-017", "style": "casual-names", "q": "who were the core housewives in seasons 5-6", "spans": {"group": "the core housewives", "seasons": "seasons 5-6"}}
+{"form": "v-characters-017", "style": "free", "q": "Name the housewives, 5th and 6th seasons.", "spans": {"group": "the housewives", "seasons": "5th and 6th seasons"}}
+{"form": "v-characters-033", "style": "plain", "q": "Which characters appear in season 8?", "spans": {"seasons": "season 8"}}
+{"form": "v-characters-033", "style": "chatty", "q": "I'm about to start the last stretch and want a cast list going in, so who is in season 8?", "spans": {"seasons": "season 8"}}
+{"form": "v-characters-033", "style": "terse", "q": "season 8 characters", "spans": {"seasons": "season 8"}}
+{"form": "v-characters-033", "style": "reworded", "q": "Who shows up over the course of the eighth season?", "spans": {"seasons": "the eighth season"}}
+{"form": "v-characters-033", "style": "casual-names", "q": "who's everybody in s8", "spans": {"seasons": "s8"}}
+{"form": "v-characters-033", "style": "free", "q": "Full roster for the final season, please.", "spans": {"seasons": "the final season"}}
+{"form": "v-characters-035", "style": "plain", "q": "Which neighbors appear in seasons 5 and 7?", "spans": {"group": "neighbors", "seasons": "seasons 5 and 7"}}
+{"form": "v-characters-035", "style": "chatty", "q": "there's always a rotating set of people living nearby, so who were the neighbors in season 5 and season 7?", "spans": {"group": "the neighbors", "seasons": "season 5 and season 7"}}
+{"form": "v-characters-035", "style": "terse", "q": "neighbors s5 and s7", "spans": {"group": "neighbors", "seasons": "s5 and s7"}}
+{"form": "v-characters-035", "style": "reworded", "q": "Which of the street's other inhabitants were around during the fifth and seventh seasons?", "spans": {"group": "the street's other inhabitants", "seasons": "the fifth and seventh seasons"}}
+{"form": "v-characters-035", "style": "casual-names", "q": "who were the folks next door in seasons 5 & 7", "spans": {"group": "the folks next door", "seasons": "seasons 5 & 7"}}
+{"form": "v-characters-035", "style": "free", "q": "Seasons five and seven, the neighbours on Wisteria Lane: who've we got?", "spans": {"group": "the neighbours", "seasons": "Seasons five and seven"}}
+{"form": "v-relationships-003", "style": "plain", "q": "Which characters are ex-spouses in seasons 5 through 7?", "spans": {"steps": ["ex-spouses"], "seasons": "seasons 5 through 7"}}
+{"form": "v-relationships-003", "style": "chatty", "q": "marriages on this show don't exactly last, so who was divorced from whom in season 5, season 6 and season 7?", "spans": {"steps": ["divorced from"], "seasons": "season 5, season 6 and season 7"}}
+{"form": "v-relationships-003", "style": "terse", "q": "divorced couples s5-7", "spans": {"steps": ["divorced"], "seasons": "s5-7"}}
+{"form": "v-relationships-003", "style": "reworded", "q": "List the pairs of former husbands and wives recorded for the fifth through seventh seasons.", "spans": {"steps": ["former husbands and wives"], "seasons": "the fifth through seventh seasons"}}
+{"form": "v-relationships-003", "style": "casual-names", "q": "what divorces are on the books for seasons 5-7", "spans": {"steps": ["divorces"], "seasons": "seasons 5-7"}}
+{"form": "v-relationships-003", "style": "free", "q": "Ex-husband and ex-wife pairs, season 5 to season 7. All of them.", "spans": {"steps": ["Ex-husband and ex-wife"], "seasons": "season 5 to season 7"}}
+{"form": "v-relationships-008", "style": "plain", "q": "Which rivalries are there in seasons 4 through 8?", "spans": {"steps": ["rivalries"], "seasons": "seasons 4 through 8"}}
+{"form": "v-relationships-008", "style": "chatty", "q": "the petty competition is honestly my favorite part, so who were rivals of each other in seasons 4 to 8?", "spans": {"steps": ["rivals"], "seasons": "seasons 4 to 8"}}
+{"form": "v-relationships-008", "style": "terse", "q": "rivalries seasons 4-8", "spans": {"steps": ["rivalries"], "seasons": "seasons 4-8"}}
+{"form": "v-relationships-008", "style": "reworded", "q": "Between which characters did a rivalry exist from the fourth season onward?", "spans": {"steps": ["rivalry"], "seasons": "the fourth season onward"}}
+{"form": "v-relationships-008", "style": "casual-names", "q": "who's rivals with who, s4 on", "spans": {"steps": ["rivals with"], "seasons": "s4 on"}}
+{"form": "v-relationships-008", "style": "free", "q": "Every pair of rivals after season 3, list them out.", "spans": {"steps": ["rivals"], "seasons": "after season 3"}}
+{"form": "v-relationships-009", "style": "plain", "q": "Which characters are married to each other in season 7?", "spans": {"steps": ["married to"], "seasons": "season 7"}}
+{"form": "v-relationships-009", "style": "chatty", "q": "I'm making a little chart of the couples, so who was married to whom in season 7?", "spans": {"steps": ["married to"], "seasons": "season 7"}}
+{"form": "v-relationships-009", "style": "terse", "q": "marriages season 7", "spans": {"steps": ["marriages"], "seasons": "season 7"}}
+{"form": "v-relationships-009", "style": "reworded", "q": "Which wedded couples are on record for the seventh season?", "spans": {"steps": ["wedded couples"], "seasons": "the seventh season"}}
+{"form": "v-relationships-009", "style": "casual-names", "q": "who's hitched in s7", "spans": {"steps": ["hitched"], "seasons": "s7"}}
+{"form": "v-relationships-009", "style": "free", "q": "Season seven spouses. Who goes with who?", "spans": {"steps": ["spouses"], "seasons": "Season seven"}}
+{"form": "v-relationships-014", "style": "plain", "q": "Which affairs take place in seasons 5 through 7?", "spans": {"steps": ["affairs"], "seasons": "seasons 5 through 7"}}
+{"form": "v-relationships-014", "style": "chatty", "q": "nobody on that street can stay faithful, so who had an affair with whom in season 5, 6 or 7?", "spans": {"steps": ["had an affair with"], "seasons": "season 5, 6 or 7"}}
+{"form": "v-relationships-014", "style": "terse", "q": "affairs s5 s6 s7", "spans": {"steps": ["affairs"], "seasons": "s5 s6 s7"}}
+{"form": "v-relationships-014", "style": "reworded", "q": "Which pairs of characters carried on an affair in the fifth, sixth or seventh season?", "spans": {"steps": ["carried on an affair"], "seasons": "the fifth, sixth or seventh season"}}
+{"form": "v-relationships-014", "style": "casual-names", "q": "who was sneaking around with who in seasons 5-7", "spans": {"steps": ["sneaking around with"], "seasons": "seasons 5-7"}}
+{"form": "v-relationships-014", "style": "free", "q": "List of affairs please, season 5 up to and including season 7.", "spans": {"steps": ["affairs"], "seasons": "season 5 up to and including season 7"}}
+{"form": "v-relationships-015", "style": "plain", "q": "Which characters are coworkers in seasons 1 through 4?", "spans": {"steps": ["coworkers"], "seasons": "seasons 1 through 4"}}
+{"form": "v-relationships-015", "style": "chatty", "q": "people forget this show has workplaces too, so who worked alongside whom in the first four seasons?", "spans": {"steps": ["worked alongside"], "seasons": "the first four seasons"}}
+{"form": "v-relationships-015", "style": "terse", "q": "coworker pairs seasons 1-4", "spans": {"steps": ["coworker"], "seasons": "seasons 1-4"}}
+{"form": "v-relationships-015", "style": "reworded", "q": "Which characters shared a job or ran a business together at any point up to and including season 4?", "spans": {"steps": ["shared a job or ran a business together"], "seasons": "up to and including season 4"}}
+{"form": "v-relationships-015", "style": "casual-names", "q": "who were workmates in s1-s4", "spans": {"steps": ["workmates"], "seasons": "s1-s4"}}
+{"form": "v-relationships-015", "style": "free", "q": "Colleagues and business partners, before season 5: who and who?", "spans": {"steps": ["Colleagues and business partners"], "seasons": "before season 5"}}
+{"form": "v-relationships-019", "style": "plain", "q": "Which marriages are there in season 2?", "spans": {"steps": ["marriages"], "seasons": "season 2"}}
+{"form": "v-relationships-019", "style": "chatty", "q": "for a trivia night I'm hosting, I need to know which couples were married in season 2?", "spans": {"steps": ["married"], "seasons": "season 2"}}
+{"form": "v-relationships-019", "style": "terse", "q": "married couples s2", "spans": {"steps": ["married"], "seasons": "s2"}}
+{"form": "v-relationships-019", "style": "reworded", "q": "Who was the spouse of whom during the second season?", "spans": {"steps": ["the spouse of"], "seasons": "the second season"}}
+{"form": "v-relationships-019", "style": "casual-names", "q": "who was wed to who in season two", "spans": {"steps": ["wed to"], "seasons": "season two"}}
+{"form": "v-relationships-019", "style": "free", "q": "Season 2. Marriages. Everything you have.", "spans": {"steps": ["Marriages"], "seasons": "Season 2"}}
+{"form": "v-relationships-024", "style": "plain", "q": "Who had affairs with each other in seasons 3 and 4?", "spans": {"steps": ["had affairs with"], "seasons": "seasons 3 and 4"}}
+{"form": "v-relationships-024", "style": "chatty", "q": "I lost track of who was cheating on who somewhere along the way, so which affairs happened in season 3 and season 4?", "spans": {"steps": ["affairs"], "seasons": "season 3 and season 4"}}
+{"form": "v-relationships-024", "style": "terse", "q": "affairs seasons 3-4", "spans": {"steps": ["affairs"], "seasons": "seasons 3-4"}}
+{"form": "v-relationships-024", "style": "reworded", "q": "Which characters were each other's affair partners during the third and fourth seasons?", "spans": {"steps": ["affair partners"], "seasons": "the third and fourth seasons"}}
+{"form": "v-relationships-024", "style": "casual-names", "q": "any flings on the side in s3 or s4? who with who", "spans": {"steps": ["flings on the side"], "seasons": "s3 or s4"}}
+{"form": "v-relationships-024", "style": "free", "q": "who was having an affiar with who, seasons 3 to 4", "spans": {"steps": ["having an affiar with"], "seasons": "seasons 3 to 4"}}
+{"form": "v-relationships-028", "style": "plain", "q": "Who killed whom in seasons 1 through 4?", "spans": {"steps": ["killed"], "seasons": "seasons 1 through 4"}}
+{"form": "v-relationships-028", "style": "chatty", "q": "for such a sunny-looking street the death toll is wild, so which killings happened in the first four seasons?", "spans": {"steps": ["killings"], "seasons": "the first four seasons"}}
+{"form": "v-relationships-028", "style": "terse", "q": "killings s1-s4", "spans": {"steps": ["killings"], "seasons": "s1-s4"}}
+{"form": "v-relationships-028", "style": "reworded", "q": "Which characters took another character's life at any point through season 4?", "spans": {"steps": ["took another character's life"], "seasons": "through season 4"}}
+{"form": "v-relationships-028", "style": "casual-names", "q": "who offed who in seasons 1-4", "spans": {"steps": ["offed"], "seasons": "seasons 1-4"}}
+{"form": "v-relationships-028", "style": "free", "q": "Give me killer and victim, pair by pair, before season 5.", "spans": {"steps": ["killer and victim"], "seasons": "before season 5"}}

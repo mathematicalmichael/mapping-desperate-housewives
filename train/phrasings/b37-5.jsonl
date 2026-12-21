@@ -1,0 +1,72 @@
+{"form": "v-none-021", "style": "plain", "q": "Which kids didn't have any friends in seasons 2 and 6?", "spans": {"group": "kids", "steps": ["friends"], "seasons": "seasons 2 and 6", "cue": "didn't"}}
+{"form": "v-none-021", "style": "chatty", "q": "kind of sad to ask, but in season 2 and season 6, which of the kids are shown without a single friend?", "spans": {"group": "kids", "steps": ["friend"], "seasons": "season 2 and season 6", "cue": "without"}}
+{"form": "v-none-021", "style": "terse", "q": "kids no friends s2 s6", "spans": {"group": "kids", "steps": ["friends"], "seasons": "s2 s6", "cue": "no"}}
+{"form": "v-none-021", "style": "reworded", "q": "Which children and teenagers had nobody they were friends with in the second and sixth seasons?", "spans": {"group": "children and teenagers", "steps": ["friends with"], "seasons": "the second and sixth seasons", "cue": "nobody"}}
+{"form": "v-none-021", "style": "casual-names", "q": "which of the little ones and teens had zero friends in seasons 2 and 6", "spans": {"group": "little ones and teens", "steps": ["friends"], "seasons": "seasons 2 and 6", "cue": "zero"}}
+{"form": "v-none-021", "style": "free", "q": "Seasons two and six. I want each kid whose list of friends is empty.", "spans": {"group": "kid", "steps": ["friends"], "seasons": "Seasons two and six", "cue": "empty"}}
+{"form": "v-none-035", "style": "plain", "q": "Which kids weren't dating anyone in season 6?", "spans": {"group": "kids", "steps": ["dating"], "seasons": "season 6", "cue": "weren't"}}
+{"form": "v-none-035", "style": "chatty", "q": "half of them are teenagers by now so romance is everywhere, but which of the kids had no boyfriend or girlfriend in season 6?", "spans": {"group": "kids", "steps": ["boyfriend or girlfriend"], "seasons": "season 6", "cue": "no"}}
+{"form": "v-none-035", "style": "terse", "q": "kids not dating season 6", "spans": {"group": "kids", "steps": ["dating"], "seasons": "season 6", "cue": "not"}}
+{"form": "v-none-035", "style": "reworded", "q": "In the sixth season, which children and teenagers went out with nobody?", "spans": {"group": "children and teenagers", "steps": ["went out with"], "seasons": "the sixth season", "cue": "nobody"}}
+{"form": "v-none-035", "style": "casual-names", "q": "which of the younger crowd never dated in s6", "spans": {"group": "younger crowd", "steps": ["dated"], "seasons": "s6", "cue": "never"}}
+{"form": "v-none-035", "style": "free", "q": "Season 6 singles among the kids, meaning zero dating partners. Who?", "spans": {"group": "kids", "steps": ["dating partners"], "seasons": "Season 6", "cue": "zero"}}
+{"form": "v-none-038", "style": "plain", "q": "Which housewives had no husband or wife from season 7 on?", "spans": {"group": "housewives", "steps": ["husband or wife"], "seasons": "season 7 on", "cue": "no"}}
+{"form": "v-none-038", "style": "chatty", "q": "by the last stretch nearly everyone's paired off, so which of the housewives weren't married to anybody in seasons 7 and 8?", "spans": {"group": "housewives", "steps": ["married to"], "seasons": "seasons 7 and 8", "cue": "weren't"}}
+{"form": "v-none-038", "style": "terse", "q": "housewives no spouse s7-8", "spans": {"group": "housewives", "steps": ["spouse"], "seasons": "s7-8", "cue": "no"}}
+{"form": "v-none-038", "style": "reworded", "q": "After season 6, which of the main women were without a spouse?", "spans": {"group": "main women", "steps": ["spouse"], "seasons": "After season 6", "cue": "without"}}
+{"form": "v-none-038", "style": "casual-names", "q": "which of the housewifes had zero husbands or wives in the last two seasons", "spans": {"group": "housewifes", "steps": ["husbands or wives"], "seasons": "the last two seasons", "cue": "zero"}}
+{"form": "v-none-038", "style": "free", "q": "Seasons seven and eight. Any housewife nobody was married to? Give me the names.", "spans": {"group": "housewife", "steps": ["married to"], "seasons": "Seasons seven and eight", "cue": "nobody"}}
+{"form": "v-grouplist-002", "style": "plain", "q": "Who were the neighbors dating in seasons 3 and 4?", "spans": {"group": "neighbors", "steps": ["dating"], "seasons": "seasons 3 and 4"}}
+{"form": "v-grouplist-002", "style": "chatty", "q": "I mean the supporting residents of the street here: who did the neighbors go out with in season 3 or season 4?", "spans": {"group": "neighbors", "steps": ["go out with"], "seasons": "season 3 or season 4"}}
+{"form": "v-grouplist-002", "style": "terse", "q": "neighbors dating partners s3-4", "spans": {"group": "neighbors", "steps": ["dating partners"], "seasons": "s3-4"}}
+{"form": "v-grouplist-002", "style": "reworded", "q": "During the third and fourth seasons, which people were boyfriends or girlfriends of the other residents of the lane?", "spans": {"group": "other residents of the lane", "steps": ["boyfriends or girlfriends"], "seasons": "the third and fourth seasons"}}
+{"form": "v-grouplist-002", "style": "casual-names", "q": "who was the rest of the lane dating in s3 and s4", "spans": {"group": "the rest of the lane", "steps": ["dating"], "seasons": "s3 and s4"}}
+{"form": "v-grouplist-002", "style": "free", "q": "Seasons three to four. Give me one combined list of everyone a neighbor dated.", "spans": {"group": "neighbor", "steps": ["dated"], "seasons": "Seasons three to four"}}
+{"form": "v-grouplist-012", "style": "plain", "q": "Who were the housewives' employees in season 6?", "spans": {"group": "housewives", "steps": ["employees"], "seasons": "season 6"}}
+{"form": "v-grouplist-012", "style": "chatty", "q": "a few of them are bosses by this point, so who was working for any of the housewives during season 6?", "spans": {"group": "housewives", "steps": ["working for"], "seasons": "season 6"}}
+{"form": "v-grouplist-012", "style": "terse", "q": "housewives employees season 6", "spans": {"group": "housewives", "steps": ["employees"], "seasons": "season 6"}}
+{"form": "v-grouplist-012", "style": "reworded", "q": "In the sixth season, which people were employed by one of the main women?", "spans": {"group": "main women", "steps": ["employed by"], "seasons": "the sixth season"}}
+{"form": "v-grouplist-012", "style": "casual-names", "q": "who worked for the main wives in s6", "spans": {"group": "main wives", "steps": ["worked for"], "seasons": "s6"}}
+{"form": "v-grouplist-012", "style": "free", "q": "Season six: everybody who had a housewife for a boss.", "spans": {"group": "housewife", "steps": ["for a boss"], "seasons": "Season six"}}
+{"form": "v-grouplist-028", "style": "plain", "q": "Who was killed by one of the housewives from season 6 on?", "spans": {"group": "housewives", "steps": ["killed by"], "seasons": "season 6 on"}}
+{"form": "v-grouplist-028", "style": "chatty", "q": "they're not exactly innocent, these women. in seasons 6 through 8, who did any of the housewives kill?", "spans": {"group": "housewives", "steps": ["kill"], "seasons": "seasons 6 through 8"}}
+{"form": "v-grouplist-028", "style": "terse", "q": "housewives victims s6-8", "spans": {"group": "housewives", "steps": ["victims"], "seasons": "s6-8"}}
+{"form": "v-grouplist-028", "style": "reworded", "q": "After season 5, whose deaths were caused by the main women?", "spans": {"group": "main women", "steps": ["deaths were caused by"], "seasons": "After season 5"}}
+{"form": "v-grouplist-028", "style": "casual-names", "q": "who did the title characters kill in the last three seasons", "spans": {"group": "title characters", "steps": ["kill"], "seasons": "the last three seasons"}}
+{"form": "v-grouplist-028", "style": "free", "q": "Seasons 6, 7 and 8. Which people lost their lives to a housewife?", "spans": {"group": "housewife", "steps": ["lost their lives to"], "seasons": "Seasons 6, 7 and 8"}}
+{"form": "v-characters-015", "style": "plain", "q": "Which kids appear in season 7?", "spans": {"group": "kids", "seasons": "season 7"}}
+{"form": "v-characters-015", "style": "chatty", "q": "there are so many children running around by then that I lose count. who are all the kids in season 7?", "spans": {"group": "kids", "seasons": "season 7"}}
+{"form": "v-characters-015", "style": "terse", "q": "kids season 7", "spans": {"group": "kids", "seasons": "season 7"}}
+{"form": "v-characters-015", "style": "reworded", "q": "Who are the children and teenagers featured in the seventh season?", "spans": {"group": "children and teenagers", "seasons": "the seventh season"}}
+{"form": "v-characters-015", "style": "casual-names", "q": "all the kiddos in s7?", "spans": {"group": "kiddos", "seasons": "s7"}}
+{"form": "v-characters-015", "style": "free", "q": "List the kids for season seven.", "spans": {"group": "kids", "seasons": "season seven"}}
+{"form": "v-characters-027", "style": "plain", "q": "Which kids appear in seasons 1 to 5?", "spans": {"group": "kids", "seasons": "seasons 1 to 5"}}
+{"form": "v-characters-027", "style": "chatty", "q": "I'm making a poster of everyone for the early and middle years, so who are the kids across the first five seasons?", "spans": {"group": "kids", "seasons": "the first five seasons"}}
+{"form": "v-characters-027", "style": "terse", "q": "kids s1-5", "spans": {"group": "kids", "seasons": "s1-5"}}
+{"form": "v-characters-027", "style": "reworded", "q": "Before season 6, which children and teenagers were on the show?", "spans": {"group": "children and teenagers", "seasons": "Before season 6"}}
+{"form": "v-characters-027", "style": "casual-names", "q": "who are the lane's children in seasons 1 through 5", "spans": {"group": "children", "seasons": "seasons 1 through 5"}}
+{"form": "v-characters-027", "style": "free", "q": "Seasons one through five. Every kid. Go.", "spans": {"group": "kid", "seasons": "Seasons one through five"}}
+{"form": "v-relationships-007", "style": "plain", "q": "What rivalries were there in seasons 4 and 8?", "spans": {"steps": ["rivalries"], "seasons": "seasons 4 and 8"}}
+{"form": "v-relationships-007", "style": "chatty", "q": "I love a good grudge match. who was whose rival in season 4 and in season 8?", "spans": {"steps": ["rival"], "seasons": "season 4 and in season 8"}}
+{"form": "v-relationships-007", "style": "terse", "q": "rivalries s4 s8", "spans": {"steps": ["rivalries"], "seasons": "s4 s8"}}
+{"form": "v-relationships-007", "style": "reworded", "q": "Which pairs of characters were rivals of one another during the fourth and eighth seasons?", "spans": {"steps": ["rivals"], "seasons": "the fourth and eighth seasons"}}
+{"form": "v-relationships-007", "style": "casual-names", "q": "who was in competition with who in s4 and s8", "spans": {"steps": ["in competition with"], "seasons": "s4 and s8"}}
+{"form": "v-relationships-007", "style": "free", "q": "Seasons four and eight. All rival pairs, please.", "spans": {"steps": ["rival"], "seasons": "Seasons four and eight"}}
+{"form": "v-relationships-026", "style": "plain", "q": "What killings happened in the first six seasons?", "spans": {"steps": ["killings"], "seasons": "the first six seasons"}}
+{"form": "v-relationships-026", "style": "chatty", "q": "this show has a body count that would shame a crime drama. who killed who in seasons 1 through 6?", "spans": {"steps": ["killed"], "seasons": "seasons 1 through 6"}}
+{"form": "v-relationships-026", "style": "terse", "q": "killings s1-6", "spans": {"steps": ["killings"], "seasons": "s1-6"}}
+{"form": "v-relationships-026", "style": "reworded", "q": "Before season 7, which characters took another's life, and whose?", "spans": {"steps": ["took another's life"], "seasons": "Before season 7"}}
+{"form": "v-relationships-026", "style": "casual-names", "q": "who bumped off who in seasons 1-6", "spans": {"steps": ["bumped off"], "seasons": "seasons 1-6"}}
+{"form": "v-relationships-026", "style": "free", "q": "Seasons one to six: every case of one character killing another.", "spans": {"steps": ["killing"], "seasons": "Seasons one to six"}}
+{"form": "v-kin-006", "style": "plain", "q": "Which people are Keith Watson's grandchildren?", "spans": {"people": ["Keith Watson"], "steps": ["grandchildren"]}}
+{"form": "v-kin-006", "style": "chatty", "q": "he seems far too young for this, but for completeness, who are the grandsons and granddaughters of Keith Watson, if any exist?", "spans": {"people": ["Keith Watson"], "steps": ["grandsons and granddaughters"]}}
+{"form": "v-kin-006", "style": "terse", "q": "keith watson grandchildren", "spans": {"people": ["keith watson"], "steps": ["grandchildren"]}}
+{"form": "v-kin-006", "style": "reworded", "q": "To which people is Keith Watson a grandparent?", "spans": {"people": ["Keith Watson"], "steps": ["a grandparent"]}}
+{"form": "v-kin-006", "style": "casual-names", "q": "keith's grandkids?", "spans": {"people": ["keith"], "steps": ["grandkids"]}}
+{"form": "v-kin-006", "style": "free", "q": "Find any grandchild Keith Watson has.", "spans": {"people": ["Keith Watson"], "steps": ["grandchild"]}}
+{"form": "v-kin-011", "style": "plain", "q": "Which characters are grandchildren of Addison Prudy?", "spans": {"people": ["Addison Prudy"], "steps": ["grandchildren"]}}
+{"form": "v-kin-011", "style": "chatty", "q": "family trees on this show are a maze. who would count as a grandchild of Addison Prudy?", "spans": {"people": ["Addison Prudy"], "steps": ["grandchild"]}}
+{"form": "v-kin-011", "style": "terse", "q": "addison prudy grandkids", "spans": {"people": ["addison prudy"], "steps": ["grandkids"]}}
+{"form": "v-kin-011", "style": "reworded", "q": "Who descends from Addison Prudy as a child of one of his children?", "spans": {"people": ["Addison Prudy"], "steps": ["a child of one of his children"]}}
+{"form": "v-kin-011", "style": "casual-names", "q": "addison's grandchildren, who are they", "spans": {"people": ["addison"], "steps": ["grandchildren"]}}
+{"form": "v-kin-011", "style": "free", "q": "Addison Prudy. Grandpa to which people?", "spans": {"people": ["Addison Prudy"], "steps": ["Grandpa to"]}}

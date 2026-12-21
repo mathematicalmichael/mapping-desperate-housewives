@@ -1,0 +1,72 @@
+{"form": "v-kin-030", "style": "plain", "q": "Which characters are grandparents to Libby Collins?", "spans": {"people": ["Libby Collins"], "steps": ["grandparents to"]}}
+{"form": "v-kin-030", "style": "chatty", "q": "I can't recall the show ever going into her background, but who would the grandparents of Libby Collins be?", "spans": {"people": ["Libby Collins"], "steps": ["grandparents"]}}
+{"form": "v-kin-030", "style": "terse", "q": "libby collins grandparents", "spans": {"people": ["libby collins"], "steps": ["grandparents"]}}
+{"form": "v-kin-030", "style": "reworded", "q": "Of whom is Libby Collins the grandchild?", "spans": {"people": ["Libby Collins"], "steps": ["the grandchild"]}}
+{"form": "v-kin-030", "style": "casual-names", "q": "who's libby's nana and grandad", "spans": {"people": ["libby"], "steps": ["nana and grandad"]}}
+{"form": "v-kin-030", "style": "free", "q": "Libby Collins, her parents' parents. Names on record?", "spans": {"people": ["Libby Collins"], "steps": ["parents' parents"]}}
+{"form": "v-kin-045", "style": "plain", "q": "Who are the grandchildren of Alejandro Perez?", "spans": {"people": ["Alejandro Perez"], "steps": ["grandchildren"]}}
+{"form": "v-kin-045", "style": "chatty", "q": "horrible man, but for completeness who are Alejandro Perez's grandkids?", "spans": {"people": ["Alejandro Perez"], "steps": ["grandkids"]}}
+{"form": "v-kin-045", "style": "terse", "q": "alejandro perez grandchildren", "spans": {"people": ["alejandro perez"], "steps": ["grandchildren"]}}
+{"form": "v-kin-045", "style": "reworded", "q": "Alejandro Perez is grandfather to which characters?", "spans": {"people": ["Alejandro Perez"], "steps": ["grandfather to"]}}
+{"form": "v-kin-045", "style": "casual-names", "q": "who are ramon sanchez's grandkids", "spans": {"people": ["ramon sanchez"], "steps": ["grandkids"]}}
+{"form": "v-kin-045", "style": "free", "q": "Start at Alejandro Perez and go down two generations. Who's there?", "spans": {"people": ["Alejandro Perez"], "steps": ["down two generations"]}}
+{"form": "v-yesno-007", "style": "plain", "q": "Is Glen Wingfield related to Stella Wingfield?", "spans": {"people": ["Glen Wingfield", "Stella Wingfield"], "steps": ["related to"]}}
+{"form": "v-yesno-007", "style": "chatty", "q": "a shared last name proves nothing on this show, so are Glen Wingfield and Stella Wingfield family?", "spans": {"people": ["Glen Wingfield", "Stella Wingfield"], "steps": ["family"]}}
+{"form": "v-yesno-007", "style": "terse", "q": "glen wingfield stella wingfield related y/n", "spans": {"people": ["glen wingfield", "stella wingfield"], "steps": ["related"]}}
+{"form": "v-yesno-007", "style": "reworded", "q": "Does a family tie exist between Glen Wingfield and Stella Wingfield?", "spans": {"people": ["Glen Wingfield", "Stella Wingfield"], "steps": ["family tie"]}}
+{"form": "v-yesno-007", "style": "casual-names", "q": "are glen and stella relatives", "spans": {"people": ["glen", "stella"], "steps": ["relatives"]}}
+{"form": "v-yesno-007", "style": "free", "q": "Glen Wingfield and Stella Wingfield: kin or not kin?", "spans": {"people": ["Glen Wingfield", "Stella Wingfield"], "steps": ["kin"]}}
+{"form": "v-yesno-048", "style": "plain", "q": "In season 5, was Melanie Foster killed by Matthew Applewhite?", "spans": {"people": ["Matthew Applewhite", "Melanie Foster"], "steps": ["killed by"], "seasons": "season 5"}}
+{"form": "v-yesno-048", "style": "chatty", "q": "I'm checking the season tags on an old case, so did Matthew Applewhite murder Melanie Foster in season five?", "spans": {"people": ["Matthew Applewhite", "Melanie Foster"], "steps": ["murder"], "seasons": "season five"}}
+{"form": "v-yesno-048", "style": "terse", "q": "matthew applewhite killed melanie foster s5 true or false", "spans": {"people": ["matthew applewhite", "melanie foster"], "steps": ["killed"], "seasons": "s5"}}
+{"form": "v-yesno-048", "style": "reworded", "q": "Is Matthew Applewhite on record as the killer of Melanie Foster during the fifth season?", "spans": {"people": ["Matthew Applewhite", "Melanie Foster"], "steps": ["the killer of"], "seasons": "the fifth season"}}
+{"form": "v-yesno-048", "style": "casual-names", "q": "did matthew kill melanie in season 5", "spans": {"people": ["matthew", "melanie"], "steps": ["kill"], "seasons": "season 5"}}
+{"form": "v-yesno-048", "style": "free", "q": "Season 5, yes or no: Matthew Applewhite did away with Melanie Foster.", "spans": {"people": ["Matthew Applewhite", "Melanie Foster"], "steps": ["did away with"], "seasons": "Season 5"}}
+{"form": "v-yesno-056", "style": "plain", "q": "Are Bob Hunter and Jenny Hunter-McDermott family?", "spans": {"people": ["Bob Hunter", "Jenny Hunter-McDermott"], "steps": ["family"]}}
+{"form": "v-yesno-056", "style": "chatty", "q": "I'd rather check than assume, is Bob Hunter related to Jenny Hunter-McDermott?", "spans": {"people": ["Bob Hunter", "Jenny Hunter-McDermott"], "steps": ["related to"]}}
+{"form": "v-yesno-056", "style": "terse", "q": "bob hunter jenny hunter-mcdermott relatives yes/no", "spans": {"people": ["bob hunter", "jenny hunter-mcdermott"], "steps": ["relatives"]}}
+{"form": "v-yesno-056", "style": "reworded", "q": "Is there kinship between Bob Hunter and Jenny Hunter-McDermott?", "spans": {"people": ["Bob Hunter", "Jenny Hunter-McDermott"], "steps": ["kinship"]}}
+{"form": "v-yesno-056", "style": "casual-names", "q": "is bob related to jenny", "spans": {"people": ["bob", "jenny"], "steps": ["related to"]}}
+{"form": "v-yesno-056", "style": "free", "q": "True or false: Bob Hunter and Jenny Hunter-McDermott belong to the same family.", "spans": {"people": ["Bob Hunter", "Jenny Hunter-McDermott"], "steps": ["belong to the same family"]}}
+{"form": "v-topic-011", "style": "plain", "q": "Who adopted a girl to take the place of a dead daughter?", "spans": {"topic": "take the place of a dead daughter"}}
+{"form": "v-topic-011", "style": "chatty", "q": "this reveal floored me the first time, so which mother raised a replacement child without ever telling her?", "spans": {"topic": "replacement child"}}
+{"form": "v-topic-011", "style": "terse", "q": "secret adoption replacing dead daughter", "spans": {"topic": "secret adoption"}}
+{"form": "v-topic-011", "style": "reworded", "q": "Which girl was brought up never knowing she had been adopted as a stand-in for a dead child?", "spans": {"topic": "adopted as a stand-in for a dead child"}}
+{"form": "v-topic-011", "style": "casual-names", "q": "who's the kid that was swapped in for a dead girl", "spans": {"topic": "swapped in for a dead girl"}}
+{"form": "v-topic-011", "style": "free", "q": "A daughter dies. Another girl is adopted and given her place, and nobody tells her. Whose story is that?", "spans": {"topic": "given her place"}}
+{"form": "v-topic-012", "style": "plain", "q": "Who was shot dead while taking cover in a neighbor's house?", "spans": {"topic": "shot dead while taking cover"}}
+{"form": "v-topic-012", "style": "chatty", "q": "I remember someone running into the wrong house at the worst moment, so who got shot after hiding in there?", "spans": {"topic": "shot after hiding"}}
+{"form": "v-topic-012", "style": "terse", "q": "shooting of woman hiding in house", "spans": {"topic": "shooting of woman hiding"}}
+{"form": "v-topic-012", "style": "reworded", "q": "Which character was gunned down upon seeking shelter in another woman's home?", "spans": {"topic": "gunned down upon seeking shelter"}}
+{"form": "v-topic-012", "style": "casual-names", "q": "who got killed ducking into the wrong house", "spans": {"topic": "ducking into the wrong house"}}
+{"form": "v-topic-012", "style": "free", "q": "Someone takes cover in a house and is shot by a man who planned to kill the owner. Who are the shooter and the victim?", "spans": {"topic": "takes cover in a house and is shot"}}
+{"form": "v-topic-019", "style": "plain", "q": "Who was the hospital's lawyer in the baby switch case?", "spans": {"topic": "baby switch"}}
+{"form": "v-topic-019", "style": "chatty", "q": "the switched-at-birth plot had a lawyer hovering around, so who represented the hospital in that mess?", "spans": {"topic": "switched-at-birth"}}
+{"form": "v-topic-019", "style": "terse", "q": "hospital lawyer baby switch", "spans": {"topic": "hospital lawyer"}}
+{"form": "v-topic-019", "style": "reworded", "q": "By whom was the hospital represented when two babies turned out to have been swapped?", "spans": {"topic": "two babies turned out to have been swapped"}}
+{"form": "v-topic-019", "style": "casual-names", "q": "who's the hospital attorney from the babies mixup", "spans": {"topic": "babies mixup"}}
+{"form": "v-topic-019", "style": "free", "q": "Two families learn their babies went home with the wrong parents. Who handled it for the hospital's legal side?", "spans": {"topic": "went home with the wrong parents"}}
+{"form": "v-topic-020", "style": "plain", "q": "Who was shot dead by a loan shark?", "spans": {"topic": "loan shark"}}
+{"form": "v-topic-020", "style": "chatty", "q": "I still tear up at this one, so who did the moneylender gun down after getting thrown out of a house?", "spans": {"topic": "gun down after getting thrown out of a house"}}
+{"form": "v-topic-020", "style": "terse", "q": "loan shark shooting victim", "spans": {"topic": "loan shark shooting"}}
+{"form": "v-topic-020", "style": "reworded", "q": "Which character was murdered by a moneylender he had ejected from a neighbour's home?", "spans": {"topic": "murdered by a moneylender"}}
+{"form": "v-topic-020", "style": "casual-names", "q": "who got shot by the loanshark guy", "spans": {"topic": "loanshark"}}
+{"form": "v-topic-020", "style": "free", "q": "A man throws a loan shark out of a neighbor's house and pays for it with his life. Who's the man, and who pulled the trigger?", "spans": {"topic": "throws a loan shark out"}}
+{"form": "v-topic-026", "style": "plain", "q": "Which detective questioned a suspect about a death and later arrested her?", "spans": {"topic": "questioned a suspect about a death and later arrested her"}}
+{"form": "v-topic-026", "style": "chatty", "q": "that police plot dragged on forever, so who got arrested after being questioned over a man's death?", "spans": {"topic": "arrested after being questioned"}}
+{"form": "v-topic-026", "style": "terse", "q": "detective questioning then arrest of housewife", "spans": {"topic": "detective questioning then arrest"}}
+{"form": "v-topic-026", "style": "reworded", "q": "Who was taken into custody by the detective who had earlier interrogated her about a killing?", "spans": {"topic": "taken into custody"}}
+{"form": "v-topic-026", "style": "casual-names", "q": "who got hauled in by the cop who'd been grilling her", "spans": {"topic": "hauled in by the cop"}}
+{"form": "v-topic-026", "style": "free", "q": "A police interview about a dead man ends, some time later, in handcuffs. Who's the officer and who's the one arrested?", "spans": {"topic": "police interview about a dead man"}}
+{"form": "v-topic-037", "style": "plain", "q": "Who slept with a man twice while he was involved with another woman, each time believing they had split up?", "spans": {"topic": "believing they had split up"}}
+{"form": "v-topic-037", "style": "chatty", "q": "this one is so cringe, so who kept ending up in bed with a man who turned out to still be with his girlfriend?", "spans": {"topic": "still be with his girlfriend"}}
+{"form": "v-topic-037", "style": "terse", "q": "slept with him twice, thought he was single", "spans": {"topic": "thought he was single"}}
+{"form": "v-topic-037", "style": "reworded", "q": "Which woman twice slept with a man under the mistaken belief that he and his partner had separated?", "spans": {"topic": "mistaken belief that he and his partner had separated"}}
+{"form": "v-topic-037", "style": "casual-names", "q": "who hooked up with a guy twice thinking he'd dumped his gf", "spans": {"topic": "thinking he'd dumped his gf"}}
+{"form": "v-topic-037", "style": "free", "q": "Two nights, one man, and both times she thought he was free when he wasn't. Who is she, and who was he really with?", "spans": {"topic": "thought he was free"}}
+{"form": "v-topic-041", "style": "plain", "q": "Who hid a husband's body in a freezer?", "spans": {"topic": "body in a freezer"}}
+{"form": "v-topic-041", "style": "chatty", "q": "best dark joke of the whole series if you ask me, so who kept cashing a dead spouse's pension checks?", "spans": {"topic": "pension checks"}}
+{"form": "v-topic-041", "style": "terse", "q": "dead husband in freezer pension fraud", "spans": {"topic": "dead husband in freezer"}}
+{"form": "v-topic-041", "style": "reworded", "q": "Which widow concealed her late husband's remains so that his pension would keep being paid?", "spans": {"topic": "concealed her late husband's remains"}}
+{"form": "v-topic-041", "style": "casual-names", "q": "who's the lady with the hubby in the deep freeze", "spans": {"topic": "hubby in the deep freeze"}}
+{"form": "v-topic-041", "style": "free", "q": "Thirty-four years of marriage, then a corpse on ice and a steady stream of cashed checks. Who was married to whom?", "spans": {"topic": "corpse on ice"}}

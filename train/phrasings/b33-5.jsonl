@@ -1,0 +1,72 @@
+{"form": "v-common-070", "style": "plain", "q": "Which friends do Edie Britt and Eli Scruggs have in common?", "spans": {"people": ["Edie Britt", "Eli Scruggs"], "steps": ["friends"], "cue": "in common"}}
+{"form": "v-common-070", "style": "chatty", "q": "he fixed things for half the street, so I got curious about who is a friend of Edie Britt and also a friend of Eli Scruggs?", "spans": {"people": ["Edie Britt", "Eli Scruggs"], "steps": ["friend"], "cue": "also"}}
+{"form": "v-common-070", "style": "terse", "q": "edie britt eli scruggs mutual friends", "spans": {"people": ["edie britt", "eli scruggs"], "steps": ["friends"], "cue": "mutual"}}
+{"form": "v-common-070", "style": "reworded", "q": "Who was counted as a friend by Edie Britt and by Eli Scruggs too?", "spans": {"people": ["Edie Britt", "Eli Scruggs"], "steps": ["counted as a friend by"], "cue": "too"}}
+{"form": "v-common-070", "style": "casual-names", "q": "who are edie and eli both buddies with", "spans": {"people": ["edie", "eli"], "steps": ["buddies with"], "cue": "both"}}
+{"form": "v-common-070", "style": "free", "q": "If I invited Edie Britt's friends and Eli Scruggs's friends to one party, which guests would be on both invitations?", "spans": {"people": ["Edie Britt", "Eli Scruggs"], "steps": ["friends"], "cue": "on both invitations"}}
+{"form": "v-pair-016", "style": "plain", "q": "How are Felicia Tilman and Noah Taylor connected?", "spans": {"people": ["Felicia Tilman", "Noah Taylor"]}}
+{"form": "v-pair-016", "style": "chatty", "q": "I keep mixing up the side characters, so what's the actual link between Felicia Tilman and Noah Taylor?", "spans": {"people": ["Felicia Tilman", "Noah Taylor"]}}
+{"form": "v-pair-016", "style": "terse", "q": "felicia tilman noah taylor relationship", "spans": {"people": ["felicia tilman", "noah taylor"]}}
+{"form": "v-pair-016", "style": "reworded", "q": "By what tie, if any, is Felicia Tilman bound to Noah Taylor?", "spans": {"people": ["Felicia Tilman", "Noah Taylor"]}}
+{"form": "v-pair-016", "style": "casual-names", "q": "Felicia Tillman and Noah, whats the deal with those two?", "spans": {"people": ["Felicia Tillman", "Noah"]}}
+{"form": "v-pair-016", "style": "free", "q": "Explain Felicia Tilman to me in terms of Noah Taylor. Relative? Friend? Enemy? Something else?", "spans": {"people": ["Felicia Tilman", "Noah Taylor"]}}
+{"form": "v-pair-018", "style": "plain", "q": "What is the relationship between Ralph and Gabrielle Solis?", "spans": {"people": ["Ralph", "Gabrielle Solis"]}}
+{"form": "v-pair-018", "style": "chatty", "q": "the name rings only the faintest bell for me, so how does Ralph tie in with Gabrielle Solis?", "spans": {"people": ["Ralph", "Gabrielle Solis"]}}
+{"form": "v-pair-018", "style": "terse", "q": "ralph gabrielle solis how connected", "spans": {"people": ["ralph", "gabrielle solis"]}}
+{"form": "v-pair-018", "style": "reworded", "q": "In what way is Ralph associated with Gabrielle Solis?", "spans": {"people": ["Ralph", "Gabrielle Solis"]}}
+{"form": "v-pair-018", "style": "casual-names", "q": "ralph and gaby, what's their connection", "spans": {"people": ["ralph", "gaby"]}}
+{"form": "v-pair-018", "style": "free", "q": "Ralph. Gabrielle Solis. Join the dots for me.", "spans": {"people": ["Ralph", "Gabrielle Solis"]}}
+{"form": "v-pair-019", "style": "plain", "q": "What is the connection between Carmen Sanchez and Gabrielle Solis?", "spans": {"people": ["Carmen Sanchez", "Gabrielle Solis"]}}
+{"form": "v-pair-019", "style": "chatty", "q": "I skipped a chunk of the later seasons, so I'm lost on what links Carmen Sanchez with Gabrielle Solis?", "spans": {"people": ["Carmen Sanchez", "Gabrielle Solis"]}}
+{"form": "v-pair-019", "style": "terse", "q": "carmen sanchez gabrielle solis link", "spans": {"people": ["carmen sanchez", "gabrielle solis"]}}
+{"form": "v-pair-019", "style": "reworded", "q": "What is it that ties Carmen Sanchez to Gabrielle Solis?", "spans": {"people": ["Carmen Sanchez", "Gabrielle Solis"]}}
+{"form": "v-pair-019", "style": "casual-names", "q": "What's Carmen to Gabby?", "spans": {"people": ["Carmen", "Gabby"]}}
+{"form": "v-pair-019", "style": "free", "q": "Suppose Carmen Sanchez and Gabrielle Solis met at a party and someone asked 'how do you two know each other?' What's the honest answer?", "spans": {"people": ["Carmen Sanchez", "Gabrielle Solis"]}}
+{"form": "v-pair-024", "style": "plain", "q": "How were Deirdre Taylor and Zach Young connected in season 8?", "spans": {"people": ["Deirdre Taylor", "Zach Young"], "seasons": "season 8"}}
+{"form": "v-pair-024", "style": "chatty", "q": "I'm checking the final year specifically, so what relationship is recorded between Deirdre Taylor and Zach Young for season eight?", "spans": {"people": ["Deirdre Taylor", "Zach Young"], "seasons": "season eight"}}
+{"form": "v-pair-024", "style": "terse", "q": "deirdre taylor zach young connection s8", "spans": {"people": ["deirdre taylor", "zach young"], "seasons": "s8"}}
+{"form": "v-pair-024", "style": "reworded", "q": "During the eighth season, what bound Deirdre Taylor and Zach Young together?", "spans": {"people": ["Deirdre Taylor", "Zach Young"], "seasons": "the eighth season"}}
+{"form": "v-pair-024", "style": "casual-names", "q": "Whats the link between Dierdre and Zach in season 8?", "spans": {"people": ["Dierdre", "Zach"], "seasons": "season 8"}}
+{"form": "v-pair-024", "style": "free", "q": "Season 8. Deirdre Taylor on one end, Zach Young on the other. What's the line between them, if there is one?", "spans": {"people": ["Deirdre Taylor", "Zach Young"], "seasons": "Season 8"}}
+{"form": "v-pair-050", "style": "plain", "q": "What is Karl Mayer's relationship to Edie Britt?", "spans": {"people": ["Karl Mayer", "Edie Britt"]}}
+{"form": "v-pair-050", "style": "chatty", "q": "my memory of the middle seasons is fuzzy, so remind me how Karl Mayer and Edie Britt are linked?", "spans": {"people": ["Karl Mayer", "Edie Britt"]}}
+{"form": "v-pair-050", "style": "terse", "q": "karl mayer edie britt ties", "spans": {"people": ["karl mayer", "edie britt"]}}
+{"form": "v-pair-050", "style": "reworded", "q": "Of what nature is the bond between Karl Mayer and Edie Britt?", "spans": {"people": ["Karl Mayer", "Edie Britt"]}}
+{"form": "v-pair-050", "style": "casual-names", "q": "karl and edie, how do they relate", "spans": {"people": ["karl", "edie"]}}
+{"form": "v-pair-050", "style": "free", "q": "What would Edie Britt say if you asked her who Karl Mayer is to her?", "spans": {"people": ["Karl Mayer", "Edie Britt"]}}
+{"form": "v-rank-003", "style": "plain", "q": "Which of the kids dated the most people in seasons 1 and 8?", "spans": {"group": "kids", "steps": ["dated"], "seasons": "seasons 1 and 8", "cue": "the most"}}
+{"form": "v-rank-003", "style": "chatty", "q": "the younger generation got around more than I expected, so counting just season 1 and season 8, which of the children had the most boyfriends or girlfriends?", "spans": {"group": "children", "steps": ["boyfriends or girlfriends"], "seasons": "season 1 and season 8", "cue": "the most"}}
+{"form": "v-rank-003", "style": "terse", "q": "kids most dating partners s1 s8", "spans": {"group": "kids", "steps": ["dating partners"], "seasons": "s1 s8", "cue": "most"}}
+{"form": "v-rank-003", "style": "reworded", "q": "Among the children on the show, who went out with the highest number of people across the first and eighth seasons?", "spans": {"group": "children", "steps": ["went out with"], "seasons": "the first and eighth seasons", "cue": "highest number"}}
+{"form": "v-rank-003", "style": "casual-names", "q": "which of the kiddos was dating the most ppl in seasons 1 & 8", "spans": {"group": "kiddos", "steps": ["dating"], "seasons": "seasons 1 & 8", "cue": "the most"}}
+{"form": "v-rank-003", "style": "free", "q": "Seasons 1 and 8 put together: I want the kid at the top of the leaderboard for number of dates.", "spans": {"group": "kid", "steps": ["dates"], "seasons": "Seasons 1 and 8", "cue": "top of the leaderboard"}}
+{"form": "v-rank-024", "style": "plain", "q": "Which housewife had the most friends in seasons 1 and 2?", "spans": {"group": "housewife", "steps": ["friends"], "seasons": "seasons 1 and 2", "cue": "the most"}}
+{"form": "v-rank-024", "style": "chatty", "q": "they all seem equally popular to me in the beginning, so which of the housewives actually had the most friends over the first two seasons?", "spans": {"group": "housewives", "steps": ["friends"], "seasons": "the first two seasons", "cue": "the most"}}
+{"form": "v-rank-024", "style": "terse", "q": "housewives most friends s1-2", "spans": {"group": "housewives", "steps": ["friends"], "seasons": "s1-2", "cue": "most"}}
+{"form": "v-rank-024", "style": "reworded", "q": "Across seasons one and two, the largest circle of friends belonged to which of the main women?", "spans": {"group": "main women", "steps": ["friends"], "seasons": "seasons one and two", "cue": "largest"}}
+{"form": "v-rank-024", "style": "casual-names", "q": "which of the main gals had the most pals in seasons 1-2", "spans": {"group": "main gals", "steps": ["pals"], "seasons": "seasons 1-2", "cue": "the most"}}
+{"form": "v-rank-024", "style": "free", "q": "Popularity contest, seasons 1 and 2, housewives only. Who's got the biggest count of friends?", "spans": {"group": "housewives", "steps": ["friends"], "seasons": "seasons 1 and 2", "cue": "biggest count"}}
+{"form": "v-none-005", "style": "plain", "q": "Which housewives had no affair partners in season 1?", "spans": {"group": "housewives", "steps": ["affair partners"], "seasons": "season 1", "cue": "no"}}
+{"form": "v-none-005", "style": "chatty", "q": "with all the cheating going on that first year, I'd love to know which of the housewives never had an affair in season one?", "spans": {"group": "housewives", "steps": ["had an affair"], "seasons": "season one", "cue": "never"}}
+{"form": "v-none-005", "style": "terse", "q": "housewives zero affairs s1", "spans": {"group": "housewives", "steps": ["affairs"], "seasons": "s1", "cue": "zero"}}
+{"form": "v-none-005", "style": "reworded", "q": "Which of the main women stayed free of any affair throughout the first season?", "spans": {"group": "main women", "steps": ["affair"], "seasons": "the first season", "cue": "free of any"}}
+{"form": "v-none-005", "style": "casual-names", "q": "which housewifes had affairs with nobody in season 1", "spans": {"group": "housewifes", "steps": ["had affairs with"], "seasons": "season 1", "cue": "nobody"}}
+{"form": "v-none-005", "style": "free", "q": "Season 1, please: the housewives without a single affair partner to their name.", "spans": {"group": "housewives", "steps": ["affair partner"], "seasons": "Season 1", "cue": "without a single"}}
+{"form": "v-none-022", "style": "plain", "q": "Which housewives had no employees in season 5?", "spans": {"group": "housewives", "steps": ["employees"], "seasons": "season 5", "cue": "no"}}
+{"form": "v-none-022", "style": "chatty", "q": "I know some of them were running businesses after the time jump, so which of the housewives had nobody working for them in season five?", "spans": {"group": "housewives", "steps": ["working for them"], "seasons": "season five", "cue": "nobody"}}
+{"form": "v-none-022", "style": "terse", "q": "housewives without employees s5", "spans": {"group": "housewives", "steps": ["employees"], "seasons": "s5", "cue": "without"}}
+{"form": "v-none-022", "style": "reworded", "q": "During the fifth season, which of the main women employed no one?", "spans": {"group": "main women", "steps": ["employed"], "seasons": "the fifth season", "cue": "no one"}}
+{"form": "v-none-022", "style": "casual-names", "q": "which of the desperate housewives had zero staff in season 5", "spans": {"group": "desperate housewives", "steps": ["staff"], "seasons": "season 5", "cue": "zero"}}
+{"form": "v-none-022", "style": "free", "q": "Season 5: name every housewife who was the boss of not one single person.", "spans": {"group": "housewife", "steps": ["boss"], "seasons": "Season 5", "cue": "not one single"}}
+{"form": "v-grouplist-023", "style": "plain", "q": "Who were the housewives' ex-spouses in season 6?", "spans": {"group": "housewives", "steps": ["ex-spouses"], "seasons": "season 6"}}
+{"form": "v-grouplist-023", "style": "chatty", "q": "divorce was practically a hobby on that street, so in season six who were the housewives divorced from?", "spans": {"group": "housewives", "steps": ["divorced from"], "seasons": "season six"}}
+{"form": "v-grouplist-023", "style": "terse", "q": "housewives ex-husbands s6", "spans": {"group": "housewives", "steps": ["ex-husbands"], "seasons": "s6"}}
+{"form": "v-grouplist-023", "style": "reworded", "q": "Which characters were former spouses of the main women in the sixth season?", "spans": {"group": "main women", "steps": ["former spouses"], "seasons": "the sixth season"}}
+{"form": "v-grouplist-023", "style": "casual-names", "q": "Who did the lead women divorce in season 6?", "spans": {"group": "lead women", "steps": ["divorce"], "seasons": "season 6"}}
+{"form": "v-grouplist-023", "style": "free", "q": "List the people divorced from a housewife. Limit it to season 6.", "spans": {"group": "housewife", "steps": ["divorced from"], "seasons": "season 6"}}
+{"form": "v-grouplist-031", "style": "plain", "q": "Who did the villains kill from season 4 onward?", "spans": {"group": "villains", "steps": ["kill"], "seasons": "season 4 onward"}}
+{"form": "v-grouplist-031", "style": "chatty", "q": "it feels like the body count picks up in the back half, so who were the victims of the villains in seasons 4 through 8?", "spans": {"group": "villains", "steps": ["victims"], "seasons": "seasons 4 through 8"}}
+{"form": "v-grouplist-031", "style": "terse", "q": "villains victims s4-8", "spans": {"group": "villains", "steps": ["victims"], "seasons": "s4-8"}}
+{"form": "v-grouplist-031", "style": "reworded", "q": "After season 3, which characters were murdered by the antagonists?", "spans": {"group": "antagonists", "steps": ["murdered by"], "seasons": "After season 3"}}
+{"form": "v-grouplist-031", "style": "casual-names", "q": "who did the villians kill off in seasons 4-8", "spans": {"group": "villians", "steps": ["kill off"], "seasons": "seasons 4-8"}}
+{"form": "v-grouplist-031", "style": "free", "q": "Season four or later. Every person an antagonist killed. Go.", "spans": {"group": "antagonist", "steps": ["killed"], "seasons": "Season four or later"}}

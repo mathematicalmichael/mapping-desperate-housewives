@@ -1,0 +1,72 @@
+{"form": "v-grouplist-017", "style": "plain", "q": "Who did the neighbors date in seasons 3 and 6?", "spans": {"group": "neighbors", "steps": ["date"], "seasons": "seasons 3 and 6"}}
+{"form": "v-grouplist-017", "style": "chatty", "q": "the side characters get a love life now and then. who were the other residents of the lane going out with in season 3 or season 6?", "spans": {"group": "other residents of the lane", "steps": ["going out with"], "seasons": "season 3 or season 6"}}
+{"form": "v-grouplist-017", "style": "terse", "q": "neighbors dating partners s3 s6", "spans": {"group": "neighbors", "steps": ["dating partners"], "seasons": "s3 s6"}}
+{"form": "v-grouplist-017", "style": "reworded", "q": "In the third and sixth seasons, which people were boyfriends or girlfriends to the neighbours?", "spans": {"group": "neighbours", "steps": ["boyfriends or girlfriends to"], "seasons": "the third and sixth seasons"}}
+{"form": "v-grouplist-017", "style": "casual-names", "q": "who'd the neighbor crowd date in seasons 3 and 6", "spans": {"group": "neighbor crowd", "steps": ["date"], "seasons": "seasons 3 and 6"}}
+{"form": "v-grouplist-017", "style": "free", "q": "Seasons three and six. Dates of the neighbors. Everyone, please.", "spans": {"group": "neighbors", "steps": ["Dates"], "seasons": "Seasons three and six"}}
+{"form": "v-grouplist-019", "style": "plain", "q": "Who were the neighbors married to in seasons 3 to 6?", "spans": {"group": "neighbors", "steps": ["married to"], "seasons": "seasons 3 to 6"}}
+{"form": "v-grouplist-019", "style": "chatty", "q": "trying to pair up the people around the edges of the show. from season 3 through season 6, who are the spouses of the street's other residents?", "spans": {"group": "the street's other residents", "steps": ["spouses"], "seasons": "season 3 through season 6"}}
+{"form": "v-grouplist-019", "style": "terse", "q": "neighbors spouses seasons 3-6", "spans": {"group": "neighbors", "steps": ["spouses"], "seasons": "seasons 3-6"}}
+{"form": "v-grouplist-019", "style": "reworded", "q": "Which people were husband or wife to one of the neighbours across seasons 3, 4, 5 and 6?", "spans": {"group": "neighbours", "steps": ["husband or wife to"], "seasons": "seasons 3, 4, 5 and 6"}}
+{"form": "v-grouplist-019", "style": "casual-names", "q": "who are the neighbors hitched to in seasons 3 thru 6", "spans": {"group": "neighbors", "steps": ["hitched to"], "seasons": "seasons 3 thru 6"}}
+{"form": "v-grouplist-019", "style": "free", "q": "Marriages of the neighbors from the third season to the sixth: list the partners.", "spans": {"group": "neighbors", "steps": ["Marriages"], "seasons": "the third season to the sixth"}}
+{"form": "v-characters-021", "style": "plain", "q": "Who are the neighbors in the first five seasons?", "spans": {"group": "neighbors", "seasons": "the first five seasons"}}
+{"form": "v-characters-021", "style": "chatty", "q": "I only know the main cast so far. which characters count as neighbors in seasons 1 through 5?", "spans": {"group": "neighbors", "seasons": "seasons 1 through 5"}}
+{"form": "v-characters-021", "style": "terse", "q": "neighbors list seasons 1-5", "spans": {"group": "neighbors", "seasons": "seasons 1-5"}}
+{"form": "v-characters-021", "style": "reworded", "q": "Before season 6, which characters made up the other residents of the street?", "spans": {"group": "other residents of the street", "seasons": "Before season 6"}}
+{"form": "v-characters-021", "style": "casual-names", "q": "who're the neighbours in seasons 1 to 5", "spans": {"group": "neighbours", "seasons": "seasons 1 to 5"}}
+{"form": "v-characters-021", "style": "free", "q": "Show me every neighbor around during seasons one through five.", "spans": {"group": "neighbor", "seasons": "seasons one through five"}}
+{"form": "v-characters-024", "style": "plain", "q": "Who are the villains in seasons 6 and 7?", "spans": {"group": "villains", "seasons": "seasons 6 and 7"}}
+{"form": "v-characters-024", "style": "chatty", "q": "I've forgotten who the threat was in those years. which characters are the antagonists in season 6 and season 7?", "spans": {"group": "antagonists", "seasons": "season 6 and season 7"}}
+{"form": "v-characters-024", "style": "terse", "q": "villains seasons 6-7 list", "spans": {"group": "villains", "seasons": "seasons 6-7"}}
+{"form": "v-characters-024", "style": "reworded", "q": "Which characters served as the bad guys of the sixth and seventh seasons?", "spans": {"group": "bad guys", "seasons": "the sixth and seventh seasons"}}
+{"form": "v-characters-024", "style": "casual-names", "q": "who are the villans in season 6 and 7", "spans": {"group": "villans", "seasons": "season 6 and 7"}}
+{"form": "v-characters-024", "style": "free", "q": "Season 6, season 7. Name each villain.", "spans": {"group": "villain", "seasons": "Season 6, season 7"}}
+{"form": "v-relationships-004", "style": "plain", "q": "Which marriages are there in seasons 5 and 8?", "spans": {"steps": ["marriages"], "seasons": "seasons 5 and 8"}}
+{"form": "v-relationships-004", "style": "chatty", "q": "weddings are half the fun of this show. who is married to whom in season 5 and season 8?", "spans": {"steps": ["married to"], "seasons": "season 5 and season 8"}}
+{"form": "v-relationships-004", "style": "terse", "q": "married couples seasons 5 and 8", "spans": {"steps": ["married"], "seasons": "seasons 5 and 8"}}
+{"form": "v-relationships-004", "style": "reworded", "q": "List every pair of spouses found in the fifth and eighth seasons.", "spans": {"steps": ["spouses"], "seasons": "the fifth and eighth seasons"}}
+{"form": "v-relationships-004", "style": "casual-names", "q": "all the husband and wife type pairs in s5 and s8", "spans": {"steps": ["husband and wife"], "seasons": "s5 and s8"}}
+{"form": "v-relationships-004", "style": "free", "q": "Seasons five and eight: all the spouse relationships, both names each.", "spans": {"steps": ["spouse"], "seasons": "Seasons five and eight"}}
+{"form": "v-relationships-025", "style": "plain", "q": "Which killings happen in seasons 6 and 7?", "spans": {"steps": ["killings"], "seasons": "seasons 6 and 7"}}
+{"form": "v-relationships-025", "style": "chatty", "q": "the death toll is hard to keep track of. who killed whom in season 6 and season 7?", "spans": {"steps": ["killed"], "seasons": "season 6 and season 7"}}
+{"form": "v-relationships-025", "style": "terse", "q": "killings seasons 6-7 both sides", "spans": {"steps": ["killings"], "seasons": "seasons 6-7"}}
+{"form": "v-relationships-025", "style": "reworded", "q": "Across the sixth and seventh seasons, which characters caused the deaths of which others?", "spans": {"steps": ["caused the deaths of"], "seasons": "the sixth and seventh seasons"}}
+{"form": "v-relationships-025", "style": "casual-names", "q": "every kill in seasons 6 and 7, killer and victim", "spans": {"steps": ["kill"], "seasons": "seasons 6 and 7"}}
+{"form": "v-relationships-025", "style": "free", "q": "Give me the full kill list for season 6 through season 7.", "spans": {"steps": ["kill"], "seasons": "season 6 through season 7"}}
+{"form": "v-relationships-040", "style": "plain", "q": "Which divorces are there in season 2?", "spans": {"steps": ["divorces"], "seasons": "season 2"}}
+{"form": "v-relationships-040", "style": "chatty", "q": "feels like every couple was splitting up around then. who is divorced from whom in season 2?", "spans": {"steps": ["divorced from"], "seasons": "season 2"}}
+{"form": "v-relationships-040", "style": "terse", "q": "divorced couples season 2", "spans": {"steps": ["divorced"], "seasons": "season 2"}}
+{"form": "v-relationships-040", "style": "reworded", "q": "Which pairs of characters were ex-spouses during the second season?", "spans": {"steps": ["ex-spouses"], "seasons": "the second season"}}
+{"form": "v-relationships-040", "style": "casual-names", "q": "ex husbands and ex wives in season 2, who and whose", "spans": {"steps": ["ex husbands and ex wives"], "seasons": "season 2"}}
+{"form": "v-relationships-040", "style": "free", "q": "Season two. Every divorce on record. Both parties.", "spans": {"steps": ["divorce"], "seasons": "Season two"}}
+{"form": "v-kin-024", "style": "plain", "q": "Who are Wayne Davis's in-laws?", "spans": {"people": ["Wayne Davis"], "steps": ["in-laws"]}}
+{"form": "v-kin-024", "style": "chatty", "q": "he married into a complicated family, didn't he. who does Wayne Davis have as in-laws?", "spans": {"people": ["Wayne Davis"], "steps": ["in-laws"]}}
+{"form": "v-kin-024", "style": "terse", "q": "wayne davis in laws", "spans": {"people": ["wayne davis"], "steps": ["in laws"]}}
+{"form": "v-kin-024", "style": "reworded", "q": "Which mothers-in-law, fathers-in-law, sisters-in-law and the like does Wayne Davis have?", "spans": {"people": ["Wayne Davis"], "steps": ["mothers-in-law, fathers-in-law, sisters-in-law and the like"]}}
+{"form": "v-kin-024", "style": "casual-names", "q": "wayne's in-laws, who are they", "spans": {"people": ["wayne"], "steps": ["in-laws"]}}
+{"form": "v-kin-024", "style": "free", "q": "In-law check on Wayne Davis. Who comes up?", "spans": {"people": ["Wayne Davis"], "steps": ["In-law"]}}
+{"form": "v-kin-039", "style": "plain", "q": "Who are Bree Van de Kamp's grandchildren?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["grandchildren"]}}
+{"form": "v-kin-039", "style": "chatty", "q": "I lost track of that branch of the family somewhere around season 3. who are the grandkids of Bree Van de Kamp?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["grandkids"]}}
+{"form": "v-kin-039", "style": "terse", "q": "bree van de kamp grandchildren", "spans": {"people": ["bree van de kamp"], "steps": ["grandchildren"]}}
+{"form": "v-kin-039", "style": "reworded", "q": "Which people are a grandson or granddaughter to Bree Van de Kamp?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["a grandson or granddaughter to"]}}
+{"form": "v-kin-039", "style": "casual-names", "q": "mrs. hodge's grandkids?", "spans": {"people": ["mrs. hodge"], "steps": ["grandkids"]}}
+{"form": "v-kin-039", "style": "free", "q": "Bree Van de Kamp has grandchildren, I'm told. Which names?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["grandchildren"]}}
+{"form": "v-kin-049", "style": "plain", "q": "Which grandchildren does Renee Perry have?", "spans": {"people": ["Renee Perry"], "steps": ["grandchildren"]}}
+{"form": "v-kin-049", "style": "chatty", "q": "she doesn't strike me as the grandma type, but I'll ask anyway. who are Renee Perry's grandsons and granddaughters?", "spans": {"people": ["Renee Perry"], "steps": ["grandsons and granddaughters"]}}
+{"form": "v-kin-049", "style": "terse", "q": "renee perry grandkids", "spans": {"people": ["renee perry"], "steps": ["grandkids"]}}
+{"form": "v-kin-049", "style": "reworded", "q": "Who stands in the relation of grandchild to Renee Perry?", "spans": {"people": ["Renee Perry"], "steps": ["grandchild"]}}
+{"form": "v-kin-049", "style": "casual-names", "q": "renee's grandchildren, who are they", "spans": {"people": ["renee"], "steps": ["grandchildren"]}}
+{"form": "v-kin-049", "style": "free", "q": "Pull the grandkid list for Renee Perry.", "spans": {"people": ["Renee Perry"], "steps": ["grandkid"]}}
+{"form": "v-kin-050", "style": "plain", "q": "Who are the in-laws of Karl Mayer?", "spans": {"people": ["Karl Mayer"], "steps": ["in-laws"]}}
+{"form": "v-kin-050", "style": "chatty", "q": "he's been attached to a few families on the street. who are Karl Mayer's in-laws?", "spans": {"people": ["Karl Mayer"], "steps": ["in-laws"]}}
+{"form": "v-kin-050", "style": "terse", "q": "karl mayer in-laws list", "spans": {"people": ["karl mayer"], "steps": ["in-laws"]}}
+{"form": "v-kin-050", "style": "reworded", "q": "Karl Mayer acquired which in-law relations?", "spans": {"people": ["Karl Mayer"], "steps": ["in-law relations"]}}
+{"form": "v-kin-050", "style": "casual-names", "q": "karl's inlaws?", "spans": {"people": ["karl"], "steps": ["inlaws"]}}
+{"form": "v-kin-050", "style": "free", "q": "Karl Mayer. In-laws. All of them, go.", "spans": {"people": ["Karl Mayer"], "steps": ["In-laws"]}}
+{"form": "v-topic-021", "style": "plain", "q": "Which relationship involves a recovering sex addict?", "spans": {"topic": "recovering sex addict"}}
+{"form": "v-topic-021", "style": "chatty", "q": "there's a storyline I half remember where a son seduces his mother's boyfriend out of spite. who was that about?", "spans": {"topic": "seduces his mother's boyfriend"}}
+{"form": "v-topic-021", "style": "terse", "q": "sex addict boyfriend storyline", "spans": {"topic": "sex addict"}}
+{"form": "v-topic-021", "style": "reworded", "q": "Somebody on the show was in recovery from sex addiction when a romance began; who were the people involved?", "spans": {"topic": "recovery from sex addiction"}}
+{"form": "v-topic-021", "style": "casual-names", "q": "which couple had the sex addiction thing going on", "spans": {"topic": "sex addiction"}}
+{"form": "v-topic-021", "style": "free", "q": "Seduced someone just to hurt his own mother. Who did that, and to whom?", "spans": {"topic": "Seduced someone just to hurt his own mother"}}

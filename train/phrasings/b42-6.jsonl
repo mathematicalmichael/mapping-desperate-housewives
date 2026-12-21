@@ -1,0 +1,72 @@
+{"form": "v-relationships-020", "style": "plain", "q": "Which divorces are on record for season 1?", "spans": {"steps": ["divorces"], "seasons": "season 1"}}
+{"form": "v-relationships-020", "style": "chatty", "q": "right at the start of the show, which marriages have already ended in divorce in season 1, and between whom?", "spans": {"steps": ["divorce"], "seasons": "season 1"}}
+{"form": "v-relationships-020", "style": "terse", "q": "divorced couples season 1", "spans": {"steps": ["divorced"], "seasons": "season 1"}}
+{"form": "v-relationships-020", "style": "reworded", "q": "In the first season, which pairs of characters were former spouses?", "spans": {"steps": ["former spouses"], "seasons": "the first season"}}
+{"form": "v-relationships-020", "style": "casual-names", "q": "who's got an ex-wife or ex-husband in season one, and who is it", "spans": {"steps": ["ex-wife or ex-husband"], "seasons": "season one"}}
+{"form": "v-relationships-020", "style": "free", "q": "Season 1 only. Show all ex-spouse relationships.", "spans": {"steps": ["ex-spouse"], "seasons": "Season 1"}}
+{"form": "v-relationships-031", "style": "plain", "q": "Who killed whom in the first three seasons?", "spans": {"steps": ["killed"], "seasons": "the first three seasons"}}
+{"form": "v-relationships-031", "style": "chatty", "q": "I'm keeping a log of deaths caused by other characters. what killings are there in seasons 1 through 3?", "spans": {"steps": ["killings"], "seasons": "seasons 1 through 3"}}
+{"form": "v-relationships-031", "style": "terse", "q": "killings seasons 1-3", "spans": {"steps": ["killings"], "seasons": "seasons 1-3"}}
+{"form": "v-relationships-031", "style": "reworded", "q": "Before season 4, which characters were killed by another character, and by which?", "spans": {"steps": ["killed by"], "seasons": "Before season 4"}}
+{"form": "v-relationships-031", "style": "casual-names", "q": "every killing in s1, s2 and s3", "spans": {"steps": ["killing"], "seasons": "s1, s2 and s3"}}
+{"form": "v-relationships-031", "style": "free", "q": "List killer and victim pairs for seasons one, two and three.", "spans": {"steps": ["killer and victim"], "seasons": "seasons one, two and three"}}
+{"form": "v-kin-018", "style": "plain", "q": "Who are the grandchildren of Eli Scruggs?", "spans": {"people": ["Eli Scruggs"], "steps": ["grandchildren"]}}
+{"form": "v-kin-018", "style": "chatty", "q": "we learn so little about his private life. who are Eli Scruggs's grandkids, if he has any?", "spans": {"people": ["Eli Scruggs"], "steps": ["grandkids"]}}
+{"form": "v-kin-018", "style": "terse", "q": "eli scruggs grandchildren", "spans": {"people": ["eli scruggs"], "steps": ["grandchildren"]}}
+{"form": "v-kin-018", "style": "reworded", "q": "Which people are a grandson or granddaughter of Eli Scruggs?", "spans": {"people": ["Eli Scruggs"], "steps": ["grandson or granddaughter"]}}
+{"form": "v-kin-018", "style": "casual-names", "q": "eli's grandchildren?", "spans": {"people": ["eli"], "steps": ["grandchildren"]}}
+{"form": "v-kin-018", "style": "free", "q": "Eli Scruggs: who's he a granddad to?", "spans": {"people": ["Eli Scruggs"], "steps": ["a granddad to"]}}
+{"form": "v-kin-019", "style": "plain", "q": "Who are Bradley Scott's relatives by marriage?", "spans": {"people": ["Bradley Scott"], "steps": ["relatives by marriage"]}}
+{"form": "v-kin-019", "style": "chatty", "q": "I'm filling in the edges of the family tree. who counts as an in-law of Bradley Scott?", "spans": {"people": ["Bradley Scott"], "steps": ["an in-law of"]}}
+{"form": "v-kin-019", "style": "terse", "q": "bradley scott in-laws", "spans": {"people": ["bradley scott"], "steps": ["in-laws"]}}
+{"form": "v-kin-019", "style": "reworded", "q": "Which people are in-laws to Bradley Scott, on his spouse's side or through his relatives' marriages?", "spans": {"people": ["Bradley Scott"], "steps": ["in-laws"]}}
+{"form": "v-kin-019", "style": "casual-names", "q": "bradley's in laws, who are they", "spans": {"people": ["bradley"], "steps": ["in laws"]}}
+{"form": "v-kin-019", "style": "free", "q": "Bradley Scott's in-law relatives. All of them.", "spans": {"people": ["Bradley Scott"], "steps": ["in-law relatives"]}}
+{"form": "v-kin-023", "style": "plain", "q": "Which characters are Alex Cominis's grandmothers and grandfathers?", "spans": {"people": ["Alex Cominis"], "steps": ["grandmothers and grandfathers"]}}
+{"form": "v-kin-023", "style": "chatty", "q": "we barely meet his family, so this is a long shot, but who are Alex Cominis's grandparents?", "spans": {"people": ["Alex Cominis"], "steps": ["grandparents"]}}
+{"form": "v-kin-023", "style": "terse", "q": "alex cominis grandparents", "spans": {"people": ["alex cominis"], "steps": ["grandparents"]}}
+{"form": "v-kin-023", "style": "reworded", "q": "Who are the parents of the parents of Alex Cominis?", "spans": {"people": ["Alex Cominis"], "steps": ["parents of the parents"]}}
+{"form": "v-kin-023", "style": "casual-names", "q": "alex's grandma and grandpa, who are they", "spans": {"people": ["alex"], "steps": ["grandma and grandpa"]}}
+{"form": "v-kin-023", "style": "free", "q": "Alex Cominis is a grandchild of which people?", "spans": {"people": ["Alex Cominis"], "steps": ["a grandchild of"]}}
+{"form": "v-kin-028", "style": "plain", "q": "Does Lydia Lindquist have grandparents on record, and who are they?", "spans": {"people": ["Lydia Lindquist"], "steps": ["grandparents"]}}
+{"form": "v-kin-028", "style": "chatty", "q": "I know who her mother is but not the generation before. who are the grandfather and grandmother of Lydia Lindquist?", "spans": {"people": ["Lydia Lindquist"], "steps": ["grandfather and grandmother"]}}
+{"form": "v-kin-028", "style": "terse", "q": "lydia lindquist grandparents names", "spans": {"people": ["lydia lindquist"], "steps": ["grandparents"]}}
+{"form": "v-kin-028", "style": "reworded", "q": "From which grandmothers and grandfathers is Lydia Lindquist descended?", "spans": {"people": ["Lydia Lindquist"], "steps": ["grandmothers and grandfathers"]}}
+{"form": "v-kin-028", "style": "casual-names", "q": "lydia's grandparents?", "spans": {"people": ["lydia"], "steps": ["grandparents"]}}
+{"form": "v-kin-028", "style": "free", "q": "Lydia Lindquist's mom and dad had parents themselves. Who?", "spans": {"people": ["Lydia Lindquist"], "steps": ["mom and dad had parents"]}}
+{"form": "v-kin-033", "style": "plain", "q": "Which characters are Lynette Scavo's grandchildren?", "spans": {"people": ["Lynette Scavo"], "steps": ["grandchildren"]}}
+{"form": "v-kin-033", "style": "chatty", "q": "by the end her brood is growing up fast, so who are Lynette Scavo's grandkids, if there are any yet?", "spans": {"people": ["Lynette Scavo"], "steps": ["grandkids"]}}
+{"form": "v-kin-033", "style": "terse", "q": "lynette scavo grandchildren", "spans": {"people": ["lynette scavo"], "steps": ["grandchildren"]}}
+{"form": "v-kin-033", "style": "reworded", "q": "Who has Lynette Scavo for a grandmother?", "spans": {"people": ["Lynette Scavo"], "steps": ["for a grandmother"]}}
+{"form": "v-kin-033", "style": "casual-names", "q": "who are mrs. scavo's grandbabies", "spans": {"people": ["mrs. scavo"], "steps": ["grandbabies"]}}
+{"form": "v-kin-033", "style": "free", "q": "Lynette Scavo, grandma to whom?", "spans": {"people": ["Lynette Scavo"], "steps": ["grandma to"]}}
+{"form": "v-yesno-041", "style": "plain", "q": "Was Alex Cominis ever in conflict with Libby Collins?", "spans": {"people": ["Alex Cominis", "Libby Collins"], "steps": ["in conflict with"]}}
+{"form": "v-yesno-041", "style": "chatty", "q": "I can't recall them sharing a scene, let alone fighting, but were Alex Cominis and Libby Collins ever enemies or rivals?", "spans": {"people": ["Alex Cominis", "Libby Collins"], "steps": ["enemies or rivals"]}}
+{"form": "v-yesno-041", "style": "terse", "q": "alex cominis libby collins enemies yes or no", "spans": {"people": ["alex cominis", "libby collins"], "steps": ["enemies"]}}
+{"form": "v-yesno-041", "style": "reworded", "q": "Did hostility ever exist between Alex Cominis and Libby Collins?", "spans": {"people": ["Alex Cominis", "Libby Collins"], "steps": ["hostility"]}}
+{"form": "v-yesno-041", "style": "casual-names", "q": "did alex and libby ever have a feud", "spans": {"people": ["alex", "libby"], "steps": ["a feud"]}}
+{"form": "v-yesno-041", "style": "free", "q": "Alex Cominis and Libby Collins as adversaries: did that ever happen?", "spans": {"people": ["Alex Cominis", "Libby Collins"], "steps": ["adversaries"]}}
+{"form": "v-yesno-044", "style": "plain", "q": "Was Ellie Leonard killed by Wayne Davis?", "spans": {"people": ["Wayne Davis", "Ellie Leonard"], "steps": ["killed by"]}}
+{"form": "v-yesno-044", "style": "chatty", "q": "I've got that whole storyline muddled in my head. was it Wayne Davis who killed Ellie Leonard?", "spans": {"people": ["Wayne Davis", "Ellie Leonard"], "steps": ["killed"]}}
+{"form": "v-yesno-044", "style": "terse", "q": "wayne davis kill ellie leonard y/n", "spans": {"people": ["wayne davis", "ellie leonard"], "steps": ["kill"]}}
+{"form": "v-yesno-044", "style": "reworded", "q": "Does Ellie Leonard count as a victim of Wayne Davis?", "spans": {"people": ["Wayne Davis", "Ellie Leonard"], "steps": ["a victim of"]}}
+{"form": "v-yesno-044", "style": "casual-names", "q": "did wayne kill ellie", "spans": {"people": ["wayne", "ellie"], "steps": ["kill"]}}
+{"form": "v-yesno-044", "style": "free", "q": "Ellie Leonard's killer was Wayne Davis. Have I got that right?", "spans": {"people": ["Wayne Davis", "Ellie Leonard"], "steps": ["killer"]}}
+{"form": "v-topic-025", "style": "plain", "q": "Who was the last person to see someone alive?", "spans": {"topic": "last person to see someone alive"}}
+{"form": "v-topic-025", "style": "chatty", "q": "there's a handyman-type storyline I half remember, where one resident gets a newcomer started with odd jobs. who gave someone their first work on the lane?", "spans": {"topic": "first work on the lane"}}
+{"form": "v-topic-025", "style": "terse", "q": "last to see her alive", "spans": {"topic": "last to see her alive"}}
+{"form": "v-topic-025", "style": "reworded", "q": "Which character was recommended to the neighbours for work by someone who lived there?", "spans": {"topic": "recommended to the neighbours"}}
+{"form": "v-topic-025", "style": "casual-names", "q": "who got their first gig on the street from a neighbour", "spans": {"topic": "first gig"}}
+{"form": "v-topic-025", "style": "free", "q": "Somebody saw a neighbour alive for the final time. Who was that, and who was the neighbour?", "spans": {"topic": "saw a neighbour alive for the final time"}}
+{"form": "v-topic-036", "style": "plain", "q": "Which neighbors have very different values?", "spans": {"topic": "different values"}}
+{"form": "v-topic-036", "style": "chatty", "q": "there's always that one neighbour who looks down on how another one lives. who disapproves of whose lifestyle on the show?", "spans": {"topic": "disapproves of whose lifestyle"}}
+{"form": "v-topic-036", "style": "terse", "q": "neighbors clashing values", "spans": {"topic": "clashing values"}}
+{"form": "v-topic-036", "style": "reworded", "q": "Between which residents is there disapproval over the way one of them lives?", "spans": {"topic": "disapproval"}}
+{"form": "v-topic-036", "style": "casual-names", "q": "who's all judgy about someone else's way of living", "spans": {"topic": "judgy"}}
+{"form": "v-topic-036", "style": "free", "q": "Show me neighbours who don't see eye to eye on morals.", "spans": {"topic": "don't see eye to eye on morals"}}
+{"form": "v-topic-052", "style": "plain", "q": "Who went looking for a husband who had disappeared?", "spans": {"topic": "husband who had disappeared"}}
+{"form": "v-topic-052", "style": "chatty", "q": "really sad thread, I think: a wife searching and searching without knowing the truth. who was searching for a missing spouse?", "spans": {"topic": "missing spouse"}}
+{"form": "v-topic-052", "style": "terse", "q": "missing husband search", "spans": {"topic": "missing husband"}}
+{"form": "v-topic-052", "style": "reworded", "q": "Which character kept searching for a man without knowing he was dead?", "spans": {"topic": "kept searching for a man"}}
+{"form": "v-topic-052", "style": "casual-names", "q": "whose hubby vanished", "spans": {"topic": "vanished"}}
+{"form": "v-topic-052", "style": "free", "q": "Tell me about the disappearance. Who vanished and who was looking?", "spans": {"topic": "disappearance"}}

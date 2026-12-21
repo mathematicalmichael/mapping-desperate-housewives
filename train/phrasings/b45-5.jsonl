@@ -1,0 +1,72 @@
+{"form": "v-grouplist-024", "style": "plain", "q": "Who were the housewives' bosses in seasons 2 through 6?", "spans": {"group": "housewives", "steps": ["bosses"], "seasons": "seasons 2 through 6"}}
+{"form": "v-grouplist-024", "style": "chatty", "q": "several of them took jobs along the way, so who did the housewives report to between season 2 and season 6?", "spans": {"group": "housewives", "steps": ["report to"], "seasons": "between season 2 and season 6"}}
+{"form": "v-grouplist-024", "style": "terse", "q": "housewives employers s2-6", "spans": {"group": "housewives", "steps": ["employers"], "seasons": "s2-6"}}
+{"form": "v-grouplist-024", "style": "reworded", "q": "From the second season to the sixth, which characters employed one of the housewives?", "spans": {"group": "housewives", "steps": ["employed"], "seasons": "the second season to the sixth"}}
+{"form": "v-grouplist-024", "style": "casual-names", "q": "who were the main ladies working under in seasons two to six", "spans": {"group": "main ladies", "steps": ["working under"], "seasons": "seasons two to six"}}
+{"form": "v-grouplist-024", "style": "free", "q": "Seasons 2-6. Whose payroll were the housewives on? Everybody, one list.", "spans": {"group": "housewives", "steps": ["payroll"], "seasons": "Seasons 2-6"}}
+{"form": "v-grouplist-029", "style": "plain", "q": "Who were the kids' dating partners in seasons 5 and 7?", "spans": {"group": "kids", "steps": ["dating partners"], "seasons": "seasons 5 and 7"}}
+{"form": "v-grouplist-029", "style": "chatty", "q": "I want the young romance rundown, who did the kids go out with in season 5 and season 7?", "spans": {"group": "kids", "steps": ["go out with"], "seasons": "season 5 and season 7"}}
+{"form": "v-grouplist-029", "style": "terse", "q": "kids boyfriends girlfriends s5 s7", "spans": {"group": "kids", "steps": ["boyfriends girlfriends"], "seasons": "s5 s7"}}
+{"form": "v-grouplist-029", "style": "reworded", "q": "Taking the fifth and seventh seasons, which characters were dating one of the kids?", "spans": {"group": "kids", "steps": ["dating"], "seasons": "the fifth and seventh seasons"}}
+{"form": "v-grouplist-029", "style": "casual-names", "q": "who were the young ones seeing in seasons five and seven", "spans": {"group": "young ones", "steps": ["seeing"], "seasons": "seasons five and seven"}}
+{"form": "v-grouplist-029", "style": "free", "q": "Seasons 5 & 7 only. Anyone who was a steady date of one of the kids, please.", "spans": {"group": "kids", "steps": ["a steady date of"], "seasons": "Seasons 5 & 7"}}
+{"form": "v-grouplist-030", "style": "plain", "q": "Who was killed by the housewives in season 6?", "spans": {"group": "housewives", "steps": ["killed by"], "seasons": "season 6"}}
+{"form": "v-grouplist-030", "style": "chatty", "q": "that year got pretty dark, so who died at the hands of the housewives in season 6?", "spans": {"group": "housewives", "steps": ["died at the hands of"], "seasons": "season 6"}}
+{"form": "v-grouplist-030", "style": "terse", "q": "housewives victims season 6", "spans": {"group": "housewives", "steps": ["victims"], "seasons": "season 6"}}
+{"form": "v-grouplist-030", "style": "reworded", "q": "During the sixth season, which characters were slain by one of the housewives?", "spans": {"group": "housewives", "steps": ["slain by"], "seasons": "the sixth season"}}
+{"form": "v-grouplist-030", "style": "casual-names", "q": "who did the wives bump off in s6", "spans": {"group": "wives", "steps": ["bump off"], "seasons": "s6"}}
+{"form": "v-grouplist-030", "style": "free", "q": "Season six. Give me everybody the housewives did away with.", "spans": {"group": "housewives", "steps": ["did away with"], "seasons": "Season six"}}
+{"form": "v-grouplist-034", "style": "plain", "q": "Who were the villains divorced from in seasons 2 and 4?", "spans": {"group": "villains", "steps": ["divorced from"], "seasons": "seasons 2 and 4"}}
+{"form": "v-grouplist-034", "style": "chatty", "q": "even the bad ones had marriages that ended, so who are the villains' ex-husbands and ex-wives in season 2 and season 4?", "spans": {"group": "villains", "steps": ["ex-husbands and ex-wives"], "seasons": "season 2 and season 4"}}
+{"form": "v-grouplist-034", "style": "terse", "q": "villains ex-spouses s2 s4", "spans": {"group": "villains", "steps": ["ex-spouses"], "seasons": "s2 s4"}}
+{"form": "v-grouplist-034", "style": "reworded", "q": "Taking the second and fourth seasons, which characters were a former spouse of one of the villains?", "spans": {"group": "villains", "steps": ["a former spouse of"], "seasons": "the second and fourth seasons"}}
+{"form": "v-grouplist-034", "style": "casual-names", "q": "the baddies' exes by divorce in seasons two and four, who are they", "spans": {"group": "baddies", "steps": ["exes by divorce"], "seasons": "seasons two and four"}}
+{"form": "v-grouplist-034", "style": "free", "q": "Seasons 2 & 4. The villains have divorces behind them. From whom?", "spans": {"group": "villains", "steps": ["divorces"], "seasons": "Seasons 2 & 4"}}
+{"form": "v-characters-006", "style": "plain", "q": "Which kids appear in seasons 4 and 5?", "spans": {"group": "kids", "seasons": "seasons 4 and 5"}}
+{"form": "v-characters-006", "style": "chatty", "q": "I'm trying to keep track across the time jump, so who are all the kids on the show in season 4 or season 5?", "spans": {"group": "kids", "seasons": "season 4 or season 5"}}
+{"form": "v-characters-006", "style": "terse", "q": "kids list s4-5", "spans": {"group": "kids", "seasons": "s4-5"}}
+{"form": "v-characters-006", "style": "reworded", "q": "Name every character counted among the kids during the fourth and fifth seasons.", "spans": {"group": "kids", "seasons": "the fourth and fifth seasons"}}
+{"form": "v-characters-006", "style": "casual-names", "q": "who are the youngsters in seasons four and five", "spans": {"group": "youngsters", "seasons": "seasons four and five"}}
+{"form": "v-characters-006", "style": "free", "q": "Seasons 4-5. The kids. Full roster, please.", "spans": {"group": "kids", "seasons": "Seasons 4-5"}}
+{"form": "v-characters-010", "style": "plain", "q": "Which neighbors appear in seasons 4 and 6?", "spans": {"group": "neighbors", "seasons": "seasons 4 and 6"}}
+{"form": "v-characters-010", "style": "chatty", "q": "I can never remember who's around when, so who are the neighbors in season 4 and season 6?", "spans": {"group": "neighbors", "seasons": "season 4 and season 6"}}
+{"form": "v-characters-010", "style": "terse", "q": "neighbors s4 s6", "spans": {"group": "neighbors", "seasons": "s4 s6"}}
+{"form": "v-characters-010", "style": "reworded", "q": "Taking the fourth and sixth seasons, which characters make up the neighbors?", "spans": {"group": "neighbors", "seasons": "the fourth and sixth seasons"}}
+{"form": "v-characters-010", "style": "casual-names", "q": "who are the other folks on the lane in seasons four and six", "spans": {"group": "other folks on the lane", "seasons": "seasons four and six"}}
+{"form": "v-characters-010", "style": "free", "q": "Seasons 4 & 6. Who counts as one of the neighbors?", "spans": {"group": "neighbors", "seasons": "Seasons 4 & 6"}}
+{"form": "v-characters-019", "style": "plain", "q": "Which characters are the kids in season 2 and season 8?", "spans": {"group": "kids", "seasons": "season 2 and season 8"}}
+{"form": "v-characters-019", "style": "chatty", "q": "comparing the early cast with the last one, who do we have for kids in seasons 2 and 8?", "spans": {"group": "kids", "seasons": "seasons 2 and 8"}}
+{"form": "v-characters-019", "style": "terse", "q": "kids s2 s8 list", "spans": {"group": "kids", "seasons": "s2 s8"}}
+{"form": "v-characters-019", "style": "reworded", "q": "Give the names of everyone among the kids who shows up in the second or the eighth season.", "spans": {"group": "kids", "seasons": "the second or the eighth season"}}
+{"form": "v-characters-019", "style": "casual-names", "q": "the teens and little ones in seasons two and eight, who are they", "spans": {"group": "teens and little ones", "seasons": "seasons two and eight"}}
+{"form": "v-characters-019", "style": "free", "q": "Seasons 2 & 8: every one of the kids, by name.", "spans": {"group": "kids", "seasons": "Seasons 2 & 8"}}
+{"form": "v-characters-032", "style": "plain", "q": "Which villains appear in seasons 1 through 3?", "spans": {"group": "villains", "seasons": "seasons 1 through 3"}}
+{"form": "v-characters-032", "style": "chatty", "q": "the early years were the best if you ask me, so who are the villains from season 1 to season 3?", "spans": {"group": "villains", "seasons": "season 1 to season 3"}}
+{"form": "v-characters-032", "style": "terse", "q": "villains s1-3", "spans": {"group": "villains", "seasons": "s1-3"}}
+{"form": "v-characters-032", "style": "reworded", "q": "Through season 3, which characters does the show count among its villains?", "spans": {"group": "villains", "seasons": "Through season 3"}}
+{"form": "v-characters-032", "style": "casual-names", "q": "who are the big bads in seasons one to three", "spans": {"group": "big bads", "seasons": "seasons one to three"}}
+{"form": "v-characters-032", "style": "free", "q": "Before season 4. Villains. Names?", "spans": {"group": "Villains", "seasons": "Before season 4"}}
+{"form": "v-characters-036", "style": "plain", "q": "Which housewives appear in seasons 1 and 7?", "spans": {"group": "housewives", "seasons": "seasons 1 and 7"}}
+{"form": "v-characters-036", "style": "chatty", "q": "I'd like to compare the two lineups, so who are the housewives in season 1 and season 7?", "spans": {"group": "housewives", "seasons": "season 1 and season 7"}}
+{"form": "v-characters-036", "style": "terse", "q": "housewives s1 s7", "spans": {"group": "housewives", "seasons": "s1 s7"}}
+{"form": "v-characters-036", "style": "reworded", "q": "Taking the first and seventh seasons, who is counted among the housewives?", "spans": {"group": "housewives", "seasons": "the first and seventh seasons"}}
+{"form": "v-characters-036", "style": "casual-names", "q": "who are the leading ladies in seasons one and seven", "spans": {"group": "leading ladies", "seasons": "seasons one and seven"}}
+{"form": "v-characters-036", "style": "free", "q": "Seasons 1 & 7. The housewives, every one of them.", "spans": {"group": "housewives", "seasons": "Seasons 1 & 7"}}
+{"form": "v-characters-037", "style": "plain", "q": "Which of the characters are neighbors in seasons 2 and 6?", "spans": {"group": "neighbors", "seasons": "seasons 2 and 6"}}
+{"form": "v-characters-037", "style": "chatty", "q": "quick one for my notes, who were the neighbors in season 2 and in season 6?", "spans": {"group": "neighbors", "seasons": "season 2 and in season 6"}}
+{"form": "v-characters-037", "style": "terse", "q": "neighbors list s2 s6", "spans": {"group": "neighbors", "seasons": "s2 s6"}}
+{"form": "v-characters-037", "style": "reworded", "q": "List the characters classed as neighbors in the second and sixth seasons.", "spans": {"group": "neighbors", "seasons": "the second and sixth seasons"}}
+{"form": "v-characters-037", "style": "casual-names", "q": "the rest of the street in seasons two and six, who's that", "spans": {"group": "the rest of the street", "seasons": "seasons two and six"}}
+{"form": "v-characters-037", "style": "free", "q": "Seasons 2 & 6: neighbors. Names, please.", "spans": {"group": "neighbors", "seasons": "Seasons 2 & 6"}}
+{"form": "v-relationships-012", "style": "plain", "q": "Which couples are divorced in seasons 2 and 5?", "spans": {"steps": ["divorced"], "seasons": "seasons 2 and 5"}}
+{"form": "v-relationships-012", "style": "chatty", "q": "marriages never seemed to last on that street, so who's an ex-husband or ex-wife of whom in season 2 and season 5?", "spans": {"steps": ["an ex-husband or ex-wife"], "seasons": "season 2 and season 5"}}
+{"form": "v-relationships-012", "style": "terse", "q": "all ex-spouses s2 s5", "spans": {"steps": ["ex-spouses"], "seasons": "s2 s5"}}
+{"form": "v-relationships-012", "style": "reworded", "q": "Taking the second and fifth seasons, give every pair of former spouses on record.", "spans": {"steps": ["former spouses"], "seasons": "the second and fifth seasons"}}
+{"form": "v-relationships-012", "style": "casual-names", "q": "who's divorced from who in seasons two and five", "spans": {"steps": ["divorced from"], "seasons": "seasons two and five"}}
+{"form": "v-relationships-012", "style": "free", "q": "Seasons 2 & 5. Every divorce, both names each.", "spans": {"steps": ["divorce"], "seasons": "Seasons 2 & 5"}}
+{"form": "v-kin-017", "style": "plain", "q": "Who are Matthew Applewhite's grandmother and grandfather?", "spans": {"people": ["Matthew Applewhite"], "steps": ["grandmother and grandfather"]}}
+{"form": "v-kin-017", "style": "chatty", "q": "going back a generation further than the show does, who are Matthew Applewhite's grandparents?", "spans": {"people": ["Matthew Applewhite"], "steps": ["grandparents"]}}
+{"form": "v-kin-017", "style": "terse", "q": "matthew applewhite grandparents", "spans": {"people": ["matthew applewhite"], "steps": ["grandparents"]}}
+{"form": "v-kin-017", "style": "reworded", "q": "Whose grandson is Matthew Applewhite?", "spans": {"people": ["Matthew Applewhite"], "steps": ["grandson"]}}
+{"form": "v-kin-017", "style": "casual-names", "q": "who are matthew's grandma and grandpa", "spans": {"people": ["matthew"], "steps": ["grandma and grandpa"]}}
+{"form": "v-kin-017", "style": "free", "q": "Two generations up from Matthew Applewhite: who's there?", "spans": {"people": ["Matthew Applewhite"], "steps": ["Two generations up"]}}

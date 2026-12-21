@@ -1,0 +1,72 @@
+{"form": "v-kin-040", "style": "plain", "q": "Who are the brothers and sisters of Juanita Solis?", "spans": {"people": ["Juanita Solis"], "steps": ["brothers and sisters"]}}
+{"form": "v-kin-040", "style": "chatty", "q": "family trees on this show get messy, so who are Juanita Solis's siblings, half and step ones included?", "spans": {"people": ["Juanita Solis"], "steps": ["siblings"]}}
+{"form": "v-kin-040", "style": "terse", "q": "juanita solis siblings", "spans": {"people": ["juanita solis"], "steps": ["siblings"]}}
+{"form": "v-kin-040", "style": "reworded", "q": "Juanita Solis is sister to which characters?", "spans": {"people": ["Juanita Solis"], "steps": ["sister to"]}}
+{"form": "v-kin-040", "style": "casual-names", "q": "who's juanita solis got for a brother or sister", "spans": {"people": ["juanita solis"], "steps": ["a brother or sister"]}}
+{"form": "v-kin-040", "style": "free", "q": "Looking for Juanita Solis's sibs. Names?", "spans": {"people": ["Juanita Solis"], "steps": ["sibs"]}}
+{"form": "v-kin-043", "style": "plain", "q": "Who are Angie Bolen's grandfather and grandmother?", "spans": {"people": ["Angie Bolen"], "steps": ["grandfather and grandmother"]}}
+{"form": "v-kin-043", "style": "chatty", "q": "her past is such a mystery, so do we know who Angie Bolen's grandparents are?", "spans": {"people": ["Angie Bolen"], "steps": ["grandparents"]}}
+{"form": "v-kin-043", "style": "terse", "q": "angie bolen grandparents", "spans": {"people": ["angie bolen"], "steps": ["grandparents"]}}
+{"form": "v-kin-043", "style": "reworded", "q": "Angie Bolen is a granddaughter of whom?", "spans": {"people": ["Angie Bolen"], "steps": ["a granddaughter of"]}}
+{"form": "v-kin-043", "style": "casual-names", "q": "who are angie's nan and granddad", "spans": {"people": ["angie"], "steps": ["nan and granddad"]}}
+{"form": "v-kin-043", "style": "free", "q": "Angie Bolen's grandparents on either side. Any names?", "spans": {"people": ["Angie Bolen"], "steps": ["grandparents"]}}
+{"form": "v-yesno-039", "style": "plain", "q": "Is Noah Taylor a friend of Karen McCluskey?", "spans": {"people": ["Noah Taylor", "Karen McCluskey"], "steps": ["a friend of"]}}
+{"form": "v-yesno-039", "style": "chatty", "q": "two cranky old-timers, so I wondered, were Noah Taylor and Karen McCluskey ever friends?", "spans": {"people": ["Noah Taylor", "Karen McCluskey"], "steps": ["friends"]}}
+{"form": "v-yesno-039", "style": "terse", "q": "noah taylor karen mccluskey friends yes or no", "spans": {"people": ["noah taylor", "karen mccluskey"], "steps": ["friends"]}}
+{"form": "v-yesno-039", "style": "reworded", "q": "Would it be right to say Noah Taylor and Karen McCluskey were on friendly terms?", "spans": {"people": ["Noah Taylor", "Karen McCluskey"], "steps": ["on friendly terms"]}}
+{"form": "v-yesno-039", "style": "casual-names", "q": "noah and Mrs. McCluskey, pals or not?", "spans": {"people": ["noah", "Mrs. McCluskey"], "steps": ["pals"]}}
+{"form": "v-yesno-039", "style": "free", "q": "Friendship between Noah Taylor and Karen McCluskey: did it exist?", "spans": {"people": ["Noah Taylor", "Karen McCluskey"], "steps": ["Friendship"]}}
+{"form": "v-yesno-054", "style": "plain", "q": "Is Libby Collins an enemy of Ana Solis?", "spans": {"people": ["Libby Collins", "Ana Solis"], "steps": ["an enemy of"]}}
+{"form": "v-yesno-054", "style": "chatty", "q": "this just crossed my mind, were Libby Collins and Ana Solis in conflict at any point?", "spans": {"people": ["Libby Collins", "Ana Solis"], "steps": ["in conflict"]}}
+{"form": "v-yesno-054", "style": "terse", "q": "libby collins ana solis enemies?", "spans": {"people": ["libby collins", "ana solis"], "steps": ["enemies"]}}
+{"form": "v-yesno-054", "style": "reworded", "q": "Did Libby Collins and Ana Solis ever clash as foes or rivals?", "spans": {"people": ["Libby Collins", "Ana Solis"], "steps": ["clash as foes or rivals"]}}
+{"form": "v-yesno-054", "style": "casual-names", "q": "did libby and ana have beef", "spans": {"people": ["libby", "ana"], "steps": ["have beef"]}}
+{"form": "v-yesno-054", "style": "free", "q": "Bad blood between Libby Collins and Ana Solis. True or false?", "spans": {"people": ["Libby Collins", "Ana Solis"], "steps": ["Bad blood"]}}
+{"form": "v-yesno-059", "style": "plain", "q": "Was Ben Faulkner killed by Victor Lang?", "spans": {"people": ["Victor Lang", "Ben Faulkner"], "steps": ["killed by"]}}
+{"form": "v-yesno-059", "style": "chatty", "q": "I may be mixing up my storylines here, but is Victor Lang the one who killed Ben Faulkner?", "spans": {"people": ["Victor Lang", "Ben Faulkner"], "steps": ["killed"]}}
+{"form": "v-yesno-059", "style": "terse", "q": "victor lang killed ben faulkner true?", "spans": {"people": ["victor lang", "ben faulkner"], "steps": ["killed"]}}
+{"form": "v-yesno-059", "style": "reworded", "q": "Is Victor Lang responsible for the death of Ben Faulkner?", "spans": {"people": ["Victor Lang", "Ben Faulkner"], "steps": ["responsible for the death of"]}}
+{"form": "v-yesno-059", "style": "casual-names", "q": "was it Mayor Lang who offed ben", "spans": {"people": ["Mayor Lang", "ben"], "steps": ["offed"]}}
+{"form": "v-yesno-059", "style": "free", "q": "Victor Lang as Ben Faulkner's killer: yes or no?", "spans": {"people": ["Victor Lang", "Ben Faulkner"], "steps": ["killer"]}}
+{"form": "v-topic-003", "style": "plain", "q": "Who was blackmailed over a house that burned down?", "spans": {"topic": "blackmailed over a house that burned down"}}
+{"form": "v-topic-003", "style": "chatty", "q": "there was that whole thing early on where someone's house went up in flames and a neighbor used it for blackmail, who was involved in that?", "spans": {"topic": "house went up in flames and a neighbor used it for blackmail"}}
+{"form": "v-topic-003", "style": "terse", "q": "house fire blackmail who", "spans": {"topic": "house fire blackmail"}}
+{"form": "v-topic-003", "style": "reworded", "q": "Suspicion over who set a house ablaze turned into extortion. Which characters were on each side of it?", "spans": {"topic": "Suspicion over who set a house ablaze turned into extortion"}}
+{"form": "v-topic-003", "style": "casual-names", "q": "who got shaken down over the burnt-down house", "spans": {"topic": "shaken down over the burnt-down house"}}
+{"form": "v-topic-003", "style": "free", "q": "The house-burning suspicion that became a blackmail scheme. Who suspected whom?", "spans": {"topic": "house-burning suspicion that became a blackmail scheme"}}
+{"form": "v-topic-014", "style": "plain", "q": "Who was held hostage by the strangler and had her baby delivered by him?", "spans": {"topic": "held hostage by the strangler"}}
+{"form": "v-topic-014", "style": "chatty", "q": "I vaguely remember a hostage situation where the strangler ends up delivering a baby, who were the two people in that?", "spans": {"topic": "the strangler ends up delivering a baby"}}
+{"form": "v-topic-014", "style": "terse", "q": "strangler hostage baby delivery who", "spans": {"topic": "strangler hostage baby delivery"}}
+{"form": "v-topic-014", "style": "reworded", "q": "A troubled young man was given a home to get him away from an abusive mother. Who took him in, and who was he?", "spans": {"topic": "given a home to get him away from an abusive mother"}}
+{"form": "v-topic-014", "style": "casual-names", "q": "who let the strangler crash at their place before finding out what he'd done", "spans": {"topic": "let the strangler crash at their place"}}
+{"form": "v-topic-014", "style": "free", "q": "Hostage-taker lets his captive turn him in to the police. Which storyline, which people?", "spans": {"topic": "lets his captive turn him in"}}
+{"form": "v-topic-017", "style": "plain", "q": "Who visited her father-in-law in prison?", "spans": {"topic": "visited her father-in-law in prison"}}
+{"form": "v-topic-017", "style": "chatty", "q": "there's a prison visit where a woman is upset that her child's grandfather feels no remorse for a murder, who are those two?", "spans": {"topic": "her child's grandfather feels no remorse for a murder"}}
+{"form": "v-topic-017", "style": "terse", "q": "prison visit father-in-law no remorse who", "spans": {"topic": "prison visit father-in-law no remorse"}}
+{"form": "v-topic-017", "style": "reworded", "q": "An inmate showed no regret for the killing he had done, and it troubled the relative who came to see him. Who were they?", "spans": {"topic": "showed no regret for the killing he had done"}}
+{"form": "v-topic-017", "style": "casual-names", "q": "who went to see their kid's grandpa behind bars", "spans": {"topic": "kid's grandpa behind bars"}}
+{"form": "v-topic-017", "style": "free", "q": "Unrepentant murderer, visiting daughter-in-law. Names?", "spans": {"topic": "Unrepentant murderer, visiting daughter-in-law"}}
+{"form": "v-topic-039", "style": "plain", "q": "Who was protected from a loan shark?", "spans": {"topic": "loan shark"}}
+{"form": "v-topic-039", "style": "chatty", "q": "I remember a loan shark turning up and a neighbor stepping in, who was that about?", "spans": {"topic": "loan shark"}}
+{"form": "v-topic-039", "style": "terse", "q": "loan shark storyline who involved", "spans": {"topic": "loan shark"}}
+{"form": "v-topic-039", "style": "reworded", "q": "Someone owed money to a dangerous lender and a friend stood between them. Who were the debtor and the protector?", "spans": {"topic": "owed money to a dangerous lender"}}
+{"form": "v-topic-039", "style": "casual-names", "q": "who had the loan shark after them and who stepped in", "spans": {"topic": "loan shark"}}
+{"form": "v-topic-039", "style": "free", "q": "Trouble with a loan shark: who shielded whom?", "spans": {"topic": "loan shark"}}
+{"form": "v-topic-045", "style": "plain", "q": "Who was made to look senile after investigating someone?", "spans": {"topic": "made to look senile"}}
+{"form": "v-topic-045", "style": "chatty", "q": "there's a plot where somebody gets snooped on and gets back at the snooper by making her seem like she's losing her mind, who were they?", "spans": {"topic": "making her seem like she's losing her mind"}}
+{"form": "v-topic-045", "style": "terse", "q": "made to look senile revenge who", "spans": {"topic": "made to look senile"}}
+{"form": "v-topic-045", "style": "reworded", "q": "One resident dug into a newcomer's past, and he struck back by convincing people her memory was going. Who were the two?", "spans": {"topic": "convincing people her memory was going"}}
+{"form": "v-topic-045", "style": "casual-names", "q": "who got gaslit into looking senile for poking around", "spans": {"topic": "gaslit into looking senile"}}
+{"form": "v-topic-045", "style": "free", "q": "Distrust, snooping, then a senility smear as payback. Which pair?", "spans": {"topic": "senility smear"}}
+{"form": "v-topic-050", "style": "plain", "q": "Who was promoted to vice president of a catering company?", "spans": {"topic": "promoted to vice president of a catering company"}}
+{"form": "v-topic-050", "style": "chatty", "q": "someone got hired into the catering business and shot up to vice president really fast, who hired him and who was he?", "spans": {"topic": "hired into the catering business and shot up to vice president"}}
+{"form": "v-topic-050", "style": "terse", "q": "catering company vice president promotion who", "spans": {"topic": "catering company vice president promotion"}}
+{"form": "v-topic-050", "style": "reworded", "q": "A new hire at a catering firm was made its vice president. Who did the hiring and who was hired?", "spans": {"topic": "made its vice president"}}
+{"form": "v-topic-050", "style": "casual-names", "q": "who got bumped up to VP at the catering place", "spans": {"topic": "bumped up to VP at the catering place"}}
+{"form": "v-topic-050", "style": "free", "q": "Catering company org chart: who's the boss that named a vice president, and who got the title?", "spans": {"topic": "named a vice president"}}
+{"form": "v-topic-060", "style": "plain", "q": "Who was driving in the car accident that killed a mother and her daughter?", "spans": {"topic": "car accident that killed a mother and her daughter"}}
+{"form": "v-topic-060", "style": "chatty", "q": "this one always gets me, there was a crash where a mother and child died and somebody else took the blame, who was really at the wheel?", "spans": {"topic": "a crash where a mother and child died"}}
+{"form": "v-topic-060", "style": "terse", "q": "car crash mother daughter killed who took blame", "spans": {"topic": "car crash mother daughter killed"}}
+{"form": "v-topic-060", "style": "reworded", "q": "Two people died in a road collision, and the person who took responsibility was not the driver. Who were the driver, the victims and the one who took the fall?", "spans": {"topic": "road collision"}}
+{"form": "v-topic-060", "style": "casual-names", "q": "who took the rap for the car wreck that killed two people", "spans": {"topic": "car wreck that killed two people"}}
+{"form": "v-topic-060", "style": "free", "q": "Fatal collision, wrong person blamed. Who's who?", "spans": {"topic": "Fatal collision, wrong person blamed"}}

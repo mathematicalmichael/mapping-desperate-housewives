@@ -1,0 +1,72 @@
+{"form": "v-hop-018", "style": "plain", "q": "Who was Ellie Leonard killed by?", "spans": {"people": ["Ellie Leonard"], "steps": ["killed by"]}}
+{"form": "v-hop-018", "style": "chatty", "q": "that episode still upsets me, who was it that ended up killing Ellie Leonard?", "spans": {"people": ["Ellie Leonard"], "steps": ["killing"]}}
+{"form": "v-hop-018", "style": "terse", "q": "ellie leonard killer", "spans": {"people": ["ellie leonard"], "steps": ["killer"]}}
+{"form": "v-hop-018", "style": "reworded", "q": "Ellie Leonard died at the hands of which character?", "spans": {"people": ["Ellie Leonard"], "steps": ["died at the hands of"]}}
+{"form": "v-hop-018", "style": "casual-names", "q": "who killed ellie", "spans": {"people": ["ellie"], "steps": ["killed"]}}
+{"form": "v-hop-018", "style": "free", "q": "Name the person who caused the death of Ellie Leonard.", "spans": {"people": ["Ellie Leonard"], "steps": ["caused the death of"]}}
+{"form": "v-hop-021", "style": "plain", "q": "Who does Roy Bender count as a friend?", "spans": {"people": ["Roy Bender"], "steps": ["a friend"]}}
+{"form": "v-hop-021", "style": "chatty", "q": "he seems like a guy with poker buddies, so who's friends with Roy Bender on the show?", "spans": {"people": ["Roy Bender"], "steps": ["friends with"]}}
+{"form": "v-hop-021", "style": "terse", "q": "roy bender friends", "spans": {"people": ["roy bender"], "steps": ["friends"]}}
+{"form": "v-hop-021", "style": "reworded", "q": "Which characters are on friendly terms with Roy Bender?", "spans": {"people": ["Roy Bender"], "steps": ["on friendly terms with"]}}
+{"form": "v-hop-021", "style": "casual-names", "q": "roy's pals, who are they", "spans": {"people": ["roy"], "steps": ["pals"]}}
+{"form": "v-hop-021", "style": "free", "q": "Any idea who Roy Bender's mates are?", "spans": {"people": ["Roy Bender"], "steps": ["mates"]}}
+{"form": "v-hop-029", "style": "plain", "q": "Who were the children of Juanita \"Mama\" Solis in season 3?", "spans": {"people": ["Juanita \"Mama\" Solis"], "steps": ["children"], "seasons": "season 3"}}
+{"form": "v-hop-029", "style": "chatty", "q": "quick sanity check on the family tree, who did Juanita \"Mama\" Solis have as a son or daughter in season 3?", "spans": {"people": ["Juanita \"Mama\" Solis"], "steps": ["a son or daughter"], "seasons": "season 3"}}
+{"form": "v-hop-029", "style": "terse", "q": "juanita solis sr children s3", "spans": {"people": ["juanita solis sr"], "steps": ["children"], "seasons": "s3"}}
+{"form": "v-hop-029", "style": "reworded", "q": "In the third season, whose mother was Juanita \"Mama\" Solis?", "spans": {"people": ["Juanita \"Mama\" Solis"], "steps": ["mother"], "seasons": "the third season"}}
+{"form": "v-hop-029", "style": "casual-names", "q": "mama solis's kids in season three?", "spans": {"people": ["mama solis"], "steps": ["kids"], "seasons": "season three"}}
+{"form": "v-hop-029", "style": "free", "q": "Looking for the offspring of Juanita \"Mama\" Solis, season 3 only.", "spans": {"people": ["Juanita \"Mama\" Solis"], "steps": ["offspring"], "seasons": "season 3"}}
+{"form": "v-hop-030", "style": "plain", "q": "Who were Susan Mayer's relatives in seasons 1 and 2?", "spans": {"people": ["Susan Mayer"], "steps": ["relatives"], "seasons": "seasons 1 and 2"}}
+{"form": "v-hop-030", "style": "chatty", "q": "going back to when it all started, who made up Susan Mayer's family during the first two seasons?", "spans": {"people": ["Susan Mayer"], "steps": ["family"], "seasons": "the first two seasons"}}
+{"form": "v-hop-030", "style": "terse", "q": "susan mayer family members s1-2", "spans": {"people": ["susan mayer"], "steps": ["family members"], "seasons": "s1-2"}}
+{"form": "v-hop-030", "style": "reworded", "q": "Which people were related to Susan Mayer, by blood or by marriage, before season 3?", "spans": {"people": ["Susan Mayer"], "steps": ["related to"], "seasons": "before season 3"}}
+{"form": "v-hop-030", "style": "casual-names", "q": "who's kin to susie in seasons one and two", "spans": {"people": ["susie"], "steps": ["kin to"], "seasons": "seasons one and two"}}
+{"form": "v-hop-030", "style": "free", "q": "Seasons 1-2. Map out Susan Mayer's family for me: spouses, exes, parents, children, the lot.", "spans": {"people": ["Susan Mayer"], "steps": ["family"], "seasons": "Seasons 1-2"}}
+{"form": "v-hop-038", "style": "plain", "q": "Who was Ellie Leonard in conflict with in season 2?", "spans": {"people": ["Ellie Leonard"], "steps": ["in conflict with"], "seasons": "season 2"}}
+{"form": "v-hop-038", "style": "chatty", "q": "indulge me on this one, who were Ellie Leonard's enemies back in season 2?", "spans": {"people": ["Ellie Leonard"], "steps": ["enemies"], "seasons": "season 2"}}
+{"form": "v-hop-038", "style": "terse", "q": "ellie leonard enemies season 2", "spans": {"people": ["ellie leonard"], "steps": ["enemies"], "seasons": "season 2"}}
+{"form": "v-hop-038", "style": "reworded", "q": "During the second season, which characters stood against Ellie Leonard as rivals or foes?", "spans": {"people": ["Ellie Leonard"], "steps": ["rivals or foes"], "seasons": "the second season"}}
+{"form": "v-hop-038", "style": "casual-names", "q": "who had it in for ellie in s2", "spans": {"people": ["ellie"], "steps": ["had it in for"], "seasons": "s2"}}
+{"form": "v-hop-038", "style": "free", "q": "Ellie Leonard's adversaries. Season two only. Go.", "spans": {"people": ["Ellie Leonard"], "steps": ["adversaries"], "seasons": "Season two"}}
+{"form": "v-hop-046", "style": "plain", "q": "Who did Katherine Mayfair have working relationships with?", "spans": {"people": ["Katherine Mayfair"], "steps": ["working relationships with"]}}
+{"form": "v-hop-046", "style": "chatty", "q": "between the catering and whatever came before, who was in Katherine Mayfair's professional life?", "spans": {"people": ["Katherine Mayfair"], "steps": ["professional life"]}}
+{"form": "v-hop-046", "style": "terse", "q": "katherine mayfair work contacts", "spans": {"people": ["katherine mayfair"], "steps": ["work contacts"]}}
+{"form": "v-hop-046", "style": "reworded", "q": "Employers, staff, business partners, doctors and the like: who filled those roles for Katherine Mayfair?", "spans": {"people": ["Katherine Mayfair"], "steps": ["Employers, staff, business partners, doctors and the like"]}}
+{"form": "v-hop-046", "style": "casual-names", "q": "who's kathy dealt with on the job", "spans": {"people": ["kathy"], "steps": ["dealt with on the job"]}}
+{"form": "v-hop-046", "style": "free", "q": "Can you list the people tied to Katherine Mayfair through work?", "spans": {"people": ["Katherine Mayfair"], "steps": ["through work"]}}
+{"form": "v-hop-054", "style": "plain", "q": "Who was Ben Faulkner married to in season 1?", "spans": {"people": ["Ben Faulkner"], "steps": ["married to"], "seasons": "season 1"}}
+{"form": "v-hop-054", "style": "chatty", "q": "for a timeline I'm building, who was Ben Faulkner's wife or husband in season 1?", "spans": {"people": ["Ben Faulkner"], "steps": ["wife or husband"], "seasons": "season 1"}}
+{"form": "v-hop-054", "style": "terse", "q": "ben faulkner spouse season 1", "spans": {"people": ["ben faulkner"], "steps": ["spouse"], "seasons": "season 1"}}
+{"form": "v-hop-054", "style": "reworded", "q": "Ben Faulkner was wed to whom during the first season?", "spans": {"people": ["Ben Faulkner"], "steps": ["wed to"], "seasons": "the first season"}}
+{"form": "v-hop-054", "style": "casual-names", "q": "ben's marriages in season one, who to", "spans": {"people": ["ben"], "steps": ["marriages"], "seasons": "season one"}}
+{"form": "v-hop-054", "style": "free", "q": "Season 1 only: who had Ben Faulkner as a husband?", "spans": {"people": ["Ben Faulkner"], "steps": ["as a husband"], "seasons": "Season 1"}}
+{"form": "v-hop-061", "style": "plain", "q": "Who was friends with Wayne Davis?", "spans": {"people": ["Wayne Davis"], "steps": ["friends with"]}}
+{"form": "v-hop-061", "style": "chatty", "q": "even a guy like that must have had somebody on his side, so who were the friends of Wayne Davis?", "spans": {"people": ["Wayne Davis"], "steps": ["friends"]}}
+{"form": "v-hop-061", "style": "terse", "q": "wayne davis friends", "spans": {"people": ["wayne davis"], "steps": ["friends"]}}
+{"form": "v-hop-061", "style": "reworded", "q": "Wayne Davis counted which characters as his buddies?", "spans": {"people": ["Wayne Davis"], "steps": ["buddies"]}}
+{"form": "v-hop-061", "style": "casual-names", "q": "wayne's pals?", "spans": {"people": ["wayne"], "steps": ["pals"]}}
+{"form": "v-hop-061", "style": "free", "q": "Do we know who Wayne Davis hung around with as a friend?", "spans": {"people": ["Wayne Davis"], "steps": ["as a friend"]}}
+{"form": "v-hop-078", "style": "plain", "q": "Who did Amber James go out with?", "spans": {"people": ["Amber James"], "steps": ["go out with"]}}
+{"form": "v-hop-078", "style": "chatty", "q": "she turns up out of the blue with big news, so who had Amber James been dating?", "spans": {"people": ["Amber James"], "steps": ["dating"]}}
+{"form": "v-hop-078", "style": "terse", "q": "amber james dating history", "spans": {"people": ["amber james"], "steps": ["dating history"]}}
+{"form": "v-hop-078", "style": "reworded", "q": "Amber James was the girlfriend of which characters?", "spans": {"people": ["Amber James"], "steps": ["the girlfriend of"]}}
+{"form": "v-hop-078", "style": "casual-names", "q": "who's amber dated", "spans": {"people": ["amber"], "steps": ["dated"]}}
+{"form": "v-hop-078", "style": "free", "q": "Find me everyone Amber James was seeing.", "spans": {"people": ["Amber James"], "steps": ["seeing"]}}
+{"form": "v-hop-095", "style": "plain", "q": "Who are the parents of Katherine Mayfair?", "spans": {"people": ["Katherine Mayfair"], "steps": ["parents"]}}
+{"form": "v-hop-095", "style": "chatty", "q": "we hear a lot about her past, but who are Katherine Mayfair's mother and father?", "spans": {"people": ["Katherine Mayfair"], "steps": ["mother and father"]}}
+{"form": "v-hop-095", "style": "terse", "q": "katherine mayfair parents", "spans": {"people": ["katherine mayfair"], "steps": ["parents"]}}
+{"form": "v-hop-095", "style": "reworded", "q": "Katherine Mayfair is the daughter of whom?", "spans": {"people": ["Katherine Mayfair"], "steps": ["the daughter of"]}}
+{"form": "v-hop-095", "style": "casual-names", "q": "who are Mrs. Mayfair's folks", "spans": {"people": ["Mrs. Mayfair"], "steps": ["folks"]}}
+{"form": "v-hop-095", "style": "free", "q": "Katherine Mayfair's mom and dad, step or adoptive included. Names?", "spans": {"people": ["Katherine Mayfair"], "steps": ["mom and dad"]}}
+{"form": "v-hop-119", "style": "plain", "q": "Who did Susan Mayer have work ties with in seasons 1 to 4?", "spans": {"people": ["Susan Mayer"], "steps": ["work ties with"], "seasons": "seasons 1 to 4"}}
+{"form": "v-hop-119", "style": "chatty", "q": "she illustrated books at home mostly, but who did Susan Mayer deal with professionally over the first four seasons?", "spans": {"people": ["Susan Mayer"], "steps": ["deal with professionally"], "seasons": "the first four seasons"}}
+{"form": "v-hop-119", "style": "terse", "q": "susan mayer work relationships s1-4", "spans": {"people": ["susan mayer"], "steps": ["work relationships"], "seasons": "s1-4"}}
+{"form": "v-hop-119", "style": "reworded", "q": "Before season 5, which characters were professional contacts of Susan Mayer?", "spans": {"people": ["Susan Mayer"], "steps": ["professional contacts"], "seasons": "Before season 5"}}
+{"form": "v-hop-119", "style": "casual-names", "q": "susan delfino's bosses, colleagues, doctors, lawyers and such in seasons one through four", "spans": {"people": ["susan delfino"], "steps": ["bosses, colleagues, doctors, lawyers and such"], "seasons": "seasons one through four"}}
+{"form": "v-hop-119", "style": "free", "q": "Seasons 1-4: who's connected to Susan Mayer on the work side of things?", "spans": {"people": ["Susan Mayer"], "steps": ["on the work side"], "seasons": "Seasons 1-4"}}
+{"form": "v-hop-143", "style": "plain", "q": "Who has dated Deirdre Taylor?", "spans": {"people": ["Deirdre Taylor"], "steps": ["dated"]}}
+{"form": "v-hop-143", "style": "chatty", "q": "her backstory is so sad, who was Deirdre Taylor going out with?", "spans": {"people": ["Deirdre Taylor"], "steps": ["going out with"]}}
+{"form": "v-hop-143", "style": "terse", "q": "deirdre taylor dating partners", "spans": {"people": ["deirdre taylor"], "steps": ["dating partners"]}}
+{"form": "v-hop-143", "style": "reworded", "q": "Which characters were in a dating relationship with Deirdre Taylor?", "spans": {"people": ["Deirdre Taylor"], "steps": ["in a dating relationship with"]}}
+{"form": "v-hop-143", "style": "casual-names", "q": "who'd dierdre go steady with", "spans": {"people": ["dierdre"], "steps": ["go steady with"]}}
+{"form": "v-hop-143", "style": "free", "q": "Whose girlfriend was Deirdre Taylor?", "spans": {"people": ["Deirdre Taylor"], "steps": ["girlfriend"]}}

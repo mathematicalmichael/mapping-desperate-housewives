@@ -1,0 +1,72 @@
+{"form": "v-grouplist-043", "style": "plain", "q": "Which people were the neighbors dating in seasons 1 to 4?", "spans": {"group": "neighbors", "steps": ["dating"], "seasons": "seasons 1 to 4"}}
+{"form": "v-grouplist-043", "style": "chatty", "q": "the supporting cast had love lives too, so who were the boyfriends and girlfriends of the neighbors during the first four seasons?", "spans": {"group": "neighbors", "steps": ["boyfriends and girlfriends"], "seasons": "the first four seasons"}}
+{"form": "v-grouplist-043", "style": "terse", "q": "neighbors dating partners s1-4", "spans": {"group": "neighbors", "steps": ["dating partners"], "seasons": "s1-4"}}
+{"form": "v-grouplist-043", "style": "reworded", "q": "Before season 5, with whom did the neighbours go out?", "spans": {"group": "neighbours", "steps": ["go out"], "seasons": "Before season 5"}}
+{"form": "v-grouplist-043", "style": "casual-names", "q": "who did the neighbor crowd date in seasons 1-4", "spans": {"group": "neighbor crowd", "steps": ["date"], "seasons": "seasons 1-4"}}
+{"form": "v-grouplist-043", "style": "free", "q": "First four seasons. Any neighbor. Anyone they dated. One list.", "spans": {"group": "neighbor", "steps": ["dated"], "seasons": "First four seasons"}}
+{"form": "v-characters-002", "style": "plain", "q": "Which kids appear in seasons 1 and 3?", "spans": {"group": "kids", "seasons": "seasons 1 and 3"}}
+{"form": "v-characters-002", "style": "chatty", "q": "I'm making flashcards of the younger cast, so who are the children in season 1 and season 3?", "spans": {"group": "children", "seasons": "season 1 and season 3"}}
+{"form": "v-characters-002", "style": "terse", "q": "kids s1 s3", "spans": {"group": "kids", "seasons": "s1 s3"}}
+{"form": "v-characters-002", "style": "reworded", "q": "Who counts among the children in the first and third seasons?", "spans": {"group": "children", "seasons": "the first and third seasons"}}
+{"form": "v-characters-002", "style": "casual-names", "q": "who are the kiddies in seasons 1 & 3", "spans": {"group": "kiddies", "seasons": "seasons 1 & 3"}}
+{"form": "v-characters-002", "style": "free", "q": "List every kid who shows up in season one or season three.", "spans": {"group": "kid", "seasons": "season one or season three"}}
+{"form": "v-characters-014", "style": "plain", "q": "Which housewives are in seasons 2 to 4?", "spans": {"group": "housewives", "seasons": "seasons 2 to 4"}}
+{"form": "v-characters-014", "style": "chatty", "q": "the lineup shifted a bit in those years, so who were the housewives in seasons 2, 3 and 4?", "spans": {"group": "housewives", "seasons": "seasons 2, 3 and 4"}}
+{"form": "v-characters-014", "style": "terse", "q": "housewives s2-4", "spans": {"group": "housewives", "seasons": "s2-4"}}
+{"form": "v-characters-014", "style": "reworded", "q": "Who made up the main women between season 2 and season 4?", "spans": {"group": "main women", "seasons": "between season 2 and season 4"}}
+{"form": "v-characters-014", "style": "casual-names", "q": "who are the house wives in seasons 2-4", "spans": {"group": "house wives", "seasons": "seasons 2-4"}}
+{"form": "v-characters-014", "style": "free", "q": "Seasons two through four: read me the housewife roster.", "spans": {"group": "housewife", "seasons": "Seasons two through four"}}
+{"form": "v-relationships-006", "style": "plain", "q": "Which divorces are on record in seasons 1 to 7?", "spans": {"steps": ["divorces"], "seasons": "seasons 1 to 7"}}
+{"form": "v-relationships-006", "style": "chatty", "q": "it felt like nobody stayed married on this show, so which couples were divorced in the first seven seasons?", "spans": {"steps": ["divorced"], "seasons": "the first seven seasons"}}
+{"form": "v-relationships-006", "style": "terse", "q": "all divorces s1-7", "spans": {"steps": ["divorces"], "seasons": "s1-7"}}
+{"form": "v-relationships-006", "style": "reworded", "q": "Before season 8, which pairs of characters were ex-spouses?", "spans": {"steps": ["ex-spouses"], "seasons": "Before season 8"}}
+{"form": "v-relationships-006", "style": "casual-names", "q": "who's divorced from who in seasons 1-7", "spans": {"steps": ["divorced from"], "seasons": "seasons 1-7"}}
+{"form": "v-relationships-006", "style": "free", "q": "Give me every divorced pair from seasons one through seven.", "spans": {"steps": ["divorced"], "seasons": "seasons one through seven"}}
+{"form": "v-relationships-010", "style": "plain", "q": "Which affairs happened in the first four seasons?", "spans": {"steps": ["affairs"], "seasons": "the first four seasons"}}
+{"form": "v-relationships-010", "style": "chatty", "q": "the early years were wall-to-wall infidelity, so who was having an affair with whom in seasons 1 through 4?", "spans": {"steps": ["having an affair with"], "seasons": "seasons 1 through 4"}}
+{"form": "v-relationships-010", "style": "terse", "q": "all affairs s1-4", "spans": {"steps": ["affairs"], "seasons": "s1-4"}}
+{"form": "v-relationships-010", "style": "reworded", "q": "Before season 5, which pairs of characters were involved in affairs?", "spans": {"steps": ["affairs"], "seasons": "Before season 5"}}
+{"form": "v-relationships-010", "style": "casual-names", "q": "who cheated with who in seasons 1-4", "spans": {"steps": ["cheated with"], "seasons": "seasons 1-4"}}
+{"form": "v-relationships-010", "style": "free", "q": "Seasons 1 to 4: I'd like the complete rundown of extramarital pairings.", "spans": {"steps": ["extramarital pairings"], "seasons": "Seasons 1 to 4"}}
+{"form": "v-relationships-011", "style": "plain", "q": "Which coworker relationships are there in seasons 1 and 2?", "spans": {"steps": ["coworker"], "seasons": "seasons 1 and 2"}}
+{"form": "v-relationships-011", "style": "chatty", "q": "I don't remember much office stuff early on, so who was a colleague of whom in the first two seasons?", "spans": {"steps": ["a colleague of"], "seasons": "the first two seasons"}}
+{"form": "v-relationships-011", "style": "terse", "q": "all coworker pairs s1-2", "spans": {"steps": ["coworker"], "seasons": "s1-2"}}
+{"form": "v-relationships-011", "style": "reworded", "q": "In seasons one and two, which pairs of characters worked alongside each other?", "spans": {"steps": ["worked alongside each other"], "seasons": "seasons one and two"}}
+{"form": "v-relationships-011", "style": "casual-names", "q": "who worked with who in seasons 1-2", "spans": {"steps": ["worked with"], "seasons": "seasons 1-2"}}
+{"form": "v-relationships-011", "style": "free", "q": "Show me every pair of workmates or business partners on file for season 1 and season 2.", "spans": {"steps": ["workmates or business partners"], "seasons": "season 1 and season 2"}}
+{"form": "v-relationships-018", "style": "plain", "q": "Which affairs are on record from season 6 onward?", "spans": {"steps": ["affairs"], "seasons": "season 6 onward"}}
+{"form": "v-relationships-018", "style": "chatty", "q": "I assumed everyone had calmed down by the end, so who had affairs with each other in seasons 6 through 8?", "spans": {"steps": ["had affairs with each other"], "seasons": "seasons 6 through 8"}}
+{"form": "v-relationships-018", "style": "terse", "q": "affairs list s6-8", "spans": {"steps": ["affairs"], "seasons": "s6-8"}}
+{"form": "v-relationships-018", "style": "reworded", "q": "After season 5, which characters were paired in an affair?", "spans": {"steps": ["affair"], "seasons": "After season 5"}}
+{"form": "v-relationships-018", "style": "casual-names", "q": "who was sneaking around with who in the last three seasons", "spans": {"steps": ["sneaking around with"], "seasons": "the last three seasons"}}
+{"form": "v-relationships-018", "style": "free", "q": "Late-show infidelity, season six or later: every pairing, please.", "spans": {"steps": ["infidelity"], "seasons": "season six or later"}}
+{"form": "v-yesno-001", "style": "plain", "q": "Were Nora Huntington and Tom Scavo ever a dating couple?", "spans": {"people": ["Nora Huntington", "Tom Scavo"], "steps": ["a dating couple"]}}
+{"form": "v-yesno-001", "style": "chatty", "q": "my sister and I disagree on this, so did Nora Huntington go out with Tom Scavo at some point?", "spans": {"people": ["Nora Huntington", "Tom Scavo"], "steps": ["go out with"]}}
+{"form": "v-yesno-001", "style": "terse", "q": "nora huntington tom scavo dated yes/no", "spans": {"people": ["nora huntington", "tom scavo"], "steps": ["dated"]}}
+{"form": "v-yesno-001", "style": "reworded", "q": "Was Tom Scavo at any time a boyfriend of Nora Huntington?", "spans": {"people": ["Nora Huntington", "Tom Scavo"], "steps": ["a boyfriend of"]}}
+{"form": "v-yesno-001", "style": "casual-names", "q": "did nora and tommy ever date", "spans": {"people": ["nora", "tommy"], "steps": ["date"]}}
+{"form": "v-yesno-001", "style": "free", "q": "Confirm or deny: Nora Huntington and Tom Scavo were once seeing each other.", "spans": {"people": ["Nora Huntington", "Tom Scavo"], "steps": ["seeing each other"]}}
+{"form": "v-yesno-035", "style": "plain", "q": "Was Edie Britt ever the girlfriend of Carlos Solis?", "spans": {"people": ["Carlos Solis", "Edie Britt"], "steps": ["the girlfriend of"]}}
+{"form": "v-yesno-035", "style": "chatty", "q": "I might be inventing this, but did Carlos Solis and Edie Britt date for a while?", "spans": {"people": ["Carlos Solis", "Edie Britt"], "steps": ["date"]}}
+{"form": "v-yesno-035", "style": "terse", "q": "carlos solis edie britt ever dated y/n", "spans": {"people": ["carlos solis", "edie britt"], "steps": ["dated"]}}
+{"form": "v-yesno-035", "style": "reworded", "q": "Is there a dating relationship on record between Carlos Solis and Edie Britt?", "spans": {"people": ["Carlos Solis", "Edie Britt"], "steps": ["dating relationship"]}}
+{"form": "v-yesno-035", "style": "casual-names", "q": "did mr. solis go out with edie", "spans": {"people": ["mr. solis", "edie"], "steps": ["go out with"]}}
+{"form": "v-yesno-035", "style": "free", "q": "Carlos Solis and Edie Britt as boyfriend and girlfriend: did that happen or not?", "spans": {"people": ["Carlos Solis", "Edie Britt"], "steps": ["boyfriend and girlfriend"]}}
+{"form": "v-yesno-058", "style": "plain", "q": "Is Beth Young a friend of Nora Huntington?", "spans": {"people": ["Beth Young", "Nora Huntington"], "steps": ["a friend of"]}}
+{"form": "v-yesno-058", "style": "chatty", "q": "quick sanity check for a quiz I'm writing, was Beth Young on friendly terms with Nora Huntington?", "spans": {"people": ["Beth Young", "Nora Huntington"], "steps": ["on friendly terms with"]}}
+{"form": "v-yesno-058", "style": "terse", "q": "beth young nora huntington friends true/false", "spans": {"people": ["beth young", "nora huntington"], "steps": ["friends"]}}
+{"form": "v-yesno-058", "style": "reworded", "q": "Does a friendship exist between Beth Young and Nora Huntington?", "spans": {"people": ["Beth Young", "Nora Huntington"], "steps": ["friendship"]}}
+{"form": "v-yesno-058", "style": "casual-names", "q": "are beth and nora pals", "spans": {"people": ["beth", "nora"], "steps": ["pals"]}}
+{"form": "v-yesno-058", "style": "free", "q": "Beth Young, Nora Huntington, buddies? Yes or no will do.", "spans": {"people": ["Beth Young", "Nora Huntington"], "steps": ["buddies"]}}
+{"form": "v-topic-005", "style": "plain", "q": "Who was confronted about strange clanging noises?", "spans": {"topic": "strange clanging noises"}}
+{"form": "v-topic-005", "style": "chatty", "q": "there's a bit I half remember where odd banging sounds have someone worried, so who went and asked about the noise?", "spans": {"topic": "odd banging sounds"}}
+{"form": "v-topic-005", "style": "terse", "q": "clanging noises confrontation who", "spans": {"topic": "clanging noises"}}
+{"form": "v-topic-005", "style": "reworded", "q": "Which neighbour stayed secretive when questioned about odd noises?", "spans": {"topic": "secretive when questioned about odd noises"}}
+{"form": "v-topic-005", "style": "casual-names", "q": "who got asked about the weird clanking", "spans": {"topic": "weird clanking"}}
+{"form": "v-topic-005", "style": "free", "q": "Mystery noises, a confrontation, and somebody who wouldn't explain. Who are the two people in that scene?", "spans": {"topic": "Mystery noises"}}
+{"form": "v-topic-043", "style": "plain", "q": "Who apologized for helping to end a marriage?", "spans": {"topic": "helping to end a marriage"}}
+{"form": "v-topic-043", "style": "chatty", "q": "I always thought this was a surprisingly decent moment, so which mistress ended up saying sorry to the wife?", "spans": {"topic": "saying sorry to the wife"}}
+{"form": "v-topic-043", "style": "terse", "q": "husband's lover apologizes to ex-wife", "spans": {"topic": "lover apologizes"}}
+{"form": "v-topic-043", "style": "reworded", "q": "Which woman was apologized to by her husband's former lover?", "spans": {"topic": "apologized to by her husband's former lover"}}
+{"form": "v-topic-043", "style": "casual-names", "q": "who's the homewrecker that said sorry", "spans": {"topic": "homewrecker"}}
+{"form": "v-topic-043", "style": "free", "q": "A marriage broke up over an affair. Later the other woman apologized. Who are we talking about?", "spans": {"topic": "the other woman apologized"}}

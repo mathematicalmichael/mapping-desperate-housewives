@@ -1,0 +1,72 @@
+{"form": "v-kin-020", "style": "plain", "q": "Which people are in-laws of Rex Van de Kamp?", "spans": {"people": ["Rex Van de Kamp"], "steps": ["in-laws"]}}
+{"form": "v-kin-020", "style": "chatty", "q": "thinking about the people he had to put up with at family dinners. who are the in-laws that Rex Van de Kamp ended up with?", "spans": {"people": ["Rex Van de Kamp"], "steps": ["in-laws"]}}
+{"form": "v-kin-020", "style": "terse", "q": "rex van de kamp relatives by marriage", "spans": {"people": ["rex van de kamp"], "steps": ["relatives by marriage"]}}
+{"form": "v-kin-020", "style": "reworded", "q": "Which people are kin by marriage to Rex Van de Kamp?", "spans": {"people": ["Rex Van de Kamp"], "steps": ["kin by marriage"]}}
+{"form": "v-kin-020", "style": "casual-names", "q": "who are dr. rex van de kamp's inlaws", "spans": {"people": ["dr. rex van de kamp"], "steps": ["inlaws"]}}
+{"form": "v-kin-020", "style": "free", "q": "Show me the in-law side of Rex Van de Kamp's family.", "spans": {"people": ["Rex Van de Kamp"], "steps": ["in-law"]}}
+{"form": "v-kin-025", "style": "plain", "q": "Who are the in-laws of Bree Van de Kamp?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["in-laws"]}}
+{"form": "v-kin-025", "style": "chatty", "q": "she's had more than one husband, so the list must be long. who does Bree Van de Kamp have as in-laws, all marriages considered?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["in-laws"]}}
+{"form": "v-kin-025", "style": "terse", "q": "bree van de kamp in-laws list", "spans": {"people": ["bree van de kamp"], "steps": ["in-laws"]}}
+{"form": "v-kin-025", "style": "reworded", "q": "Which relatives by marriage does Bree Van de Kamp have?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["relatives by marriage"]}}
+{"form": "v-kin-025", "style": "casual-names", "q": "who are mrs. hodge's in laws", "spans": {"people": ["mrs. hodge"], "steps": ["in laws"]}}
+{"form": "v-kin-025", "style": "free", "q": "Bree Van de Kamp. Married-in family only. Who?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["Married-in family"]}}
+{"form": "v-kin-037", "style": "plain", "q": "Does Grace Sanchez have any grandchildren, and who are they?", "spans": {"people": ["Grace Sanchez"], "steps": ["grandchildren"]}}
+{"form": "v-kin-037", "style": "chatty", "q": "she's a little girl so I'm expecting a blank here, but who's listed as a grandchild of Grace Sanchez?", "spans": {"people": ["Grace Sanchez"], "steps": ["grandchild"]}}
+{"form": "v-kin-037", "style": "terse", "q": "grace sanchez grandchildren", "spans": {"people": ["grace sanchez"], "steps": ["grandchildren"]}}
+{"form": "v-kin-037", "style": "reworded", "q": "Who is a grandson or granddaughter to Grace Sanchez?", "spans": {"people": ["Grace Sanchez"], "steps": ["grandson or granddaughter"]}}
+{"form": "v-kin-037", "style": "casual-names", "q": "grace's grandkids, any?", "spans": {"people": ["grace"], "steps": ["grandkids"]}}
+{"form": "v-kin-037", "style": "free", "q": "Grace Sanchez as a grandmother: to whom?", "spans": {"people": ["Grace Sanchez"], "steps": ["a grandmother"]}}
+{"form": "v-yesno-003", "style": "plain", "q": "Has Stella Wingfield ever gone out with Tom Scavo?", "spans": {"people": ["Stella Wingfield", "Tom Scavo"], "steps": ["gone out with"]}}
+{"form": "v-yesno-003", "style": "chatty", "q": "this would be deeply weird given who she is, but did Stella Wingfield and Tom Scavo ever date each other?", "spans": {"people": ["Stella Wingfield", "Tom Scavo"], "steps": ["date"]}}
+{"form": "v-yesno-003", "style": "terse", "q": "stella wingfield tom scavo dated", "spans": {"people": ["stella wingfield", "tom scavo"], "steps": ["dated"]}}
+{"form": "v-yesno-003", "style": "reworded", "q": "Was Stella Wingfield at any time a girlfriend of Tom Scavo?", "spans": {"people": ["Stella Wingfield", "Tom Scavo"], "steps": ["a girlfriend of"]}}
+{"form": "v-yesno-003", "style": "casual-names", "q": "did stella and tommy ever date", "spans": {"people": ["stella", "tommy"], "steps": ["date"]}}
+{"form": "v-yesno-003", "style": "free", "q": "Stella Wingfield and Tom Scavo: were they ever boyfriend and girlfriend?", "spans": {"people": ["Stella Wingfield", "Tom Scavo"], "steps": ["boyfriend and girlfriend"]}}
+{"form": "v-yesno-025", "style": "plain", "q": "Is Ben Faulkner related to Porter Scavo?", "spans": {"people": ["Ben Faulkner", "Porter Scavo"], "steps": ["related to"]}}
+{"form": "v-yesno-025", "style": "chatty", "q": "I can't think of any reason they would be, but are Ben Faulkner and Porter Scavo family in any way?", "spans": {"people": ["Ben Faulkner", "Porter Scavo"], "steps": ["family"]}}
+{"form": "v-yesno-025", "style": "terse", "q": "ben faulkner porter scavo relatives", "spans": {"people": ["ben faulkner", "porter scavo"], "steps": ["relatives"]}}
+{"form": "v-yesno-025", "style": "reworded", "q": "Do Ben Faulkner and Porter Scavo belong to the same family?", "spans": {"people": ["Ben Faulkner", "Porter Scavo"], "steps": ["the same family"]}}
+{"form": "v-yesno-025", "style": "casual-names", "q": "ben and porter, related?", "spans": {"people": ["ben", "porter"], "steps": ["related"]}}
+{"form": "v-yesno-025", "style": "free", "q": "Is there a family link between Ben Faulkner and Porter Scavo, by blood or by marriage?", "spans": {"people": ["Ben Faulkner", "Porter Scavo"], "steps": ["family link"]}}
+{"form": "v-yesno-029", "style": "plain", "q": "In season 1, was Matthew Applewhite a relative of Bob Hunter?", "spans": {"people": ["Matthew Applewhite", "Bob Hunter"], "steps": ["a relative of"], "seasons": "season 1"}}
+{"form": "v-yesno-029", "style": "chatty", "q": "I doubt they even overlap, but in season 1 is there any family connection between Matthew Applewhite and Bob Hunter?", "spans": {"people": ["Matthew Applewhite", "Bob Hunter"], "steps": ["family connection"], "seasons": "season 1"}}
+{"form": "v-yesno-029", "style": "terse", "q": "matthew applewhite bob hunter related s1", "spans": {"people": ["matthew applewhite", "bob hunter"], "steps": ["related"], "seasons": "s1"}}
+{"form": "v-yesno-029", "style": "reworded", "q": "During the first season, were Matthew Applewhite and Bob Hunter members of one family?", "spans": {"people": ["Matthew Applewhite", "Bob Hunter"], "steps": ["members of one family"], "seasons": "the first season"}}
+{"form": "v-yesno-029", "style": "casual-names", "q": "matthew and bob, family in season 1?", "spans": {"people": ["matthew", "bob"], "steps": ["family"], "seasons": "season 1"}}
+{"form": "v-yesno-029", "style": "free", "q": "Season one. Matthew Applewhite, Bob Hunter. Relatives, yes or no?", "spans": {"people": ["Matthew Applewhite", "Bob Hunter"], "steps": ["Relatives"], "seasons": "Season one"}}
+{"form": "v-yesno-036", "style": "plain", "q": "Do Mike Delfino and Jackson Braddock count as friends?", "spans": {"people": ["Mike Delfino", "Jackson Braddock"], "steps": ["friends"]}}
+{"form": "v-yesno-036", "style": "chatty", "q": "awkward history between them aside, did Mike Delfino and Jackson Braddock ever become friends?", "spans": {"people": ["Mike Delfino", "Jackson Braddock"], "steps": ["friends"]}}
+{"form": "v-yesno-036", "style": "terse", "q": "mike delfino jackson braddock friends or not", "spans": {"people": ["mike delfino", "jackson braddock"], "steps": ["friends"]}}
+{"form": "v-yesno-036", "style": "reworded", "q": "Is there a friendship on record between Mike Delfino and Jackson Braddock?", "spans": {"people": ["Mike Delfino", "Jackson Braddock"], "steps": ["friendship"]}}
+{"form": "v-yesno-036", "style": "casual-names", "q": "are mike and jackson buddies", "spans": {"people": ["mike", "jackson"], "steps": ["buddies"]}}
+{"form": "v-yesno-036", "style": "free", "q": "Mike Delfino would call Jackson Braddock a friend. Correct?", "spans": {"people": ["Mike Delfino", "Jackson Braddock"], "steps": ["a friend"]}}
+{"form": "v-topic-002", "style": "plain", "q": "Who quit to take a better-paid job?", "spans": {"topic": "better-paid job"}}
+{"form": "v-topic-002", "style": "chatty", "q": "there's a storyline where someone covers for their wife at her work, at least I think so. who stood in for a spouse at a company?", "spans": {"topic": "stood in for a spouse"}}
+{"form": "v-topic-002", "style": "terse", "q": "standing in for wife at work", "spans": {"topic": "standing in for wife at work"}}
+{"form": "v-topic-002", "style": "reworded", "q": "Which character was a temporary replacement for a spouse at a company?", "spans": {"topic": "temporary replacement"}}
+{"form": "v-topic-002", "style": "casual-names", "q": "who was filling in for their other half at the office", "spans": {"topic": "filling in"}}
+{"form": "v-topic-002", "style": "free", "q": "Somebody on the show walked out for more money elsewhere. Who, and who was the boss left behind?", "spans": {"topic": "more money elsewhere"}}
+{"form": "v-topic-008", "style": "plain", "q": "Who is the gynaecologist on the show?", "spans": {"topic": "gynaecologist"}}
+{"form": "v-topic-008", "style": "chatty", "q": "I remember a really awkward meal where a doctor lets something private slip about a patient. what happened at that embarrassing dinner?", "spans": {"topic": "embarrassing dinner"}}
+{"form": "v-topic-008", "style": "terse", "q": "gynecologist character", "spans": {"topic": "gynecologist"}}
+{"form": "v-topic-008", "style": "reworded", "q": "Which character confided in someone about a failing marriage?", "spans": {"topic": "failing marriage"}}
+{"form": "v-topic-008", "style": "casual-names", "q": "who's the obgyn", "spans": {"topic": "obgyn"}}
+{"form": "v-topic-008", "style": "free", "q": "Someone apologised after humiliating a guest at dinner. Who were they?", "spans": {"topic": "humiliating a guest at dinner"}}
+{"form": "v-topic-016", "style": "plain", "q": "Who was in the eco-terrorist group?", "spans": {"topic": "eco-terrorist group"}}
+{"form": "v-topic-016", "style": "chatty", "q": "ok so there's this backstory about environmental extremists that I never fully followed. who on the show was involved in eco-terrorism?", "spans": {"topic": "eco-terrorism"}}
+{"form": "v-topic-016", "style": "terse", "q": "eco terrorists", "spans": {"topic": "eco terrorists"}}
+{"form": "v-topic-016", "style": "reworded", "q": "Which characters once belonged to a band of environmental extremists?", "spans": {"topic": "environmental extremists"}}
+{"form": "v-topic-016", "style": "casual-names", "q": "who were the eco radicals", "spans": {"topic": "eco radicals"}}
+{"form": "v-topic-016", "style": "free", "q": "Show me anything about an eco-terror cell.", "spans": {"topic": "eco-terror cell"}}
+{"form": "v-topic-040", "style": "plain", "q": "Which relationship on the show was violently abusive?", "spans": {"topic": "violently abusive"}}
+{"form": "v-topic-040", "style": "chatty", "q": "one storyline builds up to a fatal showdown after somebody finds out the truth, and I can't place it. who was in that deadly confrontation?", "spans": {"topic": "deadly confrontation"}}
+{"form": "v-topic-040", "style": "terse", "q": "abusive relationship", "spans": {"topic": "abusive relationship"}}
+{"form": "v-topic-040", "style": "reworded", "q": "Between whom did abuse escalate into a killing?", "spans": {"topic": "abuse"}}
+{"form": "v-topic-040", "style": "casual-names", "q": "any domestic violence storylines", "spans": {"topic": "domestic violence"}}
+{"form": "v-topic-040", "style": "free", "q": "Somebody learned the truth about someone and it ended in death. Who were they?", "spans": {"topic": "learned the truth"}}
+{"form": "v-topic-046", "style": "plain", "q": "Who hired a private investigator?", "spans": {"topic": "private investigator"}}
+{"form": "v-topic-046", "style": "chatty", "q": "I vaguely recall a detective who was secretly taking money from the other side. who was the investigator working for both sides?", "spans": {"topic": "investigator working for both sides"}}
+{"form": "v-topic-046", "style": "terse", "q": "private eye hired", "spans": {"topic": "private eye"}}
+{"form": "v-topic-046", "style": "reworded", "q": "By whom was someone engaged to look into a neighbouring family?", "spans": {"topic": "look into a neighbouring family"}}
+{"form": "v-topic-046", "style": "casual-names", "q": "who paid a snoop to dig around", "spans": {"topic": "snoop"}}
+{"form": "v-topic-046", "style": "free", "q": "Tell me about the double-dealing detective.", "spans": {"topic": "double-dealing detective"}}

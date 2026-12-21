@@ -1,0 +1,72 @@
+{"form": "v-kin-042", "style": "plain", "q": "Who are Eddie Orlofsky's grandparents?", "spans": {"people": ["Eddie Orlofsky"], "steps": ["grandparents"]}}
+{"form": "v-kin-042", "style": "chatty", "q": "we see his mother, but I've no idea about the generation above, so who are the grandparents of Eddie Orlofsky?", "spans": {"people": ["Eddie Orlofsky"], "steps": ["grandparents"]}}
+{"form": "v-kin-042", "style": "terse", "q": "eddie orlofsky grandparents", "spans": {"people": ["eddie orlofsky"], "steps": ["grandparents"]}}
+{"form": "v-kin-042", "style": "reworded", "q": "Which characters are grandmother or grandfather to Eddie Orlofsky?", "spans": {"people": ["Eddie Orlofsky"], "steps": ["grandmother or grandfather"]}}
+{"form": "v-kin-042", "style": "casual-names", "q": "who are eddie's grandma and grandpa", "spans": {"people": ["eddie"], "steps": ["grandma and grandpa"]}}
+{"form": "v-kin-042", "style": "free", "q": "Eddie Orlofsky's grandparents, do we know them? Who?", "spans": {"people": ["Eddie Orlofsky"], "steps": ["grandparents"]}}
+{"form": "v-yesno-002", "style": "plain", "q": "Are Ana Solis and Connie Solis related?", "spans": {"people": ["Ana Solis", "Connie Solis"], "steps": ["related"]}}
+{"form": "v-yesno-002", "style": "chatty", "q": "the Solis family tree is bigger than I realised, so is Ana Solis a relative of Connie Solis or not?", "spans": {"people": ["Ana Solis", "Connie Solis"], "steps": ["a relative of"]}}
+{"form": "v-yesno-002", "style": "terse", "q": "ana solis connie solis related y/n", "spans": {"people": ["ana solis", "connie solis"], "steps": ["related"]}}
+{"form": "v-yesno-002", "style": "reworded", "q": "Do Ana Solis and Connie Solis belong to the same family?", "spans": {"people": ["Ana Solis", "Connie Solis"], "steps": ["belong to the same family"]}}
+{"form": "v-yesno-002", "style": "casual-names", "q": "are ana and connie family?", "spans": {"people": ["ana", "connie"], "steps": ["family"]}}
+{"form": "v-yesno-002", "style": "free", "q": "Yes/no please: any kinship between Ana Solis and Connie Solis?", "spans": {"people": ["Ana Solis", "Connie Solis"], "steps": ["kinship"]}}
+{"form": "v-yesno-004", "style": "plain", "q": "Were Lucy Blackburn and Gabrielle Solis ever enemies?", "spans": {"people": ["Lucy Blackburn", "Gabrielle Solis"], "steps": ["enemies"]}}
+{"form": "v-yesno-004", "style": "chatty", "q": "I only caught the tail end of that plot, so was there ever a rivalry or feud between Lucy Blackburn and Gabrielle Solis?", "spans": {"people": ["Lucy Blackburn", "Gabrielle Solis"], "steps": ["a rivalry or feud"]}}
+{"form": "v-yesno-004", "style": "terse", "q": "lucy blackburn gabrielle solis enemies ever yes or no", "spans": {"people": ["lucy blackburn", "gabrielle solis"], "steps": ["enemies"]}}
+{"form": "v-yesno-004", "style": "reworded", "q": "Did Lucy Blackburn at any point stand as an adversary to Gabrielle Solis?", "spans": {"people": ["Lucy Blackburn", "Gabrielle Solis"], "steps": ["an adversary to"]}}
+{"form": "v-yesno-004", "style": "casual-names", "q": "did lucy and gaby ever have it in for each other?", "spans": {"people": ["lucy", "gaby"], "steps": ["have it in for each other"]}}
+{"form": "v-yesno-004", "style": "free", "q": "Lucy Blackburn vs Mrs. Solis. Enemies at any time? Yes or no.", "spans": {"people": ["Lucy Blackburn", "Mrs. Solis"], "steps": ["Enemies"]}}
+{"form": "v-yesno-015", "style": "plain", "q": "Did Susan Mayer and Dr. Ron McCready ever date?", "spans": {"people": ["Susan Mayer", "Dr. Ron McCready"], "steps": ["date"]}}
+{"form": "v-yesno-015", "style": "chatty", "q": "she's had so many boyfriends I can't keep them straight, so did Susan Mayer go out with Dr. Ron McCready at some point?", "spans": {"people": ["Susan Mayer", "Dr. Ron McCready"], "steps": ["go out with"]}}
+{"form": "v-yesno-015", "style": "terse", "q": "susan mayer dr. ron mccready dated yes or no", "spans": {"people": ["susan mayer", "dr. ron mccready"], "steps": ["dated"]}}
+{"form": "v-yesno-015", "style": "reworded", "q": "Was Dr. Ron McCready ever a boyfriend of Susan Mayer?", "spans": {"people": ["Susan Mayer", "Dr. Ron McCready"], "steps": ["a boyfriend of"]}}
+{"form": "v-yesno-015", "style": "casual-names", "q": "did susie and dr. ron ever date", "spans": {"people": ["susie", "dr. ron"], "steps": ["date"]}}
+{"form": "v-yesno-015", "style": "free", "q": "Susan Mayer and Doctor Ron: were they ever dating, or have I made that up?", "spans": {"people": ["Susan Mayer", "Doctor Ron"], "steps": ["dating"]}}
+{"form": "v-yesno-023", "style": "plain", "q": "Are Carlos Solis and Chuck Vance friends in season 3?", "spans": {"people": ["Carlos Solis", "Chuck Vance"], "steps": ["friends"], "seasons": "season 3"}}
+{"form": "v-yesno-023", "style": "chatty", "q": "someone on a forum claimed this and I want to check: were Carlos Solis and Chuck Vance friends in season 3?", "spans": {"people": ["Carlos Solis", "Chuck Vance"], "steps": ["friends"], "seasons": "season 3"}}
+{"form": "v-yesno-023", "style": "terse", "q": "carlos solis chuck vance friends season 3 yes/no", "spans": {"people": ["carlos solis", "chuck vance"], "steps": ["friends"], "seasons": "season 3"}}
+{"form": "v-yesno-023", "style": "reworded", "q": "During the third season, did a friendship exist between Carlos Solis and Chuck Vance?", "spans": {"people": ["Carlos Solis", "Chuck Vance"], "steps": ["a friendship"], "seasons": "the third season"}}
+{"form": "v-yesno-023", "style": "casual-names", "q": "was mr. solis buddies with detective vance in s3", "spans": {"people": ["mr. solis", "detective vance"], "steps": ["buddies with"], "seasons": "s3"}}
+{"form": "v-yesno-023", "style": "free", "q": "Carlos Solis, Chuck Vance, third season: pals or no?", "spans": {"people": ["Carlos Solis", "Chuck Vance"], "steps": ["pals"], "seasons": "third season"}}
+{"form": "v-yesno-045", "style": "plain", "q": "Did Adam Mayfair and Preston Scavo date in season 6?", "spans": {"people": ["Adam Mayfair", "Preston Scavo"], "steps": ["date"], "seasons": "season 6"}}
+{"form": "v-yesno-045", "style": "chatty", "q": "my notes have a line I can't make sense of, so did Adam Mayfair and Preston Scavo go out with each other in season 6?", "spans": {"people": ["Adam Mayfair", "Preston Scavo"], "steps": ["go out with each other"], "seasons": "season 6"}}
+{"form": "v-yesno-045", "style": "terse", "q": "adam mayfair preston scavo dating s6 y/n", "spans": {"people": ["adam mayfair", "preston scavo"], "steps": ["dating"], "seasons": "s6"}}
+{"form": "v-yesno-045", "style": "reworded", "q": "Is there any record of Adam Mayfair and Preston Scavo being a dating couple in the sixth season?", "spans": {"people": ["Adam Mayfair", "Preston Scavo"], "steps": ["a dating couple"], "seasons": "the sixth season"}}
+{"form": "v-yesno-045", "style": "casual-names", "q": "were dr. mayfair and preston dating in season 6?", "spans": {"people": ["dr. mayfair", "preston"], "steps": ["dating"], "seasons": "season 6"}}
+{"form": "v-yesno-045", "style": "free", "q": "Season six. Adam Mayfair seeing Preston Scavo. Did that happen?", "spans": {"people": ["Adam Mayfair", "Preston Scavo"], "steps": ["seeing"], "seasons": "Season six"}}
+{"form": "v-yesno-050", "style": "plain", "q": "Did Dave Williams and Dylan Mayfair ever date?", "spans": {"people": ["Dave Williams", "Dylan Mayfair"], "steps": ["date"]}}
+{"form": "v-yesno-050", "style": "chatty", "q": "I got into an argument about this in a group chat, so did Dave Williams ever go out with Dylan Mayfair, yes or no?", "spans": {"people": ["Dave Williams", "Dylan Mayfair"], "steps": ["go out with"]}}
+{"form": "v-yesno-050", "style": "terse", "q": "dave williams dylan mayfair dated ever yes no", "spans": {"people": ["dave williams", "dylan mayfair"], "steps": ["dated"]}}
+{"form": "v-yesno-050", "style": "reworded", "q": "Were Dave Williams and Dylan Mayfair at any time boyfriend and girlfriend?", "spans": {"people": ["Dave Williams", "Dylan Mayfair"], "steps": ["boyfriend and girlfriend"]}}
+{"form": "v-yesno-050", "style": "casual-names", "q": "did mr. williams and dylan ever date?", "spans": {"people": ["mr. williams", "dylan"], "steps": ["date"]}}
+{"form": "v-yesno-050", "style": "free", "q": "Somebody told me David Dash dated Dylan Mayfair. Is that so?", "spans": {"people": ["David Dash", "Dylan Mayfair"], "steps": ["dated"]}}
+{"form": "v-topic-004", "style": "plain", "q": "Who was involved when a baby was taken back from the couple who had custody of her?", "spans": {"topic": "a baby was taken back"}}
+{"form": "v-topic-004", "style": "chatty", "q": "there was a heartbreaking storyline where a mother took her baby back after another couple had won full custody, so who was that about?", "spans": {"topic": "a mother took her baby back"}}
+{"form": "v-topic-004", "style": "terse", "q": "baby taken back after full custody", "spans": {"topic": "baby taken back after full custody"}}
+{"form": "v-topic-004", "style": "reworded", "q": "Which characters figure in the custody loss of a baby girl her new parents had bonded with?", "spans": {"topic": "the custody loss of a baby girl"}}
+{"form": "v-topic-004", "style": "casual-names", "q": "who's in the storyline about losing custody of a baby", "spans": {"topic": "losing custody of a baby"}}
+{"form": "v-topic-004", "style": "free", "q": "A couple wins full custody, then the child gets taken away anyway. What happened there, and to whom?", "spans": {"topic": "the child gets taken away"}}
+{"form": "v-topic-013", "style": "plain", "q": "Who was involved in the unhealthy obsession that turned violent?", "spans": {"topic": "the unhealthy obsession that turned violent"}}
+{"form": "v-topic-013", "style": "chatty", "q": "I remember a creepy plot where someone's fixation on another character got out of hand and ended in violence, so who was in that?", "spans": {"topic": "someone's fixation on another character"}}
+{"form": "v-topic-013", "style": "terse", "q": "unhealthy obsession turns violent who", "spans": {"topic": "unhealthy obsession turns violent"}}
+{"form": "v-topic-013", "style": "reworded", "q": "Which characters were caught up in an infatuation that escalated into violence?", "spans": {"topic": "an infatuation that escalated into violence"}}
+{"form": "v-topic-013", "style": "casual-names", "q": "who's the stalker-ish obsession plot about", "spans": {"topic": "stalker-ish obsession"}}
+{"form": "v-topic-013", "style": "free", "q": "Obsession. Then violence. Which two people is that record about?", "spans": {"topic": "Obsession"}}
+{"form": "v-topic-028", "style": "plain", "q": "Which friendship involves someone watching over a friend's secrets from beyond the grave?", "spans": {"topic": "watching over a friend's secrets from beyond the grave"}}
+{"form": "v-topic-028", "style": "chatty", "q": "one of the relationships is described as a dead friend keeping an eye on someone's secrets while narrating, so whose is it?", "spans": {"topic": "a dead friend keeping an eye on someone's secrets"}}
+{"form": "v-topic-028", "style": "terse", "q": "narrator watching over secrets from beyond", "spans": {"topic": "narrator watching over secrets from beyond"}}
+{"form": "v-topic-028", "style": "reworded", "q": "Who is linked by a bond in which one narrates the other's family life after death?", "spans": {"topic": "narrates the other's family life after death"}}
+{"form": "v-topic-028", "style": "casual-names", "q": "who's the pair where one keeps tabs on the other's secrets from the afterlife", "spans": {"topic": "secrets from the afterlife"}}
+{"form": "v-topic-028", "style": "free", "q": "Secrets kept safe by a narrator who has passed on. Which characters does that describe?", "spans": {"topic": "Secrets kept safe by a narrator"}}
+{"form": "v-topic-044", "style": "plain", "q": "Who was involved in the kidnapping and beating?", "spans": {"topic": "the kidnapping and beating"}}
+{"form": "v-topic-044", "style": "chatty", "q": "there's a scene I can't shake where a man is abducted and beaten for information, then gets free and turns the tables, so who was involved?", "spans": {"topic": "abducted and beaten for information"}}
+{"form": "v-topic-044", "style": "terse", "q": "kidnapping beating to learn the truth", "spans": {"topic": "kidnapping beating to learn the truth"}}
+{"form": "v-topic-044", "style": "reworded", "q": "Which characters took part in an abduction where the captive later overpowered his captor?", "spans": {"topic": "an abduction"}}
+{"form": "v-topic-044", "style": "casual-names", "q": "who got kidnapped and roughed up, and by who", "spans": {"topic": "kidnapped and roughed up"}}
+{"form": "v-topic-044", "style": "free", "q": "Somebody was held and beaten until he escaped. Find me the people in that.", "spans": {"topic": "held and beaten"}}
+{"form": "v-topic-054", "style": "plain", "q": "Who was involved in the attack that left someone in a coma?", "spans": {"topic": "the attack that left someone in a coma"}}
+{"form": "v-topic-054", "style": "chatty", "q": "the strangler arc had me on edge for weeks, so who was part of the brutal attack that ended in a coma?", "spans": {"topic": "the brutal attack that ended in a coma"}}
+{"form": "v-topic-054", "style": "terse", "q": "fairview strangler coma victim", "spans": {"topic": "fairview strangler coma"}}
+{"form": "v-topic-054", "style": "reworded", "q": "Which characters are tied to the assault during the Fairview strangler storyline?", "spans": {"topic": "the Fairview strangler storyline"}}
+{"form": "v-topic-054", "style": "casual-names", "q": "who's in the strangler plot, the coma one", "spans": {"topic": "the strangler plot"}}
+{"form": "v-topic-054", "style": "free", "q": "Someone got strangled and wound up comatose. Who, and by whom?", "spans": {"topic": "strangled and wound up comatose"}}
