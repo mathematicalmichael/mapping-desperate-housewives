@@ -1416,6 +1416,7 @@
   var ANY_WORDS = ["relationship", "relationships", "connection", "connections", "connected", "tie", "ties", "link", "links", "everyone", "all", "any", "people"];
   var ANY_KIND = new Set(ANY_WORDS.map(stem));
   var TIE_WORDS = new Map(SCHEMA.terms.flatMap((t) => wordList(t.ties ?? "").map((w) => [w, t.type])));
+  var tieNamed = (word) => TIE_WORDS.get(word.toLowerCase());
   var namesAnyKind = (word) => ANY_KIND.has(stem(word.toLowerCase()));
   function vocabularyStem(word) {
     const s = key(word.toLowerCase());
@@ -3174,6 +3175,21 @@
       const a = was && toKind(was.text);
       if (was && a?.kinds && b?.kinds && String(a.kinds) !== String(b.kinds))
         clear(was);
+    });
+    phrasesOf(toks).forEach((p, n, all) => {
+      const tie = tieNamed(toks[p.start].word);
+      const rest = toKind(toks.slice(p.start + 1, p.end).map((t) => t.core).join(" "));
+      if (tie && p.end > p.start + 1 && rest?.type === tie && rest.kinds)
+        clear({ ...p, end: p.start + 1 });
+      const type = p.end === p.start + 1 ? tie : undefined;
+      if (!type)
+        return;
+      const [t, noun] = [toks[p.start], toks[p.end]];
+      const heads = !!noun && !t.comma && !t.breaks && plain(noun) && /^[a-z]+$/.test(noun.word) && !isStopword(noun.word) && (!isRead(noun.word) || namesAnyKind(noun.word));
+      const beside = [all[n - 1], all[n + 1]].some((q) => !!q && toKind(q.text)?.type === type && !!toKind(q.text)?.kinds);
+      const to = !!noun && !t.comma && !t.breaks && plain(noun) && PREPOSITIONS.has(noun.word);
+      if (!heads && !to && beside)
+        clear(p);
     });
     const from = toks.findIndex((t, i) => plain(t) && t.word === "including" && toks.slice(0, i).some((x) => x.kind && !x.inMention));
     if (from >= 0)

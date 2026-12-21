@@ -638,6 +638,15 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["Ada Vale's friends, then their dates, then the dates' parents.", form({ start: "Ada Vale", steps: "friends, dates, parents" })],
     ["Ada Vale's dates. Who are the dates' parents?", form({ start: "Ada Vale", steps: "dates, parents" })],
     ["Find Ben Vale's killer, then that killer's dates, then tell me those dates' parents.", form({ start: "Ben Vale", steps: "killer, dates, parents" })],
+    // a word that names the tie and no person is the scene for a kind of its type beside it, and no step
+    ["Ada Vale's friends all hold jobs, so who do they work for?", form({ start: "Ada Vale", steps: "friends, boss" })],
+    ["Ada Vale's kids and their jobs: how many bosses have they had?", form({ start: "Ada Vale", steps: "kids, bosses", show: "count" })],
+    ["Find the people Ada Vale answered to at work, then give me everyone they've been wed to.", form({ start: "Ada Vale", steps: "boss, wed" })],
+    ["who did Ada Vale's friends report to in their employment", form({ start: "Ada Vale", steps: "friends, boss" })],
+    ["How many work colleagues does Ada Vale have?", form({ start: "Ada Vale", steps: "colleagues", show: "count" })],
+    // not where it heads a noun for people, nor where a preposition gives it an object
+    ["how many coworkers do Ada Vale's work contacts have?", form({ start: "Ada Vale", steps: "work, coworkers", show: "count" })],
+    ["Which people handed a job to somebody who had worked under Ada Vale?", form({ start: "Ada Vale", steps: "employees, job" })],
     // a word for people and what "they" did, where that is the step just taken, are the people it reached
     ["Ada Vale has children, they got married, so who did the people they married date?", form({ start: "Ada Vale", steps: "children, married, date" })],
     ["Ada Vale has friends, and they work for some people. Who are the kids of the people they work for?", form({ start: "Ada Vale", steps: "friends, boss, kids" })],
@@ -1029,6 +1038,9 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     // for its whole type: the kind.
     ["who has Ada had work ties with, such as coworkers", "work"],
     ["which colleagues did Ada work with", "colleagues"],
+    // A word that names the tie and no person, beside a kind of its type: the kind.
+    ["Ada has had quite a career. Who were her coworkers?", "coworkers"],
+    ["who are Ada's work colleagues", "colleagues"],
     // A list of several kinds of the type spells the whole type out, wherever it stands.
     ["Pull up everybody in Ada's work life: bosses, underlings, colleagues.", "work"],
     ["who are all the people Ada had a working relationship with, bosses, staff, coworkers?", "working"],

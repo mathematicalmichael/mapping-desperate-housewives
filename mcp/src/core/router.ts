@@ -16,7 +16,7 @@ import { JOINS_NAMES, respell, strange, type Spelt } from "./spelling.ts";
 import { callTool, trustworthy } from "./tools.ts";
 import type { Character, KnowledgeGraph, ToolCall } from "./types.ts";
 import { SCHEMA, formerOf, wordList } from "./schema.ts";
-import { IN_LAW, actEnds, groupPhraseLength, groupPhrasesJoined, inPeriod, inflected, isStopword, looseSeasonWord, namesAnyKind, namesPeople, otherEnd, ownerPhrasesTurned, phraseLength, phraseWordOnly, rolePhrase, roleWord, seasonsInText, seasonsText, stem, takesKindBefore, toGroup, toKind, unhyphened, words } from "./vocab.ts";
+import { IN_LAW, actEnds, groupPhraseLength, groupPhrasesJoined, inPeriod, inflected, isStopword, looseSeasonWord, namesAnyKind, namesPeople, otherEnd, ownerPhrasesTurned, phraseLength, phraseWordOnly, rolePhrase, roleWord, seasonsInText, seasonsText, stem, takesKindBefore, tieNamed, toGroup, toKind, unhyphened, words } from "./vocab.ts";
 
 /** The words the rules in this file read by name: declared to the speller, and kept here
  *  to tell them from the words the schema has only inside a phrase. */
@@ -452,6 +452,25 @@ function describing(toks: Tok[]): Tok[] {
     const was = all.slice(0, n).reverse().find((p) => toKind(p.text)?.type === b?.type);
     const a = was && toKind(was.text);
     if (was && a?.kinds && b?.kinds && String(a.kinds) !== String(b.kinds)) clear(was);
+  });
+  // "her kids had jobs, so who did they work for", "who did she answer to at work": a
+  // word that names the tie itself and no person (the schema's `ties`) is the scene for
+  // a kind of its type said beside it, and no kind of its own. Not where it heads a noun
+  // nothing else reads, which are people ("work contacts"), or the ties as such ("work
+  // ties"), nor where a preposition after it gives it an object.
+  phrasesOf(toks).forEach((p, n, all) => {
+    const tie = tieNamed(toks[p.start]!.word);
+    // "work colleagues": straight before a kind word of its type, in one phrase with it.
+    const rest = toKind(toks.slice(p.start + 1, p.end).map((t) => t.core).join(" "));
+    if (tie && p.end > p.start + 1 && rest?.type === tie && rest.kinds) clear({ ...p, end: p.start + 1 });
+    const type = p.end === p.start + 1 ? tie : undefined;
+    if (!type) return;
+    const [t, noun] = [toks[p.start]!, toks[p.end]];
+    const heads = !!noun && !t.comma && !t.breaks && plain(noun) && /^[a-z]+$/.test(noun.word) && !isStopword(noun.word) && (!isRead(noun.word) || namesAnyKind(noun.word));
+    const beside = [all[n - 1], all[n + 1]].some((q) => !!q && toKind(q.text)?.type === type && !!toKind(q.text)?.kinds);
+    // "gave a job to somebody": with a preposition after it the tie is said to be someone's.
+    const to = !!noun && !t.comma && !t.breaks && plain(noun) && PREPOSITIONS.has(noun.word);
+    if (!heads && !to && beside) clear(p);
   });
   // Examples of what has been said: every kind word after "including", to the end.
   const from = toks.findIndex((t, i) => plain(t) && t.word === "including" && toks.slice(0, i).some((x) => x.kind && !x.inMention));
