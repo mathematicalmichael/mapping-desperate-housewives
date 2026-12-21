@@ -129,14 +129,15 @@ A group may be said in more than one word, and then the words together are the g
 Those phrases are the dataset's, so the schema lists them (`group_phrases`), as it lists the phrases for a kind.
 
 Some phrases name no topic either, and a question made of them and of a group or a kind still asks for a list.
-They are four short lists in `router.ts`, matched as whole phrases, so "which weddings took place" is a list and "who took the kids" is a search.
+Nothing about where they stand tells them from a topic: "which kids turn up in season 3" and "which kids moved away in season 3" are built alike.
+So they are four classes of phrases, listed in `router.ts` and matched as whole phrases: "which weddings took place" is a list and "who took the kids" is a search.
 
-| The phrase says | Examples | So |
+| The class | Examples | So |
 |---|---|---|
-| only that someone is there | "show up", "turn up", "are seen", "are present", "part of", "count as", "counted among", "make up" | "which teens turn up in season 3" lists the teens |
-| only that a relationship was so | "took place", "on record", "ended up", "as in" | "which divorces are on record" lists the divorces |
-| the whole show | "across the whole series", "over its entire run" | no season is meant |
-| how the seasons named go together | "in either", "in at least one of them", "inclusive" | several seasons are read as any one of them already |
+| only that someone is there: verbs of appearing, and phrases of belonging to a group | "show up", "turn up", "pop up", "feature", "are seen", "are present"; "part of", "members of", "belong to", "count as", "are considered", "make up" | "which teens turn up in season 3" lists the teens |
+| only that a relationship was so | "took place", "occurred", "on record", "are recorded", "ended up", "as in", "namely" | "which divorces are on record" lists the divorces |
+| the whole show | "across the whole series", "over its entire run", "from beginning to end", "overall", "at any point" | no season is meant |
+| how the seasons named go together | "in either", "in at least one of them", "in one or the other", "inclusive" | several seasons are read as any one of them already |
 
 A question that says something was so and names no kind is not a list of characters: "what took place in season 3" stays a search.
 

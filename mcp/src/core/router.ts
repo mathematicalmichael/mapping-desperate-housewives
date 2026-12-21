@@ -980,25 +980,45 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
 // ---- a question that names no one: what it asks to have listed ----
 
 /** People at large, which a question may ask for as it asks for a group: "which
- *  characters", "everyone", "the cast". */
-const AT_LARGE = new Set([...SPOKEN_OF, "everyone", "everybody", "anyone", "anybody", "cast"]);
+ *  characters", "everyone", "the cast", "the cast members". */
+const AT_LARGE = new Set([...SPOKEN_OF, "everyone", "everybody", "anyone", "anybody", "cast", "member", "members"]);
 
-// The four lists below are phrases that name no topic, so that a question made of them
-// and of a group or a kind still asks for a list. They are whole phrases, matched word
-// for word: "took place" is one and "took the kids" is not. "a|b c" is "a c" and "b c".
+// The lists below are phrases that name no topic, so that a question made of them and
+// of a group or a kind still asks for a list. No position in the sentence tells them
+// from a topic ("which kids turn up in season 3" and "which kids moved away in season
+// 3" are built alike), so each is a class of phrases, listed as the class and not as
+// the wordings met so far. They are whole phrases, matched word for word: "took place"
+// is one and "took the kids" is not. "a|b c" is "a c" and "b c".
 
-/** Ways of saying only that someone is there: "which kids show up", "are seen", "are
- *  part of the show", "count as villains", "make up the cast". */
-const IS_THERE = ["show|shows|showed|showing up", "turn|turns|turned|turning up", "is|are|was|were|be|been seen|present|featured", "part of", "count|counts|counted as|among", "make|makes|made|making up"];
-/** Ways of saying only that a relationship was so: "which affairs took place", "are on
- *  record", "who ended up married"; and "as in", which says it again. */
-const WAS_SO = ["take|takes|took|taking place", "on record", "end|ends|ended|ending up", "wind|winds|wound|winding up", "as in"];
-/** The whole show, which limits nothing: "across the whole series", "over its entire run". */
-const WHOLE_SHOW = ["across|over|throughout the|its whole|entire series|show|run", "whole|entire series|show|run", "run of", "series", "throughout"];
+/** Saying only that someone is there. Verbs of appearing ("which kids show up", "turn
+ *  up", "feature", "are seen") and phrases of belonging to a group ("are part of the
+ *  show", "count as villains", "belong to the cast", "are considered villains"). */
+const IS_THERE = [
+  "show|shows|showed|showing up", "turn|turns|turned|turning up", "pop|pops|popped|popping up", "come|comes|came|coming up",
+  "feature|features|featured|featuring", "figure|figures|figured|figuring in|among",
+  "is|are|was|were|be|been seen|present|shown|featured|included|involved|listed",
+  "part of", "member|members of", "belong|belongs|belonged|belonging to|among", "count|counts|counted|counting as|among", "number|numbers|numbered among",
+  "is|are|was|were|be|been considered|classed|classified|regarded", "is|are|was|were|be|been considered|classed|classified|regarded as", "considered|classed|classified|regarded as",
+  "make|makes|made|making up",
+];
+/** Saying only that a relationship was so: "which affairs took place", "occurred", "are
+ *  on record", "are recorded", "who ended up married"; and the phrases that say a thing
+ *  again: "as in", "namely". */
+const WAS_SO = [
+  "take|takes|took|taking place", "occur|occurs|occurred|occurring", "come|comes|came|coming about", "on record", "is|are|was|were|be|been recorded|documented|known",
+  "end|ends|ended|ending up", "wind|winds|wound|winding up", "as in", "namely",
+];
+/** The whole show, which limits nothing: "across the whole series", "over its entire
+ *  run", "from beginning to end", "overall", "at any point". */
+const WHOLE_SHOW = [
+  "across|over|throughout|through|during the|its|this whole|entire|full series|show|run", "whole|entire|full series|show|run", "run of", "series", "throughout",
+  "from beginning to end", "overall", "altogether", "in total", "at any|some point|time",
+];
 /** How the seasons named are taken together, which is how they are read already: any
  *  one of them will do ("in either the second or the third", "in at least one of
- *  them"), and a range has its ends in it ("between seasons 3 and 6 inclusive"). */
-const SEASONS_TOGETHER = ["at least one", "either one", "either", "inclusive"];
+ *  them", "in one or the other"), and a range has its ends in it ("between seasons 3
+ *  and 6 inclusive"). */
+const SEASONS_TOGETHER = ["at least one", "either one", "either", "any one", "one or the other", "one or both", "inclusive", "inclusively"];
 /** People taken two by two, which is a relationship and not a group: "pairs of rivals",
  *  "which couples", "coworkers with each other", "colleagues of one another". */
 const IN_PAIRS = ["pair|pairs|pairing|pairings", "couple|couples", "each other", "one another"];

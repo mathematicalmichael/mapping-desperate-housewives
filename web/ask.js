@@ -3400,11 +3400,49 @@
       return call(group, [last]);
     return;
   }
-  var AT_LARGE = new Set([...SPOKEN_OF, "everyone", "everybody", "anyone", "anybody", "cast"]);
-  var IS_THERE = ["show|shows|showed|showing up", "turn|turns|turned|turning up", "is|are|was|were|be|been seen|present|featured", "part of", "count|counts|counted as|among", "make|makes|made|making up"];
-  var WAS_SO = ["take|takes|took|taking place", "on record", "end|ends|ended|ending up", "wind|winds|wound|winding up", "as in"];
-  var WHOLE_SHOW = ["across|over|throughout the|its whole|entire series|show|run", "whole|entire series|show|run", "run of", "series", "throughout"];
-  var SEASONS_TOGETHER = ["at least one", "either one", "either", "inclusive"];
+  var AT_LARGE = new Set([...SPOKEN_OF, "everyone", "everybody", "anyone", "anybody", "cast", "member", "members"]);
+  var IS_THERE = [
+    "show|shows|showed|showing up",
+    "turn|turns|turned|turning up",
+    "pop|pops|popped|popping up",
+    "come|comes|came|coming up",
+    "feature|features|featured|featuring",
+    "figure|figures|figured|figuring in|among",
+    "is|are|was|were|be|been seen|present|shown|featured|included|involved|listed",
+    "part of",
+    "member|members of",
+    "belong|belongs|belonged|belonging to|among",
+    "count|counts|counted|counting as|among",
+    "number|numbers|numbered among",
+    "is|are|was|were|be|been considered|classed|classified|regarded",
+    "is|are|was|were|be|been considered|classed|classified|regarded as",
+    "considered|classed|classified|regarded as",
+    "make|makes|made|making up"
+  ];
+  var WAS_SO = [
+    "take|takes|took|taking place",
+    "occur|occurs|occurred|occurring",
+    "come|comes|came|coming about",
+    "on record",
+    "is|are|was|were|be|been recorded|documented|known",
+    "end|ends|ended|ending up",
+    "wind|winds|wound|winding up",
+    "as in",
+    "namely"
+  ];
+  var WHOLE_SHOW = [
+    "across|over|throughout|through|during the|its|this whole|entire|full series|show|run",
+    "whole|entire|full series|show|run",
+    "run of",
+    "series",
+    "throughout",
+    "from beginning to end",
+    "overall",
+    "altogether",
+    "in total",
+    "at any|some point|time"
+  ];
+  var SEASONS_TOGETHER = ["at least one", "either one", "either", "any one", "one or the other", "one or both", "inclusive", "inclusively"];
   var IN_PAIRS = ["pair|pairs|pairing|pairings", "couple|couples", "each other", "one another"];
   var BE = new Set(["is", "are", "was", "were", "been"]);
   var spelt = (list) => list.flatMap((p) => p.split(" ").reduce((all, alts) => all.flatMap((a) => alts.split("|").map((w) => [...a, w])), [[]]));
