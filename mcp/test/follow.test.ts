@@ -453,6 +453,40 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     expect([call!.name, call!.arguments.kind]).toEqual(["relationships_of", kind]);
   });
 
+  test.each([
+    // Kind phrases that no rule made a chain of are one kind when they say the same
+    // thing, when one narrows the other, and when one is the other ended.
+    ["who did Fay kill, her victims I mean", "victims"],
+    ["which of her husbands did Ada marry first", "husbands"],
+    ["from which spouses has Ada been divorced", "divorced"],
+    // The whole type and then kinds of it: the whole type. One kind and then the word
+    // for its whole type: the kind.
+    ["who has Ada had work ties with, such as coworkers", "work"],
+    ["which colleagues did Ada work with", "colleagues"],
+    // A role noun is not its verb.
+    ["who were the employees Fay had", "employees"],
+    ["who employed Ada", "boss"],
+  ])("%s asks one person for %s", (q, kind) => {
+    const [call] = routeByRules(kg, q);
+    expect([call!.name, call!.arguments.kind]).toEqual(["relationships_of", kind]);
+  });
+
+  test("the whole type with a list of its kinds reads as the whole type", () => {
+    const [call] = routeByRules(kg, "who has Ada had work ties with, such as bosses or doctors");
+    const r = relationshipsOf(kg, call!.arguments);
+    expect([r.understood.kind, r.misread]).toEqual(["employment", []]);
+  });
+
+  test.each([
+    // Otherwise they are passed together, and the tool says it could not tell what was asked.
+    ["I adore my sister, so who is Ada married to", "sister, married"],
+    ["who are Ada's friends, family included", "friends, family"],
+  ])("%s is passed whole and not understood", (q, kind) => {
+    const [call] = routeByRules(kg, q);
+    expect([call!.name, call!.arguments.kind]).toEqual(["relationships_of", kind]);
+    expect(relationshipsOf(kg, call!.arguments).misread).toEqual(["kind"]);
+  });
+
   test("a list of kind words about one person is passed whole", () => {
     expect(routeByRules(kg, "Ada's sons or daughters")).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale", kind: "sons or daughters" } }]);
     expect(routeByRules(kg, "who are Ada's kids, step-kids included")).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale", kind: "kids or step-kids" } }]);

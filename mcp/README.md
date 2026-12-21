@@ -187,6 +187,9 @@ The rules read a question into the form by a closed set of signs (`formCall` in 
 | a group word, or no name at all | the start set | "the housewives' husbands" |
 
 A question that one of the other five tools answers stays with it: "Bree's husband" is still `relationships_of`.
+When a question about one person holds two kind phrases that none of these signs joins, they count as one kind if they say the same thing ("her victims, the people she killed"), if one narrows the other ("which of her husbands did she marry first"), if one is the other ended ("which spouses is she divorced from"), or if one is the whole type and the rest are examples of it ("work ties, such as bosses or doctors").
+Otherwise both are passed to `relationships_of`, which says it did not understand the kind and filters nothing by it: "I adore my sister, so who is Bree married to" is not answered with Bree's sisters.
+The same holds inside one kind argument: words for two different kinds ("sister friends") are not read as either.
 A pronoun is read as the person named only where nothing else could be meant: after a step that names a kind of person ("Bree's husband, who are his enemies") the reading stays with the chain.
 
 ### Size

@@ -912,6 +912,7 @@
   for (const [ws, role] of ROLES)
     for (const w of ws.split(" "))
       ROLE_BY_WORD.set(stem(w), role);
+  var ROLE_WORDS = new Set(ROLES.flatMap(([ws]) => ws.split(" ")));
   var firstWord = (ws) => stem(ws.split(" ")[0]);
   var PHRASES = [
     ...SCHEMA.terms.flatMap((t) => (t.phrases ?? []).map((p) => ({ stems: words(p).map(stem), word: firstWord(t.words) }))),
@@ -984,13 +985,24 @@
     if (!content.length)
       return null;
     const found = content.map((t) => KIND_BY_WORD.get(t)).filter((k) => !!k);
-    const best = found.find((k) => k.kinds) ?? found[0];
+    let best = found.find((k) => k.kinds) ?? found[0];
     if (!best)
       return content.every((t) => ANY_KIND.has(t)) ? null : undefined;
+    for (const other of found) {
+      if (!other.kinds || other.label === best.label)
+        continue;
+      const ended = (a, b) => a.kinds.every((k) => b.kinds.some((earlier) => formerOf(earlier).includes(k)));
+      if (ended(other, best))
+        best = other;
+      else if (!ended(best, other))
+        return;
+    }
     const roles = content.map((t) => ROLE_BY_WORD.get(t)).filter((r) => !!r && !!best.kinds?.includes(r.kind));
     const role = roles.find((r) => r.pattern) ?? roles[0];
     if (!role)
       return best;
+    if (roles.some((r) => r.side && role.side && r.side !== role.side))
+      return;
     const others = ROLES.map(([, r]) => r).filter((r) => r.kind === role.kind && r.side === role.side && r.label !== role.label && r.pattern).map((r) => r.pattern);
     return {
       ...best,

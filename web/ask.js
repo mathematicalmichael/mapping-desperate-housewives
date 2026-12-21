@@ -1131,6 +1131,8 @@
   for (const [ws, role] of ROLES)
     for (const w of ws.split(" "))
       ROLE_BY_WORD.set(stem(w), role);
+  var ROLE_WORDS = new Set(ROLES.flatMap(([ws]) => ws.split(" ")));
+  var roleWord = (w) => ROLE_WORDS.has(w.toLowerCase());
   var firstWord = (ws) => stem(ws.split(" ")[0]);
   var PHRASES = [
     ...SCHEMA.terms.flatMap((t) => (t.phrases ?? []).map((p) => ({ stems: words(p).map(stem), word: firstWord(t.words) }))),
@@ -1212,13 +1214,24 @@
     if (!content.length)
       return null;
     const found = content.map((t) => KIND_BY_WORD.get(t)).filter((k) => !!k);
-    const best = found.find((k) => k.kinds) ?? found[0];
+    let best = found.find((k) => k.kinds) ?? found[0];
     if (!best)
       return content.every((t) => ANY_KIND.has(t)) ? null : undefined;
+    for (const other of found) {
+      if (!other.kinds || other.label === best.label)
+        continue;
+      const ended = (a, b) => a.kinds.every((k) => b.kinds.some((earlier) => formerOf(earlier).includes(k)));
+      if (ended(other, best))
+        best = other;
+      else if (!ended(best, other))
+        return;
+    }
     const roles = content.map((t) => ROLE_BY_WORD.get(t)).filter((r) => !!r && !!best.kinds?.includes(r.kind));
     const role = roles.find((r) => r.pattern) ?? roles[0];
     if (!role)
       return best;
+    if (roles.some((r) => r.side && role.side && r.side !== role.side))
+      return;
     const others = ROLES.map(([, r]) => r).filter((r) => r.kind === role.kind && r.side === role.side && r.label !== role.label && r.pattern).map((r) => r.pattern);
     return {
       ...best,
@@ -2339,10 +2352,11 @@
     }
     return;
   }
+  var actOf = (text) => words(text).filter((w) => !roleWord(w)).map(stem).find((w) => w in ENDS);
   function directed(r, c, kind) {
     if (!kind)
       return kind;
-    const verb = words(kind).map(stem).find((w) => w in ENDS);
+    const verb = actOf(kind);
     const m = r.mentions.find((x) => x.character === c);
     if (!m || m.possessive)
       return kind;
@@ -2452,7 +2466,7 @@
     return !namesPeople(a.core) && !inflected(b.core);
   }
   var ARTICLES = new Set(["the", "all", "a", "an", "each", "every", "their", "his", "her"]);
-  var AUXILIARY = new Set(["is", "are", "was", "were", "be", "been", "being", "do", "does", "did", "has", "have", "had"]);
+  var AUXILIARY = new Set(["is", "are", "was", "were", "be", "been", "being", "do", "does", "did", "has", "have", "had", "having"]);
   var LIGHT = new Set([...AUXILIARY, "ever", "once", "also", "still", "actually", "or", "in", "a", "an", "the", "got", "get"]);
   function phraseAt2(toks, i) {
     const run = (from) => {
@@ -2599,7 +2613,7 @@
     const end = phraseEnd(toks.map((t) => t.inMention ? "" : t.word), text, from, from + 8, (k) => of ? of.end <= k : undefined);
     if (end)
       return end;
-    const verb = words(text).map(stem).find((w) => w in ENDS);
+    const verb = actOf(text);
     if (!verb)
       return text;
     const at = toks.findIndex((t, k) => k >= from && !t.inMention && stem(t.word) === verb);
@@ -2636,7 +2650,34 @@
     if (r.kind === "in-law")
       return r.kind;
     const toks = tokens(r);
-    const first = phrasesOf(toks)[0];
+    const phrases = phrasesOf(toks);
+    const first = phrases[0];
+    const read = phrases.map((p) => ({ text: p.text, kind: toKind(p.text) }));
+    const distinct = read.filter((x, i) => read.findIndex((o) => o.kind?.label === x.kind?.label) === i);
+    if (distinct.length > 1) {
+      const all = distinct.map((x) => x.text).join(", ");
+      if (distinct.some((x) => !x.kind))
+        return all;
+      const kinds = distinct;
+      const whole = kinds.find((x) => !x.kind.kinds);
+      if (whole && kinds.some((x) => x.kind.type !== whole.kind.type))
+        return all;
+      if (whole)
+        return kinds.length === 2 && kinds[1] === whole ? kinds[0].text : whole.text;
+      const [a, b] = kinds;
+      if (kinds.length > 2)
+        return all;
+      const ended = (x, y) => x.kind.kinds.every((k) => y.kind.kinds.some((earlier) => formerOf(earlier).includes(k)));
+      if (ended(a, b))
+        return a.text;
+      if (ended(b, a))
+        return b.text;
+      const same = String(a.kind.kinds) === String(b.kind.kinds) && String(a.kind.must) === String(b.kind.must);
+      const plain = (x) => !x.kind.side && !x.kind.role;
+      if (same && plain(a) !== plain(b))
+        return plain(a) ? b.text : a.text;
+      return all;
+    }
     if (first && (first.listed || toks[first.start].joins))
       return first.text;
     return r.kind;

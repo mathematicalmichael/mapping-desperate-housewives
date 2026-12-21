@@ -13,8 +13,8 @@ import { findMentions, isNameWord, resolveName, type Mention } from "./names.ts"
 import { inStory } from "./search.ts";
 import { callTool, trustworthy } from "./tools.ts";
 import type { Character, KnowledgeGraph, ToolCall } from "./types.ts";
-import { SCHEMA, wordList } from "./schema.ts";
-import { IN_LAW, inPeriod, inflected, isStopword, looseSeasonWord, namesPeople, phraseLength, rolePhrase, seasonsInText, seasonsText, stem, takesKindBefore, toGroup, toKind, words } from "./vocab.ts";
+import { SCHEMA, formerOf, wordList } from "./schema.ts";
+import { IN_LAW, inPeriod, inflected, isStopword, looseSeasonWord, namesPeople, phraseLength, rolePhrase, roleWord, seasonsInText, seasonsText, stem, takesKindBefore, toGroup, toKind, words } from "./vocab.ts";
 
 /** Words that mean "list them" rather than naming a topic to search for. */
 const LISTING = new Set(["cast", "everyone", "everybody", "people", "new", "appear", "appears", "appeared", "introduced", "name", "names"].map(stem));
@@ -105,9 +105,13 @@ function phraseEnd(ws: string[], text: string, from: number, to: number, before:
   return undefined;
 }
 
+/** The verb in these words whose subject is the source of a record. "employees" is not
+ *  "employ": a word that names people is not the verb. */
+const actOf = (text: string): string | undefined => words(text).filter((w) => !roleWord(w)).map(stem).find((w) => w in ENDS);
+
 function directed(r: Reading, c: Character, kind: string | undefined): string | undefined {
   if (!kind) return kind;
-  const verb = words(kind).map(stem).find((w) => w in ENDS);
+  const verb = actOf(kind);
   const m = r.mentions.find((x) => x.character === c);
   if (!m || m.possessive) return kind;
   const toks = r.raw.map((w) => words(w).join(" "));
@@ -265,7 +269,7 @@ function continues(toks: Tok[], j: number): boolean {
 
 const ARTICLES = new Set(["the", "all", "a", "an", "each", "every", "their", "his", "her"]);
 /** The verbs that make a sentence of a question: "who did ...", "... has been ...". */
-const AUXILIARY = new Set(["is", "are", "was", "were", "be", "been", "being", "do", "does", "did", "has", "have", "had"]);
+const AUXILIARY = new Set(["is", "are", "was", "were", "be", "been", "being", "do", "does", "did", "has", "have", "had", "having"]);
 /** What a clause may put between a person and the kind word said of them: "has been",
  *  "is or was", "was in", "had an". */
 const LIGHT = new Set([...AUXILIARY, "ever", "once", "also", "still", "actually", "or", "in", "a", "an", "the", "got", "get"]);
@@ -452,7 +456,7 @@ function chainAt(toks: Tok[], at: Thing): { steps: string[]; used: Set<number> }
 function sided(toks: Tok[], text: string, of?: { start: number; end: number }, from = 0): string {
   const end = phraseEnd(toks.map((t) => (t.inMention ? "" : t.word)), text, from, from + 8, (k) => (of ? of.end <= k : undefined));
   if (end) return end;
-  const verb = words(text).map(stem).find((w) => w in ENDS);
+  const verb = actOf(text);
   if (!verb) return text;
   const at = toks.findIndex((t, k) => k >= from && !t.inMention && stem(t.word) === verb);
   if (at < 0) return text;
@@ -490,11 +494,42 @@ function bareRun(toks: Tok[], m: Thing): string[] {
 }
 
 /** The kind asked about one person: the first kind word, or the whole of a list of
- *  them ("her sons or daughters"). */
+ *  them ("her sons or daughters").
+ *
+ *  A question can hold several kind phrases that no rule made a chain of. They are one
+ *  kind when they say the same thing ("victims ... killed"); when one is the whole type
+ *  and the rest are kinds of it, given as examples ("work ties: bosses, coworkers ...");
+ *  when one only narrows another ("married ... husband"); and when one is the other
+ *  ended ("divorced ... spouses"). Otherwise they are passed together, and the tool
+ *  says whether one filter holds them or it could not tell what was asked. */
 function kindSaid(r: Reading): string | undefined {
   if (r.kind === "in-law") return r.kind;
   const toks = tokens(r);
-  const first = phrasesOf(toks)[0];
+  const phrases = phrasesOf(toks);
+  const first = phrases[0];
+  const read = phrases.map((p) => ({ text: p.text, kind: toKind(p.text) }));
+  const distinct = read.filter((x, i) => read.findIndex((o) => o.kind?.label === x.kind?.label) === i);
+  if (distinct.length > 1) {
+    const all = distinct.map((x) => x.text).join(", ");
+    if (distinct.some((x) => !x.kind)) return all;
+    const kinds = distinct as { text: string; kind: NonNullable<ReturnType<typeof toKind>> }[];
+    // The whole type and then kinds of it is the whole type, the kinds being examples
+    // ("work ties, such as bosses or doctors"); after one kind of it, the word for the
+    // whole type adds nothing ("how many colleagues did she work with").
+    const whole = kinds.find((x) => !x.kind.kinds);
+    if (whole && kinds.some((x) => x.kind.type !== whole.kind.type)) return all;
+    if (whole) return kinds.length === 2 && kinds[1] === whole ? kinds[0]!.text : whole.text;
+    const [a, b] = kinds;
+    if (kinds.length > 2) return all;
+    const ended = (x: typeof a, y: typeof a) => x!.kind.kinds!.every((k) => y!.kind.kinds!.some((earlier) => formerOf(earlier).includes(k)));
+    if (ended(a, b)) return a!.text;
+    if (ended(b, a)) return b!.text;
+    // "married ... husband": the same kind, one of them saying which end or which role.
+    const same = String(a!.kind.kinds) === String(b!.kind.kinds) && String(a!.kind.must) === String(b!.kind.must);
+    const plain = (x: typeof a) => !x!.kind.side && !x!.kind.role;
+    if (same && plain(a) !== plain(b)) return plain(a) ? b!.text : a!.text;
+    return all;
+  }
   // A list, or a phrase of the schema ("went out with"), is passed whole.
   if (first && (first.listed || toks[first.start]!.joins)) return first.text;
   return r.kind;

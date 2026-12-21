@@ -515,6 +515,23 @@ describe("vocabulary", () => {
     expect(toKind("family (aunts, uncles and cousins)")?.label).toBe("family (aunts, uncles and cousins)");
   });
 
+  test("words for two different kinds in one phrase are not read as either", () => {
+    expect(toKind("sister friends")).toBeUndefined();
+    expect(toKind("killer husband")).toBeUndefined();
+    // the two ends of one kind
+    expect(toKind("son parents")).toBeUndefined();
+    // a word for a whole type only describes
+    expect(toKind("family friend")?.kinds).toEqual(["friend"]);
+    expect(toKind("work friend")?.kinds).toEqual(["friend"]);
+    // a kind with the kind it records as ended is the ended one, in either order
+    expect(toKind("ex husband")?.kinds).toEqual(["ex-spouse"]);
+    expect(toKind("divorced spouses")?.kinds).toEqual(["ex-spouse"]);
+    // one kind in two words, and a role with its kind
+    expect(toKind("murder victims")?.label).toBe("antagonistic (victims)");
+    expect(toKind("adopted son")?.label).toBe("family (son)");
+    expect(toKind("husband married")?.label).toBe("family (husband)");
+  });
+
   test("a word that takes its kind from the kind word before it", () => {
     expect(toKind("affair partners")?.kinds).toEqual(["affair"]);
     expect(toKind("dating partner")?.kinds).toEqual(["dating"]);
