@@ -675,6 +675,9 @@
   function isNameWord(kg, word) {
     return nameIndex(kg).words.has(norm(word));
   }
+  function isNameSpan(kg, words) {
+    return nameIndex(kg).keys.has(words.map(norm).join(" "));
+  }
   var isTitle = (word) => TITLES.has(word.toLowerCase());
   function rank(kg, found) {
     const ranked = [...found.entries()].sort((a, b) => b[1] - a[1] || degree(kg, b[0].id) - degree(kg, a[0].id));
@@ -2414,15 +2417,18 @@
       return word.endsWith(ending) && base.length >= SHORTEST && after.test(base) && listed2(kg, base);
     });
   }
-  function meaning(word) {
+  function meaning(kg, word) {
     const stem = vocabularyForm(word);
     if (stem)
       return `vocabulary ${stem}`;
     if (isRead(word))
       return `rule ${word}`;
+    if (isNameWord(kg, word))
+      return `name ${word}`;
     return isStopword(word) ? "filler" : undefined;
   }
   var LESS = "less";
+  var nameOnly = (kg, word) => meaning(kg, word) === `name ${word}`;
   function nearWords(kg, typed) {
     const word = typed.toLowerCase();
     if (word.endsWith(LESS) && !known(kg, word)) {
@@ -2436,7 +2442,7 @@
     for (const [candidate, slip] of oneSlipFrom(word)) {
       if (candidate.length < SHORTEST)
         continue;
-      const key = meaning(candidate);
+      const key = meaning(kg, candidate);
       if (!key)
         continue;
       const rank = SLIPS.indexOf(slip);
@@ -2448,20 +2454,56 @@
       return [];
     return [...byMeaning.values()].sort((a, b) => a.rank - b.rank).map((c) => c.word);
   }
+  var JOINS_NAMES = new Set(["and", "or", "vs", "versus", "&"]);
   function respell(kg, question) {
+    const first = respellOnce(kg, question);
+    if (!first.respelt.length)
+      return first;
+    const second = respellOnce(kg, first.text);
+    return { text: second.text, respelt: [...first.respelt, ...second.respelt], unread: second.unread };
+  }
+  function respellOnce(kg, question) {
     const mentions = findMentions(kg, question);
     const respelt = [];
     const unread = [];
+    const tokens = question.split(/\s+/).filter(Boolean);
+    const bare = (k) => (tokens[k] ?? "").replace(/['’]s?(?=\W*$)/, "").replace(/^\W+|\W+$/g, "");
+    const named = (word, i) => {
+      const [p2, p1, n1, n2] = [bare(i - 2), bare(i - 1), bare(i + 1), bare(i + 2)];
+      const ends = /[,;:.?!]\W*$/;
+      const before = p1 && (!ends.test(tokens[i - 1]) || isTitle(p1));
+      const after = n1 && !ends.test(tokens[i]);
+      return !!before && isNameSpan(kg, [p1, word]) || !!after && isNameSpan(kg, [word, n1]) || !!before && !!after && isNameSpan(kg, [p1, word, n1]) || !!before && !!p2 && isNameSpan(kg, [p2, p1, word]) || !!after && !!n2 && isNameSpan(kg, [word, n1, n2]);
+    };
     let i = -1;
     const text = question.replace(/\S+/g, (token) => {
       i++;
-      if (mentions.some((m) => i >= m.start && i < m.end))
+      const at = i;
+      if (mentions.some((m) => at >= m.start && at < m.end))
         return token;
-      return token.replace(/[A-Za-z]+/g, (run) => {
+      const inMention = (k) => mentions.some((m) => k >= m.start && k < m.end);
+      const joined = JOINS_NAMES.has(bare(at - 1).toLowerCase()) && inMention(at - 2) || JOINS_NAMES.has(bare(at + 1).toLowerCase()) && inMention(at + 2);
+      const starts = at === 0 || /[.?!]\W*$/.test(tokens[at - 1]) && !isTitle(bare(at - 1));
+      const possessive = /['’]s?\W*$/.test(token);
+      return token.replace(/[A-Za-z]+/g, (run, offset) => {
         const typed = run.toLowerCase();
-        const may = nearWords(kg, typed);
+        let may = nearWords(kg, typed);
         if (!may.length)
           return run;
+        const inName = may.filter((w) => isNameWord(kg, w) && named(w, at));
+        if (inName.length === 1)
+          may = inName;
+        else {
+          const marked = joined || possessive && offset === 0 || !starts && /^[A-Z][a-z]/.test(run);
+          const names = may.filter((w) => nameOnly(kg, w));
+          if (!marked)
+            may = may.filter((w) => !names.includes(w));
+          if (!may.length) {
+            if (!mentions.length && !unread.some((u) => u.typed === typed))
+              unread.push({ typed, may: names });
+            return run;
+          }
+        }
         if (may.length > 1) {
           if (!unread.some((u) => u.typed === typed))
             unread.push({ typed, may });
@@ -3399,7 +3441,7 @@
     const r = read(kg, question);
     const calls = byRules(kg, r);
     const { unread } = r.spelt;
-    if (!unread.length || unread.reduce((n, u) => n * u.may.length, 1) > READINGS)
+    if (!unread.length || unread.some((u) => u.may.length < 2) || unread.reduce((n, u) => n * u.may.length, 1) > READINGS)
       return { r, calls };
     let texts = [r.spelt.text];
     for (const u of unread)

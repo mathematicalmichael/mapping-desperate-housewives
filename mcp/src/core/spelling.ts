@@ -30,7 +30,7 @@
 // is taken to be what was meant.
 
 import { isRead } from "./lexicon.ts";
-import { findMentions, isNameWord, isTitle } from "./names.ts";
+import { findMentions, isNameSpan, isNameWord, isTitle } from "./names.ts";
 import { storyWords } from "./search.ts";
 import type { KnowledgeGraph } from "./types.ts";
 import { isStopword, stem, vocabularyForm, vocabularyStem } from "./vocab.ts";
@@ -95,16 +95,20 @@ function known(kg: KnowledgeGraph, word: string): boolean {
 }
 
 /** What a word the rules read means to them, as a key: two forms of one vocabulary word
- *  ("friend", "friends") mean the same, and so do any two filler words. Undefined for a
- *  word the rules do not read. */
-function meaning(word: string): string | undefined {
+ *  ("friend", "friends") mean the same, and so do any two filler words; a word of a
+ *  name means that word. Undefined for a word the rules do not read. */
+function meaning(kg: KnowledgeGraph, word: string): string | undefined {
   const stem = vocabularyForm(word);
   if (stem) return `vocabulary ${stem}`;
   if (isRead(word)) return `rule ${word}`;
+  if (isNameWord(kg, word)) return `name ${word}`;
   return isStopword(word) ? "filler" : undefined;
 }
 
 const LESS = "less";
+
+/** Is the word read as a word of a name and as nothing else? */
+const nameOnly = (kg: KnowledgeGraph, word: string): boolean => meaning(kg, word) === `name ${word}`;
 
 export interface Misspelt {
   /** The word as typed, lower case. */
@@ -128,7 +132,7 @@ export function nearWords(kg: KnowledgeGraph, typed: string): string[] {
   const byMeaning = new Map<string, { word: string; rank: number }>();
   for (const [candidate, slip] of oneSlipFrom(word)) {
     if (candidate.length < SHORTEST) continue;
-    const key = meaning(candidate);
+    const key = meaning(kg, candidate);
     if (!key) continue;
     const rank = SLIPS.indexOf(slip);
     const prior = byMeaning.get(key);
@@ -147,20 +151,72 @@ export interface Spelt {
   unread: Misspelt[];
 }
 
-/** Read the mistyped words of a question: outside names, each word that is one typing
- *  error from a word the rules read. Capitals are kept where the word had one. */
+/** The words that join two names: "Ada and Fay", "Ada or Fay", "Ada vs Fay". */
+const JOINS_NAMES = new Set(["and", "or", "vs", "versus", "&"]);
+
+/** Read the mistyped words of a question: outside the names found as typed, each word
+ *  that is one typing error from a word the rules read or from a word of a name.
+ *  Capitals are kept where the word had one.
+ *
+ *  Names are many and short, and plenty of ordinary words are one letter from one ("pal",
+ *  "page", "fan"). So a word is read as a word of a name only where the sentence marks it
+ *  as a name: it makes a name with the words beside it ("Carlo Solis", "Lynette Scav"),
+ *  it has a possessive ending ("Pauul's"), it has a capital inside a sentence ("has Oron
+ *  worked"), or it is joined to a name ("Dave and Portr"). Of the words it may be, one
+ *  that makes a name with its neighbours is the one: "Bth Young" is Beth Young, not
+ *  "both". */
 export function respell(kg: KnowledgeGraph, question: string): Spelt {
+  // A name put right can show the word beside it to be part of it, so read twice.
+  const first = respellOnce(kg, question);
+  if (!first.respelt.length) return first;
+  const second = respellOnce(kg, first.text);
+  return { text: second.text, respelt: [...first.respelt, ...second.respelt], unread: second.unread };
+}
+
+function respellOnce(kg: KnowledgeGraph, question: string): Spelt {
   const mentions = findMentions(kg, question);
   const respelt: Spelt["respelt"] = [];
   const unread: Misspelt[] = [];
+  const tokens = question.split(/\s+/).filter(Boolean);
+  const bare = (k: number) => (tokens[k] ?? "").replace(/['’]s?(?=\W*$)/, "").replace(/^\W+|\W+$/g, "");
+  /** Does the word make a name with the one or two words on either side of token `i`? */
+  const named = (word: string, i: number): boolean => {
+    const [p2, p1, n1, n2] = [bare(i - 2), bare(i - 1), bare(i + 1), bare(i + 2)];
+    const ends = /[,;:.?!]\W*$/;
+    const before = p1 && (!ends.test(tokens[i - 1]!) || isTitle(p1));
+    const after = n1 && !ends.test(tokens[i]!);
+    return (
+      (!!before && isNameSpan(kg, [p1, word])) || (!!after && isNameSpan(kg, [word, n1])) || (!!before && !!after && isNameSpan(kg, [p1, word, n1])) ||
+      (!!before && !!p2 && isNameSpan(kg, [p2, p1, word])) || (!!after && !!n2 && isNameSpan(kg, [word, n1, n2]))
+    );
+  };
   let i = -1;
   const text = question.replace(/\S+/g, (token) => {
     i++;
-    if (mentions.some((m) => i >= m.start && i < m.end)) return token;
-    return token.replace(/[A-Za-z]+/g, (run) => {
+    const at = i;
+    if (mentions.some((m) => at >= m.start && at < m.end)) return token;
+    const inMention = (k: number) => mentions.some((m) => k >= m.start && k < m.end);
+    const joined = (JOINS_NAMES.has(bare(at - 1).toLowerCase()) && inMention(at - 2)) || (JOINS_NAMES.has(bare(at + 1).toLowerCase()) && inMention(at + 2));
+    const starts = at === 0 || (/[.?!]\W*$/.test(tokens[at - 1]!) && !isTitle(bare(at - 1)));
+    const possessive = /['’]s?\W*$/.test(token);
+    return token.replace(/[A-Za-z]+/g, (run, offset: number) => {
       const typed = run.toLowerCase();
-      const may = nearWords(kg, typed);
+      let may = nearWords(kg, typed);
       if (!may.length) return run;
+      const inName = may.filter((w) => isNameWord(kg, w) && named(w, at));
+      if (inName.length === 1) may = inName;
+      else {
+        // Without one of the marks of a name, a word of a name is not what was meant.
+        const marked = joined || (possessive && offset === 0) || (!starts && /^[A-Z][a-z]/.test(run));
+        const names = may.filter((w) => nameOnly(kg, w));
+        if (!marked) may = may.filter((w) => !names.includes(w));
+        if (!may.length) {
+          // No mark, but no one else is named either: the question may be about this
+          // word. Too little to read it as the name, too much to pass it over.
+          if (!mentions.length && !unread.some((u) => u.typed === typed)) unread.push({ typed, may: names });
+          return run;
+        }
+      }
       if (may.length > 1) {
         if (!unread.some((u) => u.typed === typed)) unread.push({ typed, may });
         return run;

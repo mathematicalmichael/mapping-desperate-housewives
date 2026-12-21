@@ -141,6 +141,36 @@ describe("a question with a mistyped word", () => {
   });
 });
 
+describe("a mistyped name", () => {
+  const routed = (q: string) => routeByRules(kg, q)[0]!;
+  test.each([
+    // It makes a name with the word beside it.
+    ["who is Ada Vael married to", "vael", { name: "relationships_of", arguments: { character: "Ada Vale", kind: "married" } }],
+    ["who killed Ben Vlae in season 2", "vlae", { name: "relationships_of", arguments: { character: "Ben Vale", kind: "killed by", season: 2 } }],
+    ["who did Fay Brokk kill", "brokk", { name: "relationships_of", arguments: { character: "Fay Brook", kind: "victims" } }],
+    // A possessive ending.
+    ["Broook's employees", "broook", { name: "relationships_of", arguments: { character: "Fay Brook", kind: "employees" } }],
+    // A capital inside a sentence; a title's full stop ends no sentence.
+    ["who does Gus work for, is it Brok", "brok", { name: "connection_between", arguments: { first: "Gus", second: "Fay Brook" } }],
+    ["who is Mrs. Ohraa", "ohraa", { name: "relationships_of", arguments: { character: "Mrs. Dee O'Hara" } }],
+    // Joined to a name.
+    ["how are ada and brok connected", "brok", { name: "connection_between", arguments: { first: "Ada Vale", second: "Fay Brook" } }],
+  ])("%s", (q, typed, call) => {
+    const got = routed(q);
+    expect({ name: got.name, arguments: got.arguments }).toEqual(call);
+    expect(got.respelt?.map((r) => r.typed)).toEqual([typed]);
+    expect(got.unread).toBeUndefined();
+  });
+  test("with no mark of a name it is not read as one", () => {
+    // Someone else is named: the word is passed over, as any unknown word is.
+    expect(routed("does Ada like the brok")).toEqual({ name: "relationships_of", arguments: { character: "Ada Vale" } });
+    // No one is: the question may be about it, so it is said back and not guessed.
+    const lone = routed("how many enemies does brok have");
+    expect(lone.unread).toEqual([{ typed: "brok", may: ["brook"] }]);
+    expect(callTool(kg, lone).misread).toContain("question");
+  });
+});
+
 describe("the words the rules read are declared", () => {
   // Every word of four letters or more that router.ts or the season reader in vocab.ts
   // names in quotes is one a rule reads, unless it is listed here as something else: a

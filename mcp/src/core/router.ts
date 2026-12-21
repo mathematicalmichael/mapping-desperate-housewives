@@ -1020,7 +1020,9 @@ function ruled(kg: KnowledgeGraph, question: string): { r: Reading; calls: ToolC
   const r = read(kg, question);
   const calls = byRules(kg, r);
   const { unread } = r.spelt;
-  if (!unread.length || unread.reduce((n, u) => n * u.may.length, 1) > READINGS) return { r, calls };
+  // A word left unread with one reading is one the speller would not vouch for ("fan"
+  // may be Fran, where no one else is named): trying the reading proves nothing.
+  if (!unread.length || unread.some((u) => u.may.length < 2) || unread.reduce((n, u) => n * u.may.length, 1) > READINGS) return { r, calls };
   let texts = [r.spelt.text];
   for (const u of unread) texts = texts.flatMap((t) => u.may.map((w) => t.replace(new RegExp(`\\b${u.typed}\\b`, "gi"), w)));
   const each = texts.map((t) => {

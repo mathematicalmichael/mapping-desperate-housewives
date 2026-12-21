@@ -118,6 +118,12 @@ export function isNameWord(kg: KnowledgeGraph, word: string): boolean {
   return nameIndex(kg).words.has(norm(word));
 }
 
+/** Do these words, in this order, make a name or part of one that the index knows:
+ *  "carlos solis", "van de kamp", "mary alice"? */
+export function isNameSpan(kg: KnowledgeGraph, words: string[]): boolean {
+  return nameIndex(kg).keys.has(words.map(norm).join(" "));
+}
+
 /** Is this a form of address ("mrs", "detective")? */
 export const isTitle = (word: string): boolean => TITLES.has(word.toLowerCase());
 
