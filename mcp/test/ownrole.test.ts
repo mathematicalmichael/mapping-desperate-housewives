@@ -50,6 +50,15 @@ describe("a role said of the person named asks for the other end", () => {
     expect(routeByRules(kg, "Who is a parent to more people, Ada Vale or Fay?")).toEqual(follow({ start: "Ada Vale, Fay Brook", steps: "children", show: "rank" }));
   });
 
+  test("a role said to an unnamed person who heads the clause the person is in is a step from those people", () => {
+    // "anyone Gus worked for" are the ones the parents are parents to: Gus's bosses' parents.
+    expect(routeByRules(kg, "who is a parent to anyone Gus worked for")).toEqual(follow({ start: "Gus", steps: "boss, parent" }));
+    expect(routeByRules(kg, "which people are a boss to someone Ada Vale married")).toEqual(follow({ start: "Ada Vale", steps: "married, boss" }));
+    expect(routeByRules(kg, "who is mother or father to anybody who was friends with Ada Vale")).toEqual(follow({ start: "Ada Vale", steps: "friends, mother or father" }));
+    // The person said to be it is still asked for the other end.
+    expect(routeByRules(kg, "is Fay a boss to anyone")).toEqual(of("Fay Brook", "employees"));
+  });
+
   test("a role with no other end on record is not answered as if it were asked of the person", () => {
     // "wife" says which of the two a spouse is, and the graph does not say who the husband is.
     expect(routeByRules(kg, "Ada Vale is the wife of whom?")).toEqual([{ name: "search_story", arguments: { text: "wife" } }]);

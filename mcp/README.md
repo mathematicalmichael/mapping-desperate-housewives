@@ -77,6 +77,7 @@ Where the question says the role of the person it names, it asks for the other e
 
 "Who is the boss of Carlos" and "who does Carlos have as a boss" are none of these, and ask for his boss as before.
 A count or a comparison is of the other end too: "how many people is Carlos the boss of", "who is a parent to more people, Lynette or Bree".
+Where the unnamed person after "to" heads the clause the named person is in, the role is said of the one asked about and is a step from those people: "who is a parent to anyone Carlos worked for" asks for the parents of his bosses, as "the parents of anyone Carlos worked for" does.
 A role that has no other end on record ("Bree is the wife of whom": the graph does not say which spouse is the husband) is not answered as if it were asked of her; it is a search.
 
 ### Ties that are inferred, not stored

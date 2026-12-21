@@ -3353,6 +3353,9 @@
     for (k++;k < toks.length && plain(toks[k]) && (ARTICLES.has(toks[k].word) || ["any", "single", "which", "what", "how", "many", "most", "fewest"].includes(toks[k].word) || BIGGER.has(toks[k].word) || SMALLER.has(toks[k].word)); )
       k++;
     const whom = plain(toks[k]) && ["who", "whom"].includes(toks[k].word);
+    const head = !!of && k < of.end && toks.slice(k + 1, Math.max(of.start, k + 1)).every((t) => plain(t) && (RELATIVE.has(t.word) || LIGHT.has(t.word) || ARTICLES.has(t.word)));
+    if (head && !is)
+      return false;
     return after === "of" ? is && (unnamed(toks[k]) || whom) : unnamed(toks[k]) || is && whom;
   }
   function otherEndAsked(toks, m) {

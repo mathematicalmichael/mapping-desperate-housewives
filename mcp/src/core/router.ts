@@ -769,6 +769,11 @@ function ownRole(toks: Tok[], p: Phrase, of?: { start: number; end: number }): b
   if (is && rest.every((t) => !t.word || (plain(t) && ["in", "during", "on", "at"].includes(t.word)))) return true;
   for (k++; k < toks.length && plain(toks[k]) && (ARTICLES.has(toks[k]!.word) || ["any", "single", "which", "what", "how", "many", "most", "fewest"].includes(toks[k]!.word) || BIGGER.has(toks[k]!.word) || SMALLER.has(toks[k]!.word)); ) k++;
   const whom = plain(toks[k]) && ["who", "whom"].includes(toks[k]!.word);
+  // "a parent to anyone Bree dated", "mother to someone who worked for Bree": the unnamed
+  // person is the head of the clause that holds the thing, so the role is said of the
+  // one asked about, and is a step from those people like "the parents of anyone ...".
+  const head = !!of && k < of.end && toks.slice(k + 1, Math.max(of.start, k + 1)).every((t) => plain(t) && (RELATIVE.has(t.word) || LIGHT.has(t.word) || ARTICLES.has(t.word)));
+  if (head && !is) return false;
   // "the boss of the people ..." is a step of a chain unless the thing is said to be it.
   return after === "of" ? is && (unnamed(toks[k]) || whom) : unnamed(toks[k]) || (is && whom);
 }
