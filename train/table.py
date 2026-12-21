@@ -19,6 +19,9 @@ every row is against the same rules. The columns:
   words, names   the same dev questions with typing errors (eval/typos.py): two ordinary
                  words misspelt, or one word of a name. Correct and wrong in percent, for
                  the model alone and for the rules first with the model where they abstain
+  unseen         written questions of the second draw of training forms (train/fresh.py),
+                 which no model in the table trained on and no rule was fitted to: the
+                 model alone, and the rules first with the model where they abstain
   swapped        seen and held again, with every name in the question changed to one from
                  outside the show (train/swap.py)
 """
@@ -50,9 +53,10 @@ def way(text, name):
 rows = []
 rules = None
 rules_typos = {}
+rules_unseen = [None] * 3
 for path in sorted(glob.glob(os.path.join(BENCH, "bench.*.dev.txt")), key=os.path.getmtime):
     name = os.path.basename(path)[len("bench."):-len(".dev.txt")]
-    if name.endswith((".typos-words", ".typos-names")) or name.startswith("rules."):
+    if name.endswith((".typos-words", ".typos-names", ".unseen")) or name.startswith("rules."):
         continue
     bench = open(path, encoding="utf-8").read()
     fit_path = os.path.join(OUT, f"fit.{name}.txt")
@@ -71,24 +75,30 @@ for path in sorted(glob.glob(os.path.join(BENCH, "bench.*.dev.txt")), key=os.pat
         typos += [alone[0], alone[2], beside[0], beside[2]]
         if plain[0] is not None:
             rules_typos[kind] = [plain[0], plain[2], plain[0], plain[2]]
+    unseen_path = os.path.join(BENCH, f"bench.{name}.unseen.dev.txt")
+    unseen_text = open(unseen_path, encoding="utf-8").read() if os.path.exists(unseen_path) else ""
+    unseen = [*way(unseen_text, "tuned"), way(unseen_text, "rules>tuned")[0], way(unseen_text, "rules>tuned")[2]]
+    if way(unseen_text, "rules")[0] is not None:
+        rules_unseen = way(unseen_text, "rules")
     swap_path = os.path.join(OUT, f"fit.{name}.swap.txt")
     swap = open(swap_path, encoding="utf-8").read() if os.path.exists(swap_path) else ""
     rows.append([name, exact(fit, "seen"), exact(fit, "held"), quiet(fit, "held"), *tuned, both[0], both[2], agree, *typos,
-                 exact(swap, "seen"), exact(swap, "held")])
+                 exact(swap, "seen"), exact(swap, "held"), *unseen])
 
 head = ["model", "seen", "held", "quiet", "correct", "abstained", "wrong", "+rules correct", "+rules wrong", "agree",
         "words correct", "words wrong", "words +rules correct", "words +rules wrong",
-        "names correct", "names wrong", "names +rules correct", "names +rules wrong", "swapped seen", "swapped held"]
+        "names correct", "names wrong", "names +rules correct", "names +rules wrong", "swapped seen", "swapped held",
+        "unseen correct", "unseen abstained", "unseen wrong", "unseen +rules correct", "unseen +rules wrong"]
 if rules:
     rows.insert(0, ["(rules alone)", "", "", "", *rules, rules[0], rules[2], "",
-                    *rules_typos.get("typos-words", [None] * 4), *rules_typos.get("typos-names", [None] * 4), None, None])
+                    *rules_typos.get("typos-words", [None] * 4), *rules_typos.get("typos-names", [None] * 4), None, None, *rules_unseen, rules_unseen[0], rules_unseen[2]])
 with open(os.path.join(OUT, "runs.csv"), "w", newline="", encoding="utf-8") as f:
     csv.writer(f).writerows([head, *rows])
 width = max([len(r[0]) for r in rows] + [5])
-print(f"{'':<{width}}  {'training file':<17}  {'dev as written':<45}  {'two words misspelt':<22}  {'a name misspelt':<22}  swapped")
-print(f"{'model':<{width}}  seen  held  quiet  correct  abst  wrong  +rules c  +rules w  agree  alone c/w   +rules c/w  alone c/w   +rules c/w  seen  held")
+print(f"{'':<{width}}  {'training file':<17}  {'dev as written':<45}  {'two words misspelt':<22}  {'a name misspelt':<22}  swapped     unseen questions")
+print(f"{'model':<{width}}  seen  held  quiet  correct  abst  wrong  +rules c  +rules w  agree  alone c/w   +rules c/w  alone c/w   +rules c/w  seen  held  correct  abst  wrong  +rules c/w")
 for r in rows:
     cell = lambda v, w: f"{'' if v is None else v:>{w}}"  # noqa: E731
     pair = lambda a, b: f"{'' if a is None else f'{a:.0f}/{b:.0f}':>10}"  # noqa: E731
     print(f"{r[0]:<{width}}  {cell(r[1], 4)}  {cell(r[2], 4)}  {cell(r[3], 5)}  {cell(r[4], 7)}  {cell(r[5], 4)}  {cell(r[6], 5)}  {cell(r[7], 8)}  {cell(r[8], 8)}  {cell(r[9], 5)}"
-          f"  {pair(r[10], r[11])}  {pair(r[12], r[13])}  {pair(r[14], r[15])}  {pair(r[16], r[17])}  {cell(r[18], 4)}  {cell(r[19], 4)}")
+          f"  {pair(r[10], r[11])}  {pair(r[12], r[13])}  {pair(r[14], r[15])}  {pair(r[16], r[17])}  {cell(r[18], 4)}  {cell(r[19], 4)}  {cell(r[20], 7)}  {cell(r[21], 4)}  {cell(r[22], 5)}  {pair(r[23], r[24])}")
