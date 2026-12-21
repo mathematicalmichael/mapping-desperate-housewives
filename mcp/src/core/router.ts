@@ -492,7 +492,9 @@ function cueOf(toks: Tok[], named: Mention[]): { show: Cue; fewest?: true } | un
   // Words said before the question opens, when the names come after it, set the scene:
   // "they're both main characters, but how are Bree and Susan connected".
   const opens = opensAt(toks);
-  const scene = opens > 0 && named.every((m) => m.start > opens) ? opens : 0;
+  // Not when no one is named and no kind is said after it: then the question is in what
+  // came before ("one of them has more friends than the rest. Which one?").
+  const scene = opens > 0 && named.every((m) => m.start > opens) && (named.length > 0 || toks.some((t, i) => i > opens && t.kind)) ? opens : 0;
   const w = toks.map((t, i) => (t.inMention || i < scene ? "" : t.word));
   const has = (...xs: string[]) => xs.some((x) => w.includes(x));
   const pair = (a: string, b: string) => w.some((x, i) => x === a && w[i + 1] === b);
@@ -524,6 +526,11 @@ function cueOf(toks: Tok[], named: Mention[]): { show: Cue; fewest?: true } | un
     }
     return false;
   };
+  // "nobody had more affairs than this person": a negative with a comparative is the
+  // superlative, and so is "nobody else" ("piled up enemies like nobody else").
+  const nobody = (i: number) => w[i] === "nobody" || (w[i] === "no" && w[i + 1] === "one");
+  const unbeaten = w.some((x, i) => (nobody(i) && w.slice(i + 1).some((y, k, rest) => (BIGGER.has(y) || SMALLER.has(y)) && rest.indexOf("than", k + 1) > 0)) || (nobody(i) && w[i + (x === "no" ? 2 : 1)] === "else"));
+  if (people === 0 && unbeaten) return w.some((x) => SMALLER.has(x)) ? { show: "rank", fewest: true } : { show: "rank" };
   if (people === 0 && negated()) return { show: "none" };
   if (w.some((x, i) => (x === "fewest" || x === "least") && w[i - 1] !== "at") || ranks(SMALLEST, SMALLER)) return { show: "rank", fewest: true };
   if (w.some((x, i) => x === "most" && w[i - 1] !== "at") || ranks(BIGGEST, BIGGER) || has(...AHEAD)) return { show: "rank" };

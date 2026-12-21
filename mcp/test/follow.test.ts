@@ -516,6 +516,16 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["who has more coworkers than everybody else, name them", form({ steps: "coworkers", show: "rank" })],
     ["who was the boss of the most people", form({ steps: "employees", show: "rank" })],
     ["which person was the employer of the greatest number of people", form({ steps: "employees", show: "rank" })],
+    // the word that asks comes last and says no kind: the question is in what came before
+    ["one of the housewives has more friends than all the rest. which one?", form({ start: "housewife", steps: "friends", show: "rank" })],
+    ["somebody had more enemies than anyone else in season 2. who?", form({ steps: "enemies", show: "rank", seasons: 2 })],
+    // a negative with a comparative is the superlative, and so is "nobody else"
+    ["nobody had more affairs than this person. who is it?", form({ steps: "affairs", show: "rank" })],
+    ["nobody was dating more people than who", form({ steps: "dating", show: "rank" })],
+    ["somebody made enemies like nobody else. tell me who.", form({ steps: "enemies", show: "rank" })],
+    // where a kind is said after the word that asks, what came before still sets the scene
+    ["nobody likes the villains, so who did they kill", form({ start: "antagonist", steps: "victims" })],
+    ["which housewives have nobody working for them", form({ start: "housewife", steps: "employees", show: "none" })],
     // a clause with two auxiliaries is a step as one with one is
     ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
     ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
