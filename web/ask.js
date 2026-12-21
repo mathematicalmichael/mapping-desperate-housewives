@@ -3924,13 +3924,24 @@
         has ||= HAS.has(toks[j].word);
       return toks[j]?.kind ? !namesPeople(phraseAt2(toks, j).text) : has;
     };
+    const inARole = (i) => {
+      if (!["a", "an"].includes(toks[i - 1]?.word ?? "") || toks[i].comma)
+        return false;
+      let j = i + 2;
+      while (ARTICLES.has(toks[j]?.word ?? ""))
+        j++;
+      if (["as", "for"].includes(toks[i + 1]?.word ?? "") && !toks[i + 1].kind && toks[j]?.kind && namesPeople(phraseAt2(toks, j).text))
+        return true;
+      const role = phrases.find((p) => p.end === i - 2);
+      return !!role && ["is", "are", "was", "were", "been"].includes(toks[i - 2]?.word ?? "") && namesPeople(role.text);
+    };
     const sign = (i) => {
       const t = toks[i];
       if (!isGroup(t) || t.kind && (measured(i) || hadBy(i)))
         return 0;
       if (!t.kind || t.possessive || after(i, "which", "what", "of", "among"))
         return 2;
-      if (acts(i))
+      if (acts(i) || inARole(i))
         return 1;
       const next = phrases.find((p) => p.start === i + 1);
       if (i > 0 && !t.comma && next && namesPeople(toks[i + 1].core))

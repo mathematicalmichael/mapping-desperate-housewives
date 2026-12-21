@@ -646,6 +646,11 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["who took the lives of Ada Vale's friends", form({ start: "Ada Vale", steps: "friends, killed by" })],
     ["who dated someone whose life was taken by Fay Brook", form({ start: "Fay Brook", steps: "victims, dated" })],
     ["which people had their lives taken by a friend of Ada Vale", form({ start: "Ada Vale", steps: "friend, victims" })],
+    // "a villain" of whom a role is said is one of the group: the question asks for the other end of the role
+    ["which people had a villain as a former spouse", form({ start: "antagonist", steps: "former spouse" })],
+    ["who has a villain for a mother or father", form({ start: "antagonist", steps: "children" })],
+    ["whose husband or wife was a villain in season 2", form({ start: "antagonist", steps: "husband or wife", seasons: 2 })],
+    ["who has a villain as a boss", form({ start: "antagonist", steps: "employees" })],
     // what a relationship ended in is what it is, and the kind it was before adds nothing
     ["whose marriage to Ben Vale ended in divorce", [{ name: "relationships_of", arguments: { character: "Ben Vale", kind: "divorce" } }]],
     ["which people had a marriage to one of the villains that ended in divorce", form({ start: "antagonist", steps: "divorce" })],

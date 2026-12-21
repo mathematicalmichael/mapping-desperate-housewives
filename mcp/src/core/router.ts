@@ -1413,11 +1413,21 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
     for (; j < toks.length && !toks[j]!.kind && !toks[j]!.inMention && (LIGHT.has(toks[j]!.word) || HAS.has(toks[j]!.word)) && !toks[j - 1]!.comma; j++) has ||= HAS.has(toks[j]!.word);
     return toks[j]?.kind ? !namesPeople(phraseAt(toks, j).text) : has;
   };
+  /** "who had a villain as a boss", "a villain for a husband", "whose husband was a
+   *  villain": one of the group, of whom a role is said. */
+  const inARole = (i: number): boolean => {
+    if (!["a", "an"].includes(toks[i - 1]?.word ?? "") || toks[i]!.comma) return false;
+    let j = i + 2;
+    while (ARTICLES.has(toks[j]?.word ?? "")) j++;
+    if (["as", "for"].includes(toks[i + 1]?.word ?? "") && !toks[i + 1]!.kind && toks[j]?.kind && namesPeople(phraseAt(toks, j).text)) return true;
+    const role = phrases.find((p) => p.end === i - 2);
+    return !!role && ["is", "are", "was", "were", "been"].includes(toks[i - 2]?.word ?? "") && namesPeople(role.text);
+  };
   const sign = (i: number): number => {
     const t = toks[i]!;
     if (!isGroup(t) || (t.kind && (measured(i) || hadBy(i)))) return 0;
     if (!t.kind || t.possessive || after(i, "which", "what", "of", "among")) return 2;
-    if (acts(i)) return 1;
+    if (acts(i) || inARole(i)) return 1;
     // "the family feuds": after an article, a word straight before one that names
     // people describes them, and is not a group of its own.
     const next = phrases.find((p) => p.start === i + 1);
