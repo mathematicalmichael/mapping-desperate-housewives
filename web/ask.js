@@ -3149,11 +3149,16 @@
     return kept.map((p) => sided(toks, p.text, { start: 0, end: p.start }, p.start));
   }
   function kindSaid(r) {
-    if (r.kind === "in-law")
-      return r.kind;
     const toks = tokens(r);
     const all = phrasesOf(toks);
     const phrases = asked(toks, all);
+    if (r.kind === "in-law") {
+      const { at, sure } = opening(toks);
+      const from = sure && all.some((p) => p.start > at) ? at : 0;
+      const said = toks.slice(from).map((t) => !t.kind && !t.inMention && toKind(t.core) ? "" : t.core).join(" ");
+      if (new RegExp(IN_LAW.source, "i").test(said))
+        return r.kind;
+    }
     const first = phrases[0];
     const read = phrases.map((p) => ({ text: p.text, kind: toKind(p.text) }));
     const distinct = read.filter((x, i) => read.findIndex((o) => o.kind?.label === x.kind?.label) === i);

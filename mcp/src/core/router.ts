@@ -708,10 +708,19 @@ function bareRun(toks: Tok[], m: Thing): string[] {
  *  ended ("divorced ... spouses"). Otherwise they are passed together, and the tool
  *  says whether one filter holds them or it could not tell what was asked. */
 function kindSaid(r: Reading): string | undefined {
-  if (r.kind === "in-law") return r.kind;
   const toks = tokens(r);
   const all = phrasesOf(toks);
   const phrases = asked(toks, all);
+  // "mother-in-law", "brother in law": one kind however it is written, so it is found in
+  // the text and not in the words. It counts where the question says it: not in the
+  // scene before the question opens, and not as an example of another kind ("family,
+  // including in-laws").
+  if (r.kind === "in-law") {
+    const { at, sure } = opening(toks);
+    const from = sure && all.some((p) => p.start > at) ? at : 0;
+    const said = toks.slice(from).map((t) => (!t.kind && !t.inMention && toKind(t.core) ? "" : t.core)).join(" ");
+    if (new RegExp(IN_LAW.source, "i").test(said)) return r.kind;
+  }
   const first = phrases[0];
   const read = phrases.map((p) => ({ text: p.text, kind: toKind(p.text) }));
   const distinct = read.filter((x, i) => read.findIndex((o) => o.kind?.label === x.kind?.label) === i);

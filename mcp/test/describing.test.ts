@@ -56,3 +56,18 @@ describe("the same kind said again after \"as\"", () => {
     expect(routeByRules(kg, "who has one of the kids as a parent")).toEqual(follow({ start: "child", steps: "children" }));
   });
 });
+
+describe("an in-law word counts where the question says it", () => {
+  test("in the question, however it is written", () => {
+    expect(routeByRules(kg, "who is Ada Vale's mother-in-law")).toEqual(of("Ada Vale", "in-law"));
+    expect(routeByRules(kg, "who is Ben Vale's brother in law")).toEqual(of("Ben Vale", "in-law"));
+    expect(routeByRules(kg, "how many in-laws does Ada Vale have")).toEqual(follow({ start: "Ada Vale", steps: "in-law", show: "count" }));
+    // The question leans on the scene when it says no kind itself.
+    expect(routeByRules(kg, "Ada Vale's in-laws, who are they?")).toEqual(of("Ada Vale", "in-law"));
+  });
+
+  test("not in the scene before the question opens", () => {
+    expect(routeByRules(kg, "Ada Vale's in-laws are a handful, so how many friends does she have?")).toEqual(follow({ start: "Ada Vale", steps: "friends", show: "count" }));
+    expect(routeByRules(kg, "counting in-laws and all the rest, how many relatives does Ada Vale have?")).toEqual(follow({ start: "Ada Vale", steps: "relatives", show: "count" }));
+  });
+});
