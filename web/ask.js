@@ -2286,6 +2286,204 @@
       misread
     });
   }
+  // src/core/model.ts
+  var modelCalls = (response) => response.function_calls.length ? response.function_calls : response.suppressed_calls ?? [];
+
+  // src/core/spelling.ts
+  var LETTERS = "abcdefghijklmnopqrstuvwxyz";
+  var BESIDE = {
+    q: "wa",
+    w: "qeas",
+    e: "wrsd",
+    r: "etdf",
+    t: "ryfg",
+    y: "tugh",
+    u: "yihj",
+    i: "uojk",
+    o: "ipkl",
+    p: "ol",
+    a: "qwsz",
+    s: "awedzx",
+    d: "serfxc",
+    f: "drtgcv",
+    g: "ftyhvb",
+    h: "gyujbn",
+    j: "huiknm",
+    k: "jiolm",
+    l: "kop",
+    z: "asx",
+    x: "zsdc",
+    c: "xdfv",
+    v: "cfgb",
+    b: "vghn",
+    n: "bhjm",
+    m: "njk"
+  };
+  var SLIPS = ["swapped", "doubled", "dropped", "beside"];
+  function oneSlipFrom(typed) {
+    const out = new Map;
+    const add = (word, slip) => {
+      if (word !== typed && !out.has(word))
+        out.set(word, slip);
+    };
+    const n = typed.length;
+    for (let i = 0;i + 1 < n; i++)
+      add(typed.slice(0, i) + typed[i + 1] + typed[i] + typed.slice(i + 2), "swapped");
+    for (let i = 1;i < n; i++)
+      if (typed[i] === typed[i - 1])
+        add(typed.slice(0, i) + typed.slice(i + 1), "doubled");
+    for (let i = 1;i <= n; i++)
+      for (const c of LETTERS)
+        add(typed.slice(0, i) + c + typed.slice(i), "dropped");
+    for (let i = 1;i < n; i++)
+      for (const c of BESIDE[typed[i]] ?? "")
+        add(typed.slice(0, i) + c + typed.slice(i + 1), "beside");
+    return out;
+  }
+  var SHORTEST = 4;
+  function listed(kg, word) {
+    return isRead(word) || isStopword(word) || !!vocabularyForm(word) || isNameWord(kg, word) || isTitle(word) || storyWords(kg).has(word);
+  }
+  var ENDINGS = [
+    ["s", /[^s]$/],
+    ["es", /(?:s|x|z|ch|sh|o)$/],
+    ["d", /e$/],
+    ["ed", /[^e]$/],
+    ["ing", /[^e]$/],
+    ["r", /e$/],
+    ["rs", /e$/],
+    ["er", /[^e]$/],
+    ["ers", /[^e]$/],
+    ["ly", /[^l]$/]
+  ];
+  function known(kg, word) {
+    if (listed(kg, word) || vocabularyStem(word) && (stem(word) !== word || word.length <= SHORTEST))
+      return true;
+    return ENDINGS.some(([ending, after]) => {
+      const base = word.slice(0, -ending.length);
+      return word.endsWith(ending) && base.length >= SHORTEST && after.test(base) && listed(kg, base);
+    });
+  }
+  function meaning(kg, word) {
+    const stem = vocabularyForm(word);
+    const kind = stem ? toKind(word) : undefined;
+    if (stem)
+      return `vocabulary ${kind ? kind.label : stem}`;
+    if (isRead(word))
+      return `rule ${word}`;
+    if (isNameWord(kg, word))
+      return `name ${word}`;
+    return isStopword(word) ? "filler" : undefined;
+  }
+  var LESS = "less";
+  var nameOnly = (kg, word) => meaning(kg, word) === `name ${word}`;
+  function nearWords(kg, typed) {
+    const word = typed.toLowerCase();
+    if (word.endsWith(LESS) && !known(kg, word)) {
+      const base = nearWords(kg, word.slice(0, -LESS.length)).filter((w) => vocabularyForm(w));
+      if (base.length)
+        return base.map((w) => w + LESS);
+    }
+    if (word.length < SHORTEST - 1 || !/^[a-z]+$/.test(word) || known(kg, word))
+      return [];
+    const byMeaning = new Map;
+    for (const [candidate, slip] of oneSlipFrom(word)) {
+      if (candidate.length < SHORTEST)
+        continue;
+      const key = meaning(kg, candidate);
+      if (!key)
+        continue;
+      const rank = SLIPS.indexOf(slip);
+      const prior = byMeaning.get(key);
+      if (!prior || rank < prior.rank)
+        byMeaning.set(key, { word: candidate, rank });
+    }
+    if ([...byMeaning.keys()].every((key) => key === "filler"))
+      return [];
+    return [...byMeaning.values()].sort((a, b) => a.rank - b.rank).map((c) => c.word);
+  }
+  function strange(kg, typed, capital = false) {
+    const word = typed.toLowerCase();
+    return /^[a-z]+$/.test(word) && !known(kg, word) && ![...oneSlipFrom(word).keys()].some((c) => known(kg, c) && !(capital && isStopword(c)));
+  }
+  var JOINS_NAMES = new Set(["and", "or", "vs", "versus", "&"]);
+  function respell(kg, question) {
+    const first = respellOnce(kg, question);
+    if (!first.respelt.length)
+      return first;
+    const second = respellOnce(kg, first.text);
+    return { text: second.text, respelt: [...first.respelt, ...second.respelt], unread: second.unread };
+  }
+  function respellOnce(kg, question) {
+    const mentions = findMentions(kg, question);
+    const respelt = [];
+    const unread = [];
+    const tokens = question.split(/\s+/).filter(Boolean);
+    const bare = (k) => (tokens[k] ?? "").replace(/['’]s?(?=\W*$)/, "").replace(/^\W+|\W+$/g, "");
+    const named = (word, i) => {
+      const [p2, p1, n1, n2] = [bare(i - 2), bare(i - 1), bare(i + 1), bare(i + 2)];
+      const ends = /[,;:.?!]\W*$/;
+      const before = p1 && (!ends.test(tokens[i - 1]) || isTitle(p1));
+      const after = n1 && !ends.test(tokens[i]);
+      return !!before && isNameSpan(kg, [p1, word]) || !!after && isNameSpan(kg, [word, n1]) || !!before && !!after && isNameSpan(kg, [p1, word, n1]) || !!before && !!p2 && isNameSpan(kg, [p2, p1, word]) || !!after && !!n2 && isNameSpan(kg, [word, n1, n2]);
+    };
+    const familyAfter = (i) => {
+      const next = mentions.find((m) => m.start === i + 1);
+      return next && familyNameAlone(next);
+    };
+    let i = -1;
+    const text = question.replace(/\S+/g, (token) => {
+      i++;
+      const at = i;
+      if (mentions.some((m) => at >= m.start && at < m.end))
+        return token;
+      const inMention = (k) => mentions.some((m) => k >= m.start && k < m.end);
+      const joined = JOINS_NAMES.has(bare(at - 1).toLowerCase()) && inMention(at - 2) || JOINS_NAMES.has(bare(at + 1).toLowerCase()) && inMention(at + 2);
+      const starts = at === 0 || /[.?!]\W*$/.test(tokens[at - 1]) && !isTitle(bare(at - 1));
+      const possessive = /['’]s?\W*$/.test(token);
+      return token.replace(/[A-Za-z]+/g, (run, offset) => {
+        const typed = run.toLowerCase();
+        let may = nearWords(kg, typed);
+        const family = offset === 0 && run.length > 1 && !possessive && !/[,;:.?!]\W*$/.test(token) && !known(kg, typed) ? familyAfter(at) : undefined;
+        const firsts = family ? [...new Set(familyMembersNear(kg, typed, family).map((m) => m.first))] : [];
+        if (firsts.length === 1) {
+          if (!respelt.some((r) => r.typed === typed))
+            respelt.push({ typed, read: firsts[0] });
+          return /^[A-Z]/.test(run) ? firsts[0][0].toUpperCase() + firsts[0].slice(1) : firsts[0];
+        }
+        if (!may.length) {
+          if (family && !unread.some((u) => u.typed === typed))
+            unread.push({ typed, may: firsts });
+          return run;
+        }
+        const inName = may.filter((w) => isNameWord(kg, w) && named(w, at));
+        if (inName.length === 1)
+          may = inName;
+        else {
+          const marked = joined || possessive && offset === 0 || !starts && /^[A-Z][a-z]/.test(run);
+          const names = may.filter((w) => nameOnly(kg, w));
+          if (!marked)
+            may = may.filter((w) => !names.includes(w));
+          if (!may.length) {
+            if (!mentions.length && !unread.some((u) => u.typed === typed))
+              unread.push({ typed, may: names });
+            return run;
+          }
+        }
+        if (may.length > 1) {
+          if (!unread.some((u) => u.typed === typed))
+            unread.push({ typed, may });
+          return run;
+        }
+        const read = may[0];
+        if (!respelt.some((r) => r.typed === typed))
+          respelt.push({ typed, read });
+        return /^[A-Z]/.test(run) ? read[0].toUpperCase() + read.slice(1) : read;
+      });
+    });
+    return { text, respelt, unread };
+  }
+
   // src/core/follow.ts
   var TOOL = "follow_relationships";
   var SHOW_WORDS = {
@@ -2423,7 +2621,7 @@
   }
   var RANKED = 10;
   var byName = (a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
-  var listed = (xs, max = 6) => xs.length <= max ? xs.join(", ") : `${xs.slice(0, max).join(", ")} and ${xs.length - max} more`;
+  var listed2 = (xs, max = 6) => xs.length <= max ? xs.join(", ") : `${xs.slice(0, max).join(", ")} and ${xs.length - max} more`;
   function followRelationships(kg, args) {
     const notes = [];
     const misread = [];
@@ -2466,7 +2664,7 @@
       const answer = show === "count" ? { count: members.length } : { members: members.map((c) => c.id) };
       return result(TOOL, {
         show,
-        summary: `${members.length || "No"} ${who}${members.length === 1 ? "" : "s"}${where}${!start.group && !start.everyone && members.length ? `: ${listed(members.map((c) => c.name))}` : ""}.`,
+        summary: `${members.length || "No"} ${who}${members.length === 1 ? "" : "s"}${where}${!start.group && !start.everyone && members.length ? `: ${listed2(members.map((c) => c.name))}` : ""}.`,
         understood,
         characters: members.map(charHit),
         answer,
@@ -2482,7 +2680,7 @@
     if (members.length <= 3)
       notes.push(...said);
     const chain = steps.map((s) => s.kind ? s.label : "any relationship").join(" → ");
-    const from = start.everyone ? "Every character" : start.group ? `Each ${start.group} character` : listed(members.map((c) => c.name), 4);
+    const from = start.everyone ? "Every character" : start.group ? `Each ${start.group} character` : listed2(members.map((c) => c.name), 4);
     const size = (c) => sets.get(c).size;
     const groupOf = (c, only) => ({
       start: charHit(c),
@@ -2508,7 +2706,7 @@
       }
       return result(TOOL, {
         show,
-        summary: `${from} ${members.length === 2 ? "both" : "all"} reach ${common.size ? plural(common.size, "person").replace("persons", "people") : "no one"} by ${chain}${where}${names.length ? `: ${listed(names)}` : ""}.`,
+        summary: `${from} ${members.length === 2 ? "both" : "all"} reach ${common.size ? plural(common.size, "person").replace("persons", "people") : "no one"} by ${chain}${where}${names.length ? `: ${listed2(names)}` : ""}.`,
         understood,
         groups: common.size ? groups : [],
         relationships: onPaths(groups),
@@ -2522,7 +2720,7 @@
       notes.push("None on record means the graph records nothing of the kind for them, not that it did not happen.");
       return result(TOOL, {
         show,
-        summary: `${none.length || "None"} of ${members.length} ${who}${members.length === 1 ? "" : "s"} ${none.length === 1 ? "has" : "have"} no ${chain} on record${where}${none.length && none.length <= 12 ? `: ${listed(none.map((c) => c.name), 12)}` : ""}.`,
+        summary: `${none.length || "None"} of ${members.length} ${who}${members.length === 1 ? "" : "s"} ${none.length === 1 ? "has" : "have"} no ${chain} on record${where}${none.length && none.length <= 12 ? `: ${listed2(none.map((c) => c.name), 12)}` : ""}.`,
         understood,
         characters: none.map(charHit),
         answer: { none: sortedIds(none.map((c) => c.id)) },
@@ -2540,10 +2738,10 @@
       const groups = top.map((c) => groupOf(c));
       const least = ranked.length ? size(ranked.at(-1)) : 0;
       const zeros = members.filter((c) => size(c) === 0);
-      const tail = !everything || ranked.length < 2 ? "" : ` The fewest: ${listed(ranked.filter((c) => size(c) === least).map((c) => c.name), 4)} (${least}).${zeros.length && zeros.length <= 4 ? ` None on record: ${zeros.map((c) => c.name).join(", ")}.` : ""}`;
+      const tail = !everything || ranked.length < 2 ? "" : ` The fewest: ${listed2(ranked.filter((c) => size(c) === least).map((c) => c.name), 4)} (${least}).${zeros.length && zeros.length <= 4 ? ` None on record: ${zeros.map((c) => c.name).join(", ")}.` : ""}`;
       return result(TOOL, {
         show,
-        summary: ranked.length ? `Ranked by ${chain}${where}, most first: ${listed(top.slice(0, 3).map((c) => `${c.name} (${size(c)})`), 3)}${ranked.length > 3 ? ", …" : ""}. ${ranked.length} of ${members.length} ${who}${members.length === 1 ? "" : "s"} ${ranked.length === 1 ? "has" : "have"} at least one${top.length < ranked.length ? `; the first ${top.length} are listed` : ""}.${tail}` : `No ${who} has any ${chain} on record${where}.`,
+        summary: ranked.length ? `Ranked by ${chain}${where}, most first: ${listed2(top.slice(0, 3).map((c) => `${c.name} (${size(c)})`), 3)}${ranked.length > 3 ? ", …" : ""}. ${ranked.length} of ${members.length} ${who}${members.length === 1 ? "" : "s"} ${ranked.length === 1 ? "has" : "have"} at least one${top.length < ranked.length ? `; the first ${top.length} are listed` : ""}.${tail}` : `No ${who} has any ${chain} on record${where}.`,
         understood,
         tally: top.map((c) => ({ character: charHit(c), count: size(c) })),
         total: ranked.length,
@@ -2566,7 +2764,7 @@
       }
     }
     const nobody = one && back.has(one) ? `no one else${where}: the steps lead back to ${one.name}` : `no one${where}`;
-    const summary = one ? `${one.name} → ${chain} reaches ${size(one) ? `${people(size(one))}${where}: ${listed([...sets.get(one).keys()].map((id) => kg.byId.get(id).name))}` : nobody}.` : `${from} → ${chain}${where}: ${reaching.length} of ${members.length} reach someone, ${people(everyone.size)} in all.`;
+    const summary = one ? `${one.name} → ${chain} reaches ${size(one) ? `${people(size(one))}${where}: ${listed2([...sets.get(one).keys()].map((id) => kg.byId.get(id).name))}` : nobody}.` : `${from} → ${chain}${where}: ${reaching.length} of ${members.length} reach someone, ${people(everyone.size)} in all.`;
     const answer = show === "count" ? { counts: Object.fromEntries(members.map((c) => [c.id, size(c)])) } : { people: Object.fromEntries(members.map((c) => [c.id, sortedIds(sets.get(c).keys())])) };
     return result(TOOL, {
       show,
@@ -2579,217 +2777,6 @@
       notes,
       misread
     });
-  }
-  // src/core/render.ts
-  function seasonRange(seasons) {
-    if (!seasons.length)
-      return "no seasons recorded";
-    const parts = [];
-    let start = seasons[0];
-    let prev = start;
-    for (const s of [...seasons.slice(1), NaN]) {
-      if (s === prev + 1) {
-        prev = s;
-        continue;
-      }
-      parts.push(start === prev ? `S${start}` : `S${start}-${prev}`);
-      start = prev = s;
-    }
-    return parts.join(", ");
-  }
-  // src/core/spelling.ts
-  var LETTERS = "abcdefghijklmnopqrstuvwxyz";
-  var BESIDE = {
-    q: "wa",
-    w: "qeas",
-    e: "wrsd",
-    r: "etdf",
-    t: "ryfg",
-    y: "tugh",
-    u: "yihj",
-    i: "uojk",
-    o: "ipkl",
-    p: "ol",
-    a: "qwsz",
-    s: "awedzx",
-    d: "serfxc",
-    f: "drtgcv",
-    g: "ftyhvb",
-    h: "gyujbn",
-    j: "huiknm",
-    k: "jiolm",
-    l: "kop",
-    z: "asx",
-    x: "zsdc",
-    c: "xdfv",
-    v: "cfgb",
-    b: "vghn",
-    n: "bhjm",
-    m: "njk"
-  };
-  var SLIPS = ["swapped", "doubled", "dropped", "beside"];
-  function oneSlipFrom(typed) {
-    const out = new Map;
-    const add = (word, slip) => {
-      if (word !== typed && !out.has(word))
-        out.set(word, slip);
-    };
-    const n = typed.length;
-    for (let i = 0;i + 1 < n; i++)
-      add(typed.slice(0, i) + typed[i + 1] + typed[i] + typed.slice(i + 2), "swapped");
-    for (let i = 1;i < n; i++)
-      if (typed[i] === typed[i - 1])
-        add(typed.slice(0, i) + typed.slice(i + 1), "doubled");
-    for (let i = 1;i <= n; i++)
-      for (const c of LETTERS)
-        add(typed.slice(0, i) + c + typed.slice(i), "dropped");
-    for (let i = 1;i < n; i++)
-      for (const c of BESIDE[typed[i]] ?? "")
-        add(typed.slice(0, i) + c + typed.slice(i + 1), "beside");
-    return out;
-  }
-  var SHORTEST = 4;
-  function listed2(kg, word) {
-    return isRead(word) || isStopword(word) || !!vocabularyForm(word) || isNameWord(kg, word) || isTitle(word) || storyWords(kg).has(word);
-  }
-  var ENDINGS = [
-    ["s", /[^s]$/],
-    ["es", /(?:s|x|z|ch|sh|o)$/],
-    ["d", /e$/],
-    ["ed", /[^e]$/],
-    ["ing", /[^e]$/],
-    ["r", /e$/],
-    ["rs", /e$/],
-    ["er", /[^e]$/],
-    ["ers", /[^e]$/],
-    ["ly", /[^l]$/]
-  ];
-  function known(kg, word) {
-    if (listed2(kg, word) || vocabularyStem(word) && (stem(word) !== word || word.length <= SHORTEST))
-      return true;
-    return ENDINGS.some(([ending, after]) => {
-      const base = word.slice(0, -ending.length);
-      return word.endsWith(ending) && base.length >= SHORTEST && after.test(base) && listed2(kg, base);
-    });
-  }
-  function meaning(kg, word) {
-    const stem = vocabularyForm(word);
-    const kind = stem ? toKind(word) : undefined;
-    if (stem)
-      return `vocabulary ${kind ? kind.label : stem}`;
-    if (isRead(word))
-      return `rule ${word}`;
-    if (isNameWord(kg, word))
-      return `name ${word}`;
-    return isStopword(word) ? "filler" : undefined;
-  }
-  var LESS = "less";
-  var nameOnly = (kg, word) => meaning(kg, word) === `name ${word}`;
-  function nearWords(kg, typed) {
-    const word = typed.toLowerCase();
-    if (word.endsWith(LESS) && !known(kg, word)) {
-      const base = nearWords(kg, word.slice(0, -LESS.length)).filter((w) => vocabularyForm(w));
-      if (base.length)
-        return base.map((w) => w + LESS);
-    }
-    if (word.length < SHORTEST - 1 || !/^[a-z]+$/.test(word) || known(kg, word))
-      return [];
-    const byMeaning = new Map;
-    for (const [candidate, slip] of oneSlipFrom(word)) {
-      if (candidate.length < SHORTEST)
-        continue;
-      const key = meaning(kg, candidate);
-      if (!key)
-        continue;
-      const rank = SLIPS.indexOf(slip);
-      const prior = byMeaning.get(key);
-      if (!prior || rank < prior.rank)
-        byMeaning.set(key, { word: candidate, rank });
-    }
-    if ([...byMeaning.keys()].every((key) => key === "filler"))
-      return [];
-    return [...byMeaning.values()].sort((a, b) => a.rank - b.rank).map((c) => c.word);
-  }
-  function strange(kg, typed, capital = false) {
-    const word = typed.toLowerCase();
-    return /^[a-z]+$/.test(word) && !known(kg, word) && ![...oneSlipFrom(word).keys()].some((c) => known(kg, c) && !(capital && isStopword(c)));
-  }
-  var JOINS_NAMES = new Set(["and", "or", "vs", "versus", "&"]);
-  function respell(kg, question) {
-    const first = respellOnce(kg, question);
-    if (!first.respelt.length)
-      return first;
-    const second = respellOnce(kg, first.text);
-    return { text: second.text, respelt: [...first.respelt, ...second.respelt], unread: second.unread };
-  }
-  function respellOnce(kg, question) {
-    const mentions = findMentions(kg, question);
-    const respelt = [];
-    const unread = [];
-    const tokens = question.split(/\s+/).filter(Boolean);
-    const bare = (k) => (tokens[k] ?? "").replace(/['’]s?(?=\W*$)/, "").replace(/^\W+|\W+$/g, "");
-    const named = (word, i) => {
-      const [p2, p1, n1, n2] = [bare(i - 2), bare(i - 1), bare(i + 1), bare(i + 2)];
-      const ends = /[,;:.?!]\W*$/;
-      const before = p1 && (!ends.test(tokens[i - 1]) || isTitle(p1));
-      const after = n1 && !ends.test(tokens[i]);
-      return !!before && isNameSpan(kg, [p1, word]) || !!after && isNameSpan(kg, [word, n1]) || !!before && !!after && isNameSpan(kg, [p1, word, n1]) || !!before && !!p2 && isNameSpan(kg, [p2, p1, word]) || !!after && !!n2 && isNameSpan(kg, [word, n1, n2]);
-    };
-    const familyAfter = (i) => {
-      const next = mentions.find((m) => m.start === i + 1);
-      return next && familyNameAlone(next);
-    };
-    let i = -1;
-    const text = question.replace(/\S+/g, (token) => {
-      i++;
-      const at = i;
-      if (mentions.some((m) => at >= m.start && at < m.end))
-        return token;
-      const inMention = (k) => mentions.some((m) => k >= m.start && k < m.end);
-      const joined = JOINS_NAMES.has(bare(at - 1).toLowerCase()) && inMention(at - 2) || JOINS_NAMES.has(bare(at + 1).toLowerCase()) && inMention(at + 2);
-      const starts = at === 0 || /[.?!]\W*$/.test(tokens[at - 1]) && !isTitle(bare(at - 1));
-      const possessive = /['’]s?\W*$/.test(token);
-      return token.replace(/[A-Za-z]+/g, (run, offset) => {
-        const typed = run.toLowerCase();
-        let may = nearWords(kg, typed);
-        const family = offset === 0 && run.length > 1 && !possessive && !/[,;:.?!]\W*$/.test(token) && !known(kg, typed) ? familyAfter(at) : undefined;
-        const firsts = family ? [...new Set(familyMembersNear(kg, typed, family).map((m) => m.first))] : [];
-        if (firsts.length === 1) {
-          if (!respelt.some((r) => r.typed === typed))
-            respelt.push({ typed, read: firsts[0] });
-          return /^[A-Z]/.test(run) ? firsts[0][0].toUpperCase() + firsts[0].slice(1) : firsts[0];
-        }
-        if (!may.length) {
-          if (family && !unread.some((u) => u.typed === typed))
-            unread.push({ typed, may: firsts });
-          return run;
-        }
-        const inName = may.filter((w) => isNameWord(kg, w) && named(w, at));
-        if (inName.length === 1)
-          may = inName;
-        else {
-          const marked = joined || possessive && offset === 0 || !starts && /^[A-Z][a-z]/.test(run);
-          const names = may.filter((w) => nameOnly(kg, w));
-          if (!marked)
-            may = may.filter((w) => !names.includes(w));
-          if (!may.length) {
-            if (!mentions.length && !unread.some((u) => u.typed === typed))
-              unread.push({ typed, may: names });
-            return run;
-          }
-        }
-        if (may.length > 1) {
-          if (!unread.some((u) => u.typed === typed))
-            unread.push({ typed, may });
-          return run;
-        }
-        const read = may[0];
-        if (!respelt.some((r) => r.typed === typed))
-          respelt.push({ typed, read });
-        return /^[A-Z]/.test(run) ? read[0].toUpperCase() + read.slice(1) : read;
-      });
-    });
-    return { text, respelt, unread };
   }
 
   // src/core/tools.ts
@@ -2919,7 +2906,6 @@
     const each = call.unread.map((u) => `"${u.typed}"${u.may.length ? ` (${u.may.map((w) => `"${w}"`).join(" or ")}?)` : ""}`);
     return { ...res, notes: [`Not understood, and left out of this answer: ${each.join(", ")}. Check the spelling.`, ...read, ...res.notes], misread: [...res.misread, "question"] };
   }
-  var trustworthy = (r) => r.ok && r.misread.length === 0;
 
   // src/core/router.ts
   var RULE_WORDS = new Set;
@@ -4541,99 +4527,49 @@
     const { r, calls } = ruled(kg, question);
     return handOn(r, calls);
   }
-  var distinct = (xs) => xs.filter((x, i) => xs.indexOf(x) === i);
-  function peopleIn(kg, span) {
-    if (typeof span !== "string")
-      return [];
-    const mentions = findMentions(kg, span);
-    if (mentions.length) {
-      const own = mentions.filter((m) => !m.possessive);
-      return distinct((own.length ? own : mentions).map((m) => m.character));
+
+  // src/core/fallback.ts
+  var abstains = (res) => !res || !res.ok || res.misread.length > 0 || res.tool === "search_story";
+  function asTool(call) {
+    const { seasons, ...rest } = call.arguments ?? {};
+    const season = seasons === undefined ? {} : { season: seasons };
+    switch (call.name) {
+      case "follow_relationships":
+        return { name: call.name, arguments: { ...rest, ...seasons === undefined ? {} : { seasons } } };
+      case "connection_between": {
+        const { kind: _asked, ...pair } = rest;
+        return { name: call.name, arguments: { ...pair, ...season } };
+      }
+      default:
+        return { name: call.name, arguments: { ...rest, ...season } };
     }
-    const toks = words(span).filter((w) => nameLike(kg, w));
-    if (!toks.length)
-      return [];
-    const whole = resolveName(kg, toks.join(" "));
-    if (whole && whole.score >= 0.52)
-      return [whole.character];
-    return distinct(toks.flatMap((t) => {
-      const m = resolveName(kg, t);
-      return m && m.score >= 0.52 ? [m.character] : [];
-    }));
   }
-  function routeWithModel(kg, question, calls, withheld = []) {
-    const { r, calls: plain } = ruled(kg, question);
-    const rules = handOn(r, plain);
-    const set = (doubt) => ({ calls: rules, via: "rules", doubt });
-    const offered = calls.length ? calls : withheld;
-    const call = offered[0];
-    if (!call)
-      return set("it declined to call a tool");
-    if (rules[0]?.name === "follow_relationships")
-      return set("the question asks for a chain, a count or a comparison, which the lookup rules read");
-    const args = call.arguments ?? {};
-    const known = r.people.map((m) => m.character);
-    const asked = new Set(words(question).map(stem));
-    const said = (v) => typeof v === "string" && words(v).length > 0 && words(v).every((w) => asked.has(stem(w)));
-    for (const key of ["character", "first", "second"]) {
-      if (key in args && !said(args[key]))
-        return set(`"${String(args[key])}" is not in the question`);
-    }
-    const ownKind = said(args.kind) && toKind(args.kind) ? String(args.kind) : undefined;
-    const kind = r.kind ?? ownKind;
-    let proposal;
-    if (call.name === "relationships_of") {
-      const subject = peopleIn(kg, args.character)[0];
-      if (!subject)
-        return set(`"${String(args.character ?? "")}" is not a character I know`);
-      if (known.length >= 2) {
-        const others = distinct(offered.filter((c) => c.name === "relationships_of").flatMap((c) => peopleIn(kg, c.arguments?.character).slice(0, 1)));
-        if (others.length > 1)
-          proposal = rules[0];
-        else if (!known.includes(subject))
-          return set(`${subject.name} is not named in the question`);
-        else if (!ownKind)
-          return set("two people are named, and it did not say what kind of relationship one of them is asked about");
-        else
-          proposal = relationshipsOf2(r, subject, ownKind);
-      } else if (known.length === 1 && subject !== known[0]) {
-        proposal = ownKind ? relationshipsOf2(r, subject, ownKind) : connectionBetween2(r, subject, known[0]);
-      } else if (known.length === 1) {
-        proposal = rules[0]?.name === "relationships_of" ? relationshipsOf2(r, subject, kind) : rules[0];
-      } else {
-        if (rules[0]?.name.startsWith("list_"))
-          return set("the question asks for a whole group or kind, not one character");
-        proposal = relationshipsOf2(r, subject, kind);
+  function rulesThenModel(kg, question, response) {
+    const calls = routeByRules(kg, question);
+    const rules = { calls, result: calls[0] ? callTool(kg, calls[0]) : undefined };
+    if (!abstains(rules.result))
+      return { from: "rules", ...rules, rules };
+    const taught = response ? modelCalls(response)[0] : undefined;
+    const call = taught && asTool(taught);
+    const result = call && callTool(kg, call);
+    return { from: abstains(result) ? "none" : "model", calls: call ? [call] : [], result, rules };
+  }
+  // src/core/render.ts
+  function seasonRange(seasons) {
+    if (!seasons.length)
+      return "no seasons recorded";
+    const parts = [];
+    let start = seasons[0];
+    let prev = start;
+    for (const s of [...seasons.slice(1), NaN]) {
+      if (s === prev + 1) {
+        prev = s;
+        continue;
       }
-    } else if (call.name === "connection_between") {
-      const named = distinct([...peopleIn(kg, args.first), ...peopleIn(kg, args.second)]);
-      if (known.length >= 2) {
-        const both = named.filter((c) => known.includes(c));
-        proposal = both.length >= 2 ? connectionBetween2(r, both[0], both[1]) : rules[0];
-      } else if (known.length === 1) {
-        const other = named.find((c) => c !== known[0]);
-        if (!other)
-          return set("it named only one character I know");
-        proposal = named.indexOf(other) < named.indexOf(known[0]) || !named.includes(known[0]) ? connectionBetween2(r, other, known[0]) : connectionBetween2(r, known[0], other);
-      } else {
-        if (rules[0]?.name.startsWith("list_"))
-          return set("the question asks for a whole group or kind, not two characters");
-        if (!named.length)
-          return set("it named no character I know");
-        proposal = named.length >= 2 ? connectionBetween2(r, named[0], named[1]) : relationshipsOf2(r, named[0], kind);
-      }
-    } else if (rules[0]?.name === call.name) {
-      proposal = rules[0];
-    } else {
-      return set(known.length ? `it chose ${call.name} though ${known[0].name} is named` : `it chose ${call.name}`);
+      parts.push(start === prev ? `S${start}` : `S${start}-${prev}`);
+      start = prev = s;
     }
-    if (!proposal)
-      return set("it declined to call a tool");
-    const bare = (c) => JSON.stringify(c && [c.name, c.arguments]);
-    const same = bare(proposal) === bare(plain[0]);
-    if (!same && !trustworthy(callTool(kg, proposal)))
-      return set("its reading did not match the graph");
-    return same ? { calls: rules, via: "both" } : { calls: [proposal], via: "model" };
+    return parts.join(", ");
   }
   // src/web/ask.ts
   var SCRIPT_URL = document.currentScript?.src ?? new URL("web/ask.js", location.href).href;
@@ -4860,7 +4796,7 @@
         needleStatus = m.stage === "download" ? `Downloading model… ${mb(m.loaded ?? 0)} of ${mb(m.total ?? 0)} MB` : "Warming up (about 10 seconds)…";
       } else if (m.type === "ready") {
         needle = "ready";
-        needleStatus = "Ready. Questions are read by the model in your browser.";
+        needleStatus = "Ready. The model runs in your browser, and only for questions the lookup rules cannot read.";
       } else if (m.type === "answer") {
         pending.get(m.id)?.resolve({ response: m.response, ms: m.ms });
         pending.delete(m.id);
@@ -4883,7 +4819,7 @@
       stopWorker();
       renderNeedle();
     };
-    worker.postMessage({ type: "load", vendorUrl: url("vendor/cactus/") });
+    worker.postMessage({ type: "load", vendorUrl: url("vendor/cactus/"), modelUrl: url("model/") });
   }
   function stopWorker() {
     worker?.terminate();
@@ -4906,20 +4842,23 @@
       return;
     setBusy(true);
     try {
-      let calls;
+      const first = rulesThenModel(kg, q);
       source = { via: "rules" };
-      if (needle === "ready") {
+      answers = run(first.rules.calls);
+      if (first.from === "none" && needle === "ready") {
         try {
           const { response, ms } = await askNeedle(q);
-          const routed = routeWithModel(kg, q, response.function_calls, response.suppressed_calls);
-          source = { via: "needle", response, ms, agreed: routed.via === "both", ...routed.via === "rules" ? { fellBack: routed.doubt ?? "it was unsure" } : {} };
-          calls = routed.calls;
+          const read = rulesThenModel(kg, q, response);
+          if (read.from === "model") {
+            source = { via: "model", ms };
+            answers = [{ call: read.calls[0], result: read.result }];
+          } else {
+            source = { via: "rules", asked: ms };
+          }
         } catch (err) {
-          source = { via: "rules" };
-          console.warn("Needle failed, using lookup rules:", err);
+          console.warn("The model failed, using the lookup rules alone:", err);
         }
       }
-      answers = run(calls ?? routeByRules(kg, q));
       if (!answers.length) {
         answers = [];
         renderAnswers(`Nothing to look up in “${q}”. Try a character's name, two names, or a topic such as “blackmail”.`);
@@ -4963,7 +4902,7 @@
           renderNeedle();
         }
       }
-    }), h("span", {}, "Understand questions with an on-device AI model")), h("div", { class: `kg-needle-status kg-${needle}` }, needle === "off" ? "Off: questions are matched by name and keyword. Switching on downloads Needle 3 (37 MB, once) and runs it in this browser; nothing you type leaves your machine." : needleStatus));
+    }), h("span", {}, "Ask an on-device AI model when the lookup rules cannot read a question")), h("div", { class: `kg-needle-status kg-${needle}` }, needle === "off" ? "Off: questions are read by the lookup rules alone. Switching on downloads a 35 MB model once and runs it in this browser, only for questions the lookup rules cannot read; nothing you type leaves your machine." : needleStatus));
   }
   function evidenceNode(r) {
     const panel = !!window.dhGraph?.evidence;
@@ -5193,12 +5132,10 @@
     return form;
   }
   function sourceLine() {
-    if (source.via === "rules")
-      return h("div", { class: "kg-source" }, "Matched by name and keyword.");
-    const r = source.response;
-    const conf = typeof r.confidence === "number" ? ` · confidence ${r.confidence.toFixed(2)}` : "";
-    const took = `${(source.ms / 1000).toFixed(1)} s${conf}`;
-    return h("div", { class: "kg-source" }, source.fellBack ? `Needle's reading was set aside (${source.fellBack}), so this was matched by name and keyword.` : source.agreed ? `Needle 3 and the name-and-keyword match read it the same way (${took}).` : `Read by Needle 3 in ${took}; matching by name and keyword alone would have read it differently.`, r.reasoning && !source.fellBack ? h("span", { class: "kg-reasoning", title: "The model's own account of where each argument came from" }, ` ${r.reasoning}`) : null);
+    const took = (ms) => `${(ms / 1000).toFixed(1)} s`;
+    if (source.via === "model")
+      return h("div", { class: "kg-source kg-source-model" }, `The lookup rules had no answer for this. This one is the on-device model's reading of your question (${took(source.ms)}).`);
+    return h("div", { class: "kg-source" }, source.asked === undefined ? "Matched by name and keyword." : `Matched by name and keyword. The on-device model had no answer for this either (${took(source.asked)}).`);
   }
   function renderAnswers(message) {
     if (message)

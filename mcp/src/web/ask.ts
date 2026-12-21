@@ -1,11 +1,12 @@
-// The "Ask" panel on the graph page. A typed question becomes a tool call (by lookup
-// rules, or by the Needle model when the visitor switches it on); the call is shown as an
+// The "Ask" panel on the graph page. A typed question becomes a tool call by lookup
+// rules; where the rules have no answer and the visitor has switched the on-device model
+// on, the model's reading is used instead (core/fallback.ts). The call is shown as an
 // editable form; its result is listed with evidence and lit up on the graph.
 //
 // Built to web/ask.js. Hooks into index.html through window.dhGraph (filter state and a
 // refresh function) and otherwise only reads the DOM that D3 produced.
 
-import { buildGraph, callTool, isDirected, routeByRules, routeWithModel, seasonRange, TOOLS, toSeasons } from "../core/index.ts";
+import { buildGraph, callTool, isDirected, rulesThenModel, seasonRange, TOOLS, toSeasons } from "../core/index.ts";
 import type { CharacterHit, Evidence, Hop, InferredHit, KnowledgeGraph, Reached, RelationshipHit, Result, ToolCall } from "../core/index.ts";
 import type { NeedleResponse } from "../needle/engine.ts";
 import type { FromWorker, ToWorker } from "./worker.ts";
@@ -54,7 +55,9 @@ interface Answer {
   call: ToolCall;
   result: Result;
 }
-type Source = { via: "rules" } | { via: "needle"; response: NeedleResponse; ms: number; agreed: boolean; fellBack?: string };
+/** Whose reading is shown: the rules', or the model's where the rules had no answer.
+ *  `asked`: the model was asked and had no answer either, in so many milliseconds. */
+type Source = { via: "rules"; asked?: number } | { via: "model"; ms: number };
 
 let kg: KnowledgeGraph;
 let answers: Answer[] = [];
@@ -252,7 +255,7 @@ function clearAll() {
   if (svg && ourZoom) d3.select(svg).transition().duration(400).call(ourZoom.transform, d3.zoomIdentity);
 }
 
-// ---- Needle (optional, on-device) ----
+// ---- the tuned Needle model (optional, on-device, asked only where the rules have no answer) ----
 
 type NeedleState = "off" | "loading" | "ready" | "failed";
 let worker: Worker | undefined;
@@ -275,7 +278,7 @@ function startNeedle() {
       needleStatus = m.stage === "download" ? `Downloading model… ${mb(m.loaded ?? 0)} of ${mb(m.total ?? 0)} MB` : "Warming up (about 10 seconds)…";
     } else if (m.type === "ready") {
       needle = "ready";
-      needleStatus = "Ready. Questions are read by the model in your browser.";
+      needleStatus = "Ready. The model runs in your browser, and only for questions the lookup rules cannot read.";
     } else if (m.type === "answer") {
       pending.get(m.id)?.resolve({ response: m.response, ms: m.ms });
       pending.delete(m.id);
@@ -298,7 +301,7 @@ function startNeedle() {
     stopWorker();
     renderNeedle();
   };
-  worker.postMessage({ type: "load", vendorUrl: url("vendor/cactus/") } satisfies ToWorker);
+  worker.postMessage({ type: "load", vendorUrl: url("vendor/cactus/"), modelUrl: url("model/") } satisfies ToWorker);
 }
 
 function stopWorker() {
@@ -325,22 +328,26 @@ async function ask(question: string) {
   if (!q) return;
   setBusy(true);
   try {
-    let calls: ToolCall[] | undefined;
+    // The rules first. Where they have no answer and the model is ready, the model is
+    // asked, and its call is run in place of theirs if it is an answer (core/fallback.ts,
+    // which the benchmark scores too). A question the rules answer costs no model time.
+    const first = rulesThenModel(kg, q);
     source = { via: "rules" };
-    if (needle === "ready") {
+    answers = run(first.rules.calls);
+    if (first.from === "none" && needle === "ready") {
       try {
         const { response, ms } = await askNeedle(q);
-        // The lookup rules read the question too; the model's reading is used where it
-        // tells them something they cannot see (see core/router.ts).
-        const routed = routeWithModel(kg, q, response.function_calls, response.suppressed_calls);
-        source = { via: "needle", response, ms, agreed: routed.via === "both", ...(routed.via === "rules" ? { fellBack: routed.doubt ?? "it was unsure" } : {}) };
-        calls = routed.calls;
+        const read = rulesThenModel(kg, q, response);
+        if (read.from === "model") {
+          source = { via: "model", ms };
+          answers = [{ call: read.calls[0]!, result: read.result! }];
+        } else {
+          source = { via: "rules", asked: ms };
+        }
       } catch (err) {
-        source = { via: "rules" };
-        console.warn("Needle failed, using lookup rules:", err);
+        console.warn("The model failed, using the lookup rules alone:", err);
       }
     }
-    answers = run(calls ?? routeByRules(kg, q));
     if (!answers.length) {
       answers = [];
       renderAnswers(`Nothing to look up in “${q}”. Try a character's name, two names, or a topic such as “blackmail”.`);
@@ -393,11 +400,11 @@ function renderNeedle() {
           }
         },
       }),
-      h("span", {}, "Understand questions with an on-device AI model"),
+      h("span", {}, "Ask an on-device AI model when the lookup rules cannot read a question"),
     ),
     h("div", { class: `kg-needle-status kg-${needle}` },
       needle === "off"
-        ? "Off: questions are matched by name and keyword. Switching on downloads Needle 3 (37 MB, once) and runs it in this browser; nothing you type leaves your machine."
+        ? "Off: questions are read by the lookup rules alone. Switching on downloads a 35 MB model once and runs it in this browser, only for questions the lookup rules cannot read; nothing you type leaves your machine."
         : needleStatus,
     ),
   );
@@ -703,16 +710,9 @@ function callForm(index: number, a: Answer): HTMLElement {
 }
 
 function sourceLine(): HTMLElement {
-  if (source.via === "rules") return h("div", { class: "kg-source" }, "Matched by name and keyword.");
-  const r = source.response;
-  const conf = typeof r.confidence === "number" ? ` · confidence ${r.confidence.toFixed(2)}` : "";
-  const took = `${(source.ms / 1000).toFixed(1)} s${conf}`;
-  return h("div", { class: "kg-source" },
-    source.fellBack ? `Needle's reading was set aside (${source.fellBack}), so this was matched by name and keyword.`
-      : source.agreed ? `Needle 3 and the name-and-keyword match read it the same way (${took}).`
-      : `Read by Needle 3 in ${took}; matching by name and keyword alone would have read it differently.`,
-    r.reasoning && !source.fellBack ? h("span", { class: "kg-reasoning", title: "The model's own account of where each argument came from" }, ` ${r.reasoning}`) : null,
-  );
+  const took = (ms: number) => `${(ms / 1000).toFixed(1)} s`;
+  if (source.via === "model") return h("div", { class: "kg-source kg-source-model" }, `The lookup rules had no answer for this. This one is the on-device model's reading of your question (${took(source.ms)}).`);
+  return h("div", { class: "kg-source" }, source.asked === undefined ? "Matched by name and keyword." : `Matched by name and keyword. The on-device model had no answer for this either (${took(source.asked)}).`);
 }
 
 function renderAnswers(message?: string) {

@@ -17,6 +17,7 @@ Every character and relationship in the graph is backed by evidence: passages qu
   - **Employment** (purple, dotted): Work-related relationships
 - **Hover Tooltips**: Relationship descriptions and season information
 - **Evidence Panel**: Click a character or a relationship to see, season by season, the quoted passages that support it, with the episode and a link to the source
+- **Ask Panel**: Type a question ("Who killed Bree's husband?", "Which housewives never had an affair?") and the answer is listed with its evidence and lit up on the graph
 - **URL State Management**: Share filtered views via URL parameters
 - **Responsive Design**: Works on various screen sizes
 
@@ -38,6 +39,18 @@ Use the controls in the sidebar to:
 - Toggle relationship types on/off
 
 Hover over a character or an edge for a summary; click it for the evidence. Descriptions are kept general, but the evidence quotes plot summaries, so expect spoilers there.
+
+### Asking questions
+
+The Ask panel turns a typed question into a lookup on the graph and shows the lookup as a form you can correct.
+Questions are read by lookup rules that run in the page: they find the names, the seasons and the kind of relationship, and where they cannot read a question they say so and do not guess.
+Nothing is downloaded for this and nothing you type leaves your machine.
+
+Under the question box is a switch, off by default: "Ask an on-device AI model when the lookup rules cannot read a question".
+Switching it on downloads a 35 MB model once and runs it in your browser.
+The rules still read every question first; the model is asked only for the questions they have no answer for, and the panel says when an answer is the model's reading and not the rules'.
+On the 732 written questions kept out of the model's training, the rules alone answer 95.2% correctly, leave 2.0% unanswered and get 2.7% wrong; with the model behind them the figures are 97.0%, 0.0% and 3.0%.
+The model is a copy of Needle 3 tuned on questions about this graph; [`web/model/README.md`](web/model/README.md) says how it was made, and [`mcp/README.md`](mcp/README.md) how the panel uses it.
 
 ## Where the data comes from
 
@@ -194,3 +207,6 @@ The code and the graph (characters, relationships, descriptions) are under the [
 The text taken from Wikipedia and the Desperate Housewives Wiki is not: the corpus under `data/corpus/` and the quotes in the evidence stay under those wikis' Creative Commons Attribution-ShareAlike licences. [`data/LICENSE.md`](data/LICENSE.md) says which text is under which licence and how it is attributed.
 
 The files under [`web/vendor/cactus/`](web/vendor/cactus/) are third-party and unmodified: the Needle 3 model and the Cactus WebAssembly engine, from Cactus Compute, under the Apache License 2.0. The licence text is in [`web/vendor/cactus/LICENSE`](web/vendor/cactus/LICENSE) and their origin in the README beside it.
+
+The model the Ask panel loads, [`web/model/needle3-housewives.cact`](web/model/), is a changed copy of that Needle 3 model, under the same licence: an adapter trained on this repository's questions is merged into its weights.
+[`web/model/README.md`](web/model/README.md) states what was changed and how.

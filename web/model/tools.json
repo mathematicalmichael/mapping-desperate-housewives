@@ -1,0 +1,202 @@
+[
+ {
+  "name": "relationships_of",
+  "description": "One named character: who they are, or who one kind of relationship connects them to.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "character": {
+     "type": "string",
+     "description": "a name as written in the request"
+    },
+    "kind": {
+     "type": "string",
+     "enum": [
+      "married",
+      "divorced",
+      "kids",
+      "parents",
+      "romantic",
+      "affair",
+      "dating",
+      "friends",
+      "neighbors",
+      "enemies",
+      "victims",
+      "killed by",
+      "boss",
+      "employees",
+      "coworkers",
+      "family",
+      "work",
+      "any",
+      "siblings",
+      "grandparents",
+      "grandchildren",
+      "in-laws"
+     ]
+    },
+    "seasons": {
+     "type": "string",
+     "description": "the seasons, as worded in the request"
+    }
+   },
+   "required": [
+    "character"
+   ]
+  }
+ },
+ {
+  "name": "connection_between",
+  "description": "How two named characters are connected, or whether one kind of relationship holds between them.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "first": {
+     "type": "string",
+     "description": "a name as written in the request"
+    },
+    "second": {
+     "type": "string",
+     "description": "a name as written in the request"
+    },
+    "kind": {
+     "type": "string",
+     "enum": [
+      "married",
+      "divorced",
+      "kids",
+      "parents",
+      "romantic",
+      "affair",
+      "dating",
+      "friends",
+      "neighbors",
+      "enemies",
+      "victims",
+      "killed by",
+      "boss",
+      "employees",
+      "coworkers",
+      "family",
+      "work",
+      "any"
+     ],
+     "description": "only for a yes-or-no question"
+    },
+    "seasons": {
+     "type": "string",
+     "description": "the seasons, as worded in the request"
+    }
+   },
+   "required": [
+    "first",
+    "second"
+   ]
+  }
+ },
+ {
+  "name": "follow_relationships",
+  "description": "Follow relationships from a character, several, a group or everyone, and list, count, rank or compare who is reached.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "start": {
+     "type": "array",
+     "maxItems": 3,
+     "items": {
+      "type": "string"
+     },
+     "description": "names as written in the request, or a group: housewives, kids, villains, neighbors. Left out for everyone"
+    },
+    "steps": {
+     "type": "array",
+     "maxItems": 3,
+     "items": {
+      "type": "string",
+      "enum": [
+       "married",
+       "divorced",
+       "kids",
+       "parents",
+       "romantic",
+       "affair",
+       "dating",
+       "friends",
+       "neighbors",
+       "enemies",
+       "victims",
+       "killed by",
+       "boss",
+       "employees",
+       "coworkers",
+       "family",
+       "work",
+       "any"
+      ]
+     },
+     "description": "nearest to the start first"
+    },
+    "show": {
+     "type": "string",
+     "enum": [
+      "list",
+      "count",
+      "rank",
+      "common",
+      "none"
+     ],
+     "description": "count: how many. rank: who has most, or more. common: reached by all. none: who reaches no one"
+    },
+    "seasons": {
+     "type": "string",
+     "description": "the seasons, as worded in the request"
+    }
+   }
+  }
+ },
+ {
+  "name": "list_relationships",
+  "description": "Every relationship of one kind, when no character is named.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "kind": {
+     "type": "string",
+     "enum": [
+      "affairs",
+      "marriages",
+      "killings",
+      "dating",
+      "divorces",
+      "rivalries",
+      "coworkers"
+     ]
+    },
+    "seasons": {
+     "type": "string",
+     "description": "the seasons, as worded in the request"
+    }
+   },
+   "required": [
+    "kind"
+   ]
+  }
+ },
+ {
+  "name": "search_story",
+  "description": "Search the plot for an event or topic, when no character is named.",
+  "parameters": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "the topic words copied from the request"
+    }
+   },
+   "required": [
+    "text"
+   ]
+  }
+ }
+]
