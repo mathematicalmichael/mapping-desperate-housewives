@@ -106,6 +106,63 @@ describe("a family name straight after a first name is the end of one full name"
   });
 });
 
+describe("a word nothing knows straight after a first name is the rest of the name", () => {
+  const route = (q: string) => routeByRules(kg, q);
+
+  test("a name no one known bears is said back, whatever else the question says", () => {
+    for (const [q, typed] of [
+      ["who killed Hal Kozlow", "hal kozlow"],
+      ["who killed hal kozlow", "hal kozlow"],
+      ["is Gus Whitford's mother still alive", "gus whitford"],
+      ["name ben xiv's wives in order", "ben xiv"],
+      // With a capital, a word that is a typing error from a filler word is a name too.
+      ["who is Ada Snow's mother", "ada snow"],
+    ] as const) {
+      const [call] = route(q);
+      expect(call!.unread).toEqual([{ typed, may: [] }]);
+      expect(call!.arguments.character).not.toBe("Hal Lone");
+    }
+    // The other person named is not answered about on their own.
+    expect(route("is Fay really Hal Kozlow's sister")[0]!.unread).toEqual([{ typed: "hal kozlow", may: [] }]);
+  });
+
+  test("a family name one letter from the person's own is theirs", () => {
+    expect(route("who did Hal Lohe marry")).toEqual([{ name: "relationships_of", arguments: { character: "Hal Lone", kind: "marry" }, respelt: [{ typed: "lohe", read: "lone" }] }]);
+    expect(route("Fay Brock's enemies")).toEqual([{ name: "relationships_of", arguments: { character: "Fay Brook", kind: "enemies" }, respelt: [{ typed: "brock", read: "brook" }] }]);
+  });
+
+  test("a word that joins two names, a mistyped filler word and a word after a comma are no family names", () => {
+    expect(route("Ada vs Fay, who has more friends")[0]!.unread).toBeUndefined();
+    expect(route("how do Ada and Fay knoow each other")).toEqual([{ name: "connection_between", arguments: { first: "Ada Vale", second: "Fay Brook" } }]);
+    expect(route("Ada, zzyzx aside, who is her husband")[0]!.arguments.character).toBe("Ada Vale");
+    expect(route("Ada's zzyzx")[0]!.arguments.character).toBe("Ada Vale");
+  });
+});
+
+describe("a word with a capital in mid-sentence that nothing knows is a name from outside the story", () => {
+  const route = (q: string) => routeByRules(kg, q);
+  const unread = (q: string) => route(q)[0]!.unread?.map((u) => u.typed);
+
+  test("it is said back, though a name and a kind were read", () => {
+    expect(unread("In Casablanca, who was Ada engaged to?")).toEqual(["casablanca"]);
+    expect(unread("Who did Ada marry in Reno?")).toEqual(["reno"]);
+    expect(unread("Who was Ada married to before Xavier came along?")).toEqual(["xavier"]);
+    expect(unread("is Ada a bit like Dumbledore")).toContain("dumbledore");
+  });
+
+  test("not at the start of a sentence, not with a small letter, not a known word with a capital", () => {
+    expect(unread("Zanzibar aside, who is Ada's husband")).toBeUndefined();
+    expect(unread("Who did Ben marry? Zanzibar?")).toBeUndefined();
+    expect(unread("who did Ada marry in reno")).toBeUndefined();
+    expect(unread("Who Is Ada's Husband In Season Two")).toBeUndefined();
+  });
+
+  test("not a mistyped word of a name, nor a word joined to a name that may be a second name", () => {
+    expect(unread("I am confused by the Vaels, who are the kids of Ada Vale?")).toBeUndefined();
+    expect(route("What links Ada and Faye?")).toEqual([{ name: "connection_between", arguments: { first: "Ada Vale", second: "Fay Brook" } }]);
+  });
+});
+
 describe("a name between \"the\" and a noun describes the noun and names no one", () => {
   const route = (q: string) => routeByRules(kg, q);
 

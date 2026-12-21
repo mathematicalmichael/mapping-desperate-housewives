@@ -374,8 +374,22 @@ describe("how a word of the schema is read", () => {
 
   test("a collective names several people", () => {
     expect(routeByRules(kg, "who is on Fay's payroll")).toEqual(of("Fay Brook", "payroll"));
-    expect(routeByRules(kg, "who did away with Ben Vale")).toEqual(of("Ben Vale", "did away with"));
+    expect(routeByRules(kg, "who did away with Ben Vale")).toEqual(of("Ben Vale", "killed by"));
     expect(routeByRules(kg, "who was Ben Vale done in by")).toEqual(of("Ben Vale", "killed by"));
+  });
+
+  test("a verb or phrase of a directed kind takes its end from word order, as the schema states its subject", () => {
+    // Said of the one who does it, and of the one it is done to.
+    expect(routeByRules(kg, "who did Fay Brook bump off")).toEqual(of("Fay Brook", "victims"));
+    expect(routeByRules(kg, "who bumped off Ben Vale")).toEqual(of("Ben Vale", "killed by"));
+    expect(routeByRules(kg, "who slew Ben Vale")).toEqual(of("Ben Vale", "killed by"));
+    expect(routeByRules(kg, "who took the life of Ben Vale")).toEqual(of("Ben Vale", "killed by"));
+    expect(routeByRules(kg, "who did Fay Brook do away with")).toEqual(of("Fay Brook", "victims"));
+    // A participle that is not in -ed is a passive beside "be", and a perfect after "has".
+    expect(routeByRules(kg, "was Ben Vale slain")).toEqual(of("Ben Vale", "killed by"));
+    expect(routeByRules(kg, "who was slain by Fay Brook")).toEqual(of("Fay Brook", "victims"));
+    expect(routeByRules(kg, "who has Fay Brook slain")).toEqual(of("Fay Brook", "victims"));
+    expect(routeByRules(kg, "who is Fay Brook killing")).toEqual(of("Fay Brook", "victims"));
   });
 });
 
@@ -501,6 +515,17 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     // "any housewife", "some housewife": one of the group, whichever
     ["list the people any housewife had an affair with", form({ start: "housewife", steps: "affair" })],
     ["name everyone some housewife has hired", form({ start: "housewife", steps: "employees" })],
+    // after one kind of it, the word for the whole type adds nothing
+    ["show me everyone the housewives worked for at a job", form({ start: "housewife", steps: "boss" })],
+    // "a villain" as the subject of a verb is one of the group
+    ["everybody a villain killed", form({ start: "antagonist", steps: "victims" })],
+    ["name everybody a villain has worked for", form({ start: "antagonist", steps: "boss" })],
+    // what a group has: the word had is the kind, and the group is the one that has it
+    ["which kids did the villains have", form({ start: "antagonist", steps: "kids" })],
+    ["every child a villain has", form({ start: "antagonist", steps: "child" })],
+    ["who are the kids the villains have", form({ start: "antagonist", steps: "kids" })],
+    ["which sons and daughters did the villains have", form({ start: "antagonist", steps: "sons or daughters" })],
+    ["which bosses have the housewives had", form({ start: "housewife", steps: "bosses" })],
     // schema: two more ways of saying whose orders someone works under
     ["who had a job under Fay Brook", [{ name: "relationships_of", arguments: { character: "Fay Brook", kind: "employees" } }]],
     ["who took orders from the most people", form({ steps: "boss", show: "rank" })],
@@ -577,6 +602,11 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     // a person word joined to the people reached by "on" or "among" is one of them
     ["which people shared a workplace with a colleague of someone on Fay Brook's staff", form({ start: "Fay Brook", steps: "staff, colleague, workplace" })],
     ["who dated anyone among Ada Vale's friends", form({ start: "Ada Vale", steps: "friends, dated" })],
+    // a phrase of a directed kind in a chain takes its end from word order too
+    ["by which characters were the villains slain", form({ start: "antagonist", steps: "killed by" })],
+    ["who slew the villains", form({ start: "antagonist", steps: "killed by" })],
+    ["which people took the life of someone Ada Vale counted as a friend", form({ start: "Ada Vale", steps: "friend, killed by" })],
+    ["by whom were the victims of Ada Vale's friends slain", form({ start: "Ada Vale", steps: "friends, victims, killed by" })],
     // a clause with two auxiliaries is a step as one with one is
     ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
     ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],

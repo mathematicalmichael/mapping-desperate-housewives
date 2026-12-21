@@ -41,6 +41,25 @@ describe("words about the list itself name no topic", () => {
     ["who are the villains I can look forward to", characters({ group: "villains" })],
     ["who are the villains I think died", search("villains think died")],
     ["who are the kids we saw get arrested", search("kids saw arrested")],
+    // A kind word and one that takes its kind from it name the kind together.
+    ["every pair of business partners in season 2", relationships({ kind: "business partners", season: 2 })],
+    ["which pairs were affair partners", relationships({ kind: "affair" })],
+    // Joined to a word that stands straight after "be", a word stands there too.
+    ["which characters were colleagues or coworkers", relationships({ kind: "colleagues" })],
+    ["who were coworkers and colleagues in season 2", relationships({ kind: "coworkers", season: 2 })],
+    // Two groups joined by "and" or "or" are neither said of the other.
+    ["which characters were the villains or the kids", search("villains kids")],
+    ["who are the kids and the villains", search("kids villains")],
+    // "by whom" after what was asked asks for the second person too.
+    ["which characters were slain, and by whom", relationships({ kind: "slain" })],
+    ["which characters got bumped off, and by who", relationships({ kind: "bumped off" })],
+    ["who was hired, and by whom, in season 2", relationships({ kind: "hired", season: 2 })],
+    // A phrase that ends in "the ... of", with the one it is said of before its noun.
+    ["who took whose life in season 2", relationships({ kind: "took the life of", season: 2 })],
+    ["which characters took another's life", relationships({ kind: "took the life of" })],
+    ["show me every case of one character taking another's life", relationships({ kind: "taking the life of" })],
+    ["who took someone else's life", relationships({ kind: "took the life of" })],
+    ["who took another's car", search("took another car")],
     // A preposition or conjunction alone.
     ["who is listed as a villain", characters({ group: "villain" })],
     ["the marriages across seasons 1 to 2", relationships({ kind: "marriages", season: "1-2" })],

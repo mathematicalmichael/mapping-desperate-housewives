@@ -10,13 +10,13 @@
 // question is about, and which misspelt word inside a sentence is meant as a name.
 
 import { isRead, reads } from "./lexicon.ts";
-import { bears, familyMembersNear, familyNameAlone, findMentions, isNameWord, norm, resolveName, type Mention } from "./names.ts";
+import { bears, familyMembersNear, familyNameAlone, familyNameNear, findMentions, isNameWord, norm, resolveName, type Mention } from "./names.ts";
 import { inStory } from "./search.ts";
-import { respell, type Spelt } from "./spelling.ts";
+import { JOINS_NAMES, respell, strange, type Spelt } from "./spelling.ts";
 import { callTool, trustworthy } from "./tools.ts";
 import type { Character, KnowledgeGraph, ToolCall } from "./types.ts";
 import { SCHEMA, formerOf, wordList } from "./schema.ts";
-import { IN_LAW, groupPhraseLength, groupPhrasesJoined, inPeriod, inflected, isStopword, looseSeasonWord, namesPeople, otherEnd, phraseLength, phraseWordOnly, rolePhrase, roleWord, seasonsInText, seasonsText, stem, takesKindBefore, toGroup, toKind, unhyphened, words } from "./vocab.ts";
+import { IN_LAW, actEnds, groupPhraseLength, groupPhrasesJoined, inPeriod, inflected, isStopword, looseSeasonWord, namesPeople, otherEnd, phraseLength, phraseWordOnly, rolePhrase, roleWord, seasonsInText, seasonsText, stem, takesKindBefore, toGroup, toKind, unhyphened, words } from "./vocab.ts";
 
 /** The words the rules in this file read by name: declared to the speller, and kept here
  *  to tell them from the words the schema has only inside a phrase. */
@@ -70,7 +70,13 @@ export const RULES = { leadingPossessiveSlip: true };
  *  where there is none, is a name no one known bears. The same goes for a family name
  *  after a word that was taken for a first name and not read ("Rxe Scavo"). A name no one
  *  bears is said back (`unknown`), and its family name is not read alone, as the
- *  best-known of the family. */
+ *  best-known of the family.
+ *
+ *  A word nothing knows straight after a first name alone is the rest of that name too:
+ *  "Hal Kozlow" is not the Hal the graph has, whose family name is another. With a small
+ *  letter the word must also be no typing error from a known one ("Ada knoow" is "know");
+ *  with a capital a typing error from a filler word does not count ("Ada Snow"). One
+ *  letter from the person's own family name, it is that name mistyped. */
 function fullNames(kg: KnowledgeGraph, found: Mention[], raw: string[], unread: { typed: string }[]) {
   const ends = /[,;:.?!]\W*$/;
   const mentions: Mention[] = [];
@@ -80,7 +86,17 @@ function fullNames(kg: KnowledgeGraph, found: Mention[], raw: string[], unread: 
     const family = familyNameAlone(m);
     const before = mentions[mentions.length - 1];
     const word = m.start > 0 ? raw[m.start - 1]! : "";
-    if (!family || ends.test(word)) mentions.push(m);
+    // A word nothing knows straight after a first name is the rest of the name.
+    const after = !family && m.end - m.start === 1 && !m.possessive && !ends.test(raw[m.end - 1]!) ? (raw[m.end] ?? "") : "";
+    const next = norm(after.replace(/['’]s?(?=\W*$)/, ""));
+    const capital = /^\W*[A-Z][a-z]/.test(after);
+    const rest = /^[a-z]{3,}$/.test(next) && !JOINS_NAMES.has(next) && !unread.some((u) => u.typed === next) && strange(kg, next, capital);
+    const theirs = rest ? [m.character, ...m.alternatives].map((c) => ({ c, f: familyNameNear(c, next) })).find((x) => x.f) : undefined;
+    if (theirs) {
+      mentions.push({ ...m, character: theirs.c, alternatives: [], end: m.end + 1, text: `${m.text} ${after}`, possessive: /['’]s?\W*$/.test(after) });
+      respelt.push({ typed: next, read: theirs.f! });
+    } else if (rest) unknown.push(norm(`${m.text} ${next}`));
+    else if (!family || ends.test(word)) mentions.push(m);
     else if (before && before.end === m.start && !before.possessive && !familyNameAlone(before)) {
       const whole = { ...before, alternatives: [], end: m.end, text: `${before.text} ${m.text}`, possessive: m.possessive };
       const who = [before.character, ...before.alternatives].find((c) => bears(c, family));
@@ -94,6 +110,23 @@ function fullNames(kg: KnowledgeGraph, found: Mention[], raw: string[], unread: 
     } else if (!unread.some((u) => u.typed === norm(word))) mentions.push(m);
   }
   return { mentions, unknown, respelt };
+}
+
+/** The names of people, places and works from outside the story: a word with a capital
+ *  in mid-sentence, where a capital is a choice and not the rule, that is no word the
+ *  system knows and no typing error from one, filler words aside ("In Titanic,
+ *  who was Ada engaged to", "is Ada like Dumbledore"). Whatever else the message says,
+ *  it is about something the graph does not hold, and the word is said back. */
+function properNouns(kg: KnowledgeGraph, raw: string[], inMention: (i: number) => boolean): string[] {
+  return raw.flatMap((token, i) => {
+    const word = token.replace(/^\W+|\W+$/g, "").replace(/['’]s?$/, "");
+    const starts = i === 0 || /[.?!:;]\W*$/.test(raw[i - 1]!) || /^\W*["“‘(]/.test(token);
+    if (starts || inMention(i) || !/^[A-Z][a-z]+$/.test(word)) return [];
+    const typed = word.toLowerCase();
+    // "Ada and Gabi": a word joined to a name is left to the rule for a second name.
+    const joined = (JOINS_NAMES.has(norm(raw[i - 1] ?? "")) && inMention(i - 2)) || (JOINS_NAMES.has(norm(raw[i + 1] ?? "")) && inMention(i + 2));
+    return strange(kg, typed, true) && !(joined && (resolveName(kg, typed)?.score ?? 0) >= 0.55) ? [typed] : [];
+  });
 }
 
 /** The words that, straight before a name, make the name describe the noun after it. */
@@ -156,6 +189,8 @@ function read(kg: KnowledgeGraph, typed: string): Reading {
     if (m && m.score >= 0.55) mentions.unshift({ character: m.character, alternatives: m.alternatives, start: 0, end: 1, text: raw[0]!, possessive: true });
   }
   const inMention = (i: number) => mentions.some((m) => i >= m.start && i < m.end);
+  const outside = properNouns(kg, raw, inMention).filter((w, i, all) => all.indexOf(w) === i && !spelt.unread.some((u) => u.typed.split(" ").includes(w)));
+  if (outside.length) spelt.unread = [...spelt.unread, ...outside.map((typed) => ({ typed, may: [] }))];
   const content = raw.flatMap((w, i) => (inMention(i) ? [] : words(w))).filter((w) => !isStopword(w));
   return {
     season,
@@ -179,15 +214,6 @@ const PASSIVE = new Set(["was", "were", "is", "are", "been", "being", "got", "ge
 /** Straight before a verb in -ed these make it a perfect, not a passive: "is on record
  *  as having killed", where "has been killed" is one. */
 const PERFECT = new Set(["have", "has", "had", "having"]);
-/** Verbs whose subject is the source of the record (the killer, the employer): what to
- *  ask for when the named person is the one acting, and when acted upon. */
-const ENDS: Record<string, [acting: string, actedOn: string]> = {
-  [stem("kill")]: ["victims", "killed by"],
-  [stem("murder")]: ["victims", "killed by"],
-  [stem("hire")]: ["employees", "boss"],
-  [stem("employ")]: ["employees", "boss"],
-};
-
 /** A role's phrase from the schema ("works for", "killed by", "at the hands of") names
  *  that role of the person it is said of, who comes before it: "who does Bree work for"
  *  asks for Bree's boss. Of a person who comes after it, it asks for the other end: "who
@@ -227,28 +253,38 @@ function subjectBefore(ws: string[], k: number): number {
   return j >= 0 && SOMEONE.has(ws[j]!) ? j : -1;
 }
 
-/** The verb in these words whose subject is the source of a record. "employees" is not
- *  "employ": a word that names people is not the verb. */
-const actOf = (text: string): string | undefined => words(text).filter((w) => !roleWord(w)).map(stem).find((w) => w in ENDS);
+/** The verb or phrase of a directed kind in these words, where the schema says which end
+ *  of the record its subject is ("killed", "took the life of": the killer): the two
+ *  ends it may ask for, where it stands in `ws` from `from` on, and where it ends.
+ *  "employees" is not "employ": a word that names an end is not the verb. */
+function actAt(ws: string[], text: string, from = 0): { ends: [acting: string, actedOn: string]; at: number; end: number } | undefined {
+  const ends = actEnds(text);
+  if (!ends) return undefined;
+  const said = words(text).filter((w) => !isStopword(w)).map(stem);
+  const at = ws.findIndex((w, k) => k >= from && !!w && said.includes(stem(w)));
+  return at < 0 ? undefined : { ends, at, end: at + Math.max(phraseLength(ws, at), 1) };
+}
 
 function directed(r: Reading, c: Character, kind: string | undefined): string | undefined {
   if (!kind) return kind;
-  const verb = actOf(kind);
   const m = r.mentions.find((x) => x.character === c);
   if (!m || m.possessive) return kind;
   const toks = r.raw.map((w) => words(w).join(" "));
   const end = phraseEnd(toks, kind, 0, toks.length, (k) => m.end <= k && subjectBefore(toks, k) < m.end);
   if (end) return end;
-  if (!verb) return kind;
-  const at = toks.findIndex((t) => stem(t) === verb);
-  if (at < 0) return kind;
+  const act = actAt(toks, kind);
+  if (!act) return kind;
+  const at = act.at;
   const before = m.end <= at;
-  const by = toks[at + 1] === "by";
+  const by = toks[act.end] === "by";
   // "was Rex killed", "Rex got killed", "who was Martha killed by": the verb in -ed, which
   // "is Paul killing" and "is the one with the most kills" are not.
-  const passive = by || (toks[at]!.endsWith("ed") && !PERFECT.has(toks[at - 1] ?? "") && (PASSIVE.has(toks[m.start - 1] ?? "") || toks.slice(m.end, at).some((t) => PASSIVE.has(t))));
+  // And a participle that is not in -ed, where "be" stands straight before it or
+  // straight before the name with the verb straight after: "was slain", "was Rex slain".
+  const strict = !toks[at]!.endsWith("ing") && !PERFECT.has(toks[at - 1] ?? "") && (PASSIVE.has(toks[at - 1] ?? "") || (PASSIVE.has(toks[m.start - 1] ?? "") && m.end === at));
+  const passive = by || strict || (toks[at]!.endsWith("ed") && !PERFECT.has(toks[at - 1] ?? "") && (PASSIVE.has(toks[m.start - 1] ?? "") || toks.slice(m.end, at).some((t) => PASSIVE.has(t))));
   const acting = before ? !passive : by;
-  return ENDS[verb]![acting ? 0 : 1];
+  return act.ends[acting ? 0 : 1];
 }
 
 /** A word that could be a misspelt name: long enough, and not a word the graph's own
@@ -768,13 +804,16 @@ function chainAt(toks: Tok[], at: Thing): { steps: string[]; used: Set<number> }
     // "the bosses Bree has had", "the enemies Bree made", "each child Bree has": a kind
     // word that names people straight before the thing, and after it only that the thing
     // has them, or the same kind said as a verb ("the bosses Bree worked for").
-    const noun = phrases.find((p) => p.end === s && !p.possessive && !toks[p.end - 1]!.comma && namesPeople(p.text));
+    // "which kids did the villains have": the verb's helper may stand between the two.
+    // Of a group, not of a name or a pronoun: those are asked about in other ways.
+    const helped = plain(toks[s - 1]) && AUXILIARY.has(toks[s - 1]!.word) && !toks[s - 1]!.comma && !toks[e - 1]!.inMention && !PRONOUNS.has(toks[e - 1]!.word) && !THEY.has(toks[e - 1]!.word);
+    const noun = phrases.find((p) => p.end === (helped ? s - 1 : s) && !p.possessive && !toks[p.end - 1]!.comma && namesPeople(p.text));
     if (noun) {
       let [j, has] = [e, false];
       for (let n = 0; n < 4 && plain(toks[j]) && (LIGHT.has(toks[j]!.word) || HAS.has(toks[j]!.word)) && !toks[j - 1]!.comma; n++, j++) has ||= HAS.has(toks[j]!.word);
       const verb = toks[j]?.kind && !toks[j - 1]!.comma ? phraseAt(toks, j) : undefined;
       const [kn, kv] = [toKind(noun.text), verb ? toKind(verb.text) : undefined];
-      if (verb ? !!kn && !!kv && kn.type === kv.type && String(kn.kinds) === String(kv.kinds) && !namesPeople(verb.text) : has) {
+      if (verb ? !helped && !!kn && !!kv && kn.type === kv.type && String(kn.kinds) === String(kv.kinds) && !namesPeople(verb.text) : has) {
         steps.push(noun.text);
         e = verb ? verb.end : j;
         if (verb && plain(toks[e]) && PREPOSITIONS.has(toks[e]!.word)) e++;
@@ -858,15 +897,18 @@ function sided(toks: Tok[], text: string, of?: { start: number; end: number }, f
   const ws = toks.map((t) => (t.inMention ? "" : t.word));
   const end = phraseEnd(ws, text, from, from + 8, (k) => (of ? of.end <= k && subjectBefore(ws, k) < of.end : undefined));
   if (end) return end;
-  const verb = actOf(text);
-  if (!verb) return text;
-  const at = toks.findIndex((t, k) => k >= from && !t.inMention && stem(t.word) === verb);
-  if (at < 0) return text;
-  const by = toks[at + 1]?.word === "by";
-  if (!of) return ENDS[verb]![by || PASSIVE.has(toks[at - 1]?.word ?? "") ? 1 : 0]!;
+  const act = actAt(ws, text, from);
+  if (!act) return text;
+  const at = act.at;
+  const by = toks[act.end]?.word === "by";
+  if (!of) return act.ends[by || PASSIVE.has(toks[at - 1]?.word ?? "") ? 1 : 0]!;
   const before = of.end <= at;
-  const passive = by || (toks[at]!.word.endsWith("ed") && !PERFECT.has(toks[at - 1]?.word ?? "") && (PASSIVE.has(toks[of.start - 1]?.word ?? "") || toks.slice(of.end, at).some((t) => PASSIVE.has(t.word))));
-  return ENDS[verb]![(before ? !passive : by) ? 0 : 1]!;
+  // A participle that is not in -ed is a passive where "be" stands straight before it,
+  // or straight before what it is said of with the verb straight after: "were slain",
+  // "were the villains slain". Not "is Paul killing".
+  const strict = !toks[at]!.word.endsWith("ing") && !PERFECT.has(toks[at - 1]?.word ?? "") && (PASSIVE.has(toks[at - 1]?.word ?? "") || (PASSIVE.has(toks[of.start - 1]?.word ?? "") && of.end === at));
+  const passive = by || strict || (toks[at]!.word.endsWith("ed") && !PERFECT.has(toks[at - 1]?.word ?? "") && (PASSIVE.has(toks[of.start - 1]?.word ?? "") || toks.slice(of.end, at).some((t) => PASSIVE.has(t.word))));
+  return act.ends[(before ? !passive : by) ? 0 : 1]!;
 }
 
 /** Does the question say this role of the thing itself, and so ask for the other end of
@@ -1310,10 +1352,29 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
     return !toks[j]?.kind && (w === "most" || w === "fewest" || BIGGER.has(w) || SMALLER.has(w) || BIGGEST.has(w) || SMALLEST.has(w));
   };
   const measured = (i: number): boolean => (!toks[i]!.possessive && measures(i - 1) && !ARTICLES.has(toks[i - 1]!.word)) || (toks[i + 1]?.word === "of" && measures(i + 2));
+  /** "which kids did the villains have", "every child a villain has": a word that is had
+   *  by a group named after it is the kind, and that group the one spoken of. */
+  const hadBy = (i: number): boolean => {
+    let j = phrases.find((p) => p.start <= i && i < p.end)?.end ?? i + 1;
+    if (AUXILIARY.has(toks[j]?.word ?? "")) j++;
+    while (ARTICLES.has(toks[j]?.word ?? "")) j++;
+    if (!toks[j] || !isGroup(toks[j]!, j) || toks[j]!.possessive) return false;
+    for (j++; LIGHT.has(toks[j]?.word ?? "") && !HAS.has(toks[j]!.word); ) j++;
+    return HAS.has(toks[j]?.word ?? "") && !toks[j + 1]?.kind;
+  };
+  /** "everybody a villain killed", "whoever a villain has worked for", "every child a
+   *  villain has": one of the group, as the subject of a verb. */
+  const acts = (i: number): boolean => {
+    if (!["a", "an"].includes(toks[i - 1]?.word ?? "") || toks[i]!.comma) return false;
+    let [j, has] = [i + 1, false];
+    for (; j < toks.length && !toks[j]!.kind && !toks[j]!.inMention && (LIGHT.has(toks[j]!.word) || HAS.has(toks[j]!.word)) && !toks[j - 1]!.comma; j++) has ||= HAS.has(toks[j]!.word);
+    return toks[j]?.kind ? !namesPeople(phraseAt(toks, j).text) : has;
+  };
   const sign = (i: number): number => {
     const t = toks[i]!;
-    if (!isGroup(t) || (t.kind && measured(i))) return 0;
+    if (!isGroup(t) || (t.kind && (measured(i) || hadBy(i)))) return 0;
     if (!t.kind || t.possessive || after(i, "which", "what", "of", "among")) return 2;
+    if (acts(i)) return 1;
     // "the family feuds": after an article, a word straight before one that names
     // people describes them, and is not a group of its own.
     const next = phrases.find((p) => p.start === i + 1);
@@ -1366,7 +1427,11 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   const last = said && (ownRole(toks, said, span) ? otherEnd(said.text) : sided(toks, said.text, span, said.start));
   // A role said of the group itself that has no other end to ask for ("is anyone's wife").
   if (said && last === undefined) return undefined;
-  const steps = last && (cue || chain.steps.length) ? [...chain.steps, last] : chain.steps;
+  // "whoever a villain reported to at work": after one kind of it, the word for the whole
+  // type adds nothing.
+  const [stepKind, saidKind] = [toKind(chain.steps[chain.steps.length - 1] ?? ""), said ? toKind(said.text) : undefined];
+  const whole = !!stepKind?.kinds && !!saidKind && !saidKind.kinds && stepKind.type === saidKind.type;
+  const steps = last && !whole && (cue || chain.steps.length) ? [...chain.steps, last] : chain.steps;
   const anyWord = toks.some((t) => !t.inMention && !t.kind && !!t.word && !isStopword(t.word) && toKind(t.core) === null);
 
   // "whose employees have the villains been", "everyone whose boss was a housewife":
@@ -1404,6 +1469,11 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   // "the villains and the housewives": two groups side by side, neither said of the other.
   // A verb form before the group is said of it ("who employed the housewives").
   const coordinate = toks.slice(said.end, thing.start).every((t) => ["and", "or"].includes(t.word) || ARTICLES.has(t.word)) && said.end <= thing.start && namesPeople(said.text) && !inflected(said.text);
+  // The same with the group first, when the word after it names a group too: "the
+  // villains or the kids".
+  const joins = toks.slice(thing.end, said.start);
+  const coordinateAfter = thing.end <= said.start && joins.some((t) => ["and", "or"].includes(t.word)) && joins.every((t) => ["and", "or", "the", "all"].includes(t.word))
+    && said.end === said.start + 1 && isGroup(toks[said.start]!, said.start) && !inflected(said.text);
   // Nor is a kind word from before the question opened, in a clause the group is not in.
   const scene = said.start < opens && clauseStart(said.start) !== home;
   // Nor one said with a reciprocal ("who worked together as coworkers"): that is said
@@ -1412,7 +1482,7 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   // "the villains were killed by which characters", "neighbors dated who": the group, the
   // kind said of it, and then the word that asks, so the group is not what is asked for.
   const later = opens >= said.end && said.start >= thing.end;
-  if (beside || (who && (later || !asksFor(thing.start)) && !coordinate && !scene && !mutual)) return call(group, [last]);
+  if (beside || (who && (later || !asksFor(thing.start)) && !coordinate && !coordinateAfter && !scene && !mutual)) return call(group, [last]);
   return undefined;
 }
 
@@ -1575,7 +1645,7 @@ function listCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   /** The words that name something: a group, a kind (null for "relationships", which
    *  is any kind), or both. `whole` when the word names a whole kind on its own, and
    *  `bare` when it stands straight after "be". */
-  const named: { text: string; group: string | undefined; kind: ReturnType<typeof toKind>; whole: boolean; bare: boolean; next: boolean; of?: boolean }[] = [];
+  const named: { text: string; group: string | undefined; kind: ReturnType<typeof toKind>; whole: boolean; bare: boolean; next: boolean; of?: boolean; end?: number }[] = [];
   /** Is the word that ends before `i` followed straight by one that names something,
    *  with no possessive between: "dating relationships", not "the kids' relationships". */
   const before = (i: number): boolean => i < ws.length && !isStopword(ws[i]!) && (toKind(ws[i]!) !== undefined || !!toGroup(ws[i]!, groups)) && !owned.has(i - 1);
@@ -1583,7 +1653,9 @@ function listCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   let so = false;
   // People two by two: a second question word, or a phrase for pairs wherever it stands
   // (also inside a phrase for a kind: "seeing each other").
-  let pairs = ws.filter((w) => ["who", "whom", "whose"].includes(w)).length > 1 || ws.some((_, i) => phraseOf(NO_TOPIC.pairs, ws, i) > 0);
+  // And "by whom" after what was asked: "which characters were slain, and by whom".
+  let pairs = ws.filter((w) => ["who", "whom", "whose"].includes(w)).length > 1 || ws.some((_, i) => phraseOf(NO_TOPIC.pairs, ws, i) > 0)
+    || ws.some((w, i) => i > 1 && w === "by" && ["whom", "who"].includes(ws[i + 1] ?? ""));
   const second = ws.some((w) => A_SECOND.has(w));
   for (let i = 0; i < ws.length; ) {
     const [what, n] = Object.entries(NO_TOPIC).map(([k, ps]) => [k, phraseOf(ps, ws, i)] as const).reduce((a, b) => (b[1] > a[1] ? b : a));
@@ -1607,6 +1679,19 @@ function listCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
       if (ws.slice(i + 1).some((w) => !isStopword(w) && (toKind(w) !== undefined || !!toGroup(w, groups)))) return undefined;
       break;
     }
+    // "took another's life", "took whose life": a phrase of the schema that ends in "the
+    // ... of" with the one it is said of put before its noun, as "took the life of
+    // another". The second person makes pairs of it.
+    const some = ws[i + 1] === "one" && ws[i + 2] === "another" ? 2 : A_SECOND.has(ws[i + 1] ?? "") || ws[i + 1] === "whose" ? 1 : 0;
+    // "another character's life", "someone else's life".
+    const owner = some && (SPOKEN_OF.has(ws[i + some + 1] ?? "") || ws[i + some + 1] === "else") ? some + 1 : some;
+    const turned = owner && ws[i + owner + 1] !== undefined ? [ws[i]!, "the", ws[i + owner + 1]!, "of"] : undefined;
+    if (turned && phraseLength(turned, 0) === turned.length && toKind(turned.join(" "))) {
+      named.push({ text: turned.join(" "), group: undefined, kind: toKind(turned.join(" ")), whole: false, bare: false, next: false });
+      pairs = true;
+      i += owner + 2;
+      continue;
+    }
     // "the bad guys": a group said in more than one word, which the schema lists too.
     const together = groupPhraseLength(ws, i);
     if (together) {
@@ -1615,10 +1700,14 @@ function listCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
       i += together;
       continue;
     }
-    // "went out with", "works for": the schema's phrases, which name a kind together.
-    const run = phraseLength(ws, i);
+    // "went out with", "works for": the schema's phrases, which name a kind together. So
+    // do a kind word and one that takes its kind from it: "business partners".
+    const phrase = phraseLength(ws, i);
+    const run = phrase < 2 && toKind(ws[i]!) && ws[i + 1] !== undefined && takesKindBefore(ws[i + 1]!) && toKind(`${ws[i]} ${ws[i + 1]}`) ? 2 : phrase;
     const text = ws.slice(i, i + Math.max(run, 1)).join(" ");
-    const bare = BE.has(ws[i - 1] ?? "");
+    // Straight after "be", or joined to a word that is: "were colleagues or coworkers".
+    const joined = ["or", "and"].includes(ws[i - 1] ?? "") && !!named.length && named[named.length - 1]!.bare && named[named.length - 1]!.end === i - 1;
+    const bare = BE.has(ws[i - 1] ?? "") || joined;
     const of = owned.has(i - 1) && A_SECOND.has(ws[ws[i - 1] === "s" ? i - 2 : i - 1] ?? "");
     i += Math.max(run, 1);
     if (run < 2) {
@@ -1642,7 +1731,7 @@ function listCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
     if (!group && kind === undefined) return undefined;
     // "killed by" names the whole kind as "killed" does: by its word that names one.
     const whole = kind ? text.split(" ").find((w) => WHOLE_KIND.has(stem(w))) : undefined;
-    named.push({ text: whole ?? text, group, kind, whole: !!whole, bare, next: before(i), of });
+    named.push({ text: whole ?? text, group, kind, whole: !!whole, bare, next: before(i), of, end: i });
   }
   const same = <T>(xs: T[]): boolean => xs.every((x) => x === xs[0]);
   // An unnamed second person makes pairs of a kind that is named, and nothing of a group.

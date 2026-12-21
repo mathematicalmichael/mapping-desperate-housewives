@@ -170,6 +170,10 @@ It does so in these ways:
 | The question has | Example | Lists |
 |---|---|---|
 | a word for pairs, wherever it stands | "pairs of spouses", "which couples were married", "coworkers with each other", "colleagues of one another", "who worked together" | the marriages, the coworker ties |
+| "by whom" after what was asked | "which characters were slain, and by whom", "who got hired, and by who" | the killings, the hirings: both people are asked for |
+| a phrase of the schema that ends in "the ... of", with the one it is said of before its noun | "who took whose life", "which characters took another's life", "one character taking another character's life" | the same as "took the life of another": the killings |
+| a kind word and one that takes its kind from it | "every pair of business partners", "affair partners" | one kind, as a phrase of the schema is |
+| a kind word joined by "or" or "and" to one that stands straight after "be" | "which characters were colleagues or coworkers" | the pairs, as "were colleagues" alone |
 | a word for an unnamed second person | "one character killing another", "everyone who was somebody's rival", "anyone who dated someone", "which two people were married" | the ties of that kind; of a word that names a group too only as that person's: "somebody's colleague", not "which kids know someone" |
 | a kind said of the word for relationships | "the dating relationships", "every sibling relationship" | the ties of that kind; "the kids' relationships" are the kids' own, and a search |
 | a word for an ended kind straight before the kind it ends | "ex-spouses", "former husbands and wives" | the ended ties |
@@ -326,6 +330,10 @@ Such a word is the group when it is a possessive, follows "which", is what "of" 
 "The show's villains", "the series' leading women": whose they are in that sense narrows nothing, and the words are passed over as an article is.
 A group word that leads the question is what is asked for ("villains who never married") unless the word that asks comes after the kind said of it: "the villains were killed by which characters", "neighbors dated who".
 "Any housewife" and "some villain" are the group, as "a housewife" is.
+Two group words joined by "and" or "or" are two groups, neither said of the other, whichever comes first: "the villains or the kids" is handed back.
+After one kind of a type, the word for the whole type adds nothing: "everyone the housewives answered to at a job" asks for their bosses.
+"A villain" is the group where it is the subject of a verb: "everybody a villain killed", "whoever a villain has worked for".
+What a group has is the kind, and the group is the one that has it, whichever word could be either: "which kids did the villains have", "every child a villain has" and "the kids the villains have" ask for the villains' children.
 With no one named, "them" and "they" stand for the group word said last before them ("the show had scary villains, so which of them killed the most people").
 The group is looked for after the word that opens the question first, and the kind asked about is the first one said after that word.
 "Romance isn't what they are known for, but which of them ..." opens at "which" (see below for where a question opens).
@@ -334,7 +342,8 @@ A question whose answer would be members of the group, with no "most", "never" o
 
 Which end of a directed kind is asked for comes from where the words stand:
 
-- a verb before what it is said of asks who did it ("who killed the villains"), and after it who it was done to ("who did the villains kill"); a passive is the verb in "-ed" after "was", "were", "got" or before "by";
+- a verb before what it is said of asks who did it ("who killed the villains"), and after it who it was done to ("who did the villains kill"); a passive is the verb in "-ed" after "was", "were", "got" or before "by", and a participle that is not in "-ed" where one of those stands straight before it, or straight before what it is said of with the verb straight after ("were slain", "were the villains slain");
+- which verbs and phrases those are, and which end their subject is, the schema says of a term (`subject`): every verb and phrase of such a term is read so ("slew", "bumped off", "took the life of", "did away with", as "killed" is), and a word that names an end itself ("victims", "employees") is not;
 - a role's phrase from the schema names that role of whoever comes before it ("who does Bree work for": her boss) and the other end of whoever comes after it ("who works for Bree");
 - with "have", the verb in "-ing" and a pronoun for the subject after it, the phrase says what others are to the subject, so the other end is asked for ("who did Bree have working for her", "who had the most people working for them": employees); not with the person named between the two ("who had Bree working for them": her boss);
 - a role said of the person inside a clause that ends on "of", "to" or "for" makes the person word the other end ("anyone Lynette was the boss of": her employees, "whoever they were a mother to": their children);
@@ -402,8 +411,13 @@ So what stands before a family name is read against the people who bear it, and 
 | a first name or nickname of someone who bears it | that person | "Gaby Solis" |
 | a word the system does not know, or the first name of someone who does not bear it | the one member of the family whose first name it is one typing error from, or is cut short from; the answer notes the reading | "Tmo Scavo" is Tom Scavo, "Zack Young" is Zach Young, "Dani Van de Kamp" is Danielle, "Eddie Britt" is Edie Britt |
 | the same, with no such member or more than one | a name no one known bears: said back as not understood, and the family name is not read alone | "Rex Scavo", "Lynette Solis", "Vanessa Williams" |
+| a first name alone, then a word nothing knows: no word of the vocabulary, the rules, the names or the story, and with a small letter no typing error from one either | the rest of the name. One letter from the person's own family name, it is theirs; otherwise the name is one no one known bears, said back as not understood, and nothing else in the message is answered | "Eddie Orlofski" is Eddie Orlofsky; "Jon Snow's mother", "who killed tim kono", "henry viii's six wives" |
 
 Inside one family the names are few, so here a short name ("Tom") and any one wrong letter ("Zack") are allowed, as they are not elsewhere.
+
+A word with a capital in mid-sentence, where a capital is a choice, that is no word the system knows and no typing error from one (filler words aside) is the name of a person, a place or a work from outside the story: "In Titanic, who was Rose engaged to", "who kills Dumbledore".
+It is said back as not understood whatever else was read, because the message is about something the graph does not hold.
+The first word of a sentence, a word in small letters and a word joined to a name by "and" that may be a second name ("Bree and Gabi") are left as they were.
 The cost is a word that is no name, is not in the story's text and stands before a bare family name: "how do you pronounce Van de Kamp" is said back with "pronounce" not understood (two of the 7,476 questions below; the other is "Vanessa Williams", which was answered for Dave Williams before).
 
 A name between "the" (or "this", "that", "a") and a noun says what the noun is about: "the Applewhite storyline", "that Mayfair mystery", "the Katherine Mayfair scandal".

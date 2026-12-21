@@ -74,6 +74,23 @@ def schema_problems(schema=SCHEMA):
         for kind in term.get("kinds", []):
             if schema["kinds"].get(kind, {}).get("type") != term["type"]:
                 found.append(f"schema: term {term['label']!r} names kind {kind!r}, which is not a {term['type']} kind")
+    # A term may say which end of its kind's record is the subject of its verbs and
+    # phrases ("killed", "took the life of": the killer, the record's source). That is
+    # said of one directed kind, and each end needs a word to answer with: a role of
+    # that kind on each side that no pattern narrows ("victims", "killed by").
+    for term in schema["terms"]:
+        subject = term.get("subject")
+        if subject is None:
+            continue
+        kinds = term.get("kinds", [])
+        if subject not in ("source", "target"):
+            found.append(f"schema: term {term['label']!r} has the subject {subject!r}, which must be 'source' or 'target'")
+        elif len(kinds) != 1 or not schema["kinds"].get(kinds[0], {}).get("directed"):
+            found.append(f"schema: term {term['label']!r} has a subject, so it must name one kind, and a directed one")
+        else:
+            for side in ("source", "target"):
+                if not any(r["kind"] == kinds[0] and r.get("side") == side and not r.get("pattern") for r in schema["roles"]):
+                    found.append(f"schema: term {term['label']!r} has a subject, but no role of {kinds[0]!r} on the {side} side without a pattern names that end")
     for role in schema["roles"]:
         spec = schema["kinds"].get(role["kind"])
         if spec is None:

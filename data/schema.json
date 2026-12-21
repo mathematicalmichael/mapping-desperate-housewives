@@ -259,6 +259,7 @@
       "kinds": [
         "killer"
       ],
+      "subject": "source",
       "pattern": "kill|murder|strangl|shot|shoot|poison|stab|\\bdeath\\b|\\bdies\\b",
       "mention": "\\bkill|\\bmurder|strangl|\\bshot\\b|\\bshoots?\\b|poison|\\bstab(s|bed)?\\b|\\bdeath\\b|\\bdies\\b|\\bdied\\b|suicide"
     },
@@ -300,6 +301,7 @@
       "kinds": [
         "employer"
       ],
+      "subject": "source",
       "pattern": "employ|boss|hire|work(s|ed|ing)? for|nanny|maid|gardener|assistant"
     },
     {

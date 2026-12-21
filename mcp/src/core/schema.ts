@@ -39,6 +39,10 @@ export interface TermDef {
   phrases?: string[];
   type: string;
   kinds?: string[];
+  /** For a term of one directed kind: the end of the record that is the subject of the
+   *  term's verbs and phrases. "Killed" and "took the life of" are said of the killer,
+   *  the record's source, so the person they are said of is asked about as that end. */
+  subject?: "source" | "target";
   pattern?: string;
   mention?: string;
   must?: string;
