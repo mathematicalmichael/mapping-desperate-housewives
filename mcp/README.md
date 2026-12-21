@@ -117,6 +117,8 @@ Which words count is decided on the question itself, not on what was said before
 
 - **What comes before the question opens sets the scene.**
   "For my notes, which teens are in season 2?" asks what "which teens are in season 2?" asks, and "my notes" is no topic.
+  A season said there is where the asker is, and is not added to the one the question says for itself: "I gave the first two seasons a miss, so who are the villains from season 3 on?" asks about seasons 3 to 8.
+  That holds for every kind of question, where the last clause has the question word or the request and what stands before it has neither; a question that says no season of its own keeps the scene's.
   A question opens at a question word that begins a clause, or at the verb a question begins with ("does", "is", "have").
 - **A request opens a question as those verbs do.**
   "I only just got to season 3, so could you tell me who the villains are?" opens at "could".

@@ -115,6 +115,15 @@ describe("what is said before the question opens sets the scene", () => {
     expect(routeByRules(kg, question)).toEqual(expected);
   });
 
+  test("a season said in the scene is not added to the question's own", () => {
+    expect(routeByRules(kg, "I gave the first two seasons a miss, so who are the villains from season 3 on?")).toEqual(characters({ group: "villains", season: "3-8" }));
+    expect(routeByRules(kg, "we are on season 3 now, but which marriages were there in season 1?")).toEqual(relationships({ kind: "marriages", season: 1 }));
+    expect(routeByRules(kg, "I am done with season 2, so could you list the teens in season 1?")).toEqual(characters({ group: "teens", season: 1 }));
+    // Seasons said within the question, or before one that says none, are all asked about.
+    expect(routeByRules(kg, "which marriages were there in season 1, or in season 2?")).toEqual(relationships({ kind: "marriages", season: "1-2" }));
+    expect(routeByRules(kg, "Seasons 1 and 2 only. Who are the teens?")).toEqual(characters({ group: "teens", season: "1-2" }));
+  });
+
   test("a request opens a question as a question word does", () => {
     expect(routeByRules(kg, "I only just got to the third season, so could you tell me who the villains are?")).toEqual(characters({ group: "villains", season: 3 }));
     expect(routeByRules(kg, "my notes are a mess, can you list the killings in season 2?")).toEqual(relationships({ kind: "killings", season: 2 }));

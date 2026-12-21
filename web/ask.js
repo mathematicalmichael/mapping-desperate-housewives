@@ -2851,11 +2851,25 @@
     });
     return others.length ? others : mentions;
   }
+  function ownSeasons(question) {
+    const body = question.replace(/[\s.,;:!?]+$/, "");
+    const cut = Math.max(...[...body.matchAll(/[.,;:!?]\s+/g)].map((m) => m.index + m[0].length), -1);
+    if (cut < 0)
+      return;
+    const [before, own] = [body.slice(0, cut), body.slice(cut)];
+    const asks = (t) => words(t).some((w) => ASKS.has(w)) || /\b(can|could|would|will) you\b/i.test(t);
+    if (asks(before) || !asks(own))
+      return;
+    const [scene, asked] = [seasonsInText(before), seasonsInText(own)];
+    return scene.seasons?.length && asked.seasons?.length ? asked : undefined;
+  }
+  var ASKS = new Set(["who", "whom", "whose", "which", "what", "how"]);
   function read(kg, typed) {
     const spelt = respell(kg, typed);
     const question = unhyphened(spelt.text);
-    const s = seasonsInText(question);
-    const text = s.rest;
+    const whole = seasonsInText(question);
+    const text = whole.rest;
+    const s = ownSeasons(question) ?? whole;
     const readable = !!s.seasons && s.seasons.length > 0 && s.seasons.every(inPeriod) && !s.unread;
     const season = readable ? s.seasons.length === 1 ? s.seasons[0] : seasonsText(s.seasons) : s.seasons || s.unread ? s.said : looseSeasonWord(text);
     const raw = text.split(/\s+/).filter(Boolean);

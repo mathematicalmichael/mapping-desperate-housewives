@@ -116,12 +116,32 @@ function withoutDescribing(mentions: Mention[], raw: string[]): Mention[] {
   return others.length ? others : mentions;
 }
 
+/** The seasons a question says for itself, where what stands before it says seasons
+ *  too. Before the question opens a season is where the asker is ("I skipped the first
+ *  two seasons, so who are the villains from season 3 on", "we are on season 4 now, but
+ *  who was married in season 1"), and it is not added to the one asked about. The
+ *  question is the last clause, when it has the question word or the request and what
+ *  stands before it has neither. */
+function ownSeasons(question: string): ReturnType<typeof seasonsInText> | undefined {
+  const body = question.replace(/[\s.,;:!?]+$/, "");
+  const cut = Math.max(...[...body.matchAll(/[.,;:!?]\s+/g)].map((m) => m.index! + m[0].length), -1);
+  if (cut < 0) return undefined;
+  const [before, own] = [body.slice(0, cut), body.slice(cut)];
+  const asks = (t: string) => words(t).some((w) => ASKS.has(w)) || /\b(can|could|would|will) you\b/i.test(t);
+  if (asks(before) || !asks(own)) return undefined;
+  const [scene, asked] = [seasonsInText(before), seasonsInText(own)];
+  return scene.seasons?.length && asked.seasons?.length ? asked : undefined;
+}
+/** The words a question asks with, wherever they stand. */
+const ASKS = new Set(["who", "whom", "whose", "which", "what", "how"]);
+
 function read(kg: KnowledgeGraph, typed: string): Reading {
   const spelt = respell(kg, typed);
   // "co-workers" is "coworkers": one word of the vocabulary, not two that it lacks.
   const question = unhyphened(spelt.text);
-  const s = seasonsInText(question);
-  const text = s.rest;
+  const whole = seasonsInText(question);
+  const text = whole.rest;
+  const s = ownSeasons(question) ?? whole;
   const readable = !!s.seasons && s.seasons.length > 0 && s.seasons.every(inPeriod) && !s.unread;
   const season = readable ? (s.seasons!.length === 1 ? s.seasons![0] : seasonsText(s.seasons!)) : s.seasons || s.unread ? s.said : looseSeasonWord(text);
   const raw = text.split(/\s+/).filter(Boolean);
