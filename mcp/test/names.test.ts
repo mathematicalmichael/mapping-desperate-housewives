@@ -137,6 +137,12 @@ describe("a word nothing knows straight after a first name is the rest of the na
     expect(route("Ada, zzyzx aside, who is her husband")[0]!.arguments.character).toBe("Ada Vale");
     expect(route("Ada's zzyzx")[0]!.arguments.character).toBe("Ada Vale");
   });
+
+  test("after a first name with a capital, a word in small letters is no family name", () => {
+    expect(route("Ada and Fay barely cross paths. What links them?")).toEqual([{ name: "connection_between", arguments: { first: "Ada Vale", second: "Fay Brook" } }]);
+    expect(route("who did Ada smooch")).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale" }, unread: [{ typed: "smooch", may: [] }] }]);
+    expect(route("did Gus zigzag past his wife")[0]!.arguments).toEqual({ character: "Gus", kind: "wife" });
+  });
 });
 
 describe("a word with a capital in mid-sentence that nothing knows is a name from outside the story", () => {
