@@ -3639,7 +3639,12 @@
         return r.kind;
     }
     const first = phrases[0];
-    const read = phrases.map((p) => ({ text: p.text, kind: toKind(p.text) }));
+    const listed = (text) => {
+      const each = text.split(" or ").map((k) => toKind(k));
+      const [one] = each;
+      return each.length > 1 && one && each.every((k) => !!k?.kinds && k.type === one.type) ? { ...one, label: text, kinds: [...new Set(each.flatMap((k) => k.kinds))] } : undefined;
+    };
+    const read = phrases.map((p) => ({ text: p.text, kind: toKind(p.text) ?? listed(p.text) }));
     const distinct = read.filter((x, i) => read.findIndex((o) => o.kind?.label === x.kind?.label) === i);
     if (distinct.length > 1) {
       const all = distinct.map((x) => x.text).join(", ");
@@ -3650,7 +3655,7 @@
       if (whole && kinds.some((x) => x.kind.type !== whole.kind.type))
         return all;
       if (whole)
-        return kinds.length === 2 && kinds[1] === whole ? kinds[0].text : whole.text;
+        return kinds.length === 2 && kinds[1] === whole && toKind(kinds[0].text) ? kinds[0].text : whole.text;
       const [a, b] = kinds;
       if (kinds.length > 2)
         return all;
@@ -3694,7 +3699,7 @@
     };
     const looseAt = (used, of, lo = 0, hi = toks.length) => {
       const p = phrases.find((x) => x.end > lo && x.start < hi && !used.has(x.start) && !alternative(used, x.start));
-      return p && { step: (ownRole(toks, p, of) ? otherEnd2(p.text) : undefined) ?? sided(toks, p.text, of, p.start), end: p.end };
+      return p && { step: (ownRole(toks, p, of) ? otherEnd2(p.text) : undefined) ?? sided(toks, p.text, of, p.start), start: p.start, end: p.end };
     };
     const loose = (used, of) => looseAt(used, of)?.step;
     const clauseStart = (i) => {
@@ -3832,7 +3837,12 @@
         }
         if (!next) {
           const last = steps.length || whose ? looseAt(used, span, lo) : undefined;
-          if (last)
+          const whole = toKind(steps[steps.length - 1] ?? "");
+          const within = (a, b) => a < b && toks[b - 1].word === "in" && toks.slice(a, b - 1).every((t) => !t.kind && !t.inMention && ["is", "are", "was", "were"].includes(t.word));
+          const list = last?.step.split(" or ") ?? [];
+          const apart = !!last && (last.start > 0 && (toks[last.start - 1].comma || toks[last.start - 1].breaks) || within(last.end, span.start));
+          const spelt = !!whole && !whole.kinds && list.length > 1 && apart && namesPeople(last.step) && list.every((k) => toKind(k)?.type === whole.type);
+          if (last && !spelt)
             steps.push(last.step);
           return asksFor(steps);
         }

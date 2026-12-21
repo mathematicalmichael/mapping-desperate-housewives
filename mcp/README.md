@@ -362,6 +362,7 @@ Which end of a directed kind is asked for comes from where the words stand:
 
 A question that one of the other five tools answers stays with it: "Bree's husband" is still `relationships_of`.
 When a question about one person holds two kind phrases that none of these signs joins, they count as one kind if they say the same thing ("her victims, the people she killed"), if one narrows the other ("which of her husbands did she marry first"), if one is the other ended ("which spouses is she divorced from"), or if one is the whole type and the rest are examples of it ("work ties, such as bosses or doctors").
+A list of several kinds of one type is such an example wherever it stands, set off by punctuation or said to be "in" the whole-type word: "her work life: bosses, underlings, colleagues", "bosses, coworkers, teachers: everyone she knew professionally", "the bosses, staff and colleagues in her working life" all ask for the whole type, and the list is no step from it.
 Otherwise both are passed to `relationships_of`, which says it did not understand the kind and filters nothing by it: "which sister is Bree married to" is not answered with Bree's sisters.
 A kind word said before the question opens is not one of them: "I adore my sister, so who is Bree married to" asks who Bree is married to.
 

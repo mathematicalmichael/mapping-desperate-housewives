@@ -1090,7 +1090,14 @@ function kindSaid(r: Reading): string | undefined {
     if (new RegExp(IN_LAW.source, "i").test(said)) return r.kind;
   }
   const first = phrases[0];
-  const read = phrases.map((p) => ({ text: p.text, kind: toKind(p.text) }));
+  // "bosses, staff or coworkers": a list no one filter holds is still kinds of one type
+  // when each of them is.
+  const listed = (text: string): ReturnType<typeof toKind> => {
+    const each = text.split(" or ").map((k) => toKind(k));
+    const [one] = each;
+    return each.length > 1 && one && each.every((k) => !!k?.kinds && k.type === one.type) ? { ...one, label: text, kinds: [...new Set(each.flatMap((k) => k!.kinds!))] } : undefined;
+  };
+  const read = phrases.map((p) => ({ text: p.text, kind: toKind(p.text) ?? listed(p.text) }));
   const distinct = read.filter((x, i) => read.findIndex((o) => o.kind?.label === x.kind?.label) === i);
   if (distinct.length > 1) {
     const all = distinct.map((x) => x.text).join(", ");
@@ -1101,7 +1108,9 @@ function kindSaid(r: Reading): string | undefined {
     // whole type adds nothing ("how many colleagues did she work with").
     const whole = kinds.find((x) => !x.kind.kinds);
     if (whole && kinds.some((x) => x.kind.type !== whole.kind.type)) return all;
-    if (whole) return kinds.length === 2 && kinds[1] === whole ? kinds[0]!.text : whole.text;
+    // A list of several kinds of it gives examples wherever it stands ("bosses, coworkers,
+    // teachers: everyone she knew professionally").
+    if (whole) return kinds.length === 2 && kinds[1] === whole && toKind(kinds[0]!.text) ? kinds[0]!.text : whole.text;
     const [a, b] = kinds;
     if (kinds.length > 2) return all;
     const ended = (x: typeof a, y: typeof a) => x!.kind.kinds!.every((k) => y!.kind.kinds!.some((earlier) => formerOf(earlier).includes(k)));
@@ -1149,11 +1158,11 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   };
   /** The first kind phrase not already part of a chain, as a step; with `lo` and `hi`,
    *  the first that lies between them. */
-  const looseAt = (used: Set<number>, of?: { start: number; end: number }, lo = 0, hi = toks.length): { step: string; end: number } | undefined => {
+  const looseAt = (used: Set<number>, of?: { start: number; end: number }, lo = 0, hi = toks.length): { step: string; start: number; end: number } | undefined => {
     const p = phrases.find((x) => x.end > lo && x.start < hi && !used.has(x.start) && !alternative(used, x.start));
     // "a parent to more people", "who is Bree the boss of": the role of the one it is
     // said of, which asks for the other end.
-    return p && { step: (ownRole(toks, p, of) ? otherEnd(p.text) : undefined) ?? sided(toks, p.text, of, p.start), end: p.end };
+    return p && { step: (ownRole(toks, p, of) ? otherEnd(p.text) : undefined) ?? sided(toks, p.text, of, p.start), start: p.start, end: p.end };
   };
   const loose = (used: Set<number>, of?: { start: number; end: number }) => looseAt(used, of)?.step;
 
@@ -1321,7 +1330,16 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
       }
       if (!next) {
         const last = steps.length || whose ? looseAt(used, span, lo) : undefined;
-        if (last) steps.push(last.step);
+        // "her work life: bosses, staff, coworkers", "the bosses and coworkers in her work
+        // life": a list of kinds that name people, set off by punctuation from the word
+        // for the whole type they are kinds of or said to be in it, spells that word out
+        // and is no step from it.
+        const whole = toKind(steps[steps.length - 1] ?? "");
+        const within = (a: number, b: number) => a < b && toks[b - 1]!.word === "in" && toks.slice(a, b - 1).every((t) => !t.kind && !t.inMention && ["is", "are", "was", "were"].includes(t.word));
+        const list = last?.step.split(" or ") ?? [];
+        const apart = !!last && ((last.start > 0 && (toks[last.start - 1]!.comma || toks[last.start - 1]!.breaks)) || within(last.end, span.start));
+        const spelt = !!whole && !whole.kinds && list.length > 1 && apart && namesPeople(last!.step) && list.every((k) => toKind(k)?.type === whole.type);
+        if (last && !spelt) steps.push(last.step);
         return asksFor(steps);
       }
       if (next.before) steps.push(next.before.step);

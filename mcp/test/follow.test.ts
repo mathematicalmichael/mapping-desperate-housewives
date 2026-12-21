@@ -1025,6 +1025,13 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     // for its whole type: the kind.
     ["who has Ada had work ties with, such as coworkers", "work"],
     ["which colleagues did Ada work with", "colleagues"],
+    // A list of several kinds of the type spells the whole type out, wherever it stands.
+    ["Pull up everybody in Ada's work life: bosses, underlings, colleagues.", "work"],
+    ["who are all the people Ada had a working relationship with, bosses, staff, coworkers?", "working"],
+    ["Bosses, coworkers, underlings, anyone like that: give me everyone Ada knew professionally.", "professionally"],
+    ["which bosses, staff and colleagues were in Ada's working life", "working"],
+    ["name the bosses, underlings and coworkers in Ada's work life", "work"],
+    ["Ada's relatives: parents, siblings, the lot", "relatives"],
     // A kind word said before the question opens sets the scene.
     ["I adore my sister, so who is Ada married to", "married"],
     ["her work life is a mess, so who exactly is Ada divorced from", "divorced"],
