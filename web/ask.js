@@ -2655,9 +2655,9 @@
       return [];
     return [...byMeaning.values()].sort((a, b) => a.rank - b.rank).map((c) => c.word);
   }
-  function strange(kg, typed) {
+  function strange(kg, typed, capital = false) {
     const word = typed.toLowerCase();
-    return /^[a-z]+$/.test(word) && !known(kg, word) && ![...oneSlipFrom(word).keys()].some((c) => known(kg, c));
+    return /^[a-z]+$/.test(word) && !known(kg, word) && ![...oneSlipFrom(word).keys()].some((c) => known(kg, c) && !(capital && isStopword(c)));
   }
   var JOINS_NAMES = new Set(["and", "or", "vs", "versus", "&"]);
   function respell(kg, question) {
@@ -2889,7 +2889,7 @@
       const after = !family && m.end - m.start === 1 && !m.possessive && !ends.test(raw[m.end - 1]) ? raw[m.end] ?? "" : "";
       const next = norm(after.replace(/['’]s?(?=\W*$)/, ""));
       const capital = /^\W*[A-Z][a-z]/.test(after);
-      const rest = /^[a-z]{3,}$/.test(next) && !JOINS_NAMES.has(next) && !unread.some((u) => u.typed === next) && (capital ? !known(kg, next) && !nearWords(kg, next).length : strange(kg, next));
+      const rest = /^[a-z]{3,}$/.test(next) && !JOINS_NAMES.has(next) && !unread.some((u) => u.typed === next) && strange(kg, next, capital);
       const theirs = rest ? [m.character, ...m.alternatives].map((c) => ({ c, f: familyNameNear(c, next) })).find((x) => x.f) : undefined;
       if (theirs) {
         mentions.push({ ...m, character: theirs.c, alternatives: [], end: m.end + 1, text: `${m.text} ${after}`, possessive: /['’]s?\W*$/.test(after) });
@@ -2914,6 +2914,17 @@
         mentions.push(m);
     }
     return { mentions, unknown, respelt };
+  }
+  function properNouns(kg, raw, inMention) {
+    return raw.flatMap((token, i) => {
+      const word = token.replace(/^\W+|\W+$/g, "").replace(/['’]s?$/, "");
+      const starts = i === 0 || /[.?!:;]\W*$/.test(raw[i - 1]) || /^\W*["“‘(]/.test(token);
+      if (starts || inMention(i) || !/^[A-Z][a-z]+$/.test(word))
+        return [];
+      const typed = word.toLowerCase();
+      const joined = JOINS_NAMES.has(norm(raw[i - 1] ?? "")) && inMention(i - 2) || JOINS_NAMES.has(norm(raw[i + 1] ?? "")) && inMention(i + 2);
+      return strange(kg, typed, true) && !(joined && (resolveName(kg, typed)?.score ?? 0) >= 0.55) ? [typed] : [];
+    });
   }
   var BEFORE_A_NAME_THAT_DESCRIBES = new Set(["the", "this", "that", "a", "an"]);
   function withoutDescribing(mentions, raw) {
@@ -2963,6 +2974,9 @@
         mentions.unshift({ character: m.character, alternatives: m.alternatives, start: 0, end: 1, text: raw[0], possessive: true });
     }
     const inMention = (i) => mentions.some((m) => i >= m.start && i < m.end);
+    const outside = properNouns(kg, raw, inMention).filter((w, i, all) => all.indexOf(w) === i && !spelt.unread.some((u) => u.typed.split(" ").includes(w)));
+    if (outside.length)
+      spelt.unread = [...spelt.unread, ...outside.map((typed) => ({ typed, may: [] }))];
     const content = raw.flatMap((w, i) => inMention(i) ? [] : words(w)).filter((w) => !isStopword(w));
     return {
       season,

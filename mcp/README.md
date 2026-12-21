@@ -414,6 +414,10 @@ So what stands before a family name is read against the people who bear it, and 
 | a first name alone, then a word nothing knows: no word of the vocabulary, the rules, the names or the story, and with a small letter no typing error from one either | the rest of the name. One letter from the person's own family name, it is theirs; otherwise the name is one no one known bears, said back as not understood, and nothing else in the message is answered | "Eddie Orlofski" is Eddie Orlofsky; "Jon Snow's mother", "who killed tim kono", "henry viii's six wives" |
 
 Inside one family the names are few, so here a short name ("Tom") and any one wrong letter ("Zack") are allowed, as they are not elsewhere.
+
+A word with a capital in mid-sentence, where a capital is a choice, that is no word the system knows and no typing error from one (filler words aside) is the name of a person, a place or a work from outside the story: "In Titanic, who was Rose engaged to", "who kills Dumbledore".
+It is said back as not understood whatever else was read, because the message is about something the graph does not hold.
+The first word of a sentence, a word in small letters and a word joined to a name by "and" that may be a second name ("Bree and Gabi") are left as they were.
 The cost is a word that is no name, is not in the story's text and stands before a bare family name: "how do you pronounce Van de Kamp" is said back with "pronounce" not understood (two of the 7,476 questions below; the other is "Vanessa Williams", which was answered for Dave Williams before).
 
 A name between "the" (or "this", "that", "a") and a noun says what the noun is about: "the Applewhite storyline", "that Mayfair mystery", "the Katherine Mayfair scandal".

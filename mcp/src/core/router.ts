@@ -12,7 +12,7 @@
 import { isRead, reads } from "./lexicon.ts";
 import { bears, familyMembersNear, familyNameAlone, familyNameNear, findMentions, isNameWord, norm, resolveName, type Mention } from "./names.ts";
 import { inStory } from "./search.ts";
-import { JOINS_NAMES, known, nearWords, respell, strange, type Spelt } from "./spelling.ts";
+import { JOINS_NAMES, respell, strange, type Spelt } from "./spelling.ts";
 import { callTool, trustworthy } from "./tools.ts";
 import type { Character, KnowledgeGraph, ToolCall } from "./types.ts";
 import { SCHEMA, formerOf, wordList } from "./schema.ts";
@@ -75,7 +75,7 @@ export const RULES = { leadingPossessiveSlip: true };
  *  A word nothing knows straight after a first name alone is the rest of that name too:
  *  "Hal Kozlow" is not the Hal the graph has, whose family name is another. With a small
  *  letter the word must also be no typing error from a known one ("Ada knoow" is "know");
- *  with a capital it is a name unless it is a known word or near one the rules read. One
+ *  with a capital a typing error from a filler word does not count ("Ada Snow"). One
  *  letter from the person's own family name, it is that name mistyped. */
 function fullNames(kg: KnowledgeGraph, found: Mention[], raw: string[], unread: { typed: string }[]) {
   const ends = /[,;:.?!]\W*$/;
@@ -90,7 +90,7 @@ function fullNames(kg: KnowledgeGraph, found: Mention[], raw: string[], unread: 
     const after = !family && m.end - m.start === 1 && !m.possessive && !ends.test(raw[m.end - 1]!) ? (raw[m.end] ?? "") : "";
     const next = norm(after.replace(/['’]s?(?=\W*$)/, ""));
     const capital = /^\W*[A-Z][a-z]/.test(after);
-    const rest = /^[a-z]{3,}$/.test(next) && !JOINS_NAMES.has(next) && !unread.some((u) => u.typed === next) && (capital ? !known(kg, next) && !nearWords(kg, next).length : strange(kg, next));
+    const rest = /^[a-z]{3,}$/.test(next) && !JOINS_NAMES.has(next) && !unread.some((u) => u.typed === next) && strange(kg, next, capital);
     const theirs = rest ? [m.character, ...m.alternatives].map((c) => ({ c, f: familyNameNear(c, next) })).find((x) => x.f) : undefined;
     if (theirs) {
       mentions.push({ ...m, character: theirs.c, alternatives: [], end: m.end + 1, text: `${m.text} ${after}`, possessive: /['’]s?\W*$/.test(after) });
@@ -110,6 +110,23 @@ function fullNames(kg: KnowledgeGraph, found: Mention[], raw: string[], unread: 
     } else if (!unread.some((u) => u.typed === norm(word))) mentions.push(m);
   }
   return { mentions, unknown, respelt };
+}
+
+/** The names of people, places and works from outside the story: a word with a capital
+ *  in mid-sentence, where a capital is a choice and not the rule, that is no word the
+ *  system knows and no typing error from one, filler words aside ("In Titanic,
+ *  who was Ada engaged to", "is Ada like Dumbledore"). Whatever else the message says,
+ *  it is about something the graph does not hold, and the word is said back. */
+function properNouns(kg: KnowledgeGraph, raw: string[], inMention: (i: number) => boolean): string[] {
+  return raw.flatMap((token, i) => {
+    const word = token.replace(/^\W+|\W+$/g, "").replace(/['’]s?$/, "");
+    const starts = i === 0 || /[.?!:;]\W*$/.test(raw[i - 1]!) || /^\W*["“‘(]/.test(token);
+    if (starts || inMention(i) || !/^[A-Z][a-z]+$/.test(word)) return [];
+    const typed = word.toLowerCase();
+    // "Ada and Gabi": a word joined to a name is left to the rule for a second name.
+    const joined = (JOINS_NAMES.has(norm(raw[i - 1] ?? "")) && inMention(i - 2)) || (JOINS_NAMES.has(norm(raw[i + 1] ?? "")) && inMention(i + 2));
+    return strange(kg, typed, true) && !(joined && (resolveName(kg, typed)?.score ?? 0) >= 0.55) ? [typed] : [];
+  });
 }
 
 /** The words that, straight before a name, make the name describe the noun after it. */
@@ -172,6 +189,8 @@ function read(kg: KnowledgeGraph, typed: string): Reading {
     if (m && m.score >= 0.55) mentions.unshift({ character: m.character, alternatives: m.alternatives, start: 0, end: 1, text: raw[0]!, possessive: true });
   }
   const inMention = (i: number) => mentions.some((m) => i >= m.start && i < m.end);
+  const outside = properNouns(kg, raw, inMention).filter((w, i, all) => all.indexOf(w) === i && !spelt.unread.some((u) => u.typed.split(" ").includes(w)));
+  if (outside.length) spelt.unread = [...spelt.unread, ...outside.map((typed) => ({ typed, may: [] }))];
   const content = raw.flatMap((w, i) => (inMention(i) ? [] : words(w))).filter((w) => !isStopword(w));
   return {
     season,

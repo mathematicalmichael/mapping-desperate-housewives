@@ -144,12 +144,14 @@ export function nearWords(kg: KnowledgeGraph, typed: string): string[] {
   return [...byMeaning.values()].sort((a, b) => a.rank - b.rank).map((c) => c.word);
 }
 
-/** Is the word none the system knows and no typing error from one, a filler word
- *  included ("kono", "viii"; not "knoow", which is "know")? Such a word is not a slip of
- *  the hand: it is a word from outside what the system reads. */
-export function strange(kg: KnowledgeGraph, typed: string): boolean {
+/** Is the word none the system knows and no typing error from one ("kono", "viii"; not
+ *  "knoow", which is "know", nor "Myafairs")? Such a word is not a slip of the hand: it
+ *  is a word from outside what the system reads. A filler word is not written with a
+ *  capital in mid-sentence, so with one, being a typing error from a filler word does
+ *  not count: "Snow" is not "show". */
+export function strange(kg: KnowledgeGraph, typed: string, capital = false): boolean {
   const word = typed.toLowerCase();
-  return /^[a-z]+$/.test(word) && !known(kg, word) && ![...oneSlipFrom(word).keys()].some((c) => known(kg, c));
+  return /^[a-z]+$/.test(word) && !known(kg, word) && ![...oneSlipFrom(word).keys()].some((c) => known(kg, c) && !(capital && isStopword(c)));
 }
 
 export interface Spelt {
