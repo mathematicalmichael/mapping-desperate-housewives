@@ -3071,10 +3071,12 @@
   function directed(r, c, kind) {
     if (!kind)
       return kind;
-    const m = r.mentions.find((x) => x.character === c);
-    if (!m || m.possessive)
+    const named = r.mentions.find((x) => x.character === c);
+    if (!named || named.possessive)
       return kind;
     const toks = r.raw.map((w) => words(w).join(" "));
+    const object = toks.findIndex((w, i) => i >= named.end && (w === "him" || w === "her" && !toKind(toks[i + 1] ?? "")) && r.raw.slice(named.end - 1, i).some((x) => /[.?!,;:]\W*$/.test(x)));
+    const m = object >= 0 ? { start: object, end: object + 1 } : named;
     const end = phraseEnd(toks, kind, 0, toks.length, (k) => m.end <= k && subjectBefore(toks, k) < m.end);
     if (end)
       return end;

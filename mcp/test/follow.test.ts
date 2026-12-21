@@ -1082,6 +1082,13 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["Ada's husband, who is he", "husband"],
     // A pronoun for one person does not mean several.
     ["Ada's kids are a handful, so who is her husband", "husband"],
+    // A pronoun for the person, as an object in a later clause than the name, stands where
+    // the person stands for the verb.
+    ["Ben dies in the story. Who's the one that kills him?", "killed by"],
+    ["Ben was feared. Who was killed by him?", "victims"],
+    ["Fay ran the place, so who worked for her?", "employees"],
+    ["Ada had kids. Who killed her?", "killed by"],
+    ["Ben was a nasty man. Who did he kill?", "victims"],
     // A role noun is not its verb.
     ["who were the employees Fay had", "employees"],
     ["who employed Ada", "boss"],

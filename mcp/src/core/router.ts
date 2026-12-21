@@ -276,9 +276,14 @@ function actAt(ws: string[], text: string, from = 0): { ends: [acting: string, a
 
 function directed(r: Reading, c: Character, kind: string | undefined): string | undefined {
   if (!kind) return kind;
-  const m = r.mentions.find((x) => x.character === c);
-  if (!m || m.possessive) return kind;
+  const named = r.mentions.find((x) => x.character === c);
+  if (!named || named.possessive) return kind;
   const toks = r.raw.map((w) => words(w).join(" "));
+  // "Rex dies. Who kills him?", "she ran the firm, so who worked for her": a pronoun for
+  // the person, as an object in a later clause than the name, stands where the person
+  // stands for the verb. ("Her" before a kind word is whose, not whom.)
+  const object = toks.findIndex((w, i) => i >= named.end && (w === "him" || (w === "her" && !toKind(toks[i + 1] ?? ""))) && r.raw.slice(named.end - 1, i).some((x) => /[.?!,;:]\W*$/.test(x)));
+  const m = object >= 0 ? { start: object, end: object + 1 } : named;
   const end = phraseEnd(toks, kind, 0, toks.length, (k) => m.end <= k && subjectBefore(toks, k) < m.end);
   if (end) return end;
   const act = actAt(toks, kind);
