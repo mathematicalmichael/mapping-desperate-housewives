@@ -459,6 +459,8 @@ A question that names someone and says no kind the rules read is answered with e
 That is right when no kind was said, and wrong when one was said in words the vocabulary lacks: "who did Bree mentor" would list her husbands and enemies too.
 So where such an answer is given and the question, from where it opens on, has words that nothing was read by, those words are said back: `Not understood, and left out of this answer: "mentor"`.
 A caller sees them in `unread`, and the benchmark counts the answer as abstained.
+A question that asks for relationships as such in a word of its own ("whatever the relationship is", "any kind of tie", "who stands in some relationship to Gabrielle and to Felicia") has said its kind, and what else nothing reads is not one.
+Two things are still said back there: a word nothing reads that stands straight before that word and says what kind of it ("a frosty relationship"), and what the person named is said to own ("ties to Bree's bakery").
 A message answered on the strength of a name and a kind word, while most of what it says was read by nothing, is about something else: "how much does a children's book illustrator like Susan actually earn", "is Susan secretly the villain fan theory".
 In the question itself, from the clause that opens it to its question mark, the words nothing reads are counted against what was read (the names, the kind and group words, the words a rule reads); three or more that outnumber what was read are said back, and the message is not answered.
 What stands before the question opens or after its question mark is the asker's own scene and is not counted.

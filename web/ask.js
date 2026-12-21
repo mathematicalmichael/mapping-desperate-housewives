@@ -1414,6 +1414,7 @@
   var IN_LAW = /\b(?:(?:step)?(?:mother|father|sister|brother|son|daughter|parents?)[- ]in[- ]laws?|in-?laws?)\b/gi;
   var ANY_WORDS = ["relationship", "relationships", "connection", "connections", "connected", "tie", "ties", "link", "links", "everyone", "all", "any", "people"];
   var ANY_KIND = new Set(ANY_WORDS.map(stem));
+  var namesAnyKind = (word) => ANY_KIND.has(stem(word.toLowerCase()));
   function vocabularyStem(word) {
     const s = key(word.toLowerCase());
     return KIND_BY_WORD.has(s) || ROLE_BY_WORD.has(s) || GROUP_BY_WORD.has(s) || ANY_KIND.has(s) || TAKES_KIND_BEFORE.has(s) || (PHRASE_STEMS.has(s) || GROUP_PHRASE_STEMS.has(s)) && !isStopword(word.toLowerCase()) ? s : undefined;
@@ -4406,7 +4407,10 @@
     const bare = call.name === "relationships_of" && sure && !toks.slice(at).some(ofPerson);
     const clause = toks.map((_, i) => toks.slice(0, i).filter((t) => t.breaks).length);
     const named = new Set(bare ? toks.flatMap((t, i) => t.inMention ? [clause[i]] : []) : []);
-    return [...new Set(toks.filter((t, i) => (!sure || i >= at || named.has(clause[i])) && passed(t, i)).map((t) => t.word))];
+    const asSuch = (t, i) => (!sure || i >= at) && !t.inMention && !t.kind && namesAnyKind(t.word) && !isStopword(t.word) && !SOMEONE.has(t.word) && !(i > 0 && passed(toks[i - 1], i - 1));
+    const owned = (i) => !!toks[i - 1]?.inMention && toks[i - 1].possessive;
+    const any = toks.some(asSuch);
+    return [...new Set(toks.filter((t, i) => (!sure || i >= at || named.has(clause[i])) && passed(t, i) && (!any || owned(i))).map((t) => t.word))];
   }
   var THE_SPEAKERS = new Set(["my", "our"]);
   function speakersOwn(r) {

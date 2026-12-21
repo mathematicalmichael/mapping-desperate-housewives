@@ -16,7 +16,7 @@ import { JOINS_NAMES, respell, strange, type Spelt } from "./spelling.ts";
 import { callTool, trustworthy } from "./tools.ts";
 import type { Character, KnowledgeGraph, ToolCall } from "./types.ts";
 import { SCHEMA, formerOf, wordList } from "./schema.ts";
-import { IN_LAW, actEnds, groupPhraseLength, groupPhrasesJoined, inPeriod, inflected, isStopword, looseSeasonWord, namesPeople, otherEnd, ownerPhrasesTurned, phraseLength, phraseWordOnly, rolePhrase, roleWord, seasonsInText, seasonsText, stem, takesKindBefore, toGroup, toKind, unhyphened, words } from "./vocab.ts";
+import { IN_LAW, actEnds, groupPhraseLength, groupPhrasesJoined, inPeriod, inflected, isStopword, looseSeasonWord, namesAnyKind, namesPeople, otherEnd, ownerPhrasesTurned, phraseLength, phraseWordOnly, rolePhrase, roleWord, seasonsInText, seasonsText, stem, takesKindBefore, toGroup, toKind, unhyphened, words } from "./vocab.ts";
 
 /** The words the rules in this file read by name: declared to the speller, and kept here
  *  to tell them from the words the schema has only inside a phrase. */
@@ -1999,7 +1999,15 @@ function kindNotRead(r: Reading, calls: ToolCall[]): string[] {
   const bare = call!.name === "relationships_of" && sure && !toks.slice(at).some(ofPerson);
   const clause = toks.map((_, i) => toks.slice(0, i).filter((t) => t.breaks).length);
   const named = new Set(bare ? toks.flatMap((t, i) => (t.inMention ? [clause[i]!] : [])) : []);
-  return [...new Set(toks.filter((t, i) => (!sure || i >= at || named.has(clause[i]!)) && passed(t, i)).map((t) => t.word))];
+  // "whatever the relationship is", "any kind of tie", "in some relationship": the question
+  // says in a word of its own that relationships as such are asked for, so it has said
+  // its kind, and what else nothing reads is not one. Not where a word nothing reads
+  // stands straight before that word and says what kind of it ("a frosty relationship").
+  const asSuch = (t: Tok, i: number) => (!sure || i >= at) && !t.inMention && !t.kind && namesAnyKind(t.word) && !isStopword(t.word) && !SOMEONE.has(t.word) && !(i > 0 && passed(toks[i - 1]!, i - 1));
+  // What a person named is said to own is still not read ("ties to Ada's bakery").
+  const owned = (i: number) => !!toks[i - 1]?.inMention && toks[i - 1]!.possessive;
+  const any = toks.some(asSuch);
+  return [...new Set(toks.filter((t, i) => (!sure || i >= at || named.has(clause[i]!)) && passed(t, i) && (!any || owned(i))).map((t) => t.word))];
 }
 
 /** The words by which a speaker says someone is their own. */

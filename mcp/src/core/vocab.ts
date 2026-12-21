@@ -656,6 +656,8 @@ export const IN_LAW = /\b(?:(?:step)?(?:mother|father|sister|brother|son|daughte
 /** Words that ask for relationships in general and so filter nothing. */
 const ANY_WORDS = ["relationship", "relationships", "connection", "connections", "connected", "tie", "ties", "link", "links", "everyone", "all", "any", "people"];
 const ANY_KIND = new Set(ANY_WORDS.map(stem));
+/** Is the word one that names relationships as such ("relationship", "ties", "linked")? */
+export const namesAnyKind = (word: string): boolean => ANY_KIND.has(stem(word.toLowerCase()));
 
 /** The stem of a word of the schema's vocabulary: a word for a kind, a role or a group,
  *  one that asks for any kind, or a word of a phrase ("went out with"). Undefined for

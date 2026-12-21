@@ -23,6 +23,20 @@ describe("kind words not read do not give an every-kind answer", () => {
     ]);
   });
 
+  test("a question that asks for relationships as such has said its kind", () => {
+    expect(unread("who do Ada Vale and Fay Brook have in common, whatever the relationship is, weird as it sounds?")).toBeUndefined();
+    expect(unread("who stands in some relationship to Ada Vale")).toBeUndefined();
+    expect(unread("anyone Ada Vale has a connection to, however flimsy")).toBeUndefined();
+    expect(unread("Whose ties take in Ada Vale and Fay Brook alike?")).toBeUndefined();
+    // Not where a word nothing reads says what kind of relationship it is.
+    expect(unread("who is in a frosty relationship with Ada Vale?")).toEqual(["frosty"]);
+    // Nor is what the person named is said to own read by it.
+    expect(unread("who has ties to Ada Vale's bakery")).toEqual(["bakery"]);
+    expect(unread("what is the relationship between Ada Vale's garden and the weather")).toEqual(["garden"]);
+    // Without such a word the kind is still in what nothing read.
+    expect(unread("who got on the bad side of both Ada Vale and Fay Brook")).toEqual(["side"]);
+  });
+
   test("a question about something else is not answered with the person's relationships unmarked", () => {
     expect(unread("who plays Ada Vale")).toEqual(["plays"]);
     expect(unread("what colour is Ada Vale's car")).toEqual(["colour", "car"]);
