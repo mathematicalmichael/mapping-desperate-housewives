@@ -526,6 +526,9 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     // where a kind is said after the word that asks, what came before still sets the scene
     ["nobody likes the villains, so who did they kill", form({ start: "antagonist", steps: "victims" })],
     ["which housewives have nobody working for them", form({ start: "housewife", steps: "employees", show: "none" })],
+    // "between them" begins no step, and takes no kind word away from the question
+    ["how many friends do Ada Vale's kids have between them", form({ start: "Ada Vale", steps: "kids, friends", show: "count" })],
+    ["how many bosses have the people Ada Vale hired had between them", form({ start: "Ada Vale", steps: "employees, bosses", show: "count" })],
     // a clause with two auxiliaries is a step as one with one is
     ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
     ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],

@@ -1158,7 +1158,9 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
       chain = next.chain;
       steps.push(...chain.steps);
       chain.used.forEach((k) => used.add(k));
-      lo = Math.max(span.end, next.before?.end ?? 0, clauseStart(Math.min(...chain.used)));
+      // A word for those people that begins no step ("... have between them") leaves the
+      // kind words of its own clause to be read as before.
+      lo = Math.max(chain.steps.length || next.before ? span.end : lo, next.before?.end ?? 0, clauseStart(Math.min(...chain.used)));
     }
   };
   const names = r.people.map((m) => m.character.name).join(", ");
