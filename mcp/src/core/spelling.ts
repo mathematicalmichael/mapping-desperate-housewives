@@ -33,7 +33,7 @@ import { isRead } from "./lexicon.ts";
 import { familyMembersNear, familyNameAlone, findMentions, isNameSpan, isNameWord, isTitle } from "./names.ts";
 import { storyWords } from "./search.ts";
 import type { KnowledgeGraph } from "./types.ts";
-import { isStopword, stem, vocabularyForm, vocabularyStem } from "./vocab.ts";
+import { isStopword, stem, toKind, vocabularyForm, vocabularyStem } from "./vocab.ts";
 
 const LETTERS = "abcdefghijklmnopqrstuvwxyz";
 
@@ -99,7 +99,9 @@ function known(kg: KnowledgeGraph, word: string): boolean {
  *  name means that word. Undefined for a word the rules do not read. */
 function meaning(kg: KnowledgeGraph, word: string): string | undefined {
   const stem = vocabularyForm(word);
-  if (stem) return `vocabulary ${stem}`;
+  // Two words for one thing mean the same: "kids" and "kiddos" are both someone's children.
+  const kind = stem ? toKind(word) : undefined;
+  if (stem) return `vocabulary ${kind ? kind.label : stem}`;
   if (isRead(word)) return `rule ${word}`;
   if (isNameWord(kg, word)) return `name ${word}`;
   return isStopword(word) ? "filler" : undefined;

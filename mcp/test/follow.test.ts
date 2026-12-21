@@ -632,7 +632,7 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["ada vale boss work for", "boss"],
     // The words of a phrase apart are not the phrase.
     ["where does Ada work", "work"],
-    ["who does Ada work with", "work"],
+    ["who does Ada work with", "work with"],
   ])("%s asks one person for %s", (q, kind) => {
     const [call] = routeByRules(kg, q);
     expect([call!.name, call!.arguments.kind]).toEqual(["relationships_of", kind]);
@@ -682,7 +682,7 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
 
   test("a list of kind words about one person is passed whole", () => {
     expect(routeByRules(kg, "Ada's sons or daughters")).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale", kind: "sons or daughters" } }]);
-    expect(routeByRules(kg, "who are Ada's kids, step-kids included")).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale", kind: "kids or step-kids" } }]);
+    expect(routeByRules(kg, "who are Ada's kids, step-kids included")).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale", kind: "kids or stepkids" } }]);
     // Straight after "or", a kind word of another type is still an alternative, and the tool says it has no one filter for the two.
     const mixed = routeByRules(kg, "who has the most friends or enemies");
     expect(mixed).toEqual(form({ steps: "friends or enemies", show: "rank" }));

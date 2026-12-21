@@ -455,10 +455,19 @@ const PHRASES: PhraseDef[] = [
   ...SCHEMA.terms.flatMap((t) => (t.phrases ?? []).map((p) => ({ stems: words(p).map(stem), word: firstWord(t.words) }))),
   ...SCHEMA.roles.flatMap((r, i) => (r.phrases ?? []).map((p) => ({ stems: words(p).map(stem), word: firstWord(r.words), role: ROLES[i]![1] }))),
 ].sort((a, b) => b.stems.length - a.stems.length);
-const PHRASE_STEMS = new Set(PHRASES.flatMap((p) => p.stems));
+// The words of the phrases that are words of the vocabulary: not their small words, or
+// "wer" would be known as a form of "were" in "lives were taken by".
+const PHRASE_STEMS = new Set([...SCHEMA.terms, ...SCHEMA.roles].flatMap((t) => t.phrases ?? []).flatMap((p) => words(p)).filter((w) => !isStopword(w)).map(stem));
 // A phrase is read word by word, its small words too: "wen out with" is no phrase.
 reads([...SCHEMA.terms, ...SCHEMA.roles].flatMap((t) => t.phrases ?? []).flatMap((p) => words(p)));
 const phraseAt = (stems: string[], i: number): PhraseDef | undefined => PHRASES.find((p) => p.stems.every((s, k) => stems[i + k] === s));
+
+/** Is this a word the schema has only inside a phrase ("payroll" of "on the payroll of",
+ *  "terms" of "on friendly terms")? Alone it names nothing. */
+export const phraseWordOnly = (word: string): boolean => {
+  const s = stem(word.toLowerCase());
+  return PHRASE_STEMS.has(s) && !isStopword(word.toLowerCase()) && !KIND_BY_WORD.has(s) && !ROLE_BY_WORD.has(s) && !GROUP_BY_WORD.has(s) && !ANY_KIND.has(s) && !TAKES_KIND_BEFORE.has(s);
+};
 
 /** How many of the words from `i` on make a phrase of the schema: 0 when none do. */
 export function phraseLength(ws: string[], i: number): number {

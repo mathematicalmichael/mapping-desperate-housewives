@@ -45,7 +45,7 @@ describe("mistyped words", () => {
     // What was typed may be a letter short of four; what was meant may not be.
     ["who went out wth Ada", ["wth > with"]],
     // Two words with different meanings are that near: left unread.
-    ["Ada's kis", ["kis > kids | kiss"]],
+    ["Ada's kis", ["kis > kids | kins | kiss"]],
     ["who has the mos friends", ["mos > moms | most"]],
     // Two forms of one word are one meaning; the likelier slip is the one read.
     ["Ada's friendd", ["friendd > friend"]],
@@ -121,10 +121,10 @@ describe("a question with a mistyped word", () => {
   });
   test("with two readings it is answered without the word, and the result says so", () => {
     const calls = routeByRules(kg, "Ada's kis");
-    expect(calls).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale" }, unread: [{ typed: "kis", may: ["kids", "kiss"] }] }]);
+    expect(calls).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale" }, unread: [{ typed: "kis", may: ["kids", "kins", "kiss"] }] }]);
     const res = callTool(kg, calls[0]!);
     expect(res.misread).toEqual(["question"]);
-    expect(res.notes[0]).toBe('Not understood, and left out of this answer: "kis" ("kids" or "kiss"?). Check the spelling.');
+    expect(res.notes[0]).toBe('Not understood, and left out of this answer: "kis" ("kids" or "kins" or "kiss"?). Check the spelling.');
   });
   test("two readings that give the same call are no doubt", () => {
     const calls = routeByRules(kg, "who was Ada married to back ther");

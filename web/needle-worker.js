@@ -11,7 +11,7 @@
       last: 8
     },
     groups: {
-      child: "child children kid kids teen teens teenager teenagers son sons daughter daughters",
+      child: "child children kid kids teen teens teenager teenagers son sons daughter daughters youngster youngsters kiddo kiddos",
       antagonist: "antagonist antagonists villain villains baddie baddies bad enemy enemies criminal criminals killer killers",
       spouse: "spouse spouses husband husbands partner partners",
       housewife: "housewife housewives wife wives main lead leads protagonist protagonists",
@@ -24,6 +24,7 @@
     },
     group_phrases: {
       antagonist: ["bad guys"],
+      child: ["young ones", "younger generation"],
       housewife: ["desperate housewives"]
     },
     types: [
@@ -97,7 +98,12 @@
     terms: [
       {
         label: "family (spouse)",
-        words: "married marry marriage husband wife wives spouse wed wedding",
+        words: "married marry marriage husband wife wives spouse wed wedding hitched hubby",
+        phrases: [
+          "tie the knot",
+          "tied the knot",
+          "exchange vows"
+        ],
         type: "family",
         kinds: [
           "spouse"
@@ -117,7 +123,7 @@
       },
       {
         label: "family (parent and child)",
-        words: "parent mother father mom mum mommy dad daddy son daughter child children kid kids baby babies stepmother stepfather stepson stepdaughter adopted",
+        words: "parent mother father mom mum mommy dad daddy son daughter child children kid kids baby babies stepmother stepfather stepson stepdaughter adopted offspring stepchild stepchildren stepkid stepkids kiddo kiddos",
         type: "family",
         kinds: [
           "parent"
@@ -126,7 +132,7 @@
       },
       {
         label: "family (sibling)",
-        words: "sibling siblings sister brother twin",
+        words: "sibling siblings sister brother twin sib sibs",
         type: "family",
         kinds: [
           "sibling"
@@ -178,12 +184,12 @@
       },
       {
         label: "family",
-        words: "family families relative relatives related relation relations",
+        words: "family families relative relatives related relation relations kin kinfolk kinsfolk",
         type: "family"
       },
       {
         label: "romantic (affair)",
-        words: "affair affairs cheat cheated cheating mistress slept sleep sleeping fling hookup adultery",
+        words: "affair affairs cheat cheated cheating mistress slept sleep sleeping fling hookup adultery unfaithful infidelity extramarital liaison liaisons tryst trysts",
         type: "romantic",
         kinds: [
           "affair"
@@ -193,7 +199,7 @@
       },
       {
         label: "romantic (dating)",
-        words: "date dated dating boyfriend girlfriend engaged fiance fiancee",
+        words: "date dated dating boyfriend girlfriend engaged fiance fiancee sweetheart sweethearts beau beaus",
         phrases: [
           "go out with",
           "goes out with",
@@ -210,12 +216,19 @@
       },
       {
         label: "romantic",
-        words: "romantic romance romances love loved lover lovers crush kiss kissed interest interests",
+        words: "romantic romance romances love loved lover lovers crush kiss kissed interest interests romantically flame flames paramour paramours",
         type: "romantic"
       },
       {
         label: "friends and neighbors (friend)",
-        words: "friend friends friendship friendships ally allies",
+        words: "friend friends friendship friendships ally allies pal pals buddy buddies chum chums befriend befriends befriended befriending bestie besties confidant confidants confidante",
+        phrases: [
+          "friendly with",
+          "on friendly terms with",
+          "on good terms with",
+          "on friendly terms",
+          "on good terms"
+        ],
         type: "neighbor",
         kinds: [
           "friend"
@@ -229,7 +242,13 @@
       },
       {
         label: "antagonistic (killer)",
-        words: "kill killed killer kills murder murdered murderer murders victim victims",
+        words: "kill killed killer kills murder murdered murderer murders victim victims slay slays slew slain slaying homicide homicides",
+        phrases: [
+          "bump off",
+          "take the life of",
+          "took the life of",
+          "taken the life of"
+        ],
         type: "antagonistic",
         kinds: [
           "killer"
@@ -239,7 +258,7 @@
       },
       {
         label: "antagonistic (rival)",
-        words: "rival rivals rivalry",
+        words: "rival rivals rivalry rivalries competitor competitors compete competes competed competing competition",
         type: "antagonistic",
         kinds: [
           "rival"
@@ -248,15 +267,19 @@
       },
       {
         label: "antagonistic",
-        words: "enemy enemies feud feuds nemesis antagonist antagonists antagonistic conflict conflicts hate hated hates fight fights fought villain villains blackmail blackmailed threat threatened foe foes adversary adversaries clash clashes clashed",
+        words: "enemy enemies feud feuds nemesis antagonist antagonists antagonistic conflict conflicts hate hated hates fight fights fought villain villains blackmail blackmailed threat threatened foe foes adversary adversaries clash clashes clashed hostile hostility animosity grudge grudges quarrel quarrels opponent opponents archenemy",
         phrases: [
-          "at odds with"
+          "at odds with",
+          "bad blood with",
+          "have it in for",
+          "has it in for",
+          "had it in for"
         ],
         type: "antagonistic"
       },
       {
         label: "employment (employer)",
-        words: "boss bosses employer employers employee employees employs employed hire hired hires staff gardener gardeners nanny nannies maid maids",
+        words: "boss bosses employer employers employee employees employs employed hire hired hires staff gardener gardeners nanny nannies maid maids subordinate subordinates underling underlings supervisor supervisors",
         type: "employment",
         kinds: [
           "employer"
@@ -265,7 +288,12 @@
       },
       {
         label: "employment (coworker)",
-        words: "coworker coworkers colleague colleagues business partner partners",
+        words: "coworker coworkers colleague colleagues business partner partners workmate workmates associate associates workplace",
+        phrases: [
+          "work with",
+          "work alongside",
+          "in business with"
+        ],
         type: "employment",
         kinds: [
           "coworker"
@@ -283,7 +311,7 @@
       },
       {
         label: "employment",
-        words: "work works worked working job jobs employment professional career",
+        words: "work works worked working job jobs employment professional career professionally",
         type: "employment"
       }
     ],
@@ -324,13 +352,13 @@
       },
       {
         label: "children",
-        words: "child children kid kids baby babies",
+        words: "child children kid kids baby babies offspring stepchild stepchildren stepkid stepkids kiddo kiddos",
         kind: "parent",
         side: "source"
       },
       {
         label: "husband",
-        words: "husband husbands",
+        words: "husband husbands hubby hubbies",
         kind: "spouse",
         pattern: "husband"
       },
@@ -354,21 +382,22 @@
       },
       {
         label: "boss",
-        words: "boss bosses employer employers",
+        words: "boss bosses employer employers supervisor supervisors",
         phrases: [
           "work for",
           "work under",
           "answer to",
           "report to",
           "hired by",
-          "employed by"
+          "employed by",
+          "on the payroll of"
         ],
         kind: "employer",
         side: "target"
       },
       {
         label: "employees",
-        words: "employee employees staff",
+        words: "employee employees staff subordinate subordinates underling underlings",
         kind: "employer",
         side: "source"
       },
@@ -405,7 +434,11 @@
         phrases: [
           "killed by",
           "murdered by",
-          "at the hands of"
+          "at the hands of",
+          "slain by",
+          "bumped off by",
+          "life was taken by",
+          "lives were taken by"
         ],
         kind: "killer",
         side: "target"
@@ -990,7 +1023,7 @@
     ...SCHEMA.terms.flatMap((t) => (t.phrases ?? []).map((p) => ({ stems: words(p).map(stem), word: firstWord(t.words) }))),
     ...SCHEMA.roles.flatMap((r, i) => (r.phrases ?? []).map((p) => ({ stems: words(p).map(stem), word: firstWord(r.words), role: ROLES[i][1] })))
   ].sort((a, b) => b.stems.length - a.stems.length);
-  var PHRASE_STEMS = new Set(PHRASES.flatMap((p) => p.stems));
+  var PHRASE_STEMS = new Set([...SCHEMA.terms, ...SCHEMA.roles].flatMap((t) => t.phrases ?? []).flatMap((p) => words(p)).filter((w) => !isStopword(w)).map(stem));
   reads([...SCHEMA.terms, ...SCHEMA.roles].flatMap((t) => t.phrases ?? []).flatMap((p) => words(p)));
   var phraseAt = (stems, i) => PHRASES.find((p) => p.stems.every((s, k) => stems[i + k] === s));
   var TAKES_KIND_BEFORE = new Set((SCHEMA.questions.takes_kind_before ?? "").split(/\s+/).filter(Boolean).map(stem));

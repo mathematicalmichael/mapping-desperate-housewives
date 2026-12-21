@@ -11,12 +11,15 @@ const unread = (q: string) => route(q)[0]!.unread?.map((u) => u.typed);
 
 describe("kind words not read do not give an every-kind answer", () => {
   test("a kind the vocabulary lacks is said back", () => {
-    expect(route("who did Ada Vale befriend")).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale" }, unread: [{ typed: "befriend", may: [] }] }]);
-    expect(unread("who are Ada Vale's pals")).toEqual(["pals"]);
-    expect(unread("at whose hands did Ben Vale perish")).toEqual(["perish"]);
+    expect(route("who did Ada Vale mentor")).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale" }, unread: [{ typed: "mentor", may: [] }] }]);
+    expect(unread("who are Ada Vale's bandmates")).toEqual(["bandmates"]);
+    // "hands" is a word of the phrase "at the hands of", which is not said here.
+    expect(unread("at whose hands did Ben Vale perish")).toEqual(["hands", "perish"]);
+    expect(unread("who was on Fay Brook's payroll")).toEqual(["payroll"]);
+    expect(unread("who was on the payroll of Fay Brook")).toBeUndefined();
     // The same with two people and "common".
-    expect(route("who is on good terms with Ada Vale and with Fay Brook alike")).toEqual([
-      { name: "follow_relationships", arguments: { start: "Ada Vale, Fay Brook", show: "common" }, unread: [{ typed: "good", may: [] }, { typed: "terms", may: [] }] },
+    expect(route("who is on speaking terms with Ada Vale and with Fay Brook alike")).toEqual([
+      { name: "follow_relationships", arguments: { start: "Ada Vale, Fay Brook", show: "common" }, unread: [{ typed: "speaking", may: [] }, { typed: "terms", may: [] }] },
     ]);
   });
 
@@ -26,9 +29,9 @@ describe("kind words not read do not give an every-kind answer", () => {
   });
 
   test("the answer says which words, and counts as not understood", () => {
-    const [call] = route("who did Ada Vale befriend");
+    const [call] = route("who did Ada Vale mentor");
     const r = callTool(kg, call!);
-    expect(r.notes.join(" ")).toContain('"befriend"');
+    expect(r.notes.join(" ")).toContain('"mentor"');
   });
 
   test("a question that asks for every kind is answered as before", () => {

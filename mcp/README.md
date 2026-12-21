@@ -376,22 +376,23 @@ A hyphen between two words that are each of the vocabulary stays ("ex-husband"),
 ### A kind that was not read
 
 A question that names someone and says no kind the rules read is answered with every kind of relationship: "tell me about Bree", "who is Susan connected to".
-That is right when no kind was said, and wrong when one was said in words the vocabulary lacks: "who did Bree befriend" would list her husbands and enemies too.
-So where such an answer is given and the question, from where it opens on, has words that nothing was read by, those words are said back: `Not understood, and left out of this answer: "befriend"`.
+That is right when no kind was said, and wrong when one was said in words the vocabulary lacks: "who did Bree mentor" would list her husbands and enemies too.
+So where such an answer is given and the question, from where it opens on, has words that nothing was read by, those words are said back: `Not understood, and left out of this answer: "mentor"`.
 A caller sees them in `unread`, and the benchmark counts the answer as abstained.
 
 | The question | The answer |
 | --- | --- |
-| names a kind the vocabulary lacks: "who are Bree's pals", "who is on friendly terms with Bree and with Susan alike" | every kind, with "pals" or "friendly", "terms" said back |
+| names a kind the vocabulary lacks: "who are Bree's bandmates", "who is on speaking terms with Bree and with Susan alike" | every kind, with "bandmates" or "speaking", "terms" said back |
 | is about something else: "who plays Susan Mayer", "what colour is Bree's hair" | every kind, with "plays" or "colour", "hair" said back |
 | asks for every kind: "who is connected to Bree in any way", "a relationship of some kind with both" | every kind, nothing said back |
 | has a kind that was read: "who are Bree's friends at the club" | that kind, nothing said back |
 
 Three classes of words are passed over here as they were before: the words that say "of any kind" ("kind", "sort", "type", "way", "manner", "whatever", "whatsoever", "somehow"), the words that say it holds of each one named ("alike", "equally", "likewise"), and what the speaker says of themselves ("I mean", "I'm wondering").
 Words before the question opens set the scene and are not counted.
+A word the schema has only inside a phrase is not read where the phrase is not said: "payroll" is read in "on the payroll of Bree" and said back in "on Bree's payroll".
 
-On the 7,476 training questions (`train/questions.jsonl`) 601 are answered with every kind, and 366 of those now say words back.
-Of the 366, 143 are labelled with a kind the rules did not read ("pals", "buddies", "offspring", "kin", "befriended") and 202 are not about relationships at all ("who plays Gabrielle Solis"); 21 did ask for every kind, in words such as "circle" and "contacts", and are the cost.
+When this was added, 601 of the 7,476 training questions then in `train/questions.jsonl` were answered with every kind, and 366 of those had words said back: 143 were labelled with a kind the rules did not read ("pals", "buddies", "offspring", "kin", "befriended"), 202 were not about relationships at all ("who plays Gabrielle Solis"), and 21 did ask for every kind, in words such as "circle" and "contacts", and were the cost.
+The kind words in the first group that a dictionary gives as synonyms of a term are in `../data/schema.json` since.
 
 ### Size
 

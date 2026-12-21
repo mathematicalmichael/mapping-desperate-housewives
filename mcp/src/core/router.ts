@@ -16,7 +16,16 @@ import { respell, type Spelt } from "./spelling.ts";
 import { callTool, trustworthy } from "./tools.ts";
 import type { Character, KnowledgeGraph, ToolCall } from "./types.ts";
 import { SCHEMA, formerOf, wordList } from "./schema.ts";
-import { IN_LAW, groupPhraseLength, inPeriod, inflected, isStopword, looseSeasonWord, namesPeople, otherEnd, phraseLength, rolePhrase, roleWord, seasonsInText, seasonsText, stem, takesKindBefore, toGroup, toKind, unhyphened, words } from "./vocab.ts";
+import { IN_LAW, groupPhraseLength, inPeriod, inflected, isStopword, looseSeasonWord, namesPeople, otherEnd, phraseLength, phraseWordOnly, rolePhrase, roleWord, seasonsInText, seasonsText, stem, takesKindBefore, toGroup, toKind, unhyphened, words } from "./vocab.ts";
+
+/** The words the rules in this file read by name: declared to the speller, and kept here
+ *  to tell them from the words the schema has only inside a phrase. */
+const RULE_WORDS = new Set<string>();
+function declare(list: Iterable<string>): void {
+  const ws = [...list].map((w) => w.toLowerCase());
+  ws.forEach((w) => RULE_WORDS.add(w));
+  reads(ws);
+}
 
 /** Words that mean "list them" rather than naming a topic to search for. */
 const LISTING_WORDS = ["cast", "everyone", "everybody", "people", "new", "appear", "appears", "appeared", "introduced", "name", "names"];
@@ -1253,7 +1262,7 @@ function listCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
 /** The closed lists above, and the words tested by name in this file: what the grammar
  *  of a question is read by. Declared so that a word one typing error from one of them
  *  is not passed over (see spelling.ts). */
-reads([
+declare([
   ...LISTING_WORDS, ...PASSIVE, ...PERFECT, ...OPENING_VERBS, ...ONE_TIE, ...BIGGEST, ...SMALLEST, ...BIGGER, ...SMALLER, ...NUMBER, ...EVERYONE, ...NONE,
   ...BEFORE_A_NAME, ...SEVERAL, ...ARTICLES, ...AUXILIARY, ...LIGHT, ...PERSON_WORDS, ...SOMEONE, ...QUANTIFIERS, ...RELATIVE, ...PREPOSITIONS,
   ...PRONOUNS.keys(), ...THEY.keys(), ...DEMONSTRATIVES, ...QUESTION_WORDS, ...OPENERS, ...SPOKEN_OF, ...FURTHER,
@@ -1329,7 +1338,7 @@ const OF_ANY_KIND = ["kind", "sort", "type", "way", "manner", "whatever", "whats
 /** The words that say a thing holds of each one named: "to Ada and to Fay alike". */
 const OF_EACH_ALIKE = ["alike", "equally", "likewise"];
 // "kind" is not declared to the speller: "kin" is a word people write, and one letter off.
-reads([...OF_ANY_KIND, ...OF_EACH_ALIKE].filter((w) => w !== OF_ANY_KIND[0]));
+declare([...OF_ANY_KIND, ...OF_EACH_ALIKE].filter((w) => w !== OF_ANY_KIND[0]));
 const NAMES_NO_KIND = new Set([...OF_ANY_KIND, ...OF_ANY_KIND.map((w) => `${w}s`), ...OF_EACH_ALIKE]);
 
 /** A question that names people and is answered with every kind of relationship has
@@ -1337,7 +1346,9 @@ const NAMES_NO_KIND = new Set([...OF_ANY_KIND, ...OF_ANY_KIND.map((w) => `${w}s`
  *  opens on, those are where it said one ("at whose hands did Ada die", "who is on
  *  friendly terms with Ada and Fay"): they are said back as not understood, and the
  *  answer is not given as if every kind had been asked for. Not a word that says "of
- *  any kind", and not what the speaker says of themselves ("I mean", "I'm wondering"). */
+ *  any kind", and not what the speaker says of themselves ("I mean", "I'm wondering").
+ *  A word the schema has only inside a phrase is not read where the phrase is not said:
+ *  "payroll" in "on her payroll". */
 function kindNotRead(r: Reading, calls: ToolCall[]): string[] {
   const [call] = calls;
   const every = calls.length === 1 && ((call!.name === "relationships_of" && !call!.arguments.kind) || (call!.name === "follow_relationships" && !call!.arguments.steps));
@@ -1348,7 +1359,7 @@ function kindNotRead(r: Reading, calls: ToolCall[]): string[] {
   const speaker = (t: Tok | undefined) => t?.word.split(" ")[0] === "i";
   const ofSpeaker = (i: number) => speaker(toks[i - 1]) || speaker(toks[i - 2]);
   const passed = (t: Tok, i: number) =>
-    !t.inMention && /^[a-z]+$/.test(t.word) && !isStopword(t.word) && !isRead(t.word) && !NAMES_NO_KIND.has(t.word) && toKind(t.core) === undefined && !toGroup(t.core) && !ofSpeaker(i);
+    !t.inMention && /^[a-z]+$/.test(t.word) && !isStopword(t.word) && (!isRead(t.word) || (!t.kind && phraseWordOnly(t.word) && !RULE_WORDS.has(t.word))) && !NAMES_NO_KIND.has(t.word) && toKind(t.core) === undefined && !toGroup(t.core) && !ofSpeaker(i);
   return [...new Set(toks.filter((t, i) => (!sure || i >= at) && passed(t, i)).map((t) => t.word))];
 }
 
