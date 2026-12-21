@@ -1,0 +1,72 @@
+{"form": "t-hop-111", "style": "plain", "q": "Who were the children of Addison Prudy in seasons 3 through 8?", "spans": {"people": ["Addison Prudy"], "steps": ["children"], "seasons": "seasons 3 through 8"}}
+{"form": "t-hop-111", "style": "chatty", "q": "I only vaguely remember this character, so who are Addison Prudy's sons and daughters after season 2?", "spans": {"people": ["Addison Prudy"], "steps": ["sons and daughters"], "seasons": "after season 2"}}
+{"form": "t-hop-111", "style": "terse", "q": "addison prudy children s3-8", "spans": {"people": ["addison prudy"], "steps": ["children"], "seasons": "s3-8"}}
+{"form": "t-hop-111", "style": "reworded", "q": "From season 3 on, who is Addison Prudy a parent to, stepkids and adopted kids included?", "spans": {"people": ["Addison Prudy"], "steps": ["a parent to"], "seasons": "season 3 on"}}
+{"form": "t-hop-111", "style": "casual-names", "q": "who are addison's kids, season 3 onward", "spans": {"people": ["addison"], "steps": ["kids"], "seasons": "season 3 onward"}}
+{"form": "t-hop-111", "style": "free", "q": "Season 3 or later, Addison Prudy's offspring. Who are they?", "spans": {"people": ["Addison Prudy"], "steps": ["offspring"], "seasons": "Season 3 or later"}}
+{"form": "t-hop-120", "style": "plain", "q": "Who has Lynette Scavo dealt with professionally?", "spans": {"people": ["Lynette Scavo"], "steps": ["dealt with professionally"]}}
+{"form": "t-hop-120", "style": "chatty", "q": "she's had so many jobs I can't keep up, so who are all the people Lynette Scavo had a working relationship with, bosses, staff, coworkers, even her doctors?", "spans": {"people": ["Lynette Scavo"], "steps": ["working relationship with"]}}
+{"form": "t-hop-120", "style": "terse", "q": "lynette scavo professional relationships", "spans": {"people": ["lynette scavo"], "steps": ["professional relationships"]}}
+{"form": "t-hop-120", "style": "reworded", "q": "Which characters are linked to Lynette Scavo through work?", "spans": {"people": ["Lynette Scavo"], "steps": ["through work"]}}
+{"form": "t-hop-120", "style": "casual-names", "q": "Who are Lynette's work contacts?", "spans": {"people": ["Lynette"], "steps": ["work contacts"]}}
+{"form": "t-hop-120", "style": "free", "q": "Run me through Lynette Scavo's work ties, every one of them.", "spans": {"people": ["Lynette Scavo"], "steps": ["work ties"]}}
+{"form": "t-hop-130", "style": "plain", "q": "Who has Paul Young been at odds with?", "spans": {"people": ["Paul Young"], "steps": ["at odds with"]}}
+{"form": "t-hop-130", "style": "chatty", "q": "the guy seems to rub everyone the wrong way lol, so who all has Paul Young had as an enemy or rival?", "spans": {"people": ["Paul Young"], "steps": ["enemy or rival"]}}
+{"form": "t-hop-130", "style": "terse", "q": "paul young enemies list", "spans": {"people": ["paul young"], "steps": ["enemies"]}}
+{"form": "t-hop-130", "style": "reworded", "q": "Which characters have been adversaries of Paul Young?", "spans": {"people": ["Paul Young"], "steps": ["adversaries"]}}
+{"form": "t-hop-130", "style": "casual-names", "q": "who had beef with paul?", "spans": {"people": ["paul"], "steps": ["had beef with"]}}
+{"form": "t-hop-130", "style": "free", "q": "Paul Young vs. everybody: who were the people he was in conflict with?", "spans": {"people": ["Paul Young"], "steps": ["in conflict with"]}}
+{"form": "t-hop-139", "style": "plain", "q": "Who were Dr. Albert Goldfine's affair partners?", "spans": {"people": ["Dr. Albert Goldfine"], "steps": ["affair partners"]}}
+{"form": "t-hop-139", "style": "chatty", "q": "just wondering since he's the therapist and all, who did Dr. Albert Goldfine ever have an affair with?", "spans": {"people": ["Dr. Albert Goldfine"], "steps": ["have an affair with"]}}
+{"form": "t-hop-139", "style": "terse", "q": "dr albert goldfine affairs", "spans": {"people": ["dr albert goldfine"], "steps": ["affairs"]}}
+{"form": "t-hop-139", "style": "reworded", "q": "With which people did Dr. Albert Goldfine conduct an affair?", "spans": {"people": ["Dr. Albert Goldfine"], "steps": ["conduct an affair"]}}
+{"form": "t-hop-139", "style": "casual-names", "q": "who was dr goldfine having an affair with", "spans": {"people": ["dr goldfine"], "steps": ["having an affair with"]}}
+{"form": "t-hop-139", "style": "free", "q": "Tell me about any affair involving Dr. Albert Goldfine. Who was it with?", "spans": {"people": ["Dr. Albert Goldfine"], "steps": ["affair"]}}
+{"form": "t-hop-144", "style": "plain", "q": "Who is Hector Sanchez's husband or wife, past or present?", "spans": {"people": ["Hector Sanchez"], "steps": ["husband or wife"]}}
+{"form": "t-hop-144", "style": "chatty", "q": "quick one because I blanked on it, who did Hector Sanchez end up married to at any point?", "spans": {"people": ["Hector Sanchez"], "steps": ["married to"]}}
+{"form": "t-hop-144", "style": "terse", "q": "hector sanchez spouse", "spans": {"people": ["hector sanchez"], "steps": ["spouse"]}}
+{"form": "t-hop-144", "style": "reworded", "q": "Hector Sanchez has been wed to which characters?", "spans": {"people": ["Hector Sanchez"], "steps": ["wed to"]}}
+{"form": "t-hop-144", "style": "casual-names", "q": "who did hector marry", "spans": {"people": ["hector"], "steps": ["marry"]}}
+{"form": "t-hop-144", "style": "free", "q": "Whose husband has Hector Sanchez been?", "spans": {"people": ["Hector Sanchez"], "steps": ["husband"]}}
+{"form": "t-chain2-001", "style": "plain", "q": "Who did the people Orson Hodge married have affairs with?", "spans": {"people": ["Orson Hodge"], "steps": ["married", "have affairs with"]}}
+{"form": "t-chain2-001", "style": "chatty", "q": "ok bear with me, I'm trying to map out the cheating: who were the affair partners of anyone Orson Hodge has been married to?", "spans": {"people": ["Orson Hodge"], "steps": ["been married to", "affair partners"]}}
+{"form": "t-chain2-001", "style": "terse", "q": "orson hodge spouses affairs", "spans": {"people": ["orson hodge"], "steps": ["spouses", "affairs"]}}
+{"form": "t-chain2-001", "style": "reworded", "q": "Which people carried on an affair with someone Orson Hodge was wed to?", "spans": {"people": ["Orson Hodge"], "steps": ["wed to", "carried on an affair with"]}}
+{"form": "t-chain2-001", "style": "casual-names", "q": "Who had affairs with Orson's wives?", "spans": {"people": ["Orson"], "steps": ["wives", "had affairs with"]}}
+{"form": "t-chain2-001", "style": "free", "q": "Take whoever Orson Hodge has been a husband to. Who were they in an affair with?", "spans": {"people": ["Orson Hodge"], "steps": ["husband to", "in an affair with"]}}
+{"form": "t-chain2-010", "style": "plain", "q": "Who were the bosses of the people Ana Solis was in conflict with?", "spans": {"people": ["Ana Solis"], "steps": ["in conflict with", "bosses"]}}
+{"form": "t-chain2-010", "style": "chatty", "q": "this is a weird one I know, but who employed Ana Solis's enemies and rivals?", "spans": {"people": ["Ana Solis"], "steps": ["enemies and rivals", "employed"]}}
+{"form": "t-chain2-010", "style": "terse", "q": "ana solis enemies employers", "spans": {"people": ["ana solis"], "steps": ["enemies", "employers"]}}
+{"form": "t-chain2-010", "style": "reworded", "q": "Which people did Ana Solis's foes answer to at work?", "spans": {"people": ["Ana Solis"], "steps": ["foes", "answer to"]}}
+{"form": "t-chain2-010", "style": "casual-names", "q": "who did ana's enemies work for", "spans": {"people": ["ana"], "steps": ["enemies", "work for"]}}
+{"form": "t-chain2-010", "style": "free", "q": "Ana Solis had enemies. Who were they working for?", "spans": {"people": ["Ana Solis"], "steps": ["enemies", "working for"]}}
+{"form": "t-chain2-062", "style": "plain", "q": "Who were the employees of the people Ellie Leonard was at odds with?", "spans": {"people": ["Ellie Leonard"], "steps": ["at odds with", "employees"]}}
+{"form": "t-chain2-062", "style": "chatty", "q": "so I'm trying to piece this together, the folks Ellie Leonard feuded with, who did they have working for them?", "spans": {"people": ["Ellie Leonard"], "steps": ["feuded with", "working for"]}}
+{"form": "t-chain2-062", "style": "terse", "q": "ellie leonard enemies staff", "spans": {"people": ["ellie leonard"], "steps": ["enemies", "staff"]}}
+{"form": "t-chain2-062", "style": "reworded", "q": "Which people were employed by an adversary of Ellie Leonard?", "spans": {"people": ["Ellie Leonard"], "steps": ["adversary", "employed by"]}}
+{"form": "t-chain2-062", "style": "casual-names", "q": "who worked for ellie's enemies", "spans": {"people": ["ellie"], "steps": ["enemies", "worked for"]}}
+{"form": "t-chain2-062", "style": "free", "q": "Ellie Leonard made some enemies. Show me who was on their payroll.", "spans": {"people": ["Ellie Leonard"], "steps": ["enemies", "on their payroll"]}}
+{"form": "t-chain2-084", "style": "plain", "q": "Who were the victims of the people Gabrielle Solis dated or had an affair with?", "spans": {"people": ["Gabrielle Solis"], "steps": ["dated or had an affair with", "victims"]}}
+{"form": "t-chain2-084", "style": "chatty", "q": "ok morbid question, but who ended up dead at the hands of someone Gabrielle Solis was romantically involved with?", "spans": {"people": ["Gabrielle Solis"], "steps": ["romantically involved with", "dead at the hands of"]}}
+{"form": "t-chain2-084", "style": "terse", "q": "gabrielle solis love interests killed who", "spans": {"people": ["gabrielle solis"], "steps": ["love interests", "killed"]}}
+{"form": "t-chain2-084", "style": "reworded", "q": "Which people had their lives taken by a romantic partner of Gabrielle Solis?", "spans": {"people": ["Gabrielle Solis"], "steps": ["romantic partner", "had their lives taken by"]}}
+{"form": "t-chain2-084", "style": "casual-names", "q": "Who did Gaby's boyfriends and lovers kill?", "spans": {"people": ["Gaby"], "steps": ["boyfriends and lovers", "kill"]}}
+{"form": "t-chain2-084", "style": "free", "q": "Think of Gabrielle Solis's romances. Which people did those partners kill?", "spans": {"people": ["Gabrielle Solis"], "steps": ["romances", "kill"]}}
+{"form": "t-chain2-085", "style": "plain", "q": "Which children do Katherine Mayfair's friends have?", "spans": {"people": ["Katherine Mayfair"], "steps": ["friends", "children"]}}
+{"form": "t-chain2-085", "style": "chatty", "q": "I'm making a little chart of the lane, so who are all the sons and daughters of the people Katherine Mayfair is friends with?", "spans": {"people": ["Katherine Mayfair"], "steps": ["friends with", "sons and daughters"]}}
+{"form": "t-chain2-085", "style": "terse", "q": "katherine mayfair friends kids", "spans": {"people": ["katherine mayfair"], "steps": ["friends", "kids"]}}
+{"form": "t-chain2-085", "style": "reworded", "q": "Katherine Mayfair's pals are parents to which characters?", "spans": {"people": ["Katherine Mayfair"], "steps": ["pals", "parents to"]}}
+{"form": "t-chain2-085", "style": "casual-names", "q": "who are kathy's buddies' kids", "spans": {"people": ["kathy"], "steps": ["buddies", "kids"]}}
+{"form": "t-chain2-085", "style": "free", "q": "Whose parents are friends with Katherine Mayfair?", "spans": {"people": ["Katherine Mayfair"], "steps": ["friends with", "Whose parents"]}}
+{"form": "t-chain2-131", "style": "plain", "q": "Who did Bree Van de Kamp's ex-husbands date or have affairs with?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["ex-husbands", "date or have affairs with"]}}
+{"form": "t-chain2-131", "style": "chatty", "q": "so this is kind of gossipy, but the people Bree Van de Kamp divorced, who were they romantically involved with besides her?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["divorced", "romantically involved with"]}}
+{"form": "t-chain2-131", "style": "terse", "q": "bree van de kamp ex-spouses romantic partners", "spans": {"people": ["bree van de kamp"], "steps": ["ex-spouses", "romantic partners"]}}
+{"form": "t-chain2-131", "style": "reworded", "q": "Which people were the lovers or dates of anyone Bree Van de Kamp is divorced from?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["divorced from", "lovers or dates"]}}
+{"form": "t-chain2-131", "style": "casual-names", "q": "Who have Bree's former husbands been romantically linked to?", "spans": {"people": ["Bree"], "steps": ["former husbands", "romantically linked to"]}}
+{"form": "t-chain2-131", "style": "free", "q": "Bree Van de Kamp has divorces behind her. Who were those exes seeing or having affairs with?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["divorces", "seeing or having affairs with"]}}
+{"form": "t-chain2-133", "style": "plain", "q": "Who killed the people Detective Murphy worked alongside?", "spans": {"people": ["Detective Murphy"], "steps": ["worked alongside", "killed"]}}
+{"form": "t-chain2-133", "style": "chatty", "q": "ok so I'm fuzzy on the cop storylines, who was it that killed one of Detective Murphy's colleagues?", "spans": {"people": ["Detective Murphy"], "steps": ["colleagues", "killed"]}}
+{"form": "t-chain2-133", "style": "terse", "q": "detective murphy coworkers killers", "spans": {"people": ["detective murphy"], "steps": ["coworkers", "killers"]}}
+{"form": "t-chain2-133", "style": "reworded", "q": "Detective Murphy's co-workers were killed by which characters?", "spans": {"people": ["Detective Murphy"], "steps": ["co-workers", "killed by"]}}
+{"form": "t-chain2-133", "style": "casual-names", "q": "who killed murphy's coworkers", "spans": {"people": ["murphy"], "steps": ["coworkers", "killed"]}}
+{"form": "t-chain2-133", "style": "free", "q": "Somebody Detective Murphy worked with got killed. Who did it?", "spans": {"people": ["Detective Murphy"], "steps": ["worked with", "killed"]}}

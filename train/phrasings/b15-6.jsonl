@@ -1,0 +1,72 @@
+{"form": "t-yesno-004", "style": "plain", "q": "Was Carmen Sanchez ever an enemy of Ian Hainsworth?", "spans": {"people": ["Carmen Sanchez", "Ian Hainsworth"], "steps": ["enemy"]}}
+{"form": "t-yesno-004", "style": "chatty", "q": "this is a random pairing I know, but did Carmen Sanchez and Ian Hainsworth ever have any kind of feud going?", "spans": {"people": ["Carmen Sanchez", "Ian Hainsworth"], "steps": ["feud"]}}
+{"form": "t-yesno-004", "style": "terse", "q": "carmen sanchez ian hainsworth enemies yes or no", "spans": {"people": ["carmen sanchez", "ian hainsworth"], "steps": ["enemies"]}}
+{"form": "t-yesno-004", "style": "reworded", "q": "Is there any record of Ian Hainsworth being at odds with Carmen Sanchez?", "spans": {"people": ["Carmen Sanchez", "Ian Hainsworth"], "steps": ["at odds with"]}}
+{"form": "t-yesno-004", "style": "casual-names", "q": "were carmen and ian enemies", "spans": {"people": ["carmen", "ian"], "steps": ["enemies"]}}
+{"form": "t-yesno-004", "style": "free", "q": "Carmen Sanchez and Ian Hainsworth. Foes at any point, or not?", "spans": {"people": ["Carmen Sanchez", "Ian Hainsworth"], "steps": ["Foes"]}}
+{"form": "t-yesno-033", "style": "plain", "q": "Was Barbara Orlofsky killed by Eddie Orlofsky?", "spans": {"people": ["Eddie Orlofsky", "Barbara Orlofsky"], "steps": ["killed by"]}}
+{"form": "t-yesno-033", "style": "chatty", "q": "ok I need to know before I keep watching, is Eddie Orlofsky the one who killed Barbara Orlofsky?", "spans": {"people": ["Eddie Orlofsky", "Barbara Orlofsky"], "steps": ["killed"]}}
+{"form": "t-yesno-033", "style": "terse", "q": "eddie orlofsky killed barbara orlofsky true or false", "spans": {"people": ["eddie orlofsky", "barbara orlofsky"], "steps": ["killed"]}}
+{"form": "t-yesno-033", "style": "reworded", "q": "Did Barbara Orlofsky die at the hands of Eddie Orlofsky?", "spans": {"people": ["Eddie Orlofsky", "Barbara Orlofsky"], "steps": ["die at the hands of"]}}
+{"form": "t-yesno-033", "style": "casual-names", "q": "did eddie kill mrs. orlofsky", "spans": {"people": ["eddie", "mrs. orlofsky"], "steps": ["kill"]}}
+{"form": "t-yesno-033", "style": "free", "q": "Is Eddie Orlofsky Barbara Orlofsky's killer?", "spans": {"people": ["Eddie Orlofsky", "Barbara Orlofsky"], "steps": ["killer"]}}
+{"form": "t-yesno-039", "style": "plain", "q": "Did Lynette Scavo and Martha Huber ever become enemies?", "spans": {"people": ["Lynette Scavo", "Martha Huber"], "steps": ["enemies"]}}
+{"form": "t-yesno-039", "style": "chatty", "q": "I know she got on a lot of people's nerves, but was Lynette Scavo actually ever in conflict with Martha Huber?", "spans": {"people": ["Lynette Scavo", "Martha Huber"], "steps": ["in conflict with"]}}
+{"form": "t-yesno-039", "style": "terse", "q": "lynette scavo vs martha huber enemies or not", "spans": {"people": ["lynette scavo", "martha huber"], "steps": ["enemies"]}}
+{"form": "t-yesno-039", "style": "reworded", "q": "Could Martha Huber be counted among the foes of Lynette Scavo?", "spans": {"people": ["Lynette Scavo", "Martha Huber"], "steps": ["foes"]}}
+{"form": "t-yesno-039", "style": "casual-names", "q": "did lynette have beef with mrs. huber", "spans": {"people": ["lynette", "mrs. huber"], "steps": ["have beef with"]}}
+{"form": "t-yesno-039", "style": "free", "q": "Lynette Scavo and Martha Huber, was there ever bad blood between them?", "spans": {"people": ["Lynette Scavo", "Martha Huber"], "steps": ["bad blood"]}}
+{"form": "t-yesno-044", "style": "plain", "q": "Were Ian Hainsworth and Stella Wingfield ever having an affair?", "spans": {"people": ["Ian Hainsworth", "Stella Wingfield"], "steps": ["having an affair"]}}
+{"form": "t-yesno-044", "style": "chatty", "q": "ok this would be a wild twist, but is it true that Ian Hainsworth had an affair with Stella Wingfield at some point?", "spans": {"people": ["Ian Hainsworth", "Stella Wingfield"], "steps": ["had an affair with"]}}
+{"form": "t-yesno-044", "style": "terse", "q": "ian hainsworth affair with stella wingfield or no", "spans": {"people": ["ian hainsworth", "stella wingfield"], "steps": ["affair with"]}}
+{"form": "t-yesno-044", "style": "reworded", "q": "Was Stella Wingfield at any time the affair partner of Ian Hainsworth?", "spans": {"people": ["Ian Hainsworth", "Stella Wingfield"], "steps": ["affair partner"]}}
+{"form": "t-yesno-044", "style": "casual-names", "q": "did ian and stella have an affair", "spans": {"people": ["ian", "stella"], "steps": ["have an affair"]}}
+{"form": "t-yesno-044", "style": "free", "q": "Tell me if Ian Hainsworth ever carried on an affair with Stella Wingfield.", "spans": {"people": ["Ian Hainsworth", "Stella Wingfield"], "steps": ["carried on an affair with"]}}
+{"form": "t-yesno-053", "style": "plain", "q": "Were Jane Hainsworth and Ian Hainsworth family in season 4?", "spans": {"people": ["Jane Hainsworth", "Ian Hainsworth"], "steps": ["family"], "seasons": "season 4"}}
+{"form": "t-yesno-053", "style": "chatty", "q": "they share a surname so I'd assume yes, but during season 4 is Jane Hainsworth related to Ian Hainsworth?", "spans": {"people": ["Jane Hainsworth", "Ian Hainsworth"], "steps": ["related to"], "seasons": "season 4"}}
+{"form": "t-yesno-053", "style": "terse", "q": "jane hainsworth ian hainsworth related s4", "spans": {"people": ["jane hainsworth", "ian hainsworth"], "steps": ["related"], "seasons": "s4"}}
+{"form": "t-yesno-053", "style": "reworded", "q": "Does a family tie exist between Ian Hainsworth and Jane Hainsworth during the fourth season?", "spans": {"people": ["Jane Hainsworth", "Ian Hainsworth"], "steps": ["family tie"], "seasons": "the fourth season"}}
+{"form": "t-yesno-053", "style": "casual-names", "q": "are jane and ian related in season four", "spans": {"people": ["jane", "ian"], "steps": ["related"], "seasons": "season four"}}
+{"form": "t-yesno-053", "style": "free", "q": "Season 4: Jane Hainsworth and Ian Hainsworth, relatives or not?", "spans": {"people": ["Jane Hainsworth", "Ian Hainsworth"], "steps": ["relatives"], "seasons": "Season 4"}}
+{"form": "t-topic-011", "style": "plain", "q": "Which divorced couple kept getting drawn back to each other?", "spans": {"topic": "divorced couple"}}
+{"form": "t-topic-011", "style": "chatty", "q": "ok there's a pair on this show who got a divorce and then just could not stay away from each other, who am I thinking of?", "spans": {"topic": "divorce"}}
+{"form": "t-topic-011", "style": "terse", "q": "divorced but still in love couple", "spans": {"topic": "divorced but still in love"}}
+{"form": "t-topic-011", "style": "reworded", "q": "Whose marriage was dissolved even though the husband went on loving his former wife?", "spans": {"topic": "marriage was dissolved"}}
+{"form": "t-topic-011", "style": "casual-names", "q": "which exes split up but kept ending up back together", "spans": {"topic": "split up"}}
+{"form": "t-topic-011", "style": "free", "q": "Somebody stayed in love with his ex-wife long after the papers were signed. Who?", "spans": {"topic": "in love with his ex-wife"}}
+{"form": "t-topic-018", "style": "plain", "q": "Who took a job at a school to get a tuition discount?", "spans": {"topic": "tuition discount"}}
+{"form": "t-topic-018", "style": "chatty", "q": "I remember someone going to work at their kid's private school just so the fees would be cheaper, what was that storyline again?", "spans": {"topic": "work at their kid's private school"}}
+{"form": "t-topic-018", "style": "terse", "q": "oakridge academy job", "spans": {"topic": "oakridge academy job"}}
+{"form": "t-topic-018", "style": "reworded", "q": "Which parent was hired by a school so that the tuition would cost less?", "spans": {"topic": "tuition"}}
+{"form": "t-topic-018", "style": "casual-names", "q": "who started working at the school to save on school fees", "spans": {"topic": "school fees"}}
+{"form": "t-topic-018", "style": "free", "q": "Who ran the private school that gave an employee a break on tuition?", "spans": {"topic": "break on tuition"}}
+{"form": "t-topic-024", "style": "plain", "q": "Whose ex-wife moved onto the lane to win him back?", "spans": {"topic": "ex-wife"}}
+{"form": "t-topic-024", "style": "chatty", "q": "there was that whole thing where a former wife bought a house on the street just to get her man back, who were the people in that mess?", "spans": {"topic": "former wife"}}
+{"form": "t-topic-024", "style": "terse", "q": "ex wife moves in nearby rivalry", "spans": {"topic": "ex wife"}}
+{"form": "t-topic-024", "style": "reworded", "q": "Which rivalry began when a man's previous wife settled on the lane hoping to reclaim him?", "spans": {"topic": "rivalry"}}
+{"form": "t-topic-024", "style": "casual-names", "q": "which wife had to deal with her husband's ex moving in down the road", "spans": {"topic": "husband's ex"}}
+{"form": "t-topic-024", "style": "free", "q": "A woman moved onto the street to win back the husband she'd divorced. Who ended up enemies over it?", "spans": {"topic": "win back the husband"}}
+{"form": "t-topic-047", "style": "plain", "q": "Which father and son are kept apart by the father's devotion to his art?", "spans": {"topic": "devotion to his art"}}
+{"form": "t-topic-047", "style": "chatty", "q": "there's a dad on the show who's some kind of artist and basically ignores his kid, who are those two again?", "spans": {"topic": "artist"}}
+{"form": "t-topic-047", "style": "terse", "q": "distant artist dad and son", "spans": {"topic": "distant artist dad"}}
+{"form": "t-topic-047", "style": "reworded", "q": "Whose father put his artwork ahead of him?", "spans": {"topic": "artwork"}}
+{"form": "t-topic-047", "style": "casual-names", "q": "which dad picked his art career over his boy", "spans": {"topic": "art career"}}
+{"form": "t-topic-047", "style": "free", "q": "A man who's all about his art and barely there for his son. Who's who?", "spans": {"topic": "art"}}
+{"form": "t-topic-048", "style": "plain", "q": "Which old friend from the wealthy days ended up losing everything?", "spans": {"topic": "losing everything"}}
+{"form": "t-topic-048", "style": "chatty", "q": "I vaguely recall a rich friend from back in the day turning up again after going completely broke, who was that and whose friend were they?", "spans": {"topic": "going completely broke"}}
+{"form": "t-topic-048", "style": "terse", "q": "old rich friend lost everything", "spans": {"topic": "lost everything"}}
+{"form": "t-topic-048", "style": "reworded", "q": "Whose friendship dated back to wealthier times, before one of the pair was left with nothing?", "spans": {"topic": "left with nothing"}}
+{"form": "t-topic-048", "style": "casual-names", "q": "who's the pal from the money days that went bust", "spans": {"topic": "went bust"}}
+{"form": "t-topic-048", "style": "free", "q": "Someone's friend from the high-society years lost their whole fortune. Which friends were those?", "spans": {"topic": "lost their whole fortune"}}
+{"form": "t-topic-050", "style": "plain", "q": "Who had a one-night stand that led to a daughter he didn't know about?", "spans": {"topic": "one-night stand"}}
+{"form": "t-topic-050", "style": "chatty", "q": "wait, wasn't there a storyline where some guy finds out years later that he has a kid from a one night thing, who was involved in that?", "spans": {"topic": "one night thing"}}
+{"form": "t-topic-050", "style": "terse", "q": "secret daughter from one-night stand", "spans": {"topic": "secret daughter"}}
+{"form": "t-topic-050", "style": "reworded", "q": "Which man learned only years afterwards that a brief fling had made him a parent?", "spans": {"topic": "brief fling"}}
+{"form": "t-topic-050", "style": "casual-names", "q": "who found out about a surprise love child from a hookup ages ago", "spans": {"topic": "love child"}}
+{"form": "t-topic-050", "style": "free", "q": "A daughter he never knew he had, from one night years earlier. Who are we talking about?", "spans": {"topic": "daughter he never knew he had"}}
+{"form": "t-topic-054", "style": "plain", "q": "Which couple attended counseling sessions for their marriage?", "spans": {"topic": "counseling sessions"}}
+{"form": "t-topic-054", "style": "chatty", "q": "ok early on there's a husband and wife doing therapy sessions for their rocky marriage, who were they and who was the therapist?", "spans": {"topic": "therapy sessions"}}
+{"form": "t-topic-054", "style": "terse", "q": "marriage counseling who", "spans": {"topic": "marriage counseling"}}
+{"form": "t-topic-054", "style": "reworded", "q": "Who was seen by a counselor in an effort to repair a troubled marriage?", "spans": {"topic": "counselor"}}
+{"form": "t-topic-054", "style": "casual-names", "q": "who was in couples therapy", "spans": {"topic": "couples therapy"}}
+{"form": "t-topic-054", "style": "free", "q": "Somebody on the show was a marriage counsellor. Who were the clients?", "spans": {"topic": "marriage counsellor"}}

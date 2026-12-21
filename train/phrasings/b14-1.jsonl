@@ -1,0 +1,72 @@
+{"form": "t-hop-005", "style": "plain", "q": "Who are Keith Watson's kids?", "spans": {"people": ["Keith Watson"], "steps": ["kids"]}}
+{"form": "t-hop-005", "style": "chatty", "q": "hey quick one, I can't remember if Keith Watson ever had any children on the show, who are they?", "spans": {"people": ["Keith Watson"], "steps": ["children"]}}
+{"form": "t-hop-005", "style": "terse", "q": "keith watson children", "spans": {"people": ["keith watson"], "steps": ["children"]}}
+{"form": "t-hop-005", "style": "reworded", "q": "Which characters is Keith Watson the father of?", "spans": {"people": ["Keith Watson"], "steps": ["father of"]}}
+{"form": "t-hop-005", "style": "casual-names", "q": "who are keith's kids?", "spans": {"people": ["keith"], "steps": ["kids"]}}
+{"form": "t-hop-005", "style": "free", "q": "Show me every son or daughter Keith Watson has.", "spans": {"people": ["Keith Watson"], "steps": ["son or daughter"]}}
+{"form": "t-hop-022", "style": "plain", "q": "Who has been employed by Tom Scavo?", "spans": {"people": ["Tom Scavo"], "steps": ["employed by"]}}
+{"form": "t-hop-022", "style": "chatty", "q": "so I'm trying to remember, who all ended up working for Tom Scavo over the course of the show?", "spans": {"people": ["Tom Scavo"], "steps": ["working for"]}}
+{"form": "t-hop-022", "style": "terse", "q": "tom scavo employees", "spans": {"people": ["tom scavo"], "steps": ["employees"]}}
+{"form": "t-hop-022", "style": "reworded", "q": "Which characters have had jobs under Tom Scavo?", "spans": {"people": ["Tom Scavo"], "steps": ["had jobs under"]}}
+{"form": "t-hop-022", "style": "casual-names", "q": "Who's ever worked under Tommy?", "spans": {"people": ["Tommy"], "steps": ["worked under"]}}
+{"form": "t-hop-022", "style": "free", "q": "Tom Scavo was whose boss? Name everyone.", "spans": {"people": ["Tom Scavo"], "steps": ["boss"]}}
+{"form": "t-hop-083", "style": "plain", "q": "Who was Susan Mayer in conflict with during seasons 1 to 5?", "spans": {"people": ["Susan Mayer"], "steps": ["in conflict with"], "seasons": "seasons 1 to 5"}}
+{"form": "t-hop-083", "style": "chatty", "q": "ok rewatch question, before season 6 who did Susan Mayer have beef with?", "spans": {"people": ["Susan Mayer"], "steps": ["have beef with"], "seasons": "before season 6"}}
+{"form": "t-hop-083", "style": "terse", "q": "susan mayer enemies s1-5", "spans": {"people": ["susan mayer"], "steps": ["enemies"], "seasons": "s1-5"}}
+{"form": "t-hop-083", "style": "reworded", "q": "Which characters counted as rivals or foes of Susan Mayer in the first five seasons?", "spans": {"people": ["Susan Mayer"], "steps": ["rivals or foes"], "seasons": "the first five seasons"}}
+{"form": "t-hop-083", "style": "casual-names", "q": "Who were Susan Delfino's enemies in seasons one through five?", "spans": {"people": ["Susan Delfino"], "steps": ["enemies"], "seasons": "seasons one through five"}}
+{"form": "t-hop-083", "style": "free", "q": "Seasons 1 through 5 only: who had it in for Susan Mayer?", "spans": {"people": ["Susan Mayer"], "steps": ["had it in for"], "seasons": "Seasons 1 through 5"}}
+{"form": "t-hop-092", "style": "plain", "q": "Who were Katherine Mayfair's love interests?", "spans": {"people": ["Katherine Mayfair"], "steps": ["love interests"]}}
+{"form": "t-hop-092", "style": "chatty", "q": "so I keep losing track, who all did Katherine Mayfair get romantically involved with on the show?", "spans": {"people": ["Katherine Mayfair"], "steps": ["romantically involved with"]}}
+{"form": "t-hop-092", "style": "terse", "q": "katherine mayfair romantic partners", "spans": {"people": ["katherine mayfair"], "steps": ["romantic partners"]}}
+{"form": "t-hop-092", "style": "reworded", "q": "With which characters did Katherine Mayfair have a romance?", "spans": {"people": ["Katherine Mayfair"], "steps": ["have a romance"]}}
+{"form": "t-hop-092", "style": "casual-names", "q": "Who has Kathy been romantically linked to?", "spans": {"people": ["Kathy"], "steps": ["romantically linked to"]}}
+{"form": "t-hop-092", "style": "free", "q": "List everybody Katherine Mayfair has had a romantic thing with.", "spans": {"people": ["Katherine Mayfair"], "steps": ["had a romantic thing with"]}}
+{"form": "t-hop-112", "style": "plain", "q": "Who has Carlos Solis had affairs with?", "spans": {"people": ["Carlos Solis"], "steps": ["had affairs with"]}}
+{"form": "t-hop-112", "style": "chatty", "q": "remind me, because I always forget, who did Carlos Solis have an affair with over the series?", "spans": {"people": ["Carlos Solis"], "steps": ["have an affair with"]}}
+{"form": "t-hop-112", "style": "terse", "q": "carlos solis affairs", "spans": {"people": ["carlos solis"], "steps": ["affairs"]}}
+{"form": "t-hop-112", "style": "reworded", "q": "With whom was Carlos Solis carrying on an affair at any point?", "spans": {"people": ["Carlos Solis"], "steps": ["carrying on an affair"]}}
+{"form": "t-hop-112", "style": "casual-names", "q": "Who was Mr. Solis having an affair with?", "spans": {"people": ["Mr. Solis"], "steps": ["having an affair with"]}}
+{"form": "t-hop-112", "style": "free", "q": "Whose affair partner was Carlos Solis? All of them, please.", "spans": {"people": ["Carlos Solis"], "steps": ["affair partner"]}}
+{"form": "t-hop-119", "style": "plain", "q": "Who has Tom Scavo gone out with?", "spans": {"people": ["Tom Scavo"], "steps": ["gone out with"]}}
+{"form": "t-hop-119", "style": "chatty", "q": "ok so leaving the marriage aside, who did Tom Scavo actually date on the show?", "spans": {"people": ["Tom Scavo"], "steps": ["date"]}}
+{"form": "t-hop-119", "style": "terse", "q": "tom scavo dating history", "spans": {"people": ["tom scavo"], "steps": ["dating"]}}
+{"form": "t-hop-119", "style": "reworded", "q": "Which characters were ever Tom Scavo's boyfriend or girlfriend?", "spans": {"people": ["Tom Scavo"], "steps": ["boyfriend or girlfriend"]}}
+{"form": "t-hop-119", "style": "casual-names", "q": "Who's Tom dated?", "spans": {"people": ["Tom"], "steps": ["dated"]}}
+{"form": "t-hop-119", "style": "free", "q": "I want a list of Tom Scavo's dates, start to finish.", "spans": {"people": ["Tom Scavo"], "steps": ["dates"]}}
+{"form": "t-hop-126", "style": "plain", "q": "Who was Marisa Sanchez at odds with?", "spans": {"people": ["Marisa Sanchez"], "steps": ["at odds with"]}}
+{"form": "t-hop-126", "style": "chatty", "q": "this might be a deep cut but did Marisa Sanchez have any enemies, and if so who?", "spans": {"people": ["Marisa Sanchez"], "steps": ["enemies"]}}
+{"form": "t-hop-126", "style": "terse", "q": "marisa sanchez enemies rivals", "spans": {"people": ["marisa sanchez"], "steps": ["enemies rivals"]}}
+{"form": "t-hop-126", "style": "reworded", "q": "Which characters did Marisa Sanchez clash with?", "spans": {"people": ["Marisa Sanchez"], "steps": ["clash with"]}}
+{"form": "t-hop-126", "style": "casual-names", "q": "Who was Marisa's enemy?", "spans": {"people": ["Marisa"], "steps": ["enemy"]}}
+{"form": "t-hop-126", "style": "free", "q": "Marisa Sanchez. Who was she in conflict with?", "spans": {"people": ["Marisa Sanchez"], "steps": ["in conflict with"]}}
+{"form": "t-hop-149", "style": "plain", "q": "Who was Gabrielle Solis feuding with in season 5?", "spans": {"people": ["Gabrielle Solis"], "steps": ["feuding with"], "seasons": "season 5"}}
+{"form": "t-hop-149", "style": "chatty", "q": "I just got to season 5 and Gabrielle Solis seems to be fighting with everyone, who are her enemies that season?", "spans": {"people": ["Gabrielle Solis"], "steps": ["enemies"], "seasons": "season 5"}}
+{"form": "t-hop-149", "style": "terse", "q": "gabrielle solis enemies season 5", "spans": {"people": ["gabrielle solis"], "steps": ["enemies"], "seasons": "season 5"}}
+{"form": "t-hop-149", "style": "reworded", "q": "In the fifth season, which characters were adversaries of Gabrielle Solis?", "spans": {"people": ["Gabrielle Solis"], "steps": ["adversaries"], "seasons": "the fifth season"}}
+{"form": "t-hop-149", "style": "casual-names", "q": "Who were Gaby's rivals and enemies in s5?", "spans": {"people": ["Gaby"], "steps": ["rivals and enemies"], "seasons": "s5"}}
+{"form": "t-hop-149", "style": "free", "q": "Gabrielle Solis, season five: who was she up against?", "spans": {"people": ["Gabrielle Solis"], "steps": ["up against"], "seasons": "season five"}}
+{"form": "t-hop-150", "style": "plain", "q": "Who was killed by Edie Britt?", "spans": {"people": ["Edie Britt"], "steps": ["killed by"]}}
+{"form": "t-hop-150", "style": "chatty", "q": "ok weird question but did Edie Britt ever actually kill anybody, and who was it?", "spans": {"people": ["Edie Britt"], "steps": ["kill"]}}
+{"form": "t-hop-150", "style": "terse", "q": "edie britt victims", "spans": {"people": ["edie britt"], "steps": ["victims"]}}
+{"form": "t-hop-150", "style": "reworded", "q": "Which characters died at the hands of Edie Britt?", "spans": {"people": ["Edie Britt"], "steps": ["died at the hands of"]}}
+{"form": "t-hop-150", "style": "casual-names", "q": "who did edie kill?", "spans": {"people": ["edie"], "steps": ["kill"]}}
+{"form": "t-hop-150", "style": "free", "q": "Whose killer was Edie Britt?", "spans": {"people": ["Edie Britt"], "steps": ["killer"]}}
+{"form": "t-chain2-006", "style": "plain", "q": "Who have the friends of Katherine Mayfair killed?", "spans": {"people": ["Katherine Mayfair"], "steps": ["friends", "killed"]}}
+{"form": "t-chain2-006", "style": "chatty", "q": "so out of curiosity, who got killed by people Katherine Mayfair is friends with?", "spans": {"people": ["Katherine Mayfair"], "steps": ["friends with", "killed by"]}}
+{"form": "t-chain2-006", "style": "terse", "q": "katherine mayfair friends victims", "spans": {"people": ["katherine mayfair"], "steps": ["friends", "victims"]}}
+{"form": "t-chain2-006", "style": "reworded", "q": "Which people lost their lives at the hands of somebody Katherine Mayfair counted as a friend?", "spans": {"people": ["Katherine Mayfair"], "steps": ["friend", "lost their lives at the hands of"]}}
+{"form": "t-chain2-006", "style": "casual-names", "q": "who did katherine's pals kill?", "spans": {"people": ["katherine"], "steps": ["pals", "kill"]}}
+{"form": "t-chain2-006", "style": "free", "q": "Whose killers are friends of Katherine Mayfair?", "spans": {"people": ["Katherine Mayfair"], "steps": ["friends", "killers"]}}
+{"form": "t-chain2-023", "style": "plain", "q": "Who are the friends of the men Edie Britt married?", "spans": {"people": ["Edie Britt"], "steps": ["married", "friends"]}}
+{"form": "t-chain2-023", "style": "chatty", "q": "ok so Edie Britt has been married a couple of times I think, who were her husbands friends with?", "spans": {"people": ["Edie Britt"], "steps": ["husbands", "friends with"]}}
+{"form": "t-chain2-023", "style": "terse", "q": "edie britt spouses friends", "spans": {"people": ["edie britt"], "steps": ["spouses", "friends"]}}
+{"form": "t-chain2-023", "style": "reworded", "q": "Which characters were befriended by anyone Edie Britt has been wed to?", "spans": {"people": ["Edie Britt"], "steps": ["been wed to", "befriended by"]}}
+{"form": "t-chain2-023", "style": "casual-names", "q": "Who were Edie's husbands' buddies?", "spans": {"people": ["Edie"], "steps": ["husbands", "buddies"]}}
+{"form": "t-chain2-023", "style": "free", "q": "Take whoever Edie Britt was married to. Who did they call a friend?", "spans": {"people": ["Edie Britt"], "steps": ["married to", "friend"]}}
+{"form": "t-chain2-033", "style": "plain", "q": "Who are the other children of Kayla Huntington's parents?", "spans": {"people": ["Kayla Huntington"], "steps": ["parents", "children"]}}
+{"form": "t-chain2-033", "style": "chatty", "q": "I'm trying to map the family out, what kids do Kayla Huntington's parents have besides her?", "spans": {"people": ["Kayla Huntington"], "steps": ["parents", "kids"]}}
+{"form": "t-chain2-033", "style": "terse", "q": "kayla huntington parents' other kids", "spans": {"people": ["kayla huntington"], "steps": ["parents", "kids"]}}
+{"form": "t-chain2-033", "style": "reworded", "q": "Which characters are sons or daughters of a mother or father of Kayla Huntington?", "spans": {"people": ["Kayla Huntington"], "steps": ["mother or father", "sons or daughters"]}}
+{"form": "t-chain2-033", "style": "casual-names", "q": "who are kayla's folks' children?", "spans": {"people": ["kayla"], "steps": ["folks", "children"]}}
+{"form": "t-chain2-033", "style": "free", "q": "Kayla Huntington's parents have children. List them, minus Kayla.", "spans": {"people": ["Kayla Huntington"], "steps": ["parents", "children"]}}

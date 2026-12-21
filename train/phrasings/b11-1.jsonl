@@ -1,0 +1,72 @@
+{"form": "t-hop-021", "style": "plain", "q": "Which people has Mike Delfino worked under?", "spans": {"people": ["Mike Delfino"], "steps": ["worked under"]}}
+{"form": "t-hop-021", "style": "chatty", "q": "quick one while I'm rewatching: who has Mike Delfino actually been working for all this time?", "spans": {"people": ["Mike Delfino"], "steps": ["working for"]}}
+{"form": "t-hop-021", "style": "terse", "q": "mike delfino employers list", "spans": {"people": ["mike delfino"], "steps": ["employers"]}}
+{"form": "t-hop-021", "style": "reworded", "q": "Mike Delfino was employed by which people?", "spans": {"people": ["Mike Delfino"], "steps": ["employed by"]}}
+{"form": "t-hop-021", "style": "casual-names", "q": "Who did Mike ever work for?", "spans": {"people": ["Mike"], "steps": ["work for"]}}
+{"form": "t-hop-021", "style": "free", "q": "Mike Delfino took a paycheck from somebody. Who's he had as a boss?", "spans": {"people": ["Mike Delfino"], "steps": ["boss"]}}
+{"form": "t-hop-027", "style": "plain", "q": "Who are Felicia Tilman's relatives?", "spans": {"people": ["Felicia Tilman"], "steps": ["relatives"]}}
+{"form": "t-hop-027", "style": "chatty", "q": "I keep losing track of how everyone's linked, so who exactly counts as family for Felicia Tilman?", "spans": {"people": ["Felicia Tilman"], "steps": ["family"]}}
+{"form": "t-hop-027", "style": "terse", "q": "felicia tilman family members", "spans": {"people": ["felicia tilman"], "steps": ["family members"]}}
+{"form": "t-hop-027", "style": "reworded", "q": "Which characters is Felicia Tilman related to?", "spans": {"people": ["Felicia Tilman"], "steps": ["related to"]}}
+{"form": "t-hop-027", "style": "casual-names", "q": "Who are Felicia Tillman's relations?", "spans": {"people": ["Felicia Tillman"], "steps": ["relations"]}}
+{"form": "t-hop-027", "style": "free", "q": "Felicia Tilman has kin on the show. Name them all.", "spans": {"people": ["Felicia Tilman"], "steps": ["kin"]}}
+{"form": "t-hop-039", "style": "plain", "q": "Who are Nick Bolen's wives, past and present?", "spans": {"people": ["Nick Bolen"], "steps": ["wives"]}}
+{"form": "t-hop-039", "style": "chatty", "q": "wait, I only half remember this storyline, who's Nick Bolen ever tied the knot with?", "spans": {"people": ["Nick Bolen"], "steps": ["tied the knot with"]}}
+{"form": "t-hop-039", "style": "terse", "q": "nick bolen spouses", "spans": {"people": ["nick bolen"], "steps": ["spouses"]}}
+{"form": "t-hop-039", "style": "reworded", "q": "Which people has Nick Bolen been wed to?", "spans": {"people": ["Nick Bolen"], "steps": ["wed to"]}}
+{"form": "t-hop-039", "style": "casual-names", "q": "Who did Dominick marry?", "spans": {"people": ["Dominick"], "steps": ["marry"]}}
+{"form": "t-hop-039", "style": "free", "q": "Whose husband is Nick Bolen, or was he at some point?", "spans": {"people": ["Nick Bolen"], "steps": ["husband"]}}
+{"form": "t-hop-052", "style": "plain", "q": "Who are Matthew Applewhite's sons and daughters?", "spans": {"people": ["Matthew Applewhite"], "steps": ["sons and daughters"]}}
+{"form": "t-hop-052", "style": "chatty", "q": "ok this might be a weird one, but I can't picture him as a dad, so who are the children Matthew Applewhite has on the show, if any?", "spans": {"people": ["Matthew Applewhite"], "steps": ["children"]}}
+{"form": "t-hop-052", "style": "terse", "q": "matthew applewhite kids names", "spans": {"people": ["matthew applewhite"], "steps": ["kids"]}}
+{"form": "t-hop-052", "style": "reworded", "q": "Name the offspring of Matthew Applewhite.", "spans": {"people": ["Matthew Applewhite"], "steps": ["offspring"]}}
+{"form": "t-hop-052", "style": "casual-names", "q": "Has Matthew got any kids, and who?", "spans": {"people": ["Matthew"], "steps": ["kids"]}}
+{"form": "t-hop-052", "style": "free", "q": "Show me every child of Matthew Applewhite.", "spans": {"people": ["Matthew Applewhite"], "steps": ["child"]}}
+{"form": "t-hop-060", "style": "plain", "q": "Who was Bradley Scott killed by?", "spans": {"people": ["Bradley Scott"], "steps": ["killed by"]}}
+{"form": "t-hop-060", "style": "chatty", "q": "I missed part of that episode, so who was it that ended up murdering Bradley Scott?", "spans": {"people": ["Bradley Scott"], "steps": ["murdering"]}}
+{"form": "t-hop-060", "style": "terse", "q": "bradley scott killer", "spans": {"people": ["bradley scott"], "steps": ["killer"]}}
+{"form": "t-hop-060", "style": "reworded", "q": "Which character was responsible for the death of Bradley Scott?", "spans": {"people": ["Bradley Scott"], "steps": ["responsible for the death of"]}}
+{"form": "t-hop-060", "style": "casual-names", "q": "who killed bradley", "spans": {"people": ["bradley"], "steps": ["killed"]}}
+{"form": "t-hop-060", "style": "free", "q": "Tell me who bumped off Bradley Scott.", "spans": {"people": ["Bradley Scott"], "steps": ["bumped off"]}}
+{"form": "t-hop-098", "style": "plain", "q": "Who does Austin McCann know through work?", "spans": {"people": ["Austin McCann"], "steps": ["know through work"]}}
+{"form": "t-hop-098", "style": "chatty", "q": "random thought while rewatching: who are all the people Austin McCann is connected to professionally?", "spans": {"people": ["Austin McCann"], "steps": ["connected to professionally"]}}
+{"form": "t-hop-098", "style": "terse", "q": "austin mccann work relationships", "spans": {"people": ["austin mccann"], "steps": ["work relationships"]}}
+{"form": "t-hop-098", "style": "reworded", "q": "With which characters did Austin McCann have professional dealings?", "spans": {"people": ["Austin McCann"], "steps": ["professional dealings"]}}
+{"form": "t-hop-098", "style": "casual-names", "q": "who's austin got work ties with?", "spans": {"people": ["austin"], "steps": ["work ties with"]}}
+{"form": "t-hop-098", "style": "free", "q": "List Austin McCann's job-related connections: bosses, staff, colleagues, doctors, teachers, that kind of thing.", "spans": {"people": ["Austin McCann"], "steps": ["job-related connections"]}}
+{"form": "t-hop-100", "style": "plain", "q": "Which people did Karen McCluskey go on dates with in season 7?", "spans": {"people": ["Karen McCluskey"], "steps": ["go on dates with"], "seasons": "season 7"}}
+{"form": "t-hop-100", "style": "chatty", "q": "I'm on season 7 right now and I'm curious who Karen McCluskey went out with that year", "spans": {"people": ["Karen McCluskey"], "steps": ["went out with"], "seasons": "season 7"}}
+{"form": "t-hop-100", "style": "terse", "q": "karen mccluskey boyfriends s7", "spans": {"people": ["karen mccluskey"], "steps": ["boyfriends"], "seasons": "s7"}}
+{"form": "t-hop-100", "style": "reworded", "q": "Which characters were Karen McCluskey's dates in the seventh season?", "spans": {"people": ["Karen McCluskey"], "steps": ["dates"], "seasons": "the seventh season"}}
+{"form": "t-hop-100", "style": "casual-names", "q": "Who was mrs mccluskey dating during season seven?", "spans": {"people": ["mrs mccluskey"], "steps": ["dating"], "seasons": "season seven"}}
+{"form": "t-hop-100", "style": "free", "q": "Season 7 only: Karen McCluskey's love life. Who was she seeing?", "spans": {"people": ["Karen McCluskey"], "steps": ["seeing"], "seasons": "Season 7"}}
+{"form": "t-hop-104", "style": "plain", "q": "Who did Bradley Scott have a working relationship with?", "spans": {"people": ["Bradley Scott"], "steps": ["working relationship with"]}}
+{"form": "t-hop-104", "style": "chatty", "q": "I vaguely remember Bradley Scott being a business guy, so who was he linked to through his job?", "spans": {"people": ["Bradley Scott"], "steps": ["through his job"]}}
+{"form": "t-hop-104", "style": "terse", "q": "bradley scott professional connections", "spans": {"people": ["bradley scott"], "steps": ["professional connections"]}}
+{"form": "t-hop-104", "style": "reworded", "q": "Bradley Scott was professionally connected to which characters?", "spans": {"people": ["Bradley Scott"], "steps": ["professionally connected to"]}}
+{"form": "t-hop-104", "style": "casual-names", "q": "Who are bradley scot's work contacts?", "spans": {"people": ["bradley scot"], "steps": ["work contacts"]}}
+{"form": "t-hop-104", "style": "free", "q": "Pull up everybody in Bradley Scott's work life: bosses, underlings, colleagues, any doctors or lawyers.", "spans": {"people": ["Bradley Scott"], "steps": ["work life"]}}
+{"form": "t-hop-123", "style": "plain", "q": "Who was Orson Hodge seeing in season 7?", "spans": {"people": ["Orson Hodge"], "steps": ["seeing"], "seasons": "season 7"}}
+{"form": "t-hop-123", "style": "chatty", "q": "hey, I just got to season 7 and I'm confused, who is Orson Hodge supposed to be dating at that point?", "spans": {"people": ["Orson Hodge"], "steps": ["dating"], "seasons": "season 7"}}
+{"form": "t-hop-123", "style": "terse", "q": "orson hodge girlfriend s7", "spans": {"people": ["orson hodge"], "steps": ["girlfriend"], "seasons": "s7"}}
+{"form": "t-hop-123", "style": "reworded", "q": "Which person was going out with Orson Hodge in the show's seventh season?", "spans": {"people": ["Orson Hodge"], "steps": ["going out with"], "seasons": "the show's seventh season"}}
+{"form": "t-hop-123", "style": "casual-names", "q": "who did orson date in season 7", "spans": {"people": ["orson"], "steps": ["date"], "seasons": "season 7"}}
+{"form": "t-hop-123", "style": "free", "q": "Whose boyfriend was Orson Hodge in season 7?", "spans": {"people": ["Orson Hodge"], "steps": ["boyfriend"], "seasons": "season 7"}}
+{"form": "t-hop-133", "style": "plain", "q": "Who was Karen McCluskey romantically linked to in seasons 2 through 4?", "spans": {"people": ["Karen McCluskey"], "steps": ["romantically linked to"], "seasons": "seasons 2 through 4"}}
+{"form": "t-hop-133", "style": "chatty", "q": "I never think of her as having a love life, but who were Karen McCluskey's love interests between season 2 and season 4?", "spans": {"people": ["Karen McCluskey"], "steps": ["love interests"], "seasons": "between season 2 and season 4"}}
+{"form": "t-hop-133", "style": "terse", "q": "karen mccluskey romances s2-4", "spans": {"people": ["karen mccluskey"], "steps": ["romances"], "seasons": "s2-4"}}
+{"form": "t-hop-133", "style": "reworded", "q": "Across the second, third and fourth seasons, which characters shared a romance with Karen McCluskey?", "spans": {"people": ["Karen McCluskey"], "steps": ["shared a romance with"], "seasons": "the second, third and fourth seasons"}}
+{"form": "t-hop-133", "style": "casual-names", "q": "Who was McCluskey involved with romantically in seasons 2-4?", "spans": {"people": ["McCluskey"], "steps": ["involved with romantically"], "seasons": "seasons 2-4"}}
+{"form": "t-hop-133", "style": "free", "q": "Show me Karen McCluskey's lovers for seasons 2, 3 and 4.", "spans": {"people": ["Karen McCluskey"], "steps": ["lovers"], "seasons": "seasons 2, 3 and 4"}}
+{"form": "t-hop-140", "style": "plain", "q": "Who have Preston Scavo's romantic partners been?", "spans": {"people": ["Preston Scavo"], "steps": ["romantic partners"]}}
+{"form": "t-hop-140", "style": "chatty", "q": "so the twins grew up at some point lol, who did Preston Scavo end up getting romantic with over the series?", "spans": {"people": ["Preston Scavo"], "steps": ["getting romantic with"]}}
+{"form": "t-hop-140", "style": "terse", "q": "preston scavo love interests", "spans": {"people": ["preston scavo"], "steps": ["love interests"]}}
+{"form": "t-hop-140", "style": "reworded", "q": "Which characters has Preston Scavo had a romance with?", "spans": {"people": ["Preston Scavo"], "steps": ["had a romance with"]}}
+{"form": "t-hop-140", "style": "casual-names", "q": "Who's Preston been with romantically?", "spans": {"people": ["Preston"], "steps": ["been with romantically"]}}
+{"form": "t-hop-140", "style": "free", "q": "Whose sweetheart has Preston Scavo been? All seasons.", "spans": {"people": ["Preston Scavo"], "steps": ["sweetheart"]}}
+{"form": "t-chain2-003", "style": "plain", "q": "Who have the people Ben Faulkner was romantically involved with had affairs with?", "spans": {"people": ["Ben Faulkner"], "steps": ["romantically involved with", "had affairs with"]}}
+{"form": "t-chain2-003", "style": "chatty", "q": "ok bear with me here: take all of Ben Faulkner's love interests, and tell me who those people cheated with?", "spans": {"people": ["Ben Faulkner"], "steps": ["love interests", "cheated with"]}}
+{"form": "t-chain2-003", "style": "terse", "q": "ben faulkner lovers affair partners", "spans": {"people": ["ben faulkner"], "steps": ["lovers", "affair partners"]}}
+{"form": "t-chain2-003", "style": "reworded", "q": "With whom did Ben Faulkner's romantic partners carry on affairs?", "spans": {"people": ["Ben Faulkner"], "steps": ["romantic partners", "carry on affairs"]}}
+{"form": "t-chain2-003", "style": "casual-names", "q": "Who did the people Ben was romantic with have affairs with?", "spans": {"people": ["Ben"], "steps": ["romantic with", "have affairs with"]}}
+{"form": "t-chain2-003", "style": "free", "q": "Ben Faulkner has had his romances. Now show me who those partners were sneaking around with.", "spans": {"people": ["Ben Faulkner"], "steps": ["romances", "sneaking around with"]}}

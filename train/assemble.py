@@ -116,8 +116,10 @@ def main():
     problems, out, seen, dropped = [], [], {}, 0
     # A batch may be written in parts: b03.jsonl, or b03-1.jsonl, b03-2.jsonl, ... read in order.
     parts = {}
-    for path in glob.glob(os.path.join(HERE, "phrasings", "b[0-9][0-9]*.jsonl")):
-        m = re.fullmatch(r"(b\d\d)(?:-(\d+))?\.jsonl", os.path.basename(path))
+    # nNN.jsonl is a file of questions with no lookup only, written to bring them to about
+    # one in eight of the whole: it has no forms and may hold any number.
+    for path in glob.glob(os.path.join(HERE, "phrasings", "[bn][0-9][0-9]*.jsonl")):
+        m = re.fullmatch(r"([bn]\d\d)(?:-(\d+))?\.jsonl", os.path.basename(path))
         if m:
             parts.setdefault(m.group(1), []).append((int(m.group(2) or 0), path))
     if only:
@@ -126,7 +128,8 @@ def main():
             sys.exit(f"nothing is written for {only} yet under train/phrasings/")
     paths = sorted(parts)
     for batch in paths:
-        mine = [f["id"] for f in load(os.path.join(HERE, "batches", f"{batch}.jsonl"))]
+        extra = batch.startswith("n")
+        mine = [] if extra else [f["id"] for f in load(os.path.join(HERE, "batches", f"{batch}.jsonl"))]
         styles = {fid: set() for fid in mine}
         none = {why: 0 for why in NO_LOOKUP}
         for row in [row for _, path in sorted(parts[batch]) for row in load(path)]:
@@ -182,7 +185,7 @@ def main():
             if lacking:
                 problems.append(f"{batch} {fid}: no question yet in {', '.join(lacking)}")
         for why, want in NO_LOOKUP.items():
-            if none[why] != want:
+            if none[why] != want and not extra:
                 problems.append(f"{batch}: {none[why]} questions with no lookup of the sort {why}, {want} wanted")
 
     shown = problems if only else problems[:60]

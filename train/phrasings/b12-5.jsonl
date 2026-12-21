@@ -1,0 +1,72 @@
+{"form": "t-grouplist-008", "style": "plain", "q": "Who killed any of the neighbors?", "spans": {"group": "neighbors", "steps": ["killed"]}}
+{"form": "t-grouplist-008", "style": "chatty", "q": "ok morbid question, but a few of the neighbors get killed over the years, who were they killed by?", "spans": {"group": "neighbors", "steps": ["killed by"]}}
+{"form": "t-grouplist-008", "style": "terse", "q": "neighbors killers", "spans": {"group": "neighbors", "steps": ["killers"]}}
+{"form": "t-grouplist-008", "style": "reworded", "q": "Which characters are responsible for the deaths of neighbors on the show?", "spans": {"group": "neighbors", "steps": ["responsible for the deaths of"]}}
+{"form": "t-grouplist-008", "style": "casual-names", "q": "Who has killed one of the neighbours?", "spans": {"group": "neighbours", "steps": ["killed"]}}
+{"form": "t-grouplist-008", "style": "free", "q": "Some neighbors didn't make it out alive. Whose victims were they?", "spans": {"group": "neighbors", "steps": ["victims"]}}
+{"form": "t-grouplist-021", "style": "plain", "q": "Who were the villains married to during season 4 or season 5?", "spans": {"group": "villains", "steps": ["married to"], "seasons": "season 4 or season 5"}}
+{"form": "t-grouplist-021", "style": "chatty", "q": "I'm doing a rewatch of seasons 4 and 5, and I'm wondering who the villains in those had as a spouse?", "spans": {"group": "villains", "steps": ["spouse"], "seasons": "seasons 4 and 5"}}
+{"form": "t-grouplist-021", "style": "terse", "q": "villains spouses s4-5", "spans": {"group": "villains", "steps": ["spouses"], "seasons": "s4-5"}}
+{"form": "t-grouplist-021", "style": "reworded", "q": "Across the fourth and fifth seasons, which characters were wed to one of the antagonists?", "spans": {"group": "antagonists", "steps": ["wed to"], "seasons": "the fourth and fifth seasons"}}
+{"form": "t-grouplist-021", "style": "casual-names", "q": "who were the baddies' wives and husbands in seasons 4-5", "spans": {"group": "baddies", "steps": ["wives and husbands"], "seasons": "seasons 4-5"}}
+{"form": "t-grouplist-021", "style": "free", "q": "Whose husband or wife was a villain in season four or five?", "spans": {"group": "villain", "steps": ["husband or wife"], "seasons": "season four or five"}}
+{"form": "t-grouplist-037", "style": "plain", "q": "Who have the villains had affairs with?", "spans": {"group": "villains", "steps": ["had affairs with"]}}
+{"form": "t-grouplist-037", "style": "chatty", "q": "ooh scandal question, who were the villains on this show sneaking around with behind a partner's back?", "spans": {"group": "villains", "steps": ["sneaking around with"]}}
+{"form": "t-grouplist-037", "style": "terse", "q": "villains affair partners", "spans": {"group": "villains", "steps": ["affair partners"]}}
+{"form": "t-grouplist-037", "style": "reworded", "q": "Which characters were involved in an affair with one of the antagonists?", "spans": {"group": "antagonists", "steps": ["involved in an affair with"]}}
+{"form": "t-grouplist-037", "style": "casual-names", "q": "who did the bad guys cheat with", "spans": {"group": "bad guys", "steps": ["cheat with"]}}
+{"form": "t-grouplist-037", "style": "free", "q": "Affairs involving the villains. Who was on the other side of them?", "spans": {"group": "villains", "steps": ["Affairs"]}}
+{"form": "t-grouplist-044", "style": "plain", "q": "Who are the housewives' children from season 5 onward?", "spans": {"group": "housewives", "steps": ["children"], "seasons": "season 5 onward"}}
+{"form": "t-grouplist-044", "style": "chatty", "q": "ok big list incoming probably, but who are all the kids of the housewives if we only look at season 5 and after?", "spans": {"group": "housewives", "steps": ["kids"], "seasons": "season 5 and after"}}
+{"form": "t-grouplist-044", "style": "terse", "q": "housewives kids s5-8", "spans": {"group": "housewives", "steps": ["kids"], "seasons": "s5-8"}}
+{"form": "t-grouplist-044", "style": "reworded", "q": "After season 4, which characters are sons or daughters of one of the housewives?", "spans": {"group": "housewives", "steps": ["sons or daughters of"], "seasons": "After season 4"}}
+{"form": "t-grouplist-044", "style": "casual-names", "q": "Who are the sons and daughters of the main women in seasons 5 to 8?", "spans": {"group": "main women", "steps": ["sons and daughters"], "seasons": "seasons 5 to 8"}}
+{"form": "t-grouplist-044", "style": "free", "q": "From season five on, who has one of the housewives for a mom?", "spans": {"group": "housewives", "steps": ["mom"], "seasons": "season five on"}}
+{"form": "t-grouplist-045", "style": "plain", "q": "Who did the kids go out with in the first seven seasons?", "spans": {"group": "kids", "steps": ["go out with"], "seasons": "the first seven seasons"}}
+{"form": "t-grouplist-045", "style": "chatty", "q": "young love roundup please, who were the kids on the show dating at any point in seasons 1 through 7?", "spans": {"group": "kids", "steps": ["dating"], "seasons": "seasons 1 through 7"}}
+{"form": "t-grouplist-045", "style": "terse", "q": "kids dating partners s1-7", "spans": {"group": "kids", "steps": ["dating partners"], "seasons": "s1-7"}}
+{"form": "t-grouplist-045", "style": "reworded", "q": "Before season 8, which characters were boyfriends or girlfriends of the children and teenagers?", "spans": {"group": "children and teenagers", "steps": ["boyfriends or girlfriends"], "seasons": "Before season 8"}}
+{"form": "t-grouplist-045", "style": "casual-names", "q": "Who did the kids and teens date in seasons 1-7?", "spans": {"group": "kids and teens", "steps": ["date"], "seasons": "seasons 1-7"}}
+{"form": "t-grouplist-045", "style": "free", "q": "Show me everybody the kids dated up through season 7.", "spans": {"group": "kids", "steps": ["dated"], "seasons": "up through season 7"}}
+{"form": "t-characters-005", "style": "plain", "q": "Which housewives appear in season 8?", "spans": {"group": "housewives", "seasons": "season 8"}}
+{"form": "t-characters-005", "style": "chatty", "q": "about to start the last stretch of my watch-through, so who counts as the housewives in season 8?", "spans": {"group": "housewives", "seasons": "season 8"}}
+{"form": "t-characters-005", "style": "terse", "q": "season 8 housewives", "spans": {"group": "housewives", "seasons": "season 8"}}
+{"form": "t-characters-005", "style": "reworded", "q": "Name the women who make up the housewives during the eighth season.", "spans": {"group": "housewives", "seasons": "the eighth season"}}
+{"form": "t-characters-005", "style": "casual-names", "q": "Who are the main women in season 8?", "spans": {"group": "main women", "seasons": "season 8"}}
+{"form": "t-characters-005", "style": "free", "q": "Show me the housewives lineup for s8.", "spans": {"group": "housewives", "seasons": "s8"}}
+{"form": "t-characters-014", "style": "plain", "q": "Who were the housewives during season 3?", "spans": {"group": "housewives", "seasons": "season 3"}}
+{"form": "t-characters-014", "style": "chatty", "q": "we just started season three, which of the characters are the actual housewives at that point?", "spans": {"group": "housewives", "seasons": "season three"}}
+{"form": "t-characters-014", "style": "terse", "q": "housewives s3 list", "spans": {"group": "housewives", "seasons": "s3"}}
+{"form": "t-characters-014", "style": "reworded", "q": "In the third season, which characters belong to the group of housewives?", "spans": {"group": "housewives", "seasons": "the third season"}}
+{"form": "t-characters-014", "style": "casual-names", "q": "Who are the desperate housewives of season 3?", "spans": {"group": "desperate housewives", "seasons": "season 3"}}
+{"form": "t-characters-014", "style": "free", "q": "Season 3. Which women are the housewives?", "spans": {"group": "housewives", "seasons": "Season 3"}}
+{"form": "t-characters-021", "style": "plain", "q": "Which villains appear from season 7 onward?", "spans": {"group": "villains", "seasons": "season 7 onward"}}
+{"form": "t-characters-021", "style": "chatty", "q": "heading into the home stretch of my rewatch, who are the villains in seasons 7 and 8?", "spans": {"group": "villains", "seasons": "seasons 7 and 8"}}
+{"form": "t-characters-021", "style": "terse", "q": "villains s7-8", "spans": {"group": "villains", "seasons": "s7-8"}}
+{"form": "t-characters-021", "style": "reworded", "q": "After season 6, which characters serve as the antagonists?", "spans": {"group": "antagonists", "seasons": "After season 6"}}
+{"form": "t-characters-021", "style": "casual-names", "q": "Who are the bad guys in season 7 or later?", "spans": {"group": "bad guys", "seasons": "season 7 or later"}}
+{"form": "t-characters-021", "style": "free", "q": "Give me a rundown of the villains in season seven and season eight.", "spans": {"group": "villains", "seasons": "season seven and season eight"}}
+{"form": "t-characters-026", "style": "plain", "q": "Who were the villains of season 5?", "spans": {"group": "villains", "seasons": "season 5"}}
+{"form": "t-characters-026", "style": "chatty", "q": "ok I always mix the seasons up, so who are we supposed to see as the villains in season 5?", "spans": {"group": "villains", "seasons": "season 5"}}
+{"form": "t-characters-026", "style": "terse", "q": "season 5 antagonists", "spans": {"group": "antagonists", "seasons": "season 5"}}
+{"form": "t-characters-026", "style": "reworded", "q": "Which characters fill the role of villain throughout the fifth season?", "spans": {"group": "villain", "seasons": "the fifth season"}}
+{"form": "t-characters-026", "style": "casual-names", "q": "who are the baddies in s5", "spans": {"group": "baddies", "seasons": "s5"}}
+{"form": "t-characters-026", "style": "free", "q": "I need the list of bad guys for season five.", "spans": {"group": "bad guys", "seasons": "season five"}}
+{"form": "t-characters-031", "style": "plain", "q": "Who are the housewives across seasons 1 to 6?", "spans": {"group": "housewives", "seasons": "seasons 1 to 6"}}
+{"form": "t-characters-031", "style": "chatty", "q": "so I'm putting together a list, who all was one of the housewives at some point in the first six seasons?", "spans": {"group": "housewives", "seasons": "the first six seasons"}}
+{"form": "t-characters-031", "style": "terse", "q": "housewives seasons 1-6", "spans": {"group": "housewives", "seasons": "seasons 1-6"}}
+{"form": "t-characters-031", "style": "reworded", "q": "Prior to season 7, which women were numbered among the housewives?", "spans": {"group": "housewives", "seasons": "Prior to season 7"}}
+{"form": "t-characters-031", "style": "casual-names", "q": "Who are the leading ladies in seasons 1 through 6?", "spans": {"group": "leading ladies", "seasons": "seasons 1 through 6"}}
+{"form": "t-characters-031", "style": "free", "q": "Show me every housewife who turns up in season six or earlier.", "spans": {"group": "housewife", "seasons": "season six or earlier"}}
+{"form": "t-relationships-004", "style": "plain", "q": "Which divorces are there from season 7 on?", "spans": {"steps": ["divorces"], "seasons": "season 7 on"}}
+{"form": "t-relationships-004", "style": "chatty", "q": "ok so I'm into the last two seasons now, who's divorced from who in seasons 7 and 8?", "spans": {"steps": ["divorced from"], "seasons": "seasons 7 and 8"}}
+{"form": "t-relationships-004", "style": "terse", "q": "ex-spouses s7-8", "spans": {"steps": ["ex-spouses"], "seasons": "s7-8"}}
+{"form": "t-relationships-004", "style": "reworded", "q": "Which marriages are recorded as having ended in divorce during season 7 or later?", "spans": {"steps": ["ended in divorce"], "seasons": "season 7 or later"}}
+{"form": "t-relationships-004", "style": "casual-names", "q": "show all the divorced couples for seasons 7-8", "spans": {"steps": ["divorced couples"], "seasons": "seasons 7-8"}}
+{"form": "t-relationships-004", "style": "free", "q": "Give me a full rundown of who divorced whom, season seven onward.", "spans": {"steps": ["divorced"], "seasons": "season seven onward"}}
+{"form": "t-relationships-018", "style": "plain", "q": "Which characters are coworkers in season 6?", "spans": {"steps": ["coworkers"], "seasons": "season 6"}}
+{"form": "t-relationships-018", "style": "chatty", "q": "trying to remember the workplace stuff, who was working alongside who in season 6?", "spans": {"steps": ["working alongside"], "seasons": "season 6"}}
+{"form": "t-relationships-018", "style": "terse", "q": "coworker pairs s6", "spans": {"steps": ["coworker"], "seasons": "s6"}}
+{"form": "t-relationships-018", "style": "reworded", "q": "During the sixth season, which pairs of characters were colleagues or business partners?", "spans": {"steps": ["colleagues or business partners"], "seasons": "the sixth season"}}
+{"form": "t-relationships-018", "style": "casual-names", "q": "who worked together in season 6", "spans": {"steps": ["worked together"], "seasons": "season 6"}}
+{"form": "t-relationships-018", "style": "free", "q": "Season six only: show me everyone who was somebody's colleague.", "spans": {"steps": ["colleague"], "seasons": "Season six"}}

@@ -1,0 +1,72 @@
+{"form": "t-pair-049", "style": "plain", "q": "What connects Renee Perry and Doug Perry?", "spans": {"people": ["Renee Perry", "Doug Perry"]}}
+{"form": "t-pair-049", "style": "chatty", "q": "same last name so I'm guessing there's a story there, how do Renee Perry and Doug Perry fit together?", "spans": {"people": ["Renee Perry", "Doug Perry"]}}
+{"form": "t-pair-049", "style": "terse", "q": "renee perry doug perry how related", "spans": {"people": ["renee perry", "doug perry"]}}
+{"form": "t-pair-049", "style": "reworded", "q": "Doug Perry stands in what relation to Renee Perry?", "spans": {"people": ["Renee Perry", "Doug Perry"]}}
+{"form": "t-pair-049", "style": "casual-names", "q": "who is doug to renee", "spans": {"people": ["renee", "doug"]}}
+{"form": "t-pair-049", "style": "free", "q": "Explain the link between Renee Perry and Doug Perry to me.", "spans": {"people": ["Renee Perry", "Doug Perry"]}}
+{"form": "t-pair-052", "style": "plain", "q": "How does Father Crowley know Carlos Solis?", "spans": {"people": ["Father Crowley", "Carlos Solis"]}}
+{"form": "t-pair-052", "style": "chatty", "q": "ok I half remember a priest hanging around that family, so what's the connection between Father Crowley and Carlos Solis?", "spans": {"people": ["Father Crowley", "Carlos Solis"]}}
+{"form": "t-pair-052", "style": "terse", "q": "father crowley carlos solis link", "spans": {"people": ["father crowley", "carlos solis"]}}
+{"form": "t-pair-052", "style": "reworded", "q": "By what relationship are Carlos Solis and Father Crowley bound?", "spans": {"people": ["Father Crowley", "Carlos Solis"]}}
+{"form": "t-pair-052", "style": "casual-names", "q": "what's crowley to carlos", "spans": {"people": ["crowley", "carlos"]}}
+{"form": "t-pair-052", "style": "free", "q": "Pull up whatever there is between Father Crowley and Carlos Solis.", "spans": {"people": ["Father Crowley", "Carlos Solis"]}}
+{"form": "t-pair-066", "style": "plain", "q": "What is the connection between Tom Scavo and Nora Huntington?", "spans": {"people": ["Tom Scavo", "Nora Huntington"]}}
+{"form": "t-pair-066", "style": "chatty", "q": "I missed a few episodes and now she's suddenly everywhere, so who is Nora Huntington to Tom Scavo?", "spans": {"people": ["Tom Scavo", "Nora Huntington"]}}
+{"form": "t-pair-066", "style": "terse", "q": "tom scavo nora huntington relationships", "spans": {"people": ["tom scavo", "nora huntington"]}}
+{"form": "t-pair-066", "style": "reworded", "q": "Through which relationships are Nora Huntington and Tom Scavo joined?", "spans": {"people": ["Tom Scavo", "Nora Huntington"]}}
+{"form": "t-pair-066", "style": "casual-names", "q": "how do tom and nora know each other", "spans": {"people": ["tom", "nora"]}}
+{"form": "t-pair-066", "style": "free", "q": "Tom Scavo and Nora Huntingdon, how are those two linked?", "spans": {"people": ["Tom Scavo", "Nora Huntingdon"]}}
+{"form": "t-pair-076", "style": "plain", "q": "What was the relationship between Fran Ferrara and Ed Ferrara in season 6?", "spans": {"people": ["Fran Ferrara", "Ed Ferrara"], "seasons": "season 6"}}
+{"form": "t-pair-076", "style": "chatty", "q": "ok I'm confused about where things stand by then, so during season 6 what were Fran Ferrara and Ed Ferrara to one another?", "spans": {"people": ["Fran Ferrara", "Ed Ferrara"], "seasons": "season 6"}}
+{"form": "t-pair-076", "style": "terse", "q": "fran ferrara ed ferrara connection s6", "spans": {"people": ["fran ferrara", "ed ferrara"], "seasons": "s6"}}
+{"form": "t-pair-076", "style": "reworded", "q": "In the sixth season, what linked Ed Ferrara to Fran Ferrara?", "spans": {"people": ["Fran Ferrara", "Ed Ferrara"], "seasons": "the sixth season"}}
+{"form": "t-pair-076", "style": "casual-names", "q": "how are fran and ed connected in season six", "spans": {"people": ["fran", "ed"], "seasons": "season six"}}
+{"form": "t-pair-076", "style": "free", "q": "Season 6 only. Fran Ferrara and Ed Ferrara: what ties them together?", "spans": {"people": ["Fran Ferrara", "Ed Ferrara"], "seasons": "Season 6"}}
+{"form": "t-rank-006", "style": "plain", "q": "Which character was in conflict with the most people in seasons 3 and 8?", "spans": {"steps": ["in conflict with"], "seasons": "seasons 3 and 8", "cue": "the most"}}
+{"form": "t-rank-006", "style": "chatty", "q": "ok trivia night prep, if you only look at season 3 and season 8, who on the show has more enemies than anyone else?", "spans": {"steps": ["enemies"], "seasons": "season 3 and season 8", "cue": "more"}}
+{"form": "t-rank-006", "style": "terse", "q": "most enemies s3 and s8", "spans": {"steps": ["enemies"], "seasons": "s3 and s8", "cue": "most"}}
+{"form": "t-rank-006", "style": "reworded", "q": "Counting just the third and eighth seasons, who made the largest number of foes?", "spans": {"steps": ["foes"], "seasons": "the third and eighth seasons", "cue": "the largest number of"}}
+{"form": "t-rank-006", "style": "casual-names", "q": "Who has the most rivals and enemies in seasons three and eight?", "spans": {"steps": ["rivals and enemies"], "seasons": "seasons three and eight", "cue": "the most"}}
+{"form": "t-rank-006", "style": "free", "q": "Seasons 3 and 8: who tops the list for people they were at odds with?", "spans": {"steps": ["at odds with"], "seasons": "Seasons 3 and 8", "cue": "tops the list"}}
+{"form": "t-rank-019", "style": "plain", "q": "From season 6 onward, which character has the highest number of enemies?", "spans": {"steps": ["enemies"], "seasons": "season 6 onward", "cue": "the highest number of"}}
+{"form": "t-rank-019", "style": "chatty", "q": "so the later years get pretty dark, and I'm wondering who racked up the most enemies and rivals in the last three seasons?", "spans": {"steps": ["enemies and rivals"], "seasons": "the last three seasons", "cue": "the most"}}
+{"form": "t-rank-019", "style": "terse", "q": "character with most foes seasons 6-8", "spans": {"steps": ["foes"], "seasons": "seasons 6-8", "cue": "most"}}
+{"form": "t-rank-019", "style": "reworded", "q": "After season 5, who was in conflict with a greater number of people than any other character?", "spans": {"steps": ["in conflict with"], "seasons": "After season 5", "cue": "a greater number of"}}
+{"form": "t-rank-019", "style": "casual-names", "q": "who's got the most beef with people from season 6 on", "spans": {"steps": ["beef with"], "seasons": "season 6 on", "cue": "the most"}}
+{"form": "t-rank-019", "style": "free", "q": "Show me the top character by number of adversaries, seasons 6 through 8.", "spans": {"steps": ["adversaries"], "seasons": "seasons 6 through 8", "cue": "top"}}
+{"form": "t-rank-045", "style": "plain", "q": "Which character was married to the most people in season 4?", "spans": {"steps": ["married to"], "seasons": "season 4", "cue": "the most"}}
+{"form": "t-rank-045", "style": "chatty", "q": "this is a silly stat, but looking only at season 4, who's got more husbands or wives than anybody else on the show?", "spans": {"steps": ["husbands or wives"], "seasons": "season 4", "cue": "more"}}
+{"form": "t-rank-045", "style": "terse", "q": "most spouses s4", "spans": {"steps": ["spouses"], "seasons": "s4", "cue": "most"}}
+{"form": "t-rank-045", "style": "reworded", "q": "During the fourth season, who had wed the greatest number of people?", "spans": {"steps": ["wed"], "seasons": "the fourth season", "cue": "the greatest number of"}}
+{"form": "t-rank-045", "style": "casual-names", "q": "who has the most marriage partners in season four", "spans": {"steps": ["marriage partners"], "seasons": "season four", "cue": "the most"}}
+{"form": "t-rank-045", "style": "free", "q": "In season 4, who leads everybody in number of marriages?", "spans": {"steps": ["marriages"], "seasons": "season 4", "cue": "leads"}}
+{"form": "t-rank-058", "style": "plain", "q": "Which character has more friends than anyone else in seasons 6 and 8?", "spans": {"steps": ["friends"], "seasons": "seasons 6 and 8", "cue": "more"}}
+{"form": "t-rank-058", "style": "chatty", "q": "ok popularity contest time, taking only season 6 and season 8, who ends up with the most friends?", "spans": {"steps": ["friends"], "seasons": "season 6 and season 8", "cue": "the most"}}
+{"form": "t-rank-058", "style": "terse", "q": "who has most friends s6 s8", "spans": {"steps": ["friends"], "seasons": "s6 s8", "cue": "most"}}
+{"form": "t-rank-058", "style": "reworded", "q": "In the sixth and eighth seasons, who was friends with the largest number of characters?", "spans": {"steps": ["friends with"], "seasons": "the sixth and eighth seasons", "cue": "the largest number of"}}
+{"form": "t-rank-058", "style": "casual-names", "q": "who has the most buddies in seasons six and eight", "spans": {"steps": ["buddies"], "seasons": "seasons six and eight", "cue": "the most"}}
+{"form": "t-rank-058", "style": "free", "q": "Seasons 6 and 8 only: name the person with the biggest circle of pals.", "spans": {"steps": ["pals"], "seasons": "Seasons 6 and 8", "cue": "the biggest"}}
+{"form": "t-none-030", "style": "plain", "q": "Which housewives didn't have an affair with anyone in seasons 2 and 5?", "spans": {"group": "housewives", "steps": ["have an affair with"], "seasons": "seasons 2 and 5", "cue": "didn't"}}
+{"form": "t-none-030", "style": "chatty", "q": "everyone's cheating on this show lol, so which of the housewives actually had no affairs going in season 2 and season 5?", "spans": {"group": "housewives", "steps": ["affairs"], "seasons": "season 2 and season 5", "cue": "no"}}
+{"form": "t-none-030", "style": "terse", "q": "housewives without affair partners s2 and s5", "spans": {"group": "housewives", "steps": ["affair partners"], "seasons": "s2 and s5", "cue": "without"}}
+{"form": "t-none-030", "style": "reworded", "q": "Among the housewives, who was never involved in an affair during the second and fifth seasons?", "spans": {"group": "housewives", "steps": ["involved in an affair"], "seasons": "the second and fifth seasons", "cue": "never"}}
+{"form": "t-none-030", "style": "casual-names", "q": "which of the leading ladies had nobody on the side in seasons 2 and 5", "spans": {"group": "leading ladies", "steps": ["on the side"], "seasons": "seasons 2 and 5", "cue": "nobody"}}
+{"form": "t-none-030", "style": "free", "q": "Seasons 2 and 5. Show me the housewives with zero affairs.", "spans": {"group": "housewives", "steps": ["affairs"], "seasons": "Seasons 2 and 5", "cue": "zero"}}
+{"form": "t-characters-007", "style": "plain", "q": "Which characters are the housewives in seasons 3 through 8?", "spans": {"group": "housewives", "seasons": "seasons 3 through 8"}}
+{"form": "t-characters-007", "style": "chatty", "q": "I skipped the first two seasons, so who counts as one of the housewives from season 3 onward?", "spans": {"group": "housewives", "seasons": "season 3 onward"}}
+{"form": "t-characters-007", "style": "terse", "q": "housewives list s3-8", "spans": {"group": "housewives", "seasons": "s3-8"}}
+{"form": "t-characters-007", "style": "reworded", "q": "After season 2, which women make up the housewives?", "spans": {"group": "housewives", "seasons": "After season 2"}}
+{"form": "t-characters-007", "style": "casual-names", "q": "who are the main women from season 3 on", "spans": {"group": "main women", "seasons": "season 3 on"}}
+{"form": "t-characters-007", "style": "free", "q": "Give me the lineup of housewives for season 3 and later.", "spans": {"group": "housewives", "seasons": "season 3 and later"}}
+{"form": "t-relationships-039", "style": "plain", "q": "What divorces are on record for seasons 1 to 4?", "spans": {"steps": ["divorces"], "seasons": "seasons 1 to 4"}}
+{"form": "t-relationships-039", "style": "chatty", "q": "I'm trying to keep the marriages straight, so who all were ex-spouses of each other in the first four seasons?", "spans": {"steps": ["ex-spouses"], "seasons": "the first four seasons"}}
+{"form": "t-relationships-039", "style": "terse", "q": "divorced couples s1-4", "spans": {"steps": ["divorced"], "seasons": "s1-4"}}
+{"form": "t-relationships-039", "style": "reworded", "q": "Before season 5, which pairs of characters were each other's former husband or wife?", "spans": {"steps": ["former husband or wife"], "seasons": "Before season 5"}}
+{"form": "t-relationships-039", "style": "casual-names", "q": "which ex-husband and ex-wife pairs are there in seasons 1-4", "spans": {"steps": ["ex-husband and ex-wife"], "seasons": "seasons 1-4"}}
+{"form": "t-relationships-039", "style": "free", "q": "Who's divorced from who in seasons one through four?", "spans": {"steps": ["divorced from"], "seasons": "seasons one through four"}}
+{"form": "t-kin-003", "style": "plain", "q": "Who is a grandparent of Bob Hunter?", "spans": {"people": ["Bob Hunter"], "steps": ["grandparent"]}}
+{"form": "t-kin-003", "style": "chatty", "q": "we never see much of his side of the family, so who would Bob Hunter's grandma and grandpa be?", "spans": {"people": ["Bob Hunter"], "steps": ["grandma and grandpa"]}}
+{"form": "t-kin-003", "style": "terse", "q": "bob hunter grandparents", "spans": {"people": ["bob hunter"], "steps": ["grandparents"]}}
+{"form": "t-kin-003", "style": "reworded", "q": "Bob Hunter is the grandchild of which people?", "spans": {"people": ["Bob Hunter"], "steps": ["grandchild of"]}}
+{"form": "t-kin-003", "style": "casual-names", "q": "who are bob's grandparents", "spans": {"people": ["bob"], "steps": ["grandparents"]}}
+{"form": "t-kin-003", "style": "free", "q": "Whose grandson is Bob Hunter?", "spans": {"people": ["Bob Hunter"], "steps": ["grandson"]}}

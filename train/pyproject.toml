@@ -3,7 +3,7 @@ name = "needle-train"
 version = "0"
 description = "Fine-tuning the Needle model on questions about the graph"
 requires-python = ">=3.12,<3.13"
-dependencies = ["cactus-compute[train]"]
+dependencies = ["cactus-compute[train,gpu]"]
 
 [tool.uv]
 package = false

@@ -1,0 +1,72 @@
+{"form": "t-kin-013", "style": "plain", "q": "Who are the in-laws of Lee McDermott?", "spans": {"people": ["Lee McDermott"], "steps": ["in-laws"]}}
+{"form": "t-kin-013", "style": "chatty", "q": "I never see anyone ask this, but who would Lee McDermott's in-laws be?", "spans": {"people": ["Lee McDermott"], "steps": ["in-laws"]}}
+{"form": "t-kin-013", "style": "terse", "q": "lee mcdermott in-laws", "spans": {"people": ["lee mcdermott"], "steps": ["in-laws"]}}
+{"form": "t-kin-013", "style": "reworded", "q": "Which characters are Lee McDermott's relatives by marriage?", "spans": {"people": ["Lee McDermott"], "steps": ["relatives by marriage"]}}
+{"form": "t-kin-013", "style": "casual-names", "q": "who are lee's inlaws", "spans": {"people": ["lee"], "steps": ["inlaws"]}}
+{"form": "t-kin-013", "style": "free", "q": "Whose in-law is Lee McDermott?", "spans": {"people": ["Lee McDermott"], "steps": ["in-law"]}}
+{"form": "t-kin-037", "style": "plain", "q": "Which characters are grandparents of Katherine Mayfair?", "spans": {"people": ["Katherine Mayfair"], "steps": ["grandparents"]}}
+{"form": "t-kin-037", "style": "chatty", "q": "this is deep-cut family tree stuff, but who exactly did Katherine Mayfair have for grandparents?", "spans": {"people": ["Katherine Mayfair"], "steps": ["grandparents"]}}
+{"form": "t-kin-037", "style": "terse", "q": "katherine mayfair grandparents", "spans": {"people": ["katherine mayfair"], "steps": ["grandparents"]}}
+{"form": "t-kin-037", "style": "reworded", "q": "Katherine Mayfair is a grandchild of which characters?", "spans": {"people": ["Katherine Mayfair"], "steps": ["grandchild of"]}}
+{"form": "t-kin-037", "style": "casual-names", "q": "Who are Kathy's grandma and grandpa?", "spans": {"people": ["Kathy"], "steps": ["grandma and grandpa"]}}
+{"form": "t-kin-037", "style": "free", "q": "Whose granddaughter is Mrs. Mayfair?", "spans": {"people": ["Mrs. Mayfair"], "steps": ["granddaughter"]}}
+{"form": "t-kin-038", "style": "plain", "q": "Which characters are Orson Hodge's in-laws?", "spans": {"people": ["Orson Hodge"], "steps": ["in-laws"]}}
+{"form": "t-kin-038", "style": "chatty", "q": "there must be a bunch of them, so who counts as an in-law of Orson Hodge?", "spans": {"people": ["Orson Hodge"], "steps": ["in-law"]}}
+{"form": "t-kin-038", "style": "terse", "q": "orson hodge relatives by marriage", "spans": {"people": ["orson hodge"], "steps": ["relatives by marriage"]}}
+{"form": "t-kin-038", "style": "reworded", "q": "To whom is Orson Hodge connected through marriage, meaning a spouse's family or the spouses of his own relatives?", "spans": {"people": ["Orson Hodge"], "steps": ["connected through marriage"]}}
+{"form": "t-kin-038", "style": "casual-names", "q": "who are orson's in-laws", "spans": {"people": ["orson"], "steps": ["in-laws"]}}
+{"form": "t-kin-038", "style": "free", "q": "Mother-in-law, brother-in-law, any of it: list Dr. Orson's in-laws.", "spans": {"people": ["Dr. Orson"], "steps": ["in-laws"]}}
+{"form": "t-kin-044", "style": "plain", "q": "Who are the grandparents of Zach Young?", "spans": {"people": ["Zach Young"], "steps": ["grandparents"]}}
+{"form": "t-kin-044", "style": "chatty", "q": "given how messy his backstory is, I'd love to know who Zach Young's grandparents actually are?", "spans": {"people": ["Zach Young"], "steps": ["grandparents"]}}
+{"form": "t-kin-044", "style": "terse", "q": "zach young grandmother grandfather", "spans": {"people": ["zach young"], "steps": ["grandmother grandfather"]}}
+{"form": "t-kin-044", "style": "reworded", "q": "Which characters have Zach Young as a grandson?", "spans": {"people": ["Zach Young"], "steps": ["grandson"]}}
+{"form": "t-kin-044", "style": "casual-names", "q": "Who were Zachary's grandparents?", "spans": {"people": ["Zachary"], "steps": ["grandparents"]}}
+{"form": "t-kin-044", "style": "free", "q": "Tell me Zach Young's grandmas and grandpas.", "spans": {"people": ["Zach Young"], "steps": ["grandmas and grandpas"]}}
+{"form": "t-kin-048", "style": "plain", "q": "Who are the brothers and sisters of Trip Weston?", "spans": {"people": ["Trip Weston"], "steps": ["brothers and sisters"]}}
+{"form": "t-kin-048", "style": "chatty", "q": "we don't learn loads about his family, so who are Trip Weston's siblings, half and step ones too?", "spans": {"people": ["Trip Weston"], "steps": ["siblings"]}}
+{"form": "t-kin-048", "style": "terse", "q": "trip weston siblings", "spans": {"people": ["trip weston"], "steps": ["siblings"]}}
+{"form": "t-kin-048", "style": "reworded", "q": "Trip Weston is a brother to which characters?", "spans": {"people": ["Trip Weston"], "steps": ["brother to"]}}
+{"form": "t-kin-048", "style": "casual-names", "q": "Who are Trip's brothers or sisters?", "spans": {"people": ["Trip"], "steps": ["brothers or sisters"]}}
+{"form": "t-kin-048", "style": "free", "q": "Show me Trip Weston's sibs, halves and steps included.", "spans": {"people": ["Trip Weston"], "steps": ["sibs"]}}
+{"form": "t-kin-049", "style": "plain", "q": "Which characters are grandparents to Deirdre Taylor?", "spans": {"people": ["Deirdre Taylor"], "steps": ["grandparents"]}}
+{"form": "t-kin-049", "style": "chatty", "q": "long shot since she's barely in it, but who were the grandparents of Deirdre Taylor?", "spans": {"people": ["Deirdre Taylor"], "steps": ["grandparents"]}}
+{"form": "t-kin-049", "style": "terse", "q": "deirdre taylor grandparents", "spans": {"people": ["deirdre taylor"], "steps": ["grandparents"]}}
+{"form": "t-kin-049", "style": "reworded", "q": "Of which characters was Deirdre Taylor a granddaughter?", "spans": {"people": ["Deirdre Taylor"], "steps": ["granddaughter"]}}
+{"form": "t-kin-049", "style": "casual-names", "q": "who were dierdre's grandparents", "spans": {"people": ["dierdre"], "steps": ["grandparents"]}}
+{"form": "t-kin-049", "style": "free", "q": "Deirdre Taylor's grandfather and grandmother: who are they?", "spans": {"people": ["Deirdre Taylor"], "steps": ["grandfather and grandmother"]}}
+{"form": "t-yesno-001", "style": "plain", "q": "Was Renee Perry ever an enemy of Alejandro Perez?", "spans": {"people": ["Renee Perry", "Alejandro Perez"], "steps": ["enemy"]}}
+{"form": "t-yesno-001", "style": "chatty", "q": "ok I'm blanking here, were Renee Perry and Alejandro Perez enemies at any point?", "spans": {"people": ["Renee Perry", "Alejandro Perez"], "steps": ["enemies"]}}
+{"form": "t-yesno-001", "style": "terse", "q": "renee perry alejandro perez enemies yes or no", "spans": {"people": ["renee perry", "alejandro perez"], "steps": ["enemies"]}}
+{"form": "t-yesno-001", "style": "reworded", "q": "Is there any enmity on record between Alejandro Perez and Renee Perry?", "spans": {"people": ["Renee Perry", "Alejandro Perez"], "steps": ["enmity"]}}
+{"form": "t-yesno-001", "style": "casual-names", "q": "were renee and alejandro ever foes", "spans": {"people": ["renee", "alejandro"], "steps": ["foes"]}}
+{"form": "t-yesno-001", "style": "free", "q": "Renee Perry versus Alejandro Perez. Were they at odds, yes or no?", "spans": {"people": ["Renee Perry", "Alejandro Perez"], "steps": ["at odds"]}}
+{"form": "t-yesno-002", "style": "plain", "q": "Is Gabrielle Solis related to Carlos Solis?", "spans": {"people": ["Gabrielle Solis", "Carlos Solis"], "steps": ["related"]}}
+{"form": "t-yesno-002", "style": "chatty", "q": "silly question maybe, but do Gabrielle Solis and Carlos Solis count as family to each other?", "spans": {"people": ["Gabrielle Solis", "Carlos Solis"], "steps": ["family"]}}
+{"form": "t-yesno-002", "style": "terse", "q": "gabrielle solis carlos solis relatives or not", "spans": {"people": ["gabrielle solis", "carlos solis"], "steps": ["relatives"]}}
+{"form": "t-yesno-002", "style": "reworded", "q": "Does a family tie exist between Carlos Solis and Gabrielle Solis?", "spans": {"people": ["Gabrielle Solis", "Carlos Solis"], "steps": ["family tie"]}}
+{"form": "t-yesno-002", "style": "casual-names", "q": "Are Gaby and Carlos related?", "spans": {"people": ["Gaby", "Carlos"], "steps": ["related"]}}
+{"form": "t-yesno-002", "style": "free", "q": "Gabby and Mr. Solis. Kin or not?", "spans": {"people": ["Gabby", "Mr. Solis"], "steps": ["Kin"]}}
+{"form": "t-yesno-018", "style": "plain", "q": "Is Karen McCluskey friends with Ian Hainsworth?", "spans": {"people": ["Karen McCluskey", "Ian Hainsworth"], "steps": ["friends"]}}
+{"form": "t-yesno-018", "style": "chatty", "q": "random pairing I know, but were Karen McCluskey and Ian Hainsworth ever friends?", "spans": {"people": ["Karen McCluskey", "Ian Hainsworth"], "steps": ["friends"]}}
+{"form": "t-yesno-018", "style": "terse", "q": "karen mccluskey ian hainsworth friends or not", "spans": {"people": ["karen mccluskey", "ian hainsworth"], "steps": ["friends"]}}
+{"form": "t-yesno-018", "style": "reworded", "q": "Does a friendship exist between Ian Hainsworth and Karen McCluskey?", "spans": {"people": ["Karen McCluskey", "Ian Hainsworth"], "steps": ["friendship"]}}
+{"form": "t-yesno-018", "style": "casual-names", "q": "Was Mrs. McCluskey a friend of Ian's?", "spans": {"people": ["Mrs. McCluskey", "Ian"], "steps": ["friend"]}}
+{"form": "t-yesno-018", "style": "free", "q": "Would you call McCluskey and Ian Hainsworth pals? Yes or no.", "spans": {"people": ["McCluskey", "Ian Hainsworth"], "steps": ["pals"]}}
+{"form": "t-topic-019", "style": "plain", "q": "Who sabotaged the church mission abroad?", "spans": {"topic": "church mission"}}
+{"form": "t-topic-019", "style": "chatty", "q": "I vaguely remember a storyline with a nun getting transferred out of the parish, what was that all about?", "spans": {"topic": "nun getting transferred"}}
+{"form": "t-topic-019", "style": "terse", "q": "false affair accusation priest nun", "spans": {"topic": "false affair accusation"}}
+{"form": "t-topic-019", "style": "reworded", "q": "Which characters were caught up in the lie told to the priest about an affair?", "spans": {"topic": "lie told to the priest"}}
+{"form": "t-topic-019", "style": "casual-names", "q": "who wrecked the missionary work overseas", "spans": {"topic": "missionary work"}}
+{"form": "t-topic-019", "style": "free", "q": "Somebody got a nun sent away with a made-up story. Who was involved?", "spans": {"topic": "nun sent away"}}
+{"form": "t-topic-035", "style": "plain", "q": "Who babysat for a neighbor on the show?", "spans": {"topic": "babysat"}}
+{"form": "t-topic-035", "style": "chatty", "q": "I remember something about one of the women babysitting a neighbor's little girl years back, who was that?", "spans": {"topic": "babysitting"}}
+{"form": "t-topic-035", "style": "terse", "q": "babysitter neighbor's daughter", "spans": {"topic": "babysitter"}}
+{"form": "t-topic-035", "style": "reworded", "q": "Which neighbors were linked by one of them minding the other's daughter?", "spans": {"topic": "minding the other's daughter"}}
+{"form": "t-topic-035", "style": "casual-names", "q": "Who was the sitter for the little girl next door?", "spans": {"topic": "sitter"}}
+{"form": "t-topic-035", "style": "free", "q": "There was some child-minding between two households on the street. Who was it?", "spans": {"topic": "child-minding"}}
+{"form": "t-topic-049", "style": "plain", "q": "Who got divorced after the husband walked out?", "spans": {"topic": "divorced"}}
+{"form": "t-topic-049", "style": "chatty", "q": "there's a storyline where a guy leaves his wife, they split, and then he shows up again trying to win her back, who are those two?", "spans": {"topic": "win her back"}}
+{"form": "t-topic-049", "style": "terse", "q": "husband left then divorce who", "spans": {"topic": "divorce"}}
+{"form": "t-topic-049", "style": "reworded", "q": "Which couple's marriage was dissolved once he had walked out on her?", "spans": {"topic": "marriage was dissolved"}}
+{"form": "t-topic-049", "style": "casual-names", "q": "which couple's marriage fell apart after he left", "spans": {"topic": "marriage fell apart"}}
+{"form": "t-topic-049", "style": "free", "q": "A husband leaves, the marriage ends, later he wants his ex-wife back. Who's the couple?", "spans": {"topic": "wants his ex-wife back"}}
