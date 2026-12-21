@@ -951,19 +951,33 @@ function chainAt(toks: Tok[], at: Thing): { steps: string[]; used: Set<number> }
 /** The words that deny what a verb says. */
 const DENIES = new Set(["not", "never"]);
 
+/** Are the unnamed people at `j` counted: "more people", "the most people"? Not "nobody":
+ *  "nobody worked for more people than which character" says of nobody what it asks of
+ *  the character. */
+const counted = (ws: string[], j: number): boolean => {
+  const w = ws[j - 1] ?? "";
+  return ["most", "fewest"].includes(w) || BIGGER.has(w) || SMALLER.has(w) || BIGGEST.has(w) || SMALLEST.has(w);
+};
+
 /** A kind word that is a verb names one end of a directed record by where it stands:
  *  before what it is said of ("who killed Bree's husband": killed by), or after ("who
  *  did Bree's husband kill": victims). With nothing it is said of, the subject acts
  *  ("who killed the most people": victims). */
 function sided(toks: Tok[], text: string, of?: { start: number; end: number }, from = 0): string {
   const ws = toks.map((t) => (t.inMention ? "" : t.word));
-  const end = phraseEnd(ws, text, from, from + 8, (k) => (of ? of.end <= k && subjectBefore(ws, k) < of.end : undefined));
+  // With no one spoken of, "who did the most people work for" has its own subject, the
+  // people counted, so the one asked about is at the other end.
+  const others = (k: number) => {
+    const j = subjectBefore(ws, k);
+    return j >= 0 && counted(ws, j);
+  };
+  const end = phraseEnd(ws, text, from, from + 8, (k) => (of ? of.end <= k && subjectBefore(ws, k) < of.end : others(k) ? false : undefined));
   if (end) return end;
   const act = actAt(ws, text, from);
   if (!act) return text;
   const at = act.at;
   const by = toks[act.end]?.word === "by";
-  if (!of) return act.ends[by || PASSIVE.has(toks[at - 1]?.word ?? "") ? 1 : 0]!;
+  if (!of) return act.ends[by || PASSIVE.has(toks[at - 1]?.word ?? "") || others(at) ? 1 : 0]!;
   // "anyone employing them", "did nobody kill": an unnamed person straight before the
   // verb, after what is spoken of, is the verb's subject, and what is spoken of is acted
   // on. In the passive that person is the one acted on: "by which of them was no one

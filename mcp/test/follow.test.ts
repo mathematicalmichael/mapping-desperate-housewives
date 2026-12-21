@@ -638,6 +638,12 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["Ada Vale's friends, then their dates, then the dates' parents.", form({ start: "Ada Vale", steps: "friends, dates, parents" })],
     ["Ada Vale's dates. Who are the dates' parents?", form({ start: "Ada Vale", steps: "dates, parents" })],
     ["Find Ben Vale's killer, then that killer's dates, then tell me those dates' parents.", form({ start: "Ben Vale", steps: "killer, dates, parents" })],
+    // with no one spoken of, people who are counted before the verb are its subject, and the one asked about is at the other end
+    ["which person did the most people report to", form({ steps: "employees", show: "rank" })],
+    ["name the character more people answered to than anybody else", form({ steps: "employees", show: "rank" })],
+    ["who did more people kill than anyone else", form({ steps: "killed by", show: "rank" })],
+    // "nobody" there is said what is asked of the one after "than"
+    ["nobody answered to more people than which character", form({ steps: "boss", show: "rank" })],
     // a role's verb phrase in the passive, with "by" after it, is said of the other end
     ["who among the villains was worked for by the most people", form({ start: "antagonist", steps: "employees", show: "rank" })],
     ["which villain was reported to by the most people", form({ start: "antagonist", steps: "employees", show: "rank" })],

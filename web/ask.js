@@ -3547,9 +3547,17 @@
     return { steps, used };
   }
   var DENIES = new Set(["not", "never"]);
+  var counted = (ws, j) => {
+    const w = ws[j - 1] ?? "";
+    return ["most", "fewest"].includes(w) || BIGGER.has(w) || SMALLER.has(w) || BIGGEST.has(w) || SMALLEST.has(w);
+  };
   function sided(toks, text, of, from = 0) {
     const ws = toks.map((t) => t.inMention ? "" : t.word);
-    const end = phraseEnd(ws, text, from, from + 8, (k) => of ? of.end <= k && subjectBefore(ws, k) < of.end : undefined);
+    const others = (k) => {
+      const j = subjectBefore(ws, k);
+      return j >= 0 && counted(ws, j);
+    };
+    const end = phraseEnd(ws, text, from, from + 8, (k) => of ? of.end <= k && subjectBefore(ws, k) < of.end : others(k) ? false : undefined);
     if (end)
       return end;
     const act = actAt(ws, text, from);
@@ -3558,7 +3566,7 @@
     const at = act.at;
     const by = toks[act.end]?.word === "by";
     if (!of)
-      return act.ends[by || PASSIVE.has(toks[at - 1]?.word ?? "") ? 1 : 0];
+      return act.ends[by || PASSIVE.has(toks[at - 1]?.word ?? "") || others(at) ? 1 : 0];
     const someone = subjectBefore(ws, at);
     if (someone >= of.end) {
       const be = ws[someone - 1] === "no" ? someone - 2 : someone - 1;
