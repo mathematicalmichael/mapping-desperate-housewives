@@ -10,9 +10,9 @@
     },
     groups: {
       child: "child children kid kids teen teens teenager teenagers son sons daughter daughters youngster youngsters kiddo kiddos",
-      antagonist: "antagonist antagonists villain villains baddie baddies bad enemy enemies criminal criminals killer killers",
+      antagonist: "antagonist antagonists villain villains baddie baddies bad enemy enemies criminal criminals killer killers evil villainous",
       spouse: "spouse spouses husband husbands partner partners",
-      housewife: "housewife housewives wife wives main lead leads protagonist protagonists",
+      housewife: "housewife housewives wife wives main lead leads leading protagonist protagonists",
       neighbor: "neighbor neighbors neighbour neighbours resident residents",
       romance: "romance romances lover lovers boyfriend boyfriends girlfriend girlfriends",
       family: "family families relative relatives parent parents",
@@ -23,7 +23,7 @@
     group_phrases: {
       antagonist: ["bad guys"],
       child: ["young ones", "younger generation"],
-      housewife: ["desperate housewives"]
+      housewife: ["desperate housewives", "main women", "leading ladies", "main ladies", "leading women"]
     },
     types: [
       "family",
@@ -188,6 +188,10 @@
       {
         label: "romantic (affair)",
         words: "affair affairs cheat cheated cheating mistress slept sleep sleeping fling hookup adultery unfaithful infidelity extramarital liaison liaisons tryst trysts",
+        phrases: [
+          "sneak around",
+          "snuck around"
+        ],
         type: "romantic",
         kinds: [
           "affair"
@@ -203,7 +207,12 @@
           "goes out with",
           "going out with",
           "went out with",
-          "gone out with"
+          "gone out with",
+          "seeing each other",
+          "seeing one another",
+          "go out together",
+          "going out together",
+          "went out together"
         ],
         type: "romantic",
         kinds: [
@@ -256,7 +265,11 @@
       },
       {
         label: "antagonistic (rival)",
-        words: "rival rivals rivalry rivalries competitor competitors compete competes competed competing competition",
+        words: "rival rivals rivalry rivalries competitor competitors compete competes competed competing competition vie vies vied vying",
+        phrases: [
+          "compete against",
+          "compete with"
+        ],
         type: "antagonistic",
         kinds: [
           "rival"
@@ -271,7 +284,8 @@
           "bad blood with",
           "have it in for",
           "has it in for",
-          "had it in for"
+          "had it in for",
+          "up against"
         ],
         type: "antagonistic"
       },
@@ -290,7 +304,8 @@
         phrases: [
           "work with",
           "work alongside",
-          "in business with"
+          "in business with",
+          "work together"
         ],
         type: "employment",
         kinds: [
@@ -444,7 +459,7 @@
     ],
     questions: {
       takes_kind_before: "partner partners",
-      whole_kind: "affair affairs cheat cheated cheating fling flings marriage marriages married marry wedding weddings divorce divorces divorced dating dated romance romances romantic murder murders murdered murderer murderers kill killed killing killings victim victims sibling siblings friendship friendships friends rivalry rivalries rival rivals feud feuds family families relatives coworker coworkers colleague colleagues employee employees hired"
+      whole_kind: "affair affairs cheat cheated cheating fling flings marriage marriages married marry wedding weddings divorce divorces divorced dating dated romance romances romantic murder murders murdered murderer murderers kill killed killing killings victim victims sibling siblings friendship friendships friends rivalry rivalries rival rivals feud feuds family families relatives coworker coworkers colleague colleagues employee employees hired workmate workmates infidelity liaison liaisons tryst trysts homicide homicides"
     },
     names: {
       titles: "mr mrs ms miss dr doctor detective det father sister reverend rev judge principal mama officer nurse aunt uncle",

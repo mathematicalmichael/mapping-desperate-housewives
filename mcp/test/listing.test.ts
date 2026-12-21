@@ -50,6 +50,25 @@ describe("words about the list itself name no topic", () => {
   });
 });
 
+describe("phrases and words the schema gives for a kind or a group", () => {
+  test.each([
+    ["which couples were seeing each other", relationships({ kind: "seeing each other" })],
+    ["who was sneaking around with who in season 2", relationships({ kind: "sneaking around", season: 2 })],
+    ["who is vying with who", relationships({ kind: "vying" })],
+    ["all the trysts in season 1", relationships({ kind: "trysts", season: 1 })],
+    ["who are the leading ladies", characters({ group: "leading ladies" })],
+    ["the evil characters in season 3", characters({ group: "evil", season: 3 })],
+  ])("%s", (question, expected) => {
+    expect(routeByRules(kg, question)).toEqual(expected);
+  });
+
+  test("of a person too", () => {
+    expect(routeByRules(kg, "who was Ada Vale up against in season 2")).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale", kind: "up against", season: 2 } }]);
+    // "off" alone is no word for a killing.
+    expect(routeByRules(kg, "who saw Ada Vale off")[0]!.arguments.kind).toBeUndefined();
+  });
+});
+
 describe("what is said before the question opens sets the scene", () => {
   test.each([
     ["before I forget, which teens are in season 2?", characters({ group: "teens", season: 2 })],
