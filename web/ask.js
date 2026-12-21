@@ -334,6 +334,7 @@
       {
         label: "employment",
         words: "work works worked working job jobs employment professional career professionally",
+        ties: "work job jobs employment career",
         type: "employment"
       }
     ],
@@ -1414,6 +1415,7 @@
   var IN_LAW = /\b(?:(?:step)?(?:mother|father|sister|brother|son|daughter|parents?)[- ]in[- ]laws?|in-?laws?)\b/gi;
   var ANY_WORDS = ["relationship", "relationships", "connection", "connections", "connected", "tie", "ties", "link", "links", "everyone", "all", "any", "people"];
   var ANY_KIND = new Set(ANY_WORDS.map(stem));
+  var TIE_WORDS = new Map(SCHEMA.terms.flatMap((t) => wordList(t.ties ?? "").map((w) => [w, t.type])));
   var namesAnyKind = (word) => ANY_KIND.has(stem(word.toLowerCase()));
   function vocabularyStem(word) {
     const s = key(word.toLowerCase());

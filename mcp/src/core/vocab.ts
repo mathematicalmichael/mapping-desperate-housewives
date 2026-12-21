@@ -4,7 +4,7 @@
 // free text and normalise it here.
 
 import { reads } from "./lexicon.ts";
-import { DIRECTED_KINDS, PERIOD, SCHEMA, formerOf, pattern } from "./schema.ts";
+import { DIRECTED_KINDS, PERIOD, SCHEMA, formerOf, pattern, wordList } from "./schema.ts";
 import type { RelType } from "./types.ts";
 
 const STOP = new Set(
@@ -656,6 +656,13 @@ export const IN_LAW = /\b(?:(?:step)?(?:mother|father|sister|brother|son|daughte
 /** Words that ask for relationships in general and so filter nothing. */
 const ANY_WORDS = ["relationship", "relationships", "connection", "connections", "connected", "tie", "ties", "link", "links", "everyone", "all", "any", "people"];
 const ANY_KIND = new Set(ANY_WORDS.map(stem));
+/** The words that name a tie itself and never a person in it ("job", "work", "career"),
+ *  as the schema lists them on a term (`ties`), each with the type of its term. They are
+ *  matched as written: "worked" is not "work". */
+const TIE_WORDS = new Map(SCHEMA.terms.flatMap((t) => wordList(t.ties ?? "").map((w) => [w, t.type] as const)));
+/** The type of the tie the word names, where it names a tie and no person. */
+export const tieNamed = (word: string): string | undefined => TIE_WORDS.get(word.toLowerCase());
+
 /** Is the word one that names relationships as such ("relationship", "ties", "linked")? */
 export const namesAnyKind = (word: string): boolean => ANY_KIND.has(stem(word.toLowerCase()));
 
