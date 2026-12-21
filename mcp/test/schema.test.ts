@@ -57,6 +57,24 @@ test("every group can be asked for by its own name and by its words", () => {
   }
 });
 
+test("a group's phrase is two or more words, belongs to one group, term or role, and reads as the group", () => {
+  const others = new Set([...SCHEMA.terms, ...SCHEMA.roles].flatMap((t) => t.phrases ?? []).map((p) => p.split(" ").map(stem).join(" ")));
+  const owner = new Map<string, string>();
+  for (const [group, phrases] of Object.entries(SCHEMA.group_phrases ?? {})) {
+    expect([group, group in SCHEMA.groups]).toEqual([group, true]);
+    for (const p of phrases) {
+      expect([p, /^[a-z]+( [a-z]+)+$/.test(p)]).toEqual([p, true]);
+      const key = p.split(" ").map(stem).join(" ");
+      expect([p, owner.get(key), others.has(key)]).toEqual([p, undefined, false]);
+      owner.set(key, group);
+      expect([p, toGroup(p)]).toEqual([p, group]);
+      // In a sentence, and in the singular.
+      expect([p, toGroup(`who are the ${p} of the show`)]).toEqual([p, group]);
+      expect([p, toGroup(p.replace(/s$/, ""))]).toEqual([p, group]);
+    }
+  }
+});
+
 test("the period's name is one lower-case word and its range is whole numbers", () => {
   // The name goes into regular expressions unescaped, and its first letter is the short
   // form ("s3").

@@ -577,14 +577,16 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["which villains killed but didn't marry", "search_story"],
     // Not a question about who.
     ["what do the housewives think about marriage", "search_story"],
-    // A kind word from before the question opened is not said of the group.
-    ["there are so many children here, who are all the kids", "search_story"],
-    // "each other" names no group.
-    ["who were rivals with each other in season 2", "search_story"],
+    // A kind word from before the question opened is not said of the group: the question
+    // asks for the group, and what came before it set the scene.
+    ["there are so many children here, who are all the kids", "list_characters"],
+    // "each other" names no group: it asks for the rivals two by two.
+    ["who were rivals with each other in season 2", "list_relationships"],
     // A role with no other end to ask for.
     ["which of the housewives was never a wife to anyone", "search_story"],
     // After an article, a group word before one that names people describes them.
-    ["who had the family feuds", "list_relationships"],
+    // Two kinds between them are not one kind to list.
+    ["who had the family feuds", "search_story"],
     ["all the affairs", "list_relationships"],
     ["the garden party", "search_story"],
   ])("%s stays with %s", (q, tool) => {

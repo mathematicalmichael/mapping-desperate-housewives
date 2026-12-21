@@ -93,6 +93,53 @@ Both groups are complete; neither is cut to a number.
 They are ordered by first season, then by how connected the two people are.
 A season alone ("relationships in season 2") lists everything active in that season.
 
+### A question that asks for a list
+
+A question that names no one asks for a list when every word in it that is not filler names a group ("the kids"), a whole kind of relationship ("the affairs"), or only says "list them" ("who appears in season 3").
+Any other word makes it a topic, and a topic is searched for: "affairs in the garden" is a search.
+
+Which words count is decided on the question itself, not on what was said before it.
+
+- **What comes before the question opens sets the scene.**
+  "For my notes, which teens are in season 2?" asks what "which teens are in season 2?" asks, and "my notes" is no topic.
+  A question opens at a question word that begins a clause, or at the verb a question begins with ("does", "is", "have").
+- **A request opens a question as those verbs do.**
+  "I only just got to season 3, so could you tell me who the villains are?" opens at "could".
+- **A question word in the middle of a clause opens the question when nothing before it could be what it is said of.**
+  "I keep wondering which marriages there were" opens at "which"; in "the kids who were married" the "who" is a relative, and the words after it say something of the kids.
+- **A question that names nothing to list leans on the scene.**
+  "The neighbors in season 2, who are they?" lists the neighbors, and there every word counts as before.
+  What a question can name is a group, a kind of relationship, or people at large ("which characters", "everyone").
+
+A group may be said in more than one word, and then the words together are the group and none of them a topic: "who are the bad guys".
+Those phrases are the dataset's, so the schema lists them (`group_phrases`), as it lists the phrases for a kind.
+
+Some phrases name no topic either, and a question made of them and of a group or a kind still asks for a list.
+They are four short lists in `router.ts`, matched as whole phrases, so "which weddings took place" is a list and "who took the kids" is a search.
+
+| The phrase says | Examples | So |
+|---|---|---|
+| only that someone is there | "show up", "turn up", "are seen", "are present", "part of", "count as", "counted among", "make up" | "which teens turn up in season 3" lists the teens |
+| only that a relationship was so | "took place", "on record", "ended up", "as in" | "which divorces are on record" lists the divorces |
+| the whole show | "across the whole series", "over its entire run" | no season is meant |
+| how the seasons named go together | "in either", "in at least one of them", "inclusive" | several seasons are read as any one of them already |
+
+A question that says something was so and names no kind is not a list of characters: "what took place in season 3" stays a search.
+
+Many words name a group and a kind of relationship both: "coworkers", "spouses", "killers".
+Such a word is the group, as in "who are the coworkers in season 3", unless the question asks for people two by two, which only a relationship answers.
+It does so in four ways:
+
+| The question has | Example | Lists |
+|---|---|---|
+| a word for pairs | "pairs of spouses", "which couples were married", "coworkers with each other", "colleagues of one another" | the marriages, the coworker ties |
+| two question words | "who was coworkers with who", "who went out with who" | the ties of that kind |
+| the word bare after "be" | "who were coworkers in season 3" | the coworker ties; "who are **the** coworkers" lists the group |
+| a word beside it that names the same kind and no group | "killers and victims" | the killings |
+
+The words must name one kind between them, and one group.
+"Marriages and divorces" are two kinds and "husbands and wives" two groups, and neither is a list this tool can give in one answer, so both are searches.
+
 ### A search says how many it found
 
 `search_story` returns its best matches, at most eight, and counts everything that matched: "Showing the best 8 of 32 relationships that mention "blackmail". Give a limit of 32 to see them all."
@@ -267,8 +314,13 @@ A word that is near filler words only is passed over as it was before, mistyped 
 What this cannot see is a slip that makes another word the system knows: "ben" for "been" is a name, and "season" for "seasons" is a season.
 
 The story's text is the only dictionary there is, so a real word that it does not use and that is one slip from a word the rules read is taken for that word: "chat" for "cheat", "shade" for "share".
-On 7,476 questions written without typing errors (`train/questions.jsonl`) that happens in 14, and about 20 more have a real typing error or another spelling in them ("wich", "conection", "counsellor", "Gabriele", "McDermot").
+On 7,476 questions written without typing errors (`train/questions.jsonl`) that happens in 16, and about 20 more have a real typing error or another spelling in them ("wich", "conection", "counsellor", "Gabriele", "McDermot").
 In a further 20 or so, most of them not about the show at all, a word such as "fan" or "page" in a question that names no one is said back as not understood.
+
+A hyphen is a spelling too.
+A word of the vocabulary written with a hyphen inside it is that word: "co-workers" is "coworkers", and "boy-friend" is "boyfriend" and not a friend.
+Nothing is noted for it, since nothing was mistyped.
+A hyphen between two words that are each of the vocabulary stays ("ex-husband"), as does "in-law", and any other hyphen parts two words as it always did.
 
 ### Size
 

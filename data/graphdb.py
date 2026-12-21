@@ -89,18 +89,23 @@ def schema_problems(schema=SCHEMA):
     # A phrase is a kind, or one end of a kind, said in more than one word ("went out
     # with", "killed by"). It reads as its term or role by way of that entry's first
     # word, and like a word it belongs to one entry only.
+    # A group has phrases too ("bad guys"), listed apart in group_phrases under the
+    # group's name, and a phrase belongs to one term, role or group.
     seen = {}
-    for key in ("terms", "roles"):
-        for entry in schema[key]:
-            for phrase in entry.get("phrases", []):
-                where = f"{key} {entry['label']!r}"
-                parts = phrase.split() if isinstance(phrase, str) else []
-                if len(parts) < 2 or phrase != " ".join(parts) or not all(part.isalpha() and part.islower() for part in parts):
-                    found.append(f"schema: {where} has the phrase {phrase!r}, which must be two or more lower-case words with one space between")
-                elif phrase in seen:
-                    found.append(f"schema: the phrase {phrase!r} is in {seen[phrase]} and in {where}")
-                else:
-                    seen[phrase] = where
+    listed = [(f"{key} {entry['label']!r}", entry.get("phrases", [])) for key in ("terms", "roles") for entry in schema[key]]
+    for group, phrases in schema.get("group_phrases", {}).items():
+        if group not in schema["groups"]:
+            found.append(f"schema: group_phrases names {group!r}, which is not a group")
+        listed.append((f"group_phrases {group!r}", phrases if isinstance(phrases, list) else [phrases]))
+    for where, phrases in listed:
+        for phrase in phrases:
+            parts = phrase.split() if isinstance(phrase, str) else []
+            if len(parts) < 2 or phrase != " ".join(parts) or not all(part.isalpha() and part.islower() for part in parts):
+                found.append(f"schema: {where} has the phrase {phrase!r}, which must be two or more lower-case words with one space between")
+            elif phrase in seen:
+                found.append(f"schema: the phrase {phrase!r} is in {seen[phrase]} and in {where}")
+            else:
+                seen[phrase] = where
     return found
 
 

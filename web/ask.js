@@ -20,6 +20,10 @@
       outsider: "outsider outsiders other others",
       narrator: "narrator narrators"
     },
+    group_phrases: {
+      antagonist: ["bad guys"],
+      housewife: ["desperate housewives"]
+    },
     types: [
       "family",
       "romantic",
@@ -1241,12 +1245,18 @@
     const others = [...new Set(SCHEMA.terms.map((t) => t.type))].filter((t) => t !== own?.type);
     return `"${word}" on its own does not say which kind of relationship. It takes its kind from the word before it${own && before ? `: "${before} ${word}" is ${own.label}` : ""}; other readings are ${others.join(", ")}. Say which.`;
   }
+  function unhyphened(text) {
+    if (!text.includes("-"))
+      return text;
+    const inLaw = new RegExp(`^(?:${IN_LAW.source})$`, "i");
+    return text.replace(/\b([a-z]+)-([a-z]+)\b/gi, (typed, a, b) => vocabularyForm(a + b) && !(vocabularyForm(a) && vocabularyForm(b)) && !inLaw.test(typed) ? a + b : typed);
+  }
   var IN_LAW = /\b(?:(?:step)?(?:mother|father|sister|brother|son|daughter|parents?)[- ]in[- ]laws?|in-?laws?)\b/gi;
   var ANY_WORDS = ["relationship", "relationships", "connection", "connections", "connected", "tie", "ties", "link", "links", "everyone", "all", "any", "people"];
   var ANY_KIND = new Set(ANY_WORDS.map(stem));
   function vocabularyStem(word) {
     const s = stem(word.toLowerCase());
-    return KIND_BY_WORD.has(s) || ROLE_BY_WORD.has(s) || GROUP_BY_WORD.has(s) || ANY_KIND.has(s) || TAKES_KIND_BEFORE.has(s) || PHRASE_STEMS.has(s) && !isStopword(word.toLowerCase()) ? s : undefined;
+    return KIND_BY_WORD.has(s) || ROLE_BY_WORD.has(s) || GROUP_BY_WORD.has(s) || ANY_KIND.has(s) || TAKES_KIND_BEFORE.has(s) || (PHRASE_STEMS.has(s) || GROUP_PHRASE_STEMS.has(s)) && !isStopword(word.toLowerCase()) ? s : undefined;
   }
   function formsOf(word) {
     const w = word.toLowerCase();
@@ -1286,14 +1296,16 @@
       SCHEMA.questions.whole_kind,
       SCHEMA.questions.takes_kind_before ?? "",
       ...ANY_WORDS,
-      ...[...SCHEMA.terms, ...SCHEMA.roles].flatMap((t) => t.phrases ?? []).flatMap((p) => words(p)).filter((w) => !isStopword(w))
+      ...[...SCHEMA.terms, ...SCHEMA.roles].flatMap((t) => t.phrases ?? []).flatMap((p) => words(p)).filter((w) => !isStopword(w)),
+      ...GROUP_PHRASE_WORDS
     ].flatMap((ws) => ws.split(/\s+/).filter(Boolean)).flatMap(formsOf));
     const w = word.toLowerCase();
     return forms.has(w) ? vocabularyStem(w) : undefined;
   }
-  function toKind(v) {
-    if (typeof v !== "string")
+  function toKind(said) {
+    if (typeof said !== "string")
       return null;
+    const v = unhyphened(said);
     const own = KINDS.find((k) => k.label === v.trim().toLowerCase());
     if (own)
       return { label: own.label, ...own.filter };
@@ -1387,6 +1399,14 @@
   for (const [g, ws] of GROUPS)
     for (const w of ws.split(" "))
       GROUP_BY_WORD.set(stem(w), g);
+  var GROUP_PHRASES = Object.entries(SCHEMA.group_phrases ?? {}).flatMap(([group, phrases]) => phrases.map((p) => ({ stems: words(p).map(stem), group }))).sort((a, b) => b.stems.length - a.stems.length);
+  var GROUP_PHRASE_WORDS = Object.values(SCHEMA.group_phrases ?? {}).flat().flatMap((p) => words(p)).filter((w) => !isStopword(w));
+  var GROUP_PHRASE_STEMS = new Set(GROUP_PHRASE_WORDS.map(stem));
+  reads(GROUP_PHRASE_WORDS);
+  var groupPhraseAt = (stems, i) => GROUP_PHRASES.find((p) => p.stems.every((s, k) => stems[i + k] === s));
+  function groupPhraseLength(ws, i) {
+    return groupPhraseAt(ws.map(stem), i)?.stems.length ?? 0;
+  }
   var KIND_WORDS = KINDS.flatMap((k) => k.words.split(" "));
   var PLAIN_FORMS = new Set(KIND_WORDS.filter((w) => !/(ed|ings?)$/.test(w)).map(stem));
   var VERB_STEMS = new Set(KIND_WORDS.filter((w) => /(ed|ing)$/.test(w)).map(stem).filter((w) => PLAIN_FORMS.has(w)));
@@ -1401,8 +1421,13 @@
   function toGroup(v, known = []) {
     if (typeof v !== "string")
       return;
-    const toks = words(v).map(stem);
+    const toks = words(unhyphened(v)).map(stem);
     const knownByStem = new Map([...known].map((g) => [stem(g.toLowerCase()), g]));
+    for (let i = 0;i < toks.length; i++) {
+      const phrase = groupPhraseAt(toks, i);
+      if (phrase)
+        return phrase.group;
+    }
     for (const t of toks) {
       const hit = knownByStem.get(t) ?? GROUP_BY_WORD.get(t);
       if (hit)
@@ -2653,7 +2678,7 @@
   var RULES = { leadingPossessiveSlip: true };
   function read(kg, typed) {
     const spelt = respell(kg, typed);
-    const question = spelt.text;
+    const question = unhyphened(spelt.text);
     const s = seasonsInText(question);
     const text = s.rest;
     const readable = !!s.seasons && s.seasons.length > 0 && s.seasons.every(inPeriod) && !s.unread;
@@ -2784,7 +2809,7 @@
     const after = sure ? phrases.filter((p) => p.start > at) : [];
     return after.length ? after : phrases;
   }
-  var OPENING_VERBS = new Set(["is", "are", "was", "were", "do", "does", "did", "has", "have", "had"]);
+  var OPENING_VERBS = new Set(["is", "are", "was", "were", "do", "does", "did", "has", "have", "had", "can", "could", "would"]);
   var ONE_TIE = new Set(["relationship", "connection", "tie", "link", "bond"]);
   var BIGGEST = new Set(["greatest", "largest", "biggest", "highest"]);
   var SMALLEST = new Set(["smallest", "lowest"]);
@@ -3358,6 +3383,80 @@
       return call(group, [last]);
     return;
   }
+  var AT_LARGE = new Set([...SPOKEN_OF, "everyone", "everybody", "anyone", "anybody", "cast"]);
+  var IS_THERE = ["show|shows|showed|showing up", "turn|turns|turned|turning up", "is|are|was|were|be|been seen|present|featured", "part of", "count|counts|counted as|among", "make|makes|made|making up"];
+  var WAS_SO = ["take|takes|took|taking place", "on record", "end|ends|ended|ending up", "wind|winds|wound|winding up", "as in"];
+  var WHOLE_SHOW = ["across|over|throughout the|its whole|entire series|show|run", "whole|entire series|show|run", "run of", "series", "throughout"];
+  var SEASONS_TOGETHER = ["at least one", "either one", "either", "inclusive"];
+  var IN_PAIRS = ["pair|pairs|pairing|pairings", "couple|couples", "each other", "one another"];
+  var BE = new Set(["is", "are", "was", "were", "been"]);
+  var spelt = (list) => list.flatMap((p) => p.split(" ").reduce((all, alts) => all.flatMap((a) => alts.split("|").map((w) => [...a, w])), [[]]));
+  var NO_TOPIC = { there: spelt(IS_THERE), so: spelt(WAS_SO), whole: spelt(WHOLE_SHOW), together: spelt(SEASONS_TOGETHER), pairs: spelt(IN_PAIRS) };
+  var phraseOf = (phrases, ws, i) => Math.max(0, ...phrases.filter((p) => p.every((w, k) => ws[i + k] === w)).map((p) => p.length));
+  function askedWords(r, groups) {
+    const toks = tokens(r);
+    const lists = (t) => AT_LARGE.has(t.word) || !isStopword(t.word) && (!!toGroup(t.word, groups) || toKind(t.word) !== undefined);
+    const { at, sure } = opening(toks);
+    const opens = at > 0 && (sure || !toks.slice(0, at).some(lists)) && toks.slice(at).some(lists);
+    return r.raw.slice(opens ? at : 0).flatMap((w) => words(w));
+  }
+  function listCall(kg, r) {
+    const withSeason = (args) => r.season !== undefined ? { ...args, season: r.season } : args;
+    const groups = new Set(kg.characters.map((c) => c.group));
+    const ws = askedWords(r, groups);
+    const named = [];
+    let listing = false;
+    let so = false;
+    let pairs = ws.filter((w) => ["who", "whom", "whose"].includes(w)).length > 1;
+    for (let i = 0;i < ws.length; ) {
+      const [what, n] = Object.entries(NO_TOPIC).map(([k, ps]) => [k, phraseOf(ps, ws, i)]).reduce((a, b) => b[1] > a[1] ? b : a);
+      if (n) {
+        if (what === "so")
+          so = true;
+        if (what === "pairs")
+          pairs = true;
+        i += n;
+        continue;
+      }
+      const together = groupPhraseLength(ws, i);
+      if (together) {
+        const text = ws.slice(i, i + together).join(" ");
+        named.push({ text, group: toGroup(text, groups), kind: undefined, whole: false, bare: false });
+        i += together;
+        continue;
+      }
+      const run = phraseLength(ws, i);
+      const text = ws.slice(i, i + Math.max(run, 1)).join(" ");
+      const bare = BE.has(ws[i - 1] ?? "");
+      i += Math.max(run, 1);
+      if (run < 2) {
+        if (LISTING.has(stem(text)))
+          listing = true;
+        if (isStopword(text) || LISTING.has(stem(text)) || AT_LARGE.has(text))
+          continue;
+      }
+      const group = run < 2 ? toGroup(text, groups) : undefined;
+      const kind = toKind(text);
+      if (!group && kind === undefined)
+        return;
+      const whole = kind ? text.split(" ").find((w) => WHOLE_KIND.has(stem(w))) : undefined;
+      named.push({ text: whole ?? text, group, kind, whole: !!whole, bare });
+    }
+    const same = (xs) => xs.every((x) => x === xs[0]);
+    const two = pairs || named.length > 0 && named.every((n) => n.bare && n.whole);
+    if (!so && !two && named.every((n) => n.group) && same(named.map((n) => n.group)) && (named.length || listing || r.season !== undefined)) {
+      return { name: "list_characters", arguments: withSeason(named.length ? { group: named[0].text } : {}) };
+    }
+    const kinds = named.flatMap((n) => n.kind ? [n.kind] : []);
+    if (!named.length || named.some((n) => n.kind === undefined))
+      return;
+    if (!kinds.length)
+      return r.season !== undefined ? { name: "list_relationships", arguments: withSeason({}) } : undefined;
+    const whole = named.find((n) => n.whole);
+    if (!same(kinds.map((k) => `${k.type} ${k.kinds?.join(" ") ?? ""}`)) || !(whole || two))
+      return;
+    return { name: "list_relationships", arguments: withSeason({ kind: (whole ?? named.find((n) => n.kind)).text }) };
+  }
   reads([
     ...LISTING_WORDS,
     ...PASSIVE,
@@ -3388,7 +3487,9 @@
     ...OPENERS,
     ...SPOKEN_OF,
     ...FURTHER,
-    ..."most fewest least many than both common mutual same share shares shared each other single among with without whose out not children people men women".split(" ")
+    ..."most fewest least many than both common mutual same share shares shared each other single among with without whose out not children people men women".split(" "),
+    ...AT_LARGE,
+    ...Object.values(NO_TOPIC).flat(2).filter((w) => !isStopword(w))
   ]);
   var handOn = (r, calls) => {
     const { respelt, unread } = r.spelt;
@@ -3416,17 +3517,9 @@
       }
       return [relationshipsOf2(r, only.character, kindSaid(r))];
     }
-    const groups = new Set(kg.characters.map((c) => c.group));
-    const groupWord = r.content.find((w) => toGroup(w, groups));
-    if (r.content.every((w) => toGroup(w, groups) || LISTING.has(stem(w))) && (r.content.length || r.season !== undefined)) {
-      return [{ name: "list_characters", arguments: withSeason(groupWord ? { group: groupWord } : {}) }];
-    }
-    const anyKind = (w) => toKind(w) === null;
-    const names = (w) => WHOLE_KIND.has(stem(w)) && !!toKind(w);
-    const kindNamed = r.content.find(names);
-    if (r.content.length && r.content.every((w) => names(w) || anyKind(w) || LISTING.has(stem(w))) && (kindNamed || r.content.some(anyKind) && r.season !== undefined)) {
-      return [{ name: "list_relationships", arguments: withSeason(kindNamed ? { kind: kindNamed } : {}) }];
-    }
+    const list = listCall(kg, r);
+    if (list)
+      return [list];
     if (r.content.length && r.content.length <= 3) {
       const m = resolveName(kg, r.content.join(" "));
       if (m && (m.score >= 0.7 || m.score >= 0.55 && r.content.some((w) => nameLike(kg, w))))
