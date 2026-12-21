@@ -3759,7 +3759,7 @@
       const next = phrases.find((p) => p.start === i + 1);
       if (i > 0 && !t.comma && next && namesPeople(toks[i + 1].core))
         return 0;
-      return i === lead || toks[i - 1]?.word === "the" ? 1 : 0;
+      return i === lead || ["the", "every", "each"].includes(toks[i - 1]?.word ?? "") ? 1 : 0;
     };
     const first = (from, to) => {
       for (const sure of [2, 1])

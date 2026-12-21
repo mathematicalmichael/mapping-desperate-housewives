@@ -311,7 +311,7 @@ The rules read a question into the form by a closed set of signs (`formCall` in 
 | a group word and then a word that names people, with nothing else | the same | "villains victims" |
 
 Many words name both a group and a kind ("kids", "husbands", "enemies").
-Such a word is the group when it is a possessive, follows "which", is what "of" or "among" points at, has "the" before it ("who did the kids marry") or leads the question ("kids who never married"); after an article and straight before a word that names people it only describes them ("the family feuds").
+Such a word is the group when it is a possessive, follows "which", is what "of" or "among" points at, has "the", "every" or "each" before it ("who did the kids marry", "every villain with no spouse") or leads the question ("kids who never married"); after an article and straight before a word that names people it only describes them ("the family feuds").
 "One of the kids" and "any of the kids" are the kids.
 "Each housewife" is the housewives ("each" makes a pronoun only of "other"), and so is "some neighbors" at the head of the question; a possessive on a season phrase goes with the phrase ("season 3's villains").
 "Who employed the housewives" is a question about the housewives too: a verb form before the group is said of it, and only the word straight after the group can make a describing word of it ("who have the villains dated or had affairs with").

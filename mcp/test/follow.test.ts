@@ -543,6 +543,9 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["show me each housewife without a single person employed by her", form({ start: "housewife", steps: "employees", show: "none" })],
     ["some villains had friends in season 2 and some had none. who are the ones with none?", form({ start: "antagonist", steps: "friends", show: "none", seasons: 2 })],
     ["season 2's villains: which of them never married", form({ start: "antagonist", steps: "married", show: "none", seasons: 2 })],
+    // a word that names a group and a kind is the group after "every" or "each", as after "the"
+    ["show me every villain who has zero friends", form({ start: "antagonist", steps: "friends", show: "none" })],
+    ["give me every kid with nobody as a boss", form({ start: "child", steps: "boss", show: "none" })],
     // a clause with two auxiliaries is a step as one with one is
     ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
     ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],

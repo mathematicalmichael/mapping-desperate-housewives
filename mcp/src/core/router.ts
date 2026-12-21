@@ -1268,7 +1268,7 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
     // people describes them, and is not a group of its own.
     const next = phrases.find((p) => p.start === i + 1);
     if (i > 0 && !t.comma && next && namesPeople(toks[i + 1]!.core)) return 0;
-    return i === lead || toks[i - 1]?.word === "the" ? 1 : 0;
+    return i === lead || ["the", "every", "each"].includes(toks[i - 1]?.word ?? "") ? 1 : 0;
   };
   const first = (from: number, to: number): number => {
     for (const sure of [2, 1]) for (let i = from; i < to; i++) if (sign(i) === sure) return i;
