@@ -5,6 +5,9 @@
 //                      [--jobs N]               processes asking the model at once; default 3
 //                      [--max-new N]            tokens the model may write per question; default 384
 //                      [--verbose]              each dev question that is not correct
+//                      [--questions FILE]       other questions in the same form, such as
+//                                               eval/questions.typos-words.jsonl
+//                      [--rules-only]           no model: the rules' scores on those questions
 //
 // Four ways of answering are scored on the same questions:
 //
@@ -52,15 +55,16 @@ if (process.argv.includes("--worker")) {
   process.exit(0);
 }
 
-const weights = arg("--weights");
-if (!weights || !existsSync(weights)) throw new Error("--weights takes a .cact file");
+const rulesOnly = process.argv.includes("--rules-only");
+const weights = arg("--weights") ?? "";
+if (!rulesOnly && !existsSync(weights)) throw new Error("--weights takes a .cact file");
 const tools = JSON.parse(readFileSync(arg("--tools") ?? join(import.meta.dir, "out", "closed.tools.json"), "utf8")) as unknown[];
 const split = arg("--split") ?? "dev";
 const jobs = Number(arg("--jobs") ?? 3);
 const maxNew = Number(arg("--max-new") ?? 384);
 const verbose = process.argv.includes("--verbose");
 
-const rows: Row[] = readFileSync(resolve(REPO_ROOT, "eval/questions.jsonl"), "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l));
+const rows: Row[] = readFileSync(arg("--questions") ?? resolve(REPO_ROOT, "eval/questions.jsonl"), "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l));
 const selected = rows.filter((r) => split === "all" || r.split === split);
 const kg = loadFromDisk();
 
@@ -68,13 +72,13 @@ const kg = loadFromDisk();
 
 const dir = join(import.meta.dir, "out", "cache");
 mkdirSync(dir, { recursive: true });
-const key = Bun.hash(Buffer.concat([readFileSync(weights), Buffer.from(JSON.stringify([tools, maxNew]))])).toString(36);
+const key = rulesOnly ? "none" : Bun.hash(Buffer.concat([readFileSync(weights), Buffer.from(JSON.stringify([tools, maxNew]))])).toString(36);
 const fileOf = (held: boolean) => join(dir, `${key}${held ? `.${HELD_OUT}` : ""}.json`);
 const cache = new Map<boolean, Record<string, Withheld>>();
 for (const held of [false, true]) cache.set(held, existsSync(fileOf(held)) ? JSON.parse(readFileSync(fileOf(held), "utf8")) : {});
 const heldOut = (row: Row) => row.split === HELD_OUT;
 
-const missing = selected.filter((r) => !cache.get(heldOut(r))![r.q]);
+const missing = rulesOnly ? [] : selected.filter((r) => !cache.get(heldOut(r))![r.q]);
 if (missing.length) {
   const n = Math.max(1, Math.min(jobs, Math.ceil(missing.length / 20)));
   console.error(`Asking the model ${missing.length} questions in ${n} process${n === 1 ? "" : "es"}…`);
@@ -113,7 +117,7 @@ const rules: Entry[] = [];
 let withheld = 0;
 let failed = 0;
 for (const row of selected) {
-  const r = cache.get(heldOut(row))![row.q]!;
+  const r: Withheld = rulesOnly ? { function_calls: [] } : cache.get(heldOut(row))![row.q]!;
   if (!r.function_calls.length && r.suppressed_calls?.length) withheld++;
   if (r.success === false) failed++;
   const mine = callsOf(r);
@@ -122,7 +126,7 @@ for (const row of selected) {
   rules.push(entry(row, theirs, theirs[0] ? callTool(kg, theirs[0]) : undefined));
 }
 const first = (a: Entry[], b: Entry[]) => a.map((e, i) => (abstains(e.res) ? b[i]! : e));
-const ways: [string, Entry[]][] = [["tuned", tuned], ["rules", rules], ["rules>tuned", first(rules, tuned)], ["tuned>rules", first(tuned, rules)]];
+const ways: [string, Entry[]][] = rulesOnly ? [["rules", rules]] : [["tuned", tuned], ["rules", rules], ["rules>tuned", first(rules, tuned)], ["tuned>rules", first(tuned, rules)]];
 
 const splits = [...new Set(selected.map((r) => r.split))].sort((a, b) => Number(a === HELD_OUT) - Number(b === HELD_OUT));
 const written = (e: Entry) => e.row.style !== "template";
