@@ -120,6 +120,12 @@ if (a) {
   console.log(`The rules are wrongly silent on ${wronglySilent.length}: A is ${tally(wronglySilent)}.`);
   if (rightlySilent.length) console.log(`The rules are rightly silent on ${rightlySilent.length}: A is ${tally(rightlySilent)}.`);
   console.log(`The rules are wrong on ${rulesWrong.length}: A is ${tally(rulesWrong)}.`);
+  // A as a check on the rules: a rules' answer is "flagged" when A answers otherwise or has no answer.
+  const flagged = (i: number) => has(rules[i]!) && !same(rules[i]!, a.entries[i]!);
+  const rulesRight = all.filter((i) => has(rules[i]!) && out(rules[i]!) === "correct");
+  const share = (n: number, of: number) => (of ? `${((100 * n) / of).toFixed(1)}%` : "-");
+  const [fw, fr] = [rulesWrong.filter(flagged).length, rulesRight.filter(flagged).length];
+  console.log(`A as a check on the rules: it flags ${fw} of their ${rulesWrong.length} wrong answers (${share(fw, rulesWrong.length)}) and ${fr} of their ${rulesRight.length} right ones (${share(fr, rulesRight.length)}); of the flagged answers ${share(fw, fw + fr)} are wrong, of the unflagged ${share(rulesWrong.length - fw, rulesWrong.length - fw + rulesRight.length - fr)}.`);
   const by = args("--by")[0] as "family" | "style" | undefined;
   if (by && split !== "test") {
     const groups = [...new Set(selected.map((r) => String(r[by])))].sort();
