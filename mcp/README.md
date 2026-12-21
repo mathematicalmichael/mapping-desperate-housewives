@@ -109,7 +109,21 @@ Wherever a tool takes a season it takes a set of them: `3`, `1-4`, `2 and 5`, `t
 A relationship counts when it holds in any season of the set, and the result says the set back (`season = 1-4`, "in seasons 1-4").
 The phrases are built from the `period` entry of `../data/schema.json` (its name and its first and last number), not written for this show.
 
+| A phrase | Reads as | Examples (of 8 seasons) |
+| --- | --- | --- |
+| a season by number or by place | that season | "season 3", "s3", "the third season", "the final season" |
+| a count from either end | that many | "the first four seasons", "the last two seasons, 7 and 8" |
+| two seasons and a word that runs from one to the other | every season between | "seasons 1 to 4", "from the second season to the fifth", "between the fourth and seventh seasons", "season 4 through the end of the show in season 8" |
+| a word before a season that makes a range of it | from it or up to it | "after season 5" (6-8), "prior to season 5" (1-4), "since the second season" (2-8), "by the third season" (1-3), "no later than season 5" (1-5) |
+| a word after a season that makes a range of it | from it or up to it | "season 3 or later", "the fourth season onward", "season 5 on" where the sentence ends, "season 6 through the end", "season 2 or earlier" |
+| seasons joined by "and", "or" or a comma | each of them | "seasons 2 and 5", "the third and sixth seasons", "the second season or the sixth", "two seasons, 3 and 7" |
+| a word before a season that leaves it out | every other season, or the others named | "except season 3" (1-2, 4-8), "all but the first season", "seasons 1 to 4 except season 3" |
+| "every", "each", "any" or "all" before the word | no season in particular | "in any season", "taking every season into account" |
+
+"That season" after a phrase with one number in it is that one season, whatever range the phrase made: "I'm up to season 8 ..., who was she seeing that season" is season 8.
+
 Whatever is not understood in a season phrase is said and never dropped: "seasons 1 to 4 and 12" answers for seasons 1-4 with the note `"12" was not understood`, and "the early seasons" answers for every season and says the phrase was not read.
+The same goes for a word that makes a range or leaves a season out, when it stands beside a phrase that was read without it: "season 4 through the middle of the show" and "every season except the last" are said back as not understood.
 A caller that guessed the argument sees it in `misread`.
 
 `connection_between` takes a season too: "were Susan and Mike married in season 8" lists what holds between the two in season 8 and notes how many relationships in other seasons it left out.
@@ -180,10 +194,11 @@ The rules read a question into the form by a closed set of signs (`formCall` in 
 | a name first, then kind words, and no verb to make a sentence | the kind words are steps in order | "tom scavo spouse children" |
 | "he", "she", "him", "his", "her", after the name | the person named, and steps hang on it as on the name | "Besides Carlos himself, who are the parents of his children" |
 | "they", "them", "their", "those people", or the kind of the last step said again ("those bosses", "that killer") | the people reached so far, and the chain goes on from there | "Rick had bosses, so who did those bosses work for", "whoever she dated, who are their kids" |
-| kind words before the word that opens the question | scene-setting, not steps | "I lose track of this family, so who are the kids of Tom's wife" |
+| kind words before the question opens | scene-setting, not steps and not the kind asked about | "I lose track of this family, so who are the kids of Tom's wife", "she went through a few jobs, so how many coworkers did she have" |
+| a possessive on the name before the question opens, and "he" or "she" after it | scene-setting too: the question is asked of the pronoun | "I can never keep Susan's weddings straight, so how many people has she married" |
 | "how many" | `count` | "how many kids does Lynette have" |
 | "most", "fewest"; a word of size said of a number; a comparative between two names or against everyone | `rank` | "who had the most affairs", "who has the largest number of friends", "who has more enemies, Bree or Susan", "who dated more people than anyone else" |
-| with two or more names: "both", "in common", "share", "the same", "each", "all three"; or the same word before each name | `common` | "who do Susan and Edie both know", "who is connected to Susan and to Edie" |
+| with two or more names: "both", "in common", "share" (not of "relationship" or "connection" in the singular, which is the tie between the two), "the same", "each", "all three"; or the same word before each name | `common` | "who do Susan and Edie both know", "who is connected to Susan and to Edie" |
 | of a group or of everyone: "never", "no", "without", "nobody", "zero"; "not" or "n't" before the kind word; "-less" on it | `none` | "which housewives never had an affair", "which villains didn't kill anyone", "childless villains" |
 | a group word, or no name at all | the start set | "the housewives' husbands" |
 | a group and one kind said of it, in a question that asks who and not which of the group | the group's people at the other end | "who did the villains kill", "who works for any of the housewives" |
@@ -194,7 +209,7 @@ Such a word is the group when it is a possessive, follows "which", is what "of" 
 "One of the kids" and "any of the kids" are the kids.
 With no one named, "them" and "they" stand for the group word said last before them ("the show had scary villains, so which of them killed the most people").
 The group is looked for after the word that opens the question first, and the kind asked about is the first one said after that word.
-The question opens at the first question word that begins a clause ("romance isn't what they are known for, but which of them ..." opens at "which").
+"Romance isn't what they are known for, but which of them ..." opens at "which" (see below for where a question opens).
 "Not" and "n't" ask for none only there, before any kind word that is a verb: "who did the housewives date, just dating, not affairs" is a list.
 A question whose answer would be members of the group, with no "most", "never" or "how many" to say how, is left to the search ("which villains killed someone"), and so is one where "most" or "never" is asked of someone other than the group ("who never worked for the housewives").
 
@@ -207,7 +222,10 @@ Which end of a directed kind is asked for comes from where the words stand:
 
 A question that one of the other five tools answers stays with it: "Bree's husband" is still `relationships_of`.
 When a question about one person holds two kind phrases that none of these signs joins, they count as one kind if they say the same thing ("her victims, the people she killed"), if one narrows the other ("which of her husbands did she marry first"), if one is the other ended ("which spouses is she divorced from"), or if one is the whole type and the rest are examples of it ("work ties, such as bosses or doctors").
-Otherwise both are passed to `relationships_of`, which says it did not understand the kind and filters nothing by it: "I adore my sister, so who is Bree married to" is not answered with Bree's sisters.
+Otherwise both are passed to `relationships_of`, which says it did not understand the kind and filters nothing by it: "which sister is Bree married to" is not answered with Bree's sisters.
+A kind word said before the question opens is not one of them: "I adore my sister, so who is Bree married to" asks who Bree is married to.
+The question opens at the first question word that begins a clause ("..., so who", "by whom"); with none, at a verb that begins a clause the way a question does ("..., does Karl or Tom have more relatives"); then at "how".
+A question word anywhere else may be a relative ("the friend who works there") and sets no scene.
 The same holds inside one kind argument: words for two different kinds ("sister friends") are not read as either.
 A pronoun is read as the person named only where nothing else could be meant: after a step that names a kind of person ("Bree's husband, who are his enemies") the reading stays with the chain.
 

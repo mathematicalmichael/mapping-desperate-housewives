@@ -115,7 +115,8 @@ export type Seasons = readonly number[] | undefined;
 /** One season or several: 3, "season three", "1-4", "the first four", "after season 5". */
 export function seasonArg(v: unknown, notes: string[], misread: string[]): Seasons {
   if (v === undefined || v === null || v === "") return undefined;
-  const { seasons: s, unread } = readSeasons(v);
+  const { seasons: s, unread, every } = readSeasons(v);
+  if (every && !unread) return undefined;
   if (!s?.length || !s.every(inPeriod)) {
     misread.push("season");
     notes.push(`Season ${JSON.stringify(v)} is not one of ${PERIOD.first} to ${PERIOD.last}, so all seasons are shown.`);

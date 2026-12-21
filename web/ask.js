@@ -993,6 +993,7 @@
     return;
   }
   var NUM = `(?:\\d+|${CARDINALS.join("|")})`;
+  var ORD = `(?:${ORDINALS.join("|")}|final|last)`;
   var NAME = `${PERIOD.name}s?`;
   var SHORT_LETTER = PERIOD.name[0];
   var num = (s) => /^\d+$/.test(s) ? Number(s) : NUMBER_WORDS[s] ?? NaN;
@@ -1002,31 +1003,58 @@
       out.push(n);
     return out;
   };
-  var numbersIn = (s) => [...s.matchAll(new RegExp(`\\b${NUM}\\b`, "g"))].map((m) => num(m[0]));
+  var numbersIn = (s) => [...s.matchAll(new RegExp(`\\b(?:${NUM}|${ORD})\\b`, "g"))].map((m) => num(m[0]));
   var SEP = `(?:\\s*,\\s*(?:and\\s+|or\\s+)?|\\s+(?:and|or)\\s+|\\s*&\\s*)`;
+  var THE = `(?:the\\s+)?`;
+  var TO = `(?:to|through|thru|until|till|-|–|—)`;
+  var ONWARD = `onward|onwards|forward|forwards`;
+  var ON = `(?:on|${ONWARD})`;
+  var END = `(?=\\s*(?:[,.?!;:)]|$)|\\s+(?:who|whom|whose|which|what|how|did|does|do|is|are|was|were|has|have|had)\\b)`;
+  var words_ = (min, max) => `(?:[a-z'’-]+\\s+){${min},${max}}?`;
+  var BEFORE_A_PERIOD = [
+    ["no\\s+later\\s+than", "upTo"],
+    ["no\\s+earlier\\s+than", "from"],
+    ["after|later\\s+than|following|beyond", "after"],
+    ["before|prior\\s+to|earlier\\s+than|preceding", "before"],
+    ["since|from|starting(?:\\s+(?:in|with|from))?|beginning(?:\\s+(?:in|with|from))?", "from"],
+    ["until|till|through|thru|up\\s+to|by", "upTo"]
+  ];
   function phraseRules(named) {
     const lead = named ? `${NAME}\\s+` : `(?:${NAME}\\s+)?`;
     const tail = named ? `\\s+${PERIOD.name}s` : `(?:\\s+${NAME})?`;
+    const one = `(?:${lead}(${NUM})|${THE}(${ORD})\\s+${PERIOD.name})`;
     const rx = (src) => new RegExp(src, "g");
     const from = (a) => a > PERIOD.last ? [] : span(a, PERIOD.last);
     const upTo = (a) => a < PERIOD.first ? [] : span(PERIOD.first, a);
+    const ranged = (range, n) => range === "after" ? from(n + 1) : range === "before" ? upTo(n - 1) : range === "from" ? from(n) : upTo(n);
     const rules = [
-      [rx(`\\b(first|last|final)\\s+(${NUM})${tail}\\b`), (m) => {
+      [rx(`\\b(?:every|each|any|all)(?:\\s+of)?(?:\\s+the)?\\s+${NAME}\\b`), () => [], true],
+      [rx(`\\b(first|last|final)\\s+(${NUM})${tail}(?:\\s*[,:]\\s*(?:so\\s+)?(${NUM}(?:${SEP}${NUM})+))?\\b`), (m) => {
         const k = num(m[2]);
-        return !(k >= 1) ? [] : m[1] === "first" ? span(PERIOD.first, PERIOD.first + k - 1) : span(PERIOD.last - k + 1, PERIOD.last);
+        const counted = !(k >= 1) ? [] : m[1] === "first" ? span(PERIOD.first, PERIOD.first + k - 1) : span(PERIOD.last - k + 1, PERIOD.last);
+        return m[3] ? [...counted, ...numbersIn(m[3])] : counted;
       }],
       [rx(`\\b${SHORT_LETTER}(\\d+)\\s*(?:-|–|—|to|through|thru)\\s*${SHORT_LETTER}?(\\d+)\\b`), (m) => span(Number(m[1]), Number(m[2]))],
       [rx(`\\b${SHORT_LETTER}\\d+(?:${SEP}${SHORT_LETTER}?\\d+)+\\b`), (m) => [...m[0].matchAll(/\d+/g)].map((d) => Number(d[0]))],
       [rx(`\\bbetween\\s+${lead}(${NUM})\\s+and\\s+(?:${NAME}\\s+)?(${NUM})\\b`), (m) => span(num(m[1]), num(m[2]))],
-      [rx(`\\b(?:from\\s+)?${lead}(${NUM})\\s*(?:to|through|thru|until|till|-|–|—)\\s*(?:${NAME}\\s+)?(${NUM})\\b`), (m) => span(num(m[1]), num(m[2]))],
-      [rx(`\\b(after|since|before|until|till|through|thru|up\\s+to|by|from|starting)\\s+${lead}(${NUM})(?:\\s+(?:on|onward|onwards))?\\b`), (m) => {
-        const n = num(m[2]);
+      [rx(`\\bbetween\\s+${THE}(${ORD})(?:\\s+${PERIOD.name})?\\s+and\\s+${THE}(${ORD})\\s+${NAME}\\b`), (m) => span(num(m[1]), num(m[2]))],
+      [rx(`\\b(?:from\\s+)?${lead}(${NUM})\\s*${TO}\\s*(?:${NAME}\\s+)?(${NUM})\\b`), (m) => span(num(m[1]), num(m[2]))],
+      [rx(`\\b(?:from\\s+)?${THE}(${ORD})\\s*${TO}\\s*${THE}(${ORD})\\s+${NAME}\\b`), (m) => span(num(m[1]), num(m[2]))],
+      [rx(`\\b(?:from\\s+)?${THE}(${ORD})\\s+${PERIOD.name}\\s*${TO}\\s*${THE}(${ORD})(?:\\s+${PERIOD.name}\\b|${END})`), (m) => span(num(m[1]), num(m[2]))],
+      [rx(`\\b${lead}(${NUM})\\s+(?:through|thru|until|till|up\\s+to)\\s+${words_(1, 6)}${PERIOD.name}\\s+(${NUM})\\b`), (m) => span(num(m[1]), num(m[2]))],
+      [rx(`\\bfrom\\s+${lead}(${NUM})\\s+${words_(0, 3)}to\\s+${words_(0, 6)}${PERIOD.name}\\s+(${NUM})\\b`), (m) => span(num(m[1]), num(m[2]))],
+      [rx(`\\b(?:from\\s+)?${one}\\s+(?:to|through|thru|until|till|up\\s+to)\\s+the\\s+(?:very\\s+)?(?:end|finale|last)\\b`), (m) => from(num(m[1] ?? m[2]))],
+      [rx(`\\b(${BEFORE_A_PERIOD.map(([w]) => w).join("|")})\\s+${one}(?:\\s+${ON}\\b)?`), (m) => {
         const word = m[1].replace(/\s+/g, " ");
-        return word === "after" ? from(n + 1) : word === "before" ? upTo(n - 1) : ["since", "from", "starting"].includes(word) ? from(n) : upTo(n);
+        const range = BEFORE_A_PERIOD.find(([w]) => new RegExp(`^(?:${w})$`).test(word))?.[1] ?? "upTo";
+        return ranged(range, num(m[2] ?? m[3]));
       }],
-      [rx(`\\b${lead}(${NUM})\\s+(?:(onward|onwards)|and\\s+(later|after|up|on|onward|onwards|beyond|earlier|before))\\b`), (m) => ["earlier", "before"].includes(m[3] ?? "") ? upTo(num(m[1])) : from(num(m[1]))],
+      [rx(`\\b${one}\\s+(?:(${ONWARD})\\b|(?:and|or)\\s+(later|after|up|on|onward|onwards|beyond|above|earlier|before|below)\\b|on${END})`), (m) => ["earlier", "before", "below"].includes(m[4] ?? "") ? upTo(num(m[1] ?? m[2])) : from(num(m[1] ?? m[2]))],
+      [rx(`\\b${NUM}\\s+${PERIOD.name}s(?:\\s+[a-z]+)?\\s*[,:]\\s*(?:so\\s+)?(${NUM}(?:${SEP}${NUM})+)\\b`), (m) => numbersIn(m[1])],
       named ? [rx(`\\b(?:${PERIOD.name}s\\s+${NUM}(?:${SEP}(?:${NAME}\\s+)?${NUM})+|${PERIOD.name}\\s+${NUM}(?:${SEP}(?:${PERIOD.name}\\s+${NUM}|\\d+))+)\\b`), (m) => numbersIn(m[0])] : [rx(`\\b${lead}${NUM}(?:${SEP}(?:${NAME}\\s+)?${NUM})+\\b`), (m) => numbersIn(m[0])],
-      [rx(`\\b(${ORDINALS.join("|")}|final|last)\\s+${PERIOD.name}\\b`), (m) => [NUMBER_WORDS[m[1]]]],
+      [rx(`\\b${ORD}(?:${SEP}${THE}${ORD})+\\s+${NAME}\\b`), (m) => numbersIn(m[0])],
+      [rx(`\\b${ORD}\\s+${PERIOD.name}(?:${SEP}${THE}${ORD}(?:\\s+${PERIOD.name}\\b|${END}))+`), (m) => numbersIn(m[0])],
+      [rx(`\\b(${ORD})\\s+${PERIOD.name}\\b`), (m) => [NUMBER_WORDS[m[1]]]],
       [rx(`\\b${NAME}\\s+(${NUM})\\b`), (m) => [num(m[1])]],
       [rx(`\\b${SHORT_LETTER}(\\d+)\\b`), (m) => [Number(m[1])]]
     ];
@@ -1036,21 +1064,24 @@
         const [a, b] = p.split("-").map((x) => Number(x.trim()));
         return span(a, b ?? a);
       })]);
-      rules.push([rx(`^\\s*(${NUM}|${ORDINALS.join("|")}|final|last)\\s*$`), (m) => [num(m[1])]]);
+      rules.push([rx(`^\\s*(${NUM}|${ORD})\\s*$`), (m) => [num(m[1])]]);
     }
     return rules;
   }
   var NAMED_RULES = phraseRules(true);
   var BARE_RULES = phraseRules(false);
+  var LEAVING_OUT = new RegExp(`\\b(?:except(?:\\s+for)?|excluding|other\\s+than|apart\\s+from|aside\\s+from|all\\s+but|besides|outside(?:\\s+of)?|not\\s+counting|leaving\\s+out|ignoring|but\\s+not)\\s+(?:(?:in|for|during)\\s+)?(?:the\\s+)?$`);
   function periodPhrases(text, rules) {
     const t = text.toLowerCase();
     const found = [];
-    for (const [re, read] of rules) {
+    for (const [re, read, every] of rules) {
       re.lastIndex = 0;
       for (let m = re.exec(t);m; m = re.exec(t)) {
-        const [start, end] = [m.index, m.index + m[0].length];
+        const end = m.index + m[0].length;
+        const out = LEAVING_OUT.exec(t.slice(0, m.index));
+        const start = out ? out.index : m.index;
         if (!found.some((f) => start < f.end && end > f.start))
-          found.push({ set: read(m), start, end });
+          found.push({ set: read(m), start, end, ...every ? { every } : {}, ...out ? { out: true } : {} });
         if (m[0] === "")
           re.lastIndex++;
       }
@@ -1058,6 +1089,14 @@
     return found.sort((a, b) => a.start - b.start);
   }
   var distinctSorted = (xs) => [...new Set(xs)].sort((a, b) => a - b);
+  function periodsOf(found) {
+    const named = found.filter((f) => !f.every && !f.out);
+    const out = new Set(found.filter((f) => f.out && !f.every).flatMap((f) => f.set));
+    if (!named.length && !out.size)
+      return;
+    const base = named.length ? named.flatMap((f) => f.set) : span(PERIOD.first, PERIOD.last);
+    return distinctSorted(base.filter((n) => !out.has(n)));
+  }
   var without = (text, found) => {
     let rest = "";
     let at = 0;
@@ -1067,8 +1106,9 @@
     }
     return rest + text.slice(at);
   };
+  var UNREAD_BESIDE = `through|thru|until|till|${ONWARD}|later|earlier|prior|except|excluding|besides`;
   function unreadSeasonWords(rest) {
-    const odd = new RegExp(`^(?:[-–—]?\\d+|${SHORT_LETTER}\\d+|${NAME})$`, "i");
+    const odd = new RegExp(`^(?:[-–—]?\\d+|${SHORT_LETTER}\\d+|${NAME}|${UNREAD_BESIDE})$`, "i");
     return rest.split(/\s+/).map((t) => t.replace(/^[^\w–—-]+|[^\w]+$/g, "")).filter((t) => odd.test(t)).join(" ");
   }
   function readSeasons(v) {
@@ -1080,7 +1120,7 @@
       return { seasons: undefined, unread: "" };
     const found = periodPhrases(v, BARE_RULES);
     if (found.length)
-      return { seasons: distinctSorted(found.flatMap((f) => f.set)), unread: unreadSeasonWords(without(v, found)) };
+      return { seasons: periodsOf(found), unread: unreadSeasonWords(without(v, found)), ...found.every((f) => f.every) ? { every: true } : {} };
     const one = toSeason(v);
     return { seasons: one === undefined ? undefined : [one], unread: "" };
   }
@@ -1095,7 +1135,12 @@
     });
     const unread = unreadSeasonWords(near.join(" "));
     const said = [...found.map((f) => text.slice(f.start, f.end)), unread].filter(Boolean).join(" ");
-    return { seasons: found.length ? distinctSorted(found.flatMap((f) => f.set)) : undefined, said, unread, rest };
+    let seasons = periodsOf(found);
+    const named = found.filter((f) => !f.every);
+    const numbers = named.length === 1 ? numbersIn(text.slice(named[0].start, named[0].end).toLowerCase()) : [];
+    if (seasons && seasons.length > 1 && numbers.length === 1 && new RegExp(`\\b(?:that|this)\\s+${PERIOD.name}\\b`, "i").test(text.slice(named[0].end)))
+      seasons = [numbers[0]];
+    return { seasons, said, unread, rest };
   }
   function looseSeasonWord(text) {
     const toks = text.split(/\s+/).filter(Boolean);
@@ -1487,7 +1532,9 @@
   function seasonArg(v, notes, misread) {
     if (v === undefined || v === null || v === "")
       return;
-    const { seasons: s, unread } = readSeasons(v);
+    const { seasons: s, unread, every } = readSeasons(v);
+    if (every && !unread)
+      return;
     if (!s?.length || !s.every(inPeriod)) {
       misread.push("season");
       notes.push(`Season ${JSON.stringify(v)} is not one of ${PERIOD.first} to ${PERIOD.last}, so all seasons are shown.`);
@@ -2336,7 +2383,7 @@
     const s = seasonsInText(question);
     const text = s.rest;
     const readable = !!s.seasons && s.seasons.length > 0 && s.seasons.every(inPeriod) && !s.unread;
-    const season = readable ? s.seasons.length === 1 ? s.seasons[0] : seasonsText(s.seasons) : s.seasons ? s.said : looseSeasonWord(text);
+    const season = readable ? s.seasons.length === 1 ? s.seasons[0] : seasonsText(s.seasons) : s.seasons || s.unread ? s.said : looseSeasonWord(text);
     const mentions = findMentions(kg, text);
     const raw = text.split(/\s+/).filter(Boolean);
     const first = raw[0]?.replace(/[^\w'’]+$/, "") ?? "";
@@ -2438,17 +2485,31 @@
     }
     return toks;
   }
-  function opensAt(toks) {
-    const asks = (t) => !t.kind && !t.inMention && QUESTION_WORDS.has(t.word);
+  function opening(toks) {
+    const plain = (t) => !t.kind && !t.inMention;
+    const asks = (t) => plain(t) && QUESTION_WORDS.has(t.word);
     const begins = (i) => {
       let j = i;
       while (j > 0 && !toks[j - 1].breaks && OPENERS.has(toks[j - 1].word))
         j--;
       return j === 0 || toks[j - 1].breaks;
     };
-    const at = toks.findIndex((t, i) => asks(t) && begins(i));
-    return at >= 0 ? at : toks.findIndex(asks);
+    for (const found of [
+      toks.findIndex((t, i) => asks(t) && begins(i)),
+      toks.findIndex((t, i) => plain(t) && AUXILIARY.has(t.word) && begins(i)),
+      toks.findIndex((t) => plain(t) && t.word === "how")
+    ])
+      if (found >= 0)
+        return { at: found, sure: true };
+    return { at: toks.findIndex(asks), sure: false };
   }
+  var opensAt = (toks) => opening(toks).at;
+  function asked(toks, phrases) {
+    const { at, sure } = opening(toks);
+    const after = sure ? phrases.filter((p) => p.start > at) : [];
+    return after.length ? after : phrases;
+  }
+  var ONE_TIE = new Set(["relationship", "connection", "tie", "link", "bond"]);
   var BIGGEST = new Set(["greatest", "largest", "biggest", "highest"]);
   var SMALLEST = new Set(["smallest", "lowest"]);
   var BIGGER = new Set(["more", "greater", "larger", "bigger", "higher", "longer"]);
@@ -2502,7 +2563,9 @@
       return { show: "count" };
     if (people < 2)
       return;
-    if (has("both", "common", "share", "shares", "shared", "mutual", "same"))
+    if (has("both", "common", "mutual", "same"))
+      return { show: "common" };
+    if (has("share", "shares", "shared") && !w.some((x) => ONE_TIE.has(x)))
       return { show: "common" };
     if (w.some((x, i) => x === "each" && w[i + 1] !== "other" || x === "all" && SEVERAL.has(w[i + 1] ?? "")))
       return { show: "common" };
@@ -2578,6 +2641,7 @@
   var RELATIVE = new Set(["who", "whom", "that", "which"]);
   var PREPOSITIONS = new Set(["for", "to", "with", "from", "by", "under"]);
   var PRONOUNS = new Map([["he", "person"], ["she", "person"], ["him", "person"], ["his", "owner"], ["her", "either"]]);
+  var several = (text) => /[^s]s$/.test(words(text).pop() ?? "") || ["children", "people", "men", "women"].includes(words(text).pop() ?? "");
   var THEY = new Map([["they", false], ["them", false], ["their", true]]);
   var DEMONSTRATIVES = new Set(["those", "these", "that"]);
   var QUESTION_WORDS = new Set(["who", "whom", "whose", "which", "what", "how"]);
@@ -2730,7 +2794,8 @@
     if (r.kind === "in-law")
       return r.kind;
     const toks = tokens(r);
-    const phrases = phrasesOf(toks);
+    const all = phrasesOf(toks);
+    const phrases = asked(toks, all);
     const first = phrases[0];
     const read = phrases.map((p) => ({ text: p.text, kind: toKind(p.text) }));
     const distinct = read.filter((x, i) => read.findIndex((o) => o.kind?.label === x.kind?.label) === i);
@@ -2760,7 +2825,7 @@
     }
     if (first && (first.listed || toks[first.start].joins))
       return first.text;
-    return r.kind;
+    return first && phrases.length < all.length ? first.text : r.kind;
   }
   function formCall(kg, r) {
     const toks = tokens(r);
@@ -2827,16 +2892,20 @@
       });
       things.sort((a, b) => a.start - b.start);
       let chain = chainAt(toks, things[0]);
+      let from = things[0];
+      const meant = (last) => last !== undefined && !!toKind(last)?.kinds && namesPeople(last) && !several(last);
       for (const thing of things.slice(1)) {
         const c = chainAt(toks, thing);
-        const last = chain.steps[chain.steps.length - 1];
-        const meant = last !== undefined && !!toKind(last)?.kinds && namesPeople(last);
-        if (c.steps.length && (thing.name || !meant))
-          chain = c;
+        if (c.steps.length && (thing.name || !meant(chain.steps[chain.steps.length - 1])))
+          [chain, from] = [c, thing];
       }
+      const open = opening(toks);
+      const again = things.find((t) => !t.name && t.start > open.at);
+      if (open.sure && again && from.name && from.possessive && chain.steps.length && Math.max(...chain.used) < open.at && !meant(chain.steps[chain.steps.length - 1]))
+        chain = chainAt(toks, again);
       const steps = [...chain.steps];
       const used = new Set(chain.used);
-      const opens = opensAt(toks);
+      const opens = open.at;
       let lo = opens >= 0 && opens < Math.min(...chain.used) ? opens : 0;
       for (;; ) {
         const span = { start: Math.min(...chain.used), end: Math.max(...chain.used) + 1 };
@@ -2876,7 +2945,8 @@
           used.add(k);
       });
       const together = { start: Math.min(...r.mentions.map((m) => m.start)), end: Math.max(...r.mentions.map((m) => m.end)) };
-      const step = loose(used, cue.show === "common" ? together : undefined);
+      const lo = asked(toks, phrases.filter((p) => !used.has(p.start)))[0]?.start ?? 0;
+      const step = looseAt(used, cue.show === "common" ? together : undefined, lo)?.step;
       if (cue.show !== "common" && !step)
         return;
       return call(names, step ? [step] : [], cue.show);
@@ -2993,7 +3063,7 @@
       return s === 1 || toks[s - 2].breaks || ["which", "who", "whom", "out"].includes(w1);
     };
     const head = !!thing && ["with", "without", "who", "that", "whose"].includes(toks[thing.end]?.word ?? "");
-    if (thing && (cue?.show === "rank" || cue?.show === "none") && opens >= 0 && at > opens && !asksFor(thing.start) && !head)
+    if (thing && (cue?.show === "rank" || cue?.show === "none") && opens >= 0 && QUESTION_WORDS.has(toks[opens].word) && at > opens && !asksFor(thing.start) && !head)
       return;
     if (cue?.show === "rank" && (steps.length || anyWord))
       return call(group, steps, "rank");
