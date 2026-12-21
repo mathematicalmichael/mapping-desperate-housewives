@@ -563,6 +563,11 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["who is friends with anyone a child of Ben Vale dated", form({ start: "Ben Vale", steps: "child, dated, friends" })],
     ["who is friends with anyone who is a child of Ben Vale", form({ start: "Ben Vale", steps: "child, friends" })],
     ["to whom have the people that carried on an affair with Ada Vale been wed", form({ start: "Ada Vale", steps: "affair, wed" })],
+    // straight after "who" one verb may stand that only carries the kind word
+    ["which characters were friends with someone who died at the hands of Fay Brook", form({ start: "Fay Brook", steps: "victims, friends" })],
+    ["which characters were at odds with anyone who shared a workplace with a colleague of Fay Brook", form({ start: "Fay Brook", steps: "colleague, workplace, at odds with" })],
+    ["which characters were at odds with someone who died at the hands of a son or daughter of Ben Vale", form({ start: "Ben Vale", steps: "son or daughter, victims, at odds with" })],
+    ["the people who died at the hands of Fay Brook, who had they been feuding with", form({ start: "Fay Brook", steps: "victims, feuding" })],
     // a clause with two auxiliaries is a step as one with one is
     ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
     ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],

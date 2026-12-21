@@ -196,7 +196,8 @@ function phraseEnd(ws: string[], text: string, from: number, to: number, before:
   const said = words(text).map(stem);
   for (let k = from; k < ws.length && k < to; k++) {
     const p = rolePhrase(ws, k);
-    if (!p || !said.includes(stem(ws[k]!))) continue;
+    // "at the hands of" does not answer for "at odds with": more than a filler word is shared.
+    if (!p || !said.includes(stem(ws[k]!)) || !ws.slice(k, k + p.length).some((w) => !isStopword(w) && said.includes(stem(w)))) continue;
     return before(k) === false || heldBy(ws, k, p.length) ? p.other : p.role;
   }
   return undefined;
@@ -708,6 +709,9 @@ function chainAt(toks: Tok[], at: Thing): { steps: string[]; used: Set<number> }
     let j = i - 1;
     let [skipped, verb] = [0, false];
     for (; far && skipped < 5 && j >= 0 && plain(toks[j]) && LIGHT.has(toks[j]!.word) && !toks[j]!.comma; skipped++, j--) verb ||= AUXILIARY.has(toks[j]!.word);
+    // "who died at the hands of", "who shared a workplace with": straight after "who" one
+    // verb may stand that only carries the kind word.
+    if (far && j >= 1 && plain(toks[j]) && !toks[j]!.comma && !isStopword(toks[j]!.word) && !HEADS.has(toks[j]!.word) && plain(toks[j - 1]) && RELATIVE.has(toks[j - 1]!.word)) j--;
     // "those who were foes", "someone in conflict with": a verb needs its "who".
     if (j >= 0 && plain(toks[j]) && RELATIVE.has(toks[j]!.word)) j--;
     else if (verb) return -1;
