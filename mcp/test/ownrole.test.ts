@@ -1,0 +1,57 @@
+// A question that says a role of the person it names asks for the other end of that
+// role: "Fay is the boss of whom" asks for Fay's employees. The wordings here are made
+// up for these tests.
+
+import { describe, expect, test } from "bun:test";
+import { routeByRules } from "../src/core/index.ts";
+import { fixture } from "./fixture.ts";
+
+const kg = fixture();
+const of = (character: string, kind: string, season?: number) => [{ name: "relationships_of", arguments: season === undefined ? { character, kind } : { character, kind, season } }];
+const follow = (args: Record<string, unknown>) => [{ name: "follow_relationships", arguments: args }];
+
+describe("a role said of the person named asks for the other end", () => {
+  test.each([
+    // The person, "is", the role, and then the one asked about.
+    ["Ada Vale is the mother of which characters?", of("Ada Vale", "children")],
+    ["Gus has been an employee of whom?", of("Gus", "boss")],
+    ["Fay was the employer of which people in season 3?", of("Fay Brook", "employees", 3)],
+    ["Is Fay the boss of anyone?", of("Fay Brook", "employees")],
+    ["Ada Vale is a mother to whom?", of("Ada Vale", "children")],
+    // The one asked about came first, and the clause ends with the preposition.
+    ["Who is Ada Vale the mother of?", of("Ada Vale", "children")],
+    ["Who was Fay a boss for in season 3?", of("Fay Brook", "employees", 3)],
+    ["the people Fay is the boss of", of("Fay Brook", "employees")],
+    // "whose" before the role, and the person after.
+    ["Whose boss is Fay?", of("Fay Brook", "employees")],
+    ["whose son is Cal Vale", of("Cal Vale", "parents")],
+    // "as" straight after the person.
+    ["Which people have Ada Vale as their mother?", of("Ada Vale", "children")],
+    ["who has had Fay as a boss", of("Fay Brook", "employees")],
+    // A kind with no ends is the same from either side.
+    ["Ada Vale is a friend of whom?", of("Ada Vale", "friend")],
+  ])("%s", (question, expected) => {
+    expect(routeByRules(kg, question)).toEqual(expected);
+  });
+
+  test.each([
+    // The role is said of someone else, and asked of the person named.
+    ["Who is the boss of Gus?", of("Gus", "boss")],
+    ["Who is Gus's boss?", of("Gus", "boss")],
+    ["Who does Gus have as a boss?", of("Gus", "boss")],
+    ["Who is the mother of Cal Vale in season 2?", of("Cal Vale", "mother", 2)],
+  ])("not where the role is someone else's: %s", (question, expected) => {
+    expect(routeByRules(kg, question)).toEqual(expected);
+  });
+
+  test("a count or a comparison is of the other end too", () => {
+    expect(routeByRules(kg, "How many people is Fay the boss of?")).toEqual(follow({ start: "Fay Brook", steps: "employees", show: "count" }));
+    expect(routeByRules(kg, "Fay is the boss of how many people?")).toEqual(follow({ start: "Fay Brook", steps: "employees", show: "count" }));
+    expect(routeByRules(kg, "Who is a parent to more people, Ada Vale or Fay?")).toEqual(follow({ start: "Ada Vale, Fay Brook", steps: "children", show: "rank" }));
+  });
+
+  test("a role with no other end on record is not answered as if it were asked of the person", () => {
+    // "wife" says which of the two a spouse is, and the graph does not say who the husband is.
+    expect(routeByRules(kg, "Ada Vale is the wife of whom?")).toEqual([{ name: "search_story", arguments: { text: "wife" } }]);
+  });
+});

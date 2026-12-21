@@ -3056,7 +3056,9 @@
   function ownRole(toks, p, of) {
     if (!namesPeople(p.text))
       return false;
-    const unnamed = (t) => !!t && !t.inMention && !t.kind && SOMEONE.has(t.word);
+    const plain = (t) => !!t && !t.inMention && !t.kind;
+    const unnamed = (t) => plain(t) && SOMEONE.has(t.word);
+    const light = (t) => plain(t) && (LIGHT.has(t.word) || ARTICLES.has(t.word));
     let j = p.start - 1;
     while (j >= 0 && ARTICLES.has(toks[j].word))
       j--;
@@ -3064,12 +3066,24 @@
       return true;
     if (unnamed(toks[j]) && toks[j].possessive)
       return true;
+    if (plain(toks[j]) && toks[j].word === "whose" && of && of.start >= p.end && toks.slice(p.end, of.start).every(light) && !toks.slice(of.end).some((t) => t.kind || t.inMention))
+      return true;
     let k = p.end;
-    if (!["to", "for"].includes(toks[k]?.word ?? ""))
+    const after = toks[k]?.word ?? "";
+    if (!["to", "for", "of"].includes(after))
       return false;
-    for (k++;k < toks.length && (ARTICLES.has(toks[k].word) || ["any", "single"].includes(toks[k].word)); )
+    const is = !!of && of.end <= p.start && toks.slice(of.end, p.start).every(light);
+    const rest = toks[k].breaks ? [] : toks.slice(k + 1, toks.findIndex((t, i) => i > k && t.breaks) + 1 || toks.length);
+    if (is && rest.every((t) => !t.word || plain(t) && ["in", "during", "on", "at"].includes(t.word)))
+      return true;
+    for (k++;k < toks.length && plain(toks[k]) && (ARTICLES.has(toks[k].word) || ["any", "single", "which", "what", "how", "many", "most", "fewest"].includes(toks[k].word) || BIGGER.has(toks[k].word) || SMALLER.has(toks[k].word)); )
       k++;
-    return unnamed(toks[k]);
+    const whom = plain(toks[k]) && ["who", "whom"].includes(toks[k].word);
+    return after === "of" ? is && (unnamed(toks[k]) || whom) : unnamed(toks[k]) || is && whom;
+  }
+  function otherEndAsked(toks, m) {
+    const said = asked(toks, phrasesOf(toks));
+    return said.length === 1 && ownRole(toks, said[0], m) ? { kind: otherEnd2(said[0].text) } : undefined;
   }
   var FURTHER = new Set(["other", "also", "else", "too"]);
   function restates(toks, a, b) {
@@ -3152,7 +3166,7 @@
     };
     const looseAt = (used, of, lo = 0, hi = toks.length) => {
       const p = phrases.find((x) => x.end > lo && x.start < hi && !used.has(x.start) && !alternative(used, x.start));
-      return p && { step: sided(toks, p.text, of, p.start), end: p.end };
+      return p && { step: (ownRole(toks, p, of) ? otherEnd2(p.text) : undefined) ?? sided(toks, p.text, of, p.start), end: p.end };
     };
     const loose = (used, of) => looseAt(used, of)?.step;
     const clauseStart = (i) => {
@@ -3260,6 +3274,9 @@
       const run = bareRun(toks, m);
       if (run.length >= 2)
         return call(m.character.name, run, cue?.show === "count" ? "count" : undefined);
+      const own = otherEndAsked(toks, m);
+      if (own)
+        return own.kind && cue?.show === "count" ? call(m.character.name, [own.kind], "count") : undefined;
       const kind = kindSaid(r);
       if (cue?.show === "count" && kind)
         return call(m.character.name, [directed(r, m.character, kind) ?? kind], "count");
@@ -3487,7 +3504,7 @@
     ...OPENERS,
     ...SPOKEN_OF,
     ...FURTHER,
-    ..."most fewest least many than both common mutual same share shares shared each other single among with without whose out not children people men women".split(" "),
+    ..."most fewest least many than both common mutual same share shares shared each other single among with without whose out not children people men women during".split(" "),
     ...AT_LARGE,
     ...Object.values(NO_TOPIC).flat(2).filter((w) => !isStopword(w))
   ]);
@@ -3515,6 +3532,11 @@
           return [neighbour < only.start ? connectionBetween2(r, m.character, only.character) : connectionBetween2(r, only.character, m.character)];
         }
       }
+      const own = otherEndAsked(tokens(r), only);
+      if (own && !own.kind)
+        return [{ name: "search_story", arguments: withSeason({ text: r.content.join(" ") }) }];
+      if (own)
+        return [{ name: "relationships_of", arguments: withSeason({ character: only.character.name, kind: own.kind }) }];
       return [relationshipsOf2(r, only.character, kindSaid(r))];
     }
     const list = listCall(kg, r);

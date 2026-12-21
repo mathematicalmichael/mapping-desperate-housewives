@@ -575,20 +575,50 @@ function sided(toks: Tok[], text: string, of?: { start: number; end: number }, f
 
 /** Does the question say this role of the thing itself, and so ask for the other end of
  *  it? "who has Bree as a mother" (Bree is the mother: her children), "which of them is a
- *  parent to anyone", "who is nobody's boss". The frames: "as" straight after the thing;
- *  "to" or "for" and an unnamed person after the role; an unnamed person's possessive
- *  before it. */
+ *  parent to anyone", "who is nobody's boss". The frames:
+ *    - "as" straight after the thing: "who has Bree as their boss";
+ *    - an unnamed person's possessive before the role ("nobody's parent"), and "whose"
+ *      before it with the thing after: "whose boss is Bree";
+ *    - "to" or "for" and an unnamed person after the role: "a mother to anyone", "a
+ *      parent to more people";
+ *    - the thing, "is", the role, and then "of", "to" or "for" with the one asked about:
+ *      "Bree is the mother of which characters", "has been an employee of whom", "is
+ *      Bree the boss of anyone", and "who is Bree the mother of", where the one asked
+ *      about came first.
+ *  "the boss of Bree" is none of them: there the role is said of someone else. */
 function ownRole(toks: Tok[], p: Phrase, of?: { start: number; end: number }): boolean {
   if (!namesPeople(p.text)) return false;
-  const unnamed = (t: Tok | undefined) => !!t && !t.inMention && !t.kind && SOMEONE.has(t.word);
+  const plain = (t: Tok | undefined): t is Tok => !!t && !t.inMention && !t.kind;
+  const unnamed = (t: Tok | undefined) => plain(t) && SOMEONE.has(t.word);
+  const light = (t: Tok) => plain(t) && (LIGHT.has(t.word) || ARTICLES.has(t.word));
   let j = p.start - 1;
   while (j >= 0 && ARTICLES.has(toks[j]!.word)) j--;
   if (j >= 0 && toks[j]!.word === "as" && of?.end === j) return true;
   if (unnamed(toks[j]) && toks[j]!.possessive) return true;
+  if (plain(toks[j]) && toks[j]!.word === "whose" && of && of.start >= p.end && toks.slice(p.end, of.start).every(light) && !toks.slice(of.end).some((t) => t.kind || t.inMention)) return true;
   let k = p.end;
-  if (!["to", "for"].includes(toks[k]?.word ?? "")) return false;
-  for (k++; k < toks.length && (ARTICLES.has(toks[k]!.word) || ["any", "single"].includes(toks[k]!.word)); ) k++;
-  return unnamed(toks[k]);
+  const after = toks[k]?.word ?? "";
+  if (!["to", "for", "of"].includes(after)) return false;
+  // "Bree is the mother": the thing, and nothing but "is" and an article before the role.
+  const is = !!of && of.end <= p.start && toks.slice(of.end, p.start).every(light);
+  // "who is Bree the mother of": the clause ends there, but for what a season phrase
+  // leaves behind when it is taken out ("... the mother of in season 3").
+  const rest = toks[k]!.breaks ? [] : toks.slice(k + 1, toks.findIndex((t, i) => i > k && t.breaks) + 1 || toks.length);
+  if (is && rest.every((t) => !t.word || (plain(t) && ["in", "during", "on", "at"].includes(t.word)))) return true;
+  for (k++; k < toks.length && plain(toks[k]) && (ARTICLES.has(toks[k]!.word) || ["any", "single", "which", "what", "how", "many", "most", "fewest"].includes(toks[k]!.word) || BIGGER.has(toks[k]!.word) || SMALLER.has(toks[k]!.word)); ) k++;
+  const whom = plain(toks[k]) && ["who", "whom"].includes(toks[k]!.word);
+  // "the boss of the people ..." is a step of a chain unless the thing is said to be it.
+  return after === "of" ? is && (unnamed(toks[k]) || whom) : unnamed(toks[k]) || (is && whom);
+}
+
+/** What a question about one named person asks for when it says a role of that person:
+ *  the other end of the role. "Bree is the mother of whom" asks for her children, and
+ *  so does "who has Bree as their mother". `kind` is undefined where the role has no
+ *  other end on record ("the wife of whom"); the whole is undefined where the question
+ *  says no role of the person, or more than one kind. */
+function otherEndAsked(toks: Tok[], m: { start: number; end: number }): { kind: string | undefined } | undefined {
+  const said = asked(toks, phrasesOf(toks));
+  return said.length === 1 && ownRole(toks, said[0]!, m) ? { kind: otherEnd(said[0]!.text) } : undefined;
 }
 
 /** Words that set a phrase apart from the one before it as something further. */
@@ -690,7 +720,9 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
    *  the first that lies between them. */
   const looseAt = (used: Set<number>, of?: { start: number; end: number }, lo = 0, hi = toks.length): { step: string; end: number } | undefined => {
     const p = phrases.find((x) => x.end > lo && x.start < hi && !used.has(x.start) && !alternative(used, x.start));
-    return p && { step: sided(toks, p.text, of, p.start), end: p.end };
+    // "a parent to more people", "who is Bree the boss of": the role of the one it is
+    // said of, which asks for the other end.
+    return p && { step: (ownRole(toks, p, of) ? otherEnd(p.text) : undefined) ?? sided(toks, p.text, of, p.start), end: p.end };
   };
   const loose = (used: Set<number>, of?: { start: number; end: number }) => looseAt(used, of)?.step;
 
@@ -811,6 +843,9 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
     if (steps.length >= 2) return call(m.character.name, steps, cue?.show === "count" ? "count" : undefined);
     const run = bareRun(toks, m);
     if (run.length >= 2) return call(m.character.name, run, cue?.show === "count" ? "count" : undefined);
+    // "how many people is Bree the boss of": her own role, so the other end is counted.
+    const own = otherEndAsked(toks, m);
+    if (own) return own.kind && cue?.show === "count" ? call(m.character.name, [own.kind], "count") : undefined;
     // "how many kids does Bree have": people, where relationships_of counts relationships.
     const kind = kindSaid(r);
     if (cue?.show === "count" && kind) return call(m.character.name, [directed(r, m.character, kind) ?? kind], "count");
@@ -1077,7 +1112,7 @@ reads([
   ...LISTING_WORDS, ...PASSIVE, ...PERFECT, ...OPENING_VERBS, ...ONE_TIE, ...BIGGEST, ...SMALLEST, ...BIGGER, ...SMALLER, ...NUMBER, ...EVERYONE, ...NONE,
   ...BEFORE_A_NAME, ...SEVERAL, ...ARTICLES, ...AUXILIARY, ...LIGHT, ...PERSON_WORDS, ...SOMEONE, ...QUANTIFIERS, ...RELATIVE, ...PREPOSITIONS,
   ...PRONOUNS.keys(), ...THEY.keys(), ...DEMONSTRATIVES, ...QUESTION_WORDS, ...OPENERS, ...SPOKEN_OF, ...FURTHER,
-  ..."most fewest least many than both common mutual same share shares shared each other single among with without whose out not children people men women".split(" "),
+  ..."most fewest least many than both common mutual same share shares shared each other single among with without whose out not children people men women during".split(" "),
   // Of the phrases that name no topic, the words that are not filler anywhere else:
   // "snow" is not "show" mistyped because "show up" is listed.
   ...AT_LARGE, ...Object.values(NO_TOPIC).flat(2).filter((w) => !isStopword(w)),
@@ -1113,6 +1148,12 @@ function byRules(kg: KnowledgeGraph, r: Reading): ToolCall[] {
         return [neighbour < only.start ? connectionBetween(r,m.character, only.character) : connectionBetween(r,only.character, m.character)];
       }
     }
+    // "Bree is the mother of whom", "who has Bree as their boss": the role is said of
+    // the person named, and what is asked for is the other end of it. A role with no
+    // other end on record ("the wife of whom") is not answered as if it were asked of her.
+    const own = otherEndAsked(tokens(r), only);
+    if (own && !own.kind) return [{ name: "search_story", arguments: withSeason({ text: r.content.join(" ") }) }];
+    if (own) return [{ name: "relationships_of", arguments: withSeason({ character: only.character.name, kind: own.kind }) }];
     return [relationshipsOf(r, only.character, kindSaid(r))];
   }
 
