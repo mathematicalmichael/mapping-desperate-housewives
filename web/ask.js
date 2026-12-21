@@ -3108,11 +3108,12 @@
   }
   var OPENING_VERBS = new Set(["is", "are", "was", "were", "do", "does", "did", "has", "have", "had", "can", "could", "would"]);
   var ONE_TIE = new Set(["relationship", "connection", "tie", "link", "bond"]);
-  var BIGGEST = new Set(["greatest", "largest", "biggest", "highest"]);
-  var SMALLEST = new Set(["smallest", "lowest"]);
+  var BIGGEST = new Set(["greatest", "largest", "biggest", "highest", "longest"]);
+  var SMALLEST = new Set(["smallest", "lowest", "shortest"]);
   var BIGGER = new Set(["more", "greater", "larger", "bigger", "higher", "longer"]);
   var SMALLER = new Set(["fewer", "less", "smaller", "lower", "shorter"]);
   var NUMBER = new Set(["number", "count", "total", "amount"]);
+  var COLLECTION = new Set(["list", "lists", "tally", "tallies", "roster", "circle", "circles", "collection", "string"]);
   var EVERYONE2 = new Set(["any", "anyone", "anybody", "everyone", "everybody", "all", "every", "the", "other", "others"]);
   var NONE = new Set(["never", "no", "without", "none", "nobody", "zero"]);
   var isNot = (w) => w === "not" || /n ?t$/.test(w) && AUXILIARY.has(w.replace(/ ?n ?t$/, ""));
@@ -3137,6 +3138,8 @@
         if (NUMBER.has(w[i + 1] ?? ""))
           return true;
       }
+      if (best.has(x) && w.some((y) => NUMBER.has(y) || COLLECTION.has(y)))
+        return true;
       if (!better.has(x))
         return false;
       const than = w.indexOf("than", i + 1);
@@ -3701,7 +3704,7 @@
       let j = describes(i - 1) ? i - 2 : i - 1;
       while (j >= 0 && ARTICLES.has(toks[j].word))
         j--;
-      if (j >= 1 && toks[j].word === "of" && NUMBER.has(toks[j - 1].word))
+      if (j >= 1 && toks[j].word === "of" && (NUMBER.has(toks[j - 1].word) || COLLECTION.has(toks[j - 1].word)))
         return false;
       return j >= 0 && ws.includes(toks[j].word);
     };
@@ -4002,6 +4005,7 @@
     ...BIGGER,
     ...SMALLER,
     ...NUMBER,
+    ...COLLECTION,
     ...EVERYONE2,
     ...NONE,
     ...BEFORE_A_NAME,

@@ -448,11 +448,15 @@ type Cue = "count" | "rank" | "common" | "none";
 /** Words of size. Said of a number ("the largest number of", "a greater number of") they
  *  ask who has the most or the fewest, and so does a comparative between two names ("who
  *  has the bigger family, Bree or Susan") or against everyone ("more than anyone else"). */
-const BIGGEST = new Set(["greatest", "largest", "biggest", "highest"]);
-const SMALLEST = new Set(["smallest", "lowest"]);
+const BIGGEST = new Set(["greatest", "largest", "biggest", "highest", "longest"]);
+const SMALLEST = new Set(["smallest", "lowest", "shortest"]);
 const BIGGER = new Set(["more", "greater", "larger", "bigger", "higher", "longer"]);
 const SMALLER = new Set(["fewer", "less", "smaller", "lower", "shorter"]);
 const NUMBER = new Set(["number", "count", "total", "amount"]);
+/** Words for the people a kind names, taken together, which a word of size is said of as
+ *  it is of their number: "the longest list of enemies", "whose circle of friends is the
+ *  biggest", "the largest tally of affairs". */
+const COLLECTION = new Set(["list", "lists", "tally", "tallies", "roster", "circle", "circles", "collection", "string"]);
 /** What a comparative is measured against when no one is named: "than anyone", "than any
  *  of the others", "than the rest". */
 const EVERYONE = new Set(["any", "anyone", "anybody", "everyone", "everybody", "all", "every", "the", "other", "others"]);
@@ -495,6 +499,9 @@ function cueOf(toks: Tok[], named: Mention[]): { show: Cue; fewest?: true } | un
     w.some((x, i) => {
       if (["at", "no", "any"].includes(w[i - 1] ?? "")) return false;
       if (best.has(x) || better.has(x)) if (NUMBER.has(w[i + 1] ?? "")) return true;
+      // "whose list of friends is the longest", "the highest affair count": the size is
+      // said of the people counted, wherever the word for them stands.
+      if (best.has(x) && w.some((y) => NUMBER.has(y) || COLLECTION.has(y))) return true;
       if (!better.has(x)) return false;
       const than = w.indexOf("than", i + 1);
       return people >= 2 || (people === 0 && than > 0 && EVERYONE.has(w[than + 1] ?? ""));
@@ -1189,8 +1196,9 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   const after = (i: number, ...ws: string[]) => {
     let j = describes(i - 1) ? i - 2 : i - 1;
     while (j >= 0 && ARTICLES.has(toks[j]!.word)) j--;
-    // "the number of enemies" counts enemies; its "of" does not point at a group.
-    if (j >= 1 && toks[j]!.word === "of" && NUMBER.has(toks[j - 1]!.word)) return false;
+    // "the number of enemies" counts enemies, and so does "the list of enemies"; its
+    // "of" does not point at a group.
+    if (j >= 1 && toks[j]!.word === "of" && (NUMBER.has(toks[j - 1]!.word) || COLLECTION.has(toks[j - 1]!.word))) return false;
     return j >= 0 && ws.includes(toks[j]!.word);
   };
   // Many words name both a group and a kind ("kids", "husbands", "enemies"). One is the
@@ -1554,7 +1562,7 @@ function listCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
  *  of a question is read by. Declared so that a word one typing error from one of them
  *  is not passed over (see spelling.ts). */
 declare([
-  ...LISTING_WORDS, ...PASSIVE, ...PERFECT, ...OPENING_VERBS, ...ONE_TIE, ...BIGGEST, ...SMALLEST, ...BIGGER, ...SMALLER, ...NUMBER, ...EVERYONE, ...NONE,
+  ...LISTING_WORDS, ...PASSIVE, ...PERFECT, ...OPENING_VERBS, ...ONE_TIE, ...BIGGEST, ...SMALLEST, ...BIGGER, ...SMALLER, ...NUMBER, ...COLLECTION, ...EVERYONE, ...NONE,
   ...BEFORE_A_NAME, ...SEVERAL, ...ARTICLES, ...AUXILIARY, ...LIGHT, ...HAS, ...PERSON_WORDS, ...SOMEONE, ...HEADS, ...QUANTIFIERS, ...RELATIVE, ...PREPOSITIONS,
   ...PRONOUNS.keys(), ...THEY.keys(), ...DEMONSTRATIVES, ...QUESTION_WORDS, ...OPENERS, ...SPOKEN_OF, ...FURTHER,
   ..."most fewest least many than both common mutual same share shares shared each other single among with without whose out not children people men women during including".split(" "),

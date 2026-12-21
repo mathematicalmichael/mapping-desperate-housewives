@@ -498,6 +498,16 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     // schema: two more ways of saying whose orders someone works under
     ["who had a job under Fay Brook", [{ name: "relationships_of", arguments: { character: "Fay Brook", kind: "employees" } }]],
     ["who took orders from the most people", form({ steps: "boss", show: "rank" })],
+    // a word of size said of the people counted taken together: a list, a circle, a tally
+    ["whose list of friends is the longest", form({ steps: "friends", show: "rank" })],
+    ["who has the biggest circle of friends", form({ steps: "friends", show: "rank" })],
+    ["show me the villain with the longest list of enemies", form({ start: "antagonist", steps: "enemies", show: "rank" })],
+    ["whose tally of affairs is the highest in season 2", form({ steps: "affairs", show: "rank", seasons: 2 })],
+    ["who has the shortest list of friends", form({ steps: "friends", show: "rank", limit: "all" })],
+    // "the list of bosses" counts bosses: its "of" does not point at a group
+    ["whose list of bosses is the longest", form({ steps: "bosses", show: "rank" })],
+    // not of anything else
+    ["who has the longest marriage", [{ name: "search_story", arguments: { text: "longest marriage" } }]],
     // a clause with two auxiliaries is a step as one with one is
     ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
     ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
