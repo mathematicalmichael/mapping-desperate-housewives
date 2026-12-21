@@ -36,6 +36,11 @@ for name in "$@"; do
   grep -E "^== |exactly" "$out/fit.$name.txt" || true
   bun train/bench.ts --weights "$out/$name.cact" --tools "$out/$variant.tools.json" --split dev --jobs "$jobs" > "$out/bench.$name.dev.txt" 2>&1 || echo "bench failed for $name"
   grep -E "^== |written \(five|both answer" "$out/bench.$name.dev.txt" || true
+  # Two batches of written questions that are kept out of every training file (train/fresh.py).
+  if [ -f "$out/fresh.kept.jsonl" ]; then
+    bun train/bench.ts --weights "$out/$name.cact" --tools "$out/$variant.tools.json" --jobs "$jobs" --questions "$out/fresh.kept.jsonl" > "$out/bench.$name.kept.dev.txt" 2>&1 || echo "bench on the kept-back questions failed for $name"
+    echo "-- kept back"; grep -E "^== |written \(five" "$out/bench.$name.kept.dev.txt" || true
+  fi
   for set in typos-words typos-names; do
     bun train/bench.ts --weights "$out/$name.cact" --tools "$out/$variant.tools.json" --split dev --jobs "$jobs" --questions "eval/questions.$set.jsonl" > "$out/bench.$name.$set.dev.txt" 2>&1 || echo "bench on $set failed for $name"
     echo "-- $set"; grep -E "^== |written \(five" "$out/bench.$name.$set.dev.txt" || true
