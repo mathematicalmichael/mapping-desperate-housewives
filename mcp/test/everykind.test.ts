@@ -86,3 +86,19 @@ describe("one person named before the question opens, and a question that speaks
     expect(route("Ada Vale gets around. So does Fay Brook. Which people are the same?")[0]!.unread).toBeUndefined();
   });
 });
+
+describe("a person the speaker calls their own is no one of the story", () => {
+  test("a kind word, a group word or a name in small letters after \"my\" or \"our\" is said back with it", () => {
+    expect(route("is it normal that my boss texts me at night")).toEqual([{ name: "search_story", arguments: { text: "normal boss texts night" }, unread: [{ typed: "my boss", may: [] }] }]);
+    expect(unread("what do I get my wife for our anniversary")).toEqual(["my wife"]);
+    expect(unread("who are Ada's kids and who are my kids")).toEqual(["my kids"]);
+    expect(unread("how do our neighbors compare with Ada's")).toContain("our neighbors");
+  });
+
+  test("before the question opens it is the asker's own scene, and the question is answered", () => {
+    expect(route("My sister wants to know: who is Ada's husband?")).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale", kind: "husband" } }]);
+    expect(unread("my wife and I are arguing about it, so who was Ben Vale married to?")).toBeUndefined();
+    // "my" before a word that names no person.
+    expect(unread("who is Ada's husband, in my opinion the nicest one")).toBeUndefined();
+  });
+});

@@ -4291,10 +4291,17 @@
     const named = new Set(bare ? toks.flatMap((t, i) => t.inMention ? [clause[i]] : []) : []);
     return [...new Set(toks.filter((t, i) => (!sure || i >= at || named.has(clause[i])) && passed(t, i)).map((t) => t.word))];
   }
+  var THE_SPEAKERS = new Set(["my", "our"]);
+  function speakersOwn(r) {
+    const toks = tokens(r);
+    const { at, sure } = opening(toks);
+    const person = (t) => !!t && (t.inMention ? /^[a-z]/.test(t.core) : t.kind || !!toGroup(t.core));
+    return toks.flatMap((t, i) => THE_SPEAKERS.has(t.word) && !t.inMention && (!sure || i >= at) && person(toks[i + 1]) ? [`${t.word} ${toks[i + 1].word}`] : []);
+  }
   function ruled(kg, question) {
     const r = read(kg, question);
     const calls = byRules(kg, r);
-    const passed = kindNotRead(r, calls).filter((w) => !r.spelt.unread.some((u) => u.typed === w));
+    const passed = [...kindNotRead(r, calls), ...speakersOwn(r)].filter((w) => !r.spelt.unread.some((u) => u.typed === w));
     if (passed.length)
       r.spelt.unread = [...r.spelt.unread, ...passed.map((typed) => ({ typed, may: [] }))];
     const { unread } = r.spelt;

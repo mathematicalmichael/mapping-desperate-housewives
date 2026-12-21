@@ -1898,10 +1898,25 @@ function kindNotRead(r: Reading, calls: ToolCall[]): string[] {
   return [...new Set(toks.filter((t, i) => (!sure || i >= at || named.has(clause[i]!)) && passed(t, i)).map((t) => t.word))];
 }
 
+/** The words by which a speaker says someone is their own. */
+const THE_SPEAKERS = new Set(["my", "our"]);
+
+/** A person the speaker calls their own is no one of the story: "my boss", "our kids",
+ *  "our baby". From where the question opens on, a kind word, a group word or a name in
+ *  small letters straight after "my" or "our" is said back with it, whatever else was
+ *  read. Before the question opens it is the asker's own scene ("my sister and I are
+ *  arguing: who ...") and is passed over as it was. */
+function speakersOwn(r: Reading): string[] {
+  const toks = tokens(r);
+  const { at, sure } = opening(toks);
+  const person = (t: Tok | undefined) => !!t && (t.inMention ? /^[a-z]/.test(t.core) : t.kind || !!toGroup(t.core));
+  return toks.flatMap((t, i) => (THE_SPEAKERS.has(t.word) && !t.inMention && (!sure || i >= at) && person(toks[i + 1]) ? [`${t.word} ${toks[i + 1]!.word}`] : []));
+}
+
 function ruled(kg: KnowledgeGraph, question: string): { r: Reading; calls: ToolCall[] } {
   const r = read(kg, question);
   const calls = byRules(kg, r);
-  const passed = kindNotRead(r, calls).filter((w) => !r.spelt.unread.some((u) => u.typed === w));
+  const passed = [...kindNotRead(r, calls), ...speakersOwn(r)].filter((w) => !r.spelt.unread.some((u) => u.typed === w));
   if (passed.length) r.spelt.unread = [...r.spelt.unread, ...passed.map((typed) => ({ typed, may: [] }))];
   const { unread } = r.spelt;
   // A word left unread with one reading is one the speller would not vouch for ("fan"
