@@ -779,6 +779,31 @@
     }
     return out.sort((a, b) => a.start - b.start);
   }
+  var namesOf = (c) => [c.name, ...c.aliases].map((n) => untitled(norm(n).split(" ").filter(Boolean))).filter((n) => n.length);
+  function bears(c, family) {
+    const f = norm(family).split(" ");
+    return namesOf(c).some((n) => n.length > f.length && n.slice(-f.length).join(" ") === f.join(" "));
+  }
+  function familyNameAlone(m) {
+    const words = norm(m.text).split(" ").filter(Boolean);
+    const said = words.join(" ");
+    if (!said || TITLES.has(words[0]) || !bears(m.character, said))
+      return;
+    const starts = [m.character.name, ...m.character.aliases].map((n) => norm(n).split(" ").filter(Boolean)).filter((n) => !TITLES.has(n[0]));
+    return starts.some((n) => n.slice(0, said.split(" ").length).join(" ") === said) ? undefined : said;
+  }
+  function familyMembersNear(kg, word, family) {
+    const w = norm(word);
+    const out = [];
+    for (const c of kg.characters) {
+      if (!bears(c, family))
+        continue;
+      const first = namesOf(c).map((n) => n[0]).find((f) => f !== w && (editDistance(w, f, 1) <= 1 || w.length >= 3 && f.startsWith(w)));
+      if (first)
+        out.push({ character: c, first });
+    }
+    return out;
+  }
   // src/core/kin.ts
   var edges = (kg, id) => kg.edgesOf.get(id) ?? [];
   var parentEdges = (kg, id) => edges(kg, id).filter((r) => r.kind === "parent" && r.target === id);
@@ -2505,6 +2530,10 @@
       const after = n1 && !ends.test(tokens[i]);
       return !!before && isNameSpan(kg, [p1, word]) || !!after && isNameSpan(kg, [word, n1]) || !!before && !!after && isNameSpan(kg, [p1, word, n1]) || !!before && !!p2 && isNameSpan(kg, [p2, p1, word]) || !!after && !!n2 && isNameSpan(kg, [word, n1, n2]);
     };
+    const familyAfter = (i) => {
+      const next = mentions.find((m) => m.start === i + 1);
+      return next && familyNameAlone(next);
+    };
     let i = -1;
     const text = question.replace(/\S+/g, (token) => {
       i++;
@@ -2518,8 +2547,18 @@
       return token.replace(/[A-Za-z]+/g, (run, offset) => {
         const typed = run.toLowerCase();
         let may = nearWords(kg, typed);
-        if (!may.length)
+        const family = offset === 0 && run.length > 1 && !possessive && !/[,;:.?!]\W*$/.test(token) && !known(kg, typed) ? familyAfter(at) : undefined;
+        const firsts = family ? [...new Set(familyMembersNear(kg, typed, family).map((m) => m.first))] : [];
+        if (firsts.length === 1) {
+          if (!respelt.some((r) => r.typed === typed))
+            respelt.push({ typed, read: firsts[0] });
+          return /^[A-Z]/.test(run) ? firsts[0][0].toUpperCase() + firsts[0].slice(1) : firsts[0];
+        }
+        if (!may.length) {
+          if (family && !unread.some((u) => u.typed === typed))
+            unread.push({ typed, may: firsts });
           return run;
+        }
         const inName = may.filter((w) => isNameWord(kg, w) && named(w, at));
         if (inName.length === 1)
           may = inName;
@@ -2681,6 +2720,46 @@
   var LISTING = new Set(LISTING_WORDS.map(stem));
   var WHOLE_KIND = new Set(wordList(SCHEMA.questions.whole_kind).map(stem));
   var RULES = { leadingPossessiveSlip: true };
+  function fullNames(kg, found, raw, unread) {
+    const ends = /[,;:.?!]\W*$/;
+    const mentions = [];
+    const unknown = [];
+    const respelt = [];
+    for (const m of found) {
+      const family = familyNameAlone(m);
+      const before = mentions[mentions.length - 1];
+      const word = m.start > 0 ? raw[m.start - 1] : "";
+      if (!family || ends.test(word))
+        mentions.push(m);
+      else if (before && before.end === m.start && !before.possessive && !familyNameAlone(before)) {
+        const whole = { ...before, alternatives: [], end: m.end, text: `${before.text} ${m.text}`, possessive: m.possessive };
+        const who = [before.character, ...before.alternatives].find((c) => bears(c, family));
+        const near = who || before.end - before.start > 1 ? [] : familyMembersNear(kg, before.text, family);
+        mentions.pop();
+        if (who)
+          mentions.push({ ...whole, character: who });
+        else if (near.length === 1) {
+          mentions.push({ ...whole, character: near[0].character });
+          respelt.push({ typed: norm(before.text), read: near[0].first });
+        } else
+          unknown.push(norm(whole.text));
+      } else if (!unread.some((u) => u.typed === norm(word)))
+        mentions.push(m);
+    }
+    return { mentions, unknown, respelt };
+  }
+  var BEFORE_A_NAME_THAT_DESCRIBES = new Set(["the", "this", "that", "a", "an"]);
+  function withoutDescribing(mentions, raw) {
+    const word = (i) => i >= 0 && i < raw.length ? words(raw[i]) : [];
+    const plain = (w) => !!w && /^[a-z]+$/.test(w) && !isStopword(w) && !isRead(w) && toKind(w) === undefined && !toGroup(w);
+    const others = mentions.filter((m) => {
+      const before = word(m.start - 1);
+      if (m.possessive || !BEFORE_A_NAME_THAT_DESCRIBES.has(before[before.length - 1] ?? "") || /[,;:.?!]\W*$/.test(raw[m.end - 1]))
+        return true;
+      return mentions.some((o) => o.start === m.end) || !plain(word(m.end)[0]);
+    });
+    return others.length ? others : mentions;
+  }
   function read(kg, typed) {
     const spelt = respell(kg, typed);
     const question = unhyphened(spelt.text);
@@ -2688,8 +2767,13 @@
     const text = s.rest;
     const readable = !!s.seasons && s.seasons.length > 0 && s.seasons.every(inPeriod) && !s.unread;
     const season = readable ? s.seasons.length === 1 ? s.seasons[0] : seasonsText(s.seasons) : s.seasons || s.unread ? s.said : looseSeasonWord(text);
-    const mentions = findMentions(kg, text);
     const raw = text.split(/\s+/).filter(Boolean);
+    const { mentions: named, unknown, respelt } = fullNames(kg, findMentions(kg, text), raw, spelt.unread);
+    const mentions = withoutDescribing(named, raw);
+    if (unknown.length)
+      spelt.unread = [...spelt.unread, ...unknown.map((typed) => ({ typed, may: [] }))];
+    if (respelt.length)
+      spelt.respelt = [...spelt.respelt, ...respelt];
     const first = raw[0]?.replace(/[^\w'’]+$/, "") ?? "";
     if (RULES.leadingPossessiveSlip && /['’]s$/i.test(first) && !mentions.some((m) => m.start === 0)) {
       const word = words(first).join(" ");
@@ -3647,9 +3731,28 @@
     return [{ name: "search_story", arguments: withSeason({ text: r.content.join(" ") }) }];
   }
   var READINGS = 16;
+  var OF_ANY_KIND = ["kind", "sort", "type", "way", "manner", "whatever", "whatsoever", "somehow"];
+  var OF_EACH_ALIKE = ["alike", "equally", "likewise"];
+  reads([...OF_ANY_KIND, ...OF_EACH_ALIKE].filter((w) => w !== OF_ANY_KIND[0]));
+  var NAMES_NO_KIND = new Set([...OF_ANY_KIND, ...OF_ANY_KIND.map((w) => `${w}s`), ...OF_EACH_ALIKE]);
+  function kindNotRead(r, calls) {
+    const [call] = calls;
+    const every = calls.length === 1 && (call.name === "relationships_of" && !call.arguments.kind || call.name === "follow_relationships" && !call.arguments.steps);
+    if (!every)
+      return [];
+    const toks = tokens(r);
+    const { at, sure } = opening(toks);
+    const speaker = (t) => t?.word.split(" ")[0] === "i";
+    const ofSpeaker = (i) => speaker(toks[i - 1]) || speaker(toks[i - 2]);
+    const passed = (t, i) => !t.inMention && /^[a-z]+$/.test(t.word) && !isStopword(t.word) && !isRead(t.word) && !NAMES_NO_KIND.has(t.word) && toKind(t.core) === undefined && !toGroup(t.core) && !ofSpeaker(i);
+    return [...new Set(toks.filter((t, i) => (!sure || i >= at) && passed(t, i)).map((t) => t.word))];
+  }
   function ruled(kg, question) {
     const r = read(kg, question);
     const calls = byRules(kg, r);
+    const passed = kindNotRead(r, calls).filter((w) => !r.spelt.unread.some((u) => u.typed === w));
+    if (passed.length)
+      r.spelt.unread = [...r.spelt.unread, ...passed.map((typed) => ({ typed, may: [] }))];
     const { unread } = r.spelt;
     if (!unread.length || unread.some((u) => u.may.length < 2) || unread.reduce((n, u) => n * u.may.length, 1) > READINGS)
       return { r, calls };

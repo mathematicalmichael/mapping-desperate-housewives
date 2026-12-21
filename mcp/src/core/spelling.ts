@@ -30,7 +30,7 @@
 // is taken to be what was meant.
 
 import { isRead } from "./lexicon.ts";
-import { findMentions, isNameSpan, isNameWord, isTitle } from "./names.ts";
+import { familyMembersNear, familyNameAlone, findMentions, isNameSpan, isNameWord, isTitle } from "./names.ts";
 import { storyWords } from "./search.ts";
 import type { KnowledgeGraph } from "./types.ts";
 import { isStopword, stem, vocabularyForm, vocabularyStem } from "./vocab.ts";
@@ -190,6 +190,11 @@ function respellOnce(kg: KnowledgeGraph, question: string): Spelt {
       (!!before && !!p2 && isNameSpan(kg, [p2, p1, word])) || (!!after && !!n2 && isNameSpan(kg, [word, n1, n2]))
     );
   };
+  /** The family name that stands alone straight after token `i`, if one does. */
+  const familyAfter = (i: number): string | undefined => {
+    const next = mentions.find((m) => m.start === i + 1);
+    return next && familyNameAlone(next);
+  };
   let i = -1;
   const text = question.replace(/\S+/g, (token) => {
     i++;
@@ -202,7 +207,19 @@ function respellOnce(kg: KnowledgeGraph, question: string): Spelt {
     return token.replace(/[A-Za-z]+/g, (run, offset: number) => {
       const typed = run.toLowerCase();
       let may = nearWords(kg, typed);
-      if (!may.length) return run;
+      // A word the system does not know, straight before a family name, is a first
+      // name: the name of the one member of the family it is a typing error from
+      // ("Tmo Scavo"), and otherwise a name that no one known bears ("Rxe Scavo").
+      const family = offset === 0 && run.length > 1 && !possessive && !/[,;:.?!]\W*$/.test(token) && !known(kg, typed) ? familyAfter(at) : undefined;
+      const firsts = family ? [...new Set(familyMembersNear(kg, typed, family).map((m) => m.first))] : [];
+      if (firsts.length === 1) {
+        if (!respelt.some((r) => r.typed === typed)) respelt.push({ typed, read: firsts[0]! });
+        return /^[A-Z]/.test(run) ? firsts[0]![0]!.toUpperCase() + firsts[0]!.slice(1) : firsts[0]!;
+      }
+      if (!may.length) {
+        if (family && !unread.some((u) => u.typed === typed)) unread.push({ typed, may: firsts });
+        return run;
+      }
       const inName = may.filter((w) => isNameWord(kg, w) && named(w, at));
       if (inName.length === 1) may = inName;
       else {

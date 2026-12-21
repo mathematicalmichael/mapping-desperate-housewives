@@ -162,8 +162,10 @@ describe("a mistyped name", () => {
     expect(got.unread).toBeUndefined();
   });
   test("with no mark of a name it is not read as one", () => {
-    // Someone else is named: the word is passed over, as any unknown word is.
-    expect(routed("does Ada like the brok")).toEqual({ name: "relationships_of", arguments: { character: "Ada Vale" } });
+    // Someone else is named: the word is not read as the name. It is said back, as any
+    // unknown word is in a question that is answered with every kind of relationship.
+    expect(routed("does Ada like the brok")).toEqual({ name: "relationships_of", arguments: { character: "Ada Vale" }, unread: [{ typed: "brok", may: [] }] });
+    expect(routed("who are Ada's friends by the brok")).toEqual({ name: "relationships_of", arguments: { character: "Ada Vale", kind: "friends" } });
     // No one is: the question may be about it, so it is said back and not guessed.
     const lone = routed("how many enemies does brok have");
     expect(lone.unread).toEqual([{ typed: "brok", may: ["brook"] }]);

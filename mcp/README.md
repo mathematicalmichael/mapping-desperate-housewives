@@ -335,6 +335,23 @@ Of the words it may be, one that makes a name with its neighbours is the one: "B
 Two names that are both near ("Carlo": Carlos, Carol) leave the word unread.
 With none of these marks the word is passed over when someone else is named in the question, and said back as not understood when no one is: "how many children does noh have" answers `Not understood, and left out of this answer: "noh" ("noah"?)`.
 
+A family name straight after a first name is the end of one full name, and not a second person.
+So what stands before a family name is read against the people who bear it, and a family name is read alone, as the best-known of the family, only where no first name stands before it ("the Scavo kids", "Mrs. Scavo").
+
+| Before the family name | Reads as | Examples |
+| --- | --- | --- |
+| a first name or nickname of someone who bears it | that person | "Gaby Solis" |
+| a word the system does not know, or the first name of someone who does not bear it | the one member of the family whose first name it is one typing error from, or is cut short from; the answer notes the reading | "Tmo Scavo" is Tom Scavo, "Zack Young" is Zach Young, "Dani Van de Kamp" is Danielle, "Eddie Britt" is Edie Britt |
+| the same, with no such member or more than one | a name no one known bears: said back as not understood, and the family name is not read alone | "Rex Scavo", "Lynette Solis", "Vanessa Williams" |
+
+Inside one family the names are few, so here a short name ("Tom") and any one wrong letter ("Zack") are allowed, as they are not elsewhere.
+The cost is a word that is no name, is not in the story's text and stands before a bare family name: "how do you pronounce Van de Kamp" is said back with "pronounce" not understood (two of the 7,476 questions below; the other is "Vanessa Williams", which was answered for Dave Williams before).
+
+A name between "the" (or "this", "that", "a") and a noun says what the noun is about: "the Applewhite storyline", "that Mayfair mystery", "the Katherine Mayfair scandal".
+Where the question names someone else, they are who it asks about, and the name that describes is not one of them: "I just got to the Applewhite storyline, so how do Betty Applewhite and Matthew Applewhite fit together" is about Betty and Matthew, and not about the best-known Applewhite and Betty.
+Where it names no one else the name stays, since it is all the question has to go by: "the Monique Polier storyline, who was it she had affairs with".
+A noun the question is read by keeps the name as well: "the Scavo kids" are someone's kids, and "the Susan Mayer connection to Mike Delfino" is hers.
+
 The first letter is taken as typed, except that it may have changed places with the second ("hwich").
 No word of fewer than four letters is taken to be what was meant: short words have too many neighbours.
 A letter that is neither a repeat nor beside the one meant is not a slip of the hand, so "theme" is not "them" and "worded" is not "worked".
@@ -349,6 +366,26 @@ A hyphen is a spelling too.
 A word of the vocabulary written with a hyphen inside it is that word: "co-workers" is "coworkers", and "boy-friend" is "boyfriend" and not a friend.
 Nothing is noted for it, since nothing was mistyped.
 A hyphen between two words that are each of the vocabulary stays ("ex-husband"), as does "in-law", and any other hyphen parts two words as it always did.
+
+### A kind that was not read
+
+A question that names someone and says no kind the rules read is answered with every kind of relationship: "tell me about Bree", "who is Susan connected to".
+That is right when no kind was said, and wrong when one was said in words the vocabulary lacks: "who did Bree befriend" would list her husbands and enemies too.
+So where such an answer is given and the question, from where it opens on, has words that nothing was read by, those words are said back: `Not understood, and left out of this answer: "befriend"`.
+A caller sees them in `unread`, and the benchmark counts the answer as abstained.
+
+| The question | The answer |
+| --- | --- |
+| names a kind the vocabulary lacks: "who are Bree's pals", "who is on friendly terms with Bree and with Susan alike" | every kind, with "pals" or "friendly", "terms" said back |
+| is about something else: "who plays Susan Mayer", "what colour is Bree's hair" | every kind, with "plays" or "colour", "hair" said back |
+| asks for every kind: "who is connected to Bree in any way", "a relationship of some kind with both" | every kind, nothing said back |
+| has a kind that was read: "who are Bree's friends at the club" | that kind, nothing said back |
+
+Three classes of words are passed over here as they were before: the words that say "of any kind" ("kind", "sort", "type", "way", "manner", "whatever", "whatsoever", "somehow"), the words that say it holds of each one named ("alike", "equally", "likewise"), and what the speaker says of themselves ("I mean", "I'm wondering").
+Words before the question opens set the scene and are not counted.
+
+On the 7,476 training questions (`train/questions.jsonl`) 601 are answered with every kind, and 366 of those now say words back.
+Of the 366, 143 are labelled with a kind the rules did not read ("pals", "buddies", "offspring", "kin", "befriended") and 202 are not about relationships at all ("who plays Gabrielle Solis"); 21 did ask for every kind, in words such as "circle" and "contacts", and are the cost.
 
 ### Size
 

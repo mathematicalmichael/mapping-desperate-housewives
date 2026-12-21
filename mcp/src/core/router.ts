@@ -9,8 +9,8 @@
 // model is listened to only on what lookup cannot decide: which of two named people the
 // question is about, and which misspelt word inside a sentence is meant as a name.
 
-import { reads } from "./lexicon.ts";
-import { findMentions, isNameWord, resolveName, type Mention } from "./names.ts";
+import { isRead, reads } from "./lexicon.ts";
+import { bears, familyMembersNear, familyNameAlone, findMentions, isNameWord, norm, resolveName, type Mention } from "./names.ts";
 import { inStory } from "./search.ts";
 import { respell, type Spelt } from "./spelling.ts";
 import { callTool, trustworthy } from "./tools.ts";
@@ -55,6 +55,58 @@ interface Reading {
  *  README. */
 export const RULES = { leadingPossessiveSlip: true };
 
+/** A family name straight after a first name is the end of one full name, not a second
+ *  person: "Gaby Solis" is the Gaby who is a Solis; "Eddie Britt", where no Eddie is a
+ *  Britt, is the one Britt whose first name is a typing error from it; and "Tom Young",
+ *  where there is none, is a name no one known bears. The same goes for a family name
+ *  after a word that was taken for a first name and not read ("Rxe Scavo"). A name no one
+ *  bears is said back (`unknown`), and its family name is not read alone, as the
+ *  best-known of the family. */
+function fullNames(kg: KnowledgeGraph, found: Mention[], raw: string[], unread: { typed: string }[]) {
+  const ends = /[,;:.?!]\W*$/;
+  const mentions: Mention[] = [];
+  const unknown: string[] = [];
+  const respelt: { typed: string; read: string }[] = [];
+  for (const m of found) {
+    const family = familyNameAlone(m);
+    const before = mentions[mentions.length - 1];
+    const word = m.start > 0 ? raw[m.start - 1]! : "";
+    if (!family || ends.test(word)) mentions.push(m);
+    else if (before && before.end === m.start && !before.possessive && !familyNameAlone(before)) {
+      const whole = { ...before, alternatives: [], end: m.end, text: `${before.text} ${m.text}`, possessive: m.possessive };
+      const who = [before.character, ...before.alternatives].find((c) => bears(c, family));
+      const near = who || before.end - before.start > 1 ? [] : familyMembersNear(kg, before.text, family);
+      mentions.pop();
+      if (who) mentions.push({ ...whole, character: who });
+      else if (near.length === 1) {
+        mentions.push({ ...whole, character: near[0]!.character });
+        respelt.push({ typed: norm(before.text), read: near[0]!.first });
+      } else unknown.push(norm(whole.text));
+    } else if (!unread.some((u) => u.typed === norm(word))) mentions.push(m);
+  }
+  return { mentions, unknown, respelt };
+}
+
+/** The words that, straight before a name, make the name describe the noun after it. */
+const BEFORE_A_NAME_THAT_DESCRIBES = new Set(["the", "this", "that", "a", "an"]);
+
+/** A name between "the" and a noun says what the noun is about: "the Vale case", "that
+ *  Ada Vale business". Where the question names someone else, they are who it asks
+ *  about, and the name that describes is no one of them. Where it names no one else, the
+ *  name is all it has to go by ("the Ada Vale story, who was it she married"), and stays.
+ *  A noun the question can be read by keeps the name too: "the Vale kids" are someone's
+ *  kids, and "the Ada Vale connection" is hers. */
+function withoutDescribing(mentions: Mention[], raw: string[]): Mention[] {
+  const word = (i: number) => (i >= 0 && i < raw.length ? words(raw[i]!) : []);
+  const plain = (w: string | undefined) => !!w && /^[a-z]+$/.test(w) && !isStopword(w) && !isRead(w) && toKind(w) === undefined && !toGroup(w);
+  const others = mentions.filter((m) => {
+    const before = word(m.start - 1);
+    if (m.possessive || !BEFORE_A_NAME_THAT_DESCRIBES.has(before[before.length - 1] ?? "") || /[,;:.?!]\W*$/.test(raw[m.end - 1]!)) return true;
+    return mentions.some((o) => o.start === m.end) || !plain(word(m.end)[0]);
+  });
+  return others.length ? others : mentions;
+}
+
 function read(kg: KnowledgeGraph, typed: string): Reading {
   const spelt = respell(kg, typed);
   // "co-workers" is "coworkers": one word of the vocabulary, not two that it lacks.
@@ -63,8 +115,11 @@ function read(kg: KnowledgeGraph, typed: string): Reading {
   const text = s.rest;
   const readable = !!s.seasons && s.seasons.length > 0 && s.seasons.every(inPeriod) && !s.unread;
   const season = readable ? (s.seasons!.length === 1 ? s.seasons![0] : seasonsText(s.seasons!)) : s.seasons || s.unread ? s.said : looseSeasonWord(text);
-  const mentions = findMentions(kg, text);
   const raw = text.split(/\s+/).filter(Boolean);
+  const { mentions: named, unknown, respelt } = fullNames(kg, findMentions(kg, text), raw, spelt.unread);
+  const mentions = withoutDescribing(named, raw);
+  if (unknown.length) spelt.unread = [...spelt.unread, ...unknown.map((typed) => ({ typed, may: [] }))];
+  if (respelt.length) spelt.respelt = [...spelt.respelt, ...respelt];
   const first = raw[0]?.replace(/[^\w'’]+$/, "") ?? "";
   if (RULES.leadingPossessiveSlip && /['’]s$/i.test(first) && !mentions.some((m) => m.start === 0)) {
     const word = words(first).join(" ");
@@ -1267,9 +1322,41 @@ const READINGS = 16;
  *  if they lead to different calls: "ther" may be "their" or "there", and "who did
  *  Bree marry ther" asks the same either way. So each reading is tried, and where all
  *  give one call the word counts as read, as either. */
+/** The words by which a question says "of any kind", in the singular: "a relationship
+ *  of some kind", "linked in any way", "of whatever sort", "ties of all kinds". They name
+ *  no kind. */
+const OF_ANY_KIND = ["kind", "sort", "type", "way", "manner", "whatever", "whatsoever", "somehow"];
+/** The words that say a thing holds of each one named: "to Ada and to Fay alike". */
+const OF_EACH_ALIKE = ["alike", "equally", "likewise"];
+// "kind" is not declared to the speller: "kin" is a word people write, and one letter off.
+reads([...OF_ANY_KIND, ...OF_EACH_ALIKE].filter((w) => w !== OF_ANY_KIND[0]));
+const NAMES_NO_KIND = new Set([...OF_ANY_KIND, ...OF_ANY_KIND.map((w) => `${w}s`), ...OF_EACH_ALIKE]);
+
+/** A question that names people and is answered with every kind of relationship has
+ *  said no kind the rules read. If it has words the rules read nothing by, from where it
+ *  opens on, those are where it said one ("at whose hands did Ada die", "who is on
+ *  friendly terms with Ada and Fay"): they are said back as not understood, and the
+ *  answer is not given as if every kind had been asked for. Not a word that says "of
+ *  any kind", and not what the speaker says of themselves ("I mean", "I'm wondering"). */
+function kindNotRead(r: Reading, calls: ToolCall[]): string[] {
+  const [call] = calls;
+  const every = calls.length === 1 && ((call!.name === "relationships_of" && !call!.arguments.kind) || (call!.name === "follow_relationships" && !call!.arguments.steps));
+  if (!every) return [];
+  const toks = tokens(r);
+  const { at, sure } = opening(toks);
+  // "I mean", "I'm wondering", "I just think": the word after "I", and the one after that.
+  const speaker = (t: Tok | undefined) => t?.word.split(" ")[0] === "i";
+  const ofSpeaker = (i: number) => speaker(toks[i - 1]) || speaker(toks[i - 2]);
+  const passed = (t: Tok, i: number) =>
+    !t.inMention && /^[a-z]+$/.test(t.word) && !isStopword(t.word) && !isRead(t.word) && !NAMES_NO_KIND.has(t.word) && toKind(t.core) === undefined && !toGroup(t.core) && !ofSpeaker(i);
+  return [...new Set(toks.filter((t, i) => (!sure || i >= at) && passed(t, i)).map((t) => t.word))];
+}
+
 function ruled(kg: KnowledgeGraph, question: string): { r: Reading; calls: ToolCall[] } {
   const r = read(kg, question);
   const calls = byRules(kg, r);
+  const passed = kindNotRead(r, calls).filter((w) => !r.spelt.unread.some((u) => u.typed === w));
+  if (passed.length) r.spelt.unread = [...r.spelt.unread, ...passed.map((typed) => ({ typed, may: [] }))];
   const { unread } = r.spelt;
   // A word left unread with one reading is one the speller would not vouch for ("fan"
   // may be Fran, where no one else is named): trying the reading proves nothing.

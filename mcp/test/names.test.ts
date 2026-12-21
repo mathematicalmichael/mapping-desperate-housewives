@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { findMentions, resolveName } from "../src/core/index.ts";
+import { findMentions, resolveName, routeByRules } from "../src/core/index.ts";
 import { loadFromDisk } from "../src/node/disk.ts";
 import { fixture } from "./fixture.ts";
 
@@ -61,6 +61,69 @@ describe("findMentions", () => {
 
   test("a question with no names finds none", () => {
     expect(findMentions(kg, "who was poisoned in the garden?")).toEqual([]);
+  });
+});
+
+describe("a family name straight after a first name is the end of one full name", () => {
+  const route = (q: string) => routeByRules(kg, q);
+  const who = (q: string) => route(q).map((c) => c.arguments.character ?? [c.arguments.first, c.arguments.second]);
+
+  test("a first name mistyped or cut short is the one member of the family it may be", () => {
+    // Before, the first name went unread and the family name alone named Ada Vale.
+    expect(route("who are Cla Vale's parents")).toEqual([{ name: "relationships_of", arguments: { character: "Cal Vale", kind: "parents" }, respelt: [{ typed: "cla", read: "cal" }] }]);
+    expect(who("who is Bne Vale married to")).toEqual(["Ben Vale"]);
+    expect(who("who are Fya Brook's enemies")).toEqual(["Fay Brook"]);
+    expect(who("who did bne vale marry")).toEqual(["Ben Vale"]);
+    // A first name that is someone else's: no Hal is a Vale, and one Vale is a letter from it.
+    expect(route("who are Hal Vale's parents")).toEqual([{ name: "relationships_of", arguments: { character: "Cal Vale", kind: "parents" }, respelt: [{ typed: "hal", read: "cal" }] }]);
+  });
+
+  test("a first name that no one of the family has is said back, and the family name is not read alone", () => {
+    for (const [q, typed] of [
+      ["who is Zed Vale married to", "zed"],
+      ["who did zed vale marry", "zed"],
+      // A first name that is someone's, with a family name that is not theirs.
+      ["who is Fay Vale married to", "fay vale"],
+      ["who is Eli Brook married to", "eli brook"],
+    ] as const) {
+      const [call] = route(q);
+      expect(call!.unread).toEqual([{ typed, may: [] }]);
+      expect(call!.name).toBe("search_story");
+    }
+  });
+
+  test("a name that is whole, an alias, a title and two people side by side read as before", () => {
+    expect(who("who is Ben Moreno seeing")).toEqual(["Ben Moreno"]);
+    expect(who("who are Ada Brook's friends")).toEqual(["Ada Vale"]);
+    // A nickname with either family name the person bears.
+    expect(who("who is Addie Vale married to")).toEqual(["Ada Vale"]);
+    expect(who("who is addie brook married to")).toEqual(["Ada Vale"]);
+    expect(who("who are Mrs. O'Hara's friends")).toEqual(["Mrs. Dee O'Hara"]);
+    expect(who("is Ada Ben's wife")).toEqual([["Ada Vale", "Ben Vale"]]);
+    // A family name after a word the system knows still stands alone.
+    expect(who("who are the Vale kids")).toEqual(["Ada Vale"]);
+    for (const q of ["who is Ben Moreno seeing", "who are the Vale kids"]) expect(route(q)[0]!.unread).toBeUndefined();
+  });
+});
+
+describe("a name between \"the\" and a noun describes the noun and names no one", () => {
+  const route = (q: string) => routeByRules(kg, q);
+
+  test("the people asked about are the others", () => {
+    // Before, the family name was a third person and the question was read for the first two.
+    expect(route("I just got to the Vale storyline, so how are Fay Brook and Hal Lone linked")).toEqual([{ name: "connection_between", arguments: { first: "Fay Brook", second: "Hal Lone" } }]);
+    expect(route("during that Ada Vale mess, who were Fay Brook's enemies")).toEqual([{ name: "relationships_of", arguments: { character: "Fay Brook", kind: "enemies" } }]);
+    expect(route("after the Ben Moreno scandal, who was Ada married to")).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale", kind: "married" } }]);
+  });
+
+  test("with no one else named, the name is all the question has to go by, and stays", () => {
+    expect(route("I only saw bits of the Ada Vale storyline, who was it she married")).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale", kind: "married" } }]);
+    expect(route("still not over the Fay Brook thing, so who were her enemies")).toEqual([{ name: "relationships_of", arguments: { character: "Fay Brook", kind: "enemies" } }]);
+  });
+
+  test("a noun the question is read by keeps the name", () => {
+    expect(route("who are the Vale kids")).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale", kind: "kids" } }]);
+    expect(route("what is the Ada Vale connection to Fay Brook")).toEqual([{ name: "connection_between", arguments: { first: "Ada Vale", second: "Fay Brook" } }]);
   });
 });
 

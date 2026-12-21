@@ -1,0 +1,59 @@
+import { describe, expect, test } from "bun:test";
+import { callTool, routeByRules } from "../src/core/index.ts";
+import { fixture } from "./fixture.ts";
+
+// A question answered with every kind of relationship said no kind the rules read. The
+// words it has that nothing was read by are where it said one, so they are said back.
+// The wordings are made up for these tests.
+const kg = fixture();
+const route = (q: string) => routeByRules(kg, q);
+const unread = (q: string) => route(q)[0]!.unread?.map((u) => u.typed);
+
+describe("kind words not read do not give an every-kind answer", () => {
+  test("a kind the vocabulary lacks is said back", () => {
+    expect(route("who did Ada Vale befriend")).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale" }, unread: [{ typed: "befriend", may: [] }] }]);
+    expect(unread("who are Ada Vale's pals")).toEqual(["pals"]);
+    expect(unread("at whose hands did Ben Vale perish")).toEqual(["perish"]);
+    // The same with two people and "common".
+    expect(route("who is on good terms with Ada Vale and with Fay Brook alike")).toEqual([
+      { name: "follow_relationships", arguments: { start: "Ada Vale, Fay Brook", show: "common" }, unread: [{ typed: "good", may: [] }, { typed: "terms", may: [] }] },
+    ]);
+  });
+
+  test("a question about something else is not answered with the person's relationships unmarked", () => {
+    expect(unread("who plays Ada Vale")).toEqual(["plays"]);
+    expect(unread("what colour is Ada Vale's car")).toEqual(["colour", "car"]);
+  });
+
+  test("the answer says which words, and counts as not understood", () => {
+    const [call] = route("who did Ada Vale befriend");
+    const r = callTool(kg, call!);
+    expect(r.notes.join(" ")).toContain('"befriend"');
+  });
+
+  test("a question that asks for every kind is answered as before", () => {
+    for (const q of [
+      "Ada Vale",
+      "tell me about Ada Vale",
+      "who is Ada Vale connected to",
+      "ada vale relationships",
+      "who does Ada Vale know",
+      // Words that say "of any kind", or that it holds of each one named.
+      "who is connected to Ada Vale in any way",
+      "who has a relationship of some sort with Ada Vale",
+      "who has ties of all kinds to Ada Vale",
+      "who has a relationship of some kind with both Ada Vale and Fay Brook",
+      "who is tied to Ada Vale and to Fay Brook alike, in whatever way",
+      // What the speaker says of themselves.
+      "who is linked to Ada Vale, I mean who does she have ties to",
+      "who is linked to Ada Vale, I'm wondering",
+      // Words before the question opens set the scene.
+      "I was at the cinema with a sandwich, so who is Ada Vale connected to",
+    ]) expect([q, unread(q)]).toEqual([q, undefined]);
+  });
+
+  test("a question whose kind was read is not touched, whatever else it says", () => {
+    expect(route("who are Ada Vale's friends at the cinema")).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale", kind: "friends" } }]);
+    expect(unread("how are Ada and Fay related, cinema or not")).toBeUndefined();
+  });
+});
