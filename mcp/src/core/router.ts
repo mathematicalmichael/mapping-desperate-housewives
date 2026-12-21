@@ -1641,8 +1641,10 @@ function listCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
       i += together;
       continue;
     }
-    // "went out with", "works for": the schema's phrases, which name a kind together.
-    const run = phraseLength(ws, i);
+    // "went out with", "works for": the schema's phrases, which name a kind together. So
+    // do a kind word and one that takes its kind from it: "business partners".
+    const phrase = phraseLength(ws, i);
+    const run = phrase < 2 && toKind(ws[i]!) && ws[i + 1] !== undefined && takesKindBefore(ws[i + 1]!) && toKind(`${ws[i]} ${ws[i + 1]}`) ? 2 : phrase;
     const text = ws.slice(i, i + Math.max(run, 1)).join(" ");
     const bare = BE.has(ws[i - 1] ?? "");
     const of = owned.has(i - 1) && A_SECOND.has(ws[ws[i - 1] === "s" ? i - 2 : i - 1] ?? "");

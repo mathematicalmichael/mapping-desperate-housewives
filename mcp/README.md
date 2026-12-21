@@ -170,6 +170,7 @@ It does so in these ways:
 | The question has | Example | Lists |
 |---|---|---|
 | a word for pairs, wherever it stands | "pairs of spouses", "which couples were married", "coworkers with each other", "colleagues of one another", "who worked together" | the marriages, the coworker ties |
+| a kind word and one that takes its kind from it | "every pair of business partners", "affair partners" | one kind, as a phrase of the schema is |
 | a word for an unnamed second person | "one character killing another", "everyone who was somebody's rival", "anyone who dated someone", "which two people were married" | the ties of that kind; of a word that names a group too only as that person's: "somebody's colleague", not "which kids know someone" |
 | a kind said of the word for relationships | "the dating relationships", "every sibling relationship" | the ties of that kind; "the kids' relationships" are the kids' own, and a search |
 | a word for an ended kind straight before the kind it ends | "ex-spouses", "former husbands and wives" | the ended ties |
