@@ -260,6 +260,16 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["who have Ada's romantic partners worked for", form({ start: "Ada Vale", steps: "romantic partners, boss" })],
     ["the kids of Fay's business partners", form({ start: "Fay Brook", steps: "business partners, kids" })],
     ["the partners of Ada's enemies", form({ start: "Ada Vale", steps: "enemies, partners" })],
+    // a name and then kind phrases, with no verb to make a sentence: steps in order
+    ["fay brook victims kids", form({ start: "Fay Brook", steps: "victims, kids" })],
+    ["ada vale husband killed by", form({ start: "Ada Vale", steps: "husband, killed by" })],
+    ["ada vale husband killed who", form({ start: "Ada Vale", steps: "husband, victims" })],
+    ["ada vale friends' bosses", form({ start: "Ada Vale", steps: "friends, bosses" })],
+    ["ada vale friends of friends", form({ start: "Ada Vale", steps: "friends, friends" })],
+    ["cal vale parents enemies season 2", form({ start: "Cal Vale", steps: "parents, enemies", seasons: 2 })],
+    ["gus boss other employees", form({ start: "Gus", steps: "boss, employees" })],
+    ["ada vale husband other marriages", form({ start: "Ada Vale", steps: "husband, marriages" })],
+    ["fay brook victims killers victims", form({ start: "Fay Brook", steps: "victims, killers, victims" })],
     // "ex-" before a plural
     ["the ex-wives of Ben Vale's killers", form({ start: "Ben Vale", steps: "killers, ex-wives" })],
     ["who are Ada's ex-husbands friends with", form({ start: "Ada Vale", steps: "ex-husbands, friends" })],
@@ -294,6 +304,11 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["Ada's adopted son", "relationships_of"],
     ["Fay's murder victims", "relationships_of"],
     ["Ada's dating partners", "relationships_of"],
+    // The same kind said twice in a bare run is one step, not two.
+    ["fay brook victims killed", "relationships_of"],
+    ["ada vale ex-husbands divorce", "relationships_of"],
+    ["fay brook employees staff", "relationships_of"],
+    ["ada vale friends list", "relationships_of"],
     // A word joined by "or", "and" or a comma is another word for the same step.
     ["Ada's ex-husbands or ex-wives", "relationships_of"],
     ["Ada's kids, step-kids included", "relationships_of"],

@@ -2363,11 +2363,11 @@
     }
     return { steps, used };
   }
-  function sided(toks, text, of) {
+  function sided(toks, text, of, from = 0) {
     const verb = words(text).map(stem).find((w) => w in ENDS);
     if (!verb)
       return text;
-    const at = toks.findIndex((t) => !t.inMention && stem(t.word) === verb);
+    const at = toks.findIndex((t, k) => k >= from && !t.inMention && stem(t.word) === verb);
     if (at < 0)
       return text;
     if (!ACTS.has(verb) && !["for", "under"].includes(toks[at + 1]?.word ?? ""))
@@ -2378,6 +2378,33 @@
     const before = of.end <= at;
     const passive = by || !toks[at].word.endsWith("ing") && (PASSIVE.has(toks[of.start - 1]?.word ?? "") || toks.slice(of.end, at).some((t) => PASSIVE.has(t.word)));
     return ENDS[verb][(before ? !passive : by) ? 0 : 1];
+  }
+  var AUXILIARY = new Set(["is", "are", "was", "were", "be", "been", "being", "do", "does", "did", "has", "have", "had"]);
+  var FURTHER = new Set(["other", "also", "else", "too"]);
+  function restates(toks, a, b) {
+    const [ka, kb] = [toKind(a.text), toKind(b.text)];
+    if (!ka || !kb || ka.type !== kb.type || String(ka.kinds) !== String(kb.kinds) || ka.must !== kb.must)
+      return false;
+    if (a.possessive || toks.slice(a.end, b.start).some((t) => t.word === "of" || FURTHER.has(t.word)))
+      return false;
+    return ka.label === kb.label || !namesPeople(b.text);
+  }
+  function bareRun(toks, m) {
+    if (m.start !== 0 || m.possessive || toks.some((t) => !t.inMention && AUXILIARY.has(t.word)))
+      return [];
+    const kept = [];
+    for (let i = m.end;i < toks.length; ) {
+      if (!toks[i].kind) {
+        i++;
+        continue;
+      }
+      const p = { start: i, ...phraseAt(toks, i) };
+      const last = kept[kept.length - 1];
+      if (!last || !restates(toks, last, p))
+        kept.push(p);
+      i = p.end;
+    }
+    return kept.map((p) => sided(toks, p.text, { start: 0, end: p.start }, p.start));
   }
   function formCall(kg, r) {
     const toks = tokens(r);
@@ -2428,6 +2455,9 @@
         if (steps.length >= 2)
           return call(m.character.name, steps, cue?.show === "count" ? "count" : undefined);
       }
+      const run = bareRun(toks, m);
+      if (run.length >= 2)
+        return call(m.character.name, run, cue?.show === "count" ? "count" : undefined);
       if (cue?.show === "count" && r.kind)
         return call(m.character.name, [directed(r, m.character, r.kind) ?? r.kind], "count");
       return;

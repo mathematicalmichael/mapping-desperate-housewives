@@ -248,10 +248,10 @@ function chainAt(toks: Tok[], at: { start: number; end: number; possessive: bool
  *  before what it is said of ("who killed Bree's husband": killed by), or after ("who
  *  did Bree's husband kill": victims). With nothing it is said of, the subject acts
  *  ("who killed the most people": victims). */
-function sided(toks: Tok[], text: string, of?: { start: number; end: number }): string {
+function sided(toks: Tok[], text: string, of?: { start: number; end: number }, from = 0): string {
   const verb = words(text).map(stem).find((w) => w in ENDS);
   if (!verb) return text;
-  const at = toks.findIndex((t) => !t.inMention && stem(t.word) === verb);
+  const at = toks.findIndex((t, k) => k >= from && !t.inMention && stem(t.word) === verb);
   if (at < 0) return text;
   if (!ACTS.has(verb) && !["for", "under"].includes(toks[at + 1]?.word ?? "")) return text;
   const by = toks[at + 1]?.word === "by";
@@ -259,6 +259,40 @@ function sided(toks: Tok[], text: string, of?: { start: number; end: number }): 
   const before = of.end <= at;
   const passive = by || (!toks[at]!.word.endsWith("ing") && (PASSIVE.has(toks[of.start - 1]?.word ?? "") || toks.slice(of.end, at).some((t) => PASSIVE.has(t.word))));
   return ENDS[verb]![(before ? !passive : by) ? 0 : 1]!;
+}
+
+/** The verbs that make a sentence of a question: "who did ...", "... has been ...". */
+const AUXILIARY = new Set(["is", "are", "was", "were", "be", "been", "being", "do", "does", "did", "has", "have", "had"]);
+/** Words that set a phrase apart from the one before it as something further. */
+const FURTHER = new Set(["other", "also", "else", "too"]);
+
+/** Does the phrase at `b` say again what the phrase at `a`, just before it, said? "victims
+ *  killed", "ex-spouses divorce", "employees staff": the same kind twice. It does not when
+ *  it names another end of the kind ("victims' killers", "parents children"), or is set
+ *  apart by a possessive, "of", "other" or "also" ("spouse, other marriages"). */
+function restates(toks: Tok[], a: { text: string; end: number; possessive: boolean }, b: { text: string; start: number }): boolean {
+  const [ka, kb] = [toKind(a.text), toKind(b.text)];
+  if (!ka || !kb || ka.type !== kb.type || String(ka.kinds) !== String(kb.kinds) || ka.must !== kb.must) return false;
+  if (a.possessive || toks.slice(a.end, b.start).some((t) => t.word === "of" || FURTHER.has(t.word))) return false;
+  return ka.label === kb.label || !namesPeople(b.text);
+}
+
+/** A name and then kind phrases with no verb to make a sentence of them: "tom scavo
+ *  spouse children", "edie britt spouses killed who". The phrases are steps in order. */
+function bareRun(toks: Tok[], m: { start: number; end: number; possessive: boolean }): string[] {
+  if (m.start !== 0 || m.possessive || toks.some((t) => !t.inMention && AUXILIARY.has(t.word))) return [];
+  const kept: { text: string; start: number; end: number; possessive: boolean }[] = [];
+  for (let i = m.end; i < toks.length; ) {
+    if (!toks[i]!.kind) {
+      i++;
+      continue;
+    }
+    const p = { start: i, ...phraseAt(toks, i) };
+    const last = kept[kept.length - 1];
+    if (!last || !restates(toks, last, p)) kept.push(p);
+    i = p.end;
+  }
+  return kept.map((p) => sided(toks, p.text, { start: 0, end: p.start }, p.start));
 }
 
 function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
@@ -312,6 +346,8 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
       const steps = last ? [...chain.steps, last] : chain.steps;
       if (steps.length >= 2) return call(m.character.name, steps, cue?.show === "count" ? "count" : undefined);
     }
+    const run = bareRun(toks, m);
+    if (run.length >= 2) return call(m.character.name, run, cue?.show === "count" ? "count" : undefined);
     // "how many kids does Bree have": people, where relationships_of counts relationships.
     if (cue?.show === "count" && r.kind) return call(m.character.name, [directed(r, m.character, r.kind) ?? r.kind], "count");
     return undefined;
