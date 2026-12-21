@@ -27,6 +27,12 @@ describe("several seasons", () => {
     ["s1-4", [1, 2, 3, 4]],
     ["s2 and s5", [2, 5]],
     ["1-3, 5", [1, 2, 3, 5]],
+    // "or" between two seasons is both, and after the singular a number in words is a
+    // season where the phrase ends
+    ["season four or five", [4, 5]],
+    ["season three and four", [3, 4]],
+    ["season 3 or 4", [3, 4]],
+    ["up to and including season 6", [1, 2, 3, 4, 5, 6]],
     // a word after the season that makes a range of it
     ["season 2 or later", [2, 3, 4, 5, 6, 7, 8]],
     ["season six or later", [6, 7, 8]],
@@ -526,6 +532,25 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     // where a kind is said after the word that asks, what came before still sets the scene
     ["nobody likes the villains, so who did they kill", form({ start: "antagonist", steps: "victims" })],
     ["which housewives have nobody working for them", form({ start: "housewife", steps: "employees", show: "none" })],
+    // "between them" begins no step, and takes no kind word away from the question
+    ["how many friends do Ada Vale's kids have between them", form({ start: "Ada Vale", steps: "kids, friends", show: "count" })],
+    ["how many bosses have the people Ada Vale hired had between them", form({ start: "Ada Vale", steps: "employees, bosses", show: "count" })],
+    // "family members", "a family member of": the people of the kind
+    ["how many people did a family member of Ada Vale work for", form({ start: "Ada Vale", steps: "family, boss", show: "count" })],
+    ["how many enemies do Ada Vale's family members have", form({ start: "Ada Vale", steps: "family, enemies", show: "count" })],
+    // a group word is not lost to "each" (which is a pronoun only with "other"), to "some"
+    // before it at the head of the question, or to a season's possessive before it
+    ["show me each housewife without a single person employed by her", form({ start: "housewife", steps: "employees", show: "none" })],
+    ["some villains had friends in season 2 and some had none. who are the ones with none?", form({ start: "antagonist", steps: "friends", show: "none", seasons: 2 })],
+    ["season 2's villains: which of them never married", form({ start: "antagonist", steps: "married", show: "none", seasons: 2 })],
+    // a word that names a group and a kind is the group after "every" or "each", as after "the"
+    ["show me every villain who has zero friends", form({ start: "antagonist", steps: "friends", show: "none" })],
+    ["give me every kid with nobody as a boss", form({ start: "child", steps: "boss", show: "none" })],
+    // verbs that say there is none: "lack", "avoid", and "stay out of", "keep out of", "steer clear of"
+    ["list every villain who stayed out of affairs", form({ start: "antagonist", steps: "affairs", show: "none" })],
+    ["name the housewives who lacked a marriage", form({ start: "housewife", steps: "marriage", show: "none" })],
+    ["which villains steered clear of marriage in season 2", form({ start: "antagonist", steps: "marriage", show: "none", seasons: 2 })],
+    ["which housewives avoided affairs", form({ start: "housewife", steps: "affairs", show: "none" })],
     // a clause with two auxiliaries is a step as one with one is
     ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
     ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
@@ -548,6 +573,14 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["ada vale husband killed who", form({ start: "Ada Vale", steps: "husband, victims" })],
     ["ada vale friends' bosses", form({ start: "Ada Vale", steps: "friends, bosses" })],
     ["ada vale friends of friends", form({ start: "Ada Vale", steps: "friends, friends" })],
+    // the same word twice running is two steps: the friends of the friends
+    ["ada vale friends friends", form({ start: "Ada Vale", steps: "friends, friends" })],
+    ["gus bosses bosses kids", form({ start: "Gus", steps: "bosses, bosses, kids" })],
+    // the two halves of one role side by side are that role, the "or" left out
+    ["ada vale friends husbands wives", form({ start: "Ada Vale", steps: "friends, husbands or wives" })],
+    ["gus bosses mom dad", form({ start: "Gus", steps: "bosses, mom or dad" })],
+    ["ada vale husbands' wives", form({ start: "Ada Vale", steps: "husbands, wives" })],
+    ["ada vale parents kids", form({ start: "Ada Vale", steps: "parents, kids" })],
     ["cal vale parents enemies season 2", form({ start: "Cal Vale", steps: "parents, enemies", seasons: 2 })],
     ["gus boss other employees", form({ start: "Gus", steps: "boss, employees" })],
     ["ada vale husband other marriages", form({ start: "Ada Vale", steps: "husband, marriages" })],

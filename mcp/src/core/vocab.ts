@@ -147,7 +147,7 @@ const BEFORE_A_PERIOD: [words: string, range: "from" | "after" | "before" | "upT
   ["after|later\\s+than|following|beyond", "after"],
   ["before|prior\\s+to|earlier\\s+than|preceding", "before"],
   ["since|from|starting(?:\\s+(?:in|with|from))?|beginning(?:\\s+(?:in|with|from))?", "from"],
-  ["until|till|through|thru|up\\s+to|by", "upTo"],
+  ["until|till|through|thru|up\\s+to(?:\\s+and\\s+including)?|by", "upTo"],
 ];
 
 type PhraseRule = [RegExp, (m: RegExpExecArray) => number[], every?: boolean];
@@ -205,9 +205,11 @@ function phraseRules(named: boolean): PhraseRule[] {
       ["earlier", "before", "below"].includes(m[4] ?? "") ? upTo(num(m[1] ?? m[2]!)) : from(num(m[1] ?? m[2]!))],
     // "two seasons, 3 and 7": a count of periods, and then which
     [rx(`\\b${NUM}\\s+${PERIOD.name}s(?:\\s+[a-z]+)?\\s*[,:]\\s*(?:so\\s+)?(${NUM}(?:${SEP}${NUM})+)\\b`), (m) => numbersIn(m[1]!)],
-    // "seasons 2 and 3", "seasons 1, 2 and 5", "season 2 and season 3"
+    // "seasons 2 and 3", "seasons 1, 2 and 5", "season 2 and season 3"; after the
+    // singular a number in words is a period only where the phrase ends ("season four or
+    // five?": not "season two and three people ...")
     named
-      ? [rx(`\\b(?:${PERIOD.name}s\\s+${NUM}(?:${SEP}(?:${NAME}\\s+)?${NUM})+|${PERIOD.name}\\s+${NUM}(?:${SEP}(?:${PERIOD.name}\\s+${NUM}|\\d+))+)\\b`), (m) => numbersIn(m[0])]
+      ? [rx(`\\b(?:${PERIOD.name}s\\s+${NUM}(?:${SEP}(?:${NAME}\\s+)?${NUM})+|${PERIOD.name}\\s+${NUM}(?:${SEP}(?:${PERIOD.name}\\s+${NUM}|\\d+|${NUM}${END}))+)(?:\\b|${END})`), (m) => numbersIn(m[0])]
       : [rx(`\\b${lead}${NUM}(?:${SEP}(?:${NAME}\\s+)?${NUM})+\\b`), (m) => numbersIn(m[0])],
     // "the third and sixth seasons", "the second or the fourth season", "the fifth, sixth
     // or seventh season"; "the second season or the sixth"
@@ -279,7 +281,8 @@ const without = (text: string, found: PeriodPhrase[]): string => {
   let at = 0;
   for (const f of found) {
     rest += text.slice(at, f.start) + " ";
-    at = f.end;
+    // "season 3's villains": the possessive goes with the phrase it is on.
+    at = f.end + (/^['’]s\b/.exec(text.slice(f.end))?.[0].length ?? 0);
   }
   return rest + text.slice(at);
 };

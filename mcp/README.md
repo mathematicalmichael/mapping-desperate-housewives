@@ -144,8 +144,8 @@ So they are classes of phrases, listed in `router.ts` and matched as whole phras
 
 | The class | Examples | So |
 |---|---|---|
-| only that someone is there: verbs of appearing, and phrases of belonging to a group | "show up", "turn up", "pop up", "feature", "are seen", "are present"; "part of", "members of", "belong to", "count as", "are considered", "make up" | "which teens turn up in season 3" lists the teens |
-| only that a relationship was so | "took place", "occurred", "on record", "are recorded", "ended up", "as in", "namely" | "which divorces are on record" lists the divorces |
+| only that someone is there: verbs of appearing, and phrases of belonging to a group | "show up", "turn up", "pop up", "feature", "are seen", "are present"; "part of", "members of", "belong to", "count as", "are considered", "make up", "serve as", "act as", "fill the ... role", "play the part of", "the group of" | "which teens turn up in season 3" lists the teens |
+| only that a relationship was so | "took place", "occurred", "exist", "on record", "on the books", "are recorded", "can be found", "ended up", "as in", "namely" | "which divorces are on record" lists the divorces |
 | the whole show | "across the whole series", "over its entire run", "from beginning to end", "overall", "at any point" | no season is meant |
 | how the seasons named go together | "in either", "in at least one of them", "in one or the other", "inclusive" | several seasons are read as any one of them already |
 | the list itself, or one entry of it | "roster", "lineup", "rundown", "roll call", "tally"; "case", "instance" | "the roster of teens for season 2" lists the teens |
@@ -157,6 +157,8 @@ A preposition or conjunction that the search keeps in a topic names none alone: 
 Not those that set a time ("after", "before", "since"), nor "against" and "over", which can say how things stand ("which marriages are over").
 The verb of a request names no topic where it stands first, with no question word before it, and straight before what is asked for: "rattle off the villains", "dig up every feud", "fetch me all the marriages".
 That is read from the position, so the verb need not be listed; "who rattled the villains" and "blackmail in season 3" stay searches.
+After what is asked for, a clause about what the asker will or should do says nothing of the story and ends the question: "who are the villains I should expect", "the bad guys we'll run into in season 2".
+That is read from "I" or "we" with "should", "can", "could", "would", "may", "am", "are" or a shortened verb ("I'm", "we'll", "I'd") straight after; "the villains I think died" says more than a list does and stays a search, as does a clause that names a kind or a group itself.
 What a question asks to have listed may be said by a phrase ("who went out with who"), and what stands before such a question is still the scene.
 
 A question that says something was so and names no kind is not a list of characters: "what took place in season 3" stays a search.
@@ -286,12 +288,12 @@ The rules read a question into the form by a closed set of signs (`formCall` in 
 | a noun for people in the place of the person word | the same step: the graph records no sex, so the noun narrows nothing | "the men Susan was married to", "the guys Gaby had affairs with", "the folks Paul worked with" |
 | "one of", "any of", "some of" before the people a step reached | still those people, and what is said of the one is a step from them | "who dated someone who worked for one of Bree's kids", "whoever killed any of them" |
 | a verb beside a chain | one more step, its side taken from word order | "who killed Bree's husband", "who does Gaby's husband work for" |
-| a name first, then kind words, and no verb to make a sentence | the kind words are steps in order | "tom scavo spouse children" |
+| a name first, then kind words, and no verb to make a sentence | the kind words are steps in order; a word that says the step before it again in other words is no new step ("victims killed", "employees staff"), but the same word twice is two steps; the two halves of one role side by side are one step, the "or" left out | "tom scavo spouse children", "addison prudy spouses spouses" (the spouses of her spouses), "eli scruggs friends husbands wives" (the husbands or wives of his friends) |
 | "of", the name, and a kind word that names people straight after it, with no verb or question word anywhere | the kind word is the name's, as with "'s", and "of" takes the whole of it | "friends of katherine mayfair ex-spouses" (the friends of her ex-spouses), "kids of friends of bob hunter spouses" |
 | "he", "she", "him", "his", "her", after the name | the person named, and steps hang on it as on the name | "Besides Carlos himself, who are the parents of his children" |
 | "they", "them", "their", "those people", or the kind of the last step said again ("those bosses", "that killer") | the people reached so far, and the chain goes on from there | "Rick had bosses, so who did those bosses work for", "whoever she dated, who are their kids" |
 | a demonstrative with any noun for people ("that someone", "those same guys", "those other people"); with a word that takes its kind from what was said ("had affairs ... those partners") or names the whole type of the step ("had affairs ... those lovers"); and "the" with the kind word of the step just taken ("had coworkers ... the coworkers' kids") | the same | "Lucy worked for somebody. Who did that somebody kill?", "Karl had romances. Those partners had workmates. Give me the workmates' kids." |
-| "whose" before a kind word, or "who has a" kind word and then "who" or "that" | the kind is said of the one asked about, so its other end is one more step from the people the rest of the question reaches | "whose kids did Susan work for" (the parents of her bosses), "which characters have a parent who dated Karl" (the children of those he dated) |
+| "whose" before a kind word, or "who has a" kind word and then "who" or "that" | the kind is said of the one asked about, so its other end is one more step from the people the rest of the question reaches | "whose kids did Susan work for" (the parents of her bosses), "which characters have a parent who dated Karl" (the children of those he dated); a role with no other end on record ("whose wife did Tom work for") is handed to the search |
 | kind words before the question opens | scene-setting, not steps and not the kind asked about | "I lose track of this family, so who are the kids of Tom's wife", "she went through a few jobs, so how many coworkers did she have" |
 | a possessive on the name before the question opens, and "he" or "she" after it | scene-setting too: the question is asked of the pronoun | "I can never keep Susan's weddings straight, so how many people has she married" |
 | "how many" | `count` | "how many kids does Lynette have" |
@@ -305,14 +307,15 @@ The rules read a question into the form by a closed set of signs (`formCall` in 
 | with two or more names: "both", "in common", "share" (not of "relationship" or "connection" in the singular after "what", which is the tie between the two), "the same", "each", "all three"; or the same word before each name | `common` | "who do Susan and Edie both know", "who is connected to Susan and to Edie", "who do Susan and Edie share a connection with" |
 | with two or more names, a word that says the same people stand in two places: "overlap", "intersect", "alike", "twice" | `common` | "where do Bree's friends and Edie's friends overlap", "who is linked to Bree and Edie alike", "which names show up twice" |
 | with two or more names, in a question that asks for people ("who", "whose", "anyone", "which people") and not "how": a phrase that says it of each one named, "as well as", "at once", "the two of them", "the pair of them", "every one of them", or "all" straight after the names | `common` | "who is tied to Bree as well as Edie", "who do Bree, Susan and Edie all know"; but "how are the two of them connected" is about the pair |
-| of a group or of everyone: "never", "no", "without", "nobody", "zero"; "not" or "n't" before the kind word; "-less" on it | `none` | "which housewives never had an affair", "which villains didn't kill anyone", "childless villains" |
+| of a group or of everyone: "never", "no", "without", "nobody", "zero"; a verb that says there is none ("lack", "avoid", "stay out of", "keep out of", "steer clear of"); "not" or "n't" before the kind word; "-less" on it | `none` | "which housewives never had an affair", "which villains didn't kill anyone", "childless villains" |
 | a group word, or no name at all | the start set | "the housewives' husbands" |
 | a group and one kind said of it, in a question that asks who and not which of the group | the group's people at the other end | "who did the villains kill", "who works for any of the housewives" |
 | a group word and then a word that names people, with nothing else | the same | "villains victims" |
 
 Many words name both a group and a kind ("kids", "husbands", "enemies").
-Such a word is the group when it is a possessive, follows "which", is what "of" or "among" points at, has "the" before it ("who did the kids marry") or leads the question ("kids who never married"); after an article and straight before a word that names people it only describes them ("the family feuds").
+Such a word is the group when it is a possessive, follows "which", is what "of" or "among" points at, has "the", "every" or "each" before it ("who did the kids marry", "every villain with no spouse") or leads the question ("kids who never married"); after an article and straight before a word that names people it only describes them ("the family feuds").
 "One of the kids" and "any of the kids" are the kids.
+"Each housewife" is the housewives ("each" makes a pronoun only of "other"), and so is "some neighbors" at the head of the question; a possessive on a season phrase goes with the phrase ("season 3's villains").
 "Who employed the housewives" is a question about the housewives too: a verb form before the group is said of it, and only the word straight after the group can make a describing word of it ("who have the villains dated or had affairs with").
 "Whose" with the kind word asks who as "who" does, and the kind is then said of the one asked about: "whose employees have the villains been" asks for their bosses, "everyone whose boss was a housewife" for the housewives' employees.
 "The show's villains", "the series' leading women": whose they are in that sense narrows nothing, and the words are passed over as an article is.
@@ -330,6 +333,7 @@ Which end of a directed kind is asked for comes from where the words stand:
 - a role's phrase from the schema names that role of whoever comes before it ("who does Bree work for": her boss) and the other end of whoever comes after it ("who works for Bree");
 - with "have", the verb in "-ing" and a pronoun for the subject after it, the phrase says what others are to the subject, so the other end is asked for ("who did Bree have working for her", "who had the most people working for them": employees); not with the person named between the two ("who had Bree working for them": her boss);
 - a role said of the person inside a clause that ends on "of", "to" or "for" makes the person word the other end ("anyone Lynette was the boss of": her employees, "whoever they were a mother to": their children);
+- a role said of the person with the people at its other end said as well asks for those people ("how many kids is Lynette a mom to"), and so does the preposition gone to the front ("to how many people is Bree a boss", "of whom is Bree the mother");
 - an unnamed person just before such a phrase is the one it is said of, so anyone else is at the other end ("the neighbors nobody worked for", "how many people actually worked for him");
 - a role said of the group itself asks for the other end: "who has one of the kids as a parent" and "which housewives are a mother to anyone" are about children, not parents. A role with no other end recorded ("a wife to anyone") is not read.
 
@@ -434,6 +438,7 @@ A caller sees them in `unread`, and the benchmark counts the answer as abstained
 Three classes of words are passed over here as they were before: the words that say "of any kind" ("kind", "sort", "type", "way", "manner", "whatever", "whatsoever", "somehow"), the words that say it holds of each one named ("alike", "equally", "likewise"), and what the speaker says of themselves ("I mean", "I'm wondering").
 Words before the question opens set the scene and are not counted.
 A word the schema has only inside a phrase is not read where the phrase is not said: "payroll" is read in "on the payroll of Bree" and said back in "on Bree's payroll".
+A word the rules read only inside a phrase that names no topic ("took place", "turned up") is not read next to a name outside that phrase: "who took Bree" says "took" back.
 
 When this was added, 601 of the 7,476 training questions then in `train/questions.jsonl` were answered with every kind, and 366 of those had words said back: 143 were labelled with a kind the rules did not read ("pals", "buddies", "offspring", "kin", "befriended"), 202 were not about relationships at all ("who plays Gabrielle Solis"), and 21 did ask for every kind, in words such as "circle" and "contacts", and were the cost.
 The kind words in the first group that a dictionary gives as synonyms of a term are in `../data/schema.json` since.
