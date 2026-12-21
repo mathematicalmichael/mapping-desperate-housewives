@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { buildGraph, callTool, connectionBetween, listCharacters, listRelationships, relationshipsOf, renderResult, searchStory, seasonRange, toKind, toSeason } from "../src/core/index.ts";
+import { inflected, namesPeople } from "../src/core/vocab.ts";
 import { loadFromDisk } from "../src/node/disk.ts";
 import { fixture } from "./fixture.ts";
 
@@ -437,7 +438,17 @@ describe("vocabulary", () => {
     expect(toKind(undefined)).toBeNull();
     expect(toKind("zorblax")).toBeUndefined();
     expect(toKind("ex-husband")?.kinds).toEqual(["ex-spouse"]);
+    expect(toKind("ex-wives")?.kinds).toEqual(["ex-spouse"]);
+    expect(toKind("ex-spouses")?.label).toBe("family (ex-spouse)");
     expect(toKind("worked for")?.type).toBe("employment");
+  });
+
+  test("what sort of word a kind word is: one that names people, an -ed or -ing form", () => {
+    for (const w of ["husband", "boss", "enemy", "killers", "rivals", "siblings", "ex-wives"]) expect([w, namesPeople(w)]).toEqual([w, true]);
+    for (const w of ["adopted", "business", "dating", "married", "murder", "ex"]) expect([w, namesPeople(w)]).toEqual([w, false]);
+    for (const w of ["married", "dating", "killed", "worked", "divorced"]) expect([w, inflected(w)]).toEqual([w, true]);
+    // Nothing plainer is listed for these, so they are words of their own.
+    for (const w of ["sibling", "wedding", "adopted", "husband"]) expect([w, inflected(w)]).toEqual([w, false]);
   });
 });
 

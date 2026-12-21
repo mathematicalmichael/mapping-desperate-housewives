@@ -246,6 +246,18 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["who does Ada's husband work for", form({ start: "Ada Vale", steps: "husband, boss" })],
     ["who works for Ada's husband", form({ start: "Ada Vale", steps: "husband, employees" })],
     ["Ada's husband's enemies in seasons 1 to 2", form({ start: "Ada Vale", steps: "husband, enemies", seasons: "1-2" })],
+    // where a step ends: at a word that names people, and before an -ed or -ing form,
+    // even when the next word is of the same type of relationship
+    ["who did Ada's enemies kill", form({ start: "Ada Vale", steps: "enemies, victims" })],
+    ["who have Gus's bosses worked for", form({ start: "Gus", steps: "bosses, boss" })],
+    ["who did Cal's parents marry", form({ start: "Cal Vale", steps: "parents, marry" })],
+    ["who is Ada's husband married to", form({ start: "Ada Vale", steps: "husband, married" })],
+    ["who has Ada's cousin married", form({ start: "Ada Vale", steps: "cousin, married" })],
+    ["who did the killers of Ada's husband kill", form({ start: "Ada Vale", steps: "husband, killers, victims" })],
+    ["who married the rivals of Fay", form({ start: "Fay Brook", steps: "rivals, married" })],
+    // "ex-" before a plural
+    ["the ex-wives of Ben Vale's killers", form({ start: "Ben Vale", steps: "killers, ex-wives" })],
+    ["who are Ada's ex-husbands friends with", form({ start: "Ada Vale", steps: "ex-husbands, friends" })],
     // counts: people, where relationships_of counts relationships
     ["how many kids does Ada have", form({ start: "Ada Vale", steps: "kids", show: "count" })],
     ["how many people did Fay kill", form({ start: "Fay Brook", steps: "victims", show: "count" })],
@@ -274,6 +286,11 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     // One lookup answers these, so they stay with the tool that did before.
     ["Ada's husband", "relationships_of"],
     ["Ada's ex husband", "relationships_of"],
+    ["Ada's adopted son", "relationships_of"],
+    ["Fay's murder victims", "relationships_of"],
+    // A word joined by "or", "and" or a comma is another word for the same step.
+    ["Ada's ex-husbands or ex-wives", "relationships_of"],
+    ["Ada's kids, step-kids included", "relationships_of"],
     ["who killed Ben Vale", "relationships_of"],
     ["Ada and Fay", "connection_between"],
     ["how is cal related to gus", "connection_between"],

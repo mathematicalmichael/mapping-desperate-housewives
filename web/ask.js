@@ -1116,7 +1116,7 @@
     const own = KINDS.find((k) => k.label === v.trim().toLowerCase());
     if (own)
       return { label: own.label, ...own.filter };
-    const text = v.replace(/ex-(husband|wife|spouse)/gi, "ex").replace(IN_LAW, "inlaw").replace(/co-work/gi, "cowork").replace(/\b(kill|murder)\w*\s+by\b/gi, "killer").replace(/\bwork\w*\s+(for|under)\b/gi, "boss").replace(/\b(hired|employed)\s+by\b/gi, "boss");
+    const text = v.replace(IN_LAW, "inlaw").replace(/co-work/gi, "cowork").replace(/\b(kill|murder)\w*\s+by\b/gi, "killer").replace(/\bwork\w*\s+(for|under)\b/gi, "boss").replace(/\b(hired|employed)\s+by\b/gi, "boss");
     const toks = words(text).map(stem);
     const content = toks.filter((t) => !isStopword(t));
     if (!content.length)
@@ -1142,6 +1142,15 @@
   for (const [g, ws] of GROUPS)
     for (const w of ws.split(" "))
       GROUP_BY_WORD.set(stem(w), g);
+  function namesPeople(v) {
+    const w = words(v).pop() ?? "";
+    return ROLE_BY_WORD.has(stem(w)) || GROUP_BY_WORD.has(stem(w)) || w.length > 3 && /[^s]s$/.test(w);
+  }
+  var PLAIN_FORMS = new Set(KINDS.flatMap((k) => k.words.split(" ")).filter((w) => !/(ed|ing)$/.test(w)).map(stem));
+  function inflected(v) {
+    const w = words(v).pop() ?? "";
+    return /(ed|ing)$/.test(w) && PLAIN_FORMS.has(stem(w));
+  }
   function toGroup(v, known = []) {
     if (typeof v !== "string")
       return;
@@ -2261,7 +2270,7 @@
       const possessive = /(['’]s|s['’])$/i.test(bare);
       const core = bare.replace(/['’]s?$/i, "");
       const inMention = r.mentions.some((m) => i >= m.start && i < m.end);
-      return { word: words(core).join(" "), core, possessive, inMention, kind: !inMention && !!toKind(core) };
+      return { word: words(core).join(" "), core, possessive, inMention, kind: !inMention && !!toKind(core), comma: /,\W*$/.test(raw) };
     });
     toks.forEach((t, i) => {
       const next = toks[i + 1];
@@ -2288,10 +2297,19 @@
       return { show: "common" };
     return;
   }
+  function continues(toks, j) {
+    const [a, b] = [toks[j - 1], toks[j]];
+    if (!a || !b || !a.kind || !b.kind || a.possessive)
+      return false;
+    if (a.joins)
+      return true;
+    if (toKind(a.core)?.type !== toKind(b.core)?.type)
+      return false;
+    return !namesPeople(a.core) && !inflected(b.core);
+  }
   function phraseAt(toks, i) {
-    const type = toKind(toks[i].core)?.type;
     let j = i + 1;
-    while (j < toks.length && !toks[j - 1].possessive && toks[j].kind && (toks[j - 1].joins || toKind(toks[j].core)?.type === type))
+    while (j < toks.length && continues(toks, j))
       j++;
     return { text: toks.slice(i, j).map((t) => t.core).join(" "), end: j, possessive: toks[j - 1].possessive };
   }
@@ -2323,14 +2341,14 @@
       if (toks[j]?.word !== "of")
         break;
       let e = j - 1;
-      while (e >= 0 && toks[e].kind && !toks[e].possessive)
-        e--;
-      if (e === j - 1)
+      if (e < 0 || !toks[e].kind || toks[e].possessive)
         break;
-      steps.push(toks.slice(e + 1, j).map((t) => t.core).join(" "));
-      for (let k = e + 1;k <= j; k++)
+      while (continues(toks, e))
+        e--;
+      steps.push(toks.slice(e, j).map((t) => t.core).join(" "));
+      for (let k = e;k <= j; k++)
         used.add(k);
-      j = e;
+      j = e - 1;
     }
     return { steps, used };
   }
@@ -2363,8 +2381,16 @@
         ...cue?.fewest ? { limit: "all" } : {}
       }
     });
+    const alternative = (used, k) => {
+      let j = k - 1;
+      if (j >= 0 && ["or", "and"].includes(toks[j].word))
+        j--;
+      else if (!toks[j]?.comma)
+        return false;
+      return j >= 0 && toks[j].kind && used.has(j);
+    };
     const loose = (used, of) => {
-      const i = toks.findIndex((t, k) => t.kind && !used.has(k));
+      const i = toks.findIndex((t, k) => t.kind && !used.has(k) && !alternative(used, k));
       return i < 0 ? undefined : sided(toks, phraseAt(toks, i).text, of);
     };
     const names = r.people.map((m) => m.character.name).join(", ");

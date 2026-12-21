@@ -897,7 +897,7 @@
     const own = KINDS.find((k) => k.label === v.trim().toLowerCase());
     if (own)
       return { label: own.label, ...own.filter };
-    const text = v.replace(/ex-(husband|wife|spouse)/gi, "ex").replace(IN_LAW, "inlaw").replace(/co-work/gi, "cowork").replace(/\b(kill|murder)\w*\s+by\b/gi, "killer").replace(/\bwork\w*\s+(for|under)\b/gi, "boss").replace(/\b(hired|employed)\s+by\b/gi, "boss");
+    const text = v.replace(IN_LAW, "inlaw").replace(/co-work/gi, "cowork").replace(/\b(kill|murder)\w*\s+by\b/gi, "killer").replace(/\bwork\w*\s+(for|under)\b/gi, "boss").replace(/\b(hired|employed)\s+by\b/gi, "boss");
     const toks = words(text).map(stem);
     const content = toks.filter((t) => !isStopword(t));
     if (!content.length)
@@ -923,6 +923,7 @@
   for (const [g, ws] of GROUPS)
     for (const w of ws.split(" "))
       GROUP_BY_WORD.set(stem(w), g);
+  var PLAIN_FORMS = new Set(KINDS.flatMap((k) => k.words.split(" ")).filter((w) => !/(ed|ing)$/.test(w)).map(stem));
   function toGroup(v, known = []) {
     if (typeof v !== "string")
       return;

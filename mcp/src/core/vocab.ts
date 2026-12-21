@@ -348,8 +348,9 @@ export function toKind(v: unknown): KindFilter | null | undefined {
   // ("family (parent and child)" is not a request for parents only).
   const own = KINDS.find((k) => k.label === v.trim().toLowerCase());
   if (own) return { label: own.label, ...own.filter };
+  // "ex-husband", "ex-wives": the hyphen parts into two words below, and "ex" is the more
+  // specific of them.
   const text = v
-    .replace(/ex-(husband|wife|spouse)/gi, "ex")
     .replace(IN_LAW, "inlaw")
     .replace(/co-work/gi, "cowork")
     // The other end of a directed kind: "killed by", "works for".
@@ -384,6 +385,28 @@ export function toKind(v: unknown): KindFilter | null | undefined {
 const GROUPS: [group: string, words: string][] = Object.entries(SCHEMA.groups);
 const GROUP_BY_WORD = new Map<string, string>();
 for (const [g, ws] of GROUPS) for (const w of ws.split(" ")) GROUP_BY_WORD.set(stem(w), g);
+
+// ---- what sort of word a kind word is ----
+//
+// The schema lists the words; these two tell, from the lists and the word's ending, how a
+// word sits in a sentence, which is what parts one step of a chain from the next.
+
+/** Does the word name people: a role or a group ("husband", "boss", "enemy"), or any
+ *  plural ("rivals", "siblings")? Such a word is the head of its phrase. */
+export function namesPeople(v: string): boolean {
+  const w = words(v).pop() ?? "";
+  return ROLE_BY_WORD.has(stem(w)) || GROUP_BY_WORD.has(stem(w)) || (w.length > 3 && /[^s]s$/.test(w));
+}
+
+/** The stems of kind words that are listed in a plain form: "marry", "kill", "date". */
+const PLAIN_FORMS = new Set(KINDS.flatMap((k) => k.words.split(" ")).filter((w) => !/(ed|ing)$/.test(w)).map(stem));
+
+/** Is the word the -ed or -ing form of a kind word ("married", "dating", "killed")?
+ *  "sibling" and "wedding" are not: nothing plainer is listed for them. */
+export function inflected(v: string): boolean {
+  const w = words(v).pop() ?? "";
+  return /(ed|ing)$/.test(w) && PLAIN_FORMS.has(stem(w));
+}
 
 /** "kids" -> "child", "villains" -> "antagonist". Falls back to a group name the data
  *  itself uses; undefined when the words name no group. */

@@ -14,7 +14,7 @@ import { inStory } from "./search.ts";
 import { callTool, trustworthy } from "./tools.ts";
 import type { Character, KnowledgeGraph, ToolCall } from "./types.ts";
 import { SCHEMA, wordList } from "./schema.ts";
-import { IN_LAW, inPeriod, isStopword, looseSeasonWord, seasonsInText, seasonsText, stem, toGroup, toKind, words } from "./vocab.ts";
+import { IN_LAW, inPeriod, inflected, isStopword, looseSeasonWord, namesPeople, seasonsInText, seasonsText, stem, toGroup, toKind, words } from "./vocab.ts";
 
 /** Words that mean "list them" rather than naming a topic to search for. */
 const LISTING = new Set(["cast", "everyone", "everybody", "people", "new", "appear", "appears", "appeared", "introduced", "name", "names"].map(stem));
@@ -149,6 +149,8 @@ interface Tok {
   kind: boolean;
   /** Names one only together with the next word ("works for"). */
   joins?: boolean;
+  /** A comma follows it. */
+  comma: boolean;
 }
 
 function tokens(r: Reading): Tok[] {
@@ -157,7 +159,7 @@ function tokens(r: Reading): Tok[] {
     const possessive = /(['’]s|s['’])$/i.test(bare);
     const core = bare.replace(/['’]s?$/i, "");
     const inMention = r.mentions.some((m) => i >= m.start && i < m.end);
-    return { word: words(core).join(" "), core, possessive, inMention, kind: !inMention && !!toKind(core) };
+    return { word: words(core).join(" "), core, possessive, inMention, kind: !inMention && !!toKind(core), comma: /,\W*$/.test(raw) };
   });
   // "work for", "works under": two words that name a kind only together.
   toks.forEach((t, i) => {
@@ -182,13 +184,24 @@ function cueOf(toks: Tok[], people: number): { show: Cue; fewest?: true } | unde
   return undefined;
 }
 
-/** The kind words starting at `i`, as one step. "ex husband" and "business partner" are
- *  one step: both words are of one type of relationship. "husband work" is two ("who does
- *  Gaby's husband work for"). A possessive closes a step ("husband's" | "enemies"). */
+/** Does the kind word at `j` carry on the step the word before it began? "ex husband",
+ *  "business partner", "adopted son": a word of the same type of relationship that
+ *  describes the next one. A step ends at a possessive ("husband's" | "enemies"), at a
+ *  word that names people ("enemies" | "kill", "husband" | "married": the people are the
+ *  head of the phrase and what follows is said of them), and before an -ed or -ing form
+ *  ("cousin" | "married": a describing word of that form comes before, not after). */
+function continues(toks: Tok[], j: number): boolean {
+  const [a, b] = [toks[j - 1], toks[j]];
+  if (!a || !b || !a.kind || !b.kind || a.possessive) return false;
+  if (a.joins) return true;
+  if (toKind(a.core)?.type !== toKind(b.core)?.type) return false;
+  return !namesPeople(a.core) && !inflected(b.core);
+}
+
+/** The kind words starting at `i`, as one step. */
 function phraseAt(toks: Tok[], i: number): { text: string; end: number; possessive: boolean } {
-  const type = toKind(toks[i]!.core)?.type;
   let j = i + 1;
-  while (j < toks.length && !toks[j - 1]!.possessive && toks[j]!.kind && (toks[j - 1]!.joins || toKind(toks[j]!.core)?.type === type)) j++;
+  while (j < toks.length && continues(toks, j)) j++;
   return { text: toks.slice(i, j).map((t) => t.core).join(" "), end: j, possessive: toks[j - 1]!.possessive };
 }
 
@@ -218,12 +231,13 @@ function chainAt(toks: Tok[], at: { start: number; end: number; possessive: bool
   for (;;) {
     while (j >= 0 && ARTICLES.has(toks[j]!.word)) j--;
     if (toks[j]?.word !== "of") break;
+    // The one step that ends just before "of": "the ex husbands of", not "married friends of".
     let e = j - 1;
-    while (e >= 0 && toks[e]!.kind && !toks[e]!.possessive) e--;
-    if (e === j - 1) break;
-    steps.push(toks.slice(e + 1, j).map((t) => t.core).join(" "));
-    for (let k = e + 1; k <= j; k++) used.add(k);
-    j = e;
+    if (e < 0 || !toks[e]!.kind || toks[e]!.possessive) break;
+    while (continues(toks, e)) e--;
+    steps.push(toks.slice(e, j).map((t) => t.core).join(" "));
+    for (let k = e; k <= j; k++) used.add(k);
+    j = e - 1;
   }
   return { steps, used };
 }
@@ -259,9 +273,18 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
       ...(cue?.fewest ? { limit: "all" } : {}),
     },
   });
+  /** Is the kind word at `k` joined to a step of the chain by "or", "and" or a comma?
+   *  Then it is another word for that step ("her kids, step-kids included", "his
+   *  ex-husbands or ex-wives"), not a step after it. */
+  const alternative = (used: Set<number>, k: number): boolean => {
+    let j = k - 1;
+    if (j >= 0 && ["or", "and"].includes(toks[j]!.word)) j--;
+    else if (!toks[j]?.comma) return false;
+    return j >= 0 && toks[j]!.kind && used.has(j);
+  };
   /** The first kind word not already part of a chain, as a step. */
   const loose = (used: Set<number>, of?: { start: number; end: number }): string | undefined => {
-    const i = toks.findIndex((t, k) => t.kind && !used.has(k));
+    const i = toks.findIndex((t, k) => t.kind && !used.has(k) && !alternative(used, k));
     return i < 0 ? undefined : sided(toks, phraseAt(toks, i).text, of);
   };
   const names = r.people.map((m) => m.character.name).join(", ");
