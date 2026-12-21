@@ -229,7 +229,11 @@ function phraseEnd(ws: string[], text: string, from: number, to: number, before:
     const p = rolePhrase(ws, k);
     // "at the hands of" does not answer for "at odds with": more than a filler word is shared.
     if (!p || !said.includes(stem(ws[k]!)) || !ws.slice(k, k + p.length).some((w) => !isStopword(w) && said.includes(stem(w)))) continue;
-    return before(k) === false || heldBy(ws, k, p.length) ? p.other : p.role;
+    const other = before(k) === false || heldBy(ws, k, p.length);
+    // "was worked for by the most people", "who is reported to by Bree": the phrase's
+    // verb in the passive, with "by" after the phrase, is said of the other end.
+    const passive = ws[k + p.length] === "by" && ws[k]!.endsWith("ed") && PASSIVE.has(ws[k - 1] ?? "");
+    return other !== passive ? p.other : p.role;
   }
   return undefined;
 }

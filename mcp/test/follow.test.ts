@@ -638,6 +638,12 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["Ada Vale's friends, then their dates, then the dates' parents.", form({ start: "Ada Vale", steps: "friends, dates, parents" })],
     ["Ada Vale's dates. Who are the dates' parents?", form({ start: "Ada Vale", steps: "dates, parents" })],
     ["Find Ben Vale's killer, then that killer's dates, then tell me those dates' parents.", form({ start: "Ben Vale", steps: "killer, dates, parents" })],
+    // a role's verb phrase in the passive, with "by" after it, is said of the other end
+    ["who among the villains was worked for by the most people", form({ start: "antagonist", steps: "employees", show: "rank" })],
+    ["which villain was reported to by the most people", form({ start: "antagonist", steps: "employees", show: "rank" })],
+    ["which of the villains was reported to by no one", form({ start: "antagonist", steps: "employees", show: "none" })],
+    ["which person was answered to by more people than anyone else", form({ steps: "employees", show: "rank" })],
+    ["who worked for the most people", form({ steps: "boss", show: "rank" })],
     // a word that names the tie and no person is the scene for a kind of its type beside it, and no step
     ["Ada Vale's friends all hold jobs, so who do they work for?", form({ start: "Ada Vale", steps: "friends, boss" })],
     ["Ada Vale's kids and their jobs: how many bosses have they had?", form({ start: "Ada Vale", steps: "kids, bosses", show: "count" })],

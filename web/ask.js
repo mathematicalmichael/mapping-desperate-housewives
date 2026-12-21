@@ -3039,7 +3039,9 @@
       const p = rolePhrase(ws, k);
       if (!p || !said.includes(stem(ws[k])) || !ws.slice(k, k + p.length).some((w) => !isStopword(w) && said.includes(stem(w))))
         continue;
-      return before(k) === false || heldBy(ws, k, p.length) ? p.other : p.role;
+      const other = before(k) === false || heldBy(ws, k, p.length);
+      const passive = ws[k + p.length] === "by" && ws[k].endsWith("ed") && PASSIVE.has(ws[k - 1] ?? "");
+      return other !== passive ? p.other : p.role;
     }
     return;
   }
