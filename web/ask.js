@@ -3369,6 +3369,8 @@
   var PERSON_WORDS = new Set(["people", "person", "persons", "someone", "somebody", "anyone", "anybody", "everyone", "everybody", "whoever", "whomever", "those", "ones", "one"]);
   var SOMEONE = new Set([...PERSON_WORDS, "nobody", "folks", "characters", "character"]);
   var HEADS = new Set([...SOMEONE, "men", "man", "women", "woman", "guys", "guy", "ladies", "lady", "gals", "fellows"]);
+  var TOGETHER = new Set(["group", "groups", "bunch", "lot", "lots", "crowd", "set", "batch", "crew", "gang"]);
+  var OF_THOSE = new Set(["same", "other", "last", "whole", "entire", "final"]);
   var QUANTIFIERS = new Set(["one", "any", "some", "each", "all", "most", "many", "several", "few", "either", "both"]);
   var RELATIVE = new Set(["who", "whom", "that", "which"]);
   var PREPOSITIONS = new Set(["for", "to", "with", "from", "by", "under"]);
@@ -3736,8 +3738,8 @@
         }
         if (!DEMONSTRATIVES.has(t.word) || !next || next.inMention)
           continue;
-        const noun = !next.kind && ["same", "other"].includes(next.word) ? i + 2 : i + 1;
-        if (toks[noun] && !toks[noun].kind && !toks[noun].inMention && HEADS.has(toks[noun].word))
+        const noun = !next.kind && OF_THOSE.has(next.word) ? i + 2 : i + 1;
+        if (toks[noun] && !toks[noun].kind && !toks[noun].inMention && (HEADS.has(toks[noun].word) || TOGETHER.has(toks[noun].word)))
           out.push({ thing: { start: i, end: noun + 1, possessive: toks[noun].possessive } });
         const said = toks[noun]?.kind ? phrases.find((p) => p.start === noun) : undefined;
         if (said && (namesPeople(said.text) || owners(said)))
@@ -4299,6 +4301,8 @@
     ...PERSON_WORDS,
     ...SOMEONE,
     ...HEADS,
+    ...TOGETHER,
+    ...OF_THOSE,
     ...QUANTIFIERS,
     ...RELATIVE,
     ...PREPOSITIONS,

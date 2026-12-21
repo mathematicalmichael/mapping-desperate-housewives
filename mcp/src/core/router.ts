@@ -721,6 +721,12 @@ const SOMEONE = new Set([...PERSON_WORDS, "nobody", "folks", "characters", "char
  *  dated", "the folks she worked with"). The graph does not record sex, so the noun
  *  narrows nothing. */
 const HEADS = new Set([...SOMEONE, "men", "man", "women", "woman", "guys", "guy", "ladies", "lady", "gals", "fellows"]);
+/** The nouns for several people taken together, which say nothing of who they are:
+ *  "that group", "that last bunch", "those two lots". */
+const TOGETHER = new Set(["group", "groups", "bunch", "lot", "lots", "crowd", "set", "batch", "crew", "gang"]);
+/** What may stand between a demonstrative and its noun, of people already spoken of:
+ *  "those same guys", "that last group", "that whole bunch". */
+const OF_THOSE = new Set(["same", "other", "last", "whole", "entire", "final"]);
 /** "one of the kids", "any of them": some of a group, which is still the group. */
 const QUANTIFIERS = new Set(["one", "any", "some", "each", "all", "most", "many", "several", "few", "either", "both"]);
 const RELATIVE = new Set(["who", "whom", "that", "which"]);
@@ -1207,8 +1213,8 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
       if (!DEMONSTRATIVES.has(t.word) || !next || next.inMention) continue;
       // "those people", "that someone", "those same guys", "those other people": a noun
       // for people.
-      const noun = !next.kind && ["same", "other"].includes(next.word) ? i + 2 : i + 1;
-      if (toks[noun] && !toks[noun]!.kind && !toks[noun]!.inMention && HEADS.has(toks[noun]!.word)) out.push({ thing: { start: i, end: noun + 1, possessive: toks[noun]!.possessive } });
+      const noun = !next.kind && OF_THOSE.has(next.word) ? i + 2 : i + 1;
+      if (toks[noun] && !toks[noun]!.kind && !toks[noun]!.inMention && (HEADS.has(toks[noun]!.word) || TOGETHER.has(toks[noun]!.word))) out.push({ thing: { start: i, end: noun + 1, possessive: toks[noun]!.possessive } });
       const said = toks[noun]?.kind ? phrases.find((p) => p.start === noun) : undefined;
       if (said && (namesPeople(said.text) || owners(said))) out.push({ thing: { start: i, end: said.end, possessive: said.possessive }, kind: said.text });
     }
@@ -1848,7 +1854,7 @@ function listCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
  *  is not passed over (see spelling.ts). */
 declare([
   ...LISTING_WORDS, ...PASSIVE, ...PERFECT, ...OPENING_VERBS, ...ONE_TIE, ...BIGGEST, ...SMALLEST, ...BIGGER, ...SMALLER, ...NUMBER, ...COLLECTION, ...KEEPS, ...AWAY, ...EVERYONE, ...NONE,
-  ...BEFORE_A_NAME, ...SEVERAL, ...ARTICLES, ...AUXILIARY, ...LIGHT, ...HAS, ...PERSON_WORDS, ...SOMEONE, ...HEADS, ...QUANTIFIERS, ...RELATIVE, ...PREPOSITIONS,
+  ...BEFORE_A_NAME, ...SEVERAL, ...ARTICLES, ...AUXILIARY, ...LIGHT, ...HAS, ...PERSON_WORDS, ...SOMEONE, ...HEADS, ...TOGETHER, ...OF_THOSE, ...QUANTIFIERS, ...RELATIVE, ...PREPOSITIONS,
   ...PRONOUNS.keys(), ...THEY.keys(), ...DEMONSTRATIVES, ...QUESTION_WORDS, ...OPENERS, ...SPOKEN_OF, ...FURTHER,
   ..."most fewest least many than both common mutual same share shares shared each other single among with without whose out not children people men women during including".split(" "),
   // Of the phrases that name no topic, the words that are not filler anywhere else:

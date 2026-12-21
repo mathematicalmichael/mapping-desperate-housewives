@@ -638,6 +638,12 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["Ada Vale's friends, then their dates, then the dates' parents.", form({ start: "Ada Vale", steps: "friends, dates, parents" })],
     ["Ada Vale's dates. Who are the dates' parents?", form({ start: "Ada Vale", steps: "dates, parents" })],
     ["Find Ben Vale's killer, then that killer's dates, then tell me those dates' parents.", form({ start: "Ben Vale", steps: "killer, dates, parents" })],
+    // a demonstrative with a noun for several people taken together points back at the people so far
+    ["Ada Vale has friends. What children does that group have?", form({ start: "Ada Vale", steps: "friends, children" })],
+    ["Ada Vale has friends. Who are that bunch's bosses?", form({ start: "Ada Vale", steps: "friends, bosses" })],
+    ["Ada Vale has friends, and they have bosses. What children does that last group have?", form({ start: "Ada Vale", steps: "friends, bosses, children" })],
+    ["Ada Vale's friends had dates. Who did that whole lot marry?", form({ start: "Ada Vale", steps: "friends, dates, marry" })],
+    ["Ada Vale worked for some people, those people were dating some people, so who did that last crowd go out with?", form({ start: "Ada Vale", steps: "boss, dating, go out with" })],
     ["Ada Vale's friends: who are the kids of any of those?", form({ start: "Ada Vale", steps: "friends, kids" })],
     // "by" straight after a verb of a directed kind names who did it, not how it came about
     ["which people were done away with by a friend of Ada Vale", form({ start: "Ada Vale", steps: "friend, victims" })],
