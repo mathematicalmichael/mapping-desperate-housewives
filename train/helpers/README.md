@@ -15,6 +15,7 @@ They read and write under `train/out/`, which is not tracked.
 | `show.py` | the table `train/table.py` wrote, narrowed to the held-out sets |
 | `rows.ts` | `rows.ts FILE`: one line per written question with what the rules did; two runs are compared with `diff` to see what a rules change moved |
 | `agreed.ts` | `agreed.ts FILE ANSWERS [N]`: questions where the rules and a model give the same wrong answer |
+| `paired.ts` | `paired.ts FILE ANSWERS_A ANSWERS_B [--split test]`: on how many questions one model is right and the other is not |
 | `silent.ts` | how often the rules answer a message that should get no lookup |
 | `verify_merge.sh` | merges `origin/typos` and runs every check a rules step was held to |
 | `cost_log.sh` | saves `lightning job list` every ten minutes for twelve hours to `train/out/cost_log/` |
