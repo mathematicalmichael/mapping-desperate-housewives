@@ -2,3 +2,4 @@ notes/
 *.csv
 __pycache__/
 data/sources/raw/
+checkpoints/
