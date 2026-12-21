@@ -99,6 +99,31 @@ test("a word belongs to one term only, and to one role only", () => {
   expect(clashes(SCHEMA.roles)).toEqual([]);
 });
 
+test("a phrase is two or more words, belongs to one term or role, and reads as it", () => {
+  const owner = new Map<string, string>();
+  const said = (label: string, phrases: string[] = []) =>
+    phrases.map((p) => {
+      expect([p, /^[a-z]+( [a-z]+)+$/.test(p)]).toEqual([p, true]);
+      const key = p.split(" ").map(stem).join(" ");
+      expect([p, owner.get(key)]).toEqual([p, undefined]);
+      owner.set(key, label);
+      return p;
+    });
+  for (const t of SCHEMA.terms) for (const p of said(t.label, t.phrases)) expect([p, toKind(p)?.label]).toEqual([p, t.label]);
+  for (const r of SCHEMA.roles)
+    for (const p of said(r.label, r.phrases)) {
+      const found = toKind(p);
+      expect([p, found?.kinds?.includes(r.kind), found?.label.endsWith(`(${r.label})`)]).toEqual([p, true, true]);
+    }
+  // Any form of its words will do, and other words around it do not hide it.
+  expect(toKind("working for")?.label).toBe(toKind("boss")?.label);
+  expect(toKind("who she works under now")?.label).toBe(toKind("boss")?.label);
+  expect(toKind("murdered by")?.label).toBe(toKind("killer")?.label);
+  // Not the words apart, or in another order.
+  expect(toKind("out with")?.label).toBeUndefined();
+  expect(toKind("for work")?.label).toBe(toKind("work")?.label);
+});
+
 test("a word that takes its kind from the word before it is also a word of a term", () => {
   // Alone it has to mean something, and that is its own term's kind.
   for (const word of wordList(SCHEMA.questions.takes_kind_before ?? "")) {

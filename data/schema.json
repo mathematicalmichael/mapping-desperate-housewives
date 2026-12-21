@@ -185,6 +185,13 @@
     {
       "label": "romantic (dating)",
       "words": "date dated dating boyfriend girlfriend engaged fiance fiancee",
+      "phrases": [
+        "go out with",
+        "goes out with",
+        "going out with",
+        "went out with",
+        "gone out with"
+      ],
       "type": "romantic",
       "kinds": [
         "dating"
@@ -223,7 +230,10 @@
     },
     {
       "label": "antagonistic",
-      "words": "enemy enemies rival rivals rivalry feud feuds nemesis antagonist antagonists antagonistic conflict conflicts hate hated hates fight fights fought villain villains blackmail blackmailed threat threatened",
+      "words": "enemy enemies rival rivals rivalry feud feuds nemesis antagonist antagonists antagonistic conflict conflicts hate hated hates fight fights fought villain villains blackmail blackmailed threat threatened foe foes adversary adversaries clash clashes clashed",
+      "phrases": [
+        "at odds with"
+      ],
       "type": "antagonistic"
     },
     {
@@ -327,6 +337,12 @@
     {
       "label": "boss",
       "words": "boss bosses employer employers",
+      "phrases": [
+        "work for",
+        "work under",
+        "hired by",
+        "employed by"
+      ],
       "kind": "employer",
       "side": "target"
     },
@@ -366,6 +382,11 @@
     {
       "label": "killed by",
       "words": "killer killers murderer murderers",
+      "phrases": [
+        "killed by",
+        "murdered by",
+        "at the hands of"
+      ],
       "kind": "killer",
       "side": "target"
     }

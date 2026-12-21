@@ -382,8 +382,8 @@ Tune on `dev`, and read `test` for a final number.
   "Bree's wife" gets the same list where a description says "husband and wife".
 - **Older data still loads.**
   A graph without `kind`, direction, `aliases` or quoted `evidence` (the file before its review) is read as before: kinds are matched against descriptions, parent and child are told apart where the data allows, nothing is inferred, and relationships show as unverified.
-- **A chain is read from possessives and "of", not from clauses.**
-  "The enemies of Bree's husband" and "who killed Bree's husband" are followed; "the people who work for the man Gaby had an affair with" is not.
+- **A chain is read by the signs in the table above and by nothing else.**
+  "The enemies of Bree's husband", "who killed Bree's husband" and "the people Bree has been married to" are followed; a clause on a noun that is not a person word ("the people who work for the man Gaby had an affair with") is not.
   A chain that also names its middle ("the enemies of Bree's husband Orson") is still read as a question about two people, unless Needle is on and picks the one it is about.
   A follow-up that changes one slot of the last question is not read.
 - **"None" is about the record.**

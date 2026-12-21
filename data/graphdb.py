@@ -86,6 +86,21 @@ def schema_problems(schema=SCHEMA):
     for word in schema["questions"].get("takes_kind_before", "").split():
         if word not in term_words:
             found.append(f"schema: questions.takes_kind_before has {word!r}, which is not a word of any term")
+    # A phrase is a kind, or one end of a kind, said in more than one word ("went out
+    # with", "killed by"). It reads as its term or role by way of that entry's first
+    # word, and like a word it belongs to one entry only.
+    seen = {}
+    for key in ("terms", "roles"):
+        for entry in schema[key]:
+            for phrase in entry.get("phrases", []):
+                where = f"{key} {entry['label']!r}"
+                parts = phrase.split() if isinstance(phrase, str) else []
+                if len(parts) < 2 or phrase != " ".join(parts) or not all(part.isalpha() and part.islower() for part in parts):
+                    found.append(f"schema: {where} has the phrase {phrase!r}, which must be two or more lower-case words with one space between")
+                elif phrase in seen:
+                    found.append(f"schema: the phrase {phrase!r} is in {seen[phrase]} and in {where}")
+                else:
+                    seen[phrase] = where
     return found
 
 

@@ -35,6 +35,8 @@ export interface KindDef {
 export interface TermDef {
   label: string;
   words: string;
+  /** The kind said in more than one word: "went out with". */
+  phrases?: string[];
   type: string;
   kinds?: string[];
   pattern?: string;
@@ -46,6 +48,9 @@ export interface TermDef {
 export interface RoleDef {
   label: string;
   words: string;
+  /** The role said in more than one word, as it is said of the person who has it:
+   *  "works for" (that person's boss), "killed by" (that person's killer). */
+  phrases?: string[];
   kind: string;
   side?: "source" | "target";
   pattern?: string;

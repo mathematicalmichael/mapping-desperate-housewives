@@ -190,6 +190,13 @@
       {
         label: "romantic (dating)",
         words: "date dated dating boyfriend girlfriend engaged fiance fiancee",
+        phrases: [
+          "go out with",
+          "goes out with",
+          "going out with",
+          "went out with",
+          "gone out with"
+        ],
         type: "romantic",
         kinds: [
           "dating"
@@ -228,7 +235,10 @@
       },
       {
         label: "antagonistic",
-        words: "enemy enemies rival rivals rivalry feud feuds nemesis antagonist antagonists antagonistic conflict conflicts hate hated hates fight fights fought villain villains blackmail blackmailed threat threatened",
+        words: "enemy enemies rival rivals rivalry feud feuds nemesis antagonist antagonists antagonistic conflict conflicts hate hated hates fight fights fought villain villains blackmail blackmailed threat threatened foe foes adversary adversaries clash clashes clashed",
+        phrases: [
+          "at odds with"
+        ],
         type: "antagonistic"
       },
       {
@@ -332,6 +342,12 @@
       {
         label: "boss",
         words: "boss bosses employer employers",
+        phrases: [
+          "work for",
+          "work under",
+          "hired by",
+          "employed by"
+        ],
         kind: "employer",
         side: "target"
       },
@@ -371,6 +387,11 @@
       {
         label: "killed by",
         words: "killer killers murderer murderers",
+        phrases: [
+          "killed by",
+          "murdered by",
+          "at the hands of"
+        ],
         kind: "killer",
         side: "target"
       }
@@ -891,6 +912,12 @@
   for (const [ws, role] of ROLES)
     for (const w of ws.split(" "))
       ROLE_BY_WORD.set(stem(w), role);
+  var firstWord = (ws) => stem(ws.split(" ")[0]);
+  var PHRASES = [
+    ...SCHEMA.terms.flatMap((t) => (t.phrases ?? []).map((p) => ({ stems: words(p).map(stem), word: firstWord(t.words) }))),
+    ...SCHEMA.roles.flatMap((r, i) => (r.phrases ?? []).map((p) => ({ stems: words(p).map(stem), word: firstWord(r.words), role: ROLES[i][1] })))
+  ].sort((a, b) => b.stems.length - a.stems.length);
+  var phraseAt = (stems, i) => PHRASES.find((p) => p.stems.every((s, k) => stems[i + k] === s));
   var TAKES_KIND_BEFORE = new Set((SCHEMA.questions.takes_kind_before ?? "").split(/\s+/).filter(Boolean).map(stem));
   var IN_LAW = /\b(?:(?:step)?(?:mother|father|sister|brother|son|daughter|parents?)[- ]in[- ]laws?|in-?laws?)\b/gi;
   var ANY_KIND = new Set(["relationship", "relationships", "connection", "connections", "connected", "tie", "ties", "link", "links", "everyone", "all", "any", "people"].map(stem));
@@ -944,8 +971,15 @@
     return { label: `${typeLabel} (${kinds.join(" or ")})`, type: first.type, kinds, ...all("pattern"), ...all("mention") };
   }
   function oneKind(v) {
-    const text = v.replace(IN_LAW, "inlaw").replace(/co-work/gi, "cowork").replace(/\b(kill|murder)\w*\s+by\b/gi, "killer").replace(/\bwork\w*\s+(for|under)\b/gi, "boss").replace(/\b(hired|employed)\s+by\b/gi, "boss");
-    const toks = words(text).map(stem);
+    const text = v.replace(IN_LAW, "inlaw").replace(/co-work/gi, "cowork");
+    const toks = [];
+    const stems = words(text).map(stem);
+    for (let i = 0;i < stems.length; i++) {
+      const p = phraseAt(stems, i);
+      toks.push(p ? p.word : stems[i]);
+      if (p)
+        i += p.stems.length - 1;
+    }
     const content = toks.filter((t) => !isStopword(t)).filter((t, i, all) => !(i > 0 && TAKES_KIND_BEFORE.has(t) && KIND_BY_WORD.has(all[i - 1]) && !TAKES_KIND_BEFORE.has(all[i - 1])));
     if (!content.length)
       return null;

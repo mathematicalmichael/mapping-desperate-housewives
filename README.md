@@ -178,11 +178,12 @@ The page (`index.html`, `web/`) knows nothing about the show beyond the number o
    | `period` | what relationships are dated by, and its range (here `season`, 1 to 8) |
    | `groups` | the character groups, each with the words people use for it ("kids", "villains") |
    | `types`, `kinds` | the relationship types and the kinds within each; for a directed kind, how it reads in each direction; for a kind that records another as ended (`"former": "spouse"` on `ex-spouse`), which one |
-   | `terms`, `roles` | the words that ask for a kind ("affair", "married to") or for one end of it ("dad", "boss"), with the wording to look for in descriptions |
+   | `terms`, `roles` | the words that ask for a kind ("affair", "married to") or for one end of it ("dad", "boss"), with the wording to look for in descriptions; `phrases`, where a kind or an end of one is said in more than one word ("went out with", "at odds with"; for a role, as it is said of the person who has it: "works for", "killed by") |
    | `names`, `search` | forms of address ("Mrs."), names that are also ordinary words, synonyms for the search |
    | `questions` | how some words behave in a question: `whole_kind`, the words that on their own ask for every relationship of their kind ("affairs"); `takes_kind_before`, the words that take their kind from the kind word before them ("affair partner", "business partner") and keep their own term's meaning alone |
 
-   What stays in code: the colours and line styles of the types in `index.html`, the examples in the tool descriptions (`mcp/src/core/tools.ts`), the family reasoning (step-parents, half-siblings, in-laws) in `mcp/src/core/kin.ts` and `query.ts`, and the phrases a single word cannot hold ("killed by", "works for", "ex-husband", "in-law") in `mcp/src/core/vocab.ts` and `router.ts`. The argument names `season` and `seasons`, the `seasons` field of the graph and some notes keep the word "season" whatever `period.name` is.
+   What stays in code: the colours and line styles of the types in `index.html`, the examples in the tool descriptions (`mcp/src/core/tools.ts`), the family reasoning (step-parents, half-siblings, in-laws) in `mcp/src/core/kin.ts` and `query.ts`, the two spellings a word list cannot hold ("ex-husband", "in-law") in `mcp/src/core/vocab.ts`, and the four verbs whose subject is the source of a directed record (kill, murder, hire, employ) in `mcp/src/core/router.ts`.
+   The argument names `season` and `seasons`, the `seasons` field of the graph and some notes keep the word "season" whatever `period.name` is.
 
    After editing the file, run `make check` and then `make -C mcp build test`. The page reads the schema from the built bundle (`web/ask.js`), so a change reaches it only after the build; the MCP server reads the file when it starts.
 

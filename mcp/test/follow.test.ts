@@ -320,6 +320,15 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["I love a good feud, so who are the enemies of Ada's husband", form({ start: "Ada Vale", steps: "husband, enemies" })],
     // a comma inside the question does not cut it
     ["who are the spouses, past and present, of Cal's parents", form({ start: "Cal Vale", steps: "parents, spouses" })],
+    // a kind said in more than one word (the schema's phrases) is one step
+    ["who went out with Ada's friends", form({ start: "Ada Vale", steps: "friends, went out with" })],
+    ["the people Ada went out with, who do they work for", form({ start: "Ada Vale", steps: "went out with, boss" })],
+    ["who is at odds with someone Ada went out with", form({ start: "Ada Vale", steps: "went out with, at odds with" })],
+    ["how many people are at odds with Fay", form({ start: "Fay Brook", steps: "at odds with", show: "count" })],
+    ["who has gone out with the most people", form({ steps: "gone out with", show: "rank" })],
+    // a role's phrase names the role of who comes before it, and the other end of who comes after
+    ["who were the people working for Fay killed by", form({ start: "Fay Brook", steps: "employees, killed by" })],
+    ["who died at the hands of someone in love with Ada", form({ start: "Ada Vale", steps: "love, victims" })],
     // counts: people, where relationships_of counts relationships
     ["how many kids does Ada have", form({ start: "Ada Vale", steps: "kids", show: "count" })],
     ["how many people did Fay kill", form({ start: "Fay Brook", steps: "victims", show: "count" })],
@@ -378,6 +387,31 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["the garden party", "search_story"],
   ])("%s stays with %s", (q, tool) => {
     expect(routeByRules(kg, q)[0]!.name).toBe(tool);
+  });
+
+  test.each([
+    // A phrase is passed whole.
+    ["who did Ada go out with", "go out with"],
+    ["who is Cal going out with", "going out with"],
+    ["who is at odds with Ada", "at odds with"],
+    // A role's phrase: the role of the person before it, the other end of the person after it.
+    ["who does Ada work for", "boss"],
+    ["who works for Fay", "employees"],
+    ["who works under Gus", "employees"],
+    ["Ada was hired by whom", "boss"],
+    ["who was hired by Fay", "employees"],
+    ["who was Ben killed by", "killed by"],
+    ["who was killed by Fay", "victims"],
+    ["who did Ben die at the hands of", "killed by"],
+    ["who died at the hands of Fay", "victims"],
+    // The same role in a word and in a phrase is one step.
+    ["ada vale boss work for", "boss"],
+    // The words of a phrase apart are not the phrase.
+    ["where does Ada work", "work"],
+    ["who does Ada work with", "work"],
+  ])("%s asks one person for %s", (q, kind) => {
+    const [call] = routeByRules(kg, q);
+    expect([call!.name, call!.arguments.kind]).toEqual(["relationships_of", kind]);
   });
 
   test("a list of kind words about one person is passed whole", () => {

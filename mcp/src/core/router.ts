@@ -14,7 +14,7 @@ import { inStory } from "./search.ts";
 import { callTool, trustworthy } from "./tools.ts";
 import type { Character, KnowledgeGraph, ToolCall } from "./types.ts";
 import { SCHEMA, wordList } from "./schema.ts";
-import { IN_LAW, inPeriod, inflected, isStopword, looseSeasonWord, namesPeople, seasonsInText, seasonsText, stem, takesKindBefore, toGroup, toKind, words } from "./vocab.ts";
+import { IN_LAW, inPeriod, inflected, isStopword, looseSeasonWord, namesPeople, phraseLength, rolePhrase, seasonsInText, seasonsText, stem, takesKindBefore, toGroup, toKind, words } from "./vocab.ts";
 
 /** Words that mean "list them" rather than naming a topic to search for. */
 const LISTING = new Set(["cast", "everyone", "everybody", "people", "new", "appear", "appears", "appeared", "introduced", "name", "names"].map(stem));
@@ -81,28 +81,41 @@ function read(kg: KnowledgeGraph, question: string): Reading {
 // one record (the killer is its source). The graph stores the record once, so the reading
 // has to come from the sentence: is the named person the one acting?
 
-/** Verbs whose subject is the source of the record (the killer, the employer). */
-const ACTS = new Set(["kill", "murder", "hire", "employ"].map(stem));
 const PASSIVE = new Set(["was", "were", "is", "are", "been", "being", "got", "get", "gets"]);
-/** What to ask for when the named person is the one acting, and when acted upon. */
+/** Verbs whose subject is the source of the record (the killer, the employer): what to
+ *  ask for when the named person is the one acting, and when acted upon. */
 const ENDS: Record<string, [acting: string, actedOn: string]> = {
   [stem("kill")]: ["victims", "killed by"],
   [stem("murder")]: ["victims", "killed by"],
   [stem("hire")]: ["employees", "boss"],
   [stem("employ")]: ["employees", "boss"],
-  // "work for" runs the other way: its subject is the employee.
-  [stem("work")]: ["boss", "employees"],
 };
+
+/** A role's phrase from the schema ("works for", "killed by", "at the hands of") names
+ *  that role of the person it is said of, who comes before it: "who does Bree work for"
+ *  asks for Bree's boss. Of a person who comes after it, it asks for the other end: "who
+ *  works for Bree". `ws` are the question's words and `from` where to look. */
+function phraseEnd(ws: string[], text: string, from: number, to: number, before: (at: number) => boolean | undefined): string | undefined {
+  const said = words(text).map(stem);
+  for (let k = from; k < ws.length && k < to; k++) {
+    const p = rolePhrase(ws, k);
+    if (!p || !said.includes(stem(ws[k]!))) continue;
+    return before(k) === false ? p.other : p.role;
+  }
+  return undefined;
+}
 
 function directed(r: Reading, c: Character, kind: string | undefined): string | undefined {
   if (!kind) return kind;
   const verb = words(kind).map(stem).find((w) => w in ENDS);
   const m = r.mentions.find((x) => x.character === c);
-  if (!verb || !m || m.possessive) return kind;
+  if (!m || m.possessive) return kind;
   const toks = r.raw.map((w) => words(w).join(" "));
+  const end = phraseEnd(toks, kind, 0, toks.length, (k) => m.end <= k);
+  if (end) return end;
+  if (!verb) return kind;
   const at = toks.findIndex((t) => stem(t) === verb);
   if (at < 0) return kind;
-  if (!ACTS.has(verb) && !["for", "under"].includes(toks[at + 1] ?? "")) return kind; // "works with", "where does she work"
   const before = m.end <= at;
   const by = toks[at + 1] === "by";
   // "was Rex killed", "Rex got killed", "who was Martha killed by" - but not "is Paul killing".
@@ -166,12 +179,19 @@ function tokens(r: Reading): Tok[] {
     const inMention = r.mentions.some((m) => i >= m.start && i < m.end);
     return { word: words(core).join(" "), core, possessive, inMention, kind: !inMention && !!toKind(core), comma: /,\W*$/.test(raw), breaks: /[,;:.?!]\W*$/.test(raw) && !r.mentions.some((m) => i >= m.start && i < m.end - 1) };
   });
-  // "work for", "works under": two words that name a kind only together.
-  toks.forEach((t, i) => {
-    const next = toks[i + 1];
-    if (t.kind || t.inMention || t.possessive || !next || next.kind || next.inMention) return;
-    if (toKind(`${t.core} ${next.core}`)) t.kind = next.kind = t.joins = true;
-  });
+  // "went out with", "works for", "killed by": words that name a kind, or one end of
+  // one, only together. The schema lists them.
+  const ws = toks.map((t) => t.word);
+  for (let i = 0; i < toks.length; i++) {
+    const n = phraseLength(ws, i);
+    const run = toks.slice(i, i + n);
+    if (n < 2 || run.some((t) => t.inMention) || run.slice(0, -1).some((t) => t.possessive || t.comma)) continue;
+    run.forEach((t, k) => {
+      t.kind = true;
+      if (k < n - 1) t.joins = true;
+    });
+    i += n - 1;
+  }
   return toks;
 }
 
@@ -234,7 +254,9 @@ function phraseAt(toks: Tok[], i: number): Phrase {
   };
   const plain = (t: Tok | undefined) => !!t && !t.kind && !t.inMention;
   const joins = (t: Tok | undefined) => plain(t) && (t!.word === "or" || t!.word === "and");
-  const type = toKind(toks[i]!.core)?.type;
+  /** The type of the kind phrase that starts at `k`. */
+  const typeAt = (k: number) => toKind(toks.slice(k, run(k)).map((t) => t.core).join(" "))?.type;
+  const type = typeAt(i);
   let end = run(i);
   const parts = [toks.slice(i, end)];
   for (;;) {
@@ -248,7 +270,7 @@ function phraseAt(toks: Tok[], i: number): Phrase {
     // its type, and the tool says when the two have no one filter between them.
     const direct = k === end + 1 && toks[end]!.word === "or";
     for (let n = 0; n < 3 && plain(toks[k]) && LIGHT.has(toks[k]!.word); n++) k++;
-    if (!toks[k]?.kind || (toKind(toks[k]!.core)?.type !== type && !(direct && k === end + 1))) break;
+    if (!toks[k]?.kind || (typeAt(k) !== type && !(direct && k === end + 1))) break;
     const next = run(k);
     parts.push(toks.slice(k, next));
     end = next;
@@ -311,10 +333,11 @@ function chainAt(toks: Tok[], at: Thing): { steps: string[]; used: Set<number> }
    *  `far`, a light word or two as well ("those who were"). */
   const head = (i: number, far: boolean): number => {
     let j = i - 1;
-    let skipped = 0;
-    for (; far && skipped < 3 && j >= 0 && plain(toks[j]) && LIGHT.has(toks[j]!.word) && !toks[j]!.comma; skipped++) j--;
+    let [skipped, verb] = [0, false];
+    for (; far && skipped < 3 && j >= 0 && plain(toks[j]) && LIGHT.has(toks[j]!.word) && !toks[j]!.comma; skipped++) verb ||= AUXILIARY.has(toks[j--]!.word);
+    // "those who were foes", "someone in conflict with": a verb needs its "who".
     if (j >= 0 && plain(toks[j]) && RELATIVE.has(toks[j]!.word)) j--;
-    else if (skipped) return -1;
+    else if (verb) return -1;
     if (!(j >= 0 && plain(toks[j]) && PERSON_WORDS.has(toks[j]!.word) && !toks[j]!.comma)) return -1;
     while (j > 0 && ARTICLES.has(toks[j - 1]!.word)) j--;
     return j;
@@ -389,11 +412,12 @@ function chainAt(toks: Tok[], at: Thing): { steps: string[]; used: Set<number> }
  *  did Bree's husband kill": victims). With nothing it is said of, the subject acts
  *  ("who killed the most people": victims). */
 function sided(toks: Tok[], text: string, of?: { start: number; end: number }, from = 0): string {
+  const end = phraseEnd(toks.map((t) => (t.inMention ? "" : t.word)), text, from, from + 8, (k) => (of ? of.end <= k : undefined));
+  if (end) return end;
   const verb = words(text).map(stem).find((w) => w in ENDS);
   if (!verb) return text;
   const at = toks.findIndex((t, k) => k >= from && !t.inMention && stem(t.word) === verb);
   if (at < 0) return text;
-  if (!ACTS.has(verb) && !["for", "under"].includes(toks[at + 1]?.word ?? "")) return text;
   const by = toks[at + 1]?.word === "by";
   if (!of) return ENDS[verb]![by || PASSIVE.has(toks[at - 1]?.word ?? "") ? 1 : 0]!;
   const before = of.end <= at;
@@ -430,9 +454,12 @@ function bareRun(toks: Tok[], m: Thing): string[] {
 /** The kind asked about one person: the first kind word, or the whole of a list of
  *  them ("her sons or daughters"). */
 function kindSaid(r: Reading): string | undefined {
-  if (!r.kind || r.kind === "in-law") return r.kind;
-  const first = phrasesOf(tokens(r))[0];
-  return first?.listed ? first.text : r.kind;
+  if (r.kind === "in-law") return r.kind;
+  const toks = tokens(r);
+  const first = phrasesOf(toks)[0];
+  // A list, or a phrase of the schema ("went out with"), is passed whole.
+  if (first && (first.listed || toks[first.start]!.joins)) return first.text;
+  return r.kind;
 }
 
 function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {

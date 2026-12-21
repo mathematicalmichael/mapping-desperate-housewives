@@ -334,6 +334,39 @@ for (const k of KINDS) for (const w of k.words.split(" ")) KIND_BY_WORD.set(stem
 const ROLE_BY_WORD = new Map<string, Role>();
 for (const [ws, role] of ROLES) for (const w of ws.split(" ")) ROLE_BY_WORD.set(stem(w), role);
 
+// ---- phrases: a kind, or one end of a kind, said in more than one word ----
+//
+// "went out with" is dating and "at odds with" an enmity: no one word of them says so.
+// A role's phrase is how the role is said of the person who has it: "Ada works for ..."
+// names Ada's boss, "Ben was killed by ..." Ben's killer. The schema lists them; a
+// phrase reads as its term or role by standing for that entry's first word.
+
+interface PhraseDef {
+  stems: string[];
+  /** The word of its term or role that the phrase stands for. */
+  word: string;
+  role?: Role;
+}
+const firstWord = (ws: string) => stem(ws.split(" ")[0]!);
+const PHRASES: PhraseDef[] = [
+  ...SCHEMA.terms.flatMap((t) => (t.phrases ?? []).map((p) => ({ stems: words(p).map(stem), word: firstWord(t.words) }))),
+  ...SCHEMA.roles.flatMap((r, i) => (r.phrases ?? []).map((p) => ({ stems: words(p).map(stem), word: firstWord(r.words), role: ROLES[i]![1] }))),
+].sort((a, b) => b.stems.length - a.stems.length);
+const phraseAt = (stems: string[], i: number): PhraseDef | undefined => PHRASES.find((p) => p.stems.every((s, k) => stems[i + k] === s));
+
+/** How many of the words from `i` on make a phrase of the schema: 0 when none do. */
+export function phraseLength(ws: string[], i: number): number {
+  return phraseAt(ws.map(stem), i)?.stems.length ?? 0;
+}
+
+/** The role phrase that starts at word `i`: the role it names of the person it is said
+ *  of, and the role at the other end of the same kind ("works for": boss, employees). */
+export function rolePhrase(ws: string[], i: number): { length: number; role: string; other: string } | undefined {
+  const p = phraseAt(ws.map(stem), i);
+  const other = p?.role?.side ? ROLES.map(([, r]) => r).find((r) => r.kind === p.role!.kind && !!r.side && r.side !== p.role!.side && !r.pattern) : undefined;
+  return p?.role && other ? { length: p.stems.length, role: p.role.label, other: other.label } : undefined;
+}
+
 /** Words that take their kind from the kind word before them: "affair partner" is the
  *  affair, "business partner" the business. Alone, such a word means what its term says. */
 const TAKES_KIND_BEFORE = new Set((SCHEMA.questions.takes_kind_before ?? "").split(/\s+/).filter(Boolean).map(stem));
@@ -408,14 +441,15 @@ function together(found: KindFilter[]): KindFilter | undefined {
 function oneKind(v: string): KindFilter | null | undefined {
   // "ex-husband", "ex-wives": the hyphen parts into two words below, and "ex" is the more
   // specific of them.
-  const text = v
-    .replace(IN_LAW, "inlaw")
-    .replace(/co-work/gi, "cowork")
-    // The other end of a directed kind: "killed by", "works for".
-    .replace(/\b(kill|murder)\w*\s+by\b/gi, "killer")
-    .replace(/\bwork\w*\s+(for|under)\b/gi, "boss")
-    .replace(/\b(hired|employed)\s+by\b/gi, "boss");
-  const toks = words(text).map(stem);
+  const text = v.replace(IN_LAW, "inlaw").replace(/co-work/gi, "cowork");
+  // "went out with", "killed by", "works for": a phrase stands for a word of its entry.
+  const toks: string[] = [];
+  const stems = words(text).map(stem);
+  for (let i = 0; i < stems.length; i++) {
+    const p = phraseAt(stems, i);
+    toks.push(p ? p.word : stems[i]!);
+    if (p) i += p.stems.length - 1;
+  }
   // "affair partners", "romantic partner": the second word takes its kind from the first.
   const content = toks.filter((t) => !isStopword(t)).filter((t, i, all) => !(i > 0 && TAKES_KIND_BEFORE.has(t) && KIND_BY_WORD.has(all[i - 1]!) && !TAKES_KIND_BEFORE.has(all[i - 1]!)));
   if (!content.length) return null;
