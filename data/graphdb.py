@@ -215,6 +215,9 @@ def problems(graph):
                 found.append(f"{r['id']}: unknown {end} character {r[end]!r}")
         if r["type"] not in TYPES:
             found.append(f"{where}: unknown type {r['type']!r}")
+        if "kind" not in r:
+            found.append(f"{where}: has no kind; for type {r['type']!r} it is one of "
+                         f"{', '.join(k for k, t in KINDS.items() if t == r['type'])}")
         if "kind" in r and KINDS.get(r["kind"]) != r["type"]:
             found.append(f"{where}: kind {r['kind']!r} does not go with type {r['type']!r}")
         if r["seasons"] != sorted(set(r["seasons"])) or not set(r["seasons"]) <= PERIODS:
