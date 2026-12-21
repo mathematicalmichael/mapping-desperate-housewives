@@ -17,6 +17,9 @@ call, not the answer.
     python3 train/build_forms.py            # writes train/forms.jsonl and train/batches/
     python3 train/build_forms.py --regold   # after a change to the graph: work out the answers
                                             # of the forms already drawn again, and draw nothing
+    python3 train/build_forms.py --more     # a second draw of the same size, apart from the
+                                            # evaluation set and from the first draw: ids u-...,
+                                            # added to train/forms.jsonl, batches b16 to b30
 """
 import json
 import math
@@ -132,16 +135,25 @@ def main():
     if "--regold" in sys.argv:
         return regold(graph, kg)
     chars = kg.characters
-    rng = random.Random(SEED)
+    more = "--more" in sys.argv
+    seed = SEED + 1 if more else SEED
+    rng = random.Random(seed)
 
     with open(os.path.join(ROOT, "eval", "forms.jsonl"), encoding="utf-8") as f:
         held = [json.loads(line) for line in f]
     taken = {same_question(f, f["family"] in SMALL) for f in held}
+    earlier = []
+    if more:
+        with open(OUT, encoding="utf-8") as f:
+            earlier = [json.loads(line) for line in f]
+        if any(f["id"].startswith("u-") for f in earlier):
+            sys.exit("the second draw is already in train/forms.jsonl")
+        taken |= {same_question(f, f["family"] in SMALL) for f in earlier if f["family"] in SIZES}
 
     # Draw with the evaluation set's own code: more than needed, since some are left out.
     with tempfile.TemporaryDirectory() as tmp:
-        drawn.SEED, drawn.OUT = SEED, os.path.join(tmp, "forms.jsonl")
-        drawn.SIZES = {family: math.ceil(n * 1.5) + 10 for family, n in SIZES.items()}
+        drawn.SEED, drawn.OUT = seed, os.path.join(tmp, "forms.jsonl")
+        drawn.SIZES = {family: math.ceil(n * (3 if more else 1.5)) + 10 for family, n in SIZES.items()}
         argv, sys.argv = sys.argv, ["build_forms.py", "--draw"]
         try:
             drawn.main()
@@ -172,8 +184,8 @@ def main():
                       "names": names_of(mentioned), "gold": gold, "tools": []})
 
     # ---- kin: family ties that follow from the recorded ones ----
-    seen = set()
-    while len(seen) < EXTRA["kin"]:
+    seen = {(f["form"]["start"][0], f["form"]["kin"]) for f in earlier if f["family"] == "kin"}
+    while len(seen) < EXTRA["kin"] + sum(f["family"] == "kin" for f in earlier):
         x, word = rng.choice(known[:80]), rng.choice(list(KIN))
         if (x, word) in seen:
             continue
@@ -182,8 +194,8 @@ def main():
               f"Who are {name(x)}'s {word}?", {"type": "not worked out"}, [x])
 
     # ---- yesno: is there such a relationship between two people ----
-    seen = set()
-    while len(seen) < EXTRA["yesno"]:
+    seen = {(f["form"]["first"], f["form"]["second"], f["form"]["kind"]) for f in earlier if f["family"] == "yesno"}
+    while len(seen) < EXTRA["yesno"] + sum(f["family"] == "yesno" for f in earlier):
         word, template, counts = rng.choice(YESNO)
         if rng.random() < 0.5:
             r = rng.choice([r for r in graph["relationships"] if counts(r, r["source"], r["target"]) and r["source"] != r["target"]])
@@ -205,7 +217,8 @@ def main():
               template.format(A=name(a), B=name(b)).rstrip("?") + said + "?", {"type": "yes or no", "yes": yes}, [a, b])
 
     # ---- topic: an event in the story, asked with no character named ----
-    told = [r for r in graph["relationships"] if len(r.get("description", "")) >= 70]
+    used = {f["form"]["record"] for f in earlier if f["family"] == "topic"}
+    told = [r for r in graph["relationships"] if len(r.get("description", "")) >= 70 and r["id"] not in used]
     for r in rng.sample(told, EXTRA["topic"]):
         meaning = ("A question about something that happens in the story, asked by the event or the topic alone, with no "
                    f"character named. It is about what this record describes: \"{r['description']}\" Pick the event or topic "
@@ -219,19 +232,19 @@ def main():
         for i, f in enumerate(mine):
             f.pop("split", None)
             f.pop("id", None)
-            numbered.append({"id": f"t-{family}-{i + 1:03d}", **f, "mark": marks(f)})
+            numbered.append({"id": f"{'u' if more else 't'}-{family}-{i + 1:03d}", **f, "mark": marks(f)})
     clash = {same_question(f, f["family"] in SMALL) for f in numbered if f["family"] in SIZES} & taken
     if clash:
         sys.exit(f"{len(clash)} forms are also in the evaluation set")
 
-    with open(OUT, "w", encoding="utf-8") as f:
+    with open(OUT, "a" if more else "w", encoding="utf-8") as f:
         f.write("".join(json.dumps(form, ensure_ascii=False) + "\n" for form in numbered))
     os.makedirs(BATCHES, exist_ok=True)
     order = list(range(len(numbered)))
     rng.shuffle(order)
     for b in range(BATCH_COUNT):
         mine = sorted(order[b::BATCH_COUNT])
-        with open(os.path.join(BATCHES, f"b{b + 1:02d}.jsonl"), "w", encoding="utf-8") as f:
+        with open(os.path.join(BATCHES, f"b{b + 1 + (BATCH_COUNT if more else 0):02d}.jsonl"), "w", encoding="utf-8") as f:
             f.write("".join(json.dumps(numbered[i], ensure_ascii=False) + "\n" for i in mine))
     by_family = {}
     for f in numbered:

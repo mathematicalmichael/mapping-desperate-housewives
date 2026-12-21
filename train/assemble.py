@@ -126,7 +126,9 @@ def main():
         parts = {b: p for b, p in parts.items() if b == only}
         if not parts:
             sys.exit(f"nothing is written for {only} yet under train/phrasings/")
-    paths = sorted(parts)
+    # The second draw (b16 on) goes after everything written for the first, so the lines
+    # of train/questions.jsonl that were there before it stay where they were.
+    paths = sorted(parts, key=lambda b: (b[0] == "b" and int(b[1:]) > 15, b))
     for batch in paths:
         extra = batch.startswith("n")
         mine = [] if extra else [f["id"] for f in load(os.path.join(HERE, "batches", f"{batch}.jsonl"))]

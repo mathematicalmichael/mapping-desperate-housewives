@@ -242,6 +242,10 @@ def main():
                       "answers": [{"name": "relationships_of", "arguments": {"character": said}}], "reasoning": f"'{said}' -> name"})
 
     os.makedirs(OUT, exist_ok=True)
+    # The questions of the second draw of forms (ids u-..., batches b16 on) are kept out of
+    # the files that were made before it, which stay line for line as they were.
+    second = lambda row: row["id"].startswith("u-") or (row["id"].startswith("x-b") and int(row["id"][3:5]) > 15)  # noqa: E731
+    everything, rows = rows, [row for row in rows if not second(row)]
     sets = [("closed", rows), ("spans", rows)]
     if "--typos" in sys.argv:
         trng = random.Random(SEED + 1)
@@ -252,6 +256,8 @@ def main():
     # the files before it then come out as they always have.
     if "--bare" in sys.argv:
         sets += [("closed-bare", rows)]
+    if "--more" in sys.argv:
+        sets += [("closed-x2", everything)]
     for variant, rows in sets:
         closed = variant.startswith("closed")
         offered = tools(closed)
