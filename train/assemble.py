@@ -1,6 +1,8 @@
 """Check the written training questions and join them to their forms.
 
     python3 train/assemble.py               # check every batch, write train/questions.jsonl
+    python3 train/assemble.py --finished    # the same, leaving out batches of the second draw
+                                            # (b16 on) that are not finished yet
     python3 train/assemble.py --batch b03   # check one batch, write nothing
 
 A problem is a line that cannot be trained on as it stands: a style missing, a
@@ -9,6 +11,7 @@ or one that is also a question of the evaluation set.
 """
 import difflib
 import glob
+import subprocess
 import json
 import os
 import re
@@ -129,6 +132,12 @@ def main():
     # The second draw (b16 on) goes after everything written for the first, so the lines
     # of train/questions.jsonl that were there before it stay where they were.
     paths = sorted(parts, key=lambda b: (b[0] == "b" and int(b[1:]) > 15, b))
+    if "--finished" in sys.argv:
+        # Leave out the batches of the second draw that are still being written.
+        late = [b for b in paths if b[0] == "b" and int(b[1:]) > 15]
+        unfinished = [b for b in late if subprocess.run([sys.executable, __file__, "--batch", b], capture_output=True).returncode]
+        paths = [b for b in paths if b not in unfinished]
+        print(f"left out, not finished: {', '.join(unfinished) or 'none'}")
     for batch in paths:
         extra = batch.startswith("n")
         mine = [] if extra else [f["id"] for f in load(os.path.join(HERE, "batches", f"{batch}.jsonl"))]
@@ -190,7 +199,7 @@ def main():
             if none[why] != want and not extra:
                 problems.append(f"{batch}: {none[why]} questions with no lookup of the sort {why}, {want} wanted")
 
-    shown = problems if only else problems[:60]
+    shown = problems if only or "--all" in sys.argv else problems[:60]
     for p in shown:
         print(p)
     if len(problems) > len(shown):

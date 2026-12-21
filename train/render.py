@@ -21,8 +21,9 @@ in both.
                                        # she wed' -> married"), to see what that line is worth.
                                        # The engine always opens a reasoning block, so the
                                        # line is not left out but is a single dash.
-    python3 train/render.py --more     # also train/out/closed-x2.jsonl: with the questions of
-                                       # the second draw of forms, batches b16 and b17 apart
+    python3 train/render.py --more     # also train/out/closed-pN.jsonl: with the questions of
+                                       # the N finished batches of the second draw of forms,
+                                       # b16 and b17 apart
     python3 train/render.py --typos    # also train/out/{closed,spans}-typos.jsonl: the same
                                        # examples, and each question on a form twice more
                                        # with typing errors in it (see with_typos below)
@@ -269,7 +270,10 @@ def main():
         for batch in FRESH:
             with open(os.path.join(HERE, "batches", f"{batch}.jsonl"), encoding="utf-8") as f:
                 kept_back |= {json.loads(line)["id"] for line in f}
-        sets += [("closed-x2", [row for row in everything if row["form"] not in kept_back and row["id"][2:5] not in FRESH])]
+        added = [row for row in everything if row["form"] not in kept_back and row["id"][2:5] not in FRESH]
+        # Named for how many batches of the second draw are in it: closed-p8 has eight.
+        batches = len({row["id"][2:5] for row in added if row["id"].startswith("x-b") and int(row["id"][3:5]) > 15})
+        sets += [(f"closed-p{batches}", added)]
     for variant, rows in sets:
         closed = variant.startswith("closed")
         offered = tools(closed)
