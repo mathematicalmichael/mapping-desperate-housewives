@@ -27,6 +27,12 @@ describe("several seasons", () => {
     ["s1-4", [1, 2, 3, 4]],
     ["s2 and s5", [2, 5]],
     ["1-3, 5", [1, 2, 3, 5]],
+    // "or" between two seasons is both, and after the singular a number in words is a
+    // season where the phrase ends
+    ["season four or five", [4, 5]],
+    ["season three and four", [3, 4]],
+    ["season 3 or 4", [3, 4]],
+    ["up to and including season 6", [1, 2, 3, 4, 5, 6]],
     // a word after the season that makes a range of it
     ["season 2 or later", [2, 3, 4, 5, 6, 7, 8]],
     ["season six or later", [6, 7, 8]],
