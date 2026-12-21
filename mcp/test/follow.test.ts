@@ -18,6 +18,11 @@ describe("a verb phrase that ends in \"the ... of\" is written in the schema's o
     ["someone whose life was taken by Fay", "someone who was taken the life of by Fay"],
     ["the kids' lives were taken by whom", "the kids were taken the life of by whom"],
     ["which people had their lives taken by Fay", "which people were taken the life of by Fay"],
+    // A regular verb's past is not listed in the schema (a phrase is listed once for a stem) and is a form of it all the same.
+    ["whose death did Fay cause", "whom did Fay cause the death of"],
+    ["someone whose death was caused by Fay", "someone who was caused the death of by Fay"],
+    ["who caused the deaths of her friends", "who caused the death of her friends"],
+    ["who caused Ben Vale's death", "who caused the death of Ben Vale"],
     // Not the verb with another object, not another noun, and not a role's phrase.
     ["who took a long look at Ben Vale's life", "who took a long look at Ben Vale's life"],
     ["who took Ben Vale's car", "who took Ben Vale's car"],
@@ -687,6 +692,11 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["who took the lives of Ada Vale's friends", form({ start: "Ada Vale", steps: "friends, killed by" })],
     ["who dated someone whose life was taken by Fay Brook", form({ start: "Fay Brook", steps: "victims, dated" })],
     ["which people had their lives taken by a friend of Ada Vale", form({ start: "Ada Vale", steps: "friend, victims" })],
+    // the same of a regular verb, whose past the schema does not list
+    ["who caused the death of Ben Vale", [{ name: "relationships_of", arguments: { character: "Ben Vale", kind: "killed by" } }]],
+    ["whose death did Fay Brook cause", [{ name: "relationships_of", arguments: { character: "Fay Brook", kind: "victims" } }]],
+    ["whose deaths were caused by a friend of Ada Vale", form({ start: "Ada Vale", steps: "friend, victims" })],
+    ["who caused the deaths of Ada Vale's friends", form({ start: "Ada Vale", steps: "friends, killed by" })],
     // "a villain" of whom a role is said is one of the group: the question asks for the other end of the role
     ["which people had a villain as a former spouse", form({ start: "antagonist", steps: "former spouse" })],
     ["who has a villain for a mother or father", form({ start: "antagonist", steps: "children" })],
