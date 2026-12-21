@@ -9,7 +9,7 @@
 // model is listened to only on what lookup cannot decide: which of two named people the
 // question is about, and which misspelt word inside a sentence is meant as a name.
 
-import { reads } from "./lexicon.ts";
+import { isRead, reads } from "./lexicon.ts";
 import { bears, familyMembersNear, familyNameAlone, findMentions, isNameWord, norm, resolveName, type Mention } from "./names.ts";
 import { inStory } from "./search.ts";
 import { respell, type Spelt } from "./spelling.ts";
@@ -87,6 +87,26 @@ function fullNames(kg: KnowledgeGraph, found: Mention[], raw: string[], unread: 
   return { mentions, unknown, respelt };
 }
 
+/** The words that, straight before a name, make the name describe the noun after it. */
+const BEFORE_A_NAME_THAT_DESCRIBES = new Set(["the", "this", "that", "a", "an"]);
+
+/** A name between "the" and a noun says what the noun is about: "the Vale case", "that
+ *  Ada Vale business". Where the question names someone else, they are who it asks
+ *  about, and the name that describes is no one of them. Where it names no one else, the
+ *  name is all it has to go by ("the Ada Vale story, who was it she married"), and stays.
+ *  A noun the question can be read by keeps the name too: "the Vale kids" are someone's
+ *  kids, and "the Ada Vale connection" is hers. */
+function withoutDescribing(mentions: Mention[], raw: string[]): Mention[] {
+  const word = (i: number) => (i >= 0 && i < raw.length ? words(raw[i]!) : []);
+  const plain = (w: string | undefined) => !!w && /^[a-z]+$/.test(w) && !isStopword(w) && !isRead(w) && toKind(w) === undefined && !toGroup(w);
+  const others = mentions.filter((m) => {
+    const before = word(m.start - 1);
+    if (m.possessive || !BEFORE_A_NAME_THAT_DESCRIBES.has(before[before.length - 1] ?? "") || /[,;:.?!]\W*$/.test(raw[m.end - 1]!)) return true;
+    return mentions.some((o) => o.start === m.end) || !plain(word(m.end)[0]);
+  });
+  return others.length ? others : mentions;
+}
+
 function read(kg: KnowledgeGraph, typed: string): Reading {
   const spelt = respell(kg, typed);
   // "co-workers" is "coworkers": one word of the vocabulary, not two that it lacks.
@@ -96,7 +116,8 @@ function read(kg: KnowledgeGraph, typed: string): Reading {
   const readable = !!s.seasons && s.seasons.length > 0 && s.seasons.every(inPeriod) && !s.unread;
   const season = readable ? (s.seasons!.length === 1 ? s.seasons![0] : seasonsText(s.seasons!)) : s.seasons || s.unread ? s.said : looseSeasonWord(text);
   const raw = text.split(/\s+/).filter(Boolean);
-  const { mentions, unknown, respelt } = fullNames(kg, findMentions(kg, text), raw, spelt.unread);
+  const { mentions: named, unknown, respelt } = fullNames(kg, findMentions(kg, text), raw, spelt.unread);
+  const mentions = withoutDescribing(named, raw);
   if (unknown.length) spelt.unread = [...spelt.unread, ...unknown.map((typed) => ({ typed, may: [] }))];
   if (respelt.length) spelt.respelt = [...spelt.respelt, ...respelt];
   const first = raw[0]?.replace(/[^\w'’]+$/, "") ?? "";

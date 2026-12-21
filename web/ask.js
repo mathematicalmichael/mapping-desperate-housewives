@@ -2748,6 +2748,18 @@
     }
     return { mentions, unknown, respelt };
   }
+  var BEFORE_A_NAME_THAT_DESCRIBES = new Set(["the", "this", "that", "a", "an"]);
+  function withoutDescribing(mentions, raw) {
+    const word = (i) => i >= 0 && i < raw.length ? words(raw[i]) : [];
+    const plain = (w) => !!w && /^[a-z]+$/.test(w) && !isStopword(w) && !isRead(w) && toKind(w) === undefined && !toGroup(w);
+    const others = mentions.filter((m) => {
+      const before = word(m.start - 1);
+      if (m.possessive || !BEFORE_A_NAME_THAT_DESCRIBES.has(before[before.length - 1] ?? "") || /[,;:.?!]\W*$/.test(raw[m.end - 1]))
+        return true;
+      return mentions.some((o) => o.start === m.end) || !plain(word(m.end)[0]);
+    });
+    return others.length ? others : mentions;
+  }
   function read(kg, typed) {
     const spelt = respell(kg, typed);
     const question = unhyphened(spelt.text);
@@ -2756,7 +2768,8 @@
     const readable = !!s.seasons && s.seasons.length > 0 && s.seasons.every(inPeriod) && !s.unread;
     const season = readable ? s.seasons.length === 1 ? s.seasons[0] : seasonsText(s.seasons) : s.seasons || s.unread ? s.said : looseSeasonWord(text);
     const raw = text.split(/\s+/).filter(Boolean);
-    const { mentions, unknown, respelt } = fullNames(kg, findMentions(kg, text), raw, spelt.unread);
+    const { mentions: named, unknown, respelt } = fullNames(kg, findMentions(kg, text), raw, spelt.unread);
+    const mentions = withoutDescribing(named, raw);
     if (unknown.length)
       spelt.unread = [...spelt.unread, ...unknown.map((typed) => ({ typed, may: [] }))];
     if (respelt.length)

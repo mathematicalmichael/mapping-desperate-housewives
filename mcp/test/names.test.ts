@@ -106,6 +106,27 @@ describe("a family name straight after a first name is the end of one full name"
   });
 });
 
+describe("a name between \"the\" and a noun describes the noun and names no one", () => {
+  const route = (q: string) => routeByRules(kg, q);
+
+  test("the people asked about are the others", () => {
+    // Before, the family name was a third person and the question was read for the first two.
+    expect(route("I just got to the Vale storyline, so how are Fay Brook and Hal Lone linked")).toEqual([{ name: "connection_between", arguments: { first: "Fay Brook", second: "Hal Lone" } }]);
+    expect(route("during that Ada Vale mess, who were Fay Brook's enemies")).toEqual([{ name: "relationships_of", arguments: { character: "Fay Brook", kind: "enemies" } }]);
+    expect(route("after the Ben Moreno scandal, who was Ada married to")).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale", kind: "married" } }]);
+  });
+
+  test("with no one else named, the name is all the question has to go by, and stays", () => {
+    expect(route("I only saw bits of the Ada Vale storyline, who was it she married")).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale", kind: "married" } }]);
+    expect(route("still not over the Fay Brook thing, so who were her enemies")).toEqual([{ name: "relationships_of", arguments: { character: "Fay Brook", kind: "enemies" } }]);
+  });
+
+  test("a noun the question is read by keeps the name", () => {
+    expect(route("who are the Vale kids")).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale", kind: "kids" } }]);
+    expect(route("what is the Ada Vale connection to Fay Brook")).toEqual([{ name: "connection_between", arguments: { first: "Ada Vale", second: "Fay Brook" } }]);
+  });
+});
+
 // A few names that will survive the factual review of data/graph.json.
 describe("resolveName on the real graph", () => {
   const real = loadFromDisk();

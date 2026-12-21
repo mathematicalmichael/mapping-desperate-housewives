@@ -347,6 +347,11 @@ So what stands before a family name is read against the people who bear it, and 
 Inside one family the names are few, so here a short name ("Tom") and any one wrong letter ("Zack") are allowed, as they are not elsewhere.
 The cost is a word that is no name, is not in the story's text and stands before a bare family name: "how do you pronounce Van de Kamp" is said back with "pronounce" not understood (two of the 7,476 questions below; the other is "Vanessa Williams", which was answered for Dave Williams before).
 
+A name between "the" (or "this", "that", "a") and a noun says what the noun is about: "the Applewhite storyline", "that Mayfair mystery", "the Katherine Mayfair scandal".
+Where the question names someone else, they are who it asks about, and the name that describes is not one of them: "I just got to the Applewhite storyline, so how do Betty Applewhite and Matthew Applewhite fit together" is about Betty and Matthew, and not about the best-known Applewhite and Betty.
+Where it names no one else the name stays, since it is all the question has to go by: "the Monique Polier storyline, who was it she had affairs with".
+A noun the question is read by keeps the name as well: "the Scavo kids" are someone's kids, and "the Susan Mayer connection to Mike Delfino" is hers.
+
 The first letter is taken as typed, except that it may have changed places with the second ("hwich").
 No word of fewer than four letters is taken to be what was meant: short words have too many neighbours.
 A letter that is neither a repeat nor beside the one meant is not a slip of the hand, so "theme" is not "them" and "worded" is not "worked".
