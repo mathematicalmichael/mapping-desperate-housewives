@@ -1,0 +1,72 @@
+{"form": "t-hop-010", "style": "plain", "q": "What children does Danielle Van de Kamp have?", "spans": {"people": ["Danielle Van de Kamp"], "steps": ["children"]}}
+{"form": "t-hop-010", "style": "chatty", "q": "hey quick one, I lost track of the family tree, who are Danielle Van de Kamp's kids exactly?", "spans": {"people": ["Danielle Van de Kamp"], "steps": ["kids"]}}
+{"form": "t-hop-010", "style": "terse", "q": "danielle van de kamp children", "spans": {"people": ["danielle van de kamp"], "steps": ["children"]}}
+{"form": "t-hop-010", "style": "reworded", "q": "Which characters are sons or daughters of Danielle Van de Kamp?", "spans": {"people": ["Danielle Van de Kamp"], "steps": ["sons or daughters"]}}
+{"form": "t-hop-010", "style": "casual-names", "q": "Who are danielle's kids?", "spans": {"people": ["danielle"], "steps": ["kids"]}}
+{"form": "t-hop-010", "style": "free", "q": "List the offspring of Danielle Van de Kamp.", "spans": {"people": ["Danielle Van de Kamp"], "steps": ["offspring"]}}
+{"form": "t-hop-014", "style": "plain", "q": "Who were the parents of Tom Scavo during seasons 6 and 7?", "spans": {"people": ["Tom Scavo"], "steps": ["parents"], "seasons": "seasons 6 and 7"}}
+{"form": "t-hop-014", "style": "chatty", "q": "so I'm deep into the later episodes and got curious, who counts as Tom Scavo's parents in season 6 and season 7?", "spans": {"people": ["Tom Scavo"], "steps": ["parents"], "seasons": "season 6 and season 7"}}
+{"form": "t-hop-014", "style": "terse", "q": "tom scavo parents s6-7", "spans": {"people": ["tom scavo"], "steps": ["parents"], "seasons": "s6-7"}}
+{"form": "t-hop-014", "style": "reworded", "q": "Looking only at the sixth and seventh seasons, whose son is Tom Scavo?", "spans": {"people": ["Tom Scavo"], "steps": ["whose son"], "seasons": "the sixth and seventh seasons"}}
+{"form": "t-hop-014", "style": "casual-names", "q": "Who are Tommy's parents in seasons 6-7?", "spans": {"people": ["Tommy"], "steps": ["parents"], "seasons": "seasons 6-7"}}
+{"form": "t-hop-014", "style": "free", "q": "Tom Scavo's mom and dad, seasons 6 to 7 only. Who are they?", "spans": {"people": ["Tom Scavo"], "steps": ["mom and dad"], "seasons": "seasons 6 to 7"}}
+{"form": "t-hop-036", "style": "plain", "q": "Which people has Orson Hodge dated?", "spans": {"people": ["Orson Hodge"], "steps": ["dated"]}}
+{"form": "t-hop-036", "style": "chatty", "q": "I can never keep this straight lol, who all did Orson Hodge go out with over the course of the show?", "spans": {"people": ["Orson Hodge"], "steps": ["go out with"]}}
+{"form": "t-hop-036", "style": "terse", "q": "orson hodge dating history", "spans": {"people": ["orson hodge"], "steps": ["dating"]}}
+{"form": "t-hop-036", "style": "reworded", "q": "With whom was Orson Hodge in a dating relationship?", "spans": {"people": ["Orson Hodge"], "steps": ["dating relationship"]}}
+{"form": "t-hop-036", "style": "casual-names", "q": "who did orson date?", "spans": {"people": ["orson"], "steps": ["date"]}}
+{"form": "t-hop-036", "style": "free", "q": "Name everyone who was ever Orson Hodge's girlfriend or boyfriend.", "spans": {"people": ["Orson Hodge"], "steps": ["girlfriend or boyfriend"]}}
+{"form": "t-hop-072", "style": "plain", "q": "Who has Preston Scavo gone out with?", "spans": {"people": ["Preston Scavo"], "steps": ["gone out with"]}}
+{"form": "t-hop-072", "style": "chatty", "q": "random question while I rewatch, who are all the people Preston Scavo was dating at some point?", "spans": {"people": ["Preston Scavo"], "steps": ["dating"]}}
+{"form": "t-hop-072", "style": "terse", "q": "preston scavo girlfriends list", "spans": {"people": ["preston scavo"], "steps": ["girlfriends"]}}
+{"form": "t-hop-072", "style": "reworded", "q": "Which characters were dated by Preston Scavo?", "spans": {"people": ["Preston Scavo"], "steps": ["dated by"]}}
+{"form": "t-hop-072", "style": "casual-names", "q": "Who did Preston date?", "spans": {"people": ["Preston"], "steps": ["date"]}}
+{"form": "t-hop-072", "style": "free", "q": "Whose boyfriend has Preston Scavo been?", "spans": {"people": ["Preston Scavo"], "steps": ["boyfriend"]}}
+{"form": "t-hop-076", "style": "plain", "q": "Who has Mike Delfino worked alongside?", "spans": {"people": ["Mike Delfino"], "steps": ["worked alongside"]}}
+{"form": "t-hop-076", "style": "chatty", "q": "ok so thinking about all the jobs he's had, who were Mike Delfino's coworkers or business partners?", "spans": {"people": ["Mike Delfino"], "steps": ["coworkers or business partners"]}}
+{"form": "t-hop-076", "style": "terse", "q": "mike delfino colleagues", "spans": {"people": ["mike delfino"], "steps": ["colleagues"]}}
+{"form": "t-hop-076", "style": "reworded", "q": "Which characters shared a workplace or a business with Mike Delfino?", "spans": {"people": ["Mike Delfino"], "steps": ["shared a workplace or a business with"]}}
+{"form": "t-hop-076", "style": "casual-names", "q": "who are mike's co-workers?", "spans": {"people": ["mike"], "steps": ["co-workers"]}}
+{"form": "t-hop-076", "style": "free", "q": "Show me the people Mike Delfino works with.", "spans": {"people": ["Mike Delfino"], "steps": ["works with"]}}
+{"form": "t-hop-086", "style": "plain", "q": "Who were the people Julie Mayer dated on the show?", "spans": {"people": ["Julie Mayer"], "steps": ["dated"]}}
+{"form": "t-hop-086", "style": "chatty", "q": "my sister and I are arguing about this, can you tell me everybody Julie Mayer went out with across all the seasons?", "spans": {"people": ["Julie Mayer"], "steps": ["went out with"]}}
+{"form": "t-hop-086", "style": "terse", "q": "julie mayer boyfriends", "spans": {"people": ["julie mayer"], "steps": ["boyfriends"]}}
+{"form": "t-hop-086", "style": "reworded", "q": "Julie Mayer was the girlfriend of which characters?", "spans": {"people": ["Julie Mayer"], "steps": ["girlfriend of"]}}
+{"form": "t-hop-086", "style": "casual-names", "q": "Who has Julie dated?", "spans": {"people": ["Julie"], "steps": ["dated"]}}
+{"form": "t-hop-086", "style": "free", "q": "hey assistant, look up who Julie Mayer has been dating", "spans": {"people": ["Julie Mayer"], "steps": ["dating"]}}
+{"form": "t-hop-088", "style": "plain", "q": "Who was Grace Sanchez in conflict with?", "spans": {"people": ["Grace Sanchez"], "steps": ["in conflict with"]}}
+{"form": "t-hop-088", "style": "chatty", "q": "she's only around for a bit but I'm curious who Grace Sanchez's enemies were, if you can pull that up", "spans": {"people": ["Grace Sanchez"], "steps": ["enemies"]}}
+{"form": "t-hop-088", "style": "terse", "q": "grace sanchez rivals enemies", "spans": {"people": ["grace sanchez"], "steps": ["rivals enemies"]}}
+{"form": "t-hop-088", "style": "reworded", "q": "Which characters were at odds with Grace Sanchez?", "spans": {"people": ["Grace Sanchez"], "steps": ["at odds with"]}}
+{"form": "t-hop-088", "style": "casual-names", "q": "Who are Grace's foes?", "spans": {"people": ["Grace"], "steps": ["foes"]}}
+{"form": "t-hop-088", "style": "free", "q": "Grace Sanchez. Who did she clash with?", "spans": {"people": ["Grace Sanchez"], "steps": ["clash with"]}}
+{"form": "t-hop-096", "style": "plain", "q": "Who were Gabrielle Solis's employees?", "spans": {"people": ["Gabrielle Solis"], "steps": ["employees"]}}
+{"form": "t-hop-096", "style": "chatty", "q": "I know she always had help around, so who actually worked for Gabrielle Solis over the years?", "spans": {"people": ["Gabrielle Solis"], "steps": ["worked for"]}}
+{"form": "t-hop-096", "style": "terse", "q": "gabrielle solis staff", "spans": {"people": ["gabrielle solis"], "steps": ["staff"]}}
+{"form": "t-hop-096", "style": "reworded", "q": "Which characters were employed by Gabrielle Solis?", "spans": {"people": ["Gabrielle Solis"], "steps": ["employed by"]}}
+{"form": "t-hop-096", "style": "casual-names", "q": "Who did Gaby have working for her?", "spans": {"people": ["Gaby"], "steps": ["working for"]}}
+{"form": "t-hop-096", "style": "free", "q": "Whose boss has Gabrielle Solis been?", "spans": {"people": ["Gabrielle Solis"], "steps": ["boss"]}}
+{"form": "t-hop-107", "style": "plain", "q": "Who were Austin McCann's love interests?", "spans": {"people": ["Austin McCann"], "steps": ["love interests"]}}
+{"form": "t-hop-107", "style": "chatty", "q": "ok so he got around a bit if I remember right, who all was Austin McCann romantically involved with?", "spans": {"people": ["Austin McCann"], "steps": ["romantically involved with"]}}
+{"form": "t-hop-107", "style": "terse", "q": "austin mccann romantic partners", "spans": {"people": ["austin mccann"], "steps": ["romantic partners"]}}
+{"form": "t-hop-107", "style": "reworded", "q": "With which characters did Austin McCann have a romance?", "spans": {"people": ["Austin McCann"], "steps": ["have a romance"]}}
+{"form": "t-hop-107", "style": "casual-names", "q": "Who was austin involved with romantically?", "spans": {"people": ["austin"], "steps": ["involved with romantically"]}}
+{"form": "t-hop-107", "style": "free", "q": "Austin McCann's flings and girlfriends. Who were they?", "spans": {"people": ["Austin McCann"], "steps": ["flings and girlfriends"]}}
+{"form": "t-hop-129", "style": "plain", "q": "Who was Anne Schilling having an affair with in seasons 1 and 2?", "spans": {"people": ["Anne Schilling"], "steps": ["having an affair with"], "seasons": "seasons 1 and 2"}}
+{"form": "t-hop-129", "style": "chatty", "q": "wait, I'm trying to remember how this went, who did Anne Schilling cheat with in the first two seasons?", "spans": {"people": ["Anne Schilling"], "steps": ["cheat with"], "seasons": "the first two seasons"}}
+{"form": "t-hop-129", "style": "terse", "q": "anne schilling affairs s1-2", "spans": {"people": ["anne schilling"], "steps": ["affairs"], "seasons": "s1-2"}}
+{"form": "t-hop-129", "style": "reworded", "q": "Before season 3, which characters were Anne Schilling's partners in an affair?", "spans": {"people": ["Anne Schilling"], "steps": ["partners in an affair"], "seasons": "Before season 3"}}
+{"form": "t-hop-129", "style": "casual-names", "q": "Who did Mrs. Schilling have an affair with in seasons 1-2?", "spans": {"people": ["Mrs. Schilling"], "steps": ["have an affair with"], "seasons": "seasons 1-2"}}
+{"form": "t-hop-129", "style": "free", "q": "Anne Schilling had affairs, I think. With who, in season one or two?", "spans": {"people": ["Anne Schilling"], "steps": ["affairs"], "seasons": "season one or two"}}
+{"form": "t-hop-135", "style": "plain", "q": "Who are Paul Young's wives, past and present?", "spans": {"people": ["Paul Young"], "steps": ["wives"]}}
+{"form": "t-hop-135", "style": "chatty", "q": "so I'm a little fuzzy on his backstory, who did Paul Young tie the knot with over the whole series?", "spans": {"people": ["Paul Young"], "steps": ["tie the knot with"]}}
+{"form": "t-hop-135", "style": "terse", "q": "paul young spouses", "spans": {"people": ["paul young"], "steps": ["spouses"]}}
+{"form": "t-hop-135", "style": "reworded", "q": "Which characters have been wed to Paul Young?", "spans": {"people": ["Paul Young"], "steps": ["wed to"]}}
+{"form": "t-hop-135", "style": "casual-names", "q": "Who has Paul been married to?", "spans": {"people": ["Paul"], "steps": ["married to"]}}
+{"form": "t-hop-135", "style": "free", "q": "Whose husband is or was Paul Young?", "spans": {"people": ["Paul Young"], "steps": ["husband"]}}
+{"form": "t-chain2-035", "style": "plain", "q": "Who are the kids of the people Edie Britt dated in seasons 1 and 2?", "spans": {"people": ["Edie Britt"], "steps": ["dated", "kids"], "seasons": "seasons 1 and 2"}}
+{"form": "t-chain2-035", "style": "chatty", "q": "ok so thinking about the first two seasons, who are the children of the guys Edie Britt went out with?", "spans": {"people": ["Edie Britt"], "steps": ["went out with", "children"], "seasons": "the first two seasons"}}
+{"form": "t-chain2-035", "style": "terse", "q": "edie britt boyfriends children s1-2", "spans": {"people": ["edie britt"], "steps": ["boyfriends", "children"], "seasons": "s1-2"}}
+{"form": "t-chain2-035", "style": "reworded", "q": "Before season 3, which characters were sons or daughters of someone Edie Britt was dating?", "spans": {"people": ["Edie Britt"], "steps": ["dating", "sons or daughters"], "seasons": "Before season 3"}}
+{"form": "t-chain2-035", "style": "casual-names", "q": "Who are the children of Edie's boyfriends in the first two seasons?", "spans": {"people": ["Edie"], "steps": ["boyfriends", "children"], "seasons": "the first two seasons"}}
+{"form": "t-chain2-035", "style": "free", "q": "Edie Britt dated a few people in seasons 1-2. Who are their kids?", "spans": {"people": ["Edie Britt"], "steps": ["dated", "kids"], "seasons": "seasons 1-2"}}

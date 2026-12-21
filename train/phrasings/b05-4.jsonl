@@ -1,0 +1,72 @@
+{"form": "t-common-075", "style": "plain", "q": "Which characters have ties to Katherine Mayfair as well as Martha Huber?", "spans": {"people": ["Katherine Mayfair", "Martha Huber"], "cue": "as well as"}}
+{"form": "t-common-075", "style": "chatty", "q": "ok these two barely overlap on screen, but who do Katherine Mayfair and Martha Huber both have some kind of relationship with?", "spans": {"people": ["Katherine Mayfair", "Martha Huber"], "cue": "both"}}
+{"form": "t-common-075", "style": "terse", "q": "katherine mayfair martha huber common connections", "spans": {"people": ["katherine mayfair", "martha huber"], "cue": "common"}}
+{"form": "t-common-075", "style": "reworded", "q": "Which people are linked in any way to Martha Huber and to Katherine Mayfair alike?", "spans": {"people": ["Katherine Mayfair", "Martha Huber"], "cue": "alike"}}
+{"form": "t-common-075", "style": "casual-names", "q": "Who are Katherine and Mrs. Huber both connected to?", "spans": {"people": ["Katherine", "Mrs. Huber"], "cue": "both"}}
+{"form": "t-common-075", "style": "free", "q": "Show me who turns up in Katherine Mayfair's relationships and in Martha Huber's too.", "spans": {"people": ["Katherine Mayfair", "Martha Huber"], "cue": "too"}}
+{"form": "t-common-086", "style": "plain", "q": "Who has a relationship with both Angie Bolen and Susan Mayer?", "spans": {"people": ["Angie Bolen", "Susan Mayer"], "cue": "both"}}
+{"form": "t-common-086", "style": "chatty", "q": "so I'm mapping out who knows who, any kind of relationship counts, which people do Susan Mayer and Angie Bolen have in common?", "spans": {"people": ["Angie Bolen", "Susan Mayer"], "cue": "in common"}}
+{"form": "t-common-086", "style": "terse", "q": "angie bolen susan mayer shared connections", "spans": {"people": ["angie bolen", "susan mayer"], "cue": "shared"}}
+{"form": "t-common-086", "style": "reworded", "q": "Which people are tied, by whatever sort of relationship, to each of Angie Bolen and Susan Mayer?", "spans": {"people": ["Angie Bolen", "Susan Mayer"], "cue": "each"}}
+{"form": "t-common-086", "style": "casual-names", "q": "Who's connected to angie and also to susan?", "spans": {"people": ["angie", "susan"], "cue": "also"}}
+{"form": "t-common-086", "style": "free", "q": "Angie Bolen's connections, Susan Mayer's connections. Where do they overlap?", "spans": {"people": ["Angie Bolen", "Susan Mayer"], "cue": "overlap"}}
+{"form": "t-common-087", "style": "plain", "q": "Which friends do Orson Hodge and Karen McCluskey share?", "spans": {"people": ["Orson Hodge", "Karen McCluskey"], "steps": ["friends"], "cue": "share"}}
+{"form": "t-common-087", "style": "chatty", "q": "funny pairing, I know, but who would count as a friend of Orson Hodge and Karen McCluskey both?", "spans": {"people": ["Orson Hodge", "Karen McCluskey"], "steps": ["friend"], "cue": "both"}}
+{"form": "t-common-087", "style": "terse", "q": "orson hodge karen mccluskey mutual friends", "spans": {"people": ["orson hodge", "karen mccluskey"], "steps": ["friends"], "cue": "mutual"}}
+{"form": "t-common-087", "style": "reworded", "q": "Which people have befriended each of Karen McCluskey and Orson Hodge?", "spans": {"people": ["Orson Hodge", "Karen McCluskey"], "steps": ["befriended"], "cue": "each"}}
+{"form": "t-common-087", "style": "casual-names", "q": "Which friends do Orson and McCluskey have in common?", "spans": {"people": ["Orson", "McCluskey"], "steps": ["friends"], "cue": "in common"}}
+{"form": "t-common-087", "style": "free", "q": "List whoever is a pal to Orson Hodge and to Karen McCluskey at the same time.", "spans": {"people": ["Orson Hodge", "Karen McCluskey"], "steps": ["pal"], "cue": "at the same time"}}
+{"form": "t-pair-004", "style": "plain", "q": "What is the relationship between Mary Alice Young and Katherine Mayfair?", "spans": {"people": ["Mary Alice Young", "Katherine Mayfair"]}}
+{"form": "t-pair-004", "style": "chatty", "q": "I never quite got this, what's the deal between Katherine Mayfair and Mary Alice Young, how do they know each other?", "spans": {"people": ["Mary Alice Young", "Katherine Mayfair"]}}
+{"form": "t-pair-004", "style": "terse", "q": "mary alice young katherine mayfair relationship", "spans": {"people": ["mary alice young", "katherine mayfair"]}}
+{"form": "t-pair-004", "style": "reworded", "q": "In what ways are Mary Alice Young and Katherine Mayfair linked to one another?", "spans": {"people": ["Mary Alice Young", "Katherine Mayfair"]}}
+{"form": "t-pair-004", "style": "casual-names", "q": "How are Mary Alice and Katherine connected?", "spans": {"people": ["Mary Alice", "Katherine"]}}
+{"form": "t-pair-004", "style": "free", "q": "Tell me what Katherine Mayfair is to Mary Alice Young.", "spans": {"people": ["Mary Alice Young", "Katherine Mayfair"]}}
+{"form": "t-pair-038", "style": "plain", "q": "What relationship did Eli Scruggs and Lynette Scavo have in seasons 1 through 4?", "spans": {"people": ["Eli Scruggs", "Lynette Scavo"], "seasons": "seasons 1 through 4"}}
+{"form": "t-pair-038", "style": "chatty", "q": "I'm curious about the handyman, how were Lynette Scavo and Eli Scruggs connected to each other before season 5?", "spans": {"people": ["Eli Scruggs", "Lynette Scavo"], "seasons": "before season 5"}}
+{"form": "t-pair-038", "style": "terse", "q": "eli scruggs lynette scavo connection s1-4", "spans": {"people": ["eli scruggs", "lynette scavo"], "seasons": "s1-4"}}
+{"form": "t-pair-038", "style": "reworded", "q": "Counting seasons one to four only, what ties existed between Eli Scruggs and Lynette Scavo?", "spans": {"people": ["Eli Scruggs", "Lynette Scavo"], "seasons": "seasons one to four"}}
+{"form": "t-pair-038", "style": "casual-names", "q": "How do Eli and Lynette know each other in the first four seasons?", "spans": {"people": ["Eli", "Lynette"], "seasons": "the first four seasons"}}
+{"form": "t-pair-038", "style": "free", "q": "Seasons 1-4: what is Eli Scruggs to Lynette Scavo?", "spans": {"people": ["Eli Scruggs", "Lynette Scavo"], "seasons": "Seasons 1-4"}}
+{"form": "t-pair-055", "style": "plain", "q": "How do Monique Polier and Harvey Bigsby know each other?", "spans": {"people": ["Monique Polier", "Harvey Bigsby"]}}
+{"form": "t-pair-055", "style": "chatty", "q": "ok refresh my memory, what was going on between Harvey Bigsby and Monique Polier? I can't place their connection", "spans": {"people": ["Monique Polier", "Harvey Bigsby"]}}
+{"form": "t-pair-055", "style": "terse", "q": "monique polier harvey bigsby connection", "spans": {"people": ["monique polier", "harvey bigsby"]}}
+{"form": "t-pair-055", "style": "reworded", "q": "By what relationship is Monique Polier tied to Harvey Bigsby?", "spans": {"people": ["Monique Polier", "Harvey Bigsby"]}}
+{"form": "t-pair-055", "style": "casual-names", "q": "What's monique to harvey?", "spans": {"people": ["monique", "harvey"]}}
+{"form": "t-pair-055", "style": "free", "q": "Show me every link on record between Monique Polier and Harvey Bigsby.", "spans": {"people": ["Monique Polier", "Harvey Bigsby"]}}
+{"form": "t-rank-003", "style": "plain", "q": "Which character racked up the most enemies in seasons 4 through 8?", "spans": {"steps": ["enemies"], "seasons": "seasons 4 through 8", "cue": "the most"}}
+{"form": "t-rank-003", "style": "chatty", "q": "ok so if you only look at season 4 on, who ends up with more enemies than anybody else on the show?", "spans": {"steps": ["enemies"], "seasons": "season 4 on", "cue": "more"}}
+{"form": "t-rank-003", "style": "terse", "q": "most enemies s4-8", "spans": {"steps": ["enemies"], "seasons": "s4-8", "cue": "most"}}
+{"form": "t-rank-003", "style": "reworded", "q": "After season 3, which person was in conflict with the largest number of others?", "spans": {"steps": ["in conflict with"], "seasons": "After season 3", "cue": "the largest number of"}}
+{"form": "t-rank-003", "style": "casual-names", "q": "Who has the most foes from the fourth season onward?", "spans": {"steps": ["foes"], "seasons": "the fourth season onward", "cue": "the most"}}
+{"form": "t-rank-003", "style": "free", "q": "Seasons 4 to 8. Who's the person with the highest count of rivals and enemies?", "spans": {"steps": ["rivals and enemies"], "seasons": "Seasons 4 to 8", "cue": "the highest count of"}}
+{"form": "t-rank-012", "style": "plain", "q": "Which housewife has dated the most people?", "spans": {"group": "housewife", "steps": ["dated"], "cue": "the most"}}
+{"form": "t-rank-012", "style": "chatty", "q": "ok gossip time, out of all the housewives, who's gone on dates with the most people over the years?", "spans": {"group": "housewives", "steps": ["gone on dates with"], "cue": "the most"}}
+{"form": "t-rank-012", "style": "terse", "q": "housewife most dating partners", "spans": {"group": "housewife", "steps": ["dating partners"], "cue": "most"}}
+{"form": "t-rank-012", "style": "reworded", "q": "Among the housewives, whose tally of girlfriends and boyfriends is the largest?", "spans": {"group": "housewives", "steps": ["girlfriends and boyfriends"], "cue": "the largest"}}
+{"form": "t-rank-012", "style": "casual-names", "q": "Which of the leading ladies has the most dating partners?", "spans": {"group": "leading ladies", "steps": ["dating partners"], "cue": "the most"}}
+{"form": "t-rank-012", "style": "free", "q": "Tell me which housewife went out with more people than any of the others.", "spans": {"group": "housewife", "steps": ["went out with"], "cue": "more"}}
+{"form": "t-rank-035", "style": "plain", "q": "Which character has the most coworkers across seasons 7 and 8?", "spans": {"steps": ["coworkers"], "seasons": "seasons 7 and 8", "cue": "the most"}}
+{"form": "t-rank-035", "style": "chatty", "q": "so I'm curious, from season 7 on, who's the person with more coworkers and business partners than anyone?", "spans": {"steps": ["coworkers and business partners"], "seasons": "season 7 on", "cue": "more"}}
+{"form": "t-rank-035", "style": "terse", "q": "most colleagues s7-8", "spans": {"steps": ["colleagues"], "seasons": "s7-8", "cue": "most"}}
+{"form": "t-rank-035", "style": "reworded", "q": "Which person worked alongside the greatest number of people after season 6?", "spans": {"steps": ["worked alongside"], "seasons": "after season 6", "cue": "the greatest number of"}}
+{"form": "t-rank-035", "style": "casual-names", "q": "Who has the most workmates in s7 and s8?", "spans": {"steps": ["workmates"], "seasons": "s7 and s8", "cue": "the most"}}
+{"form": "t-rank-035", "style": "free", "q": "Seasons 7-8 only. Name the character whose list of coworkers is longest.", "spans": {"steps": ["coworkers"], "seasons": "Seasons 7-8", "cue": "longest"}}
+{"form": "t-rank-036", "style": "plain", "q": "Which character had the most friends during season 3?", "spans": {"steps": ["friends"], "seasons": "season 3", "cue": "the most"}}
+{"form": "t-rank-036", "style": "chatty", "q": "I just finished season 3 and got curious, who's got more friends than everybody else in that one?", "spans": {"steps": ["friends"], "seasons": "season 3", "cue": "more"}}
+{"form": "t-rank-036", "style": "terse", "q": "most friends season 3", "spans": {"steps": ["friends"], "seasons": "season 3", "cue": "most"}}
+{"form": "t-rank-036", "style": "reworded", "q": "In season three, who is befriended by the largest number of people?", "spans": {"steps": ["befriended by"], "seasons": "season three", "cue": "the largest number of"}}
+{"form": "t-rank-036", "style": "casual-names", "q": "Who has the most buddies in s3?", "spans": {"steps": ["buddies"], "seasons": "s3", "cue": "the most"}}
+{"form": "t-rank-036", "style": "free", "q": "Show me the season 3 character with the biggest circle of friends.", "spans": {"steps": ["friends"], "seasons": "season 3", "cue": "the biggest"}}
+{"form": "t-rank-038", "style": "plain", "q": "Who had the most people working for them in seasons 3 and 4?", "spans": {"steps": ["working for"], "seasons": "seasons 3 and 4", "cue": "the most"}}
+{"form": "t-rank-038", "style": "chatty", "q": "ok so thinking about seasons 3-4 specifically, which character would you say has the most employees?", "spans": {"steps": ["employees"], "seasons": "seasons 3-4", "cue": "the most"}}
+{"form": "t-rank-038", "style": "terse", "q": "character with most staff s3-4", "spans": {"steps": ["staff"], "seasons": "s3-4", "cue": "most"}}
+{"form": "t-rank-038", "style": "reworded", "q": "Which person was the employer of the greatest number of people in season three or four?", "spans": {"steps": ["employer of"], "seasons": "season three or four", "cue": "the greatest number of"}}
+{"form": "t-rank-038", "style": "casual-names", "q": "Who has the most workers under them in seasons 3 to 4?", "spans": {"steps": ["workers under them"], "seasons": "seasons 3 to 4", "cue": "the most"}}
+{"form": "t-rank-038", "style": "free", "q": "Season 3 and season 4: whose payroll was the longest?", "spans": {"steps": ["payroll"], "seasons": "Season 3 and season 4", "cue": "the longest"}}
+{"form": "t-rank-056", "style": "plain", "q": "Looking at seasons 4 and 6, which villain made the most enemies?", "spans": {"group": "villain", "steps": ["enemies"], "seasons": "seasons 4 and 6", "cue": "the most"}}
+{"form": "t-rank-056", "style": "chatty", "q": "ok so only counting season 4 and season 6, which of the bad guys was in conflict with the most people?", "spans": {"group": "bad guys", "steps": ["in conflict with"], "seasons": "season 4 and season 6", "cue": "the most"}}
+{"form": "t-rank-056", "style": "terse", "q": "villain most enemies s4 s6", "spans": {"group": "villain", "steps": ["enemies"], "seasons": "s4 s6", "cue": "most"}}
+{"form": "t-rank-056", "style": "reworded", "q": "Among the antagonists, who was at odds with the largest number of people in season four or season six?", "spans": {"group": "antagonists", "steps": ["at odds with"], "seasons": "season four or season six", "cue": "the largest number of"}}
+{"form": "t-rank-056", "style": "casual-names", "q": "Which of the big bads has the most enemies in seasons 4 and 6?", "spans": {"group": "big bads", "steps": ["enemies"], "seasons": "seasons 4 and 6", "cue": "the most"}}
+{"form": "t-rank-056", "style": "free", "q": "Seasons 4 and 6, villains only. Who tops the list for number of foes?", "spans": {"group": "villains", "steps": ["foes"], "seasons": "Seasons 4 and 6", "cue": "tops"}}

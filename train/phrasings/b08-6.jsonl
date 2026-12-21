@@ -1,0 +1,72 @@
+{"form": "t-characters-036", "style": "plain", "q": "Which kids appear in seasons 1 and 2?", "spans": {"group": "kids", "seasons": "seasons 1 and 2"}}
+{"form": "t-characters-036", "style": "chatty", "q": "going way back to the beginning here, who were the kids on the show before season 3?", "spans": {"group": "kids", "seasons": "before season 3"}}
+{"form": "t-characters-036", "style": "terse", "q": "children in s1-2", "spans": {"group": "children", "seasons": "s1-2"}}
+{"form": "t-characters-036", "style": "reworded", "q": "Which children and teenagers are part of the cast of characters across the first two seasons?", "spans": {"group": "children and teenagers", "seasons": "the first two seasons"}}
+{"form": "t-characters-036", "style": "casual-names", "q": "who are the kiddos in season 1 and season 2?", "spans": {"group": "kiddos", "seasons": "season 1 and season 2"}}
+{"form": "t-characters-036", "style": "free", "q": "First two seasons only. Show me the young ones.", "spans": {"group": "young ones", "seasons": "First two seasons"}}
+{"form": "t-kin-008", "style": "plain", "q": "Who are the in-laws of Dave Williams?", "spans": {"people": ["Dave Williams"], "steps": ["in-laws"]}}
+{"form": "t-kin-008", "style": "chatty", "q": "I'm trying to work out Dave Williams's family situation, who would be his relatives by marriage?", "spans": {"people": ["Dave Williams"], "steps": ["relatives by marriage"]}}
+{"form": "t-kin-008", "style": "terse", "q": "dave williams in laws", "spans": {"people": ["dave williams"], "steps": ["in laws"]}}
+{"form": "t-kin-008", "style": "reworded", "q": "Which people are related by marriage to Dave Williams?", "spans": {"people": ["Dave Williams"], "steps": ["related by marriage to"]}}
+{"form": "t-kin-008", "style": "casual-names", "q": "who are david dash's in-laws?", "spans": {"people": ["david dash"], "steps": ["in-laws"]}}
+{"form": "t-kin-008", "style": "free", "q": "Show me the people Dave Williams calls family by marriage.", "spans": {"people": ["Dave Williams"], "steps": ["family by marriage"]}}
+{"form": "t-kin-017", "style": "plain", "q": "Which characters are grandparents to Martha Huber?", "spans": {"people": ["Martha Huber"], "steps": ["grandparents"]}}
+{"form": "t-kin-017", "style": "chatty", "q": "probably never shown on screen, but do we know who Martha Huber's grandma and grandpa were?", "spans": {"people": ["Martha Huber"], "steps": ["grandma and grandpa"]}}
+{"form": "t-kin-017", "style": "terse", "q": "martha huber grandparents", "spans": {"people": ["martha huber"], "steps": ["grandparents"]}}
+{"form": "t-kin-017", "style": "reworded", "q": "From which grandmothers and grandfathers does Martha Huber descend?", "spans": {"people": ["Martha Huber"], "steps": ["grandmothers and grandfathers"]}}
+{"form": "t-kin-017", "style": "casual-names", "q": "who are mrs. huber's grandparents?", "spans": {"people": ["mrs. huber"], "steps": ["grandparents"]}}
+{"form": "t-kin-017", "style": "free", "q": "Martha Huber had a grandmother or grandfather somewhere. Name them.", "spans": {"people": ["Martha Huber"], "steps": ["grandmother or grandfather"]}}
+{"form": "t-kin-020", "style": "plain", "q": "Which characters are grandchildren of Austin McCann?", "spans": {"people": ["Austin McCann"], "steps": ["grandchildren"]}}
+{"form": "t-kin-020", "style": "chatty", "q": "he's pretty young on the show so this is a stretch, but who would count as a grandchild of Austin McCann, if any are listed?", "spans": {"people": ["Austin McCann"], "steps": ["grandchild"]}}
+{"form": "t-kin-020", "style": "terse", "q": "austin mccann grandkids", "spans": {"people": ["austin mccann"], "steps": ["grandkids"]}}
+{"form": "t-kin-020", "style": "reworded", "q": "Which grandsons and granddaughters can be traced to Austin McCann?", "spans": {"people": ["Austin McCann"], "steps": ["grandsons and granddaughters"]}}
+{"form": "t-kin-020", "style": "casual-names", "q": "who are austin mccan's grandkids?", "spans": {"people": ["austin mccan"], "steps": ["grandkids"]}}
+{"form": "t-kin-020", "style": "free", "q": "Tell me every grandson or granddaughter Austin McCann has.", "spans": {"people": ["Austin McCann"], "steps": ["grandson or granddaughter"]}}
+{"form": "t-yesno-021", "style": "plain", "q": "Is Katherine Mayfair related to Angie Bolen?", "spans": {"people": ["Katherine Mayfair", "Angie Bolen"], "steps": ["related to"]}}
+{"form": "t-yesno-021", "style": "chatty", "q": "ok this may be dumb but I always wondered, are Katherine Mayfair and Angie Bolen family in some way?", "spans": {"people": ["Katherine Mayfair", "Angie Bolen"], "steps": ["family"]}}
+{"form": "t-yesno-021", "style": "terse", "q": "katherine mayfair angie bolen related", "spans": {"people": ["katherine mayfair", "angie bolen"], "steps": ["related"]}}
+{"form": "t-yesno-021", "style": "reworded", "q": "Does any family tie exist between Angie Bolen and Katherine Mayfair?", "spans": {"people": ["Katherine Mayfair", "Angie Bolen"], "steps": ["family tie"]}}
+{"form": "t-yesno-021", "style": "casual-names", "q": "are kathy and angie relatives?", "spans": {"people": ["kathy", "angie"], "steps": ["relatives"]}}
+{"form": "t-yesno-021", "style": "free", "q": "Katherine Mayfair and Angie Bolen: kin or not?", "spans": {"people": ["Katherine Mayfair", "Angie Bolen"], "steps": ["kin"]}}
+{"form": "t-yesno-022", "style": "plain", "q": "In season 2, was Virginia Hildebrand an enemy of Gabrielle Solis?", "spans": {"people": ["Virginia Hildebrand", "Gabrielle Solis"], "steps": ["enemy"], "seasons": "season 2"}}
+{"form": "t-yesno-022", "style": "chatty", "q": "I'm rewatching season 2 and can't tell, did Virginia Hildebrand and Gabrielle Solis count as being in conflict with each other?", "spans": {"people": ["Virginia Hildebrand", "Gabrielle Solis"], "steps": ["in conflict with"], "seasons": "season 2"}}
+{"form": "t-yesno-022", "style": "terse", "q": "virginia hildebrand gabrielle solis enemies s2", "spans": {"people": ["virginia hildebrand", "gabrielle solis"], "steps": ["enemies"], "seasons": "s2"}}
+{"form": "t-yesno-022", "style": "reworded", "q": "During the second season, was there any enmity between Gabrielle Solis and Virginia Hildebrand?", "spans": {"people": ["Virginia Hildebrand", "Gabrielle Solis"], "steps": ["enmity"], "seasons": "the second season"}}
+{"form": "t-yesno-022", "style": "casual-names", "q": "were mrs. hildebrand and gaby foes in season 2?", "spans": {"people": ["mrs. hildebrand", "gaby"], "steps": ["foes"], "seasons": "season 2"}}
+{"form": "t-yesno-022", "style": "free", "q": "Season 2: Virginia Hildebrand and Gabrielle Solis. At odds, yes or no?", "spans": {"people": ["Virginia Hildebrand", "Gabrielle Solis"], "steps": ["At odds"], "seasons": "Season 2"}}
+{"form": "t-yesno-037", "style": "plain", "q": "Was Nick Bolen having an affair with Julie Mayer in season 3?", "spans": {"people": ["Nick Bolen", "Julie Mayer"], "steps": ["having an affair with"], "seasons": "season 3"}}
+{"form": "t-yesno-037", "style": "chatty", "q": "my friend and I are arguing about the timeline, was there an affair between Nick Bolen and Julie Mayer during season 3?", "spans": {"people": ["Nick Bolen", "Julie Mayer"], "steps": ["affair"], "seasons": "season 3"}}
+{"form": "t-yesno-037", "style": "terse", "q": "nick bolen julie mayer had an affair season 3", "spans": {"people": ["nick bolen", "julie mayer"], "steps": ["had an affair"], "seasons": "season 3"}}
+{"form": "t-yesno-037", "style": "reworded", "q": "Did Julie Mayer carry on an affair with Nick Bolen in the third season?", "spans": {"people": ["Nick Bolen", "Julie Mayer"], "steps": ["carry on an affair with"], "seasons": "the third season"}}
+{"form": "t-yesno-037", "style": "casual-names", "q": "did dominick have an affair with julie in s3?", "spans": {"people": ["dominick", "julie"], "steps": ["have an affair with"], "seasons": "s3"}}
+{"form": "t-yesno-037", "style": "free", "q": "Season 3. Nick Bolen. Julie Mayer. Affair, true or false?", "spans": {"people": ["Nick Bolen", "Julie Mayer"], "steps": ["Affair"], "seasons": "Season 3"}}
+{"form": "t-topic-032", "style": "plain", "q": "Who was the wealthy massage client who wanted a personal masseur?", "spans": {"topic": "massage client"}}
+{"form": "t-topic-032", "style": "chatty", "q": "I vaguely remember a storyline where a rich lady wanted her own personal masseur and sort of tried to take over his family, who was involved in that?", "spans": {"topic": "personal masseur"}}
+{"form": "t-topic-032", "style": "terse", "q": "masseur job wealthy client", "spans": {"topic": "masseur job"}}
+{"form": "t-topic-032", "style": "reworded", "q": "Which characters were involved when a masseur was sought out by a rich client to work for her alone?", "spans": {"topic": "masseur"}}
+{"form": "t-topic-032", "style": "casual-names", "q": "who was that rich lady who wanted her own private massage guy?", "spans": {"topic": "massage guy"}}
+{"form": "t-topic-032", "style": "free", "q": "Somebody on the show gave massages for a living and one client got way too attached. Who were they?", "spans": {"topic": "massages"}}
+{"form": "t-topic-038", "style": "plain", "q": "Who was the marriage counselor on the show?", "spans": {"topic": "marriage counselor"}}
+{"form": "t-topic-038", "style": "chatty", "q": "so there was this couple seeing a counselor to fix their marriage, and I think one of them kept going afterwards, who was that all about?", "spans": {"topic": "counselor"}}
+{"form": "t-topic-038", "style": "terse", "q": "couple in marriage counseling", "spans": {"topic": "marriage counseling"}}
+{"form": "t-topic-038", "style": "reworded", "q": "A troubled marriage was taken to counseling sessions; which people did that involve?", "spans": {"topic": "counseling sessions"}}
+{"form": "t-topic-038", "style": "casual-names", "q": "who went to couples therapy on the show?", "spans": {"topic": "couples therapy"}}
+{"form": "t-topic-038", "style": "free", "q": "Which husband and wife were seeing a shrink about their marriage?", "spans": {"topic": "shrink"}}
+{"form": "t-topic-039", "style": "plain", "q": "Who ended up working for a catering company after losing his job?", "spans": {"topic": "catering company"}}
+{"form": "t-topic-039", "style": "chatty", "q": "I remember somebody whose prison record cost him his job, and then he had to go work for his wife and resented it, who was that?", "spans": {"topic": "prison record"}}
+{"form": "t-topic-039", "style": "terse", "q": "catering job resentment storyline", "spans": {"topic": "catering job"}}
+{"form": "t-topic-039", "style": "reworded", "q": "Which character was let go on account of having served time and then hired into a catering business?", "spans": {"topic": "served time"}}
+{"form": "t-topic-039", "style": "casual-names", "q": "who couldn't keep his job cause he was an ex-con?", "spans": {"topic": "ex-con"}}
+{"form": "t-topic-039", "style": "free", "q": "Someone works for a spouse's food business and comes to resent it. Who's involved?", "spans": {"topic": "food business"}}
+{"form": "t-topic-043", "style": "plain", "q": "Which daughter threw her mother out and refused to take her back?", "spans": {"topic": "threw her mother out"}}
+{"form": "t-topic-043", "style": "chatty", "q": "there's this bit where a mom gets kicked out by her own daughter who then won't let her come back, who are those two?", "spans": {"topic": "kicked out"}}
+{"form": "t-topic-043", "style": "terse", "q": "mother thrown out by daughter", "spans": {"topic": "thrown out"}}
+{"form": "t-topic-043", "style": "reworded", "q": "Who was the mother that got turned out of the house by a daughter unwilling to have her return?", "spans": {"topic": "turned out of the house"}}
+{"form": "t-topic-043", "style": "casual-names", "q": "who gave her own mom the boot?", "spans": {"topic": "gave her own mom the boot"}}
+{"form": "t-topic-043", "style": "free", "q": "A daughter evicts her mother and won't take her back. Who are they?", "spans": {"topic": "evicts"}}
+{"form": "t-topic-053", "style": "plain", "q": "Which husband used blackmail to keep his wife from divorcing him?", "spans": {"topic": "blackmail"}}
+{"form": "t-topic-053", "style": "chatty", "q": "ok there was this marriage that went really sour and I think he ended up stalking her, who was that couple?", "spans": {"topic": "stalking"}}
+{"form": "t-topic-053", "style": "terse", "q": "husband steals to spite wife", "spans": {"topic": "steals"}}
+{"form": "t-topic-053", "style": "reworded", "q": "Who were the spouses that turned into adversaries, with one being blackmailed into staying by the other?", "spans": {"topic": "blackmailed"}}
+{"form": "t-topic-053", "style": "casual-names", "q": "who was the guy that held stuff over his wife's head so she wouldn't leave?", "spans": {"topic": "held stuff over his wife's head"}}
+{"form": "t-topic-053", "style": "free", "q": "One spouse tried to get a divorce and the other fought dirty to stop it. Who were they?", "spans": {"topic": "divorce"}}

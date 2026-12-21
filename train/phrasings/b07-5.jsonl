@@ -1,0 +1,72 @@
+{"form": "t-rank-057", "style": "plain", "q": "Which character was married to the most people in seasons 4 and 8?", "spans": {"steps": ["married to"], "seasons": "seasons 4 and 8", "cue": "the most"}}
+{"form": "t-rank-057", "style": "chatty", "q": "weddings everywhere on this show I swear, who has had the most husbands or wives if you look at seasons 4 and 8?", "spans": {"steps": ["husbands or wives"], "seasons": "seasons 4 and 8", "cue": "the most"}}
+{"form": "t-rank-057", "style": "terse", "q": "most spouses season 4 season 8", "spans": {"steps": ["spouses"], "seasons": "season 4 season 8", "cue": "most"}}
+{"form": "t-rank-057", "style": "reworded", "q": "Considering the fourth and eighth seasons, which person wed the highest number of partners?", "spans": {"steps": ["wed"], "seasons": "the fourth and eighth seasons", "cue": "the highest number of"}}
+{"form": "t-rank-057", "style": "casual-names", "q": "who's been hitched to the most people in seasons 4 and 8?", "spans": {"steps": ["hitched to"], "seasons": "seasons 4 and 8", "cue": "the most"}}
+{"form": "t-rank-057", "style": "free", "q": "Name whoever has more marriage partners than anyone else, season 4 or season 8.", "spans": {"steps": ["marriage partners"], "seasons": "season 4 or season 8", "cue": "more"}}
+{"form": "t-rank-059", "style": "plain", "q": "Which of the kids had the most enemies in seasons 5 and 6?", "spans": {"group": "kids", "steps": ["enemies"], "seasons": "seasons 5 and 6", "cue": "the most"}}
+{"form": "t-rank-059", "style": "chatty", "q": "ok I have a feeling I know the answer, but which of the kids was in conflict with the most people during seasons 5 to 6?", "spans": {"group": "kids", "steps": ["in conflict with"], "seasons": "seasons 5 to 6", "cue": "the most"}}
+{"form": "t-rank-059", "style": "terse", "q": "kids most enemies s5-6", "spans": {"group": "kids", "steps": ["enemies"], "seasons": "s5-6", "cue": "most"}}
+{"form": "t-rank-059", "style": "reworded", "q": "Among the children and teenagers, who was at odds with the greatest number of people in the fifth and sixth seasons?", "spans": {"group": "children and teenagers", "steps": ["at odds with"], "seasons": "the fifth and sixth seasons", "cue": "the greatest number of"}}
+{"form": "t-rank-059", "style": "casual-names", "q": "which of the youngsters has the most foes in seasons 5 and 6?", "spans": {"group": "youngsters", "steps": ["foes"], "seasons": "seasons 5 and 6", "cue": "the most"}}
+{"form": "t-rank-059", "style": "free", "q": "Seasons 5 and 6: point me to the kid with more rivals and enemies than any other.", "spans": {"group": "kid", "steps": ["rivals and enemies"], "seasons": "Seasons 5 and 6", "cue": "more"}}
+{"form": "t-none-008", "style": "plain", "q": "Which housewives never worked for anyone?", "spans": {"group": "housewives", "steps": ["worked for"], "cue": "never"}}
+{"form": "t-none-008", "style": "chatty", "q": "so some of them had jobs and some didn't, which of the housewives haven't had a boss at any point?", "spans": {"group": "housewives", "steps": ["boss"], "cue": "haven't"}}
+{"form": "t-none-008", "style": "terse", "q": "housewives with no boss", "spans": {"group": "housewives", "steps": ["boss"], "cue": "no"}}
+{"form": "t-none-008", "style": "reworded", "q": "Who among the main women of the show was not employed by anybody?", "spans": {"group": "main women", "steps": ["employed by"], "cue": "not"}}
+{"form": "t-none-008", "style": "casual-names", "q": "which of the leading ladies has no employers?", "spans": {"group": "leading ladies", "steps": ["employers"], "cue": "no"}}
+{"form": "t-none-008", "style": "free", "q": "Show me the housewives without a single boss on record.", "spans": {"group": "housewives", "steps": ["boss"], "cue": "without"}}
+{"form": "t-grouplist-007", "style": "plain", "q": "Who was killed by the villains?", "spans": {"group": "villains", "steps": ["killed by"]}}
+{"form": "t-grouplist-007", "style": "chatty", "q": "this show has a real body count, so who are all the people the villains ended up killing?", "spans": {"group": "villains", "steps": ["killing"]}}
+{"form": "t-grouplist-007", "style": "terse", "q": "villains victims list", "spans": {"group": "villains", "steps": ["victims"]}}
+{"form": "t-grouplist-007", "style": "reworded", "q": "Which characters lost their lives at the hands of the show's antagonists?", "spans": {"group": "antagonists", "steps": ["lost their lives at the hands of"]}}
+{"form": "t-grouplist-007", "style": "casual-names", "q": "who did the bad guys kill?", "spans": {"group": "bad guys", "steps": ["kill"]}}
+{"form": "t-grouplist-007", "style": "free", "q": "Give me one combined list of everybody a villain killed.", "spans": {"group": "villain", "steps": ["killed"]}}
+{"form": "t-grouplist-012", "style": "plain", "q": "Who were the housewives' children in seasons 1 and 2?", "spans": {"group": "housewives", "steps": ["children"], "seasons": "seasons 1 and 2"}}
+{"form": "t-grouplist-012", "style": "chatty", "q": "ok going back to the start, who are all the sons and daughters of the housewives in the first two seasons, step and adopted ones too?", "spans": {"group": "housewives", "steps": ["sons and daughters"], "seasons": "the first two seasons"}}
+{"form": "t-grouplist-012", "style": "terse", "q": "housewives children s1-2", "spans": {"group": "housewives", "steps": ["children"], "seasons": "s1-2"}}
+{"form": "t-grouplist-012", "style": "reworded", "q": "Before season 3, which characters were the offspring of any of the main women?", "spans": {"group": "main women", "steps": ["offspring"], "seasons": "Before season 3"}}
+{"form": "t-grouplist-012", "style": "casual-names", "q": "who are the leading ladies' kids in seasons 1-2?", "spans": {"group": "leading ladies", "steps": ["kids"], "seasons": "seasons 1-2"}}
+{"form": "t-grouplist-012", "style": "free", "q": "Seasons one and two only. List every child belonging to one of the housewives.", "spans": {"group": "housewives", "steps": ["child"], "seasons": "Seasons one and two"}}
+{"form": "t-grouplist-013", "style": "plain", "q": "Who did the neighbors work for?", "spans": {"group": "neighbors", "steps": ["work for"]}}
+{"form": "t-grouplist-013", "style": "chatty", "q": "ok random, but I'm curious who the neighbors had as bosses over the years?", "spans": {"group": "neighbors", "steps": ["bosses"]}}
+{"form": "t-grouplist-013", "style": "terse", "q": "neighbors employers", "spans": {"group": "neighbors", "steps": ["employers"]}}
+{"form": "t-grouplist-013", "style": "reworded", "q": "Which people employed the other residents of the street?", "spans": {"group": "other residents of the street", "steps": ["employed"]}}
+{"form": "t-grouplist-013", "style": "casual-names", "q": "who have the neighbours worked for?", "spans": {"group": "neighbours", "steps": ["worked for"]}}
+{"form": "t-grouplist-013", "style": "free", "q": "Pull up a list of anyone who had one of the neighbors working for them.", "spans": {"group": "neighbors", "steps": ["working for"]}}
+{"form": "t-grouplist-042", "style": "plain", "q": "Who were the spouses of the kids in seasons 3 and 7?", "spans": {"group": "kids", "steps": ["spouses"], "seasons": "seasons 3 and 7"}}
+{"form": "t-grouplist-042", "style": "chatty", "q": "ok this sounds odd since they're young, but which people did any of the kids have as a husband or wife in seasons 3 and 7?", "spans": {"group": "kids", "steps": ["husband or wife"], "seasons": "seasons 3 and 7"}}
+{"form": "t-grouplist-042", "style": "terse", "q": "kids married to who s3 s7", "spans": {"group": "kids", "steps": ["married to"], "seasons": "s3 s7"}}
+{"form": "t-grouplist-042", "style": "reworded", "q": "In the third and seventh seasons, who was wed to one of the children or teenagers?", "spans": {"group": "children or teenagers", "steps": ["wed to"], "seasons": "the third and seventh seasons"}}
+{"form": "t-grouplist-042", "style": "casual-names", "q": "who are the youngsters hitched to in season 3 or season 7?", "spans": {"group": "youngsters", "steps": ["hitched to"], "seasons": "season 3 or season 7"}}
+{"form": "t-grouplist-042", "style": "free", "q": "Season 3 and season 7. Any kid with a spouse, tell me who the spouse is.", "spans": {"group": "kid", "steps": ["spouse"], "seasons": "Season 3 and season 7"}}
+{"form": "t-characters-028", "style": "plain", "q": "Which kids appear in seasons 4 and 6?", "spans": {"group": "kids", "seasons": "seasons 4 and 6"}}
+{"form": "t-characters-028", "style": "chatty", "q": "I'm making a little chart for my rewatch, so who counts among the kids if we're talking season 4 or season 6?", "spans": {"group": "kids", "seasons": "season 4 or season 6"}}
+{"form": "t-characters-028", "style": "terse", "q": "kids list s4 s6", "spans": {"group": "kids", "seasons": "s4 s6"}}
+{"form": "t-characters-028", "style": "reworded", "q": "Which children and teenagers were part of the show during its fourth and sixth seasons?", "spans": {"group": "children and teenagers", "seasons": "fourth and sixth seasons"}}
+{"form": "t-characters-028", "style": "casual-names", "q": "who are the youngsters in seasons 4 and 6?", "spans": {"group": "youngsters", "seasons": "seasons 4 and 6"}}
+{"form": "t-characters-028", "style": "free", "q": "Show me every kid character from season four and season six.", "spans": {"group": "kid", "seasons": "season four and season six"}}
+{"form": "t-characters-040", "style": "plain", "q": "Which characters were villains in seasons 1 through 4?", "spans": {"group": "villains", "seasons": "seasons 1 through 4"}}
+{"form": "t-characters-040", "style": "chatty", "q": "so I've only seen the early stuff, who were all the villains in the first four seasons?", "spans": {"group": "villains", "seasons": "the first four seasons"}}
+{"form": "t-characters-040", "style": "terse", "q": "villains s1-4", "spans": {"group": "villains", "seasons": "s1-4"}}
+{"form": "t-characters-040", "style": "reworded", "q": "Before season 5, which characters served as the antagonists?", "spans": {"group": "antagonists", "seasons": "Before season 5"}}
+{"form": "t-characters-040", "style": "casual-names", "q": "who are the bad guys in seasons 1-4?", "spans": {"group": "bad guys", "seasons": "seasons 1-4"}}
+{"form": "t-characters-040", "style": "free", "q": "List the baddies. Seasons one to four only.", "spans": {"group": "baddies", "seasons": "Seasons one to four"}}
+{"form": "t-relationships-011", "style": "plain", "q": "Which characters were married to each other in seasons 5 to 7?", "spans": {"steps": ["married"], "seasons": "seasons 5 to 7"}}
+{"form": "t-relationships-011", "style": "chatty", "q": "I want the full picture here, what are all the marriages on the show in seasons 5 through 7?", "spans": {"steps": ["marriages"], "seasons": "seasons 5 through 7"}}
+{"form": "t-relationships-011", "style": "terse", "q": "married couples s5-7", "spans": {"steps": ["married couples"], "seasons": "s5-7"}}
+{"form": "t-relationships-011", "style": "reworded", "q": "Across the fifth, sixth and seventh seasons, which pairs of characters were spouses?", "spans": {"steps": ["spouses"], "seasons": "the fifth, sixth and seventh seasons"}}
+{"form": "t-relationships-011", "style": "casual-names", "q": "who's hitched to who in seasons 5-7?", "spans": {"steps": ["hitched"], "seasons": "seasons 5-7"}}
+{"form": "t-relationships-011", "style": "free", "q": "Give me every wedded pair from season 5, 6 or 7.", "spans": {"steps": ["wedded"], "seasons": "season 5, 6 or 7"}}
+{"form": "t-relationships-019", "style": "plain", "q": "Who killed whom on the show?", "spans": {"steps": ["killed"]}}
+{"form": "t-relationships-019", "style": "chatty", "q": "ok I need a refresher on the body count, what are all the killings that happen across the series?", "spans": {"steps": ["killings"]}}
+{"form": "t-relationships-019", "style": "terse", "q": "list of killers and victims", "spans": {"steps": ["killers and victims"]}}
+{"form": "t-relationships-019", "style": "reworded", "q": "Which characters had their lives taken by another character, and by whom?", "spans": {"steps": ["had their lives taken by"]}}
+{"form": "t-relationships-019", "style": "casual-names", "q": "who bumped off who?", "spans": {"steps": ["bumped off"]}}
+{"form": "t-relationships-019", "style": "free", "q": "Show me every case of one character killing another.", "spans": {"steps": ["killing"]}}
+{"form": "t-relationships-023", "style": "plain", "q": "Which characters were coworkers in seasons 3 and 4?", "spans": {"steps": ["coworkers"], "seasons": "seasons 3 and 4"}}
+{"form": "t-relationships-023", "style": "chatty", "q": "trying to remember who had jobs together, which characters were working as colleagues in seasons 3 to 4?", "spans": {"steps": ["colleagues"], "seasons": "seasons 3 to 4"}}
+{"form": "t-relationships-023", "style": "terse", "q": "coworker relationships s3-4", "spans": {"steps": ["coworker"], "seasons": "s3-4"}}
+{"form": "t-relationships-023", "style": "reworded", "q": "In the third and fourth seasons, which pairs of people worked alongside each other?", "spans": {"steps": ["worked alongside"], "seasons": "the third and fourth seasons"}}
+{"form": "t-relationships-023", "style": "casual-names", "q": "who's workmates with who in seasons 3-4?", "spans": {"steps": ["workmates"], "seasons": "seasons 3-4"}}
+{"form": "t-relationships-023", "style": "free", "q": "Seasons 3 and 4 only. Pull up every pair of co-workers or business partners.", "spans": {"steps": ["co-workers or business partners"], "seasons": "Seasons 3 and 4"}}

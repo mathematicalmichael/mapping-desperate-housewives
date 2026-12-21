@@ -1,0 +1,72 @@
+{"form": "t-pair-063", "style": "plain", "q": "What is the relationship between Alejandro Perez and Gabrielle Solis?", "spans": {"people": ["Alejandro Perez", "Gabrielle Solis"]}}
+{"form": "t-pair-063", "style": "chatty", "q": "ugh that storyline, remind me how Alejandro Perez and Gabrielle Solis are connected to each other?", "spans": {"people": ["Alejandro Perez", "Gabrielle Solis"]}}
+{"form": "t-pair-063", "style": "terse", "q": "alejandro perez gabrielle solis connection", "spans": {"people": ["alejandro perez", "gabrielle solis"]}}
+{"form": "t-pair-063", "style": "reworded", "q": "Through which relationships is Gabrielle Solis bound up with Alejandro Perez?", "spans": {"people": ["Alejandro Perez", "Gabrielle Solis"]}}
+{"form": "t-pair-063", "style": "casual-names", "q": "How does Gaby know Alejandro?", "spans": {"people": ["Alejandro", "Gaby"]}}
+{"form": "t-pair-063", "style": "free", "q": "What is Alejandro Perez to Gabrielle Solis, and she to him?", "spans": {"people": ["Alejandro Perez", "Gabrielle Solis"]}}
+{"form": "t-rank-017", "style": "plain", "q": "Which housewife was married to the most people from season 5 on?", "spans": {"group": "housewife", "steps": ["married to"], "seasons": "season 5 on", "cue": "the most"}}
+{"form": "t-rank-017", "style": "chatty", "q": "ok there were a lot of weddings late in the show, so which of the housewives has had more spouses than any of the others in seasons 5 through 8?", "spans": {"group": "housewives", "steps": ["spouses"], "seasons": "seasons 5 through 8", "cue": "more"}}
+{"form": "t-rank-017", "style": "terse", "q": "housewives most husbands s5-8", "spans": {"group": "housewives", "steps": ["husbands"], "seasons": "s5-8", "cue": "most"}}
+{"form": "t-rank-017", "style": "reworded", "q": "After season 4, who among the housewives leads in marriage partners?", "spans": {"group": "housewives", "steps": ["marriage partners"], "seasons": "After season 4", "cue": "leads"}}
+{"form": "t-rank-017", "style": "casual-names", "q": "Which of the main ladies has the most husbands in the last four seasons?", "spans": {"group": "main ladies", "steps": ["husbands"], "seasons": "the last four seasons", "cue": "the most"}}
+{"form": "t-rank-017", "style": "free", "q": "Rank the housewives by spouses for season 5 onward and give me whoever is on top.", "spans": {"group": "housewives", "steps": ["spouses"], "seasons": "season 5 onward", "cue": "on top"}}
+{"form": "t-rank-020", "style": "plain", "q": "Who is the villain with the largest number of friends?", "spans": {"group": "villain", "steps": ["friends"], "cue": "the largest number of"}}
+{"form": "t-rank-020", "style": "chatty", "q": "funny question maybe, but out of all the villains on the show, which one was friends with the most people?", "spans": {"group": "villains", "steps": ["friends with"], "cue": "the most"}}
+{"form": "t-rank-020", "style": "terse", "q": "villain most friends", "spans": {"group": "villain", "steps": ["friends"], "cue": "most"}}
+{"form": "t-rank-020", "style": "reworded", "q": "Among the antagonists, whose circle of friends is the biggest?", "spans": {"group": "antagonists", "steps": ["friends"], "cue": "the biggest"}}
+{"form": "t-rank-020", "style": "casual-names", "q": "Which of the bad guys has the most pals?", "spans": {"group": "bad guys", "steps": ["pals"], "cue": "the most"}}
+{"form": "t-rank-020", "style": "free", "q": "One of the villains has more buddies than all the rest. Which one?", "spans": {"group": "villains", "steps": ["buddies"], "cue": "more"}}
+{"form": "t-rank-029", "style": "plain", "q": "Which character had the most love interests in seasons 4 through 6?", "spans": {"steps": ["love interests"], "seasons": "seasons 4 through 6", "cue": "the most"}}
+{"form": "t-rank-029", "style": "chatty", "q": "ok gossip time, across seasons 4, 5 and 6 who dated or had affairs with more people than anybody else on the show?", "spans": {"steps": ["dated or had affairs with"], "seasons": "seasons 4, 5 and 6", "cue": "more"}}
+{"form": "t-rank-029", "style": "terse", "q": "most romantic partners s4-6", "spans": {"steps": ["romantic partners"], "seasons": "s4-6", "cue": "most"}}
+{"form": "t-rank-029", "style": "reworded", "q": "Who was romantically involved with the greatest number of people from season 4 to season 6?", "spans": {"steps": ["romantically involved with"], "seasons": "season 4 to season 6", "cue": "the greatest number of"}}
+{"form": "t-rank-029", "style": "casual-names", "q": "Which person on the show had the most romances in seasons 4-6?", "spans": {"steps": ["romances"], "seasons": "seasons 4-6", "cue": "the most"}}
+{"form": "t-rank-029", "style": "free", "q": "Seasons 4 to 6: show me whoever tops the list for flings and dating.", "spans": {"steps": ["flings and dating"], "seasons": "Seasons 4 to 6", "cue": "tops the list"}}
+{"form": "t-rank-046", "style": "plain", "q": "In season 2, which housewife had the most people working for her?", "spans": {"group": "housewife", "steps": ["working for"], "seasons": "season 2", "cue": "the most"}}
+{"form": "t-rank-046", "style": "chatty", "q": "ok so thinking about maids, gardeners, nannies and all that, which of the housewives had the biggest staff during the second season?", "spans": {"group": "housewives", "steps": ["staff"], "seasons": "the second season", "cue": "the biggest"}}
+{"form": "t-rank-046", "style": "terse", "q": "housewives most employees s2", "spans": {"group": "housewives", "steps": ["employees"], "seasons": "s2", "cue": "most"}}
+{"form": "t-rank-046", "style": "reworded", "q": "During season 2, the largest number of people were employed by which of the housewives?", "spans": {"group": "housewives", "steps": ["employed by"], "seasons": "season 2", "cue": "the largest number of"}}
+{"form": "t-rank-046", "style": "casual-names", "q": "Which of the leading ladies has the most employees in season 2?", "spans": {"group": "leading ladies", "steps": ["employees"], "seasons": "season 2", "cue": "the most"}}
+{"form": "t-rank-046", "style": "free", "q": "Season 2. One of the housewives was a boss to more people than the others were. Who?", "spans": {"group": "housewives", "steps": ["boss to"], "seasons": "Season 2", "cue": "more"}}
+{"form": "t-rank-054", "style": "plain", "q": "Which character had the most enemies across seasons 1 and 5?", "spans": {"steps": ["enemies"], "seasons": "seasons 1 and 5", "cue": "the most"}}
+{"form": "t-rank-054", "style": "chatty", "q": "ok this is oddly specific, but if you only look at season 1 and season 5, who was in conflict with more people than anyone else?", "spans": {"steps": ["in conflict with"], "seasons": "season 1 and season 5", "cue": "more"}}
+{"form": "t-rank-054", "style": "terse", "q": "most enemies s1 and s5", "spans": {"steps": ["enemies"], "seasons": "s1 and s5", "cue": "most"}}
+{"form": "t-rank-054", "style": "reworded", "q": "Counting just the first and fifth seasons, who was at odds with the greatest number of people?", "spans": {"steps": ["at odds with"], "seasons": "the first and fifth seasons", "cue": "the greatest number of"}}
+{"form": "t-rank-054", "style": "casual-names", "q": "Who on the show has the most foes in seasons 1 and 5?", "spans": {"steps": ["foes"], "seasons": "seasons 1 and 5", "cue": "the most"}}
+{"form": "t-rank-054", "style": "free", "q": "Somebody piled up rivals and enemies like nobody else in season 1 plus season 5. Tell me who.", "spans": {"steps": ["rivals and enemies"], "seasons": "season 1 plus season 5", "cue": "like nobody else"}}
+{"form": "t-none-027", "style": "plain", "q": "Which housewives had nobody working for them in the first three seasons?", "spans": {"group": "housewives", "steps": ["working for"], "seasons": "the first three seasons", "cue": "nobody"}}
+{"form": "t-none-027", "style": "chatty", "q": "ok so not everybody had a maid or a gardener, which of the housewives didn't have a single employee in seasons 1 through 3?", "spans": {"group": "housewives", "steps": ["employee"], "seasons": "seasons 1 through 3", "cue": "didn't"}}
+{"form": "t-none-027", "style": "terse", "q": "housewives without employees s1-3", "spans": {"group": "housewives", "steps": ["employees"], "seasons": "s1-3", "cue": "without"}}
+{"form": "t-none-027", "style": "reworded", "q": "Before season 4, by which of the housewives was no one employed?", "spans": {"group": "housewives", "steps": ["employed"], "seasons": "Before season 4", "cue": "no one"}}
+{"form": "t-none-027", "style": "casual-names", "q": "Which of the main women have no staff in the first three seasons?", "spans": {"group": "main women", "steps": ["staff"], "seasons": "the first three seasons", "cue": "no"}}
+{"form": "t-none-027", "style": "free", "q": "Seasons 1-3: list the housewives who were never anybody's boss.", "spans": {"group": "housewives", "steps": ["boss"], "seasons": "Seasons 1-3", "cue": "never"}}
+{"form": "t-none-038", "style": "plain", "q": "Which villains had no friends at all?", "spans": {"group": "villains", "steps": ["friends"], "cue": "no"}}
+{"form": "t-none-038", "style": "chatty", "q": "kinda sad question lol, but which of the villains never made a single friend on the show?", "spans": {"group": "villains", "steps": ["friend"], "cue": "never"}}
+{"form": "t-none-038", "style": "terse", "q": "villains without friends", "spans": {"group": "villains", "steps": ["friends"], "cue": "without"}}
+{"form": "t-none-038", "style": "reworded", "q": "Among the antagonists, who was friends with nobody?", "spans": {"group": "antagonists", "steps": ["friends with"], "cue": "nobody"}}
+{"form": "t-none-038", "style": "casual-names", "q": "Which bad guys don't have any pals?", "spans": {"group": "bad guys", "steps": ["pals"], "cue": "don't"}}
+{"form": "t-none-038", "style": "free", "q": "Show me every villain who has zero buddies.", "spans": {"group": "villain", "steps": ["buddies"], "cue": "zero"}}
+{"form": "t-grouplist-034", "style": "plain", "q": "Who were the housewives' parents during the first three seasons?", "spans": {"group": "housewives", "steps": ["parents"], "seasons": "the first three seasons"}}
+{"form": "t-grouplist-034", "style": "chatty", "q": "we meet a bunch of them along the way, so who are all the mothers and fathers of the housewives in seasons 1 through 3?", "spans": {"group": "housewives", "steps": ["mothers and fathers"], "seasons": "seasons 1 through 3"}}
+{"form": "t-grouplist-034", "style": "terse", "q": "housewives parents s1-3", "spans": {"group": "housewives", "steps": ["parents"], "seasons": "s1-3"}}
+{"form": "t-grouplist-034", "style": "reworded", "q": "Before season 4, whose daughters were the housewives?", "spans": {"group": "housewives", "steps": ["whose daughters"], "seasons": "Before season 4"}}
+{"form": "t-grouplist-034", "style": "casual-names", "q": "Who are the parents of the leading ladies in the first three seasons?", "spans": {"group": "leading ladies", "steps": ["parents"], "seasons": "the first three seasons"}}
+{"form": "t-grouplist-034", "style": "free", "q": "List every mom or dad of a housewife, seasons 1 to 3 only.", "spans": {"group": "housewife", "steps": ["mom or dad"], "seasons": "seasons 1 to 3"}}
+{"form": "t-grouplist-038", "style": "plain", "q": "Who were the love interests of the kids in season 1?", "spans": {"group": "kids", "steps": ["love interests"], "seasons": "season 1"}}
+{"form": "t-grouplist-038", "style": "chatty", "q": "there was a lot of teen drama in the first season, so who did the kids date or have affairs with back then?", "spans": {"group": "kids", "steps": ["date or have affairs with"], "seasons": "the first season"}}
+{"form": "t-grouplist-038", "style": "terse", "q": "kids romantic partners season 1", "spans": {"group": "kids", "steps": ["romantic partners"], "seasons": "season 1"}}
+{"form": "t-grouplist-038", "style": "reworded", "q": "During season 1, with whom did any of the children have a romance?", "spans": {"group": "children", "steps": ["have a romance"], "seasons": "season 1"}}
+{"form": "t-grouplist-038", "style": "casual-names", "q": "Who were the youngsters romantically involved with in season 1?", "spans": {"group": "youngsters", "steps": ["romantically involved with"], "seasons": "season 1"}}
+{"form": "t-grouplist-038", "style": "free", "q": "Season one, the kids' flings and sweethearts. Who were they?", "spans": {"group": "kids", "steps": ["flings and sweethearts"], "seasons": "Season one"}}
+{"form": "t-characters-008", "style": "plain", "q": "Which characters were the housewives in season 6?", "spans": {"group": "housewives", "seasons": "season 6"}}
+{"form": "t-characters-008", "style": "chatty", "q": "the lineup changed a bit over the years, so who counted as the housewives in the sixth season?", "spans": {"group": "housewives", "seasons": "the sixth season"}}
+{"form": "t-characters-008", "style": "terse", "q": "housewives season 6 list", "spans": {"group": "housewives", "seasons": "season 6"}}
+{"form": "t-characters-008", "style": "reworded", "q": "Name the women who made up the housewives during season 6.", "spans": {"group": "housewives", "seasons": "season 6"}}
+{"form": "t-characters-008", "style": "casual-names", "q": "Who are the main ladies in season 6?", "spans": {"group": "main ladies", "seasons": "season 6"}}
+{"form": "t-characters-008", "style": "free", "q": "S6: give me the roster of housewives.", "spans": {"group": "housewives", "seasons": "S6"}}
+{"form": "t-characters-009", "style": "plain", "q": "Which villains appear in season 7?", "spans": {"group": "villains", "seasons": "season 7"}}
+{"form": "t-characters-009", "style": "chatty", "q": "I'm about to start the seventh season and I don't mind spoilers, who are the villains in it?", "spans": {"group": "villains", "seasons": "the seventh season"}}
+{"form": "t-characters-009", "style": "terse", "q": "season 7 villains", "spans": {"group": "villains", "seasons": "season 7"}}
+{"form": "t-characters-009", "style": "reworded", "q": "Which antagonists does season 7 feature?", "spans": {"group": "antagonists", "seasons": "season 7"}}
+{"form": "t-characters-009", "style": "casual-names", "q": "Who are the bad guys in season 7?", "spans": {"group": "bad guys", "seasons": "season 7"}}
+{"form": "t-characters-009", "style": "free", "q": "show me the baddies from s7", "spans": {"group": "baddies", "seasons": "s7"}}

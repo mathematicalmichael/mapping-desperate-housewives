@@ -1,0 +1,72 @@
+{"form": "t-characters-010", "style": "plain", "q": "Which kids appear in seasons 6 and 7?", "spans": {"group": "kids", "seasons": "seasons 6 and 7"}}
+{"form": "t-characters-010", "style": "chatty", "q": "there are so many of them by that point lol, who are all the kids on the show in season 6 or season 7?", "spans": {"group": "kids", "seasons": "season 6 or season 7"}}
+{"form": "t-characters-010", "style": "terse", "q": "kids s6-7", "spans": {"group": "kids", "seasons": "s6-7"}}
+{"form": "t-characters-010", "style": "reworded", "q": "Name the children who are part of the sixth and seventh seasons.", "spans": {"group": "children", "seasons": "the sixth and seventh seasons"}}
+{"form": "t-characters-010", "style": "casual-names", "q": "Who are the kiddos in seasons 6-7?", "spans": {"group": "kiddos", "seasons": "seasons 6-7"}}
+{"form": "t-characters-010", "style": "free", "q": "Seasons 6 to 7. Which youngsters are around?", "spans": {"group": "youngsters", "seasons": "Seasons 6 to 7"}}
+{"form": "t-characters-016", "style": "plain", "q": "Which kids are in the show after season 5?", "spans": {"group": "kids", "seasons": "after season 5"}}
+{"form": "t-characters-016", "style": "chatty", "q": "by the end there's a whole new generation, so can you list the kids who show up in seasons 6 through 8?", "spans": {"group": "kids", "seasons": "seasons 6 through 8"}}
+{"form": "t-characters-016", "style": "terse", "q": "kids season 6 onward", "spans": {"group": "kids", "seasons": "season 6 onward"}}
+{"form": "t-characters-016", "style": "reworded", "q": "Which children feature in the final three seasons?", "spans": {"group": "children", "seasons": "the final three seasons"}}
+{"form": "t-characters-016", "style": "casual-names", "q": "Who are the children and teens from season 6 on?", "spans": {"group": "children and teens", "seasons": "season 6 on"}}
+{"form": "t-characters-016", "style": "free", "q": "list the young ones, s6-8", "spans": {"group": "young ones", "seasons": "s6-8"}}
+{"form": "t-relationships-003", "style": "plain", "q": "Who killed whom from season 5 on?", "spans": {"steps": ["killed"], "seasons": "season 5 on"}}
+{"form": "t-relationships-003", "style": "chatty", "q": "the body count really goes up late in the show, can you give me every killing that happened in seasons 5 through 8?", "spans": {"steps": ["killing"], "seasons": "seasons 5 through 8"}}
+{"form": "t-relationships-003", "style": "terse", "q": "killings s5-8", "spans": {"steps": ["killings"], "seasons": "s5-8"}}
+{"form": "t-relationships-003", "style": "reworded", "q": "After season 4, which characters were killed, and by whom?", "spans": {"steps": ["killed"], "seasons": "After season 4"}}
+{"form": "t-relationships-003", "style": "casual-names", "q": "Who took whose life in the last four seasons?", "spans": {"steps": ["took whose life"], "seasons": "the last four seasons"}}
+{"form": "t-relationships-003", "style": "free", "q": "List every case of one character killing another, season 5 onward.", "spans": {"steps": ["killing"], "seasons": "season 5 onward"}}
+{"form": "t-relationships-020", "style": "plain", "q": "What divorces are on record for seasons 3 and 5?", "spans": {"steps": ["divorces"], "seasons": "seasons 3 and 5"}}
+{"form": "t-relationships-020", "style": "chatty", "q": "so many marriages fall apart on this show lol, who are all the ex-husbands and ex-wives in season 3 and season 5?", "spans": {"steps": ["ex-husbands and ex-wives"], "seasons": "season 3 and season 5"}}
+{"form": "t-relationships-020", "style": "terse", "q": "divorced pairs s3 and s5", "spans": {"steps": ["divorced"], "seasons": "s3 and s5"}}
+{"form": "t-relationships-020", "style": "reworded", "q": "Looking at the third and fifth seasons, who is the former spouse of whom?", "spans": {"steps": ["former spouse"], "seasons": "the third and fifth seasons"}}
+{"form": "t-relationships-020", "style": "casual-names", "q": "Who's divorced from who in season 3 or 5?", "spans": {"steps": ["divorced from"], "seasons": "season 3 or 5"}}
+{"form": "t-relationships-020", "style": "free", "q": "Show all ex-spouse pairs. Just season three and season five.", "spans": {"steps": ["ex-spouse"], "seasons": "season three and season five"}}
+{"form": "t-kin-009", "style": "plain", "q": "Who is Susan Mayer related to by marriage?", "spans": {"people": ["Susan Mayer"], "steps": ["related to by marriage"]}}
+{"form": "t-kin-009", "style": "chatty", "q": "ok between all her weddings she must have a ton of them, who are Susan Mayer's in-laws?", "spans": {"people": ["Susan Mayer"], "steps": ["in-laws"]}}
+{"form": "t-kin-009", "style": "terse", "q": "susan mayer in laws", "spans": {"people": ["susan mayer"], "steps": ["in laws"]}}
+{"form": "t-kin-009", "style": "reworded", "q": "Which characters are relatives by marriage of Susan Mayer?", "spans": {"people": ["Susan Mayer"], "steps": ["relatives by marriage"]}}
+{"form": "t-kin-009", "style": "casual-names", "q": "Who does Susan Delfino have as in-laws?", "spans": {"people": ["Susan Delfino"], "steps": ["in-laws"]}}
+{"form": "t-kin-009", "style": "free", "q": "Whose in-law is Susan Mayer?", "spans": {"people": ["Susan Mayer"], "steps": ["in-law"]}}
+{"form": "t-kin-043", "style": "plain", "q": "Who are the brothers and sisters of Austin McCann?", "spans": {"people": ["Austin McCann"], "steps": ["brothers and sisters"]}}
+{"form": "t-kin-043", "style": "chatty", "q": "I don't remember much of his family, so who are Austin McCann's siblings, half or step ones included?", "spans": {"people": ["Austin McCann"], "steps": ["siblings"]}}
+{"form": "t-kin-043", "style": "terse", "q": "austin mccann siblings", "spans": {"people": ["austin mccann"], "steps": ["siblings"]}}
+{"form": "t-kin-043", "style": "reworded", "q": "Austin McCann is a brother to which characters?", "spans": {"people": ["Austin McCann"], "steps": ["brother to"]}}
+{"form": "t-kin-043", "style": "casual-names", "q": "who are austin's sibs?", "spans": {"people": ["austin"], "steps": ["sibs"]}}
+{"form": "t-kin-043", "style": "free", "q": "Whose sibling is Austin McCann?", "spans": {"people": ["Austin McCann"], "steps": ["sibling"]}}
+{"form": "t-yesno-032", "style": "plain", "q": "Was Nora Huntington an enemy of Alejandro Perez?", "spans": {"people": ["Nora Huntington", "Alejandro Perez"], "steps": ["enemy of"]}}
+{"form": "t-yesno-032", "style": "chatty", "q": "ok random pairing I know, but did Nora Huntington and Alejandro Perez ever have a feud going?", "spans": {"people": ["Nora Huntington", "Alejandro Perez"], "steps": ["feud"]}}
+{"form": "t-yesno-032", "style": "terse", "q": "nora huntington alejandro perez enemies yes or no", "spans": {"people": ["nora huntington", "alejandro perez"], "steps": ["enemies"]}}
+{"form": "t-yesno-032", "style": "reworded", "q": "Is there any record of hostility between Alejandro Perez and Nora Huntington?", "spans": {"people": ["Nora Huntington", "Alejandro Perez"], "steps": ["hostility"]}}
+{"form": "t-yesno-032", "style": "casual-names", "q": "Were Nora and Alejandro enemies?", "spans": {"people": ["Nora", "Alejandro"], "steps": ["enemies"]}}
+{"form": "t-yesno-032", "style": "free", "q": "Nora Huntington vs Alejandro Perez: were those two ever at odds?", "spans": {"people": ["Nora Huntington", "Alejandro Perez"], "steps": ["at odds"]}}
+{"form": "t-yesno-050", "style": "plain", "q": "Is Katherine Mayfair related to Dylan Mayfair?", "spans": {"people": ["Katherine Mayfair", "Dylan Mayfair"], "steps": ["related to"]}}
+{"form": "t-yesno-050", "style": "chatty", "q": "ok I know they share a last name but I want to be sure, are Katherine Mayfair and Dylan Mayfair actually family?", "spans": {"people": ["Katherine Mayfair", "Dylan Mayfair"], "steps": ["family"]}}
+{"form": "t-yesno-050", "style": "terse", "q": "katherine mayfair dylan mayfair related", "spans": {"people": ["katherine mayfair", "dylan mayfair"], "steps": ["related"]}}
+{"form": "t-yesno-050", "style": "reworded", "q": "Does a family tie exist between Dylan Mayfair and Katherine Mayfair?", "spans": {"people": ["Katherine Mayfair", "Dylan Mayfair"], "steps": ["family tie"]}}
+{"form": "t-yesno-050", "style": "casual-names", "q": "Are Katherine and Dylan relatives?", "spans": {"people": ["Katherine", "Dylan"], "steps": ["relatives"]}}
+{"form": "t-yesno-050", "style": "free", "q": "Katherine Mayfair, Dylan Mayfair. Kin or not?", "spans": {"people": ["Katherine Mayfair", "Dylan Mayfair"], "steps": ["Kin"]}}
+{"form": "t-yesno-057", "style": "plain", "q": "Was Patrick Logan friends with Grace Sanchez?", "spans": {"people": ["Patrick Logan", "Grace Sanchez"], "steps": ["friends with"]}}
+{"form": "t-yesno-057", "style": "chatty", "q": "just checking something for a quiz, were Patrick Logan and Grace Sanchez friends at any point?", "spans": {"people": ["Patrick Logan", "Grace Sanchez"], "steps": ["friends"]}}
+{"form": "t-yesno-057", "style": "terse", "q": "patrick logan grace sanchez friendship yes/no", "spans": {"people": ["patrick logan", "grace sanchez"], "steps": ["friendship"]}}
+{"form": "t-yesno-057", "style": "reworded", "q": "Did Grace Sanchez count Patrick Logan as a friend?", "spans": {"people": ["Patrick Logan", "Grace Sanchez"], "steps": ["friend"]}}
+{"form": "t-yesno-057", "style": "casual-names", "q": "Are Patrick and Grace buddies?", "spans": {"people": ["Patrick", "Grace"], "steps": ["buddies"]}}
+{"form": "t-yesno-057", "style": "free", "q": "Patrick Logan and Grace Sanchez: pals, yes or no?", "spans": {"people": ["Patrick Logan", "Grace Sanchez"], "steps": ["pals"]}}
+{"form": "t-topic-003", "style": "plain", "q": "Who hired his ex-girlfriend as an executive?", "spans": {"topic": "hired his ex-girlfriend"}}
+{"form": "t-topic-003", "style": "chatty", "q": "I remember a storyline where a guy gives his old girlfriend a big job and then lets her go pretty fast, who was the executive that got fired?", "spans": {"topic": "executive that got fired"}}
+{"form": "t-topic-003", "style": "terse", "q": "ex-girlfriend hired then fired", "spans": {"topic": "ex-girlfriend hired then fired"}}
+{"form": "t-topic-003", "style": "reworded", "q": "Whose jealousy was stirred up by a husband employing his former girlfriend?", "spans": {"topic": "employing his former girlfriend"}}
+{"form": "t-topic-003", "style": "casual-names", "q": "Who put an old flame on the payroll?", "spans": {"topic": "old flame on the payroll"}}
+{"form": "t-topic-003", "style": "free", "q": "Tell me about the ex who got hired as an exec and was sacked soon after.", "spans": {"topic": "ex who got hired as an exec"}}
+{"form": "t-topic-022", "style": "plain", "q": "Who split up with her boyfriend just as he was about to propose?", "spans": {"topic": "split up with her boyfriend"}}
+{"form": "t-topic-022", "style": "chatty", "q": "ok there's that bit where a guy is about to pop the question and gets dumped instead, who was involved in that breakup before the proposal?", "spans": {"topic": "breakup before the proposal"}}
+{"form": "t-topic-022", "style": "terse", "q": "police boyfriend dumped before proposing", "spans": {"topic": "dumped before proposing"}}
+{"form": "t-topic-022", "style": "reworded", "q": "Which relationship was ended just as a marriage proposal was about to be made?", "spans": {"topic": "marriage proposal"}}
+{"form": "t-topic-022", "style": "casual-names", "q": "Who was dating a cop?", "spans": {"topic": "dating a cop"}}
+{"form": "t-topic-022", "style": "free", "q": "A proposal that never happened because of a last-minute split. Who was it, and what went on?", "spans": {"topic": "proposal that never happened"}}
+{"form": "t-topic-031", "style": "plain", "q": "Who was wrongly believed to have killed someone?", "spans": {"topic": "wrongly believed to have killed"}}
+{"form": "t-topic-031", "style": "chatty", "q": "I remember a girl getting attacked after she turned a guy down, what was the story there?", "spans": {"topic": "attacked"}}
+{"form": "t-topic-031", "style": "terse", "q": "wrongly blamed for a killing", "spans": {"topic": "wrongly blamed for a killing"}}
+{"form": "t-topic-031", "style": "reworded", "q": "Which character's rejection of a suitor led to her being assaulted?", "spans": {"topic": "assaulted"}}
+{"form": "t-topic-031", "style": "casual-names", "q": "Who got jumped for saying no to a guy?", "spans": {"topic": "jumped"}}
+{"form": "t-topic-031", "style": "free", "q": "Someone took the blame for a death he didn't cause. Who, and what really happened?", "spans": {"topic": "took the blame for a death"}}

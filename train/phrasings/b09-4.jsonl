@@ -1,0 +1,72 @@
+{"form": "t-common-024", "style": "plain", "q": "Who do Paul Young and Ben Faulkner have in common?", "spans": {"people": ["Paul Young", "Ben Faulkner"], "cue": "in common"}}
+{"form": "t-common-024", "style": "chatty", "q": "I don't think those two were ever in a scene together, but who is connected to both Paul Young and Ben Faulkner somehow?", "spans": {"people": ["Paul Young", "Ben Faulkner"], "cue": "both"}}
+{"form": "t-common-024", "style": "terse", "q": "paul young ben faulkner shared connections", "spans": {"people": ["paul young", "ben faulkner"], "cue": "shared"}}
+{"form": "t-common-024", "style": "reworded", "q": "Which characters are linked to Paul Young and to Ben Faulkner alike?", "spans": {"people": ["Paul Young", "Ben Faulkner"], "cue": "alike"}}
+{"form": "t-common-024", "style": "casual-names", "q": "who are paul and ben both connected to?", "spans": {"people": ["paul", "ben"], "cue": "both"}}
+{"form": "t-common-024", "style": "free", "q": "Find the overlap between Paul Young's connections and Ben Faulkner's.", "spans": {"people": ["Paul Young", "Ben Faulkner"], "cue": "overlap"}}
+{"form": "t-common-045", "style": "plain", "q": "Who has a relationship with both Carolyn Bigsby and Rex Van de Kamp?", "spans": {"people": ["Carolyn Bigsby", "Rex Van de Kamp"], "cue": "both"}}
+{"form": "t-common-045", "style": "chatty", "q": "random pairing I know, but who are the people that Carolyn Bigsby and Rex Van de Kamp each have some tie to?", "spans": {"people": ["Carolyn Bigsby", "Rex Van de Kamp"], "cue": "each"}}
+{"form": "t-common-045", "style": "terse", "q": "carolyn bigsby rex van de kamp common connections", "spans": {"people": ["carolyn bigsby", "rex van de kamp"], "cue": "common"}}
+{"form": "t-common-045", "style": "reworded", "q": "Which characters do the circles of Carolyn Bigsby and Rex Van de Kamp share?", "spans": {"people": ["Carolyn Bigsby", "Rex Van de Kamp"], "cue": "share"}}
+{"form": "t-common-045", "style": "casual-names", "q": "who do mrs. bigsby and rex have in common?", "spans": {"people": ["mrs. bigsby", "rex"], "cue": "in common"}}
+{"form": "t-common-045", "style": "free", "q": "Carolyn Bigsby knows people. Rex Van de Kamp knows people. Who are the mutual ones?", "spans": {"people": ["Carolyn Bigsby", "Rex Van de Kamp"], "cue": "mutual"}}
+{"form": "t-common-053", "style": "plain", "q": "Which children do Libby Collins and Lee McDermott share?", "spans": {"people": ["Libby Collins", "Lee McDermott"], "steps": ["children"], "cue": "share"}}
+{"form": "t-common-053", "style": "chatty", "q": "ok I might be mixing up storylines here, but who is a kid of both Libby Collins and Lee McDermott?", "spans": {"people": ["Libby Collins", "Lee McDermott"], "steps": ["kid"], "cue": "both"}}
+{"form": "t-common-053", "style": "terse", "q": "libby collins lee mcdermott children in common", "spans": {"people": ["libby collins", "lee mcdermott"], "steps": ["children"], "cue": "in common"}}
+{"form": "t-common-053", "style": "reworded", "q": "Who counts as a son or daughter of Libby Collins and of Lee McDermott alike?", "spans": {"people": ["Libby Collins", "Lee McDermott"], "steps": ["son or daughter"], "cue": "alike"}}
+{"form": "t-common-053", "style": "casual-names", "q": "what kids do libby and lee have in common?", "spans": {"people": ["libby", "lee"], "steps": ["kids"], "cue": "in common"}}
+{"form": "t-common-053", "style": "free", "q": "Libby Collins has kids on record, Lee McDermott too. Which ones are the same?", "spans": {"people": ["Libby Collins", "Lee McDermott"], "steps": ["kids"], "cue": "the same"}}
+{"form": "t-common-066", "style": "plain", "q": "Who is related to both Zach Young and Mary Alice Young?", "spans": {"people": ["Zach Young", "Mary Alice Young"], "steps": ["related to"], "cue": "both"}}
+{"form": "t-common-066", "style": "chatty", "q": "since they lived under one roof and all, which relatives do Zach Young and Mary Alice Young actually share?", "spans": {"people": ["Zach Young", "Mary Alice Young"], "steps": ["relatives"], "cue": "share"}}
+{"form": "t-common-066", "style": "terse", "q": "zach young mary alice young mutual family", "spans": {"people": ["zach young", "mary alice young"], "steps": ["family"], "cue": "mutual"}}
+{"form": "t-common-066", "style": "reworded", "q": "Which characters belong to the family of Zach Young and equally to that of Mary Alice Young?", "spans": {"people": ["Zach Young", "Mary Alice Young"], "steps": ["family"], "cue": "equally"}}
+{"form": "t-common-066", "style": "casual-names", "q": "who's a relative of both zach and mrs. young?", "spans": {"people": ["zach", "mrs. young"], "steps": ["relative"], "cue": "both"}}
+{"form": "t-common-066", "style": "free", "q": "Line up Zach Young's kin against Mary Alice Young's and show me who appears twice.", "spans": {"people": ["Zach Young", "Mary Alice Young"], "steps": ["kin"], "cue": "appears twice"}}
+{"form": "t-common-072", "style": "plain", "q": "Who was in conflict with both Mike Delfino and Noah Taylor?", "spans": {"people": ["Mike Delfino", "Noah Taylor"], "steps": ["in conflict with"], "cue": "both"}}
+{"form": "t-common-072", "style": "chatty", "q": "funny thing is they didn't like each other much either, but who was a shared enemy of Mike Delfino and Noah Taylor?", "spans": {"people": ["Mike Delfino", "Noah Taylor"], "steps": ["enemy"], "cue": "shared"}}
+{"form": "t-common-072", "style": "terse", "q": "mike delfino noah taylor same enemies", "spans": {"people": ["mike delfino", "noah taylor"], "steps": ["enemies"], "cue": "same"}}
+{"form": "t-common-072", "style": "reworded", "q": "Which adversaries are common to Mike Delfino and Noah Taylor?", "spans": {"people": ["Mike Delfino", "Noah Taylor"], "steps": ["adversaries"], "cue": "common"}}
+{"form": "t-common-072", "style": "casual-names", "q": "who do mike and noah both have beef with?", "spans": {"people": ["mike", "noah"], "steps": ["have beef with"], "cue": "both"}}
+{"form": "t-common-072", "style": "free", "q": "Mike Delfino feuded with some people; Noah Taylor did too. Who did the pair of them have in common there?", "spans": {"people": ["Mike Delfino", "Noah Taylor"], "steps": ["feuded with"], "cue": "in common"}}
+{"form": "t-pair-034", "style": "plain", "q": "What is the relationship between Mike Delfino and Edie Britt?", "spans": {"people": ["Mike Delfino", "Edie Britt"]}}
+{"form": "t-pair-034", "style": "chatty", "q": "ok I'm a few episodes in and confused, what's the deal with Mike Delfino and Edie Britt, like how do they know each other?", "spans": {"people": ["Mike Delfino", "Edie Britt"]}}
+{"form": "t-pair-034", "style": "terse", "q": "mike delfino edie britt connection", "spans": {"people": ["mike delfino", "edie britt"]}}
+{"form": "t-pair-034", "style": "reworded", "q": "In what ways are Mike Delfino and Edie Britt linked to one another?", "spans": {"people": ["Mike Delfino", "Edie Britt"]}}
+{"form": "t-pair-034", "style": "casual-names", "q": "how are mike and edie connected?", "spans": {"people": ["mike", "edie"]}}
+{"form": "t-pair-034", "style": "free", "q": "Mike Delfino, Edie Britt. What ties them together?", "spans": {"people": ["Mike Delfino", "Edie Britt"]}}
+{"form": "t-pair-035", "style": "plain", "q": "How do Rex Van de Kamp and Dr. Albert Goldfine know each other?", "spans": {"people": ["Rex Van de Kamp", "Dr. Albert Goldfine"]}}
+{"form": "t-pair-035", "style": "chatty", "q": "so I keep seeing Dr. Albert Goldfine pop up, what exactly is his connection to Rex Van de Kamp?", "spans": {"people": ["Rex Van de Kamp", "Dr. Albert Goldfine"]}}
+{"form": "t-pair-035", "style": "terse", "q": "rex van de kamp dr albert goldfine relationship", "spans": {"people": ["rex van de kamp", "dr albert goldfine"]}}
+{"form": "t-pair-035", "style": "reworded", "q": "By what relationship is Rex Van de Kamp tied to Dr. Albert Goldfine?", "spans": {"people": ["Rex Van de Kamp", "Dr. Albert Goldfine"]}}
+{"form": "t-pair-035", "style": "casual-names", "q": "what's the connection between rex and dr. goldfine?", "spans": {"people": ["rex", "dr. goldfine"]}}
+{"form": "t-pair-035", "style": "free", "q": "Explain to me what Rex Van de Kamp is to Dr. Albert Goldfine.", "spans": {"people": ["Rex Van de Kamp", "Dr. Albert Goldfine"]}}
+{"form": "t-pair-051", "style": "plain", "q": "What connects Yao Lin and Gabrielle Solis in season 6?", "spans": {"people": ["Yao Lin", "Gabrielle Solis"], "seasons": "season 6"}}
+{"form": "t-pair-051", "style": "chatty", "q": "I'm on season 6 and blanking, what's the relationship between Yao Lin and Gabrielle Solis at that point?", "spans": {"people": ["Yao Lin", "Gabrielle Solis"], "seasons": "season 6"}}
+{"form": "t-pair-051", "style": "terse", "q": "yao lin gabrielle solis relationship season 6", "spans": {"people": ["yao lin", "gabrielle solis"], "seasons": "season 6"}}
+{"form": "t-pair-051", "style": "reworded", "q": "During the sixth season, in what way is Yao Lin linked with Gabrielle Solis?", "spans": {"people": ["Yao Lin", "Gabrielle Solis"], "seasons": "the sixth season"}}
+{"form": "t-pair-051", "style": "casual-names", "q": "how are yao-lin and gaby connected in s6?", "spans": {"people": ["yao-lin", "gaby"], "seasons": "s6"}}
+{"form": "t-pair-051", "style": "free", "q": "Season 6 only. Yao Lin and Gabrielle Solis: what are they to each other?", "spans": {"people": ["Yao Lin", "Gabrielle Solis"], "seasons": "Season 6"}}
+{"form": "t-pair-064", "style": "plain", "q": "What kind of relationship do Bree Van de Kamp and Angie Bolen have?", "spans": {"people": ["Bree Van de Kamp", "Angie Bolen"]}}
+{"form": "t-pair-064", "style": "chatty", "q": "wait, I remember them having scenes together but not why, so what's the link between Bree Van de Kamp and Angie Bolen?", "spans": {"people": ["Bree Van de Kamp", "Angie Bolen"]}}
+{"form": "t-pair-064", "style": "terse", "q": "bree van de kamp angie bolen how connected", "spans": {"people": ["bree van de kamp", "angie bolen"]}}
+{"form": "t-pair-064", "style": "reworded", "q": "Through what are Bree Van de Kamp and Angie Bolen associated with one another?", "spans": {"people": ["Bree Van de Kamp", "Angie Bolen"]}}
+{"form": "t-pair-064", "style": "casual-names", "q": "what's the deal between bree and angie?", "spans": {"people": ["bree", "angie"]}}
+{"form": "t-pair-064", "style": "free", "q": "Tell me every tie there is between Bree Van de Kamp and Angie Bolen.", "spans": {"people": ["Bree Van de Kamp", "Angie Bolen"]}}
+{"form": "t-pair-065", "style": "plain", "q": "What is Addison Prudy's connection to Susan Mayer?", "spans": {"people": ["Addison Prudy", "Susan Mayer"]}}
+{"form": "t-pair-065", "style": "chatty", "q": "this Addison Prudy guy shows up out of nowhere, so who is he to Susan Mayer, how are they connected?", "spans": {"people": ["Addison Prudy", "Susan Mayer"]}}
+{"form": "t-pair-065", "style": "terse", "q": "addison prudy susan mayer link", "spans": {"people": ["addison prudy", "susan mayer"]}}
+{"form": "t-pair-065", "style": "reworded", "q": "What relationship exists between Addison Prudy and Susan Mayer?", "spans": {"people": ["Addison Prudy", "Susan Mayer"]}}
+{"form": "t-pair-065", "style": "casual-names", "q": "how does addison know susie?", "spans": {"people": ["addison", "susie"]}}
+{"form": "t-pair-065", "style": "free", "q": "Addison Prudy and Susan Mayer. Remind me how those two fit together.", "spans": {"people": ["Addison Prudy", "Susan Mayer"]}}
+{"form": "t-pair-070", "style": "plain", "q": "How are Deirdre Taylor and Noah Taylor connected in seasons 4 through 8?", "spans": {"people": ["Deirdre Taylor", "Noah Taylor"], "seasons": "seasons 4 through 8"}}
+{"form": "t-pair-070", "style": "chatty", "q": "I know the backstory from early on, but from season 4 on, what's the relationship between Deirdre Taylor and Noah Taylor supposed to be?", "spans": {"people": ["Deirdre Taylor", "Noah Taylor"], "seasons": "season 4 on"}}
+{"form": "t-pair-070", "style": "terse", "q": "deirdre taylor noah taylor relationship season 4 onward", "spans": {"people": ["deirdre taylor", "noah taylor"], "seasons": "season 4 onward"}}
+{"form": "t-pair-070", "style": "reworded", "q": "What ties Deirdre Taylor to Noah Taylor once you only count what holds after season 3?", "spans": {"people": ["Deirdre Taylor", "Noah Taylor"], "seasons": "after season 3"}}
+{"form": "t-pair-070", "style": "casual-names", "q": "how are dierdre and noah connected from s4 on?", "spans": {"people": ["dierdre", "noah"], "seasons": "s4 on"}}
+{"form": "t-pair-070", "style": "free", "q": "Seasons 4-8 only: what are Deirdre Taylor and Noah Taylor to one another?", "spans": {"people": ["Deirdre Taylor", "Noah Taylor"], "seasons": "Seasons 4-8"}}
+{"form": "t-pair-075", "style": "plain", "q": "In what way are Susan Mayer and Gabrielle Solis connected to each other?", "spans": {"people": ["Susan Mayer", "Gabrielle Solis"]}}
+{"form": "t-pair-075", "style": "chatty", "q": "ok basic question from a newbie here, what are Susan Mayer and Gabrielle Solis to each other on this show?", "spans": {"people": ["Susan Mayer", "Gabrielle Solis"]}}
+{"form": "t-pair-075", "style": "terse", "q": "susan mayer gabrielle solis ties", "spans": {"people": ["susan mayer", "gabrielle solis"]}}
+{"form": "t-pair-075", "style": "reworded", "q": "Describe how Susan Mayer stands in relation to Gabrielle Solis.", "spans": {"people": ["Susan Mayer", "Gabrielle Solis"]}}
+{"form": "t-pair-075", "style": "casual-names", "q": "what's the link between susan and gabby?", "spans": {"people": ["susan", "gabby"]}}
+{"form": "t-pair-075", "style": "free", "q": "Susan Mayer and Gabrielle Solis, how do they know one another? All of it please.", "spans": {"people": ["Susan Mayer", "Gabrielle Solis"]}}

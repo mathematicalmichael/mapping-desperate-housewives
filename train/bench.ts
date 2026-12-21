@@ -1,0 +1,155 @@
+// Score a tuned Needle on the evaluation questions, beside the rules.
+//
+//   bun train/bench.ts --weights train/out/closed.cact [--tools train/out/closed.tools.json]
+//                      [--split dev|test|all]   default dev
+//                      [--jobs N]               processes asking the model at once; default 3
+//                      [--max-new N]            tokens the model may write per question; default 384
+//                      [--verbose]              each dev question that is not correct
+//
+// Four ways of answering are scored on the same questions:
+//
+//   tuned        the tuned model's call, run by the tools (train/tuned.ts)
+//   rules        the rules' call, as mcp/eval/bench.ts scores it
+//   rules>tuned  the rules' answer, and the model's where the rules have none
+//   tuned>rules  the model's answer, and the rules' where the model has none
+//
+// "Has none" is the scorer's abstention: no call, a call an argument of which was not
+// understood, or a topic search. As in mcp/eval/bench.ts, the test split is held out:
+// only its totals are printed, and its answers are cached in a file of their own.
+
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { join, resolve } from "node:path";
+import { callTool, routeByRules, type Result, type ToolCall } from "../mcp/src/core/index.ts";
+import { NeedleEngine, type CreateCactus, type NeedleResponse } from "../mcp/src/needle/engine.ts";
+import { loadFromDisk, REPO_ROOT } from "../mcp/src/node/disk.ts";
+import { abstains, score, table, totals, totalsBy, type Row, type Scored, type Totals } from "../mcp/eval/score.ts";
+import { runTuned } from "./tuned.ts";
+
+const arg = (name: string) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : undefined);
+const HELD_OUT = "test";
+
+interface Job {
+  weights: string;
+  tools: unknown[];
+  maxNew: number;
+  questions: string[];
+}
+type Withheld = NeedleResponse & { validation?: { negation?: boolean; ungrounded?: string[]; rules?: string[] } };
+
+async function engineFor(job: Pick<Job, "weights" | "tools">): Promise<NeedleEngine> {
+  const vendor = resolve(REPO_ROOT, "web/vendor/cactus");
+  const createCactus = createRequire(import.meta.url)(join(vendor, "cactus.js")) as CreateCactus;
+  return NeedleEngine.load(createCactus, { wasmBinary: readFileSync(join(vendor, "cactus.wasm")), model: readFileSync(job.weights), tools: job.tools });
+}
+
+if (process.argv.includes("--worker")) {
+  const job = JSON.parse(await Bun.stdin.text()) as Job;
+  const engine = await engineFor(job);
+  const answers: Record<string, NeedleResponse> = {};
+  for (const q of job.questions) answers[q] = engine.complete(q, job.maxNew);
+  process.stdout.write(JSON.stringify(answers));
+  process.exit(0);
+}
+
+const weights = arg("--weights");
+if (!weights || !existsSync(weights)) throw new Error("--weights takes a .cact file");
+const tools = JSON.parse(readFileSync(arg("--tools") ?? join(import.meta.dir, "out", "closed.tools.json"), "utf8")) as unknown[];
+const split = arg("--split") ?? "dev";
+const jobs = Number(arg("--jobs") ?? 3);
+const maxNew = Number(arg("--max-new") ?? 384);
+const verbose = process.argv.includes("--verbose");
+
+const rows: Row[] = readFileSync(resolve(REPO_ROOT, "eval/questions.jsonl"), "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l));
+const selected = rows.filter((r) => split === "all" || r.split === split);
+const kg = loadFromDisk();
+
+// ---- the model's answers, cached per weights and tools ----
+
+const dir = join(import.meta.dir, "out", "cache");
+mkdirSync(dir, { recursive: true });
+const key = Bun.hash(Buffer.concat([readFileSync(weights), Buffer.from(JSON.stringify([tools, maxNew]))])).toString(36);
+const fileOf = (held: boolean) => join(dir, `${key}${held ? `.${HELD_OUT}` : ""}.json`);
+const cache = new Map<boolean, Record<string, Withheld>>();
+for (const held of [false, true]) cache.set(held, existsSync(fileOf(held)) ? JSON.parse(readFileSync(fileOf(held), "utf8")) : {});
+const heldOut = (row: Row) => row.split === HELD_OUT;
+
+const missing = selected.filter((r) => !cache.get(heldOut(r))![r.q]);
+if (missing.length) {
+  const n = Math.max(1, Math.min(jobs, Math.ceil(missing.length / 20)));
+  console.error(`Asking the model ${missing.length} questions in ${n} process${n === 1 ? "" : "es"}…`);
+  const t0 = performance.now();
+  const shares = Array.from({ length: n }, (_, i) => missing.filter((_, j) => j % n === i));
+  const done = await Promise.all(shares.map(async (share) => {
+    const proc = Bun.spawn(["bun", import.meta.path, "--worker"], { stdin: "pipe", stdout: "pipe", stderr: "inherit" });
+    proc.stdin.write(JSON.stringify({ weights, tools, maxNew, questions: share.map((r) => r.q) } satisfies Job));
+    proc.stdin.end();
+    const text = await new Response(proc.stdout).text();
+    if ((await proc.exited) !== 0) throw new Error("a worker failed");
+    return JSON.parse(text) as Record<string, Withheld>;
+  }));
+  for (const row of missing) cache.get(heldOut(row))![row.q] = done.find((d) => d[row.q])![row.q]!;
+  for (const held of [false, true]) writeFileSync(fileOf(held), JSON.stringify(cache.get(held)));
+  console.error(`…${((performance.now() - t0) / 1000).toFixed(0)} s, ${((performance.now() - t0) / missing.length / 1000 * n).toFixed(2)} s a question on one core.`);
+}
+
+// ---- scoring ----
+
+interface Entry {
+  row: Row;
+  calls: ToolCall[];
+  res: Result | undefined;
+  scored: Scored;
+}
+const entry = (row: Row, calls: ToolCall[], res: Result | undefined): Entry => ({ row, calls, res, scored: score(row, calls, res) });
+
+/** The model's calls. The engine withholds a call when the request reads as "do not do
+ *  this" ("which housewives never…"), which no question here means, so a withheld call
+ *  is taken when it is all there is. */
+const callsOf = (r: Withheld): ToolCall[] => (r.function_calls.length ? r.function_calls : (r.suppressed_calls ?? []));
+
+const tuned: Entry[] = [];
+const rules: Entry[] = [];
+let withheld = 0;
+let failed = 0;
+for (const row of selected) {
+  const r = cache.get(heldOut(row))![row.q]!;
+  if (!r.function_calls.length && r.suppressed_calls?.length) withheld++;
+  if (r.success === false) failed++;
+  const mine = callsOf(r);
+  tuned.push(entry(row, mine, mine[0] ? runTuned(kg, mine[0]) : undefined));
+  const theirs = routeByRules(kg, row.q);
+  rules.push(entry(row, theirs, theirs[0] ? callTool(kg, theirs[0]) : undefined));
+}
+const first = (a: Entry[], b: Entry[]) => a.map((e, i) => (abstains(e.res) ? b[i]! : e));
+const ways: [string, Entry[]][] = [["tuned", tuned], ["rules", rules], ["rules>tuned", first(rules, tuned)], ["tuned>rules", first(tuned, rules)]];
+
+const splits = [...new Set(selected.map((r) => r.split))].sort((a, b) => Number(a === HELD_OUT) - Number(b === HELD_OUT));
+const written = (e: Entry) => e.row.style !== "template";
+for (const s of splits) {
+  for (const [name, entries] of ways) {
+    const part = entries.filter((e) => e.row.split === s);
+    const five = part.filter(written);
+    console.log(`\n== ${name} · ${s} · ${part.length} questions ==`);
+    console.log(table([
+      ["written (five styles)", totals(five.map((e) => e.scored))],
+      ["template", totals(part.filter((e) => !written(e)).map((e) => e.scored))],
+      ["by family, written", null], ...totalsBy(five, (e) => e.row.family, (e) => e.scored).map(([k, t]): [string, Totals] => [`  ${k}`, t]),
+      ["by style", null], ...totalsBy(part, (e) => e.row.style, (e) => e.scored).map(([k, t]): [string, Totals] => [`  ${k}`, t]),
+    ]));
+  }
+  // Where the two disagree, which is right: what a rule for combining them has to go on.
+  const both = tuned.map((t, i) => [t, rules[i]!] as const).filter(([t, r]) => t.row.split === s && written(t) && !abstains(t.res) && !abstains(r.res));
+  const same = both.filter(([t, r]) => JSON.stringify(t.scored.answer) === JSON.stringify(r.scored.answer));
+  const differ = both.filter((pair) => !same.includes(pair));
+  const right = (es: Entry[]) => es.filter((e) => e.scored.outcome === "correct").length;
+  console.log(`\n${s}, written questions both answer: ${both.length}. Same answer: ${same.length}, of which correct ${right(same.map(([t]) => t))}. ` +
+    `Different answers: ${differ.length}, the model right in ${right(differ.map(([t]) => t))}, the rules right in ${right(differ.map(([, r]) => r))}.`);
+  if (verbose && s !== HELD_OUT) {
+    for (const e of tuned.filter((e) => e.row.split === s && e.scored.outcome !== "correct")) {
+      console.log(`\n${e.scored.outcome}  ${e.row.id}\n  ${e.row.q}\n  ${e.calls.map((c) => `${c.name}(${JSON.stringify(c.arguments)})`).join(" ; ") || "(no call)"}\n  ${e.res?.summary ?? ""}`);
+    }
+  }
+}
+console.log(`\nThe engine withheld the call on ${withheld} questions (taken anyway), and failed on ${failed}.`);
+if (splits.includes(HELD_OUT)) console.log(`The ${HELD_OUT} split is held out: only its totals are shown.`);

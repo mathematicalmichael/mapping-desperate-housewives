@@ -1,0 +1,72 @@
+{"form": "t-hop-013", "style": "plain", "q": "Which characters did Matthew Applewhite kill over the course of the show?", "spans": {"people": ["Matthew Applewhite"], "steps": ["kill"]}}
+{"form": "t-hop-013", "style": "chatty", "q": "hey so I just got to the Applewhite storyline, can you tell me who Matthew Applewhite killed?", "spans": {"people": ["Matthew Applewhite"], "steps": ["killed"]}}
+{"form": "t-hop-013", "style": "terse", "q": "matthew applewhite victims", "spans": {"people": ["matthew applewhite"], "steps": ["victims"]}}
+{"form": "t-hop-013", "style": "reworded", "q": "Which people died at the hands of Matthew Applewhite?", "spans": {"people": ["Matthew Applewhite"], "steps": ["died at the hands of"]}}
+{"form": "t-hop-013", "style": "casual-names", "q": "who did matthew kill?", "spans": {"people": ["matthew"], "steps": ["kill"]}}
+{"form": "t-hop-013", "style": "free", "q": "show me everybody Matthew Applewhite has killed", "spans": {"people": ["Matthew Applewhite"], "steps": ["killed"]}}
+{"form": "t-hop-064", "style": "plain", "q": "What are the names of Edie Britt's kids?", "spans": {"people": ["Edie Britt"], "steps": ["kids"]}}
+{"form": "t-hop-064", "style": "chatty", "q": "I keep forgetting that Edie Britt is a mom, so remind me, who are her children?", "spans": {"people": ["Edie Britt"], "steps": ["children"]}}
+{"form": "t-hop-064", "style": "terse", "q": "edie britt children", "spans": {"people": ["edie britt"], "steps": ["children"]}}
+{"form": "t-hop-064", "style": "reworded", "q": "Which characters are the sons and daughters of Edie Britt?", "spans": {"people": ["Edie Britt"], "steps": ["sons and daughters"]}}
+{"form": "t-hop-064", "style": "casual-names", "q": "Who are Edie's kids?", "spans": {"people": ["Edie"], "steps": ["kids"]}}
+{"form": "t-hop-064", "style": "free", "q": "Tell me every child Edie Britt has, step or adopted ones too.", "spans": {"people": ["Edie Britt"], "steps": ["child"]}}
+{"form": "t-hop-068", "style": "plain", "q": "Who was Carlos Solis friends with during the first seven seasons?", "spans": {"people": ["Carlos Solis"], "steps": ["friends with"], "seasons": "the first seven seasons"}}
+{"form": "t-hop-068", "style": "chatty", "q": "ok I'm trying to keep the guys straight, so who counted as a friend of Carlos Solis in seasons 1 through 7?", "spans": {"people": ["Carlos Solis"], "steps": ["friend"], "seasons": "seasons 1 through 7"}}
+{"form": "t-hop-068", "style": "terse", "q": "carlos solis friends s1-7", "spans": {"people": ["carlos solis"], "steps": ["friends"], "seasons": "s1-7"}}
+{"form": "t-hop-068", "style": "reworded", "q": "Which people did Carlos Solis count among his pals before season 8?", "spans": {"people": ["Carlos Solis"], "steps": ["pals"], "seasons": "before season 8"}}
+{"form": "t-hop-068", "style": "casual-names", "q": "Who were Carlos's friends in seasons 1-7?", "spans": {"people": ["Carlos"], "steps": ["friends"], "seasons": "seasons 1-7"}}
+{"form": "t-hop-068", "style": "free", "q": "List the buddies Carlos Solis had from season 1 to season 7.", "spans": {"people": ["Carlos Solis"], "steps": ["buddies"], "seasons": "season 1 to season 7"}}
+{"form": "t-hop-081", "style": "plain", "q": "Who are Preston Scavo's mom and dad?", "spans": {"people": ["Preston Scavo"], "steps": ["mom and dad"]}}
+{"form": "t-hop-081", "style": "chatty", "q": "there are so many kids in that family I lose track, so who are the parents of Preston Scavo?", "spans": {"people": ["Preston Scavo"], "steps": ["parents"]}}
+{"form": "t-hop-081", "style": "terse", "q": "preston scavo parents", "spans": {"people": ["preston scavo"], "steps": ["parents"]}}
+{"form": "t-hop-081", "style": "reworded", "q": "Which characters are mother and father to Preston Scavo?", "spans": {"people": ["Preston Scavo"], "steps": ["mother and father"]}}
+{"form": "t-hop-081", "style": "casual-names", "q": "who are preston's parents?", "spans": {"people": ["preston"], "steps": ["parents"]}}
+{"form": "t-hop-081", "style": "free", "q": "Whose son is Preston Scavo?", "spans": {"people": ["Preston Scavo"], "steps": ["Whose son"]}}
+{"form": "t-hop-099", "style": "plain", "q": "Which characters are Parker Scavo's parents?", "spans": {"people": ["Parker Scavo"], "steps": ["parents"]}}
+{"form": "t-hop-099", "style": "chatty", "q": "my sister and I were arguing about this family, can you settle it and tell me who Parker Scavo's mother and father are?", "spans": {"people": ["Parker Scavo"], "steps": ["mother and father"]}}
+{"form": "t-hop-099", "style": "terse", "q": "parker scavo mom dad", "spans": {"people": ["parker scavo"], "steps": ["mom dad"]}}
+{"form": "t-hop-099", "style": "reworded", "q": "Parker Scavo is the child of which characters?", "spans": {"people": ["Parker Scavo"], "steps": ["child of"]}}
+{"form": "t-hop-099", "style": "casual-names", "q": "who are parker's mom and dad", "spans": {"people": ["parker"], "steps": ["mom and dad"]}}
+{"form": "t-hop-099", "style": "free", "q": "Parker Scavo is one of the younger ones in his family. Who are his folks?", "spans": {"people": ["Parker Scavo"], "steps": ["folks"]}}
+{"form": "t-hop-108", "style": "plain", "q": "Who is Ana Solis connected to through work?", "spans": {"people": ["Ana Solis"], "steps": ["through work"]}}
+{"form": "t-hop-108", "style": "chatty", "q": "so I know Ana Solis had a job or two at some point, who were all the people she had a professional relationship with?", "spans": {"people": ["Ana Solis"], "steps": ["professional relationship with"]}}
+{"form": "t-hop-108", "style": "terse", "q": "ana solis work relationships", "spans": {"people": ["ana solis"], "steps": ["work relationships"]}}
+{"form": "t-hop-108", "style": "reworded", "q": "Which characters were professionally tied to Ana Solis?", "spans": {"people": ["Ana Solis"], "steps": ["professionally tied to"]}}
+{"form": "t-hop-108", "style": "casual-names", "q": "who did ana have work ties with?", "spans": {"people": ["ana"], "steps": ["work ties with"]}}
+{"form": "t-hop-108", "style": "free", "q": "Bosses, coworkers, teachers, anyone like that: give me everyone Ana Solis knew professionally.", "spans": {"people": ["Ana Solis"], "steps": ["knew professionally"]}}
+{"form": "t-hop-147", "style": "plain", "q": "Who did Justin clash with in seasons 3 through 5?", "spans": {"people": ["Justin"], "steps": ["clash with"], "seasons": "seasons 3 through 5"}}
+{"form": "t-hop-147", "style": "chatty", "q": "random question while I'm on a rewatch, who would you say were Justin's enemies from season 3 to season 5?", "spans": {"people": ["Justin"], "steps": ["enemies"], "seasons": "season 3 to season 5"}}
+{"form": "t-hop-147", "style": "terse", "q": "justin enemies s3-5", "spans": {"people": ["justin"], "steps": ["enemies"], "seasons": "s3-5"}}
+{"form": "t-hop-147", "style": "reworded", "q": "Which characters were at odds with Justin, counting only seasons three, four and five?", "spans": {"people": ["Justin"], "steps": ["at odds with"], "seasons": "seasons three, four and five"}}
+{"form": "t-hop-147", "style": "casual-names", "q": "who were justin's foes in seasons 3-5?", "spans": {"people": ["justin"], "steps": ["foes"], "seasons": "seasons 3-5"}}
+{"form": "t-hop-147", "style": "free", "q": "Seasons 3, 4 and 5 only: who had it in for Justin?", "spans": {"people": ["Justin"], "steps": ["had it in for"], "seasons": "Seasons 3, 4 and 5"}}
+{"form": "t-chain2-005", "style": "plain", "q": "Which people had an affair with a friend of Ben Faulkner?", "spans": {"people": ["Ben Faulkner"], "steps": ["friend", "had an affair with"]}}
+{"form": "t-chain2-005", "style": "chatty", "q": "ok gossip time, I want to know who the friends of Ben Faulkner were having affairs with", "spans": {"people": ["Ben Faulkner"], "steps": ["friends", "having affairs with"]}}
+{"form": "t-chain2-005", "style": "terse", "q": "ben faulkner friends affair partners", "spans": {"people": ["ben faulkner"], "steps": ["friends", "affair partners"]}}
+{"form": "t-chain2-005", "style": "reworded", "q": "With whom did the pals of Ben Faulkner carry on affairs?", "spans": {"people": ["Ben Faulkner"], "steps": ["pals", "carry on affairs"]}}
+{"form": "t-chain2-005", "style": "casual-names", "q": "who were ben's friends cheating with?", "spans": {"people": ["ben"], "steps": ["friends", "cheating with"]}}
+{"form": "t-chain2-005", "style": "free", "q": "Ben Faulkner has a few friends. Who did those friends have affairs with?", "spans": {"people": ["Ben Faulkner"], "steps": ["friends", "have affairs with"]}}
+{"form": "t-chain2-020", "style": "plain", "q": "Which characters are enemies of the people Tom Scavo has worked with?", "spans": {"people": ["Tom Scavo"], "steps": ["worked with", "enemies"]}}
+{"form": "t-chain2-020", "style": "chatty", "q": "so thinking about all the places Tom Scavo had a job, who did his coworkers have as enemies?", "spans": {"people": ["Tom Scavo"], "steps": ["coworkers", "enemies"]}}
+{"form": "t-chain2-020", "style": "terse", "q": "tom scavo colleagues enemies", "spans": {"people": ["tom scavo"], "steps": ["colleagues", "enemies"]}}
+{"form": "t-chain2-020", "style": "reworded", "q": "Tom Scavo's colleagues and business partners were at odds with whom?", "spans": {"people": ["Tom Scavo"], "steps": ["colleagues and business partners", "at odds with"]}}
+{"form": "t-chain2-020", "style": "casual-names", "q": "Who were Tommy's coworkers feuding with?", "spans": {"people": ["Tommy"], "steps": ["coworkers", "feuding with"]}}
+{"form": "t-chain2-020", "style": "free", "q": "Think of everyone who has been a coworker of Tom Scavo. Who are their foes?", "spans": {"people": ["Tom Scavo"], "steps": ["coworker", "foes"]}}
+{"form": "t-chain2-060", "style": "plain", "q": "Who are the parents of the people Carlos Solis has divorced?", "spans": {"people": ["Carlos Solis"], "steps": ["divorced", "parents"]}}
+{"form": "t-chain2-060", "style": "chatty", "q": "ok so Carlos Solis has been through a split that went to court, and I'm curious who the mom and dad of his ex-wife are", "spans": {"people": ["Carlos Solis"], "steps": ["ex-wife", "mom and dad"]}}
+{"form": "t-chain2-060", "style": "terse", "q": "carlos solis ex-spouses parents", "spans": {"people": ["carlos solis"], "steps": ["ex-spouses", "parents"]}}
+{"form": "t-chain2-060", "style": "reworded", "q": "Which people are mother or father to anyone Carlos Solis is divorced from?", "spans": {"people": ["Carlos Solis"], "steps": ["divorced from", "mother or father to"]}}
+{"form": "t-chain2-060", "style": "casual-names", "q": "Who are the parents of Mr. Solis's ex-wives?", "spans": {"people": ["Mr. Solis"], "steps": ["ex-wives", "parents"]}}
+{"form": "t-chain2-060", "style": "free", "q": "pull up the parents of anybody Carlos Solis got divorced from", "spans": {"people": ["Carlos Solis"], "steps": ["got divorced from", "parents"]}}
+{"form": "t-chain2-064", "style": "plain", "q": "Who are the ex-husbands and ex-wives of the people who worked for Ben Faulkner?", "spans": {"people": ["Ben Faulkner"], "steps": ["worked for", "ex-husbands and ex-wives"]}}
+{"form": "t-chain2-064", "style": "chatty", "q": "so Ben Faulkner hired a bunch of people on the show, and I'm curious who his employees are divorced from", "spans": {"people": ["Ben Faulkner"], "steps": ["employees", "divorced from"]}}
+{"form": "t-chain2-064", "style": "terse", "q": "ben faulkner employees ex-spouses", "spans": {"people": ["ben faulkner"], "steps": ["employees", "ex-spouses"]}}
+{"form": "t-chain2-064", "style": "reworded", "q": "From whom have members of Ben Faulkner's staff been divorced?", "spans": {"people": ["Ben Faulkner"], "steps": ["staff", "divorced"]}}
+{"form": "t-chain2-064", "style": "casual-names", "q": "who did ben's workers divorce?", "spans": {"people": ["ben"], "steps": ["workers", "divorce"]}}
+{"form": "t-chain2-064", "style": "free", "q": "Ben Faulkner has had people on the payroll. Who are their former spouses?", "spans": {"people": ["Ben Faulkner"], "steps": ["on the payroll", "former spouses"]}}
+{"form": "t-chain2-094", "style": "plain", "q": "Who else is a parent of Edie Britt's children?", "spans": {"people": ["Edie Britt"], "steps": ["children", "parent"]}}
+{"form": "t-chain2-094", "style": "chatty", "q": "ok so I know Edie Britt is a mom, but I never caught who the other parents of her kids are, can you tell me?", "spans": {"people": ["Edie Britt"], "steps": ["kids", "parents"]}}
+{"form": "t-chain2-094", "style": "terse", "q": "edie britt children other parents", "spans": {"people": ["edie britt"], "steps": ["children", "parents"]}}
+{"form": "t-chain2-094", "style": "reworded", "q": "Edie Britt's sons and daughters were mothered or fathered by which characters?", "spans": {"people": ["Edie Britt"], "steps": ["sons and daughters", "mothered or fathered by"]}}
+{"form": "t-chain2-094", "style": "casual-names", "q": "Who are the parents of Ms. Britt's kids?", "spans": {"people": ["Ms. Britt"], "steps": ["kids", "parents"]}}
+{"form": "t-chain2-094", "style": "free", "q": "Edie Britt has offspring. Name their parents.", "spans": {"people": ["Edie Britt"], "steps": ["offspring", "parents"]}}

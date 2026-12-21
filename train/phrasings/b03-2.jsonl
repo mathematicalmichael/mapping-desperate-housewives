@@ -1,0 +1,72 @@
+{"form": "t-chain2-045", "style": "plain", "q": "Who are the parents of the people Gabrielle Solis has dated?", "spans": {"people": ["Gabrielle Solis"], "steps": ["dated", "parents"]}}
+{"form": "t-chain2-045", "style": "chatty", "q": "this is a weird one but who are the moms and dads of everyone Gabrielle Solis ever went out with?", "spans": {"people": ["Gabrielle Solis"], "steps": ["went out with", "moms and dads"]}}
+{"form": "t-chain2-045", "style": "terse", "q": "gabrielle solis boyfriends parents", "spans": {"people": ["gabrielle solis"], "steps": ["boyfriends", "parents"]}}
+{"form": "t-chain2-045", "style": "reworded", "q": "Whose sons or daughters did Gabrielle Solis date?", "spans": {"people": ["Gabrielle Solis"], "steps": ["date", "Whose sons or daughters"]}}
+{"form": "t-chain2-045", "style": "casual-names", "q": "Who are the parents of Gaby's boyfriends?", "spans": {"people": ["Gaby"], "steps": ["boyfriends", "parents"]}}
+{"form": "t-chain2-045", "style": "free", "q": "Think of everyone Gabrielle Solis was dating at some point. Who are their mothers and fathers?", "spans": {"people": ["Gabrielle Solis"], "steps": ["dating", "mothers and fathers"]}}
+{"form": "t-chain2-047", "style": "plain", "q": "What children do Edie Britt's friends have?", "spans": {"people": ["Edie Britt"], "steps": ["friends", "children"]}}
+{"form": "t-chain2-047", "style": "chatty", "q": "just curious, all the people Edie Britt was friends with, who are their kids?", "spans": {"people": ["Edie Britt"], "steps": ["friends with", "kids"]}}
+{"form": "t-chain2-047", "style": "terse", "q": "edie britt friends kids", "spans": {"people": ["edie britt"], "steps": ["friends", "kids"]}}
+{"form": "t-chain2-047", "style": "reworded", "q": "Which characters are the offspring of Edie Britt's pals?", "spans": {"people": ["Edie Britt"], "steps": ["pals", "offspring"]}}
+{"form": "t-chain2-047", "style": "casual-names", "q": "Who are the kids of edie's friends?", "spans": {"people": ["edie"], "steps": ["friends", "kids"]}}
+{"form": "t-chain2-047", "style": "free", "q": "Show me every son or daughter of a friend of Edie Britt.", "spans": {"people": ["Edie Britt"], "steps": ["friend", "son or daughter"]}}
+{"form": "t-chain2-077", "style": "plain", "q": "Who are the children of the people Edie Britt is divorced from?", "spans": {"people": ["Edie Britt"], "steps": ["divorced from", "children"]}}
+{"form": "t-chain2-077", "style": "chatty", "q": "ok she's been through this a couple of times I think, so who are the kids of Edie Britt's ex-husbands?", "spans": {"people": ["Edie Britt"], "steps": ["ex-husbands", "kids"]}}
+{"form": "t-chain2-077", "style": "terse", "q": "edie britt ex-spouses children", "spans": {"people": ["edie britt"], "steps": ["ex-spouses", "children"]}}
+{"form": "t-chain2-077", "style": "reworded", "q": "Which characters are sons or daughters of a former spouse of Edie Britt?", "spans": {"people": ["Edie Britt"], "steps": ["former spouse", "sons or daughters"]}}
+{"form": "t-chain2-077", "style": "casual-names", "q": "Who are the children of Ms. Britt's ex husbands?", "spans": {"people": ["Ms. Britt"], "steps": ["ex husbands", "children"]}}
+{"form": "t-chain2-077", "style": "free", "q": "Edie Britt got divorced more than once, I think. What kids do those exes have?", "spans": {"people": ["Edie Britt"], "steps": ["divorced", "kids"]}}
+{"form": "t-chain2-097", "style": "plain", "q": "Who have Lynette Scavo's kids had affairs with?", "spans": {"people": ["Lynette Scavo"], "steps": ["kids", "had affairs with"]}}
+{"form": "t-chain2-097", "style": "chatty", "q": "ok this sounds scandalous, but who did the children of Lynette Scavo end up having an affair with?", "spans": {"people": ["Lynette Scavo"], "steps": ["children", "having an affair with"]}}
+{"form": "t-chain2-097", "style": "terse", "q": "lynette scavo children affairs", "spans": {"people": ["lynette scavo"], "steps": ["children", "affairs"]}}
+{"form": "t-chain2-097", "style": "reworded", "q": "With whom were the sons and daughters of Lynette Scavo involved in an affair?", "spans": {"people": ["Lynette Scavo"], "steps": ["sons and daughters", "involved in an affair"]}}
+{"form": "t-chain2-097", "style": "casual-names", "q": "Who did Lynnette's kids cheat with?", "spans": {"people": ["Lynnette"], "steps": ["kids", "cheat with"]}}
+{"form": "t-chain2-097", "style": "free", "q": "Whose affair partner was one of Lynette Scavo's children?", "spans": {"people": ["Lynette Scavo"], "steps": ["children", "affair partner"]}}
+{"form": "t-chain2-102", "style": "plain", "q": "Who employed the people Lucy Blackburn was in conflict with?", "spans": {"people": ["Lucy Blackburn"], "steps": ["in conflict with", "employed"]}}
+{"form": "t-chain2-102", "style": "chatty", "q": "I was wondering about the enemies Lucy Blackburn made, like who were they working for?", "spans": {"people": ["Lucy Blackburn"], "steps": ["enemies", "working for"]}}
+{"form": "t-chain2-102", "style": "terse", "q": "lucy blackburn enemies bosses", "spans": {"people": ["lucy blackburn"], "steps": ["enemies", "bosses"]}}
+{"form": "t-chain2-102", "style": "reworded", "q": "Lucy Blackburn's rivals and foes were employed by which characters?", "spans": {"people": ["Lucy Blackburn"], "steps": ["rivals and foes", "employed by"]}}
+{"form": "t-chain2-102", "style": "casual-names", "q": "Who are the bosses of Lucy's enemies?", "spans": {"people": ["Lucy"], "steps": ["enemies", "bosses"]}}
+{"form": "t-chain2-102", "style": "free", "q": "Lucy Blackburn clashed with some people. Who were their employers?", "spans": {"people": ["Lucy Blackburn"], "steps": ["clashed with", "employers"]}}
+{"form": "t-chain2-105", "style": "plain", "q": "Who were the enemies of the people Katherine Mayfair dated?", "spans": {"people": ["Katherine Mayfair"], "steps": ["dated", "enemies"]}}
+{"form": "t-chain2-105", "style": "chatty", "q": "ok I'm deep in a rewatch and wondering, the guys Katherine Mayfair went out with, who did they have beef with?", "spans": {"people": ["Katherine Mayfair"], "steps": ["went out with", "have beef with"]}}
+{"form": "t-chain2-105", "style": "terse", "q": "katherine mayfair boyfriends enemies", "spans": {"people": ["katherine mayfair"], "steps": ["boyfriends", "enemies"]}}
+{"form": "t-chain2-105", "style": "reworded", "q": "Which characters were in conflict with someone Katherine Mayfair was dating?", "spans": {"people": ["Katherine Mayfair"], "steps": ["dating", "in conflict with"]}}
+{"form": "t-chain2-105", "style": "casual-names", "q": "Who were Katherine's boyfriends' enemies?", "spans": {"people": ["Katherine"], "steps": ["boyfriends", "enemies"]}}
+{"form": "t-chain2-105", "style": "free", "q": "Whose foes were the people that Katherine Mayfair dated?", "spans": {"people": ["Katherine Mayfair"], "steps": ["dated", "foes"]}}
+{"form": "t-chain2-108", "style": "plain", "q": "Who are the friends of the people Karen McCluskey has been romantically involved with?", "spans": {"people": ["Karen McCluskey"], "steps": ["romantically involved with", "friends"]}}
+{"form": "t-chain2-108", "style": "chatty", "q": "aw I love her, so tell me, the love interests Karen McCluskey had, who were they friends with?", "spans": {"people": ["Karen McCluskey"], "steps": ["love interests", "friends with"]}}
+{"form": "t-chain2-108", "style": "terse", "q": "karen mccluskey romantic partners friends", "spans": {"people": ["karen mccluskey"], "steps": ["romantic partners", "friends"]}}
+{"form": "t-chain2-108", "style": "reworded", "q": "Which characters were befriended by someone Karen McCluskey dated or had an affair with?", "spans": {"people": ["Karen McCluskey"], "steps": ["dated or had an affair with", "befriended by"]}}
+{"form": "t-chain2-108", "style": "casual-names", "q": "Who are the pals of Mrs. McCluskey's boyfriends and flings?", "spans": {"people": ["Mrs. McCluskey"], "steps": ["boyfriends and flings", "pals"]}}
+{"form": "t-chain2-108", "style": "free", "q": "Karen McCluskey had a romance or two. Who were those people's buddies?", "spans": {"people": ["Karen McCluskey"], "steps": ["romance", "buddies"]}}
+{"form": "t-chain2-112", "style": "plain", "q": "Who were the employees of Katherine Mayfair's friends?", "spans": {"people": ["Katherine Mayfair"], "steps": ["friends", "employees"]}}
+{"form": "t-chain2-112", "style": "chatty", "q": "bit of a random one, but who are all the people that worked for somebody Katherine Mayfair was friends with?", "spans": {"people": ["Katherine Mayfair"], "steps": ["friends with", "worked for"]}}
+{"form": "t-chain2-112", "style": "terse", "q": "katherine mayfair friends staff", "spans": {"people": ["katherine mayfair"], "steps": ["friends", "staff"]}}
+{"form": "t-chain2-112", "style": "reworded", "q": "Which characters were employed by a friend of Katherine Mayfair?", "spans": {"people": ["Katherine Mayfair"], "steps": ["friend", "employed by"]}}
+{"form": "t-chain2-112", "style": "casual-names", "q": "Who's on the payroll of Kathy's friends?", "spans": {"people": ["Kathy"], "steps": ["friends", "on the payroll of"]}}
+{"form": "t-chain2-112", "style": "free", "q": "Whose bosses were friends of Katherine Mayfair?", "spans": {"people": ["Katherine Mayfair"], "steps": ["friends", "bosses"]}}
+{"form": "t-chain2-127", "style": "plain", "q": "Who else have Alma Hodge's husbands been married to?", "spans": {"people": ["Alma Hodge"], "steps": ["husbands", "married to"]}}
+{"form": "t-chain2-127", "style": "chatty", "q": "ok so thinking about whoever Alma Hodge married, who were that person's other spouses?", "spans": {"people": ["Alma Hodge"], "steps": ["married", "spouses"]}}
+{"form": "t-chain2-127", "style": "terse", "q": "alma hodge spouses other marriages", "spans": {"people": ["alma hodge"], "steps": ["spouses", "marriages"]}}
+{"form": "t-chain2-127", "style": "reworded", "q": "Which characters were wed to a person who was at some point Alma Hodge's spouse?", "spans": {"people": ["Alma Hodge"], "steps": ["spouse", "wed to"]}}
+{"form": "t-chain2-127", "style": "casual-names", "q": "Who are the wives of Alma's husbands?", "spans": {"people": ["Alma"], "steps": ["husbands", "wives"]}}
+{"form": "t-chain2-127", "style": "free", "q": "Alma Hodge's husband, or husbands. Who else did they tie the knot with?", "spans": {"people": ["Alma Hodge"], "steps": ["husband", "tie the knot with"]}}
+{"form": "t-chain2-128", "style": "plain", "q": "Who were the bosses of Carmen Sanchez's enemies?", "spans": {"people": ["Carmen Sanchez"], "steps": ["enemies", "bosses"]}}
+{"form": "t-chain2-128", "style": "chatty", "q": "hmm ok so the people Carmen Sanchez was at odds with, do we know who they worked for?", "spans": {"people": ["Carmen Sanchez"], "steps": ["at odds with", "worked for"]}}
+{"form": "t-chain2-128", "style": "terse", "q": "carmen sanchez enemies employers", "spans": {"people": ["carmen sanchez"], "steps": ["enemies", "employers"]}}
+{"form": "t-chain2-128", "style": "reworded", "q": "The adversaries of Carmen Sanchez were employed by which characters?", "spans": {"people": ["Carmen Sanchez"], "steps": ["adversaries", "employed by"]}}
+{"form": "t-chain2-128", "style": "casual-names", "q": "Who did Carmen's enemies work for?", "spans": {"people": ["Carmen"], "steps": ["enemies", "work for"]}}
+{"form": "t-chain2-128", "style": "free", "q": "show me who employed anyone that Carmen Sanchez feuded with", "spans": {"people": ["Carmen Sanchez"], "steps": ["feuded with", "employed"]}}
+{"form": "t-chain2-142", "style": "plain", "q": "Who was killed by the people Lucy Blackburn worked for?", "spans": {"people": ["Lucy Blackburn"], "steps": ["worked for", "killed by"]}}
+{"form": "t-chain2-142", "style": "chatty", "q": "ok dark question, but who did the bosses of Lucy Blackburn end up killing?", "spans": {"people": ["Lucy Blackburn"], "steps": ["bosses", "killing"]}}
+{"form": "t-chain2-142", "style": "terse", "q": "lucy blackburn boss victims", "spans": {"people": ["lucy blackburn"], "steps": ["boss", "victims"]}}
+{"form": "t-chain2-142", "style": "reworded", "q": "Which characters died at the hands of someone who employed Lucy Blackburn?", "spans": {"people": ["Lucy Blackburn"], "steps": ["employed", "died at the hands of"]}}
+{"form": "t-chain2-142", "style": "casual-names", "q": "Who got killed by Lucy's employers?", "spans": {"people": ["Lucy"], "steps": ["employers", "killed by"]}}
+{"form": "t-chain2-142", "style": "free", "q": "Lucy Blackburn worked for somebody. Who did that somebody kill?", "spans": {"people": ["Lucy Blackburn"], "steps": ["worked for", "kill"]}}
+{"form": "t-chain3-005", "style": "plain", "q": "Who have the lovers of Lydia Lindquist's love interests been romantically involved with?", "spans": {"people": ["Lydia Lindquist"], "steps": ["love interests", "lovers", "romantically involved with"]}}
+{"form": "t-chain3-005", "style": "chatty", "q": "this is like six degrees of romance lol, so the people Lydia Lindquist had a fling or relationship with, and then the people those folks got involved with romantically, who were THEIR love interests?", "spans": {"people": ["Lydia Lindquist"], "steps": ["had a fling or relationship with", "got involved with romantically", "love interests"]}}
+{"form": "t-chain3-005", "style": "terse", "q": "lydia lindquist flings their romantic partners their love interests", "spans": {"people": ["lydia lindquist"], "steps": ["flings", "romantic partners", "love interests"]}}
+{"form": "t-chain3-005", "style": "reworded", "q": "With whom did the sweethearts of Lydia Lindquist's romantic partners have a romance?", "spans": {"people": ["Lydia Lindquist"], "steps": ["romantic partners", "sweethearts", "have a romance"]}}
+{"form": "t-chain3-005", "style": "casual-names", "q": "Who did the romantic partners of Lydia's love interests date or have a fling with?", "spans": {"people": ["Lydia"], "steps": ["love interests", "romantic partners", "date or have a fling with"]}}
+{"form": "t-chain3-005", "style": "free", "q": "Start with Lydia Lindquist's romances. Then the people those people were romantically involved with. Who did that last bunch date or have affairs with?", "spans": {"people": ["Lydia Lindquist"], "steps": ["romances", "romantically involved with", "date or have affairs with"]}}

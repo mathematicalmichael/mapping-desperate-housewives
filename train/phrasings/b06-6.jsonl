@@ -1,0 +1,72 @@
+{"form": "t-grouplist-027", "style": "plain", "q": "Who are the villains divorced from in seasons 3 and 7?", "spans": {"group": "villains", "steps": ["divorced from"], "seasons": "seasons 3 and 7"}}
+{"form": "t-grouplist-027", "style": "chatty", "q": "I'm putting together a rewatch post about season 3 and season 7, who were the ex-husbands and ex-wives of the bad guys in those two?", "spans": {"group": "bad guys", "steps": ["ex-husbands and ex-wives"], "seasons": "season 3 and season 7"}}
+{"form": "t-grouplist-027", "style": "terse", "q": "villains ex-spouses seasons 3 and 7", "spans": {"group": "villains", "steps": ["ex-spouses"], "seasons": "seasons 3 and 7"}}
+{"form": "t-grouplist-027", "style": "reworded", "q": "Counting only seasons three and seven, which people had an antagonist as a former spouse?", "spans": {"group": "antagonist", "steps": ["former spouse"], "seasons": "seasons three and seven"}}
+{"form": "t-grouplist-027", "style": "casual-names", "q": "who did the baddies divorce in s3 and s7?", "spans": {"group": "baddies", "steps": ["divorce"], "seasons": "s3 and s7"}}
+{"form": "t-grouplist-027", "style": "free", "q": "Show me whoever the villains had split from by divorce in seasons 3 and 7.", "spans": {"group": "villains", "steps": ["split from by divorce"], "seasons": "seasons 3 and 7"}}
+{"form": "t-relationships-005", "style": "plain", "q": "What affairs were going on in season 2?", "spans": {"steps": ["affairs"], "seasons": "season 2"}}
+{"form": "t-relationships-005", "style": "chatty", "q": "can you run through every affair that happened in season 2, it was peak scandal for me", "spans": {"steps": ["affair"], "seasons": "season 2"}}
+{"form": "t-relationships-005", "style": "terse", "q": "season 2 affairs list", "spans": {"steps": ["affairs"], "seasons": "season 2"}}
+{"form": "t-relationships-005", "style": "reworded", "q": "Which pairs of characters were cheating together during the second season?", "spans": {"steps": ["cheating together"], "seasons": "the second season"}}
+{"form": "t-relationships-005", "style": "casual-names", "q": "who was sneaking around with who in s2?", "spans": {"steps": ["sneaking around with"], "seasons": "s2"}}
+{"form": "t-relationships-005", "style": "free", "q": "Show me all the season 2 infidelity.", "spans": {"steps": ["infidelity"], "seasons": "season 2"}}
+{"form": "t-relationships-027", "style": "plain", "q": "Which couples were married from season 4 onward?", "spans": {"steps": ["married"], "seasons": "season 4 onward"}}
+{"form": "t-relationships-027", "style": "chatty", "q": "I want to make a chart of every marriage on the show after season 3, can you give me all of them?", "spans": {"steps": ["marriage"], "seasons": "after season 3"}}
+{"form": "t-relationships-027", "style": "terse", "q": "marriages seasons 4-8", "spans": {"steps": ["marriages"], "seasons": "seasons 4-8"}}
+{"form": "t-relationships-027", "style": "reworded", "q": "Who was wed to whom in seasons 4 through 8?", "spans": {"steps": ["wed to"], "seasons": "seasons 4 through 8"}}
+{"form": "t-relationships-027", "style": "casual-names", "q": "who's hitched to who from s4 on?", "spans": {"steps": ["hitched to"], "seasons": "s4 on"}}
+{"form": "t-relationships-027", "style": "free", "q": "Season 4 and everything after it: list every married couple.", "spans": {"steps": ["married couple"], "seasons": "Season 4 and everything after it"}}
+{"form": "t-relationships-029", "style": "plain", "q": "Who killed whom in season 8?", "spans": {"steps": ["killed"], "seasons": "season 8"}}
+{"form": "t-relationships-029", "style": "chatty", "q": "no spoilers needed for earlier stuff, I just want the full rundown of the killings that take place in season 8", "spans": {"steps": ["killings"], "seasons": "season 8"}}
+{"form": "t-relationships-029", "style": "terse", "q": "season 8 killings", "spans": {"steps": ["killings"], "seasons": "season 8"}}
+{"form": "t-relationships-029", "style": "reworded", "q": "Which characters took another's life during the eighth season?", "spans": {"steps": ["took another's life"], "seasons": "the eighth season"}}
+{"form": "t-relationships-029", "style": "casual-names", "q": "who offed who in s8?", "spans": {"steps": ["offed"], "seasons": "s8"}}
+{"form": "t-relationships-029", "style": "free", "q": "Give me every case of one character killing another in season eight.", "spans": {"steps": ["killing"], "seasons": "season eight"}}
+{"form": "t-kin-001", "style": "plain", "q": "Who are the brothers and sisters of Orson Hodge?", "spans": {"people": ["Orson Hodge"], "steps": ["brothers and sisters"]}}
+{"form": "t-kin-001", "style": "chatty", "q": "I know some of his family turns up eventually, so who are Orson Hodge's siblings?", "spans": {"people": ["Orson Hodge"], "steps": ["siblings"]}}
+{"form": "t-kin-001", "style": "terse", "q": "orson hodge siblings", "spans": {"people": ["orson hodge"], "steps": ["siblings"]}}
+{"form": "t-kin-001", "style": "reworded", "q": "Orson Hodge is a brother to which characters?", "spans": {"people": ["Orson Hodge"], "steps": ["brother to"]}}
+{"form": "t-kin-001", "style": "casual-names", "q": "who are orson's sibs?", "spans": {"people": ["orson"], "steps": ["sibs"]}}
+{"form": "t-kin-001", "style": "free", "q": "Any brother or sister of Orson Hodge, half or step included: name them.", "spans": {"people": ["Orson Hodge"], "steps": ["brother or sister"]}}
+{"form": "t-kin-002", "style": "plain", "q": "Which characters are siblings of Alma Hodge?", "spans": {"people": ["Alma Hodge"], "steps": ["siblings"]}}
+{"form": "t-kin-002", "style": "chatty", "q": "she's such a mystery to me, so I'd like to know who Alma Hodge's brothers or sisters are", "spans": {"people": ["Alma Hodge"], "steps": ["brothers or sisters"]}}
+{"form": "t-kin-002", "style": "terse", "q": "alma hodge brothers sisters", "spans": {"people": ["alma hodge"], "steps": ["brothers sisters"]}}
+{"form": "t-kin-002", "style": "reworded", "q": "With whom does Alma Hodge share the bond of sibling, half and step ties included?", "spans": {"people": ["Alma Hodge"], "steps": ["sibling"]}}
+{"form": "t-kin-002", "style": "casual-names", "q": "who are alma's siblings?", "spans": {"people": ["alma"], "steps": ["siblings"]}}
+{"form": "t-kin-002", "style": "free", "q": "List Alma Hodge's sisters and brothers for me.", "spans": {"people": ["Alma Hodge"], "steps": ["sisters and brothers"]}}
+{"form": "t-kin-015", "style": "plain", "q": "Who are Addison Prudy's grandmothers and grandfathers?", "spans": {"people": ["Addison Prudy"], "steps": ["grandmothers and grandfathers"]}}
+{"form": "t-kin-015", "style": "chatty", "q": "this might be too deep a cut, but do we know who the grandparents of Addison Prudy are?", "spans": {"people": ["Addison Prudy"], "steps": ["grandparents"]}}
+{"form": "t-kin-015", "style": "terse", "q": "addison prudy grandparents", "spans": {"people": ["addison prudy"], "steps": ["grandparents"]}}
+{"form": "t-kin-015", "style": "reworded", "q": "Addison Prudy is a grandchild of which characters?", "spans": {"people": ["Addison Prudy"], "steps": ["grandchild of"]}}
+{"form": "t-kin-015", "style": "casual-names", "q": "who are addison's grandma and grandpa?", "spans": {"people": ["addison"], "steps": ["grandma and grandpa"]}}
+{"form": "t-kin-015", "style": "free", "q": "Go two generations up from Addison Prudy. Who is there?", "spans": {"people": ["Addison Prudy"], "steps": ["two generations up"]}}
+{"form": "t-kin-022", "style": "plain", "q": "Who are Karen McCluskey's relatives by marriage?", "spans": {"people": ["Karen McCluskey"], "steps": ["relatives by marriage"]}}
+{"form": "t-kin-022", "style": "chatty", "q": "ok so I was thinking about her family the other day, who counts as an in-law of Karen McCluskey?", "spans": {"people": ["Karen McCluskey"], "steps": ["in-law"]}}
+{"form": "t-kin-022", "style": "terse", "q": "karen mccluskey in-laws", "spans": {"people": ["karen mccluskey"], "steps": ["in-laws"]}}
+{"form": "t-kin-022", "style": "reworded", "q": "Which characters are kin by marriage to Karen McCluskey?", "spans": {"people": ["Karen McCluskey"], "steps": ["kin by marriage"]}}
+{"form": "t-kin-022", "style": "casual-names", "q": "who are mccluskey's inlaws", "spans": {"people": ["mccluskey"], "steps": ["inlaws"]}}
+{"form": "t-kin-022", "style": "free", "q": "Name the in-laws Karen McCluskey has, on her spouse's side and through her own family's marriages.", "spans": {"people": ["Karen McCluskey"], "steps": ["in-laws"]}}
+{"form": "t-kin-029", "style": "plain", "q": "Which characters are grandparents to Benjamin Katz?", "spans": {"people": ["Benjamin Katz"], "steps": ["grandparents"]}}
+{"form": "t-kin-029", "style": "chatty", "q": "the baby storyline confused me a lot, so who are the grandma and grandpa of Benjamin Katz supposed to be?", "spans": {"people": ["Benjamin Katz"], "steps": ["grandma and grandpa"]}}
+{"form": "t-kin-029", "style": "terse", "q": "benjamin katz grandparents", "spans": {"people": ["benjamin katz"], "steps": ["grandparents"]}}
+{"form": "t-kin-029", "style": "reworded", "q": "Benjamin Katz counts which people as a grandmother or grandfather?", "spans": {"people": ["Benjamin Katz"], "steps": ["grandmother or grandfather"]}}
+{"form": "t-kin-029", "style": "casual-names", "q": "who are benjy's grandparents?", "spans": {"people": ["benjy"], "steps": ["grandparents"]}}
+{"form": "t-kin-029", "style": "free", "q": "Whose grandson is Benjamin Katz?", "spans": {"people": ["Benjamin Katz"], "steps": ["Whose grandson"]}}
+{"form": "t-kin-039", "style": "plain", "q": "Which characters are grandchildren of Danny Bolen?", "spans": {"people": ["Danny Bolen"], "steps": ["grandchildren"]}}
+{"form": "t-kin-039", "style": "chatty", "q": "odd thing to ask about a teenager I know, but who are listed as Danny Bolen's grandkids?", "spans": {"people": ["Danny Bolen"], "steps": ["grandkids"]}}
+{"form": "t-kin-039", "style": "terse", "q": "danny bolen grandchildren", "spans": {"people": ["danny bolen"], "steps": ["grandchildren"]}}
+{"form": "t-kin-039", "style": "reworded", "q": "Which characters is Danny Bolen a grandparent of?", "spans": {"people": ["Danny Bolen"], "steps": ["grandparent of"]}}
+{"form": "t-kin-039", "style": "casual-names", "q": "who are danny's grandsons and granddaughters?", "spans": {"people": ["danny"], "steps": ["grandsons and granddaughters"]}}
+{"form": "t-kin-039", "style": "free", "q": "Go down two generations from Danny Bolen and tell me who you find.", "spans": {"people": ["Danny Bolen"], "steps": ["down two generations"]}}
+{"form": "t-yesno-008", "style": "plain", "q": "Is Gabrielle Solis friends with Maria Scott?", "spans": {"people": ["Gabrielle Solis", "Maria Scott"], "steps": ["friends"]}}
+{"form": "t-yesno-008", "style": "chatty", "q": "hey so I was wondering, would you say Gabrielle Solis and Maria Scott were ever actually friends on the show?", "spans": {"people": ["Gabrielle Solis", "Maria Scott"], "steps": ["friends"]}}
+{"form": "t-yesno-008", "style": "terse", "q": "gabrielle solis maria scott friends yes or no", "spans": {"people": ["gabrielle solis", "maria scott"], "steps": ["friends"]}}
+{"form": "t-yesno-008", "style": "reworded", "q": "Does a friendship exist between Maria Scott and Gabrielle Solis?", "spans": {"people": ["Gabrielle Solis", "Maria Scott"], "steps": ["friendship"]}}
+{"form": "t-yesno-008", "style": "casual-names", "q": "are gaby and maria buddies?", "spans": {"people": ["gaby", "maria"], "steps": ["buddies"]}}
+{"form": "t-yesno-008", "style": "free", "q": "Gabrielle Solis and Maria Scott. Pals or not?", "spans": {"people": ["Gabrielle Solis", "Maria Scott"], "steps": ["Pals"]}}
+{"form": "t-topic-021", "style": "plain", "q": "Who was the main suspect in the police investigation?", "spans": {"topic": "police investigation"}}
+{"form": "t-topic-021", "style": "chatty", "q": "I remember a detective getting more and more fixated on one guy, who was involved in that investigation?", "spans": {"topic": "investigation"}}
+{"form": "t-topic-021", "style": "terse", "q": "detective case suspect", "spans": {"topic": "detective case"}}
+{"form": "t-topic-021", "style": "reworded", "q": "Which characters were caught up in a detective's inquiry?", "spans": {"topic": "detective's inquiry"}}
+{"form": "t-topic-021", "style": "casual-names", "q": "who got investigated by the cops?", "spans": {"topic": "investigated by the cops"}}
+{"form": "t-topic-021", "style": "free", "q": "Show me anyone who was under investigation by a detective.", "spans": {"topic": "under investigation"}}

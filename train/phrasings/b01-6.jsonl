@@ -1,0 +1,72 @@
+{"form": "t-relationships-017", "style": "plain", "q": "What are all the dating relationships among the characters?", "spans": {"steps": ["dating"]}}
+{"form": "t-relationships-017", "style": "chatty", "q": "I want the full picture for my rewatch notes, so who was going out with who on this show?", "spans": {"steps": ["going out with"]}}
+{"form": "t-relationships-017", "style": "terse", "q": "dating couples list", "spans": {"steps": ["dating"]}}
+{"form": "t-relationships-017", "style": "reworded", "q": "Give every pairing in which two characters went out with one another.", "spans": {"steps": ["went out with"]}}
+{"form": "t-relationships-017", "style": "casual-names", "q": "Show all the couples who were seeing each other.", "spans": {"steps": ["seeing each other"]}}
+{"form": "t-relationships-017", "style": "free", "q": "Who dated whom? I want all of them.", "spans": {"steps": ["dated"]}}
+{"form": "t-relationships-030", "style": "plain", "q": "Which characters were coworkers in season 2?", "spans": {"steps": ["coworkers"], "seasons": "season 2"}}
+{"form": "t-relationships-030", "style": "chatty", "q": "kinda niche I know, but which people were colleagues of each other in season 2?", "spans": {"steps": ["colleagues"], "seasons": "season 2"}}
+{"form": "t-relationships-030", "style": "terse", "q": "coworker pairs season 2", "spans": {"steps": ["coworker"], "seasons": "season 2"}}
+{"form": "t-relationships-030", "style": "reworded", "q": "Throughout the second season, which pairs of characters worked alongside one another?", "spans": {"steps": ["worked alongside"], "seasons": "the second season"}}
+{"form": "t-relationships-030", "style": "casual-names", "q": "Who were workmates in season 2?", "spans": {"steps": ["workmates"], "seasons": "season 2"}}
+{"form": "t-relationships-030", "style": "free", "q": "Season 2 only: list every co-worker relationship.", "spans": {"steps": ["co-worker"], "seasons": "Season 2"}}
+{"form": "t-relationships-035", "style": "plain", "q": "Which affairs happened in seasons 6 and 7?", "spans": {"steps": ["affairs"], "seasons": "seasons 6 and 7"}}
+{"form": "t-relationships-035", "style": "chatty", "q": "ok spill, who was having an affair with who in seasons 6 to 7?", "spans": {"steps": ["having an affair with"], "seasons": "seasons 6 to 7"}}
+{"form": "t-relationships-035", "style": "terse", "q": "affairs s6-7", "spans": {"steps": ["affairs"], "seasons": "s6-7"}}
+{"form": "t-relationships-035", "style": "reworded", "q": "Which pairs of characters were carrying on an affair during the sixth and seventh seasons?", "spans": {"steps": ["affair"], "seasons": "the sixth and seventh seasons"}}
+{"form": "t-relationships-035", "style": "casual-names", "q": "Who was cheating with who in season 6 and season 7?", "spans": {"steps": ["cheating with"], "seasons": "season 6 and season 7"}}
+{"form": "t-relationships-035", "style": "free", "q": "Show me every affair on record for seasons six and seven.", "spans": {"steps": ["affair"], "seasons": "seasons six and seven"}}
+{"form": "t-relationships-037", "style": "plain", "q": "Who was dating whom from season 4 onward?", "spans": {"steps": ["dating"], "seasons": "season 4 onward"}}
+{"form": "t-relationships-037", "style": "chatty", "q": "I skipped the early years on this rewatch, so which couples were going out in seasons 4 through 8?", "spans": {"steps": ["going out"], "seasons": "seasons 4 through 8"}}
+{"form": "t-relationships-037", "style": "terse", "q": "dating relationships s4-8", "spans": {"steps": ["dating"], "seasons": "s4-8"}}
+{"form": "t-relationships-037", "style": "reworded", "q": "Which pairings of people who dated can be found in the fourth season or later?", "spans": {"steps": ["dated"], "seasons": "the fourth season or later"}}
+{"form": "t-relationships-037", "style": "casual-names", "q": "Who's been on dates with who since season 4?", "spans": {"steps": ["on dates with"], "seasons": "since season 4"}}
+{"form": "t-relationships-037", "style": "free", "q": "Seasons 4 to 8. All the dating pairs, please.", "spans": {"steps": ["dating"], "seasons": "Seasons 4 to 8"}}
+{"form": "t-kin-011", "style": "plain", "q": "Who are the brothers and sisters of Lee McDermott?", "spans": {"people": ["Lee McDermott"], "steps": ["brothers and sisters"]}}
+{"form": "t-kin-011", "style": "chatty", "q": "random curiosity while watching tonight, who are Lee McDermott's siblings, half and step ones included?", "spans": {"people": ["Lee McDermott"], "steps": ["siblings"]}}
+{"form": "t-kin-011", "style": "terse", "q": "lee mcdermott siblings", "spans": {"people": ["lee mcdermott"], "steps": ["siblings"]}}
+{"form": "t-kin-011", "style": "reworded", "q": "Lee McDermott is a brother to which characters?", "spans": {"people": ["Lee McDermott"], "steps": ["brother to"]}}
+{"form": "t-kin-011", "style": "casual-names", "q": "Who are Lee's brothers or sisters?", "spans": {"people": ["Lee"], "steps": ["brothers or sisters"]}}
+{"form": "t-kin-011", "style": "free", "q": "Lee McDermott's sibs, full, half or step. Who are they?", "spans": {"people": ["Lee McDermott"], "steps": ["sibs"]}}
+{"form": "t-kin-019", "style": "plain", "q": "Which characters are grandparents to Stella Wingfield?", "spans": {"people": ["Stella Wingfield"], "steps": ["grandparents"]}}
+{"form": "t-kin-019", "style": "chatty", "q": "going way up the family tree here, who are Stella Wingfield's own grandparents?", "spans": {"people": ["Stella Wingfield"], "steps": ["grandparents"]}}
+{"form": "t-kin-019", "style": "terse", "q": "stella wingfield grandparents", "spans": {"people": ["stella wingfield"], "steps": ["grandparents"]}}
+{"form": "t-kin-019", "style": "reworded", "q": "Stella Wingfield is a grandchild of which people?", "spans": {"people": ["Stella Wingfield"], "steps": ["grandchild of"]}}
+{"form": "t-kin-019", "style": "casual-names", "q": "Who are Stella's grandma and grandpa?", "spans": {"people": ["Stella"], "steps": ["grandma and grandpa"]}}
+{"form": "t-kin-019", "style": "free", "q": "Whose granddaughter is Stella Wingfield?", "spans": {"people": ["Stella Wingfield"], "steps": ["granddaughter"]}}
+{"form": "t-yesno-011", "style": "plain", "q": "Were Karen McCluskey and Paul Young enemies at any point?", "spans": {"people": ["Karen McCluskey", "Paul Young"], "steps": ["enemies"]}}
+{"form": "t-yesno-011", "style": "chatty", "q": "I can't remember if those two ever clashed, so was Karen McCluskey ever actually an enemy of Paul Young?", "spans": {"people": ["Karen McCluskey", "Paul Young"], "steps": ["enemy"]}}
+{"form": "t-yesno-011", "style": "terse", "q": "karen mccluskey paul young enemies yes or no", "spans": {"people": ["karen mccluskey", "paul young"], "steps": ["enemies"]}}
+{"form": "t-yesno-011", "style": "reworded", "q": "Is there any record of Paul Young being at odds with Karen McCluskey?", "spans": {"people": ["Karen McCluskey", "Paul Young"], "steps": ["at odds with"]}}
+{"form": "t-yesno-011", "style": "casual-names", "q": "Was Mrs. McCluskey ever enemies with Paul?", "spans": {"people": ["Mrs. McCluskey", "Paul"], "steps": ["enemies"]}}
+{"form": "t-yesno-011", "style": "free", "q": "Karen McCluskey and Paul Young. Foes or not?", "spans": {"people": ["Karen McCluskey", "Paul Young"], "steps": ["Foes"]}}
+{"form": "t-yesno-034", "style": "plain", "q": "Did Katherine Mayfair and Tim have an affair?", "spans": {"people": ["Tim", "Katherine Mayfair"], "steps": ["have an affair"]}}
+{"form": "t-yesno-034", "style": "chatty", "q": "wait I need to confirm something before I embarrass myself in the fan group, was Tim having an affair with Katherine Mayfair?", "spans": {"people": ["Tim", "Katherine Mayfair"], "steps": ["having an affair with"]}}
+{"form": "t-yesno-034", "style": "terse", "q": "tim katherine mayfair affair true or false", "spans": {"people": ["tim", "katherine mayfair"], "steps": ["affair"]}}
+{"form": "t-yesno-034", "style": "reworded", "q": "Was Katherine Mayfair ever involved in an affair with Tim?", "spans": {"people": ["Tim", "Katherine Mayfair"], "steps": ["affair with"]}}
+{"form": "t-yesno-034", "style": "casual-names", "q": "did tim have an affair with katherine?", "spans": {"people": ["tim", "katherine"], "steps": ["have an affair with"]}}
+{"form": "t-yesno-034", "style": "free", "q": "Tim and Katherine Mayfair, was there an affair between them or no?", "spans": {"people": ["Tim", "Katherine Mayfair"], "steps": ["affair"]}}
+{"form": "t-yesno-045", "style": "plain", "q": "Is Paul Young related to Gloria Hodge?", "spans": {"people": ["Paul Young", "Gloria Hodge"], "steps": ["related to"]}}
+{"form": "t-yesno-045", "style": "chatty", "q": "this is probably a dumb question, but are Gloria Hodge and Paul Young family in any way?", "spans": {"people": ["Paul Young", "Gloria Hodge"], "steps": ["family"]}}
+{"form": "t-yesno-045", "style": "terse", "q": "paul young gloria hodge related", "spans": {"people": ["paul young", "gloria hodge"], "steps": ["related"]}}
+{"form": "t-yesno-045", "style": "reworded", "q": "Does any family tie exist between Paul Young and Gloria Hodge?", "spans": {"people": ["Paul Young", "Gloria Hodge"], "steps": ["family tie"]}}
+{"form": "t-yesno-045", "style": "casual-names", "q": "Are Paul and Gloria related?", "spans": {"people": ["Paul", "Gloria"], "steps": ["related"]}}
+{"form": "t-yesno-045", "style": "free", "q": "Paul Young, Gloria Hodge. Relatives, yes or no?", "spans": {"people": ["Paul Young", "Gloria Hodge"], "steps": ["Relatives"]}}
+{"form": "t-topic-008", "style": "plain", "q": "Who stood by a neighbor during her cancer treatment?", "spans": {"topic": "cancer treatment"}}
+{"form": "t-topic-008", "style": "chatty", "q": "I vaguely remember a storyline where someone was going through cancer, who was involved in that?", "spans": {"topic": "cancer"}}
+{"form": "t-topic-008", "style": "terse", "q": "cancer storyline who", "spans": {"topic": "cancer"}}
+{"form": "t-topic-008", "style": "reworded", "q": "Which characters were involved when one of the women was being treated for cancer?", "spans": {"topic": "treated for cancer"}}
+{"form": "t-topic-008", "style": "casual-names", "q": "Who was around for the chemo storyline?", "spans": {"topic": "chemo"}}
+{"form": "t-topic-008", "style": "free", "q": "Somebody on the show had cancer. Who supported her through it?", "spans": {"topic": "cancer"}}
+{"form": "t-topic-040", "style": "plain", "q": "Who worked for the catering company?", "spans": {"topic": "catering company"}}
+{"form": "t-topic-040", "style": "chatty", "q": "there was that whole thing about someone wanting to be made a partner in the catering business, who was involved in that?", "spans": {"topic": "catering business"}}
+{"form": "t-topic-040", "style": "terse", "q": "catering company who worked there", "spans": {"topic": "catering company"}}
+{"form": "t-topic-040", "style": "reworded", "q": "Which characters were tied up in the question of who could become a partner at the catering firm?", "spans": {"topic": "catering firm"}}
+{"form": "t-topic-040", "style": "casual-names", "q": "Who was working at the caterers?", "spans": {"topic": "caterers"}}
+{"form": "t-topic-040", "style": "free", "q": "Tell me who had a say in the catering partnership.", "spans": {"topic": "catering partnership"}}
+{"form": "t-topic-059", "style": "plain", "q": "Who was arrested after being accused of a stabbing?", "spans": {"topic": "stabbing"}}
+{"form": "t-topic-059", "style": "chatty", "q": "ok there was this wild plot where somebody got stalked by an ex, who was that about?", "spans": {"topic": "stalked"}}
+{"form": "t-topic-059", "style": "terse", "q": "fake stabbing accusation who", "spans": {"topic": "stabbing"}}
+{"form": "t-topic-059", "style": "reworded", "q": "Which characters were involved in the stalking that followed a breakup?", "spans": {"topic": "stalking"}}
+{"form": "t-topic-059", "style": "casual-names", "q": "Who got knifed, or at least claimed to be?", "spans": {"topic": "knifed"}}
+{"form": "t-topic-059", "style": "free", "q": "Someone lied to the police about being stabbed to get a man arrested. Who were the two people?", "spans": {"topic": "stabbed"}}

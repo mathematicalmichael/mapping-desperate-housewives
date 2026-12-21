@@ -1,0 +1,72 @@
+{"form": "t-rank-060", "style": "plain", "q": "Which character has the most husbands or wives in season 8?", "spans": {"steps": ["husbands or wives"], "seasons": "season 8", "cue": "the most"}}
+{"form": "t-rank-060", "style": "chatty", "q": "ok so I'm on season 8 now, and I keep wondering who's the one that's been married to more people than anybody else in it?", "spans": {"steps": ["been married to"], "seasons": "season 8", "cue": "more"}}
+{"form": "t-rank-060", "style": "terse", "q": "most marriages s8", "spans": {"steps": ["marriages"], "seasons": "s8", "cue": "most"}}
+{"form": "t-rank-060", "style": "reworded", "q": "In season eight, which person was wed to the greatest number of people?", "spans": {"steps": ["wed to"], "seasons": "season eight", "cue": "the greatest number of"}}
+{"form": "t-rank-060", "style": "casual-names", "q": "Who's had the most marriage partners in the 8th season?", "spans": {"steps": ["marriage partners"], "seasons": "the 8th season", "cue": "the most"}}
+{"form": "t-rank-060", "style": "free", "q": "Season 8. Whose number of spouses is the highest?", "spans": {"steps": ["spouses"], "seasons": "Season 8", "cue": "the highest"}}
+{"form": "t-none-009", "style": "plain", "q": "Which housewives never had anyone working for them?", "spans": {"group": "housewives", "steps": ["working for"], "cue": "never"}}
+{"form": "t-none-009", "style": "chatty", "q": "so a few of the housewives ran businesses over the years, but which ones had nobody who worked for them at all?", "spans": {"group": "housewives", "steps": ["worked for"], "cue": "nobody"}}
+{"form": "t-none-009", "style": "terse", "q": "housewives with no employees", "spans": {"group": "housewives", "steps": ["employees"], "cue": "no"}}
+{"form": "t-none-009", "style": "reworded", "q": "Which of the housewives are without a single person in their employ?", "spans": {"group": "housewives", "steps": ["in their employ"], "cue": "without"}}
+{"form": "t-none-009", "style": "casual-names", "q": "Which of the main women have zero employees?", "spans": {"group": "main women", "steps": ["employees"], "cue": "zero"}}
+{"form": "t-none-009", "style": "free", "q": "List the housewives who haven't been anybody's boss.", "spans": {"group": "housewives", "steps": ["boss"], "cue": "haven't"}}
+{"form": "t-none-013", "style": "plain", "q": "Which villains didn't kill anyone in seasons 1 and 2?", "spans": {"group": "villains", "steps": ["kill"], "seasons": "seasons 1 and 2", "cue": "didn't"}}
+{"form": "t-none-013", "style": "chatty", "q": "you'd think every one of the bad guys is a killer, but which of them killed nobody in the first two seasons?", "spans": {"group": "bad guys", "steps": ["killed"], "seasons": "the first two seasons", "cue": "nobody"}}
+{"form": "t-none-013", "style": "terse", "q": "villains no kills s1-2", "spans": {"group": "villains", "steps": ["kills"], "seasons": "s1-2", "cue": "no"}}
+{"form": "t-none-013", "style": "reworded", "q": "Before season 3, which antagonists were without a single victim?", "spans": {"group": "antagonists", "steps": ["victim"], "seasons": "Before season 3", "cue": "without"}}
+{"form": "t-none-013", "style": "casual-names", "q": "Which of the baddies have no victims in seasons 1-2?", "spans": {"group": "baddies", "steps": ["victims"], "seasons": "seasons 1-2", "cue": "no"}}
+{"form": "t-none-013", "style": "free", "q": "Seasons 1 to 2. Give me the villains who never took a life.", "spans": {"group": "villains", "steps": ["took a life"], "seasons": "Seasons 1 to 2", "cue": "never"}}
+{"form": "t-none-037", "style": "plain", "q": "Which of the housewives did not have an affair in season 2?", "spans": {"group": "housewives", "steps": ["have an affair"], "seasons": "season 2", "cue": "not"}}
+{"form": "t-none-037", "style": "chatty", "q": "I'm partway through season 2 and losing track, which housewives are having no affair with anyone in it?", "spans": {"group": "housewives", "steps": ["affair"], "seasons": "season 2", "cue": "no"}}
+{"form": "t-none-037", "style": "terse", "q": "housewives without affairs season 2", "spans": {"group": "housewives", "steps": ["affairs"], "seasons": "season 2", "cue": "without"}}
+{"form": "t-none-037", "style": "reworded", "q": "During season two, which of the housewives were never anyone's secret lover?", "spans": {"group": "housewives", "steps": ["secret lover"], "seasons": "season two", "cue": "never"}}
+{"form": "t-none-037", "style": "casual-names", "q": "Which of the main gals have zero affair partners in s2?", "spans": {"group": "main gals", "steps": ["affair partners"], "seasons": "s2", "cue": "zero"}}
+{"form": "t-none-037", "style": "free", "q": "Show me every housewife who stayed out of affairs in season 2.", "spans": {"group": "housewife", "steps": ["affairs"], "seasons": "season 2", "cue": "stayed out of"}}
+{"form": "t-grouplist-023", "style": "plain", "q": "Who were the kids dating in seasons 1 to 4?", "spans": {"group": "kids", "steps": ["dating"], "seasons": "seasons 1 to 4"}}
+{"form": "t-grouplist-023", "style": "chatty", "q": "there were a lot of teen romances to follow on this show, so who did the kids go out with before season 5?", "spans": {"group": "kids", "steps": ["go out with"], "seasons": "before season 5"}}
+{"form": "t-grouplist-023", "style": "terse", "q": "kids boyfriends girlfriends s1-4", "spans": {"group": "kids", "steps": ["boyfriends girlfriends"], "seasons": "s1-4"}}
+{"form": "t-grouplist-023", "style": "reworded", "q": "Which people were girlfriends or boyfriends of the show's children and teenagers in seasons one through four?", "spans": {"group": "children and teenagers", "steps": ["girlfriends or boyfriends"], "seasons": "seasons one through four"}}
+{"form": "t-grouplist-023", "style": "casual-names", "q": "Who did the youngsters date in the first four seasons?", "spans": {"group": "youngsters", "steps": ["date"], "seasons": "the first four seasons"}}
+{"form": "t-grouplist-023", "style": "free", "q": "First four seasons only. List everyone who dated one of the kids.", "spans": {"group": "kids", "steps": ["dated"], "seasons": "First four seasons"}}
+{"form": "t-characters-011", "style": "plain", "q": "Which villains show up in seasons 1 through 5?", "spans": {"group": "villains", "seasons": "seasons 1 through 5"}}
+{"form": "t-characters-011", "style": "chatty", "q": "I'm putting together a little rewatch guide, so who are all the villains that appear before season 6?", "spans": {"group": "villains", "seasons": "before season 6"}}
+{"form": "t-characters-011", "style": "terse", "q": "villains s1-5", "spans": {"group": "villains", "seasons": "s1-5"}}
+{"form": "t-characters-011", "style": "reworded", "q": "List the antagonists featured at any point in seasons one to five.", "spans": {"group": "antagonists", "seasons": "seasons one to five"}}
+{"form": "t-characters-011", "style": "casual-names", "q": "Who are the bad guys in the first five seasons?", "spans": {"group": "bad guys", "seasons": "the first five seasons"}}
+{"form": "t-characters-011", "style": "free", "q": "Seasons 1-5. Give me the villain roster.", "spans": {"group": "villain", "seasons": "Seasons 1-5"}}
+{"form": "t-characters-013", "style": "plain", "q": "Which villains appear in season 2 or season 4?", "spans": {"group": "villains", "seasons": "season 2 or season 4"}}
+{"form": "t-characters-013", "style": "chatty", "q": "ok I'm only rewatching seasons 2 and 4 this time around, who are the villains I should expect to see?", "spans": {"group": "villains", "seasons": "seasons 2 and 4"}}
+{"form": "t-characters-013", "style": "terse", "q": "antagonists s2 s4", "spans": {"group": "antagonists", "seasons": "s2 s4"}}
+{"form": "t-characters-013", "style": "reworded", "q": "Name every bad guy seen in either the second or the fourth season.", "spans": {"group": "bad guy", "seasons": "the second or the fourth season"}}
+{"form": "t-characters-013", "style": "casual-names", "q": "Who are the baddies in seasons 2 & 4?", "spans": {"group": "baddies", "seasons": "seasons 2 & 4"}}
+{"form": "t-characters-013", "style": "free", "q": "Villains, please, but just the ones from season 2 and season 4.", "spans": {"group": "Villains", "seasons": "season 2 and season 4"}}
+{"form": "t-characters-034", "style": "plain", "q": "Who appears in season 4?", "spans": {"seasons": "season 4"}}
+{"form": "t-characters-034", "style": "chatty", "q": "ok I'm about to start season 4, can you tell me who all the characters in it are?", "spans": {"seasons": "season 4"}}
+{"form": "t-characters-034", "style": "terse", "q": "season 4 character list", "spans": {"seasons": "season 4"}}
+{"form": "t-characters-034", "style": "reworded", "q": "Which people are featured over the course of the fourth season?", "spans": {"seasons": "the fourth season"}}
+{"form": "t-characters-034", "style": "casual-names", "q": "Who's everybody in s4?", "spans": {"seasons": "s4"}}
+{"form": "t-characters-034", "style": "free", "q": "Give me the full cast of characters for season four.", "spans": {"seasons": "season four"}}
+{"form": "t-relationships-006", "style": "plain", "q": "Which characters are each other's ex-spouses in season 7?", "spans": {"steps": ["ex-spouses"], "seasons": "season 7"}}
+{"form": "t-relationships-006", "style": "chatty", "q": "so many couples split up on this show, can you go through all the divorces that are on record for season 7?", "spans": {"steps": ["divorces"], "seasons": "season 7"}}
+{"form": "t-relationships-006", "style": "terse", "q": "divorced couples season 7", "spans": {"steps": ["divorced"], "seasons": "season 7"}}
+{"form": "t-relationships-006", "style": "reworded", "q": "Which pairs count as ex-husband and ex-wife during season seven?", "spans": {"steps": ["ex-husband and ex-wife"], "seasons": "season seven"}}
+{"form": "t-relationships-006", "style": "casual-names", "q": "Who's divorced from who in s7?", "spans": {"steps": ["divorced from"], "seasons": "s7"}}
+{"form": "t-relationships-006", "style": "free", "q": "Season 7. Every divorce, please.", "spans": {"steps": ["divorce"], "seasons": "Season 7"}}
+{"form": "t-relationships-036", "style": "plain", "q": "Who was dating whom in seasons 3 through 7?", "spans": {"steps": ["dating"], "seasons": "seasons 3 through 7"}}
+{"form": "t-relationships-036", "style": "chatty", "q": "I want the full rundown of couples here, so which dating relationships were there from season 3 to season 7?", "spans": {"steps": ["dating"], "seasons": "season 3 to season 7"}}
+{"form": "t-relationships-036", "style": "terse", "q": "boyfriend girlfriend pairs s3-7", "spans": {"steps": ["boyfriend girlfriend"], "seasons": "s3-7"}}
+{"form": "t-relationships-036", "style": "reworded", "q": "Which pairs of people were going out together at some point in seasons three to seven?", "spans": {"steps": ["going out together"], "seasons": "seasons three to seven"}}
+{"form": "t-relationships-036", "style": "casual-names", "q": "Which people were seeing each other in seasons 3-7?", "spans": {"steps": ["seeing each other"], "seasons": "seasons 3-7"}}
+{"form": "t-relationships-036", "style": "free", "q": "Seasons 3, 4, 5, 6 and 7. Show me who dated who.", "spans": {"steps": ["dated"], "seasons": "Seasons 3, 4, 5, 6 and 7"}}
+{"form": "t-relationships-040", "style": "plain", "q": "Who killed whom in seasons 3 and 6?", "spans": {"steps": ["killed"], "seasons": "seasons 3 and 6"}}
+{"form": "t-relationships-040", "style": "chatty", "q": "ok I need the grim details, what are all the killings that took place in season 3 or season 6?", "spans": {"steps": ["killings"], "seasons": "season 3 or season 6"}}
+{"form": "t-relationships-040", "style": "terse", "q": "killers and victims s3 s6", "spans": {"steps": ["killers and victims"], "seasons": "s3 s6"}}
+{"form": "t-relationships-040", "style": "reworded", "q": "Which characters were slain, and by whom, in the third and sixth seasons?", "spans": {"steps": ["slain"], "seasons": "the third and sixth seasons"}}
+{"form": "t-relationships-040", "style": "casual-names", "q": "List all the kills in seasons 3 & 6.", "spans": {"steps": ["kills"], "seasons": "seasons 3 & 6"}}
+{"form": "t-relationships-040", "style": "free", "q": "Season 3 and season 6: show me every case of one character taking another's life.", "spans": {"steps": ["taking another's life"], "seasons": "Season 3 and season 6"}}
+{"form": "t-kin-033", "style": "plain", "q": "Who are the relatives by marriage of Phyllis Van de Kamp?", "spans": {"people": ["Phyllis Van de Kamp"], "steps": ["relatives by marriage"]}}
+{"form": "t-kin-033", "style": "chatty", "q": "I always forget how Phyllis Van de Kamp fits into that family, who exactly are her in-laws?", "spans": {"people": ["Phyllis Van de Kamp"], "steps": ["in-laws"]}}
+{"form": "t-kin-033", "style": "terse", "q": "phyllis van de kamp in-laws", "spans": {"people": ["phyllis van de kamp"], "steps": ["in-laws"]}}
+{"form": "t-kin-033", "style": "reworded", "q": "Which people are kin by marriage to Phyllis Van de Kamp, whether through her own spouse or through her family's spouses?", "spans": {"people": ["Phyllis Van de Kamp"], "steps": ["kin by marriage"]}}
+{"form": "t-kin-033", "style": "casual-names", "q": "Who are Phyllis's inlaws?", "spans": {"people": ["Phyllis"], "steps": ["inlaws"]}}
+{"form": "t-kin-033", "style": "free", "q": "Show me the in-law side of Phyllis Van de Kamp's family.", "spans": {"people": ["Phyllis Van de Kamp"], "steps": ["in-law"]}}

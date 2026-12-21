@@ -1,0 +1,72 @@
+{"form": "t-relationships-038", "style": "plain", "q": "Who dated whom in the first seven seasons?", "spans": {"steps": ["dated"], "seasons": "the first seven seasons"}}
+{"form": "t-relationships-038", "style": "chatty", "q": "I'm making a big couples list for everything before season 8, so what are all the dating relationships in that stretch?", "spans": {"steps": ["dating"], "seasons": "before season 8"}}
+{"form": "t-relationships-038", "style": "terse", "q": "dating relationships seasons 1-7", "spans": {"steps": ["dating"], "seasons": "seasons 1-7"}}
+{"form": "t-relationships-038", "style": "reworded", "q": "Which pairs of characters were going out together at some point in seasons 1 through 7?", "spans": {"steps": ["going out together"], "seasons": "seasons 1 through 7"}}
+{"form": "t-relationships-038", "style": "casual-names", "q": "which pairs were just seeing each other in s1-7?", "spans": {"steps": ["seeing each other"], "seasons": "s1-7"}}
+{"form": "t-relationships-038", "style": "free", "q": "Seasons one through seven. Every pair that went on dates, list them all.", "spans": {"steps": ["went on dates"], "seasons": "Seasons one through seven"}}
+{"form": "t-kin-004", "style": "plain", "q": "Who is a sibling of Eddie Orlofsky?", "spans": {"people": ["Eddie Orlofsky"], "steps": ["sibling"]}}
+{"form": "t-kin-004", "style": "chatty", "q": "I only remember his mom being around, but who are Eddie Orlofsky's siblings, if we count half and step ones too?", "spans": {"people": ["Eddie Orlofsky"], "steps": ["siblings"]}}
+{"form": "t-kin-004", "style": "terse", "q": "eddie orlofsky siblings", "spans": {"people": ["eddie orlofsky"], "steps": ["siblings"]}}
+{"form": "t-kin-004", "style": "reworded", "q": "Which characters are brother or sister to Eddie Orlofsky?", "spans": {"people": ["Eddie Orlofsky"], "steps": ["brother or sister"]}}
+{"form": "t-kin-004", "style": "casual-names", "q": "who are eddie's brothers and sisters?", "spans": {"people": ["eddie"], "steps": ["brothers and sisters"]}}
+{"form": "t-kin-004", "style": "free", "q": "Eddie Orlofsky. Any sibs? Give me names.", "spans": {"people": ["Eddie Orlofsky"], "steps": ["sibs"]}}
+{"form": "t-kin-014", "style": "plain", "q": "Which characters are the grandparents of Maria Scott?", "spans": {"people": ["Maria Scott"], "steps": ["grandparents"]}}
+{"form": "t-kin-014", "style": "chatty", "q": "I'm trying to sketch out who belongs to who, so who would be the grandparents of little Maria Scott?", "spans": {"people": ["Maria Scott"], "steps": ["grandparents"]}}
+{"form": "t-kin-014", "style": "terse", "q": "maria scott grandparents", "spans": {"people": ["maria scott"], "steps": ["grandparents"]}}
+{"form": "t-kin-014", "style": "reworded", "q": "Which people are grandmother or grandfather to Maria Scott?", "spans": {"people": ["Maria Scott"], "steps": ["grandmother or grandfather"]}}
+{"form": "t-kin-014", "style": "casual-names", "q": "who are maria's grandma and grandpa?", "spans": {"people": ["maria"], "steps": ["grandma and grandpa"]}}
+{"form": "t-kin-014", "style": "free", "q": "Go two generations up from Maria Scott. Who are her grandparents?", "spans": {"people": ["Maria Scott"], "steps": ["grandparents"]}}
+{"form": "t-kin-030", "style": "plain", "q": "Who are Grace Sanchez's brothers and sisters?", "spans": {"people": ["Grace Sanchez"], "steps": ["brothers and sisters"]}}
+{"form": "t-kin-030", "style": "chatty", "q": "ok so I got lost somewhere in that storyline, who actually counts as a sibling of Grace Sanchez?", "spans": {"people": ["Grace Sanchez"], "steps": ["sibling"]}}
+{"form": "t-kin-030", "style": "terse", "q": "grace sanchez brothers sisters", "spans": {"people": ["grace sanchez"], "steps": ["brothers sisters"]}}
+{"form": "t-kin-030", "style": "reworded", "q": "Which characters are sister or brother to Grace Sanchez, half and step ones included?", "spans": {"people": ["Grace Sanchez"], "steps": ["sister or brother"]}}
+{"form": "t-kin-030", "style": "casual-names", "q": "who are grace's siblings?", "spans": {"people": ["grace"], "steps": ["siblings"]}}
+{"form": "t-kin-030", "style": "free", "q": "Whose sister is Grace Sanchez?", "spans": {"people": ["Grace Sanchez"], "steps": ["sister"]}}
+{"form": "t-yesno-023", "style": "plain", "q": "Was Carmen Sanchez ever an enemy of Paul Young?", "spans": {"people": ["Carmen Sanchez", "Paul Young"], "steps": ["enemy"]}}
+{"form": "t-yesno-023", "style": "chatty", "q": "this might be a weird pairing to ask about, but did Carmen Sanchez and Paul Young ever have any kind of feud going?", "spans": {"people": ["Carmen Sanchez", "Paul Young"], "steps": ["feud"]}}
+{"form": "t-yesno-023", "style": "terse", "q": "carmen sanchez paul young enemies yes or no", "spans": {"people": ["carmen sanchez", "paul young"], "steps": ["enemies"]}}
+{"form": "t-yesno-023", "style": "reworded", "q": "Is there any record of Carmen Sanchez being at odds with Paul Young?", "spans": {"people": ["Carmen Sanchez", "Paul Young"], "steps": ["at odds with"]}}
+{"form": "t-yesno-023", "style": "casual-names", "q": "were carmen and paul ever enemies?", "spans": {"people": ["carmen", "paul"], "steps": ["enemies"]}}
+{"form": "t-yesno-023", "style": "free", "q": "Carmen Sanchez and Paul Young: foes at any point, true or false?", "spans": {"people": ["Carmen Sanchez", "Paul Young"], "steps": ["foes"]}}
+{"form": "t-yesno-025", "style": "plain", "q": "Is Zach Young the one who killed Noah Taylor?", "spans": {"people": ["Zach Young", "Noah Taylor"], "steps": ["killed"]}}
+{"form": "t-yesno-025", "style": "chatty", "q": "ok don't judge me for forgetting, but was it Zach Young who ended up killing Noah Taylor or am I imagining that?", "spans": {"people": ["Zach Young", "Noah Taylor"], "steps": ["killing"]}}
+{"form": "t-yesno-025", "style": "terse", "q": "did zach young kill noah taylor", "spans": {"people": ["zach young", "noah taylor"], "steps": ["kill"]}}
+{"form": "t-yesno-025", "style": "reworded", "q": "Was Noah Taylor killed by Zach Young?", "spans": {"people": ["Zach Young", "Noah Taylor"], "steps": ["killed by"]}}
+{"form": "t-yesno-025", "style": "casual-names", "q": "did zachary kill noah?", "spans": {"people": ["zachary", "noah"], "steps": ["kill"]}}
+{"form": "t-yesno-025", "style": "free", "q": "Noah Taylor's death. Was Zach Young his killer?", "spans": {"people": ["Zach Young", "Noah Taylor"], "steps": ["killer"]}}
+{"form": "t-yesno-026", "style": "plain", "q": "Was Emily Portsmith one of the people Eddie Orlofsky killed?", "spans": {"people": ["Eddie Orlofsky", "Emily Portsmith"], "steps": ["killed"]}}
+{"form": "t-yesno-026", "style": "chatty", "q": "I'm trying to remember how that whole storyline went, so did Eddie Orlofsky kill Emily Portsmith or was that somebody else?", "spans": {"people": ["Eddie Orlofsky", "Emily Portsmith"], "steps": ["kill"]}}
+{"form": "t-yesno-026", "style": "terse", "q": "eddie orlofsky killed emily portsmith true or false", "spans": {"people": ["eddie orlofsky", "emily portsmith"], "steps": ["killed"]}}
+{"form": "t-yesno-026", "style": "reworded", "q": "Did Emily Portsmith die at the hands of Eddie Orlofsky?", "spans": {"people": ["Eddie Orlofsky", "Emily Portsmith"], "steps": ["die at the hands of"]}}
+{"form": "t-yesno-026", "style": "casual-names", "q": "did eddie kill emily?", "spans": {"people": ["eddie", "emily"], "steps": ["kill"]}}
+{"form": "t-yesno-026", "style": "free", "q": "Yes or no: Emily Portsmith was a victim of Eddie Orlofsky.", "spans": {"people": ["Eddie Orlofsky", "Emily Portsmith"], "steps": ["victim of"]}}
+{"form": "t-yesno-042", "style": "plain", "q": "Is Gabrielle Solis related to Celia Solis?", "spans": {"people": ["Gabrielle Solis", "Celia Solis"], "steps": ["related to"]}}
+{"form": "t-yesno-042", "style": "chatty", "q": "I never caught how that household fits together, so are Gabrielle Solis and Celia Solis actually family?", "spans": {"people": ["Gabrielle Solis", "Celia Solis"], "steps": ["family"]}}
+{"form": "t-yesno-042", "style": "terse", "q": "gabrielle solis celia solis related", "spans": {"people": ["gabrielle solis", "celia solis"], "steps": ["related"]}}
+{"form": "t-yesno-042", "style": "reworded", "q": "Do Gabrielle Solis and Celia Solis belong to one family tree?", "spans": {"people": ["Gabrielle Solis", "Celia Solis"], "steps": ["family tree"]}}
+{"form": "t-yesno-042", "style": "casual-names", "q": "are gaby and celia relatives?", "spans": {"people": ["gaby", "celia"], "steps": ["relatives"]}}
+{"form": "t-yesno-042", "style": "free", "q": "Gabrielle Solis, Celia Solis. Kin or not?", "spans": {"people": ["Gabrielle Solis", "Celia Solis"], "steps": ["Kin"]}}
+{"form": "t-yesno-060", "style": "plain", "q": "Did Tom Scavo ever marry Edie Britt?", "spans": {"people": ["Tom Scavo", "Edie Britt"], "steps": ["marry"]}}
+{"form": "t-yesno-060", "style": "chatty", "q": "my friend and I are arguing about this one, were Tom Scavo and Edie Britt ever husband and wife?", "spans": {"people": ["Tom Scavo", "Edie Britt"], "steps": ["husband and wife"]}}
+{"form": "t-yesno-060", "style": "terse", "q": "tom scavo edie britt married", "spans": {"people": ["tom scavo", "edie britt"], "steps": ["married"]}}
+{"form": "t-yesno-060", "style": "reworded", "q": "Was Edie Britt at any time wed to Tom Scavo?", "spans": {"people": ["Tom Scavo", "Edie Britt"], "steps": ["wed to"]}}
+{"form": "t-yesno-060", "style": "casual-names", "q": "were tommy and edie ever married?", "spans": {"people": ["tommy", "edie"], "steps": ["married"]}}
+{"form": "t-yesno-060", "style": "free", "q": "Tom Scavo and Edie Britt tying the knot, did that ever happen?", "spans": {"people": ["Tom Scavo", "Edie Britt"], "steps": ["tying the knot"]}}
+{"form": "t-topic-010", "style": "plain", "q": "Who was the babysitter who became friends with the boy she looked after?", "spans": {"topic": "babysitter"}}
+{"form": "t-topic-010", "style": "chatty", "q": "there was this storyline where a kid found out about a husband's body being hidden and kept quiet about it, who was involved in that?", "spans": {"topic": "husband's body"}}
+{"form": "t-topic-010", "style": "terse", "q": "kid keeps secret about husband's body", "spans": {"topic": "husband's body"}}
+{"form": "t-topic-010", "style": "reworded", "q": "Whose babysitting job turned into a friendship with the child being minded?", "spans": {"topic": "babysitting"}}
+{"form": "t-topic-010", "style": "casual-names", "q": "who was the sitter that got to be buddies with the kid she watched?", "spans": {"topic": "sitter"}}
+{"form": "t-topic-010", "style": "free", "q": "Somebody on the show kept a secret about a body for the woman who minded him. Who were those two?", "spans": {"topic": "secret about a body"}}
+{"form": "t-topic-044", "style": "plain", "q": "Who got fired for hiding a pregnancy at work?", "spans": {"topic": "hiding a pregnancy"}}
+{"form": "t-topic-044", "style": "chatty", "q": "I remember a storyline with a harassment lawsuit between a boss and an employee, who was that about again?", "spans": {"topic": "harassment lawsuit"}}
+{"form": "t-topic-044", "style": "terse", "q": "harassment suit boss employee", "spans": {"topic": "harassment suit"}}
+{"form": "t-topic-044", "style": "reworded", "q": "By whom was a worker let go over a concealed pregnancy?", "spans": {"topic": "concealed pregnancy"}}
+{"form": "t-topic-044", "style": "casual-names", "q": "who got canned for keeping a baby bump secret on the job?", "spans": {"topic": "canned"}}
+{"form": "t-topic-044", "style": "free", "q": "Somebody sued their boss for harassment. Who were the two of them?", "spans": {"topic": "harassment"}}
+{"form": "t-topic-052", "style": "plain", "q": "Which two friends had tension over their different parenting styles?", "spans": {"topic": "parenting styles"}}
+{"form": "t-topic-052", "style": "chatty", "q": "there were two friends who were always in a tug-of-war over control, especially when it came to their kids, who were they?", "spans": {"topic": "control"}}
+{"form": "t-topic-052", "style": "terse", "q": "friends who disagree on parenting", "spans": {"topic": "parenting"}}
+{"form": "t-topic-052", "style": "reworded", "q": "Between which friends did differing approaches to child-rearing cause friction?", "spans": {"topic": "child-rearing"}}
+{"form": "t-topic-052", "style": "casual-names", "q": "which friends fought about how to bring up kids?", "spans": {"topic": "how to bring up kids"}}
+{"form": "t-topic-052", "style": "free", "q": "Two friends, two very different ways of raising children, lots of tension. Who am I thinking of?", "spans": {"topic": "raising children"}}

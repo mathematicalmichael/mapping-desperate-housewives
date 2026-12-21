@@ -109,9 +109,11 @@ def main():
         cast = json.load(f)["characters"]
     # Every way a character is named: the name, the other names, the first name.
     called = {flat(n) for c in cast for n in [c["name"], *c.get("aliases", []), c["name"].split()[0]]}
+    # Not a form of address on its own ("Detective", "Father"), and not an ordinary word.
+    common |= set(schema["names"]["titles"].split())
     called = {n for n in called if len(n) >= 4 and n not in common}
 
-    problems, out, seen = [], [], {}
+    problems, out, seen, dropped = [], [], {}, 0
     # A batch may be written in parts: b03.jsonl, or b03-1.jsonl, b03-2.jsonl, ... read in order.
     parts = {}
     for path in glob.glob(os.path.join(HERE, "phrasings", "b[0-9][0-9]*.jsonl")):
@@ -137,9 +139,12 @@ def main():
                 problems.append(f"{where}: no question")
                 continue
             key = flat(q)
-            if key in seen:
+            # Writers working apart think of the same small talk ("thanks, that's all"):
+            # between batches a question with no lookup is kept once, and counted for both.
+            repeat = key in seen and row.get("form") is None and not seen[key].startswith(batch + " ") and "no lookup" in seen[key]
+            if key in seen and not repeat:
                 problems.append(f"{where}: the same question as {seen[key]}")
-            seen[key] = where
+            seen.setdefault(key, where)
             if key in held:
                 problems.append(f"{where}: this is a question of the evaluation set")
             if row.get("form") is None:
@@ -148,6 +153,9 @@ def main():
                     problems.append(f"{where}: why must be one of {', '.join(NO_LOOKUP)}")
                     continue
                 none[why] += 1
+                if repeat:
+                    dropped += 1
+                    continue
                 out.append({"id": f"x-{batch}-{sum(none.values()):02d}", "form": None, "family": "none", "style": "none", "why": why, "q": q})
                 continue
             fid, style = row["form"], row.get("style")
@@ -182,7 +190,7 @@ def main():
         print(p)
     if len(problems) > len(shown):
         print(f"... and {len(problems) - len(shown)} more")
-    print(f"{len(paths)} batch(es), {len(out)} questions, {len(problems)} problems")
+    print(f"{len(paths)} batch(es), {len(out)} questions, {len(problems)} problems" + (f" ({dropped} questions with no lookup were in an earlier batch too, and are kept once)" if dropped else ""))
     if only:
         sys.exit(1 if problems else 0)
     if problems:

@@ -13,4 +13,9 @@ export DO_NOT_TRACK=1
 export CACTUS_TELEMETRY_URL=http://127.0.0.1:9/
 export HF_HUB_DISABLE_TELEMETRY=1
 here=$(dirname "$0")
+# cactus.sh --python script.py ...: one of our own scripts that imports the package.
+if [ "$1" = "--python" ]; then
+  shift
+  exec uv run --quiet --frozen --project "$here" python "$@"
+fi
 exec uv run --quiet --frozen --project "$here" python "$here/netlog.py" "$@"

@@ -1,0 +1,72 @@
+{"form": "t-grouplist-039", "style": "plain", "q": "Who did the housewives work for in seasons 6 through 8?", "spans": {"group": "housewives", "steps": ["work for"], "seasons": "seasons 6 through 8"}}
+{"form": "t-grouplist-039", "style": "chatty", "q": "it feels like they all end up with jobs eventually, so who have the housewives had as bosses in season 6, 7 or 8?", "spans": {"group": "housewives", "steps": ["bosses"], "seasons": "season 6, 7 or 8"}}
+{"form": "t-grouplist-039", "style": "terse", "q": "housewives employers s6-8", "spans": {"group": "housewives", "steps": ["employers"], "seasons": "s6-8"}}
+{"form": "t-grouplist-039", "style": "reworded", "q": "After season 5, by which people were the show's main women employed?", "spans": {"group": "main women", "steps": ["employed"], "seasons": "After season 5"}}
+{"form": "t-grouplist-039", "style": "casual-names", "q": "who were the ladies of wisteria lane working for from season 6 on?", "spans": {"group": "ladies of wisteria lane", "steps": ["working for"], "seasons": "season 6 on"}}
+{"form": "t-grouplist-039", "style": "free", "q": "Seasons 6, 7 and 8: whose payroll were the housewives on?", "spans": {"group": "housewives", "steps": ["payroll"], "seasons": "Seasons 6, 7 and 8"}}
+{"form": "t-grouplist-043", "style": "plain", "q": "Who was killed by one of the housewives in seasons 3 and 4?", "spans": {"group": "housewives", "steps": ["killed by"], "seasons": "seasons 3 and 4"}}
+{"form": "t-grouplist-043", "style": "chatty", "q": "things got pretty dark around then, so in season 3 or season 4 who did any of the housewives actually kill?", "spans": {"group": "housewives", "steps": ["kill"], "seasons": "season 3 or season 4"}}
+{"form": "t-grouplist-043", "style": "terse", "q": "housewives victims s3-4", "spans": {"group": "housewives", "steps": ["victims"], "seasons": "s3-4"}}
+{"form": "t-grouplist-043", "style": "reworded", "q": "During the third and fourth seasons, which people died at the hands of the show's leading women?", "spans": {"group": "leading women", "steps": ["died at the hands of"], "seasons": "the third and fourth seasons"}}
+{"form": "t-grouplist-043", "style": "casual-names", "q": "who did the main ladies kill in seasons 3-4?", "spans": {"group": "main ladies", "steps": ["kill"], "seasons": "seasons 3-4"}}
+{"form": "t-grouplist-043", "style": "free", "q": "Seasons 3 to 4. Give me everyone whose killer was a housewife.", "spans": {"group": "housewife", "steps": ["killer"], "seasons": "Seasons 3 to 4"}}
+{"form": "t-characters-003", "style": "plain", "q": "Which kids are on the show in seasons 7 and 8?", "spans": {"group": "kids", "seasons": "seasons 7 and 8"}}
+{"form": "t-characters-003", "style": "chatty", "q": "I've completely lost track of who's who by the end, so can you tell me who the kids are from season 7 on?", "spans": {"group": "kids", "seasons": "season 7 on"}}
+{"form": "t-characters-003", "style": "terse", "q": "kids characters s7-8", "spans": {"group": "kids", "seasons": "s7-8"}}
+{"form": "t-characters-003", "style": "reworded", "q": "List the children and teenagers who appear after season 6.", "spans": {"group": "children and teenagers", "seasons": "after season 6"}}
+{"form": "t-characters-003", "style": "casual-names", "q": "who are the youngsters in season 7 and season 8?", "spans": {"group": "youngsters", "seasons": "season 7 and season 8"}}
+{"form": "t-characters-003", "style": "free", "q": "Show me the kids for the final two seasons.", "spans": {"group": "kids", "seasons": "the final two seasons"}}
+{"form": "t-characters-012", "style": "plain", "q": "Which housewives appear in seasons 1 and 2?", "spans": {"group": "housewives", "seasons": "seasons 1 and 2"}}
+{"form": "t-characters-012", "style": "chatty", "q": "just getting into the show, so who exactly counts as one of the housewives in season 1 and season 2?", "spans": {"group": "housewives", "seasons": "season 1 and season 2"}}
+{"form": "t-characters-012", "style": "terse", "q": "housewives list s1-2", "spans": {"group": "housewives", "seasons": "s1-2"}}
+{"form": "t-characters-012", "style": "reworded", "q": "Before season 3, who made up the main women of the show?", "spans": {"group": "main women", "seasons": "Before season 3"}}
+{"form": "t-characters-012", "style": "casual-names", "q": "who are the leading ladies in the first two seasons?", "spans": {"group": "leading ladies", "seasons": "the first two seasons"}}
+{"form": "t-characters-012", "style": "free", "q": "Name every housewife from seasons one and two.", "spans": {"group": "housewife", "seasons": "seasons one and two"}}
+{"form": "t-characters-024", "style": "plain", "q": "Which villains appear in season 4?", "spans": {"group": "villains", "seasons": "season 4"}}
+{"form": "t-characters-024", "style": "chatty", "q": "about to start season 4 and I like knowing what I'm in for, who are the villains this time around?", "spans": {"group": "villains", "seasons": "season 4"}}
+{"form": "t-characters-024", "style": "terse", "q": "season 4 villains", "spans": {"group": "villains", "seasons": "season 4"}}
+{"form": "t-characters-024", "style": "reworded", "q": "Who serves as an antagonist during the fourth season?", "spans": {"group": "antagonist", "seasons": "the fourth season"}}
+{"form": "t-characters-024", "style": "casual-names", "q": "who are the bad guys in s4?", "spans": {"group": "bad guys", "seasons": "s4"}}
+{"form": "t-characters-024", "style": "free", "q": "Season four's baddies, list them.", "spans": {"group": "baddies", "seasons": "Season four"}}
+{"form": "t-characters-035", "style": "plain", "q": "Which neighbors are around in seasons 5 through 8?", "spans": {"group": "neighbors", "seasons": "seasons 5 through 8"}}
+{"form": "t-characters-035", "style": "chatty", "q": "after the five-year jump the street feels different, so who's living there as one of the neighbors in seasons 5, 6, 7 and 8?", "spans": {"group": "neighbors", "seasons": "seasons 5, 6, 7 and 8"}}
+{"form": "t-characters-035", "style": "terse", "q": "wisteria lane neighbors s5-s8", "spans": {"group": "neighbors", "seasons": "s5-s8"}}
+{"form": "t-characters-035", "style": "reworded", "q": "From season 5 onward, who are the other residents of the street?", "spans": {"group": "residents of the street", "seasons": "season 5 onward"}}
+{"form": "t-characters-035", "style": "casual-names", "q": "who are the neighbours after season 4?", "spans": {"group": "neighbours", "seasons": "after season 4"}}
+{"form": "t-characters-035", "style": "free", "q": "Show me who counts as a neighbor in season five or later.", "spans": {"group": "neighbor", "seasons": "season five or later"}}
+{"form": "t-relationships-009", "style": "plain", "q": "What rivalries are there on the show?", "spans": {"steps": ["rivalries"]}}
+{"form": "t-relationships-009", "style": "chatty", "q": "this show is basically powered by pettiness, so can you give me every pair of rivals there is?", "spans": {"steps": ["rivals"]}}
+{"form": "t-relationships-009", "style": "terse", "q": "list of rivalries desperate housewives", "spans": {"steps": ["rivalries"]}}
+{"form": "t-relationships-009", "style": "reworded", "q": "Which characters are in competition with one another as rivals?", "spans": {"steps": ["rivals"]}}
+{"form": "t-relationships-009", "style": "casual-names", "q": "who's got a rivalry going with who?", "spans": {"steps": ["rivalry"]}}
+{"form": "t-relationships-009", "style": "free", "q": "Rival pairs. All of them, please.", "spans": {"steps": ["Rival"]}}
+{"form": "t-relationships-016", "style": "plain", "q": "Which divorced couples are there in season 8?", "spans": {"steps": ["divorced"], "seasons": "season 8"}}
+{"form": "t-relationships-016", "style": "chatty", "q": "it feels like half the couples have fallen apart by then, so who's divorced from who in season 8?", "spans": {"steps": ["divorced from"], "seasons": "season 8"}}
+{"form": "t-relationships-016", "style": "terse", "q": "ex-spouses season 8", "spans": {"steps": ["ex-spouses"], "seasons": "season 8"}}
+{"form": "t-relationships-016", "style": "reworded", "q": "Which pairs of characters are former spouses of each other through divorce during the eighth season?", "spans": {"steps": ["former spouses of each other through divorce"], "seasons": "the eighth season"}}
+{"form": "t-relationships-016", "style": "casual-names", "q": "who's an ex-husband or ex-wife of who in s8?", "spans": {"steps": ["ex-husband or ex-wife"], "seasons": "s8"}}
+{"form": "t-relationships-016", "style": "free", "q": "Season 8 divorces. Show me all of them.", "spans": {"steps": ["divorces"], "seasons": "Season 8"}}
+{"form": "t-relationships-026", "style": "plain", "q": "Which couples are married in seasons 3 and 5?", "spans": {"steps": ["married"], "seasons": "seasons 3 and 5"}}
+{"form": "t-relationships-026", "style": "chatty", "q": "I'm comparing before and after the time jump, so who is married to who in season 3 and season 5?", "spans": {"steps": ["married to"], "seasons": "season 3 and season 5"}}
+{"form": "t-relationships-026", "style": "terse", "q": "marriages season 3 season 5", "spans": {"steps": ["marriages"], "seasons": "season 3 season 5"}}
+{"form": "t-relationships-026", "style": "reworded", "q": "Who are the husbands and wives of the show, taking only the third and fifth seasons?", "spans": {"steps": ["husbands and wives"], "seasons": "the third and fifth seasons"}}
+{"form": "t-relationships-026", "style": "casual-names", "q": "which pairs are hitched in s3 and s5?", "spans": {"steps": ["hitched"], "seasons": "s3 and s5"}}
+{"form": "t-relationships-026", "style": "free", "q": "Seasons 3 and 5 only: list every marriage.", "spans": {"steps": ["marriage"], "seasons": "Seasons 3 and 5"}}
+{"form": "t-kin-016", "style": "plain", "q": "Who are Bree Van de Kamp's brothers and sisters?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["brothers and sisters"]}}
+{"form": "t-kin-016", "style": "chatty", "q": "we hear so much about her upbringing, but I can't recall who Bree Van de Kamp's siblings are, can you tell me?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["siblings"]}}
+{"form": "t-kin-016", "style": "terse", "q": "bree van de kamp siblings", "spans": {"people": ["bree van de kamp"], "steps": ["siblings"]}}
+{"form": "t-kin-016", "style": "reworded", "q": "Which characters share a parent or step-parent with Bree Van de Kamp?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["share a parent or step-parent with"]}}
+{"form": "t-kin-016", "style": "casual-names", "q": "who's bree's brother or sister?", "spans": {"people": ["bree"], "steps": ["brother or sister"]}}
+{"form": "t-kin-016", "style": "free", "q": "Whose sister is Bree Van de Kamp?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["sister"]}}
+{"form": "t-kin-021", "style": "plain", "q": "Which characters are siblings of Mary Alice Young?", "spans": {"people": ["Mary Alice Young"], "steps": ["siblings"]}}
+{"form": "t-kin-021", "style": "chatty", "q": "she narrates everything but says so little about herself, so who are Mary Alice Young's brothers or sisters?", "spans": {"people": ["Mary Alice Young"], "steps": ["brothers or sisters"]}}
+{"form": "t-kin-021", "style": "terse", "q": "mary alice young brothers sisters", "spans": {"people": ["mary alice young"], "steps": ["brothers sisters"]}}
+{"form": "t-kin-021", "style": "reworded", "q": "Mary Alice Young is a sibling to which people?", "spans": {"people": ["Mary Alice Young"], "steps": ["sibling to"]}}
+{"form": "t-kin-021", "style": "casual-names", "q": "who are mary-alice's sibs?", "spans": {"people": ["mary-alice"], "steps": ["sibs"]}}
+{"form": "t-kin-021", "style": "free", "q": "Hey, look up the brothers and sisters, half and step ones too, of Mary Alice Young.", "spans": {"people": ["Mary Alice Young"], "steps": ["brothers and sisters"]}}
+{"form": "t-kin-026", "style": "plain", "q": "Who are Claudia Sanchez's grandsons and granddaughters?", "spans": {"people": ["Claudia Sanchez"], "steps": ["grandsons and granddaughters"]}}
+{"form": "t-kin-026", "style": "chatty", "q": "I'm trying to draw out that family tree, so who would Claudia Sanchez's grandchildren be?", "spans": {"people": ["Claudia Sanchez"], "steps": ["grandchildren"]}}
+{"form": "t-kin-026", "style": "terse", "q": "claudia sanchez grandchildren", "spans": {"people": ["claudia sanchez"], "steps": ["grandchildren"]}}
+{"form": "t-kin-026", "style": "reworded", "q": "Claudia Sanchez is a grandparent to which characters?", "spans": {"people": ["Claudia Sanchez"], "steps": ["grandparent to"]}}
+{"form": "t-kin-026", "style": "casual-names", "q": "who are claudia's grandkids", "spans": {"people": ["claudia"], "steps": ["grandkids"]}}
+{"form": "t-kin-026", "style": "free", "q": "Whose grandma is Claudia Sanchez?", "spans": {"people": ["Claudia Sanchez"], "steps": ["grandma"]}}
