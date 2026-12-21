@@ -23,8 +23,64 @@ describe("several seasons", () => {
     ["s1-4", [1, 2, 3, 4]],
     ["s2 and s5", [2, 5]],
     ["1-3, 5", [1, 2, 3, 5]],
+    // a word after the season that makes a range of it
+    ["season 2 or later", [2, 3, 4, 5, 6, 7, 8]],
+    ["season six or later", [6, 7, 8]],
+    ["the seventh season or later", [7, 8]],
+    ["the sixth season onward", [6, 7, 8]],
+    ["season 7 on", [7, 8]],
+    ["season 2 or earlier", [1, 2]],
+    ["season 6 through the end", [6, 7, 8]],
+    // a word before it, and a season said by its place
+    ["prior to season 3", [1, 2]],
+    ["after the sixth season", [7, 8]],
+    ["before the third season", [1, 2]],
+    ["from the seventh season onward", [7, 8]],
+    ["no later than season 2", [1, 2]],
+    // seasons said by their place and joined
+    ["the second and seventh seasons", [2, 7]],
+    ["the first or the eighth season", [1, 8]],
+    ["the first, second or fourth season", [1, 2, 4]],
+    ["the third season or the eighth", [3, 8]],
+    ["between the second and fourth seasons", [2, 3, 4]],
+    ["the first through third seasons", [1, 2, 3]],
+    ["from the sixth season to the eighth", [6, 7, 8]],
+    // a range whose end comes a few words on
+    ["season 5 through the end of the run in season 7", [5, 6, 7]],
+    ["from season 2 all the way to season 4", [2, 3, 4]],
+    // a count of seasons, and then which
+    ["two seasons, 1 and 6", [1, 6]],
+    ["the last two seasons, 7 and 8", [7, 8]],
+    // a season left out
+    ["except season 2", [1, 3, 4, 5, 6, 7, 8]],
+    ["all but the last season", [1, 2, 3, 4, 5, 6, 7]],
+    ["seasons 1 to 4 except season 2", [1, 3, 4]],
   ])("%p", (said, set) => {
     expect(toSeasons(said)).toEqual(set);
+  });
+
+  test("season phrases in a question: where the sentence goes on, and what names no season", () => {
+    const read = (q: string) => seasonsInText(q).seasons;
+    // "on" makes a range only where the sentence ends.
+    expect(read("who was Ada seeing in season 2 on?")).toEqual([2, 3, 4, 5, 6, 7, 8]);
+    expect(read("who lived in season 2 on the corner")).toEqual([2]);
+    expect(read("season 2 on who was Ada seeing")).toEqual([2, 3, 4, 5, 6, 7, 8]);
+    // "that season" is one season, the one the phrase names.
+    expect(read("I'm up to season 3 now, so who was Ada seeing that season")).toEqual([3]);
+    expect(read("who had Ada married up to season 3")).toEqual([1, 2, 3]);
+    // No season in particular.
+    expect(read("who are the villains, taking every season into account")).toBeUndefined();
+    expect(routeByRules(kg, "villains in any season")).toEqual([{ name: "list_characters", arguments: { group: "villains" } }]);
+    expect(relationshipsOf(kg, { character: "Ada", season: "every season" }).misread).toEqual([]);
+    // "the first two husbands" is not about seasons.
+    expect(read("who were Ada's first two husbands")).toBeUndefined();
+  });
+
+  test("a range word or a leaving-out word beside a phrase read without it is said, not dropped", () => {
+    for (const q of ["ada's friends in season 2 through the middle of the show", "ada's friends in every season except the last"]) {
+      const [call] = routeByRules(kg, q);
+      expect(relationshipsOf(kg, call!.arguments).misread).toContain("season");
+    }
   });
 
   test("a season phrase is taken out of a question, short forms included", () => {

@@ -53,7 +53,7 @@ function read(kg: KnowledgeGraph, question: string): Reading {
   const s = seasonsInText(question);
   const text = s.rest;
   const readable = !!s.seasons && s.seasons.length > 0 && s.seasons.every(inPeriod) && !s.unread;
-  const season = readable ? (s.seasons!.length === 1 ? s.seasons![0] : seasonsText(s.seasons!)) : s.seasons ? s.said : looseSeasonWord(text);
+  const season = readable ? (s.seasons!.length === 1 ? s.seasons![0] : seasonsText(s.seasons!)) : s.seasons || s.unread ? s.said : looseSeasonWord(text);
   const mentions = findMentions(kg, text);
   const raw = text.split(/\s+/).filter(Boolean);
   const first = raw[0]?.replace(/[^\w'’]+$/, "") ?? "";

@@ -109,7 +109,21 @@ Wherever a tool takes a season it takes a set of them: `3`, `1-4`, `2 and 5`, `t
 A relationship counts when it holds in any season of the set, and the result says the set back (`season = 1-4`, "in seasons 1-4").
 The phrases are built from the `period` entry of `../data/schema.json` (its name and its first and last number), not written for this show.
 
+| A phrase | Reads as | Examples (of 8 seasons) |
+| --- | --- | --- |
+| a season by number or by place | that season | "season 3", "s3", "the third season", "the final season" |
+| a count from either end | that many | "the first four seasons", "the last two seasons, 7 and 8" |
+| two seasons and a word that runs from one to the other | every season between | "seasons 1 to 4", "from the second season to the fifth", "between the fourth and seventh seasons", "season 4 through the end of the show in season 8" |
+| a word before a season that makes a range of it | from it or up to it | "after season 5" (6-8), "prior to season 5" (1-4), "since the second season" (2-8), "by the third season" (1-3), "no later than season 5" (1-5) |
+| a word after a season that makes a range of it | from it or up to it | "season 3 or later", "the fourth season onward", "season 5 on" where the sentence ends, "season 6 through the end", "season 2 or earlier" |
+| seasons joined by "and", "or" or a comma | each of them | "seasons 2 and 5", "the third and sixth seasons", "the second season or the sixth", "two seasons, 3 and 7" |
+| a word before a season that leaves it out | every other season, or the others named | "except season 3" (1-2, 4-8), "all but the first season", "seasons 1 to 4 except season 3" |
+| "every", "each", "any" or "all" before the word | no season in particular | "in any season", "taking every season into account" |
+
+"That season" after a phrase with one number in it is that one season, whatever range the phrase made: "I'm up to season 8 ..., who was she seeing that season" is season 8.
+
 Whatever is not understood in a season phrase is said and never dropped: "seasons 1 to 4 and 12" answers for seasons 1-4 with the note `"12" was not understood`, and "the early seasons" answers for every season and says the phrase was not read.
+The same goes for a word that makes a range or leaves a season out, when it stands beside a phrase that was read without it: "season 4 through the middle of the show" and "every season except the last" are said back as not understood.
 A caller that guessed the argument sees it in `misread`.
 
 `connection_between` takes a season too: "were Susan and Mike married in season 8" lists what holds between the two in season 8 and notes how many relationships in other seasons it left out.
