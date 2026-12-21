@@ -2393,15 +2393,33 @@
     }
     return toks;
   }
+  var BIGGEST = new Set(["greatest", "largest", "biggest", "highest"]);
+  var SMALLEST = new Set(["smallest", "lowest"]);
+  var BIGGER = new Set(["more", "greater", "larger", "bigger", "higher", "longer"]);
+  var SMALLER = new Set(["fewer", "less", "smaller", "lower", "shorter"]);
+  var NUMBER = new Set(["number", "count", "total", "amount"]);
+  var EVERYONE2 = new Set(["any", "anyone", "anybody", "everyone", "everybody", "all", "every", "the", "other", "others"]);
   function cueOf(toks, people) {
     const w = toks.map((t) => t.inMention ? "" : t.word);
     const has = (...xs) => xs.some((x) => w.includes(x));
     const pair = (a, b) => w.some((x, i) => x === a && w[i + 1] === b);
+    const ranks = (best, better) => w.some((x, i) => {
+      if (["at", "no", "any"].includes(w[i - 1] ?? ""))
+        return false;
+      if (best.has(x) || better.has(x)) {
+        if (NUMBER.has(w[i + 1] ?? ""))
+          return true;
+      }
+      if (!better.has(x))
+        return false;
+      const than = w.indexOf("than", i + 1);
+      return people >= 2 || people === 0 && than > 0 && EVERYONE2.has(w[than + 1] ?? "");
+    });
     if (people === 0 && has("never", "no", "without", "none"))
       return { show: "none" };
-    if (has("fewest", "least"))
+    if (w.some((x, i) => (x === "fewest" || x === "least") && w[i - 1] !== "at") || ranks(SMALLEST, SMALLER))
       return { show: "rank", fewest: true };
-    if (has("most") || people >= 2 && has("more"))
+    if (w.some((x, i) => x === "most" && w[i - 1] !== "at") || ranks(BIGGEST, BIGGER))
       return { show: "rank" };
     if (pair("how", "many") || pair("number", "of"))
       return { show: "count" };
@@ -2748,6 +2766,8 @@
       let j = i - 1;
       while (j >= 0 && ARTICLES.has(toks[j].word))
         j--;
+      if (j >= 1 && toks[j].word === "of" && NUMBER.has(toks[j - 1].word))
+        return false;
       return j >= 0 && ws.includes(toks[j].word);
     };
     const gi = toks.findIndex((t, i) => isGroup(t) && (!t.kind || t.possessive || after(i, "which", "what", "of", "among")));

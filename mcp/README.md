@@ -181,7 +181,7 @@ The rules read a question into the form by a closed set of signs (`formCall` in 
 | "they", "them", "their", "those people", or the kind of the last step said again ("those bosses", "that killer") | the people reached so far, and the chain goes on from there | "Rick had bosses, so who did those bosses work for", "whoever she dated, who are their kids" |
 | kind words before the word that opens the question | scene-setting, not steps | "I lose track of this family, so who are the kids of Tom's wife" |
 | "how many" | `count` | "how many kids does Lynette have" |
-| "most", "fewest", "more" between two names | `rank` | "who had the most affairs", "who has more enemies, Bree or Susan" |
+| "most", "fewest"; a word of size said of a number; a comparative between two names or against everyone | `rank` | "who had the most affairs", "who has the largest number of friends", "who has more enemies, Bree or Susan", "who dated more people than anyone else" |
 | "both", "in common", "share", with two names | `common` | "who do Susan and Edie both know" |
 | "never", "no", "without", of a group or of everyone | `none` | "which housewives never had an affair" |
 | a group word, or no name at all | the start set | "the housewives' husbands" |

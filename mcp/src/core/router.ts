@@ -197,13 +197,34 @@ function tokens(r: Reading): Tok[] {
 
 type Cue = "count" | "rank" | "common" | "none";
 
+/** Words of size. Said of a number ("the largest number of", "a greater number of") they
+ *  ask who has the most or the fewest, and so does a comparative between two names ("who
+ *  has the bigger family, Bree or Susan") or against everyone ("more than anyone else"). */
+const BIGGEST = new Set(["greatest", "largest", "biggest", "highest"]);
+const SMALLEST = new Set(["smallest", "lowest"]);
+const BIGGER = new Set(["more", "greater", "larger", "bigger", "higher", "longer"]);
+const SMALLER = new Set(["fewer", "less", "smaller", "lower", "shorter"]);
+const NUMBER = new Set(["number", "count", "total", "amount"]);
+/** What a comparative is measured against when no one is named: "than anyone", "than any
+ *  of the others", "than the rest". */
+const EVERYONE = new Set(["any", "anyone", "anybody", "everyone", "everybody", "all", "every", "the", "other", "others"]);
+
 function cueOf(toks: Tok[], people: number): { show: Cue; fewest?: true } | undefined {
   const w = toks.map((t) => (t.inMention ? "" : t.word));
   const has = (...xs: string[]) => xs.some((x) => w.includes(x));
   const pair = (a: string, b: string) => w.some((x, i) => x === a && w[i + 1] === b);
+  /** Is one of these words used to rank? "at least" and "no longer" are not. */
+  const ranks = (best: Set<string>, better: Set<string>) =>
+    w.some((x, i) => {
+      if (["at", "no", "any"].includes(w[i - 1] ?? "")) return false;
+      if (best.has(x) || better.has(x)) if (NUMBER.has(w[i + 1] ?? "")) return true;
+      if (!better.has(x)) return false;
+      const than = w.indexOf("than", i + 1);
+      return people >= 2 || (people === 0 && than > 0 && EVERYONE.has(w[than + 1] ?? ""));
+    });
   if (people === 0 && has("never", "no", "without", "none")) return { show: "none" };
-  if (has("fewest", "least")) return { show: "rank", fewest: true };
-  if (has("most") || (people >= 2 && has("more"))) return { show: "rank" };
+  if (w.some((x, i) => (x === "fewest" || x === "least") && w[i - 1] !== "at") || ranks(SMALLEST, SMALLER)) return { show: "rank", fewest: true };
+  if (w.some((x, i) => x === "most" && w[i - 1] !== "at") || ranks(BIGGEST, BIGGER)) return { show: "rank" };
   if (pair("how", "many") || pair("number", "of")) return { show: "count" };
   if (people >= 2 && (has("both", "common", "share", "shares", "shared", "mutual"))) return { show: "common" };
   return undefined;
@@ -610,6 +631,8 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   const after = (i: number, ...ws: string[]) => {
     let j = i - 1;
     while (j >= 0 && ARTICLES.has(toks[j]!.word)) j--;
+    // "the number of enemies" counts enemies; its "of" does not point at a group.
+    if (j >= 1 && toks[j]!.word === "of" && NUMBER.has(toks[j - 1]!.word)) return false;
     return j >= 0 && ws.includes(toks[j]!.word);
   };
   // Many words name both a group and a kind ("kids", "husbands", "enemies"). One is the

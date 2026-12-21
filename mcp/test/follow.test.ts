@@ -338,6 +338,18 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["which kids have the most friends in season 2", form({ start: "child", steps: "friends", show: "rank", seasons: 2 })],
     ["who has the fewest friends", form({ steps: "friends", show: "rank", limit: "all" })],
     ["who has more enemies, Ada or Fay", form({ start: "Ada Vale, Fay Brook", steps: "enemies", show: "rank" })],
+    // a word of size said of a number ranks, where "number of" alone counts
+    ["which kids have the largest number of friends", form({ start: "child", steps: "friends", show: "rank" })],
+    ["who has the greatest number of enemies", form({ steps: "enemies", show: "rank" })],
+    ["who has the smallest number of friends", form({ steps: "friends", show: "rank", limit: "all" })],
+    ["who has a larger number of friends, Ada or Fay", form({ start: "Ada Vale, Fay Brook", steps: "friends", show: "rank" })],
+    ["what is the number of people Fay killed", form({ start: "Fay Brook", steps: "victims", show: "count" })],
+    // a comparative between two names, or against everyone
+    ["Ada or Fay, who has the bigger circle of friends", form({ start: "Ada Vale, Fay Brook", steps: "friends", show: "rank" })],
+    ["between Ada and Fay, whose list of friends is longer", form({ start: "Ada Vale, Fay Brook", steps: "friends", show: "rank" })],
+    ["who has fewer friends, Ada or Fay", form({ start: "Ada Vale, Fay Brook", steps: "friends", show: "rank", limit: "all" })],
+    ["who is friends with more people than anyone else", form({ steps: "friends", show: "rank" })],
+    ["among the kids, who dated more people than any of the others", form({ start: "child", steps: "dated", show: "rank" })],
     ["who has the most relationships in the first two seasons", form({ show: "rank", seasons: "1-2" })],
     // what two people share
     ["who do Ada and Fay both know", form({ start: "Ada Vale, Fay Brook", show: "common" })],
@@ -380,6 +392,9 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     // The question is put to the name; the pronoun after it adds to that.
     ["who is Ada married to, her husband I mean", "relationships_of"],
     ["who killed Ben Vale", "relationships_of"],
+    // "no longer", "at least" and "more than three" do not rank.
+    ["Ada and Fay are no longer friends", "connection_between"],
+    ["who has more than three kids", "search_story"],
     ["Ada and Fay", "connection_between"],
     ["how is cal related to gus", "connection_between"],
     ["villains", "list_characters"],
