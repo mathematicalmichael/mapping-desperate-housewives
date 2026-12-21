@@ -1,0 +1,500 @@
+{"form": "compare-001", "style": "plain", "q": "Between Mary Alice Young and Gabrielle Solis, which one has the larger number of relatives?"}
+{"form": "compare-001", "style": "chatty", "q": "ok random question while I'm rewatching, does Mary Alice Young or Gabrielle Solis have more family members across the whole show?"}
+{"form": "compare-001", "style": "terse", "q": "mary alice young vs gabrielle solis more relatives"}
+{"form": "compare-001", "style": "reworded", "q": "Whose family is bigger when you count every relative on record: Mary Alice Young's or Gabrielle Solis's?"}
+{"form": "compare-001", "style": "casual-names", "q": "Who's got more relatives, Mary Alice or Gaby?"}
+{"form": "compare-002", "style": "plain", "q": "Does Porter Scavo or Noah Taylor have more enemies?"}
+{"form": "compare-002", "style": "chatty", "q": "so I was arguing with a friend about this: out of Porter Scavo and Noah Taylor, who actually made more enemies over the course of the show?"}
+{"form": "compare-002", "style": "terse", "q": "porter scavo or noah taylor more enemies"}
+{"form": "compare-002", "style": "reworded", "q": "Of Porter Scavo and Noah Taylor, which was at odds with the greater number of people?"}
+{"form": "compare-002", "style": "casual-names", "q": "who has more enemies, porter or noah?"}
+{"form": "compare-003", "style": "plain", "q": "Which of Karl Mayer and Zach Young has more family members?"}
+{"form": "compare-003", "style": "chatty", "q": "hey quick one, I'm trying to map out the families: is it Karl Mayer or Zach Young who has more relatives in total?"}
+{"form": "compare-003", "style": "terse", "q": "karl mayer zach young who has more relatives"}
+{"form": "compare-003", "style": "reworded", "q": "Set Karl Mayer beside Zach Young: which of them counts more relatives?"}
+{"form": "compare-003", "style": "casual-names", "q": "Does Karl or Zachary have the bigger family?"}
+{"form": "compare-004", "style": "plain", "q": "Is Karen McCluskey or Porter Scavo the one with more friends?"}
+{"form": "compare-004", "style": "chatty", "q": "this might be a weird comparison but I'm curious, between Karen McCluskey and Porter Scavo who has the bigger circle of friends?"}
+{"form": "compare-004", "style": "terse", "q": "karen mccluskey vs porter scavo most friends"}
+{"form": "compare-004", "style": "reworded", "q": "Which of the two is friends with more people, Karen McCluskey or Porter Scavo?"}
+{"form": "compare-004", "style": "casual-names", "q": "Who has more friends, Mrs. McCluskey or Porter?"}
+{"form": "compare-005", "style": "plain", "q": "Who has the bigger family, Eddie Orlofsky or Bob Hunter?"}
+{"form": "compare-005", "style": "chatty", "q": "I never really thought about their families before, but does Eddie Orlofsky have more relatives than Bob Hunter or is it the other way round?"}
+{"form": "compare-005", "style": "terse", "q": "eddie orlofsky bob hunter more family members"}
+{"form": "compare-005", "style": "reworded", "q": "Of Eddie Orlofsky and Bob Hunter, whose relatives are more numerous?"}
+{"form": "compare-005", "style": "casual-names", "q": "eddie or bob, who has more relatives?"}
+{"form": "compare-006", "style": "plain", "q": "Has Orson Hodge or Lynette Scavo worked for more people?"}
+{"form": "compare-006", "style": "chatty", "q": "ok so thinking about everyone's jobs, who's had more bosses over the whole series, Orson Hodge or Lynette Scavo?"}
+{"form": "compare-006", "style": "terse", "q": "orson hodge vs lynette scavo more bosses"}
+{"form": "compare-006", "style": "reworded", "q": "Which of Orson Hodge and Lynette Scavo was employed by the larger number of people?"}
+{"form": "compare-006", "style": "casual-names", "q": "Who's had more bosses, Orson or Lynette?"}
+{"form": "compare-007", "style": "plain", "q": "Which of Susan Mayer and Porter Scavo has been romantically involved with more people?"}
+{"form": "compare-007", "style": "chatty", "q": "just out of curiosity, if you add up everyone they dated or had an affair with, does Susan Mayer or Porter Scavo come out ahead?"}
+{"form": "compare-007", "style": "terse", "q": "susan mayer vs porter scavo more romantic partners"}
+{"form": "compare-007", "style": "reworded", "q": "Counting people they dated or had affairs with, but not marriages by themselves, who has the longer list: Susan Mayer or Porter Scavo?"}
+{"form": "compare-007", "style": "casual-names", "q": "who's had more romantic partners, susan delfino or porter?"}
+{"form": "compare-008", "style": "plain", "q": "In season 6, did Julie Mayer or Tom Scavo have affairs with more people?"}
+{"form": "compare-008", "style": "chatty", "q": "I'm in the middle of season 6 right now and wondering, during that season who was having affairs with more people, Julie Mayer or Tom Scavo?"}
+{"form": "compare-008", "style": "terse", "q": "julie mayer or tom scavo more affair partners s6"}
+{"form": "compare-008", "style": "reworded", "q": "Looking only at season 6, which of Julie Mayer and Tom Scavo was involved in an affair with the greater number of people?"}
+{"form": "compare-008", "style": "casual-names", "q": "Who had more affair partners in season 6, Julie or Tommy?"}
+{"form": "compare-009", "style": "plain", "q": "Which one has more friends, Julie Mayer or Lee McDermott?"}
+{"form": "compare-009", "style": "chatty", "q": "so I've been wondering who's more popular on the lane, like in terms of actual friends, is it Julie Mayer or Lee McDermott who has more?"}
+{"form": "compare-009", "style": "terse", "q": "julie mayer lee mcdermott who has more friends"}
+{"form": "compare-009", "style": "reworded", "q": "Who can count the larger number of friends, Julie Mayer or Lee McDermott?"}
+{"form": "compare-009", "style": "casual-names", "q": "julie vs lee, which one has more friends?"}
+{"form": "compare-010", "style": "plain", "q": "Has Renee Perry or Dave Williams been married to more people?"}
+{"form": "compare-010", "style": "chatty", "q": "ok trivia time, between Renee Perry and Dave Williams, which of them has had more husbands or wives over the years?"}
+{"form": "compare-010", "style": "terse", "q": "renee perry dave williams who has more spouses"}
+{"form": "compare-010", "style": "reworded", "q": "Which of Renee Perry and Dave Williams has wed the greater number of people?"}
+{"form": "compare-010", "style": "casual-names", "q": "Who's been married to more people, Renee or Dave?"}
+{"form": "compare-011", "style": "plain", "q": "From season 4 onward, who had work relationships with more people, Noah Taylor or Eddie Orlofsky?"}
+{"form": "compare-011", "style": "chatty", "q": "I'm only looking at seasons 4 through 8 here, but in that stretch did Noah Taylor or Eddie Orlofsky have more people they were connected to through work?"}
+{"form": "compare-011", "style": "terse", "q": "noah taylor vs eddie orlofsky more work contacts seasons 4-8"}
+{"form": "compare-011", "style": "reworded", "q": "Counting bosses, employees, coworkers and professionals like doctors or lawyers, which of Noah Taylor and Eddie Orlofsky had more work ties after season 3?"}
+{"form": "compare-011", "style": "casual-names", "q": "Who has more work contacts in seasons 4-8, Noah or Eddie?"}
+{"form": "compare-012", "style": "plain", "q": "Who made more enemies, Julie Mayer or Sam Allen?"}
+{"form": "compare-012", "style": "chatty", "q": "random thought, but who has more enemies when you add them all up, Julie Mayer or Sam Allen?"}
+{"form": "compare-012", "style": "terse", "q": "julie mayer sam allen who has more enemies"}
+{"form": "compare-012", "style": "reworded", "q": "Which of them clashed with a larger number of people: Julie Mayer or Sam Allen?"}
+{"form": "compare-012", "style": "casual-names", "q": "does julie or sam have more enemies?"}
+{"form": "compare-013", "style": "plain", "q": "During the first four seasons, does Susan Mayer or Carlos Solis have more children?"}
+{"form": "compare-013", "style": "chatty", "q": "ok so sticking to seasons 1 through 4 only, which of them had more kids at that point, Susan Mayer or Carlos Solis?"}
+{"form": "compare-013", "style": "terse", "q": "susan mayer vs carlos solis more children s1-4"}
+{"form": "compare-013", "style": "reworded", "q": "Before season 5, who was a parent to more children, step-children and adopted ones included: Susan Mayer or Carlos Solis?"}
+{"form": "compare-013", "style": "casual-names", "q": "Who has more kids in seasons 1-4, Susie or Carlos?"}
+{"form": "compare-014", "style": "plain", "q": "Which of Ana Solis and Lynette Scavo has more enemies?"}
+{"form": "compare-014", "style": "chatty", "q": "I want to double-check something, does Ana Solis or Lynette Scavo have the longer list of enemies?"}
+{"form": "compare-014", "style": "terse", "q": "ana solis vs lynette scavo enemies count who has more"}
+{"form": "compare-014", "style": "reworded", "q": "Between Ana Solis and Lynette Scavo, who has been in conflict with more people?"}
+{"form": "compare-014", "style": "casual-names", "q": "who has more enemies, ana or lynnette?"}
+{"form": "compare-015", "style": "plain", "q": "Who has had work relationships with more people, Andrew Van de Kamp or Noah Taylor?"}
+{"form": "compare-015", "style": "chatty", "q": "so if you count up bosses, employees, coworkers and professionals they dealt with, that kind of thing, is it Andrew Van de Kamp or Noah Taylor who has more work connections?"}
+{"form": "compare-015", "style": "terse", "q": "andrew van de kamp noah taylor more work contacts"}
+{"form": "compare-015", "style": "reworded", "q": "Which of Andrew Van de Kamp and Noah Taylor is tied to a greater number of people through work?"}
+{"form": "compare-015", "style": "casual-names", "q": "Does Andrew or Noah have more work contacts?"}
+{"form": "compare-016", "style": "plain", "q": "Which man has more relatives, Karl Mayer or Tom Scavo?"}
+{"form": "compare-016", "style": "chatty", "q": "been thinking about the dads on this show, does Karl Mayer or Tom Scavo have more relatives when you count everybody?"}
+{"form": "compare-016", "style": "terse", "q": "karl mayer vs tom scavo bigger family"}
+{"form": "compare-016", "style": "reworded", "q": "Who is the one with more family ties on record, Karl Mayer or Tom Scavo?"}
+{"form": "compare-016", "style": "casual-names", "q": "Between Karl and Tom, who has more family?"}
+{"form": "compare-017", "style": "plain", "q": "Did Lynette Scavo or Ana Solis have work relationships with more people?"}
+{"form": "compare-017", "style": "chatty", "q": "thinking about who they dealt with on the job, who had more work-related connections overall, Lynette Scavo or Ana Solis?"}
+{"form": "compare-017", "style": "terse", "q": "lynette scavo ana solis who has more work relationships"}
+{"form": "compare-017", "style": "reworded", "q": "Tallying bosses, staff, colleagues and professionals they dealt with, who comes out with more: Lynette Scavo or Ana Solis?"}
+{"form": "compare-017", "style": "casual-names", "q": "Who has more work contacts, Mrs. Scavo or Ana?"}
+{"form": "compare-018", "style": "plain", "q": "Which of Orson Hodge and Felicia Tilman has more children?"}
+{"form": "compare-018", "style": "chatty", "q": "ok kind of an odd pairing I know, but does Orson Hodge or Felicia Tilman have more kids, counting step-kids and adopted ones too?"}
+{"form": "compare-018", "style": "terse", "q": "orson hodge vs felicia tilman more children"}
+{"form": "compare-018", "style": "reworded", "q": "Who is a parent to more people, Orson Hodge or Felicia Tilman?"}
+{"form": "compare-018", "style": "casual-names", "q": "Who has more kids, Orson or Felicia Tillman?"}
+{"form": "compare-019", "style": "plain", "q": "Did Edie Britt or Bree Van de Kamp have more friends over the course of the series?"}
+{"form": "compare-019", "style": "chatty", "q": "settle this for me please, across the whole show who had more friends, Edie Britt or Bree Van de Kamp?"}
+{"form": "compare-019", "style": "terse", "q": "edie britt vs bree van de kamp more friends"}
+{"form": "compare-019", "style": "reworded", "q": "Between Edie Britt and Bree Van de Kamp, whose list of friends is longer?"}
+{"form": "compare-019", "style": "casual-names", "q": "who has more friends, edie or bree?"}
+{"form": "compare-020", "style": "plain", "q": "Did Ana Solis or Katherine Mayfair have more romances over the series?"}
+{"form": "compare-020", "style": "chatty", "q": "so I'm comparing love lives here, and I mean dating and affairs rather than marriages, who had more partners, Ana Solis or Katherine Mayfair?"}
+{"form": "compare-020", "style": "terse", "q": "ana solis vs katherine mayfair romantic partners who has more"}
+{"form": "compare-020", "style": "reworded", "q": "Which of Ana Solis and Katherine Mayfair dated or had affairs with the larger number of people?"}
+{"form": "compare-020", "style": "casual-names", "q": "who's had more romantic partners, ana or katherine?"}
+{"form": "common-001", "style": "plain", "q": "Which characters are connected to both Martha Huber and Lynette Scavo?"}
+{"form": "common-001", "style": "chatty", "q": "ok so I'm trying to figure out how these two overlap, who has some kind of relationship with both Martha Huber and Lynette Scavo?"}
+{"form": "common-001", "style": "terse", "q": "martha huber lynette scavo shared connections"}
+{"form": "common-001", "style": "reworded", "q": "Who is linked, in any way at all, to Martha Huber as well as to Lynette Scavo?"}
+{"form": "common-001", "style": "casual-names", "q": "Who are Mrs. Huber and Lynette both connected to?"}
+{"form": "common-002", "style": "plain", "q": "Who is related to both Ana Solis and Julie Mayer?"}
+{"form": "common-002", "style": "chatty", "q": "I'm curious whether their family trees touch, so who counts as a relative of both Ana Solis and Julie Mayer?"}
+{"form": "common-002", "style": "terse", "q": "ana solis julie mayer relatives in common"}
+{"form": "common-002", "style": "reworded", "q": "Which people belong to the family of Ana Solis and also to that of Julie Mayer?"}
+{"form": "common-002", "style": "casual-names", "q": "which relatives do ana and julie share?"}
+{"form": "common-003", "style": "plain", "q": "Who has a relationship with both Caleb Applewhite and Noah Taylor?"}
+{"form": "common-003", "style": "chatty", "q": "hmm I can't remember if these two storylines ever crossed, so which people are tied to both Caleb Applewhite and Noah Taylor?"}
+{"form": "common-003", "style": "terse", "q": "caleb applewhite noah taylor common connections"}
+{"form": "common-003", "style": "reworded", "q": "Which characters turn up among the connections of Caleb Applewhite and of Noah Taylor alike?"}
+{"form": "common-003", "style": "casual-names", "q": "Who do Caleb and Noah both have a connection to?"}
+{"form": "common-004", "style": "plain", "q": "Which people do John Rowland and Lynette Scavo both have a relationship with?"}
+{"form": "common-004", "style": "chatty", "q": "I was trying to link John Rowland and Lynette Scavo together, so who are the people they're both connected to in some way?"}
+{"form": "common-004", "style": "terse", "q": "john rowland and lynette scavo mutual connections"}
+{"form": "common-004", "style": "reworded", "q": "Who appears among the connections of John Rowland and also among those of Lynette Scavo?"}
+{"form": "common-004", "style": "casual-names", "q": "who are john and lynette both connected to?"}
+{"form": "common-005", "style": "plain", "q": "Who is friends with both Ben Faulkner and Tom Scavo?"}
+{"form": "common-005", "style": "chatty", "q": "ok I'm wondering about the guys on the lane, who's a friend of both Ben Faulkner and Tom Scavo?"}
+{"form": "common-005", "style": "terse", "q": "ben faulkner tom scavo mutual friends"}
+{"form": "common-005", "style": "reworded", "q": "Which friends are shared by Ben Faulkner and Tom Scavo?"}
+{"form": "common-005", "style": "casual-names", "q": "Which friends do Ben and Tom have in common?"}
+{"form": "common-006", "style": "plain", "q": "Who dated both Keith Watson and Orson Hodge?"}
+{"form": "common-006", "style": "chatty", "q": "I think these two might have dated the same person at some point, so who did Keith Watson and Orson Hodge both date?"}
+{"form": "common-006", "style": "terse", "q": "keith watson orson hodge both dated"}
+{"form": "common-006", "style": "reworded", "q": "Which people were dating partners of Keith Watson and, at some point, of Orson Hodge too?"}
+{"form": "common-006", "style": "casual-names", "q": "Who went out with both Keith and Orson?"}
+{"form": "common-007", "style": "plain", "q": "What people do Carlos Solis and Angie Bolen have in common, through any kind of relationship?"}
+{"form": "common-007", "style": "chatty", "q": "I'm drawing up a little relationship map and need to know, which people have any sort of link to both Carlos Solis and Angie Bolen?"}
+{"form": "common-007", "style": "terse", "q": "carlos solis angie bolen people connected to both"}
+{"form": "common-007", "style": "reworded", "q": "Any relationship counts: who is tied to Carlos Solis and to Angie Bolen as well?"}
+{"form": "common-007", "style": "casual-names", "q": "Who are Carlos and Angie both connected to?"}
+{"form": "common-008", "style": "plain", "q": "Which characters have a relationship with Carolyn Bigsby and also with Danielle Van de Kamp?"}
+{"form": "common-008", "style": "chatty", "q": "ok bit of a deep cut, but who do Carolyn Bigsby and Danielle Van de Kamp both have some connection to?"}
+{"form": "common-008", "style": "terse", "q": "carolyn bigsby danielle van de kamp connected to both"}
+{"form": "common-008", "style": "reworded", "q": "Who counts among the people connected to Carolyn Bigsby and among those connected to Danielle Van de Kamp?"}
+{"form": "common-008", "style": "casual-names", "q": "who's linked to both mrs. bigsby and danielle?"}
+{"form": "common-009", "style": "plain", "q": "Who has ties to both John Rowland and Orson Hodge?"}
+{"form": "common-009", "style": "chatty", "q": "I'm trying to find the overlap between these two, so who's connected, in whatever way, to both John Rowland and Orson Hodge?"}
+{"form": "common-009", "style": "terse", "q": "john rowland orson hodge common links"}
+{"form": "common-009", "style": "reworded", "q": "With which people do John Rowland and Orson Hodge each have a relationship of some kind?"}
+{"form": "common-009", "style": "casual-names", "q": "Who do John and Orson both have a connection with?"}
+{"form": "common-010", "style": "plain", "q": "Which people are connected to Dave Williams and to Porter Scavo alike?"}
+{"form": "common-010", "style": "chatty", "q": "so who links Dave Williams and Porter Scavo, I mean which people have some relationship with both of them?"}
+{"form": "common-010", "style": "terse", "q": "dave williams + porter scavo who are both linked to"}
+{"form": "common-010", "style": "reworded", "q": "Whose name comes up among the relationships of Dave Williams and also among Porter Scavo's?"}
+{"form": "common-010", "style": "casual-names", "q": "dave and porter, who are they both connected to?"}
+{"form": "common-011", "style": "plain", "q": "Who is connected to all three of Lynette Scavo, Dave Williams and Orson Hodge?"}
+{"form": "common-011", "style": "chatty", "q": "ok three-way question: which people have a relationship of some kind with every one of Lynette Scavo, Dave Williams and Orson Hodge?"}
+{"form": "common-011", "style": "terse", "q": "lynette scavo dave williams orson hodge connected to all three"}
+{"form": "common-011", "style": "reworded", "q": "Which characters are linked to Lynette Scavo, to Dave Williams and to Orson Hodge, each and every one of them?"}
+{"form": "common-011", "style": "casual-names", "q": "Who are Lynette, Dave and Orson all connected to?"}
+{"form": "common-012", "style": "plain", "q": "What mutual friends do Orson Hodge and Mike Delfino have?"}
+{"form": "common-012", "style": "chatty", "q": "given their history I'm curious, who are the people that both Orson Hodge and Mike Delfino would call a friend?"}
+{"form": "common-012", "style": "terse", "q": "orson hodge mike delfino friends in common"}
+{"form": "common-012", "style": "reworded", "q": "Who is counted as a friend by Orson Hodge and by Mike Delfino alike?"}
+{"form": "common-012", "style": "casual-names", "q": "who are orson and mike both friends with?"}
+{"form": "common-013", "style": "plain", "q": "Who do Rex Van de Kamp and Bob Hunter both have a relationship with?"}
+{"form": "common-013", "style": "chatty", "q": "quick one for my rewatch notes, who's connected to both Rex Van de Kamp and Bob Hunter?"}
+{"form": "common-013", "style": "terse", "q": "rex van de kamp bob hunter connected to both"}
+{"form": "common-013", "style": "reworded", "q": "Which people have some relationship with Rex Van de Kamp and some relationship with Bob Hunter too?"}
+{"form": "common-013", "style": "casual-names", "q": "Which people do Rex and Bob have in common?"}
+{"form": "common-014", "style": "plain", "q": "Which characters are linked to both Karl Mayer and Angie Bolen?"}
+{"form": "common-014", "style": "chatty", "q": "ok help me out, I want to know everyone who has any kind of relationship with Karl Mayer and also with Angie Bolen, who's on that list?"}
+{"form": "common-014", "style": "terse", "q": "karl mayer angie bolen overlapping connections"}
+{"form": "common-014", "style": "reworded", "q": "Among everyone Karl Mayer has a relationship with, who also has one with Angie Bolen?"}
+{"form": "common-014", "style": "casual-names", "q": "who are karl and angie both connected to?"}
+{"form": "common-015", "style": "plain", "q": "Which people count as friends of Martha Huber and of Katherine Mayfair too?"}
+{"form": "common-015", "style": "chatty", "q": "so I'm comparing friend groups here, who was a friend to both Martha Huber and Katherine Mayfair?"}
+{"form": "common-015", "style": "terse", "q": "friends shared by martha huber and katherine mayfair"}
+{"form": "common-015", "style": "reworded", "q": "Who belongs to the circle of friends of Martha Huber and to that of Katherine Mayfair as well?"}
+{"form": "common-015", "style": "casual-names", "q": "which friends do mrs huber and katherine have in common?"}
+{"form": "common-016", "style": "plain", "q": "Which enemies do Porter Scavo and Julie Mayer share?"}
+{"form": "common-016", "style": "chatty", "q": "ok so thinking about the younger characters' feuds, who's an enemy of both Porter Scavo and Julie Mayer?"}
+{"form": "common-016", "style": "terse", "q": "porter scavo julie mayer common enemies"}
+{"form": "common-016", "style": "reworded", "q": "Who has been in conflict with Porter Scavo and with Julie Mayer alike?"}
+{"form": "common-016", "style": "casual-names", "q": "who are porter and julie both enemies with?"}
+{"form": "common-017", "style": "plain", "q": "Who is an enemy of both Felicia Tilman and Dave Williams?"}
+{"form": "common-017", "style": "chatty", "q": "two of the scariest people on the show, so I have to ask, which people ended up as enemies of both Felicia Tilman and Dave Williams?"}
+{"form": "common-017", "style": "terse", "q": "felicia tilman dave williams shared enemies"}
+{"form": "common-017", "style": "reworded", "q": "Which people clashed with Felicia Tilman and were also at odds with Dave Williams?"}
+{"form": "common-017", "style": "casual-names", "q": "Which enemies do Felicia Tillman and Dave have in common?"}
+{"form": "common-018", "style": "plain", "q": "Who has a connection to both Mary Alice Young and John Rowland?"}
+{"form": "common-018", "style": "chatty", "q": "weird pair I know, but who are Mary Alice Young and John Rowland both connected to, any type of relationship?"}
+{"form": "common-018", "style": "terse", "q": "mary alice young john rowland connections in common"}
+{"form": "common-018", "style": "reworded", "q": "Which people does the web of relationships around Mary Alice Young share with the one around John Rowland?"}
+{"form": "common-018", "style": "casual-names", "q": "who's connected to both mary alice and john?"}
+{"form": "common-019", "style": "plain", "q": "In season 7, who is connected to both Gabrielle Solis and Julie Mayer?"}
+{"form": "common-019", "style": "chatty", "q": "I'm up to season 7 on my rewatch, so just within that season, which people do Gabrielle Solis and Julie Mayer both have some relationship with?"}
+{"form": "common-019", "style": "terse", "q": "gabrielle solis julie mayer both connected to season 7"}
+{"form": "common-019", "style": "reworded", "q": "Counting only relationships that hold in season 7, who is linked to Gabrielle Solis and to Julie Mayer alike?"}
+{"form": "common-019", "style": "casual-names", "q": "Who are Gaby and Julie both connected to in season 7?"}
+{"form": "common-020", "style": "plain", "q": "Which friends did Karen McCluskey and Bree Van de Kamp share in season 4?"}
+{"form": "common-020", "style": "chatty", "q": "ok so in season 4 specifically, who was friends with both Karen McCluskey and Bree Van de Kamp?"}
+{"form": "common-020", "style": "terse", "q": "karen mccluskey bree van de kamp mutual friends s4"}
+{"form": "common-020", "style": "reworded", "q": "During season 4, which people were counted as friends by Karen McCluskey and by Bree Van de Kamp too?"}
+{"form": "common-020", "style": "casual-names", "q": "who were mccluskey and bree both friends with in season 4?"}
+{"form": "common-021", "style": "plain", "q": "Which people have a relationship with both Bob Hunter and Karl Mayer?"}
+{"form": "common-021", "style": "chatty", "q": "random pairing, I know, but who do Bob Hunter and Karl Mayer both have ties to?"}
+{"form": "common-021", "style": "terse", "q": "bob hunter karl mayer who is connected to both"}
+{"form": "common-021", "style": "reworded", "q": "Who figures among Bob Hunter's connections and among Karl Mayer's as well?"}
+{"form": "common-021", "style": "casual-names", "q": "Bob and Karl: who are they both connected to?"}
+{"form": "common-022", "style": "plain", "q": "Who was a friend to both Angie Bolen and Eli Scruggs?"}
+{"form": "common-022", "style": "chatty", "q": "here's one I couldn't work out myself: who counts as a friend of both Angie Bolen and Eli Scruggs?"}
+{"form": "common-022", "style": "terse", "q": "angie bolen eli scruggs same friends"}
+{"form": "common-022", "style": "reworded", "q": "Which people are on friendly terms with Angie Bolen and with Eli Scruggs alike?"}
+{"form": "common-022", "style": "casual-names", "q": "which friends do angie and eli have in common?"}
+{"form": "common-023", "style": "plain", "q": "Which people do Adam Mayfair and Eli Scruggs have in common, whatever the relationship?"}
+{"form": "common-023", "style": "chatty", "q": "ok one more for my chart, who has some sort of relationship with Adam Mayfair and with Eli Scruggs too?"}
+{"form": "common-023", "style": "terse", "q": "adam mayfair eli scruggs connected to both"}
+{"form": "common-023", "style": "reworded", "q": "Who is tied in some way to Adam Mayfair and, separately, to Eli Scruggs?"}
+{"form": "common-023", "style": "casual-names", "q": "Who do Dr. Mayfair and Eli both have a connection to?"}
+{"form": "common-024", "style": "plain", "q": "Which children do Angie Bolen, Adam Mayfair and Felicia Tilman all share?"}
+{"form": "common-024", "style": "chatty", "q": "this sounds silly, but who is a kid of all three of Angie Bolen, Adam Mayfair and Felicia Tilman, step-kids and adopted kids included?"}
+{"form": "common-024", "style": "terse", "q": "angie bolen adam mayfair felicia tilman children in common"}
+{"form": "common-024", "style": "reworded", "q": "Who counts as a son or daughter of Angie Bolen, of Adam Mayfair and of Felicia Tilman, all three at once?"}
+{"form": "common-024", "style": "casual-names", "q": "Which kids do Angie, Adam and Felicia have in common?"}
+{"form": "common-025", "style": "plain", "q": "Who are the common enemies of Dave Williams and Danielle Van de Kamp?"}
+{"form": "common-025", "style": "chatty", "q": "ok I'm trying to see if their feuds overlap at all, who was an enemy of Dave Williams and also an enemy of Danielle Van de Kamp?"}
+{"form": "common-025", "style": "terse", "q": "dave williams danielle van de kamp enemies in common"}
+{"form": "common-025", "style": "reworded", "q": "Which people were in conflict with Dave Williams as well as with Danielle Van de Kamp?"}
+{"form": "common-025", "style": "casual-names", "q": "which enemies do dave and danielle share?"}
+{"form": "common-026", "style": "plain", "q": "Who is linked to both Adam Mayfair and Orson Hodge?"}
+{"form": "common-026", "style": "chatty", "q": "I keep mixing up who knew who, so which people have any relationship at all with both Adam Mayfair and Orson Hodge?"}
+{"form": "common-026", "style": "terse", "q": "adam mayfair orson hodge mutual connections"}
+{"form": "common-026", "style": "reworded", "q": "Which characters does Adam Mayfair have a relationship with that Orson Hodge has one with too?"}
+{"form": "common-026", "style": "casual-names", "q": "who are adam and orsen both connected to?"}
+{"form": "common-027", "style": "plain", "q": "Which people are connected to both Edie Britt and Karl Mayer?"}
+{"form": "common-027", "style": "chatty", "q": "alright, thinking about Edie Britt and Karl Mayer, who are all the people that both of them have some kind of relationship with?"}
+{"form": "common-027", "style": "terse", "q": "edie britt karl mayer both connected to"}
+{"form": "common-027", "style": "reworded", "q": "Who shows up in the relationships of Edie Britt and in those of Karl Mayer as well?"}
+{"form": "common-027", "style": "casual-names", "q": "Who's connected to both Edie and Karl?"}
+{"form": "common-028", "style": "plain", "q": "Which people are in both Carlos Solis's family and Carolyn Bigsby's family?"}
+{"form": "common-028", "style": "chatty", "q": "ok this is a bit of a stretch, but I want to check if their families connect: who is a family member of both Carlos Solis and Carolyn Bigsby?"}
+{"form": "common-028", "style": "terse", "q": "carlos solis carolyn bigsby shared relatives"}
+{"form": "common-028", "style": "reworded", "q": "Who is kin to Carlos Solis and to Carolyn Bigsby alike?"}
+{"form": "common-028", "style": "casual-names", "q": "which relatives do carlos and mrs. bigsby have in common?"}
+{"form": "common-029", "style": "plain", "q": "Which people do Danielle Van de Kamp and Eddie Orlofsky both count as enemies?"}
+{"form": "common-029", "style": "chatty", "q": "ok so I'm going through who hated who, and I'm stuck on this one: which enemies did Danielle Van de Kamp and Eddie Orlofsky have in common?"}
+{"form": "common-029", "style": "terse", "q": "danielle van de kamp eddie orlofsky mutual enemies"}
+{"form": "common-029", "style": "reworded", "q": "Who was at odds with Danielle Van de Kamp and also with Eddie Orlofsky?"}
+{"form": "common-029", "style": "casual-names", "q": "Which enemies do Danielle Katz and Eddie have in common?"}
+{"form": "common-030", "style": "plain", "q": "Which people have a relationship with each of Carolyn Bigsby, Lee McDermott and Martha Huber?"}
+{"form": "common-030", "style": "chatty", "q": "ok last weird one, who's connected in any way to all three of these: Carolyn Bigsby, Lee McDermott and Martha Huber?"}
+{"form": "common-030", "style": "terse", "q": "carolyn bigsby lee mcdermott martha huber common connections all three"}
+{"form": "common-030", "style": "reworded", "q": "Who is linked to Carolyn Bigsby, to Lee McDermott and to Martha Huber without exception?"}
+{"form": "common-030", "style": "casual-names", "q": "Who are Carolyn, Lee and Mrs. Huber all connected to?"}
+{"form": "none-001", "style": "plain", "q": "Which villains never dated anyone?"}
+{"form": "none-001", "style": "chatty", "q": "ok so romance isn't really what the villains are known for, but which of them don't have a single person they dated?"}
+{"form": "none-001", "style": "terse", "q": "villains who dated nobody"}
+{"form": "none-001", "style": "reworded", "q": "Among the villains, who is not recorded as having dated a single person, leaving affairs and marriages aside?"}
+{"form": "none-001", "style": "casual-names", "q": "Which of the bad guys never dated anybody?"}
+{"form": "none-002", "style": "plain", "q": "Which of the villains never killed anyone?"}
+{"form": "none-002", "style": "chatty", "q": "funny thought, not every villain on the show is actually a killer, so which of the villains didn't kill anybody?"}
+{"form": "none-002", "style": "terse", "q": "villains with zero kills"}
+{"form": "none-002", "style": "reworded", "q": "Who among the villains has no killing to their name?"}
+{"form": "none-002", "style": "casual-names", "q": "which antagonists didn't kill anyone?"}
+{"form": "none-003", "style": "plain", "q": "Which neighbors have never dated anyone?"}
+{"form": "none-003", "style": "chatty", "q": "so thinking about the neighbors, the other folks on the street, which of them never dated a single person as far as the show goes?"}
+{"form": "none-003", "style": "terse", "q": "neighbors who never dated"}
+{"form": "none-003", "style": "reworded", "q": "For which of the neighbors is there nobody they went out with, not counting affairs or marriages?"}
+{"form": "none-003", "style": "casual-names", "q": "Which of the neighbours don't have anyone they dated?"}
+{"form": "none-004", "style": "plain", "q": "Which of the neighbors didn't date anyone during seasons 4 through 7?"}
+{"form": "none-004", "style": "chatty", "q": "I'm looking at the middle of the show, seasons 4, 5, 6 and 7, and wondering which of the neighbors weren't dating anybody at all in that stretch?"}
+{"form": "none-004", "style": "terse", "q": "neighbors no dating seasons 4-7"}
+{"form": "none-004", "style": "reworded", "q": "From season 4 up to and including season 7, who among the neighbors had no one they were dating?"}
+{"form": "none-004", "style": "casual-names", "q": "which of the other residents on the street dated nobody in s4-s7?"}
+{"form": "none-005", "style": "plain", "q": "Which of the neighbors have never been married?"}
+{"form": "none-005", "style": "chatty", "q": "ok question about the neighbors, which of them has never had a husband or a wife at any point?"}
+{"form": "none-005", "style": "terse", "q": "neighbors never married"}
+{"form": "none-005", "style": "reworded", "q": "Who among the neighbors has no spouse, past or present?"}
+{"form": "none-005", "style": "casual-names", "q": "Which neighbours were never married to anyone?"}
+{"form": "none-006", "style": "plain", "q": "Which housewives are childless?"}
+{"form": "none-006", "style": "chatty", "q": "ok so motherhood is a big theme, which of the housewives has no kids at all, not even step-kids or adopted ones?"}
+{"form": "none-006", "style": "terse", "q": "housewives without kids"}
+{"form": "none-006", "style": "reworded", "q": "Who among the housewives is not a mother to anyone, step-children and adopted children included?"}
+{"form": "none-006", "style": "casual-names", "q": "Which of the wives have no kids?"}
+{"form": "none-007", "style": "plain", "q": "Which neighbors never had anyone working for them?"}
+{"form": "none-007", "style": "chatty", "q": "so I know a few people on the lane hired help or ran businesses, but which of the neighbors never had anybody work for them?"}
+{"form": "none-007", "style": "terse", "q": "neighbors nobody worked for"}
+{"form": "none-007", "style": "reworded", "q": "For which of the neighbors is there no record of a single person being employed by them?"}
+{"form": "none-007", "style": "casual-names", "q": "which of the neighbours never had an employee?"}
+{"form": "none-008", "style": "plain", "q": "In season 8, which of the housewives wasn't in conflict with anyone?"}
+{"form": "none-008", "style": "chatty", "q": "the final season gets pretty dramatic, so I'm curious which of the housewives made it through season 8 without any enemies?"}
+{"form": "none-008", "style": "terse", "q": "housewives without enemies season 8"}
+{"form": "none-008", "style": "reworded", "q": "Who among the housewives had not a single foe or rival during season 8?"}
+{"form": "none-008", "style": "casual-names", "q": "which of the wives had zero enemies in s8?"}
+{"form": "none-009", "style": "plain", "q": "Which villains have never been married?"}
+{"form": "none-009", "style": "chatty", "q": "ok so some of the villains were married and some weren't, which of the villains never had a spouse at all?"}
+{"form": "none-009", "style": "terse", "q": "villains with no spouse ever"}
+{"form": "none-009", "style": "reworded", "q": "Among the villains, who was not wed to anyone at any time?"}
+{"form": "none-009", "style": "casual-names", "q": "Which of the baddies were never married?"}
+{"form": "none-010", "style": "plain", "q": "From season 4 onward, which of the neighbors have no children?"}
+{"form": "none-010", "style": "chatty", "q": "counting only season 4 through the end of the show in season 8, which of the neighbors don't have any kids?"}
+{"form": "none-010", "style": "terse", "q": "neighbors without children seasons 4-8"}
+{"form": "none-010", "style": "reworded", "q": "After season 3, who among the neighbors is not a parent to anyone, whether by birth, marriage or adoption?"}
+{"form": "none-010", "style": "casual-names", "q": "which of the neighbours have no kids in seasons 4 to 8?"}
+{"form": "none-011", "style": "plain", "q": "Which of the housewives never killed anybody?"}
+{"form": "none-011", "style": "chatty", "q": "let's be honest there's a lot of death on this show, so which of the housewives actually have clean hands and never killed anyone?"}
+{"form": "none-011", "style": "terse", "q": "housewives who haven't killed anyone"}
+{"form": "none-011", "style": "reworded", "q": "Who among the housewives has taken no one's life?"}
+{"form": "none-011", "style": "casual-names", "q": "Which of the wives didn't kill anyone?"}
+{"form": "none-012", "style": "plain", "q": "Which villains don't have any children?"}
+{"form": "none-012", "style": "chatty", "q": "ok I'm wondering about the villains' families, which of them had no children whatsoever, step-kids and adopted kids included?"}
+{"form": "none-012", "style": "terse", "q": "childless villains"}
+{"form": "none-012", "style": "reworded", "q": "Among the villains, who is nobody's parent?"}
+{"form": "none-012", "style": "casual-names", "q": "which of the bad guys have no kids?"}
+{"form": "none-013", "style": "plain", "q": "Which of the neighbors didn't kill anyone in season 1?"}
+{"form": "none-013", "style": "chatty", "q": "I just finished season 1 and want to know which of the neighbors got through that first season without killing anybody?"}
+{"form": "none-013", "style": "terse", "q": "neighbors who killed no one season 1"}
+{"form": "none-013", "style": "reworded", "q": "In the first season, who among the neighbors took no one's life?"}
+{"form": "none-013", "style": "casual-names", "q": "Which neighbours have no kills in season 1?"}
+{"form": "none-014", "style": "plain", "q": "Which neighbors didn't have an affair with anyone in the first three seasons?"}
+{"form": "none-014", "style": "chatty", "q": "ok so there's a lot of cheating early on, but in seasons 1 to 3 which of the neighbors weren't having an affair with anybody?"}
+{"form": "none-014", "style": "terse", "q": "neighbors no affairs s1-3"}
+{"form": "none-014", "style": "reworded", "q": "Before season 4, who among the neighbors was not involved in any affair?"}
+{"form": "none-014", "style": "casual-names", "q": "which of the neighbours had no affairs in seasons 1-3?"}
+{"form": "none-015", "style": "plain", "q": "Which of the villains aren't divorced from anyone?"}
+{"form": "none-015", "style": "chatty", "q": "so I'm sorting the villains by their marital mess, which of them don't have any ex-husband or ex-wife?"}
+{"form": "none-015", "style": "terse", "q": "villains with no ex husband or ex wife"}
+{"form": "none-015", "style": "reworded", "q": "Who among the villains has never been through a divorce?"}
+{"form": "none-015", "style": "casual-names", "q": "Which antagonists have no ex-husbands or ex-wives?"}
+{"form": "none-016", "style": "plain", "q": "Which neighbors have never killed anyone?"}
+{"form": "none-016", "style": "chatty", "q": "ok big question about the neighbors, across the whole series which of them never killed a single person?"}
+{"form": "none-016", "style": "terse", "q": "neighbors zero kills whole series"}
+{"form": "none-016", "style": "reworded", "q": "Which of the neighbors are not on record as having killed anybody?"}
+{"form": "none-016", "style": "casual-names", "q": "which of the folks next door never killed anybody?"}
+{"form": "none-017", "style": "plain", "q": "Which housewives never had any coworkers?"}
+{"form": "none-017", "style": "chatty", "q": "some of them had jobs with colleagues and some didn't, so which of the housewives don't have a single coworker or business partner?"}
+{"form": "none-017", "style": "terse", "q": "housewives without coworkers"}
+{"form": "none-017", "style": "reworded", "q": "Who among the housewives has no colleague or business partner on record?"}
+{"form": "none-017", "style": "casual-names", "q": "Which of the wives have no co-workers?"}
+{"form": "none-018", "style": "plain", "q": "Which of the neighbors never had an enemy?"}
+{"form": "none-018", "style": "chatty", "q": "everybody on this street seems to be fighting with somebody, so which of the neighbors managed to have no enemies at all?"}
+{"form": "none-018", "style": "terse", "q": "neighbors without enemies"}
+{"form": "none-018", "style": "reworded", "q": "Who among the neighbors was never in conflict with anybody?"}
+{"form": "none-018", "style": "casual-names", "q": "which of the neighbours have no enemies?"}
+{"form": "none-019", "style": "plain", "q": "Which of the housewives never dated or had an affair with anyone?"}
+{"form": "none-019", "style": "chatty", "q": "hmm, pretty much everyone has some romance going on, so which of the housewives has no romantic partner at all, meaning nobody they dated or had an affair with?"}
+{"form": "none-019", "style": "terse", "q": "housewives never dated or had affair"}
+{"form": "none-019", "style": "reworded", "q": "Marriages aside, who among the housewives was not romantically involved with a single person?"}
+{"form": "none-019", "style": "casual-names", "q": "Which of the wives have no romantic partners?"}
+{"form": "none-020", "style": "plain", "q": "Which housewives don't have any friends?"}
+{"form": "none-020", "style": "chatty", "q": "aw this is a sad one, but which of the housewives doesn't have even one friend?"}
+{"form": "none-020", "style": "terse", "q": "housewives without friends"}
+{"form": "none-020", "style": "reworded", "q": "Who among the housewives is friends with nobody?"}
+{"form": "none-020", "style": "casual-names", "q": "which of the main women have no friends?"}
+{"form": "grouplist-001", "style": "plain", "q": "Which characters are the children of one of the kids?"}
+{"form": "grouplist-001", "style": "chatty", "q": "ok so a couple of the kids grow up fast on this show, who are the children that the kids themselves have?"}
+{"form": "grouplist-001", "style": "terse", "q": "kids' own children"}
+{"form": "grouplist-001", "style": "reworded", "q": "Who has one of the kids as a parent, counting step-parents and adoptive parents?"}
+{"form": "grouplist-001", "style": "casual-names", "q": "Who are the children's own kids?"}
+{"form": "grouplist-002", "style": "plain", "q": "Who were the housewives dating in season 8?"}
+{"form": "grouplist-002", "style": "chatty", "q": "I'm on the last season now, so who did any of the housewives date in season 8, just dating, not affairs or marriages?"}
+{"form": "grouplist-002", "style": "terse", "q": "housewives dating partners season 8"}
+{"form": "grouplist-002", "style": "reworded", "q": "Which people went out with one of the housewives during season 8?"}
+{"form": "grouplist-002", "style": "casual-names", "q": "Who did the wives date in s8?"}
+{"form": "grouplist-003", "style": "plain", "q": "Who was killed by the villains in seasons 4 through 7?"}
+{"form": "grouplist-003", "style": "chatty", "q": "ok so body count question, between season 4 and season 7 inclusive, who did the villains kill?"}
+{"form": "grouplist-003", "style": "terse", "q": "villains victims s4-7"}
+{"form": "grouplist-003", "style": "reworded", "q": "Which people died at the hands of any of the villains from season 4 to season 7?"}
+{"form": "grouplist-003", "style": "casual-names", "q": "Who did the bad guys kill in seasons 4-7?"}
+{"form": "grouplist-004", "style": "plain", "q": "Which characters dated one of the villains?"}
+{"form": "grouplist-004", "style": "chatty", "q": "it always amazes me who falls for the bad ones, so who are all the people that any of the villains dated?"}
+{"form": "grouplist-004", "style": "terse", "q": "people the villains dated"}
+{"form": "grouplist-004", "style": "reworded", "q": "With whom were the villains in a dating relationship, affairs and marriages not included?"}
+{"form": "grouplist-004", "style": "casual-names", "q": "who did the antagonists date?"}
+{"form": "grouplist-005", "style": "plain", "q": "Which people had an affair with one of the housewives?"}
+{"form": "grouplist-005", "style": "chatty", "q": "so the show is basically built on this, who are all the people the housewives had affairs with over the whole run?"}
+{"form": "grouplist-005", "style": "terse", "q": "housewives affair partners"}
+{"form": "grouplist-005", "style": "reworded", "q": "Who was involved in an affair with any of the housewives?"}
+{"form": "grouplist-005", "style": "casual-names", "q": "Who did the wives have affairs with?"}
+{"form": "grouplist-006", "style": "plain", "q": "Who were the kids' bosses?"}
+{"form": "grouplist-006", "style": "chatty", "q": "a few of the kids pick up jobs as they get older, so who are the people that any of the kids worked for?"}
+{"form": "grouplist-006", "style": "terse", "q": "bosses of the kids"}
+{"form": "grouplist-006", "style": "reworded", "q": "By whom were any of the kids employed?"}
+{"form": "grouplist-006", "style": "casual-names", "q": "who have the children worked for?"}
+{"form": "grouplist-007", "style": "plain", "q": "Who killed any of the villains in seasons 4 and 5?"}
+{"form": "grouplist-007", "style": "chatty", "q": "ok so in seasons 4 and 5, whenever one of the villains got killed, who was it that did the killing?"}
+{"form": "grouplist-007", "style": "terse", "q": "killers of villains seasons 4-5"}
+{"form": "grouplist-007", "style": "reworded", "q": "By whom were the villains killed, taking only season 4 and season 5 into account?"}
+{"form": "grouplist-007", "style": "casual-names", "q": "Who killed the bad guys in seasons 4 and 5?"}
+{"form": "grouplist-008", "style": "plain", "q": "Who was killed by one of the neighbors?"}
+{"form": "grouplist-008", "style": "chatty", "q": "ok dark question, but across the whole show who did any of the neighbors actually kill?"}
+{"form": "grouplist-008", "style": "terse", "q": "people killed by the neighbors"}
+{"form": "grouplist-008", "style": "reworded", "q": "Which people lost their lives at the hands of the neighbors?"}
+{"form": "grouplist-008", "style": "casual-names", "q": "who did the neighbours kill?"}
+{"form": "grouplist-009", "style": "plain", "q": "In season 3, who were the housewives' employees?"}
+{"form": "grouplist-009", "style": "chatty", "q": "I'm rewatching season 3 and trying to remember, who was working for any of the housewives during that season?"}
+{"form": "grouplist-009", "style": "terse", "q": "housewives employees season 3"}
+{"form": "grouplist-009", "style": "reworded", "q": "Which people were employed by one of the housewives during season 3?"}
+{"form": "grouplist-009", "style": "casual-names", "q": "Who worked for the wives in s3?"}
+{"form": "grouplist-010", "style": "plain", "q": "Who were the kids married to from season 6 onward?"}
+{"form": "grouplist-010", "style": "chatty", "q": "ok so by the later seasons, and I mean seasons 6, 7 and 8, some of the kids are grown up, so who were any of them married to in those seasons?"}
+{"form": "grouplist-010", "style": "terse", "q": "kids spouses seasons 6-8"}
+{"form": "grouplist-010", "style": "reworded", "q": "In the last three seasons, which people were wed to any of the kids?"}
+{"form": "grouplist-010", "style": "casual-names", "q": "who have the children been married to in seasons 6-8?"}
+{"form": "grouplist-011", "style": "plain", "q": "Who were the neighbors married to in season 1 or season 7?"}
+{"form": "grouplist-011", "style": "chatty", "q": "this is a specific one, but looking at just season 1 and season 7, not the ones in between, who were the neighbors' husbands and wives?"}
+{"form": "grouplist-011", "style": "terse", "q": "neighbors spouses season 1 and season 7"}
+{"form": "grouplist-011", "style": "reworded", "q": "Counting only marriages that hold in season 1 or in season 7, which people were wed to one of the neighbors?"}
+{"form": "grouplist-011", "style": "casual-names", "q": "Who have the neighbours been married to in s1 and s7?"}
+{"form": "grouplist-012", "style": "plain", "q": "Who had an affair with one of the neighbors?"}
+{"form": "grouplist-012", "style": "chatty", "q": "so we always talk about the main characters cheating, but who did any of the neighbors have affairs with?"}
+{"form": "grouplist-012", "style": "terse", "q": "neighbors affair partners"}
+{"form": "grouplist-012", "style": "reworded", "q": "With which people were the neighbors involved in affairs?"}
+{"form": "grouplist-012", "style": "casual-names", "q": "who did the neighbours have affairs with?"}
+{"form": "grouplist-013", "style": "plain", "q": "Who were the neighbors' employees?"}
+{"form": "grouplist-013", "style": "chatty", "q": "ok I can't think of many, but who are the people that worked for any of the neighbors at some point in the show?"}
+{"form": "grouplist-013", "style": "terse", "q": "people who worked for the neighbors"}
+{"form": "grouplist-013", "style": "reworded", "q": "Which people were employed by one of the neighbors?"}
+{"form": "grouplist-013", "style": "casual-names", "q": "Who's worked for the neighbours?"}
+{"form": "grouplist-014", "style": "plain", "q": "Who are the housewives' children?"}
+{"form": "grouplist-014", "style": "chatty", "q": "ok big list incoming I guess, who are all the kids of the housewives, including step-kids and adopted ones?"}
+{"form": "grouplist-014", "style": "terse", "q": "housewives children list"}
+{"form": "grouplist-014", "style": "reworded", "q": "Which people have one of the housewives as their mother, step-mother or adoptive mother?"}
+{"form": "grouplist-014", "style": "casual-names", "q": "Who are the wives' kids?"}
+{"form": "grouplist-015", "style": "plain", "q": "Who are the housewives' parents?"}
+{"form": "grouplist-015", "style": "chatty", "q": "we meet a bunch of moms and dads over the years, so who are the parents of the housewives, step-parents and adoptive parents too?"}
+{"form": "grouplist-015", "style": "terse", "q": "housewives mothers and fathers"}
+{"form": "grouplist-015", "style": "reworded", "q": "Whose daughters, step-daughters or adopted daughters are the housewives?"}
+{"form": "grouplist-015", "style": "casual-names", "q": "who are the main women's parents?"}
+{"form": "relationships-001", "style": "plain", "q": "Who killed whom in season 1?"}
+{"form": "relationships-001", "style": "chatty", "q": "ok so I just finished season 1 and lost track, can you tell me all the killings in that season, like who killed who?"}
+{"form": "relationships-001", "style": "terse", "q": "killings season 1"}
+{"form": "relationships-001", "style": "reworded", "q": "Which killer-and-victim pairs are on record for the first season?"}
+{"form": "relationships-001", "style": "casual-names", "q": "who killed who in s1?"}
+{"form": "relationships-002", "style": "plain", "q": "What are all the marriages on the show?"}
+{"form": "relationships-002", "style": "chatty", "q": "ok this might be a long list, but can you give me every marriage in the whole series, like every pair of spouses?"}
+{"form": "relationships-002", "style": "terse", "q": "all marriages desperate housewives"}
+{"form": "relationships-002", "style": "reworded", "q": "Which pairs of characters are recorded as spouses across the whole series?"}
+{"form": "relationships-002", "style": "casual-names", "q": "who's married to who on the show?"}
+{"form": "relationships-003", "style": "plain", "q": "Which affairs were going on in season 1?"}
+{"form": "relationships-003", "style": "chatty", "q": "season 1 is full of sneaking around, so who was having an affair with who in that season?"}
+{"form": "relationships-003", "style": "terse", "q": "season 1 affairs who with who"}
+{"form": "relationships-003", "style": "reworded", "q": "Between which people was there an affair during the first season?"}
+{"form": "relationships-003", "style": "casual-names", "q": "who was having an affair with who in s1?"}
+{"form": "relationships-004", "style": "plain", "q": "Which affairs took place in season 3 or season 7?"}
+{"form": "relationships-004", "style": "chatty", "q": "I'm comparing two seasons, 3 and 7, just those two, and want every affair that was happening in either one, so who was involved with who?"}
+{"form": "relationships-004", "style": "terse", "q": "affairs season 3 and season 7"}
+{"form": "relationships-004", "style": "reworded", "q": "Which pairs of characters were carrying on an affair in season 3 or in season 7?"}
+{"form": "relationships-004", "style": "casual-names", "q": "who had affairs with who in s3 and s7?"}
+{"form": "relationships-005", "style": "plain", "q": "What killings are there in season 2?"}
+{"form": "relationships-005", "style": "chatty", "q": "ok on to season 2 now, who are all the killers and their victims for that season?"}
+{"form": "relationships-005", "style": "terse", "q": "season 2 killings who killed who"}
+{"form": "relationships-005", "style": "reworded", "q": "In season 2, which characters were killed, and by whom?"}
+{"form": "relationships-005", "style": "casual-names", "q": "who offed who in season 2?"}
+{"form": "relationships-006", "style": "plain", "q": "Which characters were coworkers in season 7?"}
+{"form": "relationships-006", "style": "chatty", "q": "so in season 7, who was working alongside who as coworkers, can you list those pairs?"}
+{"form": "relationships-006", "style": "terse", "q": "coworker pairs season 7"}
+{"form": "relationships-006", "style": "reworded", "q": "Between which people did a coworker relationship exist during season 7?"}
+{"form": "relationships-006", "style": "casual-names", "q": "who were co-workers with each other in s7?"}
+{"form": "relationships-007", "style": "plain", "q": "What rivalries were there in seasons 7 and 8?"}
+{"form": "relationships-007", "style": "chatty", "q": "the last two seasons had so much competition going on, so which rivalries were there from season 7 to the end of season 8?"}
+{"form": "relationships-007", "style": "terse", "q": "rivalries seasons 7-8"}
+{"form": "relationships-007", "style": "reworded", "q": "Who was whose rival in the final two seasons?"}
+{"form": "relationships-007", "style": "casual-names", "q": "who were rivals in s7 and s8?"}
+{"form": "relationships-008", "style": "plain", "q": "Who were rivals in seasons 1 to 3?"}
+{"form": "relationships-008", "style": "chatty", "q": "ok early-show question, and by that I mean seasons 1, 2 and 3 exactly, which pairs of characters were rivals?"}
+{"form": "relationships-008", "style": "terse", "q": "rivalries s1-3"}
+{"form": "relationships-008", "style": "reworded", "q": "Before season 4, between which characters was there a rivalry?"}
+{"form": "relationships-008", "style": "casual-names", "q": "who was rivals with who in seasons 1-3?"}
+{"form": "relationships-009", "style": "plain", "q": "Who was killed by whom in season 6?"}
+{"form": "relationships-009", "style": "chatty", "q": "season 6 was a rough one, so can you run me through every killing in it, who did it and who the victim was?"}
+{"form": "relationships-009", "style": "terse", "q": "killings in season 6 list"}
+{"form": "relationships-009", "style": "reworded", "q": "Which characters took another's life in season 6, and whose?"}
+{"form": "relationships-009", "style": "casual-names", "q": "who killed who in season six?"}
+{"form": "relationships-010", "style": "plain", "q": "Which characters were rivals in season 4?"}
+{"form": "relationships-010", "style": "chatty", "q": "I remember a lot of one-upping in season 4, so which rivalries were going on that season?"}
+{"form": "relationships-010", "style": "terse", "q": "season 4 rivalries"}
+{"form": "relationships-010", "style": "reworded", "q": "What pairs of rivals does season 4 have?"}
+{"form": "relationships-010", "style": "casual-names", "q": "who were rivals with each other in s4?"}
+{"form": "relationships-011", "style": "plain", "q": "In season 5, who killed whom?"}
+{"form": "relationships-011", "style": "chatty", "q": "ok next up is season 5, who ended up killing who during that season?"}
+{"form": "relationships-011", "style": "terse", "q": "season 5 killers and victims"}
+{"form": "relationships-011", "style": "reworded", "q": "Which killings are on record as holding in season 5?"}
+{"form": "relationships-011", "style": "casual-names", "q": "season 5 kills, who got killed by who?"}
+{"form": "relationships-012", "style": "plain", "q": "Which couples were married in seasons 3 through 6?"}
+{"form": "relationships-012", "style": "chatty", "q": "so for the middle chunk of the show, seasons 3, 4, 5 and 6, can you tell me all the marriages, as in who was married to who?"}
+{"form": "relationships-012", "style": "terse", "q": "marriages seasons 3-6"}
+{"form": "relationships-012", "style": "reworded", "q": "Which pairs of spouses are on record between season 3 and season 6 inclusive?"}
+{"form": "relationships-012", "style": "casual-names", "q": "who was married to who in s3-s6?"}
+{"form": "relationships-013", "style": "plain", "q": "Who were coworkers in season 8?"}
+{"form": "relationships-013", "style": "chatty", "q": "last season question: which characters were coworkers with each other in season 8, like colleague pairs?"}
+{"form": "relationships-013", "style": "terse", "q": "coworkers season 8 pairs"}
+{"form": "relationships-013", "style": "reworded", "q": "In the eighth season, which characters were colleagues of one another?"}
+{"form": "relationships-013", "style": "casual-names", "q": "who was co-workers with who in the final season?"}
+{"form": "relationships-014", "style": "plain", "q": "Who was dating whom in season 4?"}
+{"form": "relationships-014", "style": "chatty", "q": "ok not marriages or affairs, just dating: which couples were dating each other in season 4?"}
+{"form": "relationships-014", "style": "terse", "q": "dating couples season 4"}
+{"form": "relationships-014", "style": "reworded", "q": "Between which characters was there a dating relationship during season 4?"}
+{"form": "relationships-014", "style": "casual-names", "q": "who was going out with who in s4?"}
+{"form": "relationships-015", "style": "plain", "q": "What rivalries are there in season 7?"}
+{"form": "relationships-015", "style": "chatty", "q": "I'm halfway through season 7 and it feels like everyone's competing, so which rivalries are there in that season?"}
+{"form": "relationships-015", "style": "terse", "q": "rivalries season 7"}
+{"form": "relationships-015", "style": "reworded", "q": "Who is recorded as a rival of whom in season 7?"}
+{"form": "relationships-015", "style": "casual-names", "q": "who were rivals in season seven?"}
