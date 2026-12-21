@@ -1393,7 +1393,8 @@ const AT_LARGE = new Set([...SPOKEN_OF, "everyone", "everybody", "anyone", "anyb
 
 /** Saying only that someone is there. Verbs of appearing ("which kids show up", "turn
  *  up", "feature", "are seen") and phrases of belonging to a group ("are part of the
- *  show", "count as villains", "belong to the cast", "are considered villains"). */
+ *  show", "count as villains", "belong to the cast", "are considered villains", "serve
+ *  as villains", "fill the villain role", "play the part of the villain"). */
 const IS_THERE = [
   "show|shows|showed|showing up", "turn|turns|turned|turning up", "pop|pops|popped|popping up", "come|comes|came|coming up",
   "feature|features|featured|featuring", "figure|figures|figured|figuring in|among",
@@ -1401,6 +1402,8 @@ const IS_THERE = [
   "part of", "member|members of", "belong|belongs|belonged|belonging to|among", "count|counts|counted|counting as|among", "number|numbers|numbered among",
   "is|are|was|were|be|been considered|classed|classified|regarded", "is|are|was|were|be|been considered|classed|classified|regarded as", "considered|classed|classified|regarded as",
   "make|makes|made|making up",
+  "serve|serves|served|serving as", "act|acts|acted|acting as", "function|functions|functioned|functioning as",
+  "fill|fills|filled|filling the|a", "play|plays|played|playing the|a", "role|roles", "role|part of", "group of",
 ];
 /** Saying only that a relationship was so: "which affairs took place", "occurred", "are
  *  on record", "are recorded", "who ended up married"; and the phrases that say a thing
@@ -1562,9 +1565,10 @@ function listCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
     }
     const group = run < 2 ? toGroup(text, groups) : undefined;
     const kind = toKind(text);
-    // The verb of a request, which stands first, with no question word before it, and
-    // straight before what is asked for: "pull up every affair", "rattle off the kids",
-    // "fetch me all the villains". Not "who took out the villains".
+    // The verb of a request, which stands before anything is named, with no question
+    // word before it, and straight before what is asked for: "pull up every affair",
+    // "rattle off the kids", "can you run through all the villains". Not "who took out
+    // the villains".
     if (!group && kind === undefined && ws.slice(0, i - 1).every((w) => isStopword(w) && !QUESTION_WORDS.has(w))) {
       let k = i;
       while (AFTER_A_REQUEST.has(ws[k] ?? "")) k++;

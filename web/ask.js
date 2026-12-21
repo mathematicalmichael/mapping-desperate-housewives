@@ -3871,7 +3871,15 @@
     "is|are|was|were|be|been considered|classed|classified|regarded",
     "is|are|was|were|be|been considered|classed|classified|regarded as",
     "considered|classed|classified|regarded as",
-    "make|makes|made|making up"
+    "make|makes|made|making up",
+    "serve|serves|served|serving as",
+    "act|acts|acted|acting as",
+    "function|functions|functioned|functioning as",
+    "fill|fills|filled|filling the|a",
+    "play|plays|played|playing the|a",
+    "role|roles",
+    "role|part of",
+    "group of"
   ];
   var WAS_SO = [
     "take|takes|took|taking place",

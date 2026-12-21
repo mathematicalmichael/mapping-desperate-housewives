@@ -24,6 +24,13 @@ describe("words about the list itself name no topic", () => {
     // A verb that only carries the noun.
     ["who was having a fling in season 2", relationships({ kind: "fling", season: 2 })],
     ["which people were carrying on a feud", relationships({ kind: "feud" })],
+    // Belonging to a group, said with a verb of serving or with "role" or "part".
+    ["who serves as a villain in season 2", characters({ group: "villain", season: 2 })],
+    ["which characters acted as the villains", characters({ group: "villains" })],
+    ["which characters filled the villain role", characters({ group: "villain" })],
+    ["who played the part of the villain", characters({ group: "villain" })],
+    ["which characters belong to the group of housewives", characters({ group: "housewives" })],
+    ["who served time", search("served time")],
     // A preposition or conjunction alone.
     ["who is listed as a villain", characters({ group: "villain" })],
     ["the marriages across seasons 1 to 2", relationships({ kind: "marriages", season: "1-2" })],
