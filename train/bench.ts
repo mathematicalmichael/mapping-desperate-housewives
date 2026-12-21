@@ -150,7 +150,7 @@ for (const s of splits) {
   console.log(`\n${s}, written questions both answer: ${both.length}. Same answer: ${same.length}, of which correct ${right(same.map(([t]) => t))}. ` +
     `Different answers: ${differ.length}, the model right in ${right(differ.map(([t]) => t))}, the rules right in ${right(differ.map(([, r]) => r))}.`);
   if (verbose && s !== HELD_OUT) {
-    for (const e of tuned.filter((e) => e.row.split === s && e.scored.outcome !== "correct")) {
+    for (const e of (rulesOnly ? rules : tuned).filter((e) => e.row.split === s && e.scored.outcome !== "correct")) {
       console.log(`\n${e.scored.outcome}  ${e.row.id}\n  ${e.row.q}\n  ${e.calls.map((c) => `${c.name}(${JSON.stringify(c.arguments)})`).join(" ; ") || "(no call)"}\n  ${e.res?.summary ?? ""}`);
     }
   }
