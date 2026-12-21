@@ -8,6 +8,8 @@
 //                      [--questions FILE]       other questions in the same form, such as
 //                                               eval/questions.typos-words.jsonl
 //                      [--rules-only]           no model: the rules' scores on those questions
+//                      [--agree FILE]           a second model's kept answers: the model's call
+//                                               counts only where the second wrote the same call
 //                      [--answers FILE]         in place of --weights: the model's answers as an
 //                                               earlier run kept them (it prints where)
 //
@@ -116,6 +118,7 @@ const entry = (row: Row, calls: ToolCall[], res: Result | undefined): Entry => (
  *  is taken when it is all there is. */
 const callsOf = (r: Withheld): ToolCall[] => (r.function_calls.length ? r.function_calls : (r.suppressed_calls ?? []));
 
+const second = arg("--agree") ? (JSON.parse(readFileSync(arg("--agree")!, "utf8")) as Record<string, Withheld>) : undefined;
 const tuned: Entry[] = [];
 const rules: Entry[] = [];
 let withheld = 0;
@@ -124,7 +127,8 @@ for (const row of selected) {
   const r: Withheld = rulesOnly ? { function_calls: [] } : cache.get(heldOut(row))![row.q]!;
   if (!r.function_calls.length && r.suppressed_calls?.length) withheld++;
   if (r.success === false) failed++;
-  const mine = callsOf(r);
+  let mine = callsOf(r);
+  if (second && JSON.stringify(mine[0]) !== JSON.stringify(callsOf(second[row.q] ?? { function_calls: [] })[0])) mine = [];
   tuned.push(entry(row, mine, mine[0] ? runTuned(kg, mine[0]) : undefined));
   const theirs = routeByRules(kg, row.q);
   rules.push(entry(row, theirs, theirs[0] ? callTool(kg, theirs[0]) : undefined));
