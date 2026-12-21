@@ -3324,6 +3324,7 @@
   var several = (text) => /[^s]s$/.test(words(text).pop() ?? "") || ["children", "people", "men", "women"].includes(words(text).pop() ?? "") || COLLECTIVES.has(words(text).pop() ?? "");
   var THEY = new Map([["they", false], ["them", false], ["their", true]]);
   var DEMONSTRATIVES = new Set(["those", "these", "that"]);
+  var SOME_OF = new Set(["of", "in", "on", "among", "from"]);
   var QUESTION_WORDS = new Set(["who", "whom", "whose", "which", "what", "how"]);
   var OPENERS = new Set(["so", "but", "and", "then", "or", "ok", "okay", "well", "by", "with", "for", "of", "to", "from", "in", "about", "among"]);
   var SPOKEN_OF = new Set(["people", "person", "persons", "characters", "character", "ones", "folks", "individuals"]);
@@ -3669,6 +3670,17 @@
         const further = toks[the?.end ?? 0];
         if (the && namesPeople(the.text) && !(further && (further.inMention || !further.kind && (DEMONSTRATIVES.has(further.word) || THEY.has(further.word) || PRONOUNS.has(further.word)))))
           out.push({ thing: { start: i, end: the.end, possessive: the.possessive }, kind: the.text, definite: true });
+        const [some, part] = [toks[i - 2], toks[i - 1]];
+        const someOf = !!some && !!part && !some.kind && !some.inMention && (QUANTIFIERS.has(some.word) || PERSON_WORDS.has(some.word)) && SOME_OF.has(part.word);
+        if (DEMONSTRATIVES.has(t.word) && someOf) {
+          const noun = !t.breaks && !!next && !next.inMention;
+          if (!noun)
+            out.push({ thing: { start: i, end: i + 1, possessive: false } });
+          else if (!next.kind && !HEADS.has(next.word))
+            out.push({ thing: { start: i, end: i + 2, possessive: false } });
+          if (!noun || !next.kind && !HEADS.has(next.word))
+            continue;
+        }
         if (!DEMONSTRATIVES.has(t.word) || !next || next.inMention)
           continue;
         const noun = !next.kind && ["same", "other"].includes(next.word) ? i + 2 : i + 1;

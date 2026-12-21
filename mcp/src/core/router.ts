@@ -723,6 +723,8 @@ const several = (text: string): boolean =>
 const THEY = new Map<string, boolean>([["they", false], ["them", false], ["their", true]]);
 /** "those bosses", "that killer", "these people": people already spoken of, said again. */
 const DEMONSTRATIVES = new Set(["those", "these", "that"]);
+/** What joins a word for some of a group to the group: "any of", "anyone in", "one among". */
+const SOME_OF = new Set(["of", "in", "on", "among", "from"]);
 /** The words a question opens with. */
 const QUESTION_WORDS = new Set(["who", "whom", "whose", "which", "what", "how"]);
 /** What may stand before the question word at the start of its clause. */
@@ -1163,6 +1165,19 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
       const further = toks[the?.end ?? 0];
       if (the && namesPeople(the.text) && !(further && (further.inMention || (!further.kind && (DEMONSTRATIVES.has(further.word) || THEY.has(further.word) || PRONOUNS.has(further.word))))))
         out.push({ thing: { start: i, end: the.end, possessive: the.possessive }, kind: the.text, definite: true });
+      // "anyone in that lot", "any of those", "somebody on that list": after a word for
+      // some of a group and its preposition, a demonstrative points back at the people
+      // so far, whatever noun it has.
+      const [some, part] = [toks[i - 2], toks[i - 1]];
+      const someOf = !!some && !!part && !some.kind && !some.inMention && (QUANTIFIERS.has(some.word) || PERSON_WORDS.has(some.word)) && SOME_OF.has(part.word);
+      if (DEMONSTRATIVES.has(t.word) && someOf) {
+        const noun = !t.breaks && !!next && !next.inMention;
+        // "any of those" alone; "that lot" with a noun that is no kind word and no word
+        // for people, which are read below.
+        if (!noun) out.push({ thing: { start: i, end: i + 1, possessive: false } });
+        else if (!next!.kind && !HEADS.has(next!.word)) out.push({ thing: { start: i, end: i + 2, possessive: false } });
+        if (!noun || (!next!.kind && !HEADS.has(next!.word))) continue;
+      }
       if (!DEMONSTRATIVES.has(t.word) || !next || next.inMention) continue;
       // "those people", "that someone", "those same guys", "those other people": a noun
       // for people.

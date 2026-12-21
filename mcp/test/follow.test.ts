@@ -582,6 +582,13 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["Ada Vale's kids, who hired them", form({ start: "Ada Vale", steps: "kids, boss" })],
     ["Ada Vale's dates, who was killed by them", form({ start: "Ada Vale", steps: "dates, victims" })],
     ["of the people Ada Vale went out with, who ended up murdering any of them", form({ start: "Ada Vale", steps: "went out with, killed by" })],
+    // after a word for some of a group and its preposition, a demonstrative points back at the people so far, whatever noun it has
+    ["Take Ada Vale's friends. Who took the life of anyone in that lot?", form({ start: "Ada Vale", steps: "friends, killed by" })],
+    ["Ada Vale's dates. Who did away with one of that bunch?", form({ start: "Ada Vale", steps: "dates, killed by" })],
+    ["Ada Vale's friends: who murdered any of those?", form({ start: "Ada Vale", steps: "friends, killed by" })],
+    ["Ada Vale's kids. Who employed somebody on that list?", form({ start: "Ada Vale", steps: "kids, boss" })],
+    ["Ada Vale's friends. Who did anyone in that lot kill?", form({ start: "Ada Vale", steps: "friends, victims" })],
+    ["Ada Vale's friends: who are the kids of any of those?", form({ start: "Ada Vale", steps: "friends, kids" })],
     // a noun with its article straight after the person word is the subject of the verb after the name
     ["who was in conflict with anyone that a child of Ben Vale has dated", form({ start: "Ben Vale", steps: "child, dated, conflict" })],
     ["who killed anyone that a friend of Ada Vale worked for", form({ start: "Ada Vale", steps: "friend, boss, killed by" })],
