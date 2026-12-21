@@ -753,7 +753,8 @@ function sided(toks: Tok[], text: string, of?: { start: number; end: number }, f
 /** Does the question say this role of the thing itself, and so ask for the other end of
  *  it? "who has Bree as a mother" (Bree is the mother: her children), "which of them is a
  *  parent to anyone", "who is nobody's boss". The frames:
- *    - "as" straight after the thing: "who has Bree as their boss";
+ *    - "as" or "for" straight after the thing: "who has Bree as their boss", "who has
+ *      Bree for a boss"; and "on" with an owner word: "who has Bree on their payroll";
  *    - an unnamed person's possessive before the role ("nobody's parent"), and "whose"
  *      before it with the thing after: "whose boss is Bree";
  *    - "to" or "for" and an unnamed person after the role: "a mother to anyone", "a
@@ -770,7 +771,9 @@ function ownRole(toks: Tok[], p: Phrase, of?: { start: number; end: number }): b
   const light = (t: Tok) => plain(t) && (LIGHT.has(t.word) || ARTICLES.has(t.word));
   let j = p.start - 1;
   while (j >= 0 && ARTICLES.has(toks[j]!.word)) j--;
-  if (j >= 0 && toks[j]!.word === "as" && of?.end === j) return true;
+  // "has Bree as a boss", "has Bree for a boss", and with an owner word "has Bree on
+  // their payroll": the thing, and straight after it what it is to the one asked about.
+  if (j >= 0 && plain(toks[j]) && (["as", "for"].includes(toks[j]!.word) || (toks[j]!.word === "on" && OWNERS.has(toks[j + 1]?.word ?? ""))) && of?.end === j) return true;
   if (unnamed(toks[j]) && toks[j]!.possessive) return true;
   if (plain(toks[j]) && toks[j]!.word === "whose" && of && of.start >= p.end && toks.slice(p.end, of.start).every(light) && !toks.slice(of.end).some((t) => t.kind || t.inMention)) return true;
   let k = p.end;

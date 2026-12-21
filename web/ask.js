@@ -3358,7 +3358,7 @@
     let j = p.start - 1;
     while (j >= 0 && ARTICLES.has(toks[j].word))
       j--;
-    if (j >= 0 && toks[j].word === "as" && of?.end === j)
+    if (j >= 0 && plain(toks[j]) && (["as", "for"].includes(toks[j].word) || toks[j].word === "on" && OWNERS.has(toks[j + 1]?.word ?? "")) && of?.end === j)
       return true;
     if (unnamed(toks[j]) && toks[j].possessive)
       return true;

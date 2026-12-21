@@ -28,6 +28,10 @@ describe("a role said of the person named asks for the other end", () => {
     // "as" straight after the person.
     ["Which people have Ada Vale as their mother?", of("Ada Vale", "children")],
     ["who has had Fay as a boss", of("Fay Brook", "employees")],
+    // "for" does what "as" does, and so does "on" with an owner word.
+    ["who has Ada Vale for a mother", of("Ada Vale", "children")],
+    ["which people have had Fay for a boss", of("Fay Brook", "employees")],
+    ["who had Gus on their payroll", of("Gus", "boss")],
     // A kind with no ends is the same from either side.
     ["Ada Vale is a friend of whom?", of("Ada Vale", "friend")],
   ])("%s", (question, expected) => {

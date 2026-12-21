@@ -78,6 +78,7 @@ Where the question says the role of the person it names, it asks for the other e
 | "who is Lynette the mother of", "the people Carlos is the boss of" | the same, with the one asked about first and the clause ending at "of" | her children, his employees |
 | "whose boss is Carlos" | "whose" before the role and the person after it | his employees |
 | "which people have Carlos as their boss" | "as" straight after the person | his employees |
+| "who has Carlos for a boss", "who had Carlos on their payroll" | "for" straight after the person, or "on" with an owner word | his employees, his bosses |
 
 "Who is the boss of Carlos" and "who does Carlos have as a boss" are none of these, and ask for his boss as before.
 A count or a comparison is of the other end too: "how many people is Carlos the boss of", "who is a parent to more people, Lynette or Bree".
