@@ -208,39 +208,103 @@ function phraseAt(toks: Tok[], i: number): { text: string; end: number; possessi
 }
 
 const ARTICLES = new Set(["the", "all", "a", "an", "each", "every", "their", "his", "her"]);
+/** The verbs that make a sentence of a question: "who did ...", "... has been ...". */
+const AUXILIARY = new Set(["is", "are", "was", "were", "be", "been", "being", "do", "does", "did", "has", "have", "had"]);
+
+/** Words that stand for people not named: the head of a relative clause. */
+const PERSON_WORDS = new Set(["people", "person", "persons", "someone", "somebody", "anyone", "anybody", "everyone", "everybody", "whoever", "whomever", "those", "ones", "one"]);
+const RELATIVE = new Set(["who", "whom", "that", "which"]);
+/** What a clause may put between a person and the kind word said of them: "has been",
+ *  "is or was", "was in", "had an". */
+const LIGHT = new Set([...AUXILIARY, "ever", "once", "also", "still", "actually", "or", "in", "a", "an", "the", "got", "get"]);
+const PREPOSITIONS = new Set(["for", "to", "with", "from", "by", "under"]);
 
 /** The steps that grammar hangs on one thing in the sentence, a name or a group word at
- *  [start, end): those its possessive leads to ("Bree's husband's enemies") and then
- *  those that take it with "of" ("the enemies of ..."), nearest first. */
+ *  [start, end). The thing grows as steps are taken, nearest first:
+ *    its possessive      "Bree's husband's enemies"
+ *    a relative clause   "the people Bree worked for", "someone employed by Bree",
+ *                        "whoever killed Bree": a person word, and a kind word said of the
+ *                        thing inside the clause
+ *    "of"                "the enemies of ..."
+ *  `used` is every word of the thing as it ends up. */
 function chainAt(toks: Tok[], at: { start: number; end: number; possessive: boolean }): { steps: string[]; used: Set<number> } {
   const steps: string[] = [];
-  const used = new Set<number>();
-  for (let k = at.start; k < at.end; k++) used.add(k);
-  let i = at.end;
-  let open = at.possessive;
-  while (open) {
-    // "Bree's second husband", "Gaby's teenage gardener": a describing word may come between.
-    let j = i;
-    while (j < toks.length && j < i + 2 && !toks[j]!.kind && !toks[j]!.inMention && toks[j]!.word && !isStopword(toks[j]!.word)) j++;
-    if (!toks[j]?.kind) break;
-    const p = phraseAt(toks, j);
-    steps.push(p.text);
-    for (let k = i; k < p.end; k++) used.add(k);
-    open = p.possessive;
-    i = p.end;
-  }
-  let j = at.start - 1;
+  let [s, e, open] = [at.start, at.end, at.possessive];
+  const plain = (t: Tok | undefined) => !!t && !t.kind && !t.inMention;
+  /** The person word just before `i`, with its article: straight before it ("the people
+   *  working for"), or over "who" or "that" ("someone who employed") and then, when
+   *  `far`, a light word or two as well ("those who were"). */
+  const head = (i: number, far: boolean): number => {
+    let j = i - 1;
+    let skipped = 0;
+    for (; far && skipped < 3 && j >= 0 && plain(toks[j]) && LIGHT.has(toks[j]!.word) && !toks[j]!.comma; skipped++) j--;
+    if (j >= 0 && plain(toks[j]) && RELATIVE.has(toks[j]!.word)) j--;
+    else if (skipped) return -1;
+    if (!(j >= 0 && plain(toks[j]) && PERSON_WORDS.has(toks[j]!.word) && !toks[j]!.comma)) return -1;
+    while (j > 0 && ARTICLES.has(toks[j - 1]!.word)) j--;
+    return j;
+  };
   for (;;) {
+    if (open) {
+      // "Bree's second husband", "Gaby's teenage gardener": a describing word may come between.
+      let j = e;
+      while (j < toks.length && j < e + 2 && !toks[j]!.kind && !toks[j]!.inMention && toks[j]!.word && !isStopword(toks[j]!.word)) j++;
+      open = false; // "a friend of Bree's": a possessive with nothing after it
+      if (!toks[j]?.kind) continue;
+      const p = phraseAt(toks, j);
+      steps.push(p.text);
+      [e, open] = [p.end, p.possessive];
+      continue;
+    }
+    // "the people Bree has been married to": a person word before the thing, and after
+    // it the kind word said of it.
+    const before = head(s, false);
+    if (before >= 0 && !toks[e - 1]!.comma) {
+      let j = e;
+      for (let n = 0; n < 4 && plain(toks[j]) && LIGHT.has(toks[j]!.word) && !toks[j]!.comma; n++) j++;
+      if (toks[j]?.kind) {
+        const p = phraseAt(toks, j);
+        steps.push(sided(toks, p.text, { start: s, end: e }, j));
+        e = p.end;
+        if (plain(toks[e]) && PREPOSITIONS.has(toks[e]!.word)) e++;
+        s = before;
+        continue;
+      }
+    }
+    // "the people working for Bree", "whoever killed Bree": the kind word before the
+    // thing, and a person word before that.
+    let j = s - 1;
+    while (j >= 0 && plain(toks[j]) && (PREPOSITIONS.has(toks[j]!.word) || ARTICLES.has(toks[j]!.word))) j--;
+    // "anyone romantically involved with Bree": one word of description may come between.
+    if (j >= 1 && plain(toks[j]) && toks[j]!.word && !isStopword(toks[j]!.word) && toks[j - 1]!.kind) j--;
+    if (j >= 0 && toks[j]!.kind && !toks[j]!.possessive && !toks[j]!.comma) {
+      let b = j;
+      while (continues(toks, b)) b--;
+      const clause = head(b, true);
+      if (clause >= 0) {
+        steps.push(sided(toks, toks.slice(b, j + 1).map((t) => t.core).join(" "), { start: s, end: e }, b));
+        s = clause;
+        continue;
+      }
+    }
+    // "the enemies of ...": the one step that ends just before "of" ("the ex husbands of",
+    // not "married friends of").
+    j = s - 1;
     while (j >= 0 && ARTICLES.has(toks[j]!.word)) j--;
-    if (toks[j]?.word !== "of") break;
-    // The one step that ends just before "of": "the ex husbands of", not "married friends of".
-    let e = j - 1;
-    if (e < 0 || !toks[e]!.kind || toks[e]!.possessive) break;
-    while (continues(toks, e)) e--;
-    steps.push(toks.slice(e, j).map((t) => t.core).join(" "));
-    for (let k = e; k <= j; k++) used.add(k);
-    j = e - 1;
+    if (toks[j]?.word === "of" && j >= 1 && toks[j - 1]!.kind && !toks[j - 1]!.possessive) {
+      let b = j - 1;
+      while (continues(toks, b)) b--;
+      steps.push(toks.slice(b, j).map((t) => t.core).join(" "));
+      s = b;
+      // "those who were foes of Bree": the person word the step belongs to.
+      const owner = head(s, true);
+      if (owner >= 0) s = owner;
+      continue;
+    }
+    break;
   }
+  const used = new Set<number>();
+  for (let k = s; k < e; k++) used.add(k);
   return { steps, used };
 }
 
@@ -261,8 +325,6 @@ function sided(toks: Tok[], text: string, of?: { start: number; end: number }, f
   return ENDS[verb]![(before ? !passive : by) ? 0 : 1]!;
 }
 
-/** The verbs that make a sentence of a question: "who did ...", "... has been ...". */
-const AUXILIARY = new Set(["is", "are", "was", "were", "be", "been", "being", "do", "does", "did", "has", "have", "had"]);
 /** Words that set a phrase apart from the one before it as something further. */
 const FURTHER = new Set(["other", "also", "else", "too"]);
 
@@ -321,7 +383,7 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   /** The first kind word not already part of a chain, as a step. */
   const loose = (used: Set<number>, of?: { start: number; end: number }): string | undefined => {
     const i = toks.findIndex((t, k) => t.kind && !used.has(k) && !alternative(used, k));
-    return i < 0 ? undefined : sided(toks, phraseAt(toks, i).text, of);
+    return i < 0 ? undefined : sided(toks, phraseAt(toks, i).text, of, i);
   };
   const names = r.people.map((m) => m.character.name).join(", ");
 

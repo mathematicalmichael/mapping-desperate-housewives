@@ -270,6 +270,20 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["gus boss other employees", form({ start: "Gus", steps: "boss, employees" })],
     ["ada vale husband other marriages", form({ start: "Ada Vale", steps: "husband, marriages" })],
     ["fay brook victims killers victims", form({ start: "Fay Brook", steps: "victims, killers, victims" })],
+    // a relative clause on a person word: the kind word inside it is a step
+    ["who are the friends of the people working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
+    ["which people were friends with someone employed by Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
+    ["who did the people Ada was married to kill", form({ start: "Ada Vale", steps: "married, victims" })],
+    ["who had an affair with someone Ada dated", form({ start: "Ada Vale", steps: "dated, affair" })],
+    ["who did whoever killed Ben Vale work for", form({ start: "Ben Vale", steps: "killed by, boss" })],
+    ["who are the kids of the person who hired Gus", form({ start: "Gus", steps: "boss, kids" })],
+    ["who are the parents of anyone romantically involved with Cal", form({ start: "Cal Vale", steps: "romantically, parents" })],
+    ["who killed the people Ada's husband dated", form({ start: "Ada Vale", steps: "husband, dated, killed by" })],
+    ["who was killed by the people who killed Ada's husband", form({ start: "Ada Vale", steps: "husband, killed by, victims" })],
+    ["who are the enemies of those who were friends of Ada", form({ start: "Ada Vale", steps: "friends, enemies" })],
+    // not a person word's clause: the verb is the sentence's own
+    ["by which people were friends of Ada employed", form({ start: "Ada Vale", steps: "friends, boss" })],
+    ["which people were employed by a friend of Ada's", form({ start: "Ada Vale", steps: "friend, employees" })],
     // "ex-" before a plural
     ["the ex-wives of Ben Vale's killers", form({ start: "Ben Vale", steps: "killers, ex-wives" })],
     ["who are Ada's ex-husbands friends with", form({ start: "Ada Vale", steps: "ex-husbands, friends" })],
@@ -304,6 +318,8 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["Ada's adopted son", "relationships_of"],
     ["Fay's murder victims", "relationships_of"],
     ["Ada's dating partners", "relationships_of"],
+    ["who are the people Ada dated", "relationships_of"],
+    ["the people who work for Fay", "relationships_of"],
     // The same kind said twice in a bare run is one step, not two.
     ["fay brook victims killed", "relationships_of"],
     ["ada vale ex-husbands divorce", "relationships_of"],

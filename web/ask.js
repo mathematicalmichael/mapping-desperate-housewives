@@ -2325,42 +2325,93 @@
     return { text: toks.slice(i, j).map((t) => t.core).join(" "), end: j, possessive: toks[j - 1].possessive };
   }
   var ARTICLES = new Set(["the", "all", "a", "an", "each", "every", "their", "his", "her"]);
+  var AUXILIARY = new Set(["is", "are", "was", "were", "be", "been", "being", "do", "does", "did", "has", "have", "had"]);
+  var PERSON_WORDS = new Set(["people", "person", "persons", "someone", "somebody", "anyone", "anybody", "everyone", "everybody", "whoever", "whomever", "those", "ones", "one"]);
+  var RELATIVE = new Set(["who", "whom", "that", "which"]);
+  var LIGHT = new Set([...AUXILIARY, "ever", "once", "also", "still", "actually", "or", "in", "a", "an", "the", "got", "get"]);
+  var PREPOSITIONS = new Set(["for", "to", "with", "from", "by", "under"]);
   function chainAt(toks, at) {
     const steps = [];
-    const used = new Set;
-    for (let k = at.start;k < at.end; k++)
-      used.add(k);
-    let i = at.end;
-    let open = at.possessive;
-    while (open) {
-      let j = i;
-      while (j < toks.length && j < i + 2 && !toks[j].kind && !toks[j].inMention && toks[j].word && !isStopword(toks[j].word))
-        j++;
-      if (!toks[j]?.kind)
-        break;
-      const p = phraseAt(toks, j);
-      steps.push(p.text);
-      for (let k = i;k < p.end; k++)
-        used.add(k);
-      open = p.possessive;
-      i = p.end;
-    }
-    let j = at.start - 1;
+    let [s, e, open] = [at.start, at.end, at.possessive];
+    const plain = (t) => !!t && !t.kind && !t.inMention;
+    const head = (i, far) => {
+      let j = i - 1;
+      let skipped = 0;
+      for (;far && skipped < 3 && j >= 0 && plain(toks[j]) && LIGHT.has(toks[j].word) && !toks[j].comma; skipped++)
+        j--;
+      if (j >= 0 && plain(toks[j]) && RELATIVE.has(toks[j].word))
+        j--;
+      else if (skipped)
+        return -1;
+      if (!(j >= 0 && plain(toks[j]) && PERSON_WORDS.has(toks[j].word) && !toks[j].comma))
+        return -1;
+      while (j > 0 && ARTICLES.has(toks[j - 1].word))
+        j--;
+      return j;
+    };
     for (;; ) {
+      if (open) {
+        let j = e;
+        while (j < toks.length && j < e + 2 && !toks[j].kind && !toks[j].inMention && toks[j].word && !isStopword(toks[j].word))
+          j++;
+        open = false;
+        if (!toks[j]?.kind)
+          continue;
+        const p = phraseAt(toks, j);
+        steps.push(p.text);
+        [e, open] = [p.end, p.possessive];
+        continue;
+      }
+      const before = head(s, false);
+      if (before >= 0 && !toks[e - 1].comma) {
+        let j = e;
+        for (let n = 0;n < 4 && plain(toks[j]) && LIGHT.has(toks[j].word) && !toks[j].comma; n++)
+          j++;
+        if (toks[j]?.kind) {
+          const p = phraseAt(toks, j);
+          steps.push(sided(toks, p.text, { start: s, end: e }, j));
+          e = p.end;
+          if (plain(toks[e]) && PREPOSITIONS.has(toks[e].word))
+            e++;
+          s = before;
+          continue;
+        }
+      }
+      let j = s - 1;
+      while (j >= 0 && plain(toks[j]) && (PREPOSITIONS.has(toks[j].word) || ARTICLES.has(toks[j].word)))
+        j--;
+      if (j >= 1 && plain(toks[j]) && toks[j].word && !isStopword(toks[j].word) && toks[j - 1].kind)
+        j--;
+      if (j >= 0 && toks[j].kind && !toks[j].possessive && !toks[j].comma) {
+        let b = j;
+        while (continues(toks, b))
+          b--;
+        const clause = head(b, true);
+        if (clause >= 0) {
+          steps.push(sided(toks, toks.slice(b, j + 1).map((t) => t.core).join(" "), { start: s, end: e }, b));
+          s = clause;
+          continue;
+        }
+      }
+      j = s - 1;
       while (j >= 0 && ARTICLES.has(toks[j].word))
         j--;
-      if (toks[j]?.word !== "of")
-        break;
-      let e = j - 1;
-      if (e < 0 || !toks[e].kind || toks[e].possessive)
-        break;
-      while (continues(toks, e))
-        e--;
-      steps.push(toks.slice(e, j).map((t) => t.core).join(" "));
-      for (let k = e;k <= j; k++)
-        used.add(k);
-      j = e - 1;
+      if (toks[j]?.word === "of" && j >= 1 && toks[j - 1].kind && !toks[j - 1].possessive) {
+        let b = j - 1;
+        while (continues(toks, b))
+          b--;
+        steps.push(toks.slice(b, j).map((t) => t.core).join(" "));
+        s = b;
+        const owner = head(s, true);
+        if (owner >= 0)
+          s = owner;
+        continue;
+      }
+      break;
     }
+    const used = new Set;
+    for (let k = s;k < e; k++)
+      used.add(k);
     return { steps, used };
   }
   function sided(toks, text, of, from = 0) {
@@ -2379,7 +2430,6 @@
     const passive = by || !toks[at].word.endsWith("ing") && (PASSIVE.has(toks[of.start - 1]?.word ?? "") || toks.slice(of.end, at).some((t) => PASSIVE.has(t.word)));
     return ENDS[verb][(before ? !passive : by) ? 0 : 1];
   }
-  var AUXILIARY = new Set(["is", "are", "was", "were", "be", "been", "being", "do", "does", "did", "has", "have", "had"]);
   var FURTHER = new Set(["other", "also", "else", "too"]);
   function restates(toks, a, b) {
     const [ka, kb] = [toKind(a.text), toKind(b.text)];
@@ -2429,7 +2479,7 @@
     };
     const loose = (used, of) => {
       const i = toks.findIndex((t, k) => t.kind && !used.has(k) && !alternative(used, k));
-      return i < 0 ? undefined : sided(toks, phraseAt(toks, i).text, of);
+      return i < 0 ? undefined : sided(toks, phraseAt(toks, i).text, of, i);
     };
     const names = r.people.map((m) => m.character.name).join(", ");
     if (r.people.length >= 2) {
