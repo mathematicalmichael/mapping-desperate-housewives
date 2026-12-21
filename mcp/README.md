@@ -367,6 +367,26 @@ A word of the vocabulary written with a hyphen inside it is that word: "co-worke
 Nothing is noted for it, since nothing was mistyped.
 A hyphen between two words that are each of the vocabulary stays ("ex-husband"), as does "in-law", and any other hyphen parts two words as it always did.
 
+### A kind that was not read
+
+A question that names someone and says no kind the rules read is answered with every kind of relationship: "tell me about Bree", "who is Susan connected to".
+That is right when no kind was said, and wrong when one was said in words the vocabulary lacks: "who did Bree befriend" would list her husbands and enemies too.
+So where such an answer is given and the question, from where it opens on, has words that nothing was read by, those words are said back: `Not understood, and left out of this answer: "befriend"`.
+A caller sees them in `unread`, and the benchmark counts the answer as abstained.
+
+| The question | The answer |
+| --- | --- |
+| names a kind the vocabulary lacks: "who are Bree's pals", "who is on friendly terms with Bree and with Susan alike" | every kind, with "pals" or "friendly", "terms" said back |
+| is about something else: "who plays Susan Mayer", "what colour is Bree's hair" | every kind, with "plays" or "colour", "hair" said back |
+| asks for every kind: "who is connected to Bree in any way", "a relationship of some kind with both" | every kind, nothing said back |
+| has a kind that was read: "who are Bree's friends at the club" | that kind, nothing said back |
+
+Three classes of words are passed over here as they were before: the words that say "of any kind" ("kind", "sort", "type", "way", "manner", "whatever", "whatsoever", "somehow"), the words that say it holds of each one named ("alike", "equally", "likewise"), and what the speaker says of themselves ("I mean", "I'm wondering").
+Words before the question opens set the scene and are not counted.
+
+On the 7,476 training questions (`train/questions.jsonl`) 601 are answered with every kind, and 366 of those now say words back.
+Of the 366, 143 are labelled with a kind the rules did not read ("pals", "buddies", "offspring", "kin", "befriended") and 202 are not about relationships at all ("who plays Gabrielle Solis"); 21 did ask for every kind, in words such as "circle" and "contacts", and are the cost.
+
 ### Size
 
 The text returned to an agent is bounded: three quotes per relationship when up to three match, two when up to six do, one when up to twelve do, and past that one quote for the first eight, a bare line for the next twenty-two and a count of the rest.

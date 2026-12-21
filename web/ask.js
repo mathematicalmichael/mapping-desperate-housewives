@@ -3731,9 +3731,28 @@
     return [{ name: "search_story", arguments: withSeason({ text: r.content.join(" ") }) }];
   }
   var READINGS = 16;
+  var OF_ANY_KIND = ["kind", "sort", "type", "way", "manner", "whatever", "whatsoever", "somehow"];
+  var OF_EACH_ALIKE = ["alike", "equally", "likewise"];
+  reads([...OF_ANY_KIND, ...OF_EACH_ALIKE].filter((w) => w !== OF_ANY_KIND[0]));
+  var NAMES_NO_KIND = new Set([...OF_ANY_KIND, ...OF_ANY_KIND.map((w) => `${w}s`), ...OF_EACH_ALIKE]);
+  function kindNotRead(r, calls) {
+    const [call] = calls;
+    const every = calls.length === 1 && (call.name === "relationships_of" && !call.arguments.kind || call.name === "follow_relationships" && !call.arguments.steps);
+    if (!every)
+      return [];
+    const toks = tokens(r);
+    const { at, sure } = opening(toks);
+    const speaker = (t) => t?.word.split(" ")[0] === "i";
+    const ofSpeaker = (i) => speaker(toks[i - 1]) || speaker(toks[i - 2]);
+    const passed = (t, i) => !t.inMention && /^[a-z]+$/.test(t.word) && !isStopword(t.word) && !isRead(t.word) && !NAMES_NO_KIND.has(t.word) && toKind(t.core) === undefined && !toGroup(t.core) && !ofSpeaker(i);
+    return [...new Set(toks.filter((t, i) => (!sure || i >= at) && passed(t, i)).map((t) => t.word))];
+  }
   function ruled(kg, question) {
     const r = read(kg, question);
     const calls = byRules(kg, r);
+    const passed = kindNotRead(r, calls).filter((w) => !r.spelt.unread.some((u) => u.typed === w));
+    if (passed.length)
+      r.spelt.unread = [...r.spelt.unread, ...passed.map((typed) => ({ typed, may: [] }))];
     const { unread } = r.spelt;
     if (!unread.length || unread.some((u) => u.may.length < 2) || unread.reduce((n, u) => n * u.may.length, 1) > READINGS)
       return { r, calls };

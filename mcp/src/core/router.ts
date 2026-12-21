@@ -1322,9 +1322,41 @@ const READINGS = 16;
  *  if they lead to different calls: "ther" may be "their" or "there", and "who did
  *  Bree marry ther" asks the same either way. So each reading is tried, and where all
  *  give one call the word counts as read, as either. */
+/** The words by which a question says "of any kind", in the singular: "a relationship
+ *  of some kind", "linked in any way", "of whatever sort", "ties of all kinds". They name
+ *  no kind. */
+const OF_ANY_KIND = ["kind", "sort", "type", "way", "manner", "whatever", "whatsoever", "somehow"];
+/** The words that say a thing holds of each one named: "to Ada and to Fay alike". */
+const OF_EACH_ALIKE = ["alike", "equally", "likewise"];
+// "kind" is not declared to the speller: "kin" is a word people write, and one letter off.
+reads([...OF_ANY_KIND, ...OF_EACH_ALIKE].filter((w) => w !== OF_ANY_KIND[0]));
+const NAMES_NO_KIND = new Set([...OF_ANY_KIND, ...OF_ANY_KIND.map((w) => `${w}s`), ...OF_EACH_ALIKE]);
+
+/** A question that names people and is answered with every kind of relationship has
+ *  said no kind the rules read. If it has words the rules read nothing by, from where it
+ *  opens on, those are where it said one ("at whose hands did Ada die", "who is on
+ *  friendly terms with Ada and Fay"): they are said back as not understood, and the
+ *  answer is not given as if every kind had been asked for. Not a word that says "of
+ *  any kind", and not what the speaker says of themselves ("I mean", "I'm wondering"). */
+function kindNotRead(r: Reading, calls: ToolCall[]): string[] {
+  const [call] = calls;
+  const every = calls.length === 1 && ((call!.name === "relationships_of" && !call!.arguments.kind) || (call!.name === "follow_relationships" && !call!.arguments.steps));
+  if (!every) return [];
+  const toks = tokens(r);
+  const { at, sure } = opening(toks);
+  // "I mean", "I'm wondering", "I just think": the word after "I", and the one after that.
+  const speaker = (t: Tok | undefined) => t?.word.split(" ")[0] === "i";
+  const ofSpeaker = (i: number) => speaker(toks[i - 1]) || speaker(toks[i - 2]);
+  const passed = (t: Tok, i: number) =>
+    !t.inMention && /^[a-z]+$/.test(t.word) && !isStopword(t.word) && !isRead(t.word) && !NAMES_NO_KIND.has(t.word) && toKind(t.core) === undefined && !toGroup(t.core) && !ofSpeaker(i);
+  return [...new Set(toks.filter((t, i) => (!sure || i >= at) && passed(t, i)).map((t) => t.word))];
+}
+
 function ruled(kg: KnowledgeGraph, question: string): { r: Reading; calls: ToolCall[] } {
   const r = read(kg, question);
   const calls = byRules(kg, r);
+  const passed = kindNotRead(r, calls).filter((w) => !r.spelt.unread.some((u) => u.typed === w));
+  if (passed.length) r.spelt.unread = [...r.spelt.unread, ...passed.map((typed) => ({ typed, may: [] }))];
   const { unread } = r.spelt;
   // A word left unread with one reading is one the speller would not vouch for ("fan"
   // may be Fran, where no one else is named): trying the reading proves nothing.
