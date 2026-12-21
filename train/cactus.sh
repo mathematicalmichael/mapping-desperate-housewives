@@ -13,6 +13,11 @@ export DO_NOT_TRACK=1
 export CACTUS_TELEMETRY_URL=http://127.0.0.1:9/
 export HF_HUB_DISABLE_TELEMETRY=1
 here=$(dirname "$0")
+# JAX spends about twenty minutes building the training program for a GPU before the
+# first step. It can keep what it built in a folder and load it the next time, for the
+# same kind of device and the same batch and sequence sizes. A job writes the folder
+# under /teamspace/jobs/<job-name>/; copy it back here so that the next job starts with it.
+export JAX_COMPILATION_CACHE_DIR="${JAX_COMPILATION_CACHE_DIR:-$(cd "$here" && pwd)/jax-cache}"
 # cactus.sh --python script.py ...: one of our own scripts that imports the package.
 if [ "$1" = "--python" ]; then
   shift
