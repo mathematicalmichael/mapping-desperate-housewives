@@ -3756,7 +3756,7 @@
       return;
     const steps = last && (cue || chain.steps.length) ? [...chain.steps, last] : chain.steps;
     const anyWord = toks.some((t) => !t.inMention && !t.kind && !!t.word && !isStopword(t.word) && toKind(t.core) === null);
-    const who = opens >= 0 && (["who", "whom"].includes(toks[opens].word) || SPOKEN_OF.has(toks[opens + 1]?.word ?? ""));
+    const who = opens >= 0 && (["who", "whom"].includes(toks[opens].word) || SPOKEN_OF.has(toks[opens + 1]?.word ?? "") || toks[opens].word === "whose" && said?.start === opens + 1);
     const asksFor = (s) => {
       if (describes(s - 1))
         s -= 2;

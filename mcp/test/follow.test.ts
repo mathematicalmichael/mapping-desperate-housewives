@@ -481,6 +481,10 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     // "dated or had affairs": the word straight after the group is a verb, whatever the list ends on
     ["who have the villains dated or had affairs with", form({ start: "antagonist", steps: "dated or affairs" })],
     ["who did the kids date or have affairs with", form({ start: "child", steps: "date or affairs" })],
+    // "whose" with the kind word asks who, as "who" does
+    ["whose employees have the villains been", form({ start: "antagonist", steps: "boss" })],
+    ["show me everybody whose boss was a housewife", form({ start: "housewife", steps: "employees" })],
+    ["whose victims were the kids", form({ start: "child", steps: "killed by" })],
     // a clause with two auxiliaries is a step as one with one is
     ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
     ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],

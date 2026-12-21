@@ -1253,7 +1253,9 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   const steps = last && (cue || chain.steps.length) ? [...chain.steps, last] : chain.steps;
   const anyWord = toks.some((t) => !t.inMention && !t.kind && !!t.word && !isStopword(t.word) && toKind(t.core) === null);
 
-  const who = opens >= 0 && (["who", "whom"].includes(toks[opens]!.word) || SPOKEN_OF.has(toks[opens + 1]?.word ?? ""));
+  // "whose employees have the villains been", "everyone whose boss was a housewife":
+  // "whose" with the kind word asks who, as "who" does.
+  const who = opens >= 0 && (["who", "whom"].includes(toks[opens]!.word) || SPOKEN_OF.has(toks[opens + 1]?.word ?? "") || (toks[opens]!.word === "whose" && said?.start === opens + 1));
   const asksFor = (s: number): boolean => {
     // "which of the younger kids": one describing word may stand before the group.
     if (describes(s - 1)) s -= 2;

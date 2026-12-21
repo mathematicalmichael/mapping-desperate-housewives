@@ -309,6 +309,7 @@ Many words name both a group and a kind ("kids", "husbands", "enemies").
 Such a word is the group when it is a possessive, follows "which", is what "of" or "among" points at, has "the" before it ("who did the kids marry") or leads the question ("kids who never married"); after an article and straight before a word that names people it only describes them ("the family feuds").
 "One of the kids" and "any of the kids" are the kids.
 "Who employed the housewives" is a question about the housewives too: a verb form before the group is said of it, and only the word straight after the group can make a describing word of it ("who have the villains dated or had affairs with").
+"Whose" with the kind word asks who as "who" does, and the kind is then said of the one asked about: "whose employees have the villains been" asks for their bosses, "everyone whose boss was a housewife" for the housewives' employees.
 With no one named, "them" and "they" stand for the group word said last before them ("the show had scary villains, so which of them killed the most people").
 The group is looked for after the word that opens the question first, and the kind asked about is the first one said after that word.
 "Romance isn't what they are known for, but which of them ..." opens at "which" (see below for where a question opens).
