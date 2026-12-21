@@ -38,6 +38,8 @@ export interface NameIndex {
   keys: Map<string, Entry[]>;
   /** All name tokens of each character, for "every word matches" lookups. */
   tokens: Map<string, Set<string>>;
+  /** Every word of every name and alias. */
+  words: Set<string>;
 }
 
 const indexes = new WeakMap<KnowledgeGraph, NameIndex>();
@@ -80,7 +82,7 @@ function buildIndex(kg: KnowledgeGraph): NameIndex {
     add(norm(c.id), c, (tokenOwners.get(c.id) ?? 0) > 1 ? 0.9 : 1);
     tokens.set(c.id, mine);
   }
-  return { keys, tokens };
+  return { keys, tokens, words: new Set([...tokens.values()].flatMap((set) => [...set])) };
 }
 
 export function nameIndex(kg: KnowledgeGraph): NameIndex {
@@ -113,10 +115,17 @@ export function editDistance(a: string, b: string, max: number): number {
 
 /** Is this word part of some character's name or alias? */
 export function isNameWord(kg: KnowledgeGraph, word: string): boolean {
-  const w = norm(word);
-  for (const set of nameIndex(kg).tokens.values()) if (set.has(w)) return true;
-  return false;
+  return nameIndex(kg).words.has(norm(word));
 }
+
+/** Do these words, in this order, make a name or part of one that the index knows:
+ *  "carlos solis", "van de kamp", "mary alice"? */
+export function isNameSpan(kg: KnowledgeGraph, words: string[]): boolean {
+  return nameIndex(kg).keys.has(words.map(norm).join(" "));
+}
+
+/** Is this a form of address ("mrs", "detective")? */
+export const isTitle = (word: string): boolean => TITLES.has(word.toLowerCase());
 
 export interface NameMatch {
   character: Character;

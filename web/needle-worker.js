@@ -487,7 +487,7 @@
       add(norm(c.id), c, (tokenOwners.get(c.id) ?? 0) > 1 ? 0.9 : 1);
       tokens.set(c.id, mine);
     }
-    return { keys, tokens };
+    return { keys, tokens, words: new Set([...tokens.values()].flatMap((set) => [...set])) };
   }
   function nameIndex(kg) {
     let idx = indexes.get(kg);
@@ -743,6 +743,13 @@
     return;
   }
 
+  // src/core/lexicon.ts
+  var READ = new Set;
+  function reads(words) {
+    for (const w of words)
+      READ.add(w.toLowerCase());
+  }
+
   // src/core/vocab.ts
   var STOP = new Set(("a an the of in on at to for from by with about and or but is are was were be been being do does did has have had " + "who whom whose what which when where why how me my i you your it its this that these those there here " + "show tell give list find get see please can could would should will all any some each every " + "happen happened happens between during season seasons episode episodes character characters " + "anything something anyone someone like know known tell told want everything " + "back around ever again still also just really go going went get got " + "he she him her his hers they them their we us our " + "hey hi ok okay so well anyway thanks thank exactly actually up out " + "s").split(" "));
   var isStopword = (t) => STOP.has(t);
@@ -791,6 +798,8 @@
         return NUMBER_WORDS[w];
     return;
   }
+  reads([PERIOD.name, `${PERIOD.name}s`, ...CARDINALS, ...ORDINALS]);
+  reads(("final last first every each any all between through thru until till onward onwards forward forwards " + "after later following beyond before prior earlier preceding since from starting beginning above below " + "except excluding other than apart aside besides outside counting leaving ignoring end finale that this").split(" "));
   var NUM = `(?:\\d+|${CARDINALS.join("|")})`;
   var ORD = `(?:${ORDINALS.join("|")}|final|last)`;
   var NAME = `${PERIOD.name}s?`;
@@ -972,6 +981,8 @@
     ...SCHEMA.terms.flatMap((t) => (t.phrases ?? []).map((p) => ({ stems: words(p).map(stem), word: firstWord(t.words) }))),
     ...SCHEMA.roles.flatMap((r, i) => (r.phrases ?? []).map((p) => ({ stems: words(p).map(stem), word: firstWord(r.words), role: ROLES[i][1] })))
   ].sort((a, b) => b.stems.length - a.stems.length);
+  var PHRASE_STEMS = new Set(PHRASES.flatMap((p) => p.stems));
+  reads([...SCHEMA.terms, ...SCHEMA.roles].flatMap((t) => t.phrases ?? []).flatMap((p) => words(p)));
   var phraseAt = (stems, i) => PHRASES.find((p) => p.stems.every((s, k) => stems[i + k] === s));
   var TAKES_KIND_BEFORE = new Set((SCHEMA.questions.takes_kind_before ?? "").split(/\s+/).filter(Boolean).map(stem));
   function kindWordAlone(v) {
@@ -988,7 +999,8 @@
     return `"${word}" on its own does not say which kind of relationship. It takes its kind from the word before it${own && before ? `: "${before} ${word}" is ${own.label}` : ""}; other readings are ${others.join(", ")}. Say which.`;
   }
   var IN_LAW = /\b(?:(?:step)?(?:mother|father|sister|brother|son|daughter|parents?)[- ]in[- ]laws?|in-?laws?)\b/gi;
-  var ANY_KIND = new Set(["relationship", "relationships", "connection", "connections", "connected", "tie", "ties", "link", "links", "everyone", "all", "any", "people"].map(stem));
+  var ANY_WORDS = ["relationship", "relationships", "connection", "connections", "connected", "tie", "ties", "link", "links", "everyone", "all", "any", "people"];
+  var ANY_KIND = new Set(ANY_WORDS.map(stem));
   function toKind(v) {
     if (typeof v !== "string")
       return null;
@@ -1145,6 +1157,7 @@
       indexes2.set(kg, idx = build(kg));
     return idx;
   }
+  var wordSets = new WeakMap;
   var SHOWN = 8;
   function searchRelationships(kg, query, opts = {}) {
     const idx = indexOf(kg);

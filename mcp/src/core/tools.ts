@@ -161,7 +161,13 @@ export function callTool(kg: KnowledgeGraph, call: ToolCall): Result {
     };
   }
   const args = call.arguments && typeof call.arguments === "object" ? call.arguments : {};
-  return tool.run(kg, args);
+  const res = tool.run(kg, args);
+  // Mistyped words the reader of the question read: said, so that a wrong guess shows.
+  const read = call.respelt?.length ? [`Read ${call.respelt.map((r) => `"${r.typed}" as ${r.read.split(" or ").map((w) => `"${w}"`).join(" or ")}`).join(", ")}.`] : [];
+  if (!call.unread?.length) return read.length ? { ...res, notes: [...read, ...res.notes] } : res;
+  // And words that were not read: the answer is to the rest of the question.
+  const each = call.unread.map((u) => `"${u.typed}"${u.may.length ? ` (${u.may.map((w) => `"${w}"`).join(" or ")}?)` : ""}`);
+  return { ...res, notes: [`Not understood, and left out of this answer: ${each.join(", ")}. Check the spelling.`, ...read, ...res.notes], misread: [...res.misread, "question"] };
 }
 
 /** Should a caller that guessed this call trust it? No, if a name matched nothing or an

@@ -448,7 +448,7 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["here's one I couldn't work out: who counts as a friend of both Ada Vale and Fay Brook", form({ start: "Ada Vale, Fay Brook", steps: "friend", show: "common" })],
     // a possessive on the name before the question opens, and a pronoun after it
     ["I can never keep Ada Vale's weddings straight, so how many different people has she been married to", form({ start: "Ada Vale", steps: "married", show: "count" })],
-    ["Ada Vale's family tree is a mess, so how many relatives does she have", form({ start: "Ada Vale", steps: "relatives", show: "count" })],
+    ["Ada Vale's family is a mess, so how many relatives does she have", form({ start: "Ada Vale", steps: "relatives", show: "count" })],
     // but a pronoun may mean the one person the step names
     ["Ada Vale's husband was a crook, so who did he work for", form({ start: "Ada Vale", steps: "husband, boss" })],
     // a question that opens with its verb

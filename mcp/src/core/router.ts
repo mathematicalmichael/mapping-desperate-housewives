@@ -9,15 +9,18 @@
 // model is listened to only on what lookup cannot decide: which of two named people the
 // question is about, and which misspelt word inside a sentence is meant as a name.
 
+import { reads } from "./lexicon.ts";
 import { findMentions, isNameWord, resolveName, type Mention } from "./names.ts";
 import { inStory } from "./search.ts";
+import { respell, type Spelt } from "./spelling.ts";
 import { callTool, trustworthy } from "./tools.ts";
 import type { Character, KnowledgeGraph, ToolCall } from "./types.ts";
 import { SCHEMA, formerOf, wordList } from "./schema.ts";
 import { IN_LAW, inPeriod, inflected, isStopword, looseSeasonWord, namesPeople, otherEnd, phraseLength, rolePhrase, roleWord, seasonsInText, seasonsText, stem, takesKindBefore, toGroup, toKind, words } from "./vocab.ts";
 
 /** Words that mean "list them" rather than naming a topic to search for. */
-const LISTING = new Set(["cast", "everyone", "everybody", "people", "new", "appear", "appears", "appeared", "introduced", "name", "names"].map(stem));
+const LISTING_WORDS = ["cast", "everyone", "everybody", "people", "new", "appear", "appears", "appeared", "introduced", "name", "names"];
+const LISTING = new Set(LISTING_WORDS.map(stem));
 
 /** Words that name a whole kind of relationship, so that on their own they ask for all of
  *  it. Many more words imply a kind ("blackmail" is antagonistic, "doctor" professional)
@@ -38,6 +41,9 @@ interface Reading {
   content: string[];
   /** The first of them that names a kind of relationship. */
   kind: string | undefined;
+  /** The mistyped words: those that were read, and those that could not be (see
+   *  spelling.ts). The rest of the reading is of the question with the first put right. */
+  spelt: Spelt;
 }
 
 /** Rules that can be switched off, so that the eval can measure what each one changes
@@ -49,7 +55,9 @@ interface Reading {
  *  README. */
 export const RULES = { leadingPossessiveSlip: true };
 
-function read(kg: KnowledgeGraph, question: string): Reading {
+function read(kg: KnowledgeGraph, typed: string): Reading {
+  const spelt = respell(kg, typed);
+  const question = spelt.text;
   const s = seasonsInText(question);
   const text = s.rest;
   const readable = !!s.seasons && s.seasons.length > 0 && s.seasons.every(inPeriod) && !s.unread;
@@ -72,6 +80,7 @@ function read(kg: KnowledgeGraph, question: string): Reading {
     content,
     // "mother-in-law" is one kind, not the word "mother".
     kind: new RegExp(IN_LAW.source, "i").test(text) ? "in-law" : content.find((w) => toKind(w)),
+    spelt,
   };
 }
 
@@ -931,6 +940,24 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   return undefined;
 }
 
+/** The closed lists above, and the words tested by name in this file: what the grammar
+ *  of a question is read by. Declared so that a word one typing error from one of them
+ *  is not passed over (see spelling.ts). */
+reads([
+  ...LISTING_WORDS, ...PASSIVE, ...PERFECT, ...OPENING_VERBS, ...ONE_TIE, ...BIGGEST, ...SMALLEST, ...BIGGER, ...SMALLER, ...NUMBER, ...EVERYONE, ...NONE,
+  ...BEFORE_A_NAME, ...SEVERAL, ...ARTICLES, ...AUXILIARY, ...LIGHT, ...PERSON_WORDS, ...SOMEONE, ...QUANTIFIERS, ...RELATIVE, ...PREPOSITIONS,
+  ...PRONOUNS.keys(), ...THEY.keys(), ...DEMONSTRATIVES, ...QUESTION_WORDS, ...OPENERS, ...SPOKEN_OF, ...FURTHER,
+  ..."most fewest least many than both common mutual same share shares shared each other single among with without whose out not children people men women".split(" "),
+]);
+
+/** The calls as the reader of a question hands them on: with the mistyped words it read
+ *  and those it could not, so that the result says so. */
+const handOn = (r: Reading, calls: ToolCall[]): ToolCall[] => {
+  const { respelt, unread } = r.spelt;
+  if (!respelt.length && !unread.length) return calls;
+  return calls.map((c) => ({ ...c, ...(unread.length ? { unread } : {}), ...(respelt.length ? { respelt } : {}) }));
+};
+
 function byRules(kg: KnowledgeGraph, r: Reading): ToolCall[] {
   const withSeason = <T extends Record<string, unknown>>(args: T) => (r.season !== undefined ? { ...args, season: r.season } : args);
 
@@ -982,8 +1009,34 @@ function byRules(kg: KnowledgeGraph, r: Reading): ToolCall[] {
   return [{ name: "search_story", arguments: withSeason({ text: r.content.join(" ") }) }];
 }
 
+/** How many readings of a question's doubtful words are tried before giving up. */
+const READINGS = 16;
+
+/** The rules' reading of a question. A mistyped word with two readings is a doubt only
+ *  if they lead to different calls: "ther" may be "their" or "there", and "who did
+ *  Bree marry ther" asks the same either way. So each reading is tried, and where all
+ *  give one call the word counts as read, as either. */
+function ruled(kg: KnowledgeGraph, question: string): { r: Reading; calls: ToolCall[] } {
+  const r = read(kg, question);
+  const calls = byRules(kg, r);
+  const { unread } = r.spelt;
+  // A word left unread with one reading is one the speller would not vouch for ("fan"
+  // may be Fran, where no one else is named): trying the reading proves nothing.
+  if (!unread.length || unread.some((u) => u.may.length < 2) || unread.reduce((n, u) => n * u.may.length, 1) > READINGS) return { r, calls };
+  let texts = [r.spelt.text];
+  for (const u of unread) texts = texts.flatMap((t) => u.may.map((w) => t.replace(new RegExp(`\\b${u.typed}\\b`, "gi"), w)));
+  const each = texts.map((t) => {
+    const reading = read(kg, t);
+    return reading.spelt.unread.length ? undefined : JSON.stringify(byRules(kg, reading));
+  });
+  if (each[0] === undefined || each.some((c) => c !== each[0])) return { r, calls };
+  const either = unread.map((u) => ({ typed: u.typed, read: u.may.join(" or ") }));
+  return { r: { ...r, spelt: { ...r.spelt, respelt: [...r.spelt.respelt, ...either], unread: [] } }, calls: JSON.parse(each[0]) as ToolCall[] };
+}
+
 export function routeByRules(kg: KnowledgeGraph, question: string): ToolCall[] {
-  return byRules(kg, read(kg, question));
+  const { r, calls } = ruled(kg, question);
+  return handOn(r, calls);
 }
 
 // ---- adding a model's reading ----
@@ -1024,8 +1077,8 @@ export interface Routed {
  *  `withheld` are ones it produced but held back for low confidence, which are worth
  *  reading all the same because nothing is taken from the model unchecked. */
 export function routeWithModel(kg: KnowledgeGraph, question: string, calls: ToolCall[], withheld: ToolCall[] = []): Routed {
-  const r = read(kg, question);
-  const rules = byRules(kg, r);
+  const { r, calls: plain } = ruled(kg, question);
+  const rules = handOn(r, plain);
   const set = (doubt: string): Routed => ({ calls: rules, via: "rules", doubt });
 
   const offered = calls.length ? calls : withheld;
@@ -1095,7 +1148,8 @@ export function routeWithModel(kg: KnowledgeGraph, question: string, calls: Tool
   }
 
   if (!proposal) return set("it declined to call a tool");
-  const same = JSON.stringify(proposal) === JSON.stringify(rules[0]);
+  const bare = (c: ToolCall | undefined) => JSON.stringify(c && [c.name, c.arguments]);
+  const same = bare(proposal) === bare(plain[0]);
   if (!same && !trustworthy(callTool(kg, proposal))) return set("its reading did not match the graph");
-  return { calls: [proposal], via: same ? "both" : "model" };
+  return same ? { calls: rules, via: "both" } : { calls: [proposal], via: "model" };
 }

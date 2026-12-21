@@ -230,6 +230,46 @@ The same holds inside one kind argument: words for two different kinds ("sister 
 A word that takes its kind from the word before it does not say which kind alone: "partners" is not understood, and the note says that "business partners" is one kind and names the other types it could be.
 A pronoun is read as the person named only where nothing else could be meant: after a step that names a kind of person ("Bree's husband, who are his enemies") the reading stays with the chain.
 
+### Mistyped words
+
+The rules read a question by the words they know and pass over the rest, which is why "lately" and "I was wondering" do no harm.
+A mistyped word is not one of those: in "who is Bree maried to" the word passed over is the question, and the answer would be all of Bree's relationships.
+So a word that is one typing error from a word the rules read, and is not itself a word the system knows, is taken to be that word mistyped (`src/core/spelling.ts`).
+
+- Where exactly one such word is near, the question is read with it: "who is Bree maried to in sesaon 3" is read as "married" and "season", and the result notes `Read "maried" as "married", "sesaon" as "season"`.
+- Where two with different meanings are near ("kis": kids, kiss; "mos": moms, most), the word is left unread.
+  The answer is given to the rest of the question, with the note `Not understood, and left out of this answer: "kis" ("kids" or "kiss"?)`, and a caller is told that the question was misread.
+- Two forms of one word are one meaning ("friendd": friend, friends), and the likelier slip is the one read.
+- Two readings are a doubt only if they lead to different lookups: "ther" may be "their" or "there", and "who was Bree married to back ther" asks the same either way, so it is answered with the note `Read "ther" as "their" or "there"`.
+
+| | |
+|---|---|
+| a word the rules read | a word of the vocabulary in `data/schema.json` in one of its forms ("marry", "marries", "married"), a word of one of its phrases, or a word of one of the closed lists the grammar goes by ("which", "most", "never", "through", "season") |
+| a word the system knows | one of those, a filler word, a word of a name, a word of the story's own text, or one of those with a regular ending ("worker", "cheaters") |
+| one typing error | two neighbouring letters the wrong way round ("mraried"), a letter left out ("maried"), a letter struck twice ("marrried"), or the key beside the one meant ("marrird") |
+
+A word of a character's name can be what was meant too, but names are many and short, and plenty of ordinary words are one letter from one ("pal", "page", "fan").
+So a word is read as a word of a name only where the sentence marks it as a name:
+
+- it makes a name with the words beside it: "Carlo Solis", "Lynette Scav", "Mary Alcie Young";
+- it has a possessive ending: "Pauul's victims";
+- it has a capital inside a sentence: "who has Oron worked for";
+- it is joined to a name: "dave and portr".
+
+Of the words it may be, one that makes a name with its neighbours is the one: "Bth Young" is Beth Young, not "both".
+Two names that are both near ("Carlo": Carlos, Carol) leave the word unread.
+With none of these marks the word is passed over when someone else is named in the question, and said back as not understood when no one is: "how many children does noh have" answers `Not understood, and left out of this answer: "noh" ("noah"?)`.
+
+The first letter is taken as typed, except that it may have changed places with the second ("hwich").
+No word of fewer than four letters is taken to be what was meant: short words have too many neighbours.
+A letter that is neither a repeat nor beside the one meant is not a slip of the hand, so "theme" is not "them" and "worded" is not "worked".
+A word that is near filler words only is passed over as it was before, mistyped or not: "snow" is not "show".
+What this cannot see is a slip that makes another word the system knows: "ben" for "been" is a name, and "season" for "seasons" is a season.
+
+The story's text is the only dictionary there is, so a real word that it does not use and that is one slip from a word the rules read is taken for that word: "chat" for "cheat", "shade" for "share".
+On 7,476 questions written without typing errors (`train/questions.jsonl`) that happens in 14, and about 20 more have a real typing error or another spelling in them ("wich", "conection", "counsellor", "Gabriele", "McDermot").
+In a further 20 or so, most of them not about the show at all, a word such as "fan" or "page" in a question that names no one is said back as not understood.
+
 ### Size
 
 The text returned to an agent is bounded: three quotes per relationship when up to three match, two when up to six do, one when up to twelve do, and past that one quote for the first eight, a bare line for the next twenty-two and a count of the rest.
