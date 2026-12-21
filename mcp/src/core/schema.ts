@@ -26,6 +26,8 @@ export interface KindDef {
   /** How the edge reads from source to target, and from target to source. */
   forward?: string;
   reverse?: string;
+  /** The kind this one records as ended: `"former": "spouse"` on `ex-spouse`. */
+  former?: string;
 }
 
 /** A word or group of words that asks for some relationships: one kind, several, or a
@@ -67,6 +69,9 @@ export const PERIOD = SCHEMA.period;
 export const TYPES: readonly string[] = SCHEMA.types;
 export const KIND_DEFS: Readonly<Record<string, KindDef>> = SCHEMA.kinds;
 export const DIRECTED_KINDS: readonly string[] = Object.keys(SCHEMA.kinds).filter((k) => SCHEMA.kinds[k]!.directed);
+
+/** The kinds that record `kind` as ended (their `former` names it): spouse -> ex-spouse. */
+export const formerOf = (kind: string): string[] => Object.keys(SCHEMA.kinds).filter((k) => SCHEMA.kinds[k]!.former === kind);
 
 /** A pattern from the schema as a regular expression. */
 export const pattern = (source: string | undefined): RegExp | undefined => (source ? new RegExp(source, "i") : undefined);

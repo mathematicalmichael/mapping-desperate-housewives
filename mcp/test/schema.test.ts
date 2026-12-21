@@ -2,7 +2,7 @@
 // to what the code assumes, so a slip in the file fails here and not in an answer.
 
 import { expect, test } from "bun:test";
-import { DIRECTED_KINDS, KIND_DEFS, PERIOD, SCHEMA, TYPES, pattern, wordList } from "../src/core/schema.ts";
+import { DIRECTED_KINDS, KIND_DEFS, PERIOD, SCHEMA, TYPES, formerOf, pattern, wordList } from "../src/core/schema.ts";
 import { KIN, PERIOD_PHRASE, stem, toGroup, toKind, toSeasons } from "../src/core/vocab.ts";
 
 test("every kind belongs to a declared type, and a directed kind reads both ways", () => {
@@ -12,6 +12,18 @@ test("every kind belongs to a declared type, and a directed kind reads both ways
     if (def.both_ways) expect([kind, def.directed]).toEqual([kind, true]);
   }
   expect(DIRECTED_KINDS.length).toBeGreaterThan(0);
+});
+
+test("a kind that records another as ended names a kind of the same type, neither directed, and no chain of them", () => {
+  const former = Object.entries(KIND_DEFS).filter(([, def]) => def.former !== undefined);
+  expect(former.length).toBeGreaterThan(0);
+  for (const [kind, def] of former) {
+    const earlier = KIND_DEFS[def.former!];
+    expect([kind, earlier !== undefined, def.former !== kind]).toEqual([kind, true, true]);
+    expect([kind, earlier!.type, !!earlier!.directed, !!def.directed, earlier!.former]).toEqual([kind, def.type, false, false, undefined]);
+    expect(formerOf(def.former!)).toContain(kind);
+  }
+  expect(formerOf("no such kind")).toEqual([]);
 });
 
 test("terms and roles name kinds that exist, of the right type", () => {

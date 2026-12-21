@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { buildGraph, callTool, connectionBetween, listCharacters, listRelationships, relationshipsOf, renderResult, searchStory, seasonRange, toKind, toSeason } from "../src/core/index.ts";
+import { buildGraph, callTool, connectionBetween, followRelationships, listCharacters, listRelationships, relationshipsOf, renderResult, searchStory, seasonRange, toKind, toSeason } from "../src/core/index.ts";
 import { inflected, namesPeople } from "../src/core/vocab.ts";
 import { loadFromDisk } from "../src/node/disk.ts";
 import { fixture } from "./fixture.ts";
@@ -119,6 +119,49 @@ describe("relationships_of", () => {
     }
     expect(toKind("family (parent and child)")!.side).toBeUndefined();
     expect(toKind("employment (employer)")!.side).toBeUndefined();
+  });
+});
+
+describe("a kind that records another as ended (the schema's `former`)", () => {
+  // Ina is married to Jon, and was divorced from Kit before the first season.
+  const person = (id: string, name: string) => ({ id, name, seasons: [1, 2], group: "outsider" });
+  const g = buildGraph({
+    characters: [person("ina", "Ina Marsh"), person("jon", "Jon Marsh"), person("kit", "Kit Doyle"), person("lou", "Lou Doyle")],
+    relationships: [
+      { id: "ina-jon-spouse", source: "ina", target: "jon", type: "family", kind: "spouse", seasons: [1, 2], description: "Married.", status: "verified", evidence: [] },
+      { id: "ina-kit-ex", source: "ina", target: "kit", type: "family", kind: "ex-spouse", seasons: [1], description: "Divorced before the story starts.", status: "verified", evidence: [] },
+      { id: "kit-lou-parent", source: "kit", target: "lou", type: "family", kind: "parent", seasons: [1, 2], description: "Father and child.", status: "verified", evidence: [] },
+    ],
+  });
+  const ids = (r: { relationships: { id: string }[] }) => r.relationships.map((x) => x.id).sort();
+
+  test("with no season asked, it counts, each row says its kind, and a note says so", () => {
+    const r = relationshipsOf(g, { character: "Ina", kind: "married" });
+    expect(r.relationships.map((x) => [x.id, x.kind]).sort()).toEqual([["ina-jon-spouse", "spouse"], ["ina-kit-ex", "ex-spouse"]]);
+    expect(r.understood.kind).toBe("family (spouse)");
+    expect(r.notes.join(" ")).toContain("recorded as ended are counted too (ex-spouse)");
+    expect(ids(relationshipsOf(g, { character: "Ina", kind: "husband" }))).toEqual(["ina-jon-spouse", "ina-kit-ex"]);
+  });
+
+  test("with a season asked, it is who held then", () => {
+    const r = relationshipsOf(g, { character: "Ina", kind: "married", season: 1 });
+    expect(ids(r)).toEqual(["ina-jon-spouse"]);
+    expect(r.notes.join(" ")).not.toContain("ended");
+  });
+
+  test("the ended kind asked for by its own word is itself alone", () => {
+    expect(ids(relationshipsOf(g, { character: "Ina", kind: "ex" }))).toEqual(["ina-kit-ex"]);
+    expect(relationshipsOf(g, { character: "Jon", kind: "married" }).notes.join(" ")).not.toContain("ended");
+  });
+
+  test("a step of a chain means the same", () => {
+    const people = (r: { answer?: unknown }) => Object.values((r.answer as { people: Record<string, string[]> }).people)[0];
+    expect(people(followRelationships(g, { start: "Ina", steps: "married, kids" }))).toEqual(["lou"]);
+    expect(people(followRelationships(g, { start: "Ina", steps: "married, kids", seasons: 1 }))).toEqual([]);
+  });
+
+  test("a list of all the marriages stays the records of that kind", () => {
+    expect(ids(listRelationships(g, { kind: "marriages" }))).toEqual(["ina-jon-spouse"]);
   });
 });
 

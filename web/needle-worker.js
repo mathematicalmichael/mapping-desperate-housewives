@@ -402,6 +402,7 @@
   var TYPES = SCHEMA.types;
   var KIND_DEFS = SCHEMA.kinds;
   var DIRECTED_KINDS = Object.keys(SCHEMA.kinds).filter((k) => SCHEMA.kinds[k].directed);
+  var formerOf = (kind) => Object.keys(SCHEMA.kinds).filter((k) => SCHEMA.kinds[k].former === kind);
   var pattern = (source) => source ? new RegExp(source, "i") : undefined;
   var wordList = (s) => s.split(/\s+/).filter(Boolean);
 
@@ -1223,7 +1224,10 @@
     let rels = (kg.edgesOf.get(c.id) ?? []).filter((r) => during(seasons, r.seasons));
     if (!kind)
       return { rels, found: [] };
-    rels = applyKind(kg, rels, kind, c.id, notes, strict);
+    const ended = seasons === undefined ? (kind.kinds ?? []).flatMap(formerOf).filter((k) => !kind.kinds.includes(k)) : [];
+    rels = applyKind(kg, rels, ended.length ? { ...kind, kinds: [...kind.kinds, ...ended] } : kind, c.id, notes, strict);
+    if (rels.some((r) => r.kind && ended.includes(r.kind)))
+      notes.push(`No ${PERIOD.name} was asked for, so the ones recorded as ended are counted too (${ended.join(", ")}).`);
     if (!kind.derive)
       return { rels, found: [] };
     if (kind.derive === "grandparent" || kind.derive === "grandchild") {

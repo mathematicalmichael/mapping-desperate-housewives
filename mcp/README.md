@@ -133,6 +133,12 @@ What it means:
 - **A step** from a character is the people at the other end of that character's relationships that the word asks for, on the side it names ("kids" and not parents, "boss" and not employees), holding in at least one season asked for.
   It is what `relationships_of` returns for the same word, inferred ties included and marked, with one difference: a relationship recorded without a kind matches only a word for its whole type (`work`, `family`) or `any`.
   Its description is not searched for the kind.
+- **A kind that has ended** counts when no season is asked for.
+  The schema can say that one kind records another as ended (`"former": "spouse"` on `ex-spouse`).
+  A step over the earlier kind, and `relationships_of` with it, then takes both: who someone has been married to includes who they are divorced from, also from before the first season.
+  Each row still says which kind it is, and a note says the ended ones are counted.
+  With a season asked for it is who held then, so only the kind itself counts.
+  `list_relationships` and `connection_between` do not do this: "all the marriages" is the records of kind `spouse`.
 - **A chain** takes the steps in order from each start member separately.
   The result for a start member is the distinct people the last step reaches, without the start member ("Bree's husbands' wives" does not answer Bree); the sets on the way may contain them.
   When `list` or `count` leaves a start member out this way, a note says so and gives the path, and an otherwise empty result reads "reaches no one else: the steps lead back to ...".

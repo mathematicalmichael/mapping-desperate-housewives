@@ -8,7 +8,7 @@ import { resolveName } from "./names.ts";
 import { searchRelationships } from "./search.ts";
 import type { Character, CharacterHit, InferredHit, KnowledgeGraph, Relationship, RelationshipHit, Result } from "./types.ts";
 import { REL_TYPES } from "./types.ts";
-import { PERIOD } from "./schema.ts";
+import { PERIOD, formerOf } from "./schema.ts";
 import { during, inPeriod, inSeasons, readSeasons, seasonsText, toGroup, toKind, type KindFilter } from "./vocab.ts";
 
 /** Evidence entries carried per relationship in a result. Legacy name-matched cites run
@@ -222,7 +222,12 @@ function applyKind(kg: KnowledgeGraph, rels: Relationship[], k: KindFilter, self
 export function tiesOf(kg: KnowledgeGraph, c: Character, kind: KindFilter | null, seasons: Seasons, notes: string[], strict = false): { rels: Relationship[]; found: Inferred[] } {
   let rels = (kg.edgesOf.get(c.id) ?? []).filter((r) => during(seasons, r.seasons));
   if (!kind) return { rels, found: [] };
-  rels = applyKind(kg, rels, kind, c.id, notes, strict);
+  // With no season asked, a kind takes in the kinds that record it as ended: who someone
+  // has been married to includes who they are divorced from, also from before the first
+  // season. With a season asked it is who held then, so it does not.
+  const ended = seasons === undefined ? (kind.kinds ?? []).flatMap(formerOf).filter((k) => !kind.kinds!.includes(k)) : [];
+  rels = applyKind(kg, rels, ended.length ? { ...kind, kinds: [...kind.kinds!, ...ended] } : kind, c.id, notes, strict);
+  if (rels.some((r) => r.kind && ended.includes(r.kind))) notes.push(`No ${PERIOD.name} was asked for, so the ones recorded as ended are counted too (${ended.join(", ")}).`);
   // Kin that follows from other relationships: worked out where it is not on record.
   if (!kind.derive) return { rels, found: [] };
   if (kind.derive === "grandparent" || kind.derive === "grandchild") {
