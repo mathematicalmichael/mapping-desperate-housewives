@@ -20,6 +20,7 @@ The forms are drawn apart from it, the writers of the questions were never shown
 | Train | `train/cactus.sh finetune train/out/closed.jsonl --max-len 1024 --out train/out/closed.safetensors` | the adapter |
 | Build | `train/cactus.sh build --lora train/out/closed.safetensors --out train/out/closed.cact` | the model file the browser engine loads |
 | Score | `bun train/bench.ts --weights train/out/closed.cact` | correct, abstained and wrong on the evaluation questions, beside the rules |
+| Fit | `bun train/fit.ts --weights train/out/closed.cact` | how often the model writes the labelled call, on questions it trained on and on those the trainer held back |
 
 `train/run.sh closed 3` does the last three steps in one go and keeps a log.
 
