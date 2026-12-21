@@ -488,6 +488,10 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     // "the show's" before the group says only where the question is asked
     ["who are the parents of the show's villains", form({ start: "antagonist", steps: "parents" })],
     ["who works for the show's housewives", form({ start: "housewife", steps: "employees" })],
+    // the group, the kind said of it, and then the word that asks
+    ["the villains were killed by which people", form({ start: "antagonist", steps: "killed by" })],
+    ["kids dated who", form({ start: "child", steps: "dated" })],
+    ["villains worked for whom in season 2", form({ start: "antagonist", steps: "boss", seasons: 2 })],
     // a clause with two auxiliaries is a step as one with one is
     ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
     ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],

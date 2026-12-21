@@ -1297,7 +1297,10 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   // Nor one said with a reciprocal ("who worked together as coworkers"): that is said
   // of both people alike, so it asks for pairs and not for what a group has.
   const mutual = said.text.split(" ").some((_, i, ws) => phraseOf(NO_TOPIC.pairs, ws, i) > 0);
-  if (beside || (who && !asksFor(thing.start) && !coordinate && !scene && !mutual)) return call(group, [last]);
+  // "the villains were killed by which characters", "neighbors dated who": the group, the
+  // kind said of it, and then the word that asks, so the group is not what is asked for.
+  const later = opens >= said.end && said.start >= thing.end;
+  if (beside || (who && (later || !asksFor(thing.start)) && !coordinate && !scene && !mutual)) return call(group, [last]);
   return undefined;
 }
 

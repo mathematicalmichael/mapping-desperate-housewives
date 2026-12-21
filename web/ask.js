@@ -3796,7 +3796,8 @@
     const coordinate = toks.slice(said.end, thing.start).every((t) => ["and", "or"].includes(t.word) || ARTICLES.has(t.word)) && said.end <= thing.start && namesPeople(said.text) && !inflected(said.text);
     const scene = said.start < opens && clauseStart(said.start) !== home;
     const mutual = said.text.split(" ").some((_, i, ws) => phraseOf(NO_TOPIC.pairs, ws, i) > 0);
-    if (beside || who && !asksFor(thing.start) && !coordinate && !scene && !mutual)
+    const later = opens >= said.end && said.start >= thing.end;
+    if (beside || who && (later || !asksFor(thing.start)) && !coordinate && !scene && !mutual)
       return call(group, [last]);
     return;
   }
