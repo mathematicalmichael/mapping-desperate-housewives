@@ -3546,6 +3546,7 @@
       used.add(k);
     return { steps, used };
   }
+  var DENIES = new Set(["not", "never"]);
   function sided(toks, text, of, from = 0) {
     const ws = toks.map((t) => t.inMention ? "" : t.word);
     const end = phraseEnd(ws, text, from, from + 8, (k) => of ? of.end <= k && subjectBefore(ws, k) < of.end : undefined);
@@ -3580,7 +3581,7 @@
       return true;
     let k = p.end;
     const after = toks[k]?.word ?? "";
-    const is = !!of && of.end <= p.start && !toks[of.end - 1].possessive && toks.slice(of.end, p.start).every(light);
+    const is = !!of && of.end <= p.start && !toks[of.end - 1].possessive && toks.slice(of.end, p.start).every((t) => light(t) || plain(t) && DENIES.has(t.word));
     const fronted = toks.findIndex((t, i) => plain(t) && ["to", "of", "for"].includes(t.word) && (i === 0 || toks[i - 1].breaks) && plain(toks[i + 1]) && QUESTION_WORDS.has(toks[i + 1].word));
     if (is && fronted >= 0 && fronted < of.start && !toks.slice(p.end).some((t) => t.kind || t.inMention))
       return true;

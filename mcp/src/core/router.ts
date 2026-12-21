@@ -948,6 +948,9 @@ function chainAt(toks: Tok[], at: Thing): { steps: string[]; used: Set<number> }
   return { steps, used };
 }
 
+/** The words that deny what a verb says. */
+const DENIES = new Set(["not", "never"]);
+
 /** A kind word that is a verb names one end of a directed record by where it stands:
  *  before what it is said of ("who killed Bree's husband": killed by), or after ("who
  *  did Bree's husband kill": victims). With nothing it is said of, the subject acts
@@ -1000,7 +1003,9 @@ function ownRole(toks: Tok[], p: Phrase, of?: { start: number; end: number }): b
   const after = toks[k]?.word ?? "";
   // "Bree is the mother": the thing, and nothing but "is" and an article before the role.
   // Not of a possessive: "Bree's kids for season 3" says whose the kids are.
-  const is = !!of && of.end <= p.start && !toks[of.end - 1]!.possessive && toks.slice(of.end, p.start).every(light);
+  // "was not the boss of anyone", "is never a parent to anyone": that it is denied changes
+  // nothing about whose role it is.
+  const is = !!of && of.end <= p.start && !toks[of.end - 1]!.possessive && toks.slice(of.end, p.start).every((t) => light(t) || (plain(t) && DENIES.has(t.word)));
   // "to how many people is Bree a boss", "of whom is Bree the mother": the preposition
   // has gone to the front with the word that asks, and the clause ends on the role.
   const fronted = toks.findIndex((t, i) => plain(t) && ["to", "of", "for"].includes(t.word) && (i === 0 || toks[i - 1]!.breaks) && plain(toks[i + 1]) && QUESTION_WORDS.has(toks[i + 1]!.word));

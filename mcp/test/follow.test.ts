@@ -881,6 +881,10 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["friendless villains", form({ start: "antagonist", steps: "friend", show: "none" })],
     ["neighbors nobody worked for", form({ start: "neighbor", steps: "employees", show: "none" })],
     ["among the villains, who is nobody's parent", form({ start: "antagonist", steps: "children", show: "none" })],
+    // that the role is denied changes nothing about whose it is
+    ["which of the villains was not the boss of anyone", form({ start: "antagonist", steps: "employees", show: "none" })],
+    ["which of the villains was never the boss of anyone", form({ start: "antagonist", steps: "employees", show: "none" })],
+    ["who among the villains was not the mother of anyone", form({ start: "antagonist", steps: "children", show: "none" })],
     // "not" and "n't" before the kind word, where the question is asked
     ["which villains didn't kill anyone", form({ start: "antagonist", steps: "victims", show: "none" })],
     ["which of the housewives don't have any kids", form({ start: "housewife", steps: "kids", show: "none" })],
