@@ -2514,7 +2514,7 @@
     };
     for (const found of [
       toks.findIndex((t, i) => asks(t) && begins(i)),
-      toks.findIndex((t, i) => plain(t) && AUXILIARY.has(t.word) && begins(i)),
+      toks.findIndex((t, i) => plain(t) && OPENING_VERBS.has(t.word) && begins(i)),
       toks.findIndex((t) => plain(t) && t.word === "how")
     ])
       if (found >= 0)
@@ -2527,6 +2527,7 @@
     const after = sure ? phrases.filter((p) => p.start > at) : [];
     return after.length ? after : phrases;
   }
+  var OPENING_VERBS = new Set(["is", "are", "was", "were", "do", "does", "did", "has", "have", "had"]);
   var ONE_TIE = new Set(["relationship", "connection", "tie", "link", "bond"]);
   var BIGGEST = new Set(["greatest", "largest", "biggest", "highest"]);
   var SMALLEST = new Set(["smallest", "lowest"]);

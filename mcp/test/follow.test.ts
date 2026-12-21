@@ -444,6 +444,7 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     // comparison, and what people share
     ["Ada Vale went through a few jobs, so I'm wondering how many friends she had in total", form({ start: "Ada Vale", steps: "friends", show: "count" })],
     ["thinking about the dads here, does Ada Vale or Fay Brook have more friends", form({ start: "Ada Vale, Fay Brook", steps: "friends", show: "rank" })],
+    ["been thinking about the dads here, does Ada Vale or Fay Brook have more friends", form({ start: "Ada Vale, Fay Brook", steps: "friends", show: "rank" })],
     ["here's one I couldn't work out: who counts as a friend of both Ada Vale and Fay Brook", form({ start: "Ada Vale, Fay Brook", steps: "friend", show: "common" })],
     // a possessive on the name before the question opens, and a pronoun after it
     ["I can never keep Ada Vale's weddings straight, so how many different people has she been married to", form({ start: "Ada Vale", steps: "married", show: "count" })],

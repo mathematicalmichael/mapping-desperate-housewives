@@ -239,7 +239,7 @@ function opening(toks: Tok[]): { at: number; sure: boolean } {
   };
   for (const found of [
     toks.findIndex((t, i) => asks(t) && begins(i)),
-    toks.findIndex((t, i) => plain(t) && AUXILIARY.has(t.word) && begins(i)),
+    toks.findIndex((t, i) => plain(t) && OPENING_VERBS.has(t.word) && begins(i)),
     toks.findIndex((t) => plain(t) && t.word === "how"),
   ]) if (found >= 0) return { at: found, sure: true };
   return { at: toks.findIndex(asks), sure: false };
@@ -254,6 +254,10 @@ function asked(toks: Tok[], phrases: Phrase[]): Phrase[] {
   const after = sure ? phrases.filter((p) => p.start > at) : [];
   return after.length ? after : phrases;
 }
+
+/** The verbs a question can open with: "does Karl have ...", "is Bree married". Not the
+ *  forms that open no question ("been thinking about it, ..."). */
+const OPENING_VERBS = new Set(["is", "are", "was", "were", "do", "does", "did", "has", "have", "had"]);
 
 /** One tie, in the singular: what "what relationship do Bree and Susan share" asks for
  *  is the one between the two, not the people each has ties to. */
