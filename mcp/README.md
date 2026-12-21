@@ -217,6 +217,8 @@ The phrases are built from the `period` entry of `../data/schema.json` (its name
 Whatever is not understood in a season phrase is said and never dropped: "seasons 1 to 4 and 12" answers for seasons 1-4 with the note `"12" was not understood`, and "the early seasons" answers for every season and says the phrase was not read.
 The same goes for a word that makes a range or leaves a season out, when it stands beside a phrase that was read without it: "season 4 through the middle of the show" and "every season except the last" are said back as not understood.
 A count of seasons that names none is not a season either: "two seasons", or the slip "two season", is said back as not understood and is not read as season 2, while "season two", "two" alone and "the last two seasons" are read as before.
+The count of the seasons there are names them all, which is no limit: "over the eight seasons", "all eight seasons".
+A list after the singular is read in words too where the phrase ends ("season one, two or three."), "from" before a list is "in" ("from season 5, 6 or 7"), a range may be said after the season with "and" or "or" ("season 4 and everything after it", "from season 4 and after", "season 3 or earlier"), and "all the season 2 affairs" are those of season 2, not of every season.
 A caller that guessed the argument sees it in `misread`.
 
 With a `kind`, `connection_between` answers a yes-or-no question about the two: "were Susan and Mike married" (`kind: married`) lists the marriages recorded between them, and "did Bree have an affair with Karl" lists the affair or says that none is recorded.
@@ -302,6 +304,9 @@ The rules read a question into the form by a closed set of signs (`formCall` in 
 | "of", the name, and a kind word that names people straight after it, with no verb or question word anywhere | the kind word is the name's, as with "'s", and "of" takes the whole of it | "friends of katherine mayfair ex-spouses" (the friends of her ex-spouses), "kids of friends of bob hunter spouses" |
 | "he", "she", "him", "his", "her", after the name | the person named, and steps hang on it as on the name | "Besides Carlos himself, who are the parents of his children" |
 | "they", "them", "their", "those people", or the kind of the last step said again ("those bosses", "that killer") | the people reached so far, and the chain goes on from there | "Rick had bosses, so who did those bosses work for", "whoever she dated, who are their kids" |
+| "those", "these" or "that" with a noun for several people taken together ("group", "bunch", "lot", "crowd", "set", "batch", "crew", "gang"), with or without "last", "whole", "entire", "final", "same" or "other" between | the people reached so far, as "those people" is | "What children does that last group have?", "Who are that bunch's bosses?", "who did that whole lot marry" |
+| "the" or a demonstrative, a word for people, and what "they" did, where that is the step just taken | the people that step reached, not the step once more | "they got married, so who did the people they married date" (children, married, date) |
+| the kind of the last step said again as a plural in the possessive, even where the word could be a verb | those people, whose the next kind is | "Susan's dates. Who are the dates' parents?", "then tell me those dates' bosses" |
 | a demonstrative with any noun for people ("that someone", "those same guys", "those other people"); with a word that takes its kind from what was said ("had affairs ... those partners") or names the whole type of the step ("had affairs ... those lovers"); and "the" with the kind word of the step just taken ("had coworkers ... the coworkers' kids") | the same | "Lucy worked for somebody. Who did that somebody kill?", "Karl had romances. Those partners had workmates. Give me the workmates' kids." |
 | "whose" before a kind word, or "who has a" kind word and then "who" or "that" | the kind is said of the one asked about, so its other end is one more step from the people the rest of the question reaches | "whose kids did Susan work for" (the parents of her bosses), "which characters have a parent who dated Karl" (the children of those he dated); a role with no other end on record ("whose wife did Tom work for") is handed to the search |
 | kind words before the question opens | scene-setting, not steps and not the kind asked about | "I lose track of this family, so who are the kids of Tom's wife", "she went through a few jobs, so how many coworkers did she have" |
@@ -331,10 +336,12 @@ Such a word is the group when it is a possessive, follows "which", is what "of" 
 "The show's villains", "the series' leading women": whose they are in that sense narrows nothing, and the words are passed over as an article is.
 A group word that leads the question is what is asked for ("villains who never married") unless the word that asks comes after the kind said of it: "the villains were killed by which characters", "neighbors dated who".
 "Any housewife" and "some villain" are the group, as "a housewife" is.
-Two group words joined by "and" or "or" are two groups, neither said of the other, whichever comes first: "the villains or the kids" is handed back.
+Two group words joined by "and" or "or" are two groups, neither said of the other, whichever comes first: "the villains or the kids" is handed back, and so is a kind asked of the two ("who did the kids and the villains kill", "which kids or villains never married").
 After one kind of a type, the word for the whole type adds nothing: "everyone the housewives answered to at a job" asks for their bosses.
 "A villain" is the group where it is the subject of a verb: "everybody a villain killed", "whoever a villain has worked for".
+It is the group too where a role is said of it: "who had a villain as a former spouse", "who has a villain for a mother or father", "whose husband or wife was a villain"; the question then asks for the other end of that role from the group.
 What a group has is the kind, and the group is the one that has it, whichever word could be either: "which kids did the villains have", "every child a villain has" and "the kids the villains have" ask for the villains' children.
+A second word for the same group, joined to the first by "and" or "or", says the group again and names nothing of its own: "who did the kids and teens date", "which villains or criminals never married".
 With no one named, "them" and "they" stand for the group word said last before them ("the show had scary villains, so which of them killed the most people").
 The group is looked for after the word that opens the question first, and the kind asked about is the first one said after that word.
 "Romance isn't what they are known for, but which of them ..." opens at "which" (see below for where a question opens).
@@ -365,6 +372,7 @@ It is read by where it stands:
 | --- | --- | --- |
 | names no people and follows "through", "via" or "by", once a kind has been said: how that came about | "ex-wives of Carlos through divorce", "the former spouse, by divorce, of someone employed by Katherine", "friends through work" | the ex-wives; employees, then former spouse; the friends |
 | follows "including", once a kind has been said: an example of it | "the kids of the housewives, including step-kids and adopted ones", "family to Orson, including spouses and in-laws" | the kids; the family |
+| is followed by "ended in" or "ending with" and another kind of its type: what it was before | "which marriages ended in divorce", "a marriage to one of the housewives that ended in divorce" | the divorces; those divorced from a housewife |
 | is a verb that names only the type, said with a noun for one kind of that type | "worked alongside as colleagues", "worked with the most coworkers" | the colleagues, the coworkers |
 | says the same kind again after "as", when a verb has said it | "who did Tom work for as an employee" | Tom's boss |
 

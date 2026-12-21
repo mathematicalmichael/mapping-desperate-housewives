@@ -114,6 +114,31 @@ describe("several seasons", () => {
     }
   });
 
+  test("a list after the singular or after \"from\", a range said after \"and\", and a count of all the seasons", () => {
+    const read = (q: string) => seasonsInText(q).seasons;
+    // After the singular, numbers in words are a list where the phrase ends.
+    expect(read("list the kids in season one, two or three.")).toEqual([1, 2, 3]);
+    expect(read("the kids in season two and three people are married")).toEqual([2]);
+    // "from" before a list is "in"; before one season with nothing after, that season.
+    expect(read("every married pair from season 5, 6 or 7")).toEqual([5, 6, 7]);
+    expect(read("the villains from season 3")).toEqual([3]);
+    // The range said after the season.
+    expect(read("Season 4 and everything after it: list the villains")).toEqual([4, 5, 6, 7, 8]);
+    expect(read("the villains from season 4 and after")).toEqual([4, 5, 6, 7, 8]);
+    expect(read("the villains from season 3 or earlier")).toEqual([1, 2, 3]);
+    expect(read("who married after season 5 and before season 8")).toEqual(read("who married before season 8 and after season 5"));
+    // "all the season 2 ..." is season 2; "all the seasons" is none in particular.
+    expect(read("show me all the season 2 affairs")).toEqual([2]);
+    expect(read("show me the affairs of all the seasons")).toBeUndefined();
+    // The count of the seasons there are names them all, and is no unread count.
+    for (const q of ["who married over the eight seasons", "who married in all eight seasons", "who married across all 8 seasons"]) {
+      expect(read(q)).toBeUndefined();
+      expect(seasonsInText(q).unread).toBe("");
+    }
+    expect(routeByRules(kg, "which kids were married over the eight seasons")[0]!.arguments.seasons).toBeUndefined();
+    expect(seasonsInText("who married in two seasons").seasons).toBeUndefined();
+  });
+
   test("a count of seasons that names none is not a season: it is said, not read as a number", () => {
     // "two seasons" counts them; only a phrase such as "the last two seasons" says which.
     for (const said of ["two season", "two seasons", "2 seasons", "four season who", "three seasons in all"]) {
@@ -609,6 +634,22 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["Ada Vale's friends: who murdered any of those?", form({ start: "Ada Vale", steps: "friends, killed by" })],
     ["Ada Vale's kids. Who employed somebody on that list?", form({ start: "Ada Vale", steps: "kids, boss" })],
     ["Ada Vale's friends. Who did anyone in that lot kill?", form({ start: "Ada Vale", steps: "friends, victims" })],
+    // a plural in the possessive names people even where the word could be a verb
+    ["Ada Vale's friends, then their dates, then the dates' parents.", form({ start: "Ada Vale", steps: "friends, dates, parents" })],
+    ["Ada Vale's dates. Who are the dates' parents?", form({ start: "Ada Vale", steps: "dates, parents" })],
+    ["Find Ben Vale's killer, then that killer's dates, then tell me those dates' parents.", form({ start: "Ben Vale", steps: "killer, dates, parents" })],
+    // a word for people and what "they" did, where that is the step just taken, are the people it reached
+    ["Ada Vale has children, they got married, so who did the people they married date?", form({ start: "Ada Vale", steps: "children, married, date" })],
+    ["Ada Vale has friends, and they work for some people. Who are the kids of the people they work for?", form({ start: "Ada Vale", steps: "friends, boss, kids" })],
+    ["Ada Vale has friends. They dated people. Who did those people they dated marry?", form({ start: "Ada Vale", steps: "friends, dated, marry" })],
+    // and where it is no step yet, it is one
+    ["Ada Vale has friends. Who did the people they dated marry?", form({ start: "Ada Vale", steps: "friends, dated, marry" })],
+    // a demonstrative with a noun for several people taken together points back at the people so far
+    ["Ada Vale has friends. What children does that group have?", form({ start: "Ada Vale", steps: "friends, children" })],
+    ["Ada Vale has friends. Who are that bunch's bosses?", form({ start: "Ada Vale", steps: "friends, bosses" })],
+    ["Ada Vale has friends, and they have bosses. What children does that last group have?", form({ start: "Ada Vale", steps: "friends, bosses, children" })],
+    ["Ada Vale's friends had dates. Who did that whole lot marry?", form({ start: "Ada Vale", steps: "friends, dates, marry" })],
+    ["Ada Vale worked for some people, those people were dating some people, so who did that last crowd go out with?", form({ start: "Ada Vale", steps: "boss, dating, go out with" })],
     ["Ada Vale's friends: who are the kids of any of those?", form({ start: "Ada Vale", steps: "friends, kids" })],
     // "by" straight after a verb of a directed kind names who did it, not how it came about
     ["which people were done away with by a friend of Ada Vale", form({ start: "Ada Vale", steps: "friend, victims" })],
@@ -621,6 +662,21 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["who took the lives of Ada Vale's friends", form({ start: "Ada Vale", steps: "friends, killed by" })],
     ["who dated someone whose life was taken by Fay Brook", form({ start: "Fay Brook", steps: "victims, dated" })],
     ["which people had their lives taken by a friend of Ada Vale", form({ start: "Ada Vale", steps: "friend, victims" })],
+    // "a villain" of whom a role is said is one of the group: the question asks for the other end of the role
+    ["which people had a villain as a former spouse", form({ start: "antagonist", steps: "former spouse" })],
+    ["who has a villain for a mother or father", form({ start: "antagonist", steps: "children" })],
+    ["whose husband or wife was a villain in season 2", form({ start: "antagonist", steps: "husband or wife", seasons: 2 })],
+    ["who has a villain as a boss", form({ start: "antagonist", steps: "employees" })],
+    // a second word for the same group, joined to the first, says the group again
+    ["who did the villains and baddies kill", form({ start: "antagonist", steps: "victims" })],
+    ["which villains or criminals never married", form({ start: "antagonist", steps: "married", show: "none" })],
+    ["how many friends do the kids and the teenagers have", form({ start: "child", steps: "friends", show: "count" })],
+    ["which of the kids or teens has the most friends", form({ start: "child", steps: "friends", show: "rank" })],
+    ["who are the parents of the kids and teens", form({ start: "child", steps: "parents" })],
+    // what a relationship ended in is what it is, and the kind it was before adds nothing
+    ["whose marriage to Ben Vale ended in divorce", [{ name: "relationships_of", arguments: { character: "Ben Vale", kind: "divorce" } }]],
+    ["which people had a marriage to one of the villains that ended in divorce", form({ start: "antagonist", steps: "divorce" })],
+    ["how many of the housewives' marriages ended with a divorce", form({ start: "housewife", steps: "divorce", show: "count" })],
     // a noun with its article straight after the person word is the subject of the verb after the name
     ["who was in conflict with anyone that a child of Ben Vale has dated", form({ start: "Ben Vale", steps: "child, dated, conflict" })],
     ["who killed anyone that a friend of Ada Vale worked for", form({ start: "Ada Vale", steps: "friend, boss, killed by" })],
