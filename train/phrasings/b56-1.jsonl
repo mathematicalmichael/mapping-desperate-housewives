@@ -1,0 +1,60 @@
+{"form": "w-chain2-024", "style": "plain", "q": "Who worked for the people Paul Young was in conflict with?", "spans": {"people": ["Paul Young"], "steps": ["in conflict with", "worked for"]}}
+{"form": "w-chain2-024", "style": "chatty", "q": "the man collected grudges like stamps, so I'm wondering who was on the payroll of Paul Young's enemies?", "spans": {"people": ["Paul Young"], "steps": ["enemies", "on the payroll of"]}}
+{"form": "w-chain2-024", "style": "terse", "q": "paul young enemies employees", "spans": {"people": ["paul young"], "steps": ["enemies", "employees"]}}
+{"form": "w-chain2-024", "style": "reworded", "q": "Whose bosses were rivals or enemies of Paul Young?", "spans": {"people": ["Paul Young"], "steps": ["rivals or enemies of", "Whose bosses"]}}
+{"form": "w-chain2-024", "style": "casual-names", "q": "who's ever had a job working for one of paul's enemies", "spans": {"people": ["paul"], "steps": ["enemies", "working for"]}}
+{"form": "w-chain2-024", "style": "free", "q": "Paul Young had enemies. Who did they employ?", "spans": {"people": ["Paul Young"], "steps": ["enemies", "employ"]}}
+{"form": "w-chain2-029", "style": "plain", "q": "Who did the people who worked for Carlos Solis date?", "spans": {"people": ["Carlos Solis"], "steps": ["worked for", "date"]}}
+{"form": "w-chain2-029", "style": "chatty", "q": "ok so he's had maids, gardeners, assistants, the lot, and I'd love to know who Carlos Solis's employees went out with?", "spans": {"people": ["Carlos Solis"], "steps": ["employees", "went out with"]}}
+{"form": "w-chain2-029", "style": "terse", "q": "carlos solis staff dating partners", "spans": {"people": ["carlos solis"], "steps": ["staff", "dating partners"]}}
+{"form": "w-chain2-029", "style": "reworded", "q": "Which characters were boyfriends or girlfriends of someone employed by Carlos Solis?", "spans": {"people": ["Carlos Solis"], "steps": ["employed by", "boyfriends or girlfriends of"]}}
+{"form": "w-chain2-029", "style": "casual-names", "q": "who've mr. solis's workers dated", "spans": {"people": ["mr. solis"], "steps": ["workers", "dated"]}}
+{"form": "w-chain2-029", "style": "free", "q": "Who dated somebody that Carlos Solis employed?", "spans": {"people": ["Carlos Solis"], "steps": ["employed", "dated"]}}
+{"form": "w-chain2-052", "style": "plain", "q": "Who are the husbands and wives, past or present, of the people Katherine Mayfair worked alongside?", "spans": {"people": ["Katherine Mayfair"], "steps": ["worked alongside", "husbands and wives"]}}
+{"form": "w-chain2-052", "style": "chatty", "q": "she ran a catering business with someone at one point I think, so who did Katherine Mayfair's business partners and coworkers marry?", "spans": {"people": ["Katherine Mayfair"], "steps": ["business partners and coworkers", "marry"]}}
+{"form": "w-chain2-052", "style": "terse", "q": "katherine mayfair coworkers spouses", "spans": {"people": ["katherine mayfair"], "steps": ["coworkers", "spouses"]}}
+{"form": "w-chain2-052", "style": "reworded", "q": "To whom were the colleagues of Katherine Mayfair wed?", "spans": {"people": ["Katherine Mayfair"], "steps": ["colleagues", "wed"]}}
+{"form": "w-chain2-052", "style": "casual-names", "q": "who did kathy's coworkers end up married to", "spans": {"people": ["kathy"], "steps": ["coworkers", "married to"]}}
+{"form": "w-chain2-052", "style": "free", "q": "Find Katherine Mayfair's workmates first. Then tell me every spouse they've had.", "spans": {"people": ["Katherine Mayfair"], "steps": ["workmates", "spouse"]}}
+{"form": "w-chain2-054", "style": "plain", "q": "Who killed the people who worked for Noah Taylor?", "spans": {"people": ["Noah Taylor"], "steps": ["worked for", "killed"]}}
+{"form": "w-chain2-054", "style": "chatty", "q": "working for that man looked dangerous, so who were the killers of Noah Taylor's employees?", "spans": {"people": ["Noah Taylor"], "steps": ["employees", "killers of"]}}
+{"form": "w-chain2-054", "style": "terse", "q": "noah taylor employees killed by", "spans": {"people": ["noah taylor"], "steps": ["employees", "killed by"]}}
+{"form": "w-chain2-054", "style": "reworded", "q": "Which characters were the murderers of anyone Noah Taylor employed?", "spans": {"people": ["Noah Taylor"], "steps": ["employed", "murderers of"]}}
+{"form": "w-chain2-054", "style": "casual-names", "q": "who killed noah's hired hands", "spans": {"people": ["noah"], "steps": ["hired hands", "killed"]}}
+{"form": "w-chain2-054", "style": "free", "q": "Noah Taylor paid people to work for him. Any of them killed? I want the killer.", "spans": {"people": ["Noah Taylor"], "steps": ["work for", "killer"]}}
+{"form": "w-chain2-058", "style": "plain", "q": "Who are the parents of the person who killed Irina Korsakov?", "spans": {"people": ["Irina Korsakov"], "steps": ["killed", "parents"]}}
+{"form": "w-chain2-058", "style": "chatty", "q": "that ending for her was brutal, and it got me wondering who the mother and father of Irina Korsakov's killer are?", "spans": {"people": ["Irina Korsakov"], "steps": ["killer", "mother and father"]}}
+{"form": "w-chain2-058", "style": "terse", "q": "irina korsakov killer parents", "spans": {"people": ["irina korsakov"], "steps": ["killer", "parents"]}}
+{"form": "w-chain2-058", "style": "reworded", "q": "Whose son or daughter took the life of Irina Korsakov?", "spans": {"people": ["Irina Korsakov"], "steps": ["took the life of", "Whose son or daughter"]}}
+{"form": "w-chain2-058", "style": "casual-names", "q": "who are the parents of whoever murdered irina", "spans": {"people": ["irina"], "steps": ["murdered", "parents"]}}
+{"form": "w-chain2-058", "style": "free", "q": "Irina Korsakov was killed by someone. Name that someone's parents, step and adoptive included.", "spans": {"people": ["Irina Korsakov"], "steps": ["killed by", "parents"]}}
+{"form": "w-chain2-068", "style": "plain", "q": "Who worked with the enemies of Maisy Gibbons?", "spans": {"people": ["Maisy Gibbons"], "steps": ["enemies", "worked with"]}}
+{"form": "w-chain2-068", "style": "chatty", "q": "she rubbed a few people the wrong way, so who are the coworkers or business partners of anybody Maisy Gibbons was at odds with?", "spans": {"people": ["Maisy Gibbons"], "steps": ["at odds with", "coworkers or business partners"]}}
+{"form": "w-chain2-068", "style": "terse", "q": "maisy gibbons enemies coworkers", "spans": {"people": ["maisy gibbons"], "steps": ["enemies", "coworkers"]}}
+{"form": "w-chain2-068", "style": "reworded", "q": "Which characters were colleagues of a rival or foe of Maisy Gibbons?", "spans": {"people": ["Maisy Gibbons"], "steps": ["a rival or foe of", "colleagues of"]}}
+{"form": "w-chain2-068", "style": "casual-names", "q": "who do maisy's enemies work with", "spans": {"people": ["maisy"], "steps": ["enemies", "work with"]}}
+{"form": "w-chain2-068", "style": "free", "q": "Start with whoever Maisy Gibbons clashed with. Their workmates and business partners are who I'm after.", "spans": {"people": ["Maisy Gibbons"], "steps": ["clashed with", "workmates and business partners"]}}
+{"form": "w-chain2-075", "style": "plain", "q": "Who were Paul Young's friends cheating with?", "spans": {"people": ["Paul Young"], "steps": ["friends", "cheating with"]}}
+{"form": "w-chain2-075", "style": "chatty", "q": "he didn't have many people in his corner, but of the friends Paul Young did have, who were their affair partners?", "spans": {"people": ["Paul Young"], "steps": ["friends", "affair partners"]}}
+{"form": "w-chain2-075", "style": "terse", "q": "paul young friends affairs", "spans": {"people": ["paul young"], "steps": ["friends", "affairs"]}}
+{"form": "w-chain2-075", "style": "reworded", "q": "With which characters did a friend of Paul Young carry on an affair?", "spans": {"people": ["Paul Young"], "steps": ["a friend of", "carry on an affair"]}}
+{"form": "w-chain2-075", "style": "casual-names", "q": "who had an affair with one of paul's friends", "spans": {"people": ["paul"], "steps": ["friends", "had an affair with"]}}
+{"form": "w-chain2-075", "style": "free", "q": "Paul Young's friends. Any of them have an extramarital fling? Tell me who with.", "spans": {"people": ["Paul Young"], "steps": ["friends", "extramarital fling"]}}
+{"form": "w-chain2-083", "style": "plain", "q": "Who were the friends of the people Katherine Mayfair killed?", "spans": {"people": ["Katherine Mayfair"], "steps": ["killed", "friends"]}}
+{"form": "w-chain2-083", "style": "chatty", "q": "I know she pulled the trigger at least once, so who was friends with Katherine Mayfair's victims?", "spans": {"people": ["Katherine Mayfair"], "steps": ["victims", "friends with"]}}
+{"form": "w-chain2-083", "style": "terse", "q": "katherine mayfair victims friends", "spans": {"people": ["katherine mayfair"], "steps": ["victims", "friends"]}}
+{"form": "w-chain2-083", "style": "reworded", "q": "Which characters counted someone slain by Katherine Mayfair as a friend?", "spans": {"people": ["Katherine Mayfair"], "steps": ["slain by", "as a friend"]}}
+{"form": "w-chain2-083", "style": "casual-names", "q": "who were mrs. mayfair's victims pals with", "spans": {"people": ["mrs. mayfair"], "steps": ["victims", "pals with"]}}
+{"form": "w-chain2-083", "style": "free", "q": "Katherine Mayfair took a life, maybe more than one. Whose friend was that?", "spans": {"people": ["Katherine Mayfair"], "steps": ["took a life", "Whose friend"]}}
+{"form": "w-chain2-087", "style": "plain", "q": "Who worked for the person Beth Young married?", "spans": {"people": ["Beth Young"], "steps": ["married", "worked for"]}}
+{"form": "w-chain2-087", "style": "chatty", "q": "I only know her as the second wife, so who has been an employee of Beth Young's husband or husbands?", "spans": {"people": ["Beth Young"], "steps": ["husband or husbands", "an employee of"]}}
+{"form": "w-chain2-087", "style": "terse", "q": "beth young spouse employees", "spans": {"people": ["beth young"], "steps": ["spouse", "employees"]}}
+{"form": "w-chain2-087", "style": "reworded", "q": "Which characters were hired by a spouse of Beth Young?", "spans": {"people": ["Beth Young"], "steps": ["a spouse of", "hired by"]}}
+{"form": "w-chain2-087", "style": "casual-names", "q": "who did beth's husband have working for him", "spans": {"people": ["beth"], "steps": ["husband", "working for"]}}
+{"form": "w-chain2-087", "style": "free", "q": "Whoever Beth Young wed, who was on that person's payroll?", "spans": {"people": ["Beth Young"], "steps": ["wed", "on that person's payroll"]}}
+{"form": "w-chain2-091", "style": "plain", "q": "Who has been employed by a friend of Mike Delfino?", "spans": {"people": ["Mike Delfino"], "steps": ["a friend of", "employed by"]}}
+{"form": "w-chain2-091", "style": "chatty", "q": "half the street seems to hire each other, so who worked for the people Mike Delfino was friends with?", "spans": {"people": ["Mike Delfino"], "steps": ["friends with", "worked for"]}}
+{"form": "w-chain2-091", "style": "terse", "q": "mike delfino friends employees", "spans": {"people": ["mike delfino"], "steps": ["friends", "employees"]}}
+{"form": "w-chain2-091", "style": "reworded", "q": "Which characters had one of Mike Delfino's friends as their boss?", "spans": {"people": ["Mike Delfino"], "steps": ["friends", "as their boss"]}}
+{"form": "w-chain2-091", "style": "casual-names", "q": "who works for mr. delfino's buddies", "spans": {"people": ["mr. delfino"], "steps": ["buddies", "works for"]}}
+{"form": "w-chain2-091", "style": "free", "q": "Mike Delfino's friends: list everyone who ever answered to one of them at work.", "spans": {"people": ["Mike Delfino"], "steps": ["friends", "answered to one of them at work"]}}

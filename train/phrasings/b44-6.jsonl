@@ -1,0 +1,72 @@
+{"form": "v-kin-044", "style": "plain", "q": "Who were Mary Alice Young's grandparents?", "spans": {"people": ["Mary Alice Young"], "steps": ["grandparents"]}}
+{"form": "v-kin-044", "style": "chatty", "q": "she narrates everything but says so little about her own family, so who are the grandparents of Mary Alice Young?", "spans": {"people": ["Mary Alice Young"], "steps": ["grandparents"]}}
+{"form": "v-kin-044", "style": "terse", "q": "mary alice young grandparents", "spans": {"people": ["mary alice young"], "steps": ["grandparents"]}}
+{"form": "v-kin-044", "style": "reworded", "q": "Which characters stand two generations above Mary Alice Young as her grandparents?", "spans": {"people": ["Mary Alice Young"], "steps": ["grandparents"]}}
+{"form": "v-kin-044", "style": "casual-names", "q": "who were angela forrest's grandma and grandpa", "spans": {"people": ["angela forrest"], "steps": ["grandma and grandpa"]}}
+{"form": "v-kin-044", "style": "free", "q": "Grandmother, grandfather, either side. Who has Mary Alice Young got?", "spans": {"people": ["Mary Alice Young"], "steps": ["Grandmother, grandfather"]}}
+{"form": "v-kin-048", "style": "plain", "q": "Who are the grandparents of Ben Faulkner?", "spans": {"people": ["Ben Faulkner"], "steps": ["grandparents"]}}
+{"form": "v-kin-048", "style": "chatty", "q": "he's a bit of a mystery man, so are there any grandparents listed for Ben Faulkner and who?", "spans": {"people": ["Ben Faulkner"], "steps": ["grandparents"]}}
+{"form": "v-kin-048", "style": "terse", "q": "ben faulkner grandparents", "spans": {"people": ["ben faulkner"], "steps": ["grandparents"]}}
+{"form": "v-kin-048", "style": "reworded", "q": "Which characters are grandfather or grandmother to Ben Faulkner?", "spans": {"people": ["Ben Faulkner"], "steps": ["grandfather or grandmother"]}}
+{"form": "v-kin-048", "style": "casual-names", "q": "who are ben's grandparents", "spans": {"people": ["ben"], "steps": ["grandparents"]}}
+{"form": "v-kin-048", "style": "free", "q": "The family tree of Ben Faulkner, grandparent level only. Who's there?", "spans": {"people": ["Ben Faulkner"], "steps": ["grandparent"]}}
+{"form": "v-yesno-011", "style": "plain", "q": "Are Katherine Mayfair and Karen McCluskey friends?", "spans": {"people": ["Katherine Mayfair", "Karen McCluskey"], "steps": ["friends"]}}
+{"form": "v-yesno-011", "style": "chatty", "q": "settle something for me, were Katherine Mayfair and Karen McCluskey friends at any point?", "spans": {"people": ["Katherine Mayfair", "Karen McCluskey"], "steps": ["friends"]}}
+{"form": "v-yesno-011", "style": "terse", "q": "katherine mayfair karen mccluskey friends yes or no", "spans": {"people": ["katherine mayfair", "karen mccluskey"], "steps": ["friends"]}}
+{"form": "v-yesno-011", "style": "reworded", "q": "Did a friendship exist between Katherine Mayfair and Karen McCluskey?", "spans": {"people": ["Katherine Mayfair", "Karen McCluskey"], "steps": ["friendship"]}}
+{"form": "v-yesno-011", "style": "casual-names", "q": "was kathy friends with mrs mccluskey", "spans": {"people": ["kathy", "mrs mccluskey"], "steps": ["friends with"]}}
+{"form": "v-yesno-011", "style": "free", "q": "Katherine Mayfair and Karen McCluskey: friends or not? One word will do.", "spans": {"people": ["Katherine Mayfair", "Karen McCluskey"], "steps": ["friends"]}}
+{"form": "v-yesno-014", "style": "plain", "q": "Were Dylan Mayfair and Wayne Davis enemies in season 6?", "spans": {"people": ["Dylan Mayfair", "Wayne Davis"], "steps": ["enemies"], "seasons": "season 6"}}
+{"form": "v-yesno-014", "style": "chatty", "q": "quick check for a quiz I'm writing, was Dylan Mayfair in conflict with Wayne Davis during season six?", "spans": {"people": ["Dylan Mayfair", "Wayne Davis"], "steps": ["in conflict with"], "seasons": "season six"}}
+{"form": "v-yesno-014", "style": "terse", "q": "dylan mayfair wayne davis enemies s6 y/n", "spans": {"people": ["dylan mayfair", "wayne davis"], "steps": ["enemies"], "seasons": "s6"}}
+{"form": "v-yesno-014", "style": "reworded", "q": "In the sixth season, did enmity exist between Dylan Mayfair and Wayne Davis?", "spans": {"people": ["Dylan Mayfair", "Wayne Davis"], "steps": ["enmity"], "seasons": "the sixth season"}}
+{"form": "v-yesno-014", "style": "casual-names", "q": "were dylan and wayne at each other's throats in season 6", "spans": {"people": ["dylan", "wayne"], "steps": ["at each other's throats"], "seasons": "season 6"}}
+{"form": "v-yesno-014", "style": "free", "q": "Season 6. Dylan Mayfair versus Wayne Davis. Is a feud on record, yes or no?", "spans": {"people": ["Dylan Mayfair", "Wayne Davis"], "steps": ["feud"], "seasons": "Season 6"}}
+{"form": "v-yesno-020", "style": "plain", "q": "Were Keith Watson and Richard Watson related in season 7?", "spans": {"people": ["Keith Watson", "Richard Watson"], "steps": ["related"], "seasons": "season 7"}}
+{"form": "v-yesno-020", "style": "chatty", "q": "I never worked it out, is Keith Watson a relative of Richard Watson in season seven?", "spans": {"people": ["Keith Watson", "Richard Watson"], "steps": ["a relative of"], "seasons": "season seven"}}
+{"form": "v-yesno-020", "style": "terse", "q": "keith watson richard watson relatives s7 yes/no", "spans": {"people": ["keith watson", "richard watson"], "steps": ["relatives"], "seasons": "s7"}}
+{"form": "v-yesno-020", "style": "reworded", "q": "During the seventh season, was there a family tie between Keith Watson and Richard Watson?", "spans": {"people": ["Keith Watson", "Richard Watson"], "steps": ["family tie"], "seasons": "the seventh season"}}
+{"form": "v-yesno-020", "style": "casual-names", "q": "is keith kin to richard watson in season 7", "spans": {"people": ["keith", "richard watson"], "steps": ["kin to"], "seasons": "season 7"}}
+{"form": "v-yesno-020", "style": "free", "q": "Season 7. Keith Watson, Richard Watson. Same family or not?", "spans": {"people": ["Keith Watson", "Richard Watson"], "steps": ["family"], "seasons": "Season 7"}}
+{"form": "v-yesno-021", "style": "plain", "q": "Is Frank Kaminsky related to Stella Wingfield?", "spans": {"people": ["Frank Kaminsky", "Stella Wingfield"], "steps": ["related to"]}}
+{"form": "v-yesno-021", "style": "chatty", "q": "I lose track of who married into what, so are Frank Kaminsky and Stella Wingfield relatives?", "spans": {"people": ["Frank Kaminsky", "Stella Wingfield"], "steps": ["relatives"]}}
+{"form": "v-yesno-021", "style": "terse", "q": "frank kaminsky stella wingfield related y/n", "spans": {"people": ["frank kaminsky", "stella wingfield"], "steps": ["related"]}}
+{"form": "v-yesno-021", "style": "reworded", "q": "Does a family relationship connect Frank Kaminsky and Stella Wingfield?", "spans": {"people": ["Frank Kaminsky", "Stella Wingfield"], "steps": ["family relationship"]}}
+{"form": "v-yesno-021", "style": "casual-names", "q": "are frank and stella family", "spans": {"people": ["frank", "stella"], "steps": ["family"]}}
+{"form": "v-yesno-021", "style": "free", "q": "Check this for me. Frank Kaminsky and Stella Wingfield, kin or no kin?", "spans": {"people": ["Frank Kaminsky", "Stella Wingfield"], "steps": ["kin"]}}
+{"form": "v-yesno-028", "style": "plain", "q": "Did Bree Van de Kamp kill Wayne Davis?", "spans": {"people": ["Bree Van de Kamp", "Wayne Davis"], "steps": ["kill"]}}
+{"form": "v-yesno-028", "style": "chatty", "q": "my memory of that storyline is hazy, so is Bree Van de Kamp down as having killed Wayne Davis?", "spans": {"people": ["Bree Van de Kamp", "Wayne Davis"], "steps": ["killed"]}}
+{"form": "v-yesno-028", "style": "terse", "q": "bree van de kamp killed wayne davis true/false", "spans": {"people": ["bree van de kamp", "wayne davis"], "steps": ["killed"]}}
+{"form": "v-yesno-028", "style": "reworded", "q": "Was Wayne Davis killed by Bree Van de Kamp?", "spans": {"people": ["Bree Van de Kamp", "Wayne Davis"], "steps": ["killed by"]}}
+{"form": "v-yesno-028", "style": "casual-names", "q": "did bree kill wayne", "spans": {"people": ["bree", "wayne"], "steps": ["kill"]}}
+{"form": "v-yesno-028", "style": "free", "q": "Bree Van de Kamp. Wayne Davis. Is she his killer? Yes or no.", "spans": {"people": ["Bree Van de Kamp", "Wayne Davis"], "steps": ["killer"]}}
+{"form": "v-yesno-034", "style": "plain", "q": "Were Orson Hodge and Chuck Vance enemies in season 2?", "spans": {"people": ["Orson Hodge", "Chuck Vance"], "steps": ["enemies"], "seasons": "season 2"}}
+{"form": "v-yesno-034", "style": "chatty", "q": "just double-checking the timeline, was Orson Hodge at odds with Chuck Vance back in season two?", "spans": {"people": ["Orson Hodge", "Chuck Vance"], "steps": ["at odds with"], "seasons": "season two"}}
+{"form": "v-yesno-034", "style": "terse", "q": "orson hodge chuck vance enemies s2 yes or no", "spans": {"people": ["orson hodge", "chuck vance"], "steps": ["enemies"], "seasons": "s2"}}
+{"form": "v-yesno-034", "style": "reworded", "q": "In the second season, were Orson Hodge and Chuck Vance rivals or foes of one another?", "spans": {"people": ["Orson Hodge", "Chuck Vance"], "steps": ["rivals or foes"], "seasons": "the second season"}}
+{"form": "v-yesno-034", "style": "casual-names", "q": "was orson feuding with detective vance in season 2", "spans": {"people": ["orson", "detective vance"], "steps": ["feuding with"], "seasons": "season 2"}}
+{"form": "v-yesno-034", "style": "free", "q": "Season 2 only. Orson Hodge and Chuck Vance: any bad blood between them on record?", "spans": {"people": ["Orson Hodge", "Chuck Vance"], "steps": ["bad blood"], "seasons": "Season 2"}}
+{"form": "v-topic-006", "style": "plain", "q": "Which two neighbors bonded over fashion and money?", "spans": {"topic": "bonded over fashion and money"}}
+{"form": "v-topic-006", "style": "chatty", "q": "there's this pair I'm thinking of, always swapping barbs, so who are the glamorous neighbors who trade sharp jokes?", "spans": {"topic": "glamorous neighbors who trade sharp jokes"}}
+{"form": "v-topic-006", "style": "terse", "q": "glamorous neighbors fashion money friendship", "spans": {"topic": "glamorous neighbors fashion money"}}
+{"form": "v-topic-006", "style": "reworded", "q": "Whose friendship is built on a shared love of clothes and wealth, with plenty of cutting humour?", "spans": {"topic": "shared love of clothes and wealth"}}
+{"form": "v-topic-006", "style": "casual-names", "q": "which neighbours are the glam ones who bond over fashion and cash", "spans": {"topic": "bond over fashion and cash"}}
+{"form": "v-topic-006", "style": "free", "q": "Fashion, money, sharp jokes. Which friendship is that?", "spans": {"topic": "Fashion, money, sharp jokes"}}
+{"form": "v-topic-033", "style": "plain", "q": "Who dated the father of a pageant pupil?", "spans": {"topic": "father of a pageant pupil"}}
+{"form": "v-topic-033", "style": "chatty", "q": "I vaguely remember a short romance that started at pageant coaching, so who went out with a pageant student's dad?", "spans": {"topic": "pageant student's dad"}}
+{"form": "v-topic-033", "style": "terse", "q": "dating pageant pupil's father", "spans": {"topic": "pageant pupil's father"}}
+{"form": "v-topic-033", "style": "reworded", "q": "Which relationship involved a pageant coach seeing the dad of one of her pupils?", "spans": {"topic": "pageant coach seeing the dad of one of her pupils"}}
+{"form": "v-topic-033", "style": "casual-names", "q": "who briefly dated the dad of a girl she coached for pageants", "spans": {"topic": "dad of a girl she coached for pageants"}}
+{"form": "v-topic-033", "style": "free", "q": "Pageant lessons led to a brief romance with a pupil's father. Who was involved?", "spans": {"topic": "brief romance with a pupil's father"}}
+{"form": "v-topic-042", "style": "plain", "q": "Which young couple was split up when one of them was sent to New York?", "spans": {"topic": "sent to New York"}}
+{"form": "v-topic-042", "style": "chatty", "q": "there was a teen romance where the aunt shipped the girl off to another city, so who was sent away to New York to break up a romance?", "spans": {"topic": "sent away to New York to break up a romance"}}
+{"form": "v-topic-042", "style": "terse", "q": "young romance new york split up", "spans": {"topic": "young romance new york"}}
+{"form": "v-topic-042", "style": "reworded", "q": "Whose romance ended with the boy relocating to New York to be with the girl?", "spans": {"topic": "relocating to New York to be with the girl"}}
+{"form": "v-topic-042", "style": "casual-names", "q": "which teens had the romance where he followed her to nyc", "spans": {"topic": "followed her to nyc"}}
+{"form": "v-topic-042", "style": "free", "q": "Someone moved to New York for love after a relative tried to keep them apart. Which relationship is that?", "spans": {"topic": "moved to New York for love"}}
+{"form": "v-topic-051", "style": "plain", "q": "Who was blackmailed over a cross-dressing secret?", "spans": {"topic": "cross-dressing secret"}}
+{"form": "v-topic-051", "style": "chatty", "q": "I half remember a plot about getting out of a prenup by threatening someone, so who used blackmail to void a prenup?", "spans": {"topic": "blackmail to void a prenup"}}
+{"form": "v-topic-051", "style": "terse", "q": "blackmail cross-dressing prenup", "spans": {"topic": "blackmail cross-dressing prenup"}}
+{"form": "v-topic-051", "style": "reworded", "q": "In which relationship was a prenuptial agreement cancelled through blackmail about cross-dressing?", "spans": {"topic": "prenuptial agreement cancelled through blackmail"}}
+{"form": "v-topic-051", "style": "casual-names", "q": "who got a prenup thrown out by blackmailing a guy about his crossdressing", "spans": {"topic": "blackmailing a guy about his crossdressing"}}
+{"form": "v-topic-051", "style": "free", "q": "A prenup. A secret about wearing women's clothes. A threat. Who's this about?", "spans": {"topic": "secret about wearing women's clothes"}}

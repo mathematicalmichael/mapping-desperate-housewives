@@ -1,0 +1,72 @@
+{"form": "v-none-033", "style": "plain", "q": "Which of the villains have no children in the first seven seasons?", "spans": {"group": "the villains", "steps": ["children"], "seasons": "the first seven seasons", "cue": "no"}}
+{"form": "v-none-033", "style": "chatty", "q": "being evil and raising a family don't always mix, so in seasons 1 through 7 which of the villains had no kids?", "spans": {"group": "the villains", "steps": ["kids"], "seasons": "seasons 1 through 7", "cue": "no"}}
+{"form": "v-none-033", "style": "terse", "q": "villains without children seasons 1-7", "spans": {"group": "villains", "steps": ["children"], "seasons": "seasons 1-7", "cue": "without"}}
+{"form": "v-none-033", "style": "reworded", "q": "Before season 8, which antagonists were parents or stepparents to nobody?", "spans": {"group": "antagonists", "steps": ["parents or stepparents to"], "seasons": "Before season 8", "cue": "nobody"}}
+{"form": "v-none-033", "style": "casual-names", "q": "which of the wrongdoers had zero kids through season 7", "spans": {"group": "the wrongdoers", "steps": ["kids"], "seasons": "through season 7", "cue": "zero"}}
+{"form": "v-none-033", "style": "free", "q": "S1 to S7: give me each villain who isn't anybody's mother, father or stepparent.", "spans": {"group": "villain", "steps": ["mother, father or stepparent"], "seasons": "S1 to S7", "cue": "isn't anybody"}}
+{"form": "v-grouplist-032", "style": "plain", "q": "Who did the kids have affairs with in season 3?", "spans": {"group": "the kids", "steps": ["have affairs with"], "seasons": "season 3"}}
+{"form": "v-grouplist-032", "style": "chatty", "q": "there was some scandalous stuff going on that year, so who were the kids having affairs with in season 3?", "spans": {"group": "the kids", "steps": ["having affairs with"], "seasons": "season 3"}}
+{"form": "v-grouplist-032", "style": "terse", "q": "kids affair partners season 3", "spans": {"group": "kids", "steps": ["affair partners"], "seasons": "season 3"}}
+{"form": "v-grouplist-032", "style": "reworded", "q": "During the third season, with whom were any of the children and teenagers carrying on an affair?", "spans": {"group": "the children and teenagers", "steps": ["an affair"], "seasons": "the third season"}}
+{"form": "v-grouplist-032", "style": "casual-names", "q": "who were the wisteria lane kids having affairs with in s3", "spans": {"group": "the wisteria lane kids", "steps": ["having affairs with"], "seasons": "s3"}}
+{"form": "v-grouplist-032", "style": "free", "q": "Season three, affairs involving the kids: who were the other people in them?", "spans": {"group": "the kids", "steps": ["affairs"], "seasons": "Season three"}}
+{"form": "v-characters-003", "style": "plain", "q": "Who are the kids in seasons 2 and 4?", "spans": {"group": "the kids", "seasons": "seasons 2 and 4"}}
+{"form": "v-characters-003", "style": "chatty", "q": "I'm rewatching out of order, so which kids show up in season 2 or season 4?", "spans": {"group": "kids", "seasons": "season 2 or season 4"}}
+{"form": "v-characters-003", "style": "terse", "q": "kids seasons 2 and 4 list", "spans": {"group": "kids", "seasons": "seasons 2 and 4"}}
+{"form": "v-characters-003", "style": "reworded", "q": "Which children and teenagers appear in either the second or the fourth season?", "spans": {"group": "children and teenagers", "seasons": "the second or the fourth season"}}
+{"form": "v-characters-003", "style": "casual-names", "q": "who are the lane's children and teens in s2 and s4", "spans": {"group": "the lane's children and teens", "seasons": "s2 and s4"}}
+{"form": "v-characters-003", "style": "free", "q": "Give me every kid on the show who's around in season two or season four.", "spans": {"group": "kid", "seasons": "season two or season four"}}
+{"form": "v-characters-022", "style": "plain", "q": "Who are the housewives from season 6 on?", "spans": {"group": "the housewives", "seasons": "from season 6 on"}}
+{"form": "v-characters-022", "style": "chatty", "q": "the lineup shifted a bit toward the end, so who counts as a housewife in seasons 6 through 8?", "spans": {"group": "housewife", "seasons": "seasons 6 through 8"}}
+{"form": "v-characters-022", "style": "terse", "q": "housewives seasons 6-8", "spans": {"group": "housewives", "seasons": "seasons 6-8"}}
+{"form": "v-characters-022", "style": "reworded", "q": "Which of the main women appear in the last three seasons?", "spans": {"group": "the main women", "seasons": "the last three seasons"}}
+{"form": "v-characters-022", "style": "casual-names", "q": "who are the main housewives in s6, s7 and s8", "spans": {"group": "the main housewives", "seasons": "s6, s7 and s8"}}
+{"form": "v-characters-022", "style": "free", "q": "Wich housewives are on the show after season 5?", "spans": {"group": "housewives", "seasons": "after season 5"}}
+{"form": "v-characters-040", "style": "plain", "q": "Who are the neighbors in seasons 3 to 6?", "spans": {"group": "the neighbors", "seasons": "seasons 3 to 6"}}
+{"form": "v-characters-040", "style": "chatty", "q": "the street had a revolving door for a while, so who were the neighbors in seasons 3 through 6?", "spans": {"group": "the neighbors", "seasons": "seasons 3 through 6"}}
+{"form": "v-characters-040", "style": "terse", "q": "neighbors seasons 3-6", "spans": {"group": "neighbors", "seasons": "seasons 3-6"}}
+{"form": "v-characters-040", "style": "reworded", "q": "Which other residents of the street appear at some point between the third season and the sixth?", "spans": {"group": "other residents of the street", "seasons": "between the third season and the sixth"}}
+{"form": "v-characters-040", "style": "casual-names", "q": "who are the neighbours in s3, s4, s5 and s6", "spans": {"group": "the neighbours", "seasons": "s3, s4, s5 and s6"}}
+{"form": "v-characters-040", "style": "free", "q": "Neighbors on Wisteria Lane, seasons three through six. Who've we got?", "spans": {"group": "Neighbors", "seasons": "seasons three through six"}}
+{"form": "v-relationships-001", "style": "plain", "q": "List all the marriages in seasons 3 to 5.", "spans": {"steps": ["marriages"], "seasons": "seasons 3 to 5"}}
+{"form": "v-relationships-001", "style": "chatty", "q": "there were weddings left and right in the middle of the show, so which marriages were there in seasons 3, 4 and 5?", "spans": {"steps": ["marriages"], "seasons": "seasons 3, 4 and 5"}}
+{"form": "v-relationships-001", "style": "terse", "q": "marriages seasons 3-5", "spans": {"steps": ["marriages"], "seasons": "seasons 3-5"}}
+{"form": "v-relationships-001", "style": "reworded", "q": "Which pairs of characters were married to each other at some point in the third, fourth or fifth season?", "spans": {"steps": ["married to each other"], "seasons": "the third, fourth or fifth season"}}
+{"form": "v-relationships-001", "style": "casual-names", "q": "who was hitched to who in s3 through s5", "spans": {"steps": ["hitched"], "seasons": "s3 through s5"}}
+{"form": "v-relationships-001", "style": "free", "q": "Every married couple on record for season three to season five, please.", "spans": {"steps": ["married couple"], "seasons": "season three to season five"}}
+{"form": "v-relationships-032", "style": "plain", "q": "List all the divorces in the first six seasons.", "spans": {"steps": ["divorces"], "seasons": "the first six seasons"}}
+{"form": "v-relationships-032", "style": "chatty", "q": "nobody stays together on this show, so which ex-spouse pairs were there in seasons 1 through 6?", "spans": {"steps": ["ex-spouse"], "seasons": "seasons 1 through 6"}}
+{"form": "v-relationships-032", "style": "terse", "q": "divorces seasons 1-6", "spans": {"steps": ["divorces"], "seasons": "seasons 1-6"}}
+{"form": "v-relationships-032", "style": "reworded", "q": "Which pairs of characters were divorced from each other before season 7?", "spans": {"steps": ["divorced from each other"], "seasons": "before season 7"}}
+{"form": "v-relationships-032", "style": "casual-names", "q": "who are all the ex-husbands and ex-wives of each other, up through s6", "spans": {"steps": ["ex-husbands and ex-wives"], "seasons": "through s6"}}
+{"form": "v-relationships-032", "style": "free", "q": "Seasons one to six: show me every pair of former spouses.", "spans": {"steps": ["former spouses"], "seasons": "Seasons one to six"}}
+{"form": "v-relationships-037", "style": "plain", "q": "List all the rivalries in season 1.", "spans": {"steps": ["rivalries"], "seasons": "season 1"}}
+{"form": "v-relationships-037", "style": "chatty", "q": "the first year had so much petty competition, so which rivalries were going on in season 1?", "spans": {"steps": ["rivalries"], "seasons": "season 1"}}
+{"form": "v-relationships-037", "style": "terse", "q": "rivalries season 1", "spans": {"steps": ["rivalries"], "seasons": "season 1"}}
+{"form": "v-relationships-037", "style": "reworded", "q": "Which pairs of characters were rivals of each other during the first season?", "spans": {"steps": ["rivals"], "seasons": "the first season"}}
+{"form": "v-relationships-037", "style": "casual-names", "q": "who was rivals with who in s1", "spans": {"steps": ["rivals"], "seasons": "s1"}}
+{"form": "v-relationships-037", "style": "free", "q": "Season one rival pairs. All of them.", "spans": {"steps": ["rival"], "seasons": "Season one"}}
+{"form": "v-kin-005", "style": "plain", "q": "Who are Lydia Lindquist's siblings?", "spans": {"people": ["Lydia Lindquist"], "steps": ["siblings"]}}
+{"form": "v-kin-005", "style": "chatty", "q": "I only saw her in a couple of episodes, so who are Lydia Lindquist's brothers and sisters?", "spans": {"people": ["Lydia Lindquist"], "steps": ["brothers and sisters"]}}
+{"form": "v-kin-005", "style": "terse", "q": "lydia lindquist siblings", "spans": {"people": ["lydia lindquist"], "steps": ["siblings"]}}
+{"form": "v-kin-005", "style": "reworded", "q": "Who is a brother or sister of Lydia Lindquist, half and step ones included?", "spans": {"people": ["Lydia Lindquist"], "steps": ["a brother or sister of"]}}
+{"form": "v-kin-005", "style": "casual-names", "q": "who are lydia's sibs", "spans": {"people": ["lydia"], "steps": ["sibs"]}}
+{"form": "v-kin-005", "style": "free", "q": "Sisters and brothers of Lydia Lindquist. Go.", "spans": {"people": ["Lydia Lindquist"], "steps": ["Sisters and brothers"]}}
+{"form": "v-kin-012", "style": "plain", "q": "Who are Patrick Logan's grandchildren?", "spans": {"people": ["Patrick Logan"], "steps": ["grandchildren"]}}
+{"form": "v-kin-012", "style": "chatty", "q": "he's a nasty piece of work but he does have family, so who are the grandkids of Patrick Logan?", "spans": {"people": ["Patrick Logan"], "steps": ["grandkids"]}}
+{"form": "v-kin-012", "style": "terse", "q": "patrick logan grandchildren", "spans": {"people": ["patrick logan"], "steps": ["grandchildren"]}}
+{"form": "v-kin-012", "style": "reworded", "q": "To whom is Patrick Logan a grandfather?", "spans": {"people": ["Patrick Logan"], "steps": ["grandfather"]}}
+{"form": "v-kin-012", "style": "casual-names", "q": "who are patrick's grandkids", "spans": {"people": ["patrick"], "steps": ["grandkids"]}}
+{"form": "v-kin-012", "style": "free", "q": "Patrick Logan's grandsons and granddaughters: name them.", "spans": {"people": ["Patrick Logan"], "steps": ["grandsons and granddaughters"]}}
+{"form": "v-kin-029", "style": "plain", "q": "Who are Gabrielle Solis's in-laws?", "spans": {"people": ["Gabrielle Solis"], "steps": ["in-laws"]}}
+{"form": "v-kin-029", "style": "chatty", "q": "holidays at her house must be something, so who all are Gabrielle Solis's in-laws?", "spans": {"people": ["Gabrielle Solis"], "steps": ["in-laws"]}}
+{"form": "v-kin-029", "style": "terse", "q": "gabrielle solis in-laws", "spans": {"people": ["gabrielle solis"], "steps": ["in-laws"]}}
+{"form": "v-kin-029", "style": "reworded", "q": "Who are Gabrielle Solis's relatives by marriage?", "spans": {"people": ["Gabrielle Solis"], "steps": ["relatives by marriage"]}}
+{"form": "v-kin-029", "style": "casual-names", "q": "who are gaby's in-laws", "spans": {"people": ["gaby"], "steps": ["in-laws"]}}
+{"form": "v-kin-029", "style": "free", "q": "Mrs. Solis's family through marriage: a spouse's relatives, and her own relatives' spouses. Who are they?", "spans": {"people": ["Mrs. Solis"], "steps": ["family through marriage"]}}
+{"form": "v-yesno-005", "style": "plain", "q": "Are Doug Perry and Renee Perry related?", "spans": {"people": ["Doug Perry", "Renee Perry"], "steps": ["related"]}}
+{"form": "v-yesno-005", "style": "chatty", "q": "same last name, so I have to ask: is Doug Perry related to Renee Perry?", "spans": {"people": ["Doug Perry", "Renee Perry"], "steps": ["related to"]}}
+{"form": "v-yesno-005", "style": "terse", "q": "doug perry renee perry related", "spans": {"people": ["doug perry", "renee perry"], "steps": ["related"]}}
+{"form": "v-yesno-005", "style": "reworded", "q": "Is there a family tie between Doug Perry and Renee Perry?", "spans": {"people": ["Doug Perry", "Renee Perry"], "steps": ["family tie"]}}
+{"form": "v-yesno-005", "style": "casual-names", "q": "are doug and renee family", "spans": {"people": ["doug", "renee"], "steps": ["family"]}}
+{"form": "v-yesno-005", "style": "free", "q": "Would Renee Perry count Doug Perry as a relative?", "spans": {"people": ["Doug Perry", "Renee Perry"], "steps": ["a relative"]}}

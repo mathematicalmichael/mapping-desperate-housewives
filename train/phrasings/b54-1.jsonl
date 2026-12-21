@@ -1,0 +1,60 @@
+{"form": "w-chain2-003", "style": "plain", "q": "Who is a parent of any of Lynette Scavo's kids?", "spans": {"people": ["Lynette Scavo"], "steps": ["kids", "a parent of"]}}
+{"form": "w-chain2-003", "style": "chatty", "q": "blended households always trip me up, so help me out: Lynette Scavo has kids, and who are all the mothers, fathers and step-parents they have?", "spans": {"people": ["Lynette Scavo"], "steps": ["kids", "mothers, fathers and step-parents"]}}
+{"form": "w-chain2-003", "style": "terse", "q": "lynette scavo children parents", "spans": {"people": ["lynette scavo"], "steps": ["children", "parents"]}}
+{"form": "w-chain2-003", "style": "reworded", "q": "Which people are mother or father to a child of Lynette Scavo?", "spans": {"people": ["Lynette Scavo"], "steps": ["a child of", "mother or father to"]}}
+{"form": "w-chain2-003", "style": "casual-names", "q": "lynette's kids, who are their parents", "spans": {"people": ["lynette"], "steps": ["kids", "parents"]}}
+{"form": "w-chain2-003", "style": "free", "q": "Every child of Lynette Scavo has parents on record. Who's on that list?", "spans": {"people": ["Lynette Scavo"], "steps": ["child of", "parents"]}}
+{"form": "w-chain2-020", "style": "plain", "q": "In season 8, who is a parent of one of Benjamin Katz's parents?", "spans": {"people": ["Benjamin Katz"], "steps": ["parents", "a parent of"], "seasons": "season 8"}}
+{"form": "w-chain2-020", "style": "chatty", "q": "he's tiny at that point, bless him, but in season 8 Benjamin Katz has parents, and who are the mothers and fathers they have?", "spans": {"people": ["Benjamin Katz"], "steps": ["parents", "mothers and fathers"], "seasons": "season 8"}}
+{"form": "w-chain2-020", "style": "terse", "q": "benjamin katz parents parents season 8", "spans": {"people": ["benjamin katz"], "steps": ["parents", "parents"], "seasons": "season 8"}}
+{"form": "w-chain2-020", "style": "reworded", "q": "During the final season, who was mother or father to a parent of Benjamin Katz?", "spans": {"people": ["Benjamin Katz"], "steps": ["a parent of", "mother or father to"], "seasons": "the final season"}}
+{"form": "w-chain2-020", "style": "casual-names", "q": "benjy's parents' parents in s8, who are they", "spans": {"people": ["benjy"], "steps": ["parents", "parents"], "seasons": "s8"}}
+{"form": "w-chain2-020", "style": "free", "q": "Season 8: name everyone with a son or daughter who is a parent to Benjamin Katz.", "spans": {"people": ["Benjamin Katz"], "steps": ["a parent to", "a son or daughter"], "seasons": "Season 8"}}
+{"form": "w-chain2-039", "style": "plain", "q": "Who was in conflict with Bree Van de Kamp's affair partners?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["affair partners", "in conflict with"]}}
+{"form": "w-chain2-039", "style": "chatty", "q": "I only half remember this storyline: Bree Van de Kamp cheated with somebody, and who did that somebody have as rivals or enemies?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["cheated with", "rivals or enemies"]}}
+{"form": "w-chain2-039", "style": "terse", "q": "bree van de kamp affair partners enemies", "spans": {"people": ["bree van de kamp"], "steps": ["affair partners", "enemies"]}}
+{"form": "w-chain2-039", "style": "reworded", "q": "Who counted as an enemy to a person Bree Van de Kamp was unfaithful with?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["was unfaithful with", "an enemy to"]}}
+{"form": "w-chain2-039", "style": "casual-names", "q": "who were the enemies of whoever mrs. van de kamp had an affair with", "spans": {"people": ["mrs. van de kamp"], "steps": ["had an affair with", "enemies"]}}
+{"form": "w-chain2-039", "style": "free", "q": "Look up who Bree Van de Kamp had affairs with, then give me their foes.", "spans": {"people": ["Bree Van de Kamp"], "steps": ["had affairs with", "foes"]}}
+{"form": "w-chain2-043", "style": "plain", "q": "Who had an affair with one of Susan Mayer's spouses?", "spans": {"people": ["Susan Mayer"], "steps": ["spouses", "had an affair with"]}}
+{"form": "w-chain2-043", "style": "chatty", "q": "she never has it easy: whoever Susan Mayer married, who did they have affairs with?", "spans": {"people": ["Susan Mayer"], "steps": ["married", "have affairs with"]}}
+{"form": "w-chain2-043", "style": "terse", "q": "susan mayer spouses affair partners", "spans": {"people": ["susan mayer"], "steps": ["spouses", "affair partners"]}}
+{"form": "w-chain2-043", "style": "reworded", "q": "With whom was any husband or wife of Susan Mayer unfaithful?", "spans": {"people": ["Susan Mayer"], "steps": ["husband or wife of", "unfaithful"]}}
+{"form": "w-chain2-043", "style": "casual-names", "q": "the people susie wed, who were they cheating with", "spans": {"people": ["susie"], "steps": ["wed", "cheating with"]}}
+{"form": "w-chain2-043", "style": "free", "q": "Hey, find the affair partners of everyone Susan Delfino has been married to.", "spans": {"people": ["Susan Delfino"], "steps": ["married to", "affair partners"]}}
+{"form": "w-chain2-063", "style": "plain", "q": "Which children do Bree Van de Kamp's kids have?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["kids", "children"]}}
+{"form": "w-chain2-063", "style": "chatty", "q": "next generation question: Bree Van de Kamp has children, and who are the sons and daughters they've had?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["children", "sons and daughters"]}}
+{"form": "w-chain2-063", "style": "terse", "q": "bree van de kamp children their children", "spans": {"people": ["bree van de kamp"], "steps": ["children", "children"]}}
+{"form": "w-chain2-063", "style": "reworded", "q": "Who is a son or daughter of anyone who is a child of Bree Van de Kamp?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["a child of", "a son or daughter of"]}}
+{"form": "w-chain2-063", "style": "casual-names", "q": "who are the kids of bree's kids", "spans": {"people": ["bree"], "steps": ["kids", "kids"]}}
+{"form": "w-chain2-063", "style": "free", "q": "Bree Van de Kamp's children became parents. Of whom?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["children", "became parents"]}}
+{"form": "w-chain2-073", "style": "plain", "q": "Who are the sons and daughters of Stella Wingfield's kids?", "spans": {"people": ["Stella Wingfield"], "steps": ["kids", "sons and daughters"]}}
+{"form": "w-chain2-073", "style": "chatty", "q": "she turns up to stir the pot, I remember that much: Stella Wingfield has kids, and what children do they have in turn?", "spans": {"people": ["Stella Wingfield"], "steps": ["kids", "children"]}}
+{"form": "w-chain2-073", "style": "terse", "q": "stella wingfield children's children", "spans": {"people": ["stella wingfield"], "steps": ["children", "children"]}}
+{"form": "w-chain2-073", "style": "reworded", "q": "Which characters have a child of Stella Wingfield as a parent?", "spans": {"people": ["Stella Wingfield"], "steps": ["a child of", "as a parent"]}}
+{"form": "w-chain2-073", "style": "casual-names", "q": "stella's kids, who are their kids", "spans": {"people": ["stella"], "steps": ["kids", "kids"]}}
+{"form": "w-chain2-073", "style": "free", "q": "Who calls a child of Stella Wingfield mom or dad?", "spans": {"people": ["Stella Wingfield"], "steps": ["a child of", "mom or dad"]}}
+{"form": "w-chain2-077", "style": "plain", "q": "Who killed the people Marisa Sanchez was in conflict with?", "spans": {"people": ["Marisa Sanchez"], "steps": ["in conflict with", "killed"]}}
+{"form": "w-chain2-077", "style": "chatty", "q": "I know she's a minor character, still: Marisa Sanchez had enemies, and who killed any of them?", "spans": {"people": ["Marisa Sanchez"], "steps": ["enemies", "killed"]}}
+{"form": "w-chain2-077", "style": "terse", "q": "marisa sanchez enemies killers", "spans": {"people": ["marisa sanchez"], "steps": ["enemies", "killers"]}}
+{"form": "w-chain2-077", "style": "reworded", "q": "Who was responsible for killing any rival or enemy of Marisa Sanchez?", "spans": {"people": ["Marisa Sanchez"], "steps": ["rival or enemy of", "killing"]}}
+{"form": "w-chain2-077", "style": "casual-names", "q": "anyone marisa feuded with: who was their killer", "spans": {"people": ["marisa"], "steps": ["feuded with", "killer"]}}
+{"form": "w-chain2-077", "style": "free", "q": "Whose victims include a foe of Marisa Sanchez?", "spans": {"people": ["Marisa Sanchez"], "steps": ["a foe of", "victims"]}}
+{"form": "w-chain2-103", "style": "plain", "q": "Who is friends with Alex Cominis's boyfriends or girlfriends?", "spans": {"people": ["Alex Cominis"], "steps": ["boyfriends or girlfriends", "friends with"]}}
+{"form": "w-chain2-103", "style": "chatty", "q": "he shows up late in the series so I barely know him: Alex Cominis went out with someone, and who are that person's friends?", "spans": {"people": ["Alex Cominis"], "steps": ["went out with", "friends"]}}
+{"form": "w-chain2-103", "style": "terse", "q": "alex cominis dating partners friends", "spans": {"people": ["alex cominis"], "steps": ["dating partners", "friends"]}}
+{"form": "w-chain2-103", "style": "reworded", "q": "Which characters does anyone who has been a date of Alex Cominis count as a friend?", "spans": {"people": ["Alex Cominis"], "steps": ["a date of", "a friend"]}}
+{"form": "w-chain2-103", "style": "casual-names", "q": "who are the pals of the people alex was dating", "spans": {"people": ["alex"], "steps": ["dating", "pals"]}}
+{"form": "w-chain2-103", "style": "free", "q": "Pull up the friends of each person Alex Cominis has dated.", "spans": {"people": ["Alex Cominis"], "steps": ["dated", "friends"]}}
+{"form": "w-chain2-138", "style": "plain", "q": "Who is a friend of any of Paul Young's friends?", "spans": {"people": ["Paul Young"], "steps": ["friends", "a friend of"]}}
+{"form": "w-chain2-138", "style": "chatty", "q": "he's not exactly popular on the lane, but still: Paul Young has friends, and who are the pals they have?", "spans": {"people": ["Paul Young"], "steps": ["friends", "pals"]}}
+{"form": "w-chain2-138", "style": "terse", "q": "paul young friends of friends", "spans": {"people": ["paul young"], "steps": ["friends", "friends"]}}
+{"form": "w-chain2-138", "style": "reworded", "q": "Which characters are befriended by a person Paul Young is friends with?", "spans": {"people": ["Paul Young"], "steps": ["friends with", "befriended by"]}}
+{"form": "w-chain2-138", "style": "casual-names", "q": "who are todd's friends friendly with", "spans": {"people": ["todd"], "steps": ["friends", "friendly with"]}}
+{"form": "w-chain2-138", "style": "free", "q": "Whose friend is a friend of Paul Young?", "spans": {"people": ["Paul Young"], "steps": ["a friend of", "friend"]}}
+{"form": "w-chain3-015", "style": "plain", "q": "Who has been married to the spouses of Tom Scavo's romantic partners?", "spans": {"people": ["Tom Scavo"], "steps": ["romantic partners", "spouses", "married to"]}}
+{"form": "w-chain3-015", "style": "chatty", "q": "this takes a few turns, so go slowly: Tom Scavo was romantically involved with people, they have had husbands or wives, and who has that last set been married to?", "spans": {"people": ["Tom Scavo"], "steps": ["romantically involved with", "husbands or wives", "married to"]}}
+{"form": "w-chain3-015", "style": "terse", "q": "tom scavo romantic partners spouses spouses", "spans": {"people": ["tom scavo"], "steps": ["romantic partners", "spouses", "spouses"]}}
+{"form": "w-chain3-015", "style": "reworded", "q": "Who was wed to anyone that married a lover or dating partner of Tom Scavo?", "spans": {"people": ["Tom Scavo"], "steps": ["a lover or dating partner of", "married", "wed to"]}}
+{"form": "w-chain3-015", "style": "casual-names", "q": "tommy's love interests' spouses, who were they married to", "spans": {"people": ["tommy"], "steps": ["love interests", "spouses", "married to"]}}
+{"form": "w-chain3-015", "style": "free", "q": "Who is a spouse or ex-spouse of someone who married a person Thomas Scavo dated or had an affair with?", "spans": {"people": ["Thomas Scavo"], "steps": ["dated or had an affair with", "married", "a spouse or ex-spouse of"]}}

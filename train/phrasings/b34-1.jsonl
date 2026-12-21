@@ -1,0 +1,72 @@
+{"form": "v-hop-002", "style": "plain", "q": "Who has Betty Applewhite been romantically involved with?", "spans": {"people": ["Betty Applewhite"], "steps": ["romantically involved with"]}}
+{"form": "v-hop-002", "style": "chatty", "q": "we mostly see her as a mother, so I'm curious who Betty Applewhite dated or had an affair with?", "spans": {"people": ["Betty Applewhite"], "steps": ["dated or had an affair with"]}}
+{"form": "v-hop-002", "style": "terse", "q": "betty applewhite love interests", "spans": {"people": ["betty applewhite"], "steps": ["love interests"]}}
+{"form": "v-hop-002", "style": "reworded", "q": "Which characters were romantic partners of Betty Applewhite, a spouse alone not counting?", "spans": {"people": ["Betty Applewhite"], "steps": ["romantic partners"]}}
+{"form": "v-hop-002", "style": "casual-names", "q": "who was betty seeing or sneaking around with", "spans": {"people": ["betty"], "steps": ["seeing or sneaking around with"]}}
+{"form": "v-hop-002", "style": "free", "q": "Betty Applewhite: boyfriends, girlfriends, affairs. Names?", "spans": {"people": ["Betty Applewhite"], "steps": ["boyfriends, girlfriends, affairs"]}}
+{"form": "v-hop-015", "style": "plain", "q": "Who is in Lynette Scavo's family?", "spans": {"people": ["Lynette Scavo"], "steps": ["family"]}}
+{"form": "v-hop-015", "style": "chatty", "q": "that house is always full, so who are all the relatives of Lynette Scavo, in-laws and all?", "spans": {"people": ["Lynette Scavo"], "steps": ["relatives"]}}
+{"form": "v-hop-015", "style": "terse", "q": "lynette scavo family members", "spans": {"people": ["lynette scavo"], "steps": ["family members"]}}
+{"form": "v-hop-015", "style": "reworded", "q": "Which characters are kin of Lynette Scavo by birth, marriage or adoption?", "spans": {"people": ["Lynette Scavo"], "steps": ["kin of"]}}
+{"form": "v-hop-015", "style": "casual-names", "q": "who's lynette's family", "spans": {"people": ["lynette"], "steps": ["family"]}}
+{"form": "v-hop-015", "style": "free", "q": "Run through Mrs. Scavo's relatives for me: spouses, exes, parents, children, siblings, in-laws.", "spans": {"people": ["Mrs. Scavo"], "steps": ["relatives"]}}
+{"form": "v-hop-033", "style": "plain", "q": "Who has worked for Trip Weston?", "spans": {"people": ["Trip Weston"], "steps": ["worked for"]}}
+{"form": "v-hop-033", "style": "chatty", "q": "he's a hotshot lawyer so there must be an office behind him, so who were Trip Weston's employees?", "spans": {"people": ["Trip Weston"], "steps": ["employees"]}}
+{"form": "v-hop-033", "style": "terse", "q": "trip weston staff", "spans": {"people": ["trip weston"], "steps": ["staff"]}}
+{"form": "v-hop-033", "style": "reworded", "q": "Which characters had Trip Weston as their boss?", "spans": {"people": ["Trip Weston"], "steps": ["as their boss"]}}
+{"form": "v-hop-033", "style": "casual-names", "q": "who worked under trip", "spans": {"people": ["trip"], "steps": ["worked under"]}}
+{"form": "v-hop-033", "style": "free", "q": "People on Trip Weston's team who answered to him. Who?", "spans": {"people": ["Trip Weston"], "steps": ["answered to"]}}
+{"form": "v-hop-037", "style": "plain", "q": "Who has Renee Perry worked for?", "spans": {"people": ["Renee Perry"], "steps": ["worked for"]}}
+{"form": "v-hop-037", "style": "chatty", "q": "she talks about her New York days a lot, so who has Renee Perry actually worked for?", "spans": {"people": ["Renee Perry"], "steps": ["worked for"]}}
+{"form": "v-hop-037", "style": "terse", "q": "renee perry bosses", "spans": {"people": ["renee perry"], "steps": ["bosses"]}}
+{"form": "v-hop-037", "style": "reworded", "q": "By whom has Renee Perry been employed?", "spans": {"people": ["Renee Perry"], "steps": ["been employed"]}}
+{"form": "v-hop-037", "style": "casual-names", "q": "who's renee's boss, past or present", "spans": {"people": ["renee"], "steps": ["boss"]}}
+{"form": "v-hop-037", "style": "free", "q": "Renee Perry's employers. Any on record, and who?", "spans": {"people": ["Renee Perry"], "steps": ["employers"]}}
+{"form": "v-hop-047", "style": "plain", "q": "Who are Felicia Tilman's children?", "spans": {"people": ["Felicia Tilman"], "steps": ["children"]}}
+{"form": "v-hop-047", "style": "chatty", "q": "she never mentioned any in the early days, so who are the kids of Felicia Tilman?", "spans": {"people": ["Felicia Tilman"], "steps": ["kids"]}}
+{"form": "v-hop-047", "style": "terse", "q": "felicia tilman children", "spans": {"people": ["felicia tilman"], "steps": ["children"]}}
+{"form": "v-hop-047", "style": "reworded", "q": "Who is a son or daughter of Felicia Tilman, stepchildren and adopted children included?", "spans": {"people": ["Felicia Tilman"], "steps": ["a son or daughter of"]}}
+{"form": "v-hop-047", "style": "casual-names", "q": "does felicia tillman have kids? who", "spans": {"people": ["felicia tillman"], "steps": ["kids"]}}
+{"form": "v-hop-047", "style": "free", "q": "Felicia Tilman is somebody's mother or stepmother. Whose?", "spans": {"people": ["Felicia Tilman"], "steps": ["mother or stepmother"]}}
+{"form": "v-hop-049", "style": "plain", "q": "Who are Eli Scruggs's friends?", "spans": {"people": ["Eli Scruggs"], "steps": ["friends"]}}
+{"form": "v-hop-049", "style": "chatty", "q": "everyone on the lane seemed to adore him, so who exactly were Eli Scruggs's friends?", "spans": {"people": ["Eli Scruggs"], "steps": ["friends"]}}
+{"form": "v-hop-049", "style": "terse", "q": "eli scruggs friends", "spans": {"people": ["eli scruggs"], "steps": ["friends"]}}
+{"form": "v-hop-049", "style": "reworded", "q": "Whose friend was Eli Scruggs?", "spans": {"people": ["Eli Scruggs"], "steps": ["friend"]}}
+{"form": "v-hop-049", "style": "casual-names", "q": "who was eli pals with", "spans": {"people": ["eli"], "steps": ["pals with"]}}
+{"form": "v-hop-049", "style": "free", "q": "Eli Scruggs: list his buddies.", "spans": {"people": ["Eli Scruggs"], "steps": ["buddies"]}}
+{"form": "v-hop-057", "style": "plain", "q": "Who did Matthew Applewhite date?", "spans": {"people": ["Matthew Applewhite"], "steps": ["date"]}}
+{"form": "v-hop-057", "style": "chatty", "q": "he was the charming one of that family, so who did Matthew Applewhite go out with?", "spans": {"people": ["Matthew Applewhite"], "steps": ["go out with"]}}
+{"form": "v-hop-057", "style": "terse", "q": "matthew applewhite dating partners", "spans": {"people": ["matthew applewhite"], "steps": ["dating partners"]}}
+{"form": "v-hop-057", "style": "reworded", "q": "Who was Matthew Applewhite's boyfriend or girlfriend at any time?", "spans": {"people": ["Matthew Applewhite"], "steps": ["boyfriend or girlfriend"]}}
+{"form": "v-hop-057", "style": "casual-names", "q": "who'd matthew date", "spans": {"people": ["matthew"], "steps": ["date"]}}
+{"form": "v-hop-057", "style": "free", "q": "Matthew Applewhite's dating history, names only.", "spans": {"people": ["Matthew Applewhite"], "steps": ["dating"]}}
+{"form": "v-hop-090", "style": "plain", "q": "Who is in Ana Solis's family in seasons 5 and 7?", "spans": {"people": ["Ana Solis"], "steps": ["family"], "seasons": "seasons 5 and 7"}}
+{"form": "v-hop-090", "style": "chatty", "q": "I only know her as the teenager who moves in, so in season 5 and season 7 who are Ana Solis's relatives?", "spans": {"people": ["Ana Solis"], "steps": ["relatives"], "seasons": "season 5 and season 7"}}
+{"form": "v-hop-090", "style": "terse", "q": "ana solis family s5 s7", "spans": {"people": ["ana solis"], "steps": ["family"], "seasons": "s5 s7"}}
+{"form": "v-hop-090", "style": "reworded", "q": "Looking at the fifth and seventh seasons, who was kin to Ana Solis?", "spans": {"people": ["Ana Solis"], "steps": ["kin to"], "seasons": "the fifth and seventh seasons"}}
+{"form": "v-hop-090", "style": "casual-names", "q": "who's ana related to in seasons 5 & 7", "spans": {"people": ["ana"], "steps": ["related to"], "seasons": "seasons 5 & 7"}}
+{"form": "v-hop-090", "style": "free", "q": "Seasons five and seven: every relative of Ana Solis you've got.", "spans": {"people": ["Ana Solis"], "steps": ["relative"], "seasons": "Seasons five and seven"}}
+{"form": "v-hop-113", "style": "plain", "q": "Who did Addison Prudy have an affair with?", "spans": {"people": ["Addison Prudy"], "steps": ["have an affair with"]}}
+{"form": "v-hop-113", "style": "chatty", "q": "I've only heard the name mentioned in passing, so who did Addison Prudy have an affair with?", "spans": {"people": ["Addison Prudy"], "steps": ["have an affair with"]}}
+{"form": "v-hop-113", "style": "terse", "q": "addison prudy affair partner", "spans": {"people": ["addison prudy"], "steps": ["affair partner"]}}
+{"form": "v-hop-113", "style": "reworded", "q": "Who was the other party in Addison Prudy's affair?", "spans": {"people": ["Addison Prudy"], "steps": ["affair"]}}
+{"form": "v-hop-113", "style": "casual-names", "q": "who did addison cheat with", "spans": {"people": ["addison"], "steps": ["cheat with"]}}
+{"form": "v-hop-113", "style": "free", "q": "Addison Prudy, an affair, and the other person in it. Who?", "spans": {"people": ["Addison Prudy"], "steps": ["an affair"]}}
+{"form": "v-hop-120", "style": "plain", "q": "Who has Karl Mayer been married to?", "spans": {"people": ["Karl Mayer"], "steps": ["been married to"]}}
+{"form": "v-hop-120", "style": "chatty", "q": "he never stays single for long, so who has Karl Mayer been married to over the years?", "spans": {"people": ["Karl Mayer"], "steps": ["been married to"]}}
+{"form": "v-hop-120", "style": "terse", "q": "karl mayer spouses", "spans": {"people": ["karl mayer"], "steps": ["spouses"]}}
+{"form": "v-hop-120", "style": "reworded", "q": "Who has been a wife or husband of Karl Mayer?", "spans": {"people": ["Karl Mayer"], "steps": ["a wife or husband of"]}}
+{"form": "v-hop-120", "style": "casual-names", "q": "who did karl marry", "spans": {"people": ["karl"], "steps": ["marry"]}}
+{"form": "v-hop-120", "style": "free", "q": "List Karl Mayer's marriages, present and past, by the other person's name.", "spans": {"people": ["Karl Mayer"], "steps": ["marriages"]}}
+{"form": "v-hop-124", "style": "plain", "q": "Who has Paul Young had a work relationship with in the first six seasons?", "spans": {"people": ["Paul Young"], "steps": ["a work relationship with"], "seasons": "the first six seasons"}}
+{"form": "v-hop-124", "style": "chatty", "q": "I couldn't tell you what the man does for a living, so in seasons 1 through 6 who did Paul Young deal with professionally?", "spans": {"people": ["Paul Young"], "steps": ["deal with professionally"], "seasons": "seasons 1 through 6"}}
+{"form": "v-hop-124", "style": "terse", "q": "paul young work contacts seasons 1-6", "spans": {"people": ["paul young"], "steps": ["work contacts"], "seasons": "seasons 1-6"}}
+{"form": "v-hop-124", "style": "reworded", "q": "Through season 6, which bosses, employees, coworkers or professionals were tied to Paul Young?", "spans": {"people": ["Paul Young"], "steps": ["bosses, employees, coworkers or professionals"], "seasons": "Through season 6"}}
+{"form": "v-hop-124", "style": "casual-names", "q": "who did paul know through work before season 7", "spans": {"people": ["paul"], "steps": ["know through work"], "seasons": "before season 7"}}
+{"form": "v-hop-124", "style": "free", "q": "Paul Young's professional relationships, s1 to s6. Who's in there?", "spans": {"people": ["Paul Young"], "steps": ["professional relationships"], "seasons": "s1 to s6"}}
+{"form": "v-hop-126", "style": "plain", "q": "Who killed Gabrielle Solis?", "spans": {"people": ["Gabrielle Solis"], "steps": ["killed"]}}
+{"form": "v-hop-126", "style": "chatty", "q": "I fell asleep during the finale and now I'm paranoid: who, if anyone, killed Gabrielle Solis?", "spans": {"people": ["Gabrielle Solis"], "steps": ["killed"]}}
+{"form": "v-hop-126", "style": "terse", "q": "gabrielle solis killed by", "spans": {"people": ["gabrielle solis"], "steps": ["killed by"]}}
+{"form": "v-hop-126", "style": "reworded", "q": "At whose hands did Gabrielle Solis die?", "spans": {"people": ["Gabrielle Solis"], "steps": ["At whose hands"]}}
+{"form": "v-hop-126", "style": "casual-names", "q": "who killed gaby", "spans": {"people": ["gaby"], "steps": ["killed"]}}
+{"form": "v-hop-126", "style": "free", "q": "Gabrielle Lang's killer. Is there one on record? Name?", "spans": {"people": ["Gabrielle Lang"], "steps": ["killer"]}}

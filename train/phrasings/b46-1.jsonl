@@ -1,0 +1,60 @@
+{"form": "w-chain2-010", "style": "plain", "q": "Who are the friends of the people Katherine Mayfair has dated?", "spans": {"people": ["Katherine Mayfair"], "steps": ["dated", "friends"]}}
+{"form": "w-chain2-010", "style": "chatty", "q": "so I'm making a diagram of the lane and it's getting out of hand. the men and women Katherine Mayfair dated, who do they count as friends?", "spans": {"people": ["Katherine Mayfair"], "steps": ["dated", "friends"]}}
+{"form": "w-chain2-010", "style": "terse", "q": "katherine mayfair dating partners friends", "spans": {"people": ["katherine mayfair"], "steps": ["dating partners", "friends"]}}
+{"form": "w-chain2-010", "style": "reworded", "q": "Which people are friends with someone who once went out with Katherine Mayfair?", "spans": {"people": ["Katherine Mayfair"], "steps": ["went out with", "friends with"]}}
+{"form": "w-chain2-010", "style": "casual-names", "q": "kathy's dates, who are they friends with", "spans": {"people": ["kathy"], "steps": ["dates", "friends with"]}}
+{"form": "w-chain2-010", "style": "free", "q": "Katherine Mayfair had a few boyfriends or girlfriends. Who are those people's friends?", "spans": {"people": ["Katherine Mayfair"], "steps": ["boyfriends or girlfriends", "friends"]}}
+{"form": "w-chain2-027", "style": "plain", "q": "Who are the friends of anyone Lynette Scavo has been married to?", "spans": {"people": ["Lynette Scavo"], "steps": ["been married to", "friends"]}}
+{"form": "w-chain2-027", "style": "chatty", "q": "this one's been bugging me since last night's episode. whoever Lynette Scavo married, who are that person's friends?", "spans": {"people": ["Lynette Scavo"], "steps": ["married", "friends"]}}
+{"form": "w-chain2-027", "style": "terse", "q": "lynette scavo spouse friends", "spans": {"people": ["lynette scavo"], "steps": ["spouse", "friends"]}}
+{"form": "w-chain2-027", "style": "reworded", "q": "Which people does a husband or wife of Lynette Scavo count as friends?", "spans": {"people": ["Lynette Scavo"], "steps": ["a husband or wife", "friends"]}}
+{"form": "w-chain2-027", "style": "casual-names", "q": "mrs. scavo's husband's buddies, who are they", "spans": {"people": ["mrs. scavo"], "steps": ["husband", "buddies"]}}
+{"form": "w-chain2-027", "style": "free", "q": "List whoever is friends with a person Lynette Scavo wed.", "spans": {"people": ["Lynette Scavo"], "steps": ["wed", "friends with"]}}
+{"form": "w-chain2-034", "style": "plain", "q": "Who were the victims of the people Katherine Mayfair killed?", "spans": {"people": ["Katherine Mayfair"], "steps": ["killed", "victims"]}}
+{"form": "w-chain2-034", "style": "chatty", "q": "dark question for a Sunday, sorry. Katherine Mayfair took somebody's life, and I'd like to know who that somebody had killed themselves?", "spans": {"people": ["Katherine Mayfair"], "steps": ["took somebody's life", "killed"]}}
+{"form": "w-chain2-034", "style": "terse", "q": "katherine mayfair victims their victims", "spans": {"people": ["katherine mayfair"], "steps": ["victims", "victims"]}}
+{"form": "w-chain2-034", "style": "reworded", "q": "The people slain by Katherine Mayfair were responsible for whose deaths?", "spans": {"people": ["Katherine Mayfair"], "steps": ["slain by", "responsible for whose deaths"]}}
+{"form": "w-chain2-034", "style": "casual-names", "q": "who did the people kathy killed kill", "spans": {"people": ["kathy"], "steps": ["killed", "kill"]}}
+{"form": "w-chain2-034", "style": "free", "q": "Whose killer was in turn killed by Katherine Mayfair?", "spans": {"people": ["Katherine Mayfair"], "steps": ["killed by", "killer"]}}
+{"form": "w-chain2-041", "style": "plain", "q": "Who are the people Bree Van de Kamp dated friends with?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["dated", "friends with"]}}
+{"form": "w-chain2-041", "style": "chatty", "q": "I'm trying to see how far her circle reaches. Bree Van de Kamp's boyfriends over the years, who were their friends?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["boyfriends", "friends"]}}
+{"form": "w-chain2-041", "style": "terse", "q": "friends of people bree van de kamp dated", "spans": {"people": ["bree van de kamp"], "steps": ["dated", "friends"]}}
+{"form": "w-chain2-041", "style": "reworded", "q": "Which people have a friend who has been Bree Van de Kamp's date?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["date", "a friend"]}}
+{"form": "w-chain2-041", "style": "casual-names", "q": "bree hodge's dating partners, who are their pals", "spans": {"people": ["bree hodge"], "steps": ["dating partners", "pals"]}}
+{"form": "w-chain2-041", "style": "free", "q": "Show me the friends of everyone Bree Van de Kamp went out with.", "spans": {"people": ["Bree Van de Kamp"], "steps": ["went out with", "friends"]}}
+{"form": "w-chain2-069", "style": "plain", "q": "Who have Grace Sanchez's parents dated or had affairs with?", "spans": {"people": ["Grace Sanchez"], "steps": ["parents", "dated or had affairs with"]}}
+{"form": "w-chain2-069", "style": "chatty", "q": "she turns up late in the story and I'm still catching up. who has been romantically involved with Grace Sanchez's mother or father, counting step and adoptive?", "spans": {"people": ["Grace Sanchez"], "steps": ["mother or father", "romantically involved with"]}}
+{"form": "w-chain2-069", "style": "terse", "q": "grace sanchez parents romantic partners", "spans": {"people": ["grace sanchez"], "steps": ["parents", "romantic partners"]}}
+{"form": "w-chain2-069", "style": "reworded", "q": "Which lovers and sweethearts did the parents of Grace Sanchez have?", "spans": {"people": ["Grace Sanchez"], "steps": ["parents", "lovers and sweethearts"]}}
+{"form": "w-chain2-069", "style": "casual-names", "q": "grace's parents, who've they dated or had an affair with", "spans": {"people": ["grace"], "steps": ["parents", "dated or had an affair with"]}}
+{"form": "w-chain2-069", "style": "free", "q": "Grace Sanchez has parents. Give me every romantic partner of theirs.", "spans": {"people": ["Grace Sanchez"], "steps": ["parents", "romantic partner"]}}
+{"form": "w-chain2-074", "style": "plain", "q": "Who employed Gabrielle Solis's friends?", "spans": {"people": ["Gabrielle Solis"], "steps": ["friends", "employed"]}}
+{"form": "w-chain2-074", "style": "chatty", "q": "half the lane seems to end up in an office sooner or later. the friends of Gabrielle Solis, who were their bosses?", "spans": {"people": ["Gabrielle Solis"], "steps": ["friends", "bosses"]}}
+{"form": "w-chain2-074", "style": "terse", "q": "gabrielle solis friends bosses", "spans": {"people": ["gabrielle solis"], "steps": ["friends", "bosses"]}}
+{"form": "w-chain2-074", "style": "reworded", "q": "Which people have been the boss of somebody Gabrielle Solis is friends with?", "spans": {"people": ["Gabrielle Solis"], "steps": ["friends with", "the boss of"]}}
+{"form": "w-chain2-074", "style": "casual-names", "q": "gaby's friends, who'd they work for", "spans": {"people": ["gaby"], "steps": ["friends", "work for"]}}
+{"form": "w-chain2-074", "style": "free", "q": "Gabrielle Solis has friends. They've had employers. Who?", "spans": {"people": ["Gabrielle Solis"], "steps": ["friends", "employers"]}}
+{"form": "w-chain2-128", "style": "plain", "q": "Who are the parents of the people Betty Applewhite was in conflict with?", "spans": {"people": ["Betty Applewhite"], "steps": ["in conflict with", "parents"]}}
+{"form": "w-chain2-128", "style": "chatty", "q": "she ruffled some feathers when she moved in. the enemies Betty Applewhite made, who are their mothers and fathers?", "spans": {"people": ["Betty Applewhite"], "steps": ["enemies", "mothers and fathers"]}}
+{"form": "w-chain2-128", "style": "terse", "q": "betty applewhite enemies parents", "spans": {"people": ["betty applewhite"], "steps": ["enemies", "parents"]}}
+{"form": "w-chain2-128", "style": "reworded", "q": "Whose sons or daughters did Betty Applewhite clash with?", "spans": {"people": ["Betty Applewhite"], "steps": ["clash with", "sons or daughters"]}}
+{"form": "w-chain2-128", "style": "casual-names", "q": "betty's rivals and enemies, who are their parents", "spans": {"people": ["betty"], "steps": ["rivals and enemies", "parents"]}}
+{"form": "w-chain2-128", "style": "free", "q": "Betty Applewhite had foes. Name their parents.", "spans": {"people": ["Betty Applewhite"], "steps": ["foes", "parents"]}}
+{"form": "w-chain2-139", "style": "plain", "q": "Who are the employees of Tom Scavo's friends?", "spans": {"people": ["Tom Scavo"], "steps": ["friends", "employees"]}}
+{"form": "w-chain2-139", "style": "chatty", "q": "thinking about who signs whose paycheck on this show. which people worked for a friend of Tom Scavo?", "spans": {"people": ["Tom Scavo"], "steps": ["a friend of", "worked for"]}}
+{"form": "w-chain2-139", "style": "terse", "q": "tom scavo friends employees", "spans": {"people": ["tom scavo"], "steps": ["friends", "employees"]}}
+{"form": "w-chain2-139", "style": "reworded", "q": "Tom Scavo's friends have been boss to which people?", "spans": {"people": ["Tom Scavo"], "steps": ["friends", "boss to"]}}
+{"form": "w-chain2-139", "style": "casual-names", "q": "tommy's friends, who works for them", "spans": {"people": ["tommy"], "steps": ["friends", "works for"]}}
+{"form": "w-chain2-139", "style": "free", "q": "Find everyone Tom Scavo is friends with, then tell me who they've had working under them.", "spans": {"people": ["Tom Scavo"], "steps": ["friends with", "working under"]}}
+{"form": "w-chain2-140", "style": "plain", "q": "Who was killed by Katherine Mayfair's enemies?", "spans": {"people": ["Katherine Mayfair"], "steps": ["enemies", "killed by"]}}
+{"form": "w-chain2-140", "style": "chatty", "q": "she's crossed paths with some dangerous people. the ones Katherine Mayfair was in conflict with, who did they kill?", "spans": {"people": ["Katherine Mayfair"], "steps": ["in conflict with", "kill"]}}
+{"form": "w-chain2-140", "style": "terse", "q": "katherine mayfair enemies victims", "spans": {"people": ["katherine mayfair"], "steps": ["enemies", "victims"]}}
+{"form": "w-chain2-140", "style": "reworded", "q": "Whose deaths were caused by a rival or enemy of Katherine Mayfair?", "spans": {"people": ["Katherine Mayfair"], "steps": ["a rival or enemy of", "deaths were caused by"]}}
+{"form": "w-chain2-140", "style": "casual-names", "q": "people mrs. mayfair's enemies killed?", "spans": {"people": ["mrs. mayfair"], "steps": ["enemies", "killed"]}}
+{"form": "w-chain2-140", "style": "free", "q": "Katherine Mayfair had adversaries. Some of them killed. Whom?", "spans": {"people": ["Katherine Mayfair"], "steps": ["adversaries", "killed"]}}
+{"form": "w-chain2-141", "style": "plain", "q": "Who are the kids of Rose de Luca's children?", "spans": {"people": ["Rose de Luca"], "steps": ["children", "kids"]}}
+{"form": "w-chain2-141", "style": "chatty", "q": "trying to place her on the family tree. Rose de Luca has a son or daughter, I gather, so who are that person's own children?", "spans": {"people": ["Rose de Luca"], "steps": ["a son or daughter", "children"]}}
+{"form": "w-chain2-141", "style": "terse", "q": "rose de luca children their children", "spans": {"people": ["rose de luca"], "steps": ["children", "children"]}}
+{"form": "w-chain2-141", "style": "reworded", "q": "Which people have a parent who is a child of Rose de Luca?", "spans": {"people": ["Rose de Luca"], "steps": ["a child of", "a parent"]}}
+{"form": "w-chain2-141", "style": "casual-names", "q": "rose de luca's kids' kids, who are they", "spans": {"people": ["rose de luca"], "steps": ["kids", "kids"]}}
+{"form": "w-chain2-141", "style": "free", "q": "Rose de Luca's offspring have sons and daughters of their own. Who?", "spans": {"people": ["Rose de Luca"], "steps": ["offspring", "sons and daughters"]}}
