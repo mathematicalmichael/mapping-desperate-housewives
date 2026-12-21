@@ -103,5 +103,6 @@ for (const [name, ids] of Object.entries(groups)) {
   console.log("where the call first parts from the label\n" + [...where].sort((x, y) => y[1] - x[1]).map(([k, n]) => `  ${String(n).padStart(4)}  ${k}`).join("\n"));
   for (const r of rows) if (r.diff) lines.push(JSON.stringify({ group: name, id: r.m.id, q: r.m.q, diff: r.diff, want: r.m.answers[0] ?? null, got: r.got ?? null }));
 }
-writeFileSync(join(out, `fit.${variant}.notexact.jsonl`), lines.join("\n") + "\n");
-console.log(`\nThe ${lines.length} calls that differ are in train/out/fit.${variant}.notexact.jsonl.`);
+const name = weights.split("/").pop()!.replace(/\.cact$/, "");
+writeFileSync(join(out, `fit.${name}.notexact.jsonl`), lines.join("\n") + "\n");
+console.log(`\nThe ${lines.length} calls that differ are in train/out/fit.${name}.notexact.jsonl.`);
