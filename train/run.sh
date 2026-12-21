@@ -4,7 +4,8 @@
 #   train/run.sh closed [epochs] [name]     name defaults to <labelling>-e<epochs>
 #
 # Writes train/out/<name>.safetensors (the adapter), train/out/<name>.cact (what the
-# browser engine loads) and train/out/<name>.log. The test split is not scored here:
+# browser engine loads) and train/out/<name>.log. NO_SCORE=1 leaves the scoring out
+# (train/job.sh, on a GPU machine). The test split is not scored here:
 #   bun train/bench.ts --weights train/out/<name>.cact --split test
 set -e
 here=$(dirname "$0")
@@ -20,6 +21,6 @@ log=$out/$name.log
     --checkpoint-dir "$here/../checkpoints" --out "$out/$name.safetensors"
   "$here/cactus.sh" build --lora "$out/$name.safetensors" --out "$out/$name.cact"
   ls -l "$out/$name.cact"
-  bun "$here/bench.ts" --weights "$out/$name.cact" --tools "$out/$variant.tools.json" --split dev
+  [ -n "$NO_SCORE" ] || bun "$here/bench.ts" --weights "$out/$name.cact" --tools "$out/$variant.tools.json" --split dev
   date
 } 2>&1 | tee "$log"
