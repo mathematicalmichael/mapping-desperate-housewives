@@ -2399,8 +2399,13 @@
   var SMALLER = new Set(["fewer", "less", "smaller", "lower", "shorter"]);
   var NUMBER = new Set(["number", "count", "total", "amount"]);
   var EVERYONE2 = new Set(["any", "anyone", "anybody", "everyone", "everybody", "all", "every", "the", "other", "others"]);
-  function cueOf(toks, people) {
-    const w = toks.map((t) => t.inMention ? "" : t.word);
+  var BEFORE_A_NAME = new Set(["of", "to", "with", "by", "among", "for", "from"]);
+  var SEVERAL = new Set(["three", "four", "five", "six", "3", "4", "5", "6"]);
+  function cueOf(toks, named) {
+    const people = named.length;
+    const opens = toks.findIndex((t) => !t.kind && !t.inMention && QUESTION_WORDS.has(t.word));
+    const scene = opens > 0 && named.every((m) => m.start > opens) ? opens : 0;
+    const w = toks.map((t, i) => t.inMention || i < scene ? "" : t.word);
     const has = (...xs) => xs.some((x) => w.includes(x));
     const pair = (a, b) => w.some((x, i) => x === a && w[i + 1] === b);
     const ranks = (best, better) => w.some((x, i) => {
@@ -2423,7 +2428,14 @@
       return { show: "rank" };
     if (pair("how", "many") || pair("number", "of"))
       return { show: "count" };
-    if (people >= 2 && has("both", "common", "share", "shares", "shared", "mutual"))
+    if (people < 2)
+      return;
+    if (has("both", "common", "share", "shares", "shared", "mutual", "same"))
+      return { show: "common" };
+    if (w.some((x, i) => x === "each" && w[i + 1] !== "other" || x === "all" && SEVERAL.has(w[i + 1] ?? "")))
+      return { show: "common" };
+    const before = named.map((m) => toks[m.start - 1]?.word ?? "");
+    if (BEFORE_A_NAME.has(before[0]) && before.every((x) => x === before[0]))
       return { show: "common" };
     return;
   }
@@ -2631,7 +2643,7 @@
   }
   function formCall(kg, r) {
     const toks = tokens(r);
-    const cue = cueOf(toks, r.people.length);
+    const cue = cueOf(toks, r.people);
     const call = (start, steps, show) => ({
       name: "follow_relationships",
       arguments: {
@@ -2742,7 +2754,8 @@
         for (let k = m.start;k < m.end; k++)
           used.add(k);
       });
-      const step = loose(used);
+      const together = { start: Math.min(...r.mentions.map((m) => m.start)), end: Math.max(...r.mentions.map((m) => m.end)) };
+      const step = loose(used, cue.show === "common" ? together : undefined);
       if (cue.show !== "common" && !step)
         return;
       return call(names, step ? [step] : [], cue.show);

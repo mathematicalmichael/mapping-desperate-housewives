@@ -355,6 +355,22 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["who do Ada and Fay both know", form({ start: "Ada Vale, Fay Brook", show: "common" })],
     ["what do Ada and Fay have in common", form({ start: "Ada Vale, Fay Brook", show: "common" })],
     ["who did Ada and Fay both date", form({ start: "Ada Vale, Fay Brook", steps: "date", show: "common" })],
+    // the same word before each name asks the question of each
+    ["who is connected to Ada and to Fay", form({ start: "Ada Vale, Fay Brook", show: "common" })],
+    ["which people are friends with Ada and also with Fay", form({ start: "Ada Vale, Fay Brook", steps: "friends", show: "common" })],
+    ["who turns up among Ada's friends and among Fay's", form({ start: "Ada Vale, Fay Brook", steps: "friends", show: "common" })],
+    // "each", "the same", "all three"
+    ["who do Ada and Fay each know", form({ start: "Ada Vale, Fay Brook", show: "common" })],
+    ["ada fay same friends", form({ start: "Ada Vale, Fay Brook", steps: "friends", show: "common" })],
+    ["who is a kid of all three of Ada, Ben and Fay", form({ start: "Ada Vale, Ben Vale, Fay Brook", steps: "kid", show: "common" })],
+    // a verb said of the names together takes its side from where they stand
+    ["who do Ada and Fay both work for", form({ start: "Ada Vale, Fay Brook", steps: "boss", show: "common" })],
+    ["who works for both Ada and Fay", form({ start: "Ada Vale, Fay Brook", steps: "employees", show: "common" })],
+    ["who was hired by Ada and by Fay too", form({ start: "Ada Vale, Fay Brook", steps: "employees", show: "common" })],
+    ["who killed both Ben and Cal", form({ start: "Ben Vale, Cal Vale", steps: "killed by", show: "common" })],
+    // in a comparison the names answer "who"
+    ["who killed more people, Ada or Fay", form({ start: "Ada Vale, Fay Brook", steps: "victims", show: "rank" })],
+    ["who was killed by more people, Ben or Cal", form({ start: "Ben Vale, Cal Vale", steps: "killed by", show: "rank" })],
     // who has none
     ["which kids never had an affair", form({ start: "child", steps: "affair", show: "none" })],
     ["who has no enemies in season 1", form({ steps: "enemies", show: "none", seasons: 1 })],
@@ -392,6 +408,14 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     // The question is put to the name; the pronoun after it adds to that.
     ["who is Ada married to, her husband I mean", "relationships_of"],
     ["who killed Ben Vale", "relationships_of"],
+    // One word for the two names, or a different word before each, asks about the pair.
+    ["how are Ada and Fay connected", "connection_between"],
+    ["what is the connection between Ada and Fay", "connection_between"],
+    ["what is the relationship of Ada to Fay", "connection_between"],
+    ["who introduced Ada to Fay", "connection_between"],
+    ["do Ada and Fay know each other", "connection_between"],
+    // "both" before the question opens is not said of the two named after it.
+    ["they're both trouble, but how are Ada and Fay connected", "connection_between"],
     // "no longer", "at least" and "more than three" do not rank.
     ["Ada and Fay are no longer friends", "connection_between"],
     ["who has more than three kids", "search_story"],

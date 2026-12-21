@@ -209,8 +209,18 @@ const NUMBER = new Set(["number", "count", "total", "amount"]);
  *  of the others", "than the rest". */
 const EVERYONE = new Set(["any", "anyone", "anybody", "everyone", "everybody", "all", "every", "the", "other", "others"]);
 
-function cueOf(toks: Tok[], people: number): { show: Cue; fewest?: true } | undefined {
-  const w = toks.map((t) => (t.inMention ? "" : t.word));
+/** The words that put a name in its own phrase: "to Bree and to Susan". */
+const BEFORE_A_NAME = new Set(["of", "to", "with", "by", "among", "for", "from"]);
+/** "all three of them": a number that makes "all" mean what "both" means of two. */
+const SEVERAL = new Set(["three", "four", "five", "six", "3", "4", "5", "6"]);
+
+function cueOf(toks: Tok[], named: Mention[]): { show: Cue; fewest?: true } | undefined {
+  const people = named.length;
+  // Words said before the question opens, when the names come after it, set the scene:
+  // "they're both main characters, but how are Bree and Susan connected".
+  const opens = toks.findIndex((t) => !t.kind && !t.inMention && QUESTION_WORDS.has(t.word));
+  const scene = opens > 0 && named.every((m) => m.start > opens) ? opens : 0;
+  const w = toks.map((t, i) => (t.inMention || i < scene ? "" : t.word));
   const has = (...xs: string[]) => xs.some((x) => w.includes(x));
   const pair = (a: string, b: string) => w.some((x, i) => x === a && w[i + 1] === b);
   /** Is one of these words used to rank? "at least" and "no longer" are not. */
@@ -226,7 +236,14 @@ function cueOf(toks: Tok[], people: number): { show: Cue; fewest?: true } | unde
   if (w.some((x, i) => (x === "fewest" || x === "least") && w[i - 1] !== "at") || ranks(SMALLEST, SMALLER)) return { show: "rank", fewest: true };
   if (w.some((x, i) => x === "most" && w[i - 1] !== "at") || ranks(BIGGEST, BIGGER)) return { show: "rank" };
   if (pair("how", "many") || pair("number", "of")) return { show: "count" };
-  if (people >= 2 && (has("both", "common", "share", "shares", "shared", "mutual"))) return { show: "common" };
+  if (people < 2) return undefined;
+  if (has("both", "common", "share", "shares", "shared", "mutual", "same")) return { show: "common" };
+  // "each" of them, where "each other" is the pair; "all three".
+  if (w.some((x, i) => (x === "each" && w[i + 1] !== "other") || (x === "all" && SEVERAL.has(w[i + 1] ?? "")))) return { show: "common" };
+  // "connected to Bree and to Susan": the same word before each name asks the question
+  // of each, where one word for the two ("between Bree and Susan") asks about the pair.
+  const before = named.map((m) => toks[m.start - 1]?.word ?? "");
+  if (BEFORE_A_NAME.has(before[0]!) && before.every((x) => x === before[0])) return { show: "common" };
   return undefined;
 }
 
@@ -485,7 +502,7 @@ function kindSaid(r: Reading): string | undefined {
 
 function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   const toks = tokens(r);
-  const cue = cueOf(toks, r.people.length);
+  const cue = cueOf(toks, r.people);
   const call = (start: string | undefined, steps: string[], show?: Cue): ToolCall => ({
     name: "follow_relationships",
     arguments: {
@@ -608,7 +625,11 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
     if (!cue) return undefined;
     const used = new Set<number>();
     r.mentions.forEach((m) => { for (let k = m.start; k < m.end; k++) used.add(k); });
-    const step = loose(used);
+    // In a comparison the names answer "who" ("who killed more people, Bree or Susan").
+    // In what they share, a verb is said of the names together ("who works for both
+    // Bree and Susan"), so its side is read from where they stand.
+    const together = { start: Math.min(...r.mentions.map((m) => m.start)), end: Math.max(...r.mentions.map((m) => m.end)) };
+    const step = loose(used, cue.show === "common" ? together : undefined);
     if (cue.show !== "common" && !step) return undefined;
     return call(names, step ? [step] : [], cue.show);
   }
