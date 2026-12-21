@@ -93,6 +93,24 @@ Both groups are complete; neither is cut to a number.
 They are ordered by first season, then by how connected the two people are.
 A season alone ("relationships in season 2") lists everything active in that season.
 
+### A question that asks for a list
+
+A question that names no one asks for a list when every word in it that is not filler names a group ("the kids"), a whole kind of relationship ("the affairs"), or only says "list them" ("who appears in season 3").
+Any other word makes it a topic, and a topic is searched for: "affairs in the garden" is a search.
+
+Which words count is decided on the question itself, not on what was said before it.
+
+- **What comes before the question opens sets the scene.**
+  "For my notes, which teens are in season 2?" asks what "which teens are in season 2?" asks, and "my notes" is no topic.
+  A question opens at a question word that begins a clause, or at the verb a question begins with ("does", "is", "have").
+- **A request opens a question as those verbs do.**
+  "I only just got to season 3, so could you tell me who the villains are?" opens at "could".
+- **A question word in the middle of a clause opens the question when nothing before it could be what it is said of.**
+  "I keep wondering which marriages there were" opens at "which"; in "the kids who were married" the "who" is a relative, and the words after it say something of the kids.
+- **A question that names nothing to list leans on the scene.**
+  "The neighbors in season 2, who are they?" lists the neighbors, and there every word counts as before.
+  What a question can name is a group, a kind of relationship, or people at large ("which characters", "everyone").
+
 ### A search says how many it found
 
 `search_story` returns its best matches, at most eight, and counts everything that matched: "Showing the best 8 of 32 relationships that mention "blackmail". Give a limit of 32 to see them all."

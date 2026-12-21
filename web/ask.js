@@ -2784,7 +2784,7 @@
     const after = sure ? phrases.filter((p) => p.start > at) : [];
     return after.length ? after : phrases;
   }
-  var OPENING_VERBS = new Set(["is", "are", "was", "were", "do", "does", "did", "has", "have", "had"]);
+  var OPENING_VERBS = new Set(["is", "are", "was", "were", "do", "does", "did", "has", "have", "had", "can", "could", "would"]);
   var ONE_TIE = new Set(["relationship", "connection", "tie", "link", "bond"]);
   var BIGGEST = new Set(["greatest", "largest", "biggest", "highest"]);
   var SMALLEST = new Set(["smallest", "lowest"]);
@@ -3358,6 +3358,14 @@
       return call(group, [last]);
     return;
   }
+  var AT_LARGE = new Set([...SPOKEN_OF, "everyone", "everybody", "anyone", "anybody", "cast"]);
+  function askedWords(r, groups) {
+    const toks = tokens(r);
+    const lists = (t) => AT_LARGE.has(t.word) || !isStopword(t.word) && (!!toGroup(t.word, groups) || toKind(t.word) !== undefined);
+    const { at, sure } = opening(toks);
+    const opens = at > 0 && (sure || !toks.slice(0, at).some(lists)) && toks.slice(at).some(lists);
+    return r.raw.slice(opens ? at : 0).flatMap((w) => words(w)).filter((w) => !isStopword(w));
+  }
   reads([
     ...LISTING_WORDS,
     ...PASSIVE,
@@ -3417,14 +3425,15 @@
       return [relationshipsOf2(r, only.character, kindSaid(r))];
     }
     const groups = new Set(kg.characters.map((c) => c.group));
-    const groupWord = r.content.find((w) => toGroup(w, groups));
-    if (r.content.every((w) => toGroup(w, groups) || LISTING.has(stem(w))) && (r.content.length || r.season !== undefined)) {
+    const content = askedWords(r, groups);
+    const groupWord = content.find((w) => toGroup(w, groups));
+    if (content.every((w) => toGroup(w, groups) || LISTING.has(stem(w))) && (content.length || r.season !== undefined)) {
       return [{ name: "list_characters", arguments: withSeason(groupWord ? { group: groupWord } : {}) }];
     }
     const anyKind = (w) => toKind(w) === null;
     const names = (w) => WHOLE_KIND.has(stem(w)) && !!toKind(w);
-    const kindNamed = r.content.find(names);
-    if (r.content.length && r.content.every((w) => names(w) || anyKind(w) || LISTING.has(stem(w))) && (kindNamed || r.content.some(anyKind) && r.season !== undefined)) {
+    const kindNamed = content.find(names);
+    if (content.length && content.every((w) => names(w) || anyKind(w) || LISTING.has(stem(w))) && (kindNamed || content.some(anyKind) && r.season !== undefined)) {
       return [{ name: "list_relationships", arguments: withSeason(kindNamed ? { kind: kindNamed } : {}) }];
     }
     if (r.content.length && r.content.length <= 3) {

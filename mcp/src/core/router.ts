@@ -264,9 +264,10 @@ function asked(toks: Tok[], phrases: Phrase[]): Phrase[] {
   return after.length ? after : phrases;
 }
 
-/** The verbs a question can open with: "does Karl have ...", "is Bree married". Not the
- *  forms that open no question ("been thinking about it, ..."). */
-const OPENING_VERBS = new Set(["is", "are", "was", "were", "do", "does", "did", "has", "have", "had"]);
+/** The verbs a question can open with: "does Karl have ...", "is Bree married", and a
+ *  request, which asks as they do: "can you tell me who ...", "could you list ...". Not
+ *  the forms that open no question ("been thinking about it, ..."). */
+const OPENING_VERBS = new Set(["is", "are", "was", "were", "do", "does", "did", "has", "have", "had", "can", "could", "would"]);
 
 /** One tie, in the singular: what "what relationship do Bree and Susan share" asks for
  *  is the one between the two, not the people each has ties to. */
@@ -940,6 +941,28 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   return undefined;
 }
 
+// ---- a question that names no one: the words it asks by ----
+
+/** People at large, which a question may ask for as it asks for a group: "which
+ *  characters", "everyone", "the cast". */
+const AT_LARGE = new Set([...SPOKEN_OF, "everyone", "everybody", "anyone", "anybody", "cast"]);
+
+/** The words of a question that names no one, less the filler: those of the question
+ *  itself. What is said before it opens sets the scene ("for my notes, which kids ...",
+ *  "I just finished season 1, so can you tell me ...") and is not what is asked, so long
+ *  as the question says what it wants listed: a group, a kind of relationship, or people
+ *  at large. With none of those in it the question leans on the scene ("the kids in
+ *  season 2, who are they"), and every word counts. A question word that begins no
+ *  clause opens the question all the same when no such word stands before it, for then
+ *  it is no relative: "I wonder which kids ..." against "the kids who ...". */
+function askedWords(r: Reading, groups: Set<string>): string[] {
+  const toks = tokens(r);
+  const lists = (t: Tok) => AT_LARGE.has(t.word) || (!isStopword(t.word) && (!!toGroup(t.word, groups) || toKind(t.word) !== undefined));
+  const { at, sure } = opening(toks);
+  const opens = at > 0 && (sure || !toks.slice(0, at).some(lists)) && toks.slice(at).some(lists);
+  return r.raw.slice(opens ? at : 0).flatMap((w) => words(w)).filter((w) => !isStopword(w));
+}
+
 /** The closed lists above, and the words tested by name in this file: what the grammar
  *  of a question is read by. Declared so that a word one typing error from one of them
  *  is not passed over (see spelling.ts). */
@@ -984,8 +1007,9 @@ function byRules(kg: KnowledgeGraph, r: Reading): ToolCall[] {
   }
 
   const groups = new Set(kg.characters.map((c) => c.group));
-  const groupWord = r.content.find((w) => toGroup(w, groups));
-  if (r.content.every((w) => toGroup(w, groups) || LISTING.has(stem(w))) && (r.content.length || r.season !== undefined)) {
+  const content = askedWords(r, groups);
+  const groupWord = content.find((w) => toGroup(w, groups));
+  if (content.every((w) => toGroup(w, groups) || LISTING.has(stem(w))) && (content.length || r.season !== undefined)) {
     return [{ name: "list_characters", arguments: withSeason(groupWord ? { group: groupWord } : {}) }];
   }
 
@@ -994,8 +1018,8 @@ function byRules(kg: KnowledgeGraph, r: Reading): ToolCall[] {
   // in full, not a topic to rank the best few matches for.
   const anyKind = (w: string) => toKind(w) === null; // "relationships", "connections"
   const names = (w: string) => WHOLE_KIND.has(stem(w)) && !!toKind(w);
-  const kindNamed = r.content.find(names);
-  if (r.content.length && r.content.every((w) => names(w) || anyKind(w) || LISTING.has(stem(w))) && (kindNamed || (r.content.some(anyKind) && r.season !== undefined))) {
+  const kindNamed = content.find(names);
+  if (content.length && content.every((w) => names(w) || anyKind(w) || LISTING.has(stem(w))) && (kindNamed || (content.some(anyKind) && r.season !== undefined))) {
     return [{ name: "list_relationships", arguments: withSeason(kindNamed ? { kind: kindNamed } : {}) }];
   }
 

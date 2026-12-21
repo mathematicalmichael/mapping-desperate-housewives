@@ -577,8 +577,9 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["which villains killed but didn't marry", "search_story"],
     // Not a question about who.
     ["what do the housewives think about marriage", "search_story"],
-    // A kind word from before the question opened is not said of the group.
-    ["there are so many children here, who are all the kids", "search_story"],
+    // A kind word from before the question opened is not said of the group: the question
+    // asks for the group, and what came before it set the scene.
+    ["there are so many children here, who are all the kids", "list_characters"],
     // "each other" names no group.
     ["who were rivals with each other in season 2", "search_story"],
     // A role with no other end to ask for.
