@@ -16,6 +16,11 @@ those. What to do with the result (count, rank, common, none) is a closed set
 in both.
 
     python3 train/render.py            # writes train/out/{closed,spans}.jsonl and .meta.jsonl
+    python3 train/render.py --bare     # also train/out/closed-bare.jsonl: the closed examples
+                                       # without the line that derives the call ("'the men
+                                       # she wed' -> married"), to see what that line is worth.
+                                       # The engine always opens a reasoning block, so the
+                                       # line is not left out but is a single dash.
     python3 train/render.py --typos    # also train/out/{closed,spans}-typos.jsonl: the same
                                        # examples, and each question on a form twice more
                                        # with typing errors in it (see with_typos below)
@@ -243,6 +248,10 @@ def main():
         more = [t for row in rows if row["form"] is not None for which in ("words", "names") if (t := with_typos(row, which, trng))]
         print(f"{len(more)} questions with typing errors added")
         sets += [("closed-typos", rows + more), ("spans-typos", rows + more)]
+    # Each file is shuffled with the same generator in turn, so a new one goes last:
+    # the files before it then come out as they always have.
+    if "--bare" in sys.argv:
+        sets += [("closed-bare", rows)]
     for variant, rows in sets:
         closed = variant.startswith("closed")
         offered = tools(closed)
@@ -253,11 +262,11 @@ def main():
             else:
                 form = forms[row["form"]]
                 answers, reasoning = call_for(form, row["q"], row["spans"], closed)
-            examples.append({"query": row["q"], "tools": offered, "answers": answers, "reasoning": reasoning})
+            examples.append({"query": row["q"], "tools": offered, "answers": answers, "reasoning": "-" if variant.endswith("-bare") else reasoning})
             meta.append({"id": row["id"], "family": row["family"], "style": row["style"], "q": row["q"], "answers": answers,
                          "gold": form["gold"] if form else None, "tools": form["tools"] if form else [], "form": form["form"] if form else None})
         for a in about:
-            examples.append({"query": a["q"], "tools": offered, "answers": a["answers"], "reasoning": a["reasoning"]})
+            examples.append({"query": a["q"], "tools": offered, "answers": a["answers"], "reasoning": "-" if variant.endswith("-bare") else a["reasoning"]})
             meta.append({"id": a["id"], "family": a["family"], "style": a["style"], "q": a["q"], "answers": a["answers"], "gold": None, "tools": []})
         order = list(range(len(examples)))
         rng.shuffle(order)
