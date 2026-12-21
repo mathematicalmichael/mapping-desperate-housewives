@@ -3688,7 +3688,11 @@
     const opens = opensAt(toks);
     const describes = (j) => {
       const t = toks[j];
-      return !!t && !t.kind && !t.inMention && !!t.word && !isStopword(t.word) && !QUESTION_WORDS.has(t.word) && t.word !== "most" && t.word !== "fewest" && ARTICLES.has(toks[j - 1]?.word ?? "");
+      if (!t || t.kind || t.inMention || !ARTICLES.has(toks[j - 1]?.word ?? ""))
+        return false;
+      if (t.possessive && THE_WORK.has(t.word))
+        return true;
+      return !!t.word && !isStopword(t.word) && !QUESTION_WORDS.has(t.word) && t.word !== "most" && t.word !== "fewest";
     };
     const after = (i, ...ws) => {
       let j = describes(i - 1) ? i - 2 : i - 1;
@@ -3732,6 +3736,8 @@
     let thing;
     if (at >= 0) {
       let s = at;
+      if (describes(s - 1) && toks[s - 1].possessive)
+        s--;
       while (s > 0 && ARTICLES.has(toks[s - 1].word))
         s--;
       if (s >= 2 && toks[s - 1].word === "of" && QUANTIFIERS.has(toks[s - 2].word) && toks[s - 3]?.word !== "which")
@@ -3794,6 +3800,8 @@
       return call(group, [last]);
     return;
   }
+  var THE_WORK = new Set(["show", "series", "story"]);
+  declare([...THE_WORK].filter((w) => w.length > 5));
   var AT_LARGE = new Set([...SPOKEN_OF, "everyone", "everybody", "anyone", "anybody", "cast", "member", "members"]);
   var IS_THERE = [
     "show|shows|showed|showing up",

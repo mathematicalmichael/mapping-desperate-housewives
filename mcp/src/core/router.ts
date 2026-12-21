@@ -1181,7 +1181,10 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   /** A describing word between an article and the group word: "the younger kids". */
   const describes = (j: number): boolean => {
     const t = toks[j];
-    return !!t && !t.kind && !t.inMention && !!t.word && !isStopword(t.word) && !QUESTION_WORDS.has(t.word) && t.word !== "most" && t.word !== "fewest" && ARTICLES.has(toks[j - 1]?.word ?? "");
+    if (!t || t.kind || t.inMention || !ARTICLES.has(toks[j - 1]?.word ?? "")) return false;
+    // "the show's villains": whose they are says only where the question is asked.
+    if (t.possessive && THE_WORK.has(t.word)) return true;
+    return !!t.word && !isStopword(t.word) && !QUESTION_WORDS.has(t.word) && t.word !== "most" && t.word !== "fewest";
   };
   const after = (i: number, ...ws: string[]) => {
     let j = describes(i - 1) ? i - 2 : i - 1;
@@ -1227,6 +1230,7 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   let thing: Thing | undefined;
   if (at >= 0) {
     let s = at;
+    if (describes(s - 1) && toks[s - 1]!.possessive) s--;
     while (s > 0 && ARTICLES.has(toks[s - 1]!.word)) s--;
     if (s >= 2 && toks[s - 1]!.word === "of" && QUANTIFIERS.has(toks[s - 2]!.word) && toks[s - 3]?.word !== "which") s -= 2;
     thing = { start: s, end: at + 1, possessive: toks[at]!.possessive };
@@ -1298,6 +1302,13 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
 }
 
 // ---- a question that names no one: what it asks to have listed ----
+
+/** What the people of a question belong to, whatever it is: "the show's villains", "the
+ *  series' leading women". */
+const THE_WORK = new Set(["show", "series", "story"]);
+// The short ones are left out of what a mistyped word may be read as: "snow" is not
+// "show", and "store" is not "story".
+declare([...THE_WORK].filter((w) => w.length > 5));
 
 /** People at large, which a question may ask for as it asks for a group: "which
  *  characters", "everyone", "the cast", "the cast members". */
