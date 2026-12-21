@@ -3706,7 +3706,7 @@
       if (!t.kind || t.possessive || after(i, "which", "what", "of", "among"))
         return 2;
       const next = phrases.find((p) => p.start === i + 1);
-      if (i > 0 && !t.comma && next && namesPeople(next.text))
+      if (i > 0 && !t.comma && next && namesPeople(toks[i + 1].core))
         return 0;
       return i === lead || toks[i - 1]?.word === "the" ? 1 : 0;
     };
@@ -3787,7 +3787,7 @@
     if (cue || !group || !thing || !said || !last)
       return;
     const beside = thing.start === at && said.start === thing.end && namesPeople(said.text) && !toks[thing.end - 1].comma;
-    const coordinate = toks.slice(said.end, thing.start).every((t) => ["and", "or"].includes(t.word) || ARTICLES.has(t.word)) && said.end <= thing.start && namesPeople(said.text);
+    const coordinate = toks.slice(said.end, thing.start).every((t) => ["and", "or"].includes(t.word) || ARTICLES.has(t.word)) && said.end <= thing.start && namesPeople(said.text) && !inflected(said.text);
     const scene = said.start < opens && clauseStart(said.start) !== home;
     const mutual = said.text.split(" ").some((_, i, ws) => phraseOf(NO_TOPIC.pairs, ws, i) > 0);
     if (beside || who && !asksFor(thing.start) && !coordinate && !scene && !mutual)

@@ -475,6 +475,12 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["kids of friends of gus bosses", form({ start: "Gus", steps: "bosses, friends, kids" })],
     // with a verb or a question word the words are a sentence, and are read in its order
     ["who are the friends of Ada Vale kids", form({ start: "Ada Vale", steps: "friends, kids" })],
+    // a verb form before the group is said of it, and is no second group
+    ["who employed the villains", form({ start: "antagonist", steps: "boss" })],
+    ["who hired the kids", form({ start: "child", steps: "boss" })],
+    // "dated or had affairs": the word straight after the group is a verb, whatever the list ends on
+    ["who have the villains dated or had affairs with", form({ start: "antagonist", steps: "dated or affairs" })],
+    ["who did the kids date or have affairs with", form({ start: "child", steps: "date or affairs" })],
     // a clause with two auxiliaries is a step as one with one is
     ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
     ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],

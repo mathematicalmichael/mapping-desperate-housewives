@@ -1203,7 +1203,7 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
     // "the family feuds": after an article, a word straight before one that names
     // people describes them, and is not a group of its own.
     const next = phrases.find((p) => p.start === i + 1);
-    if (i > 0 && !t.comma && next && namesPeople(next.text)) return 0;
+    if (i > 0 && !t.comma && next && namesPeople(toks[i + 1]!.core)) return 0;
     return i === lead || toks[i - 1]?.word === "the" ? 1 : 0;
   };
   const first = (from: number, to: number): number => {
@@ -1284,7 +1284,8 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   // for any of the kids": not "which villains killed someone", whose answer is villains).
   const beside = thing.start === at && said.start === thing.end && namesPeople(said.text) && !toks[thing.end - 1]!.comma;
   // "the villains and the housewives": two groups side by side, neither said of the other.
-  const coordinate = toks.slice(said.end, thing.start).every((t) => ["and", "or"].includes(t.word) || ARTICLES.has(t.word)) && said.end <= thing.start && namesPeople(said.text);
+  // A verb form before the group is said of it ("who employed the housewives").
+  const coordinate = toks.slice(said.end, thing.start).every((t) => ["and", "or"].includes(t.word) || ARTICLES.has(t.word)) && said.end <= thing.start && namesPeople(said.text) && !inflected(said.text);
   // Nor is a kind word from before the question opened, in a clause the group is not in.
   const scene = said.start < opens && clauseStart(said.start) !== home;
   // Nor one said with a reciprocal ("who worked together as coworkers"): that is said
