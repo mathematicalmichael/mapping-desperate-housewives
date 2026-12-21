@@ -436,6 +436,7 @@ A caller sees them in `unread`, and the benchmark counts the answer as abstained
 Three classes of words are passed over here as they were before: the words that say "of any kind" ("kind", "sort", "type", "way", "manner", "whatever", "whatsoever", "somehow"), the words that say it holds of each one named ("alike", "equally", "likewise"), and what the speaker says of themselves ("I mean", "I'm wondering").
 Words before the question opens set the scene and are not counted.
 A word the schema has only inside a phrase is not read where the phrase is not said: "payroll" is read in "on the payroll of Bree" and said back in "on Bree's payroll".
+A word the rules read only inside a phrase that names no topic ("took place", "turned up") is not read next to a name outside that phrase: "who took Bree" says "took" back.
 
 When this was added, 601 of the 7,476 training questions then in `train/questions.jsonl` were answered with every kind, and 366 of those had words said back: 143 were labelled with a kind the rules did not read ("pals", "buddies", "offspring", "kin", "befriended"), 202 were not about relationships at all ("who plays Gabrielle Solis"), and 21 did ask for every kind, in words such as "circle" and "contacts", and were the cost.
 The kind words in the first group that a dictionary gives as synonyms of a term are in `../data/schema.json` since.

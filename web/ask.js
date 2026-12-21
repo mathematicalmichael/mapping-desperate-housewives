@@ -4076,11 +4076,14 @@
     ...FURTHER,
     ..."most fewest least many than both common mutual same share shares shared each other single among with without whose out not children people men women during including".split(" "),
     ...AT_LARGE,
-    ...Object.values(NO_TOPIC).flat(2).filter((w) => !isStopword(w)),
+    ...Object.values(NO_TOPIC).flat().filter((p) => p.length === 1).flat(),
     ...NO_TOPIC_ALONE,
     ...AFTER_A_REQUEST,
     ...BEFORE_WHAT_IS_ASKED
   ]);
+  var PHRASES_OF_SEVERAL = Object.values(NO_TOPIC).flat().filter((p) => p.length > 1);
+  var ONLY_IN_A_PHRASE = new Set(PHRASES_OF_SEVERAL.flat().filter((w) => !isStopword(w) && !RULE_WORDS.has(w)));
+  reads(ONLY_IN_A_PHRASE);
   var handOn = (r, calls) => {
     const { respelt, unread } = r.spelt;
     if (!respelt.length && !unread.length)
@@ -4138,7 +4141,8 @@
     const { at, sure } = opening(toks);
     const speaker = (t) => t?.word.split(" ")[0] === "i";
     const ofSpeaker = (i) => speaker(toks[i - 1]) || speaker(toks[i - 2]);
-    const passed = (t, i) => !t.inMention && /^[a-z]+$/.test(t.word) && !isStopword(t.word) && (!isRead(t.word) || !t.kind && phraseWordOnly(t.word) && !RULE_WORDS.has(t.word)) && !NAMES_NO_KIND.has(t.word) && toKind(t.core) === undefined && !toGroup(t.core) && !ofSpeaker(i);
+    const outside = (i) => ONLY_IN_A_PHRASE.has(toks[i].word) && (!!toks[i - 1]?.inMention || !!toks[i + 1]?.inMention) && !PHRASES_OF_SEVERAL.some((p) => p.some((w, k) => w === toks[i].word && p.every((x, j) => toks[i - k + j]?.word === x)));
+    const passed = (t, i) => !t.inMention && /^[a-z]+$/.test(t.word) && !isStopword(t.word) && (!isRead(t.word) || outside(i) || !t.kind && phraseWordOnly(t.word) && !RULE_WORDS.has(t.word)) && !NAMES_NO_KIND.has(t.word) && toKind(t.core) === undefined && !toGroup(t.core) && !ofSpeaker(i);
     return [...new Set(toks.filter((t, i) => (!sure || i >= at) && passed(t, i)).map((t) => t.word))];
   }
   function ruled(kg, question) {

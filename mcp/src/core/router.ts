@@ -1626,8 +1626,15 @@ declare([
   ..."most fewest least many than both common mutual same share shares shared each other single among with without whose out not children people men women during including".split(" "),
   // Of the phrases that name no topic, the words that are not filler anywhere else:
   // "snow" is not "show" mistyped because "show up" is listed.
-  ...AT_LARGE, ...Object.values(NO_TOPIC).flat(2).filter((w) => !isStopword(w)), ...NO_TOPIC_ALONE, ...AFTER_A_REQUEST, ...BEFORE_WHAT_IS_ASKED,
+  ...AT_LARGE, ...Object.values(NO_TOPIC).flat().filter((p) => p.length === 1).flat(), ...NO_TOPIC_ALONE, ...AFTER_A_REQUEST, ...BEFORE_WHAT_IS_ASKED,
 ]);
+/** The words read only inside a phrase that names no topic: "took" in "took place",
+ *  "turned" in "turned up". The speller knows them. Outside the phrase and next to a name
+ *  such a word is what the question says of that person, and the rules do not read it:
+ *  "who turned Ada Vale in" is not answered as if every word had been read. */
+const PHRASES_OF_SEVERAL = Object.values(NO_TOPIC).flat().filter((p) => p.length > 1);
+const ONLY_IN_A_PHRASE = new Set(PHRASES_OF_SEVERAL.flat().filter((w) => !isStopword(w) && !RULE_WORDS.has(w)));
+reads(ONLY_IN_A_PHRASE);
 
 /** The calls as the reader of a question hands them on: with the mistyped words it read
  *  and those it could not, so that the result says so. */
@@ -1715,8 +1722,11 @@ function kindNotRead(r: Reading, calls: ToolCall[]): string[] {
   // "I mean", "I'm wondering", "I just think": the word after "I", and the one after that.
   const speaker = (t: Tok | undefined) => t?.word.split(" ")[0] === "i";
   const ofSpeaker = (i: number) => speaker(toks[i - 1]) || speaker(toks[i - 2]);
+  // A word read only inside a phrase, next to a name where that phrase does not stand.
+  const outside = (i: number) =>
+    ONLY_IN_A_PHRASE.has(toks[i]!.word) && (!!toks[i - 1]?.inMention || !!toks[i + 1]?.inMention) && !PHRASES_OF_SEVERAL.some((p) => p.some((w, k) => w === toks[i]!.word && p.every((x, j) => toks[i - k + j]?.word === x)));
   const passed = (t: Tok, i: number) =>
-    !t.inMention && /^[a-z]+$/.test(t.word) && !isStopword(t.word) && (!isRead(t.word) || (!t.kind && phraseWordOnly(t.word) && !RULE_WORDS.has(t.word))) && !NAMES_NO_KIND.has(t.word) && toKind(t.core) === undefined && !toGroup(t.core) && !ofSpeaker(i);
+    !t.inMention && /^[a-z]+$/.test(t.word) && !isStopword(t.word) && (!isRead(t.word) || outside(i) || (!t.kind && phraseWordOnly(t.word) && !RULE_WORDS.has(t.word))) && !NAMES_NO_KIND.has(t.word) && toKind(t.core) === undefined && !toGroup(t.core) && !ofSpeaker(i);
   return [...new Set(toks.filter((t, i) => (!sure || i >= at) && passed(t, i)).map((t) => t.word))];
 }
 

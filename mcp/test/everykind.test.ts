@@ -28,6 +28,16 @@ describe("kind words not read do not give an every-kind answer", () => {
     expect(unread("what colour is Ada Vale's car")).toEqual(["colour", "car"]);
   });
 
+  test("a word the rules read only inside a phrase is not read next to a name outside it", () => {
+    // "took place", "turned up" and "wound up" name no topic; the verbs alone say something.
+    expect(unread("who took Ada Vale")).toEqual(["took"]);
+    expect(unread("who turned Ada Vale in")).toEqual(["turned"]);
+    expect(unread("who wound Ada Vale")).toEqual(["wound"]);
+    // Inside the phrase, and away from the name, they are read as before.
+    expect(unread("who turned up with Ada Vale")).toBeUndefined();
+    expect(unread("taking every season together, who is Ada Vale connected to")).toBeUndefined();
+  });
+
   test("the answer says which words, and counts as not understood", () => {
     const [call] = route("who did Ada Vale mentor");
     const r = callTool(kg, call!);
