@@ -1,11 +1,26 @@
 import { describe, expect, test } from "bun:test";
-import { buildGraph, followRelationships, ownerPhrasesTurned, relationshipsOf, renderResult, routeByRules, RULES, seasonsInText, toKind, toSeasons, toShow } from "../src/core/index.ts";
+import { buildGraph, followRelationships, ownerPhrasesTurned, particlesJoined, relationshipsOf, renderResult, routeByRules, RULES, seasonsInText, toKind, toSeasons, toShow } from "../src/core/index.ts";
 import type { Result } from "../src/core/index.ts";
 import { loadFromDisk } from "../src/node/disk.ts";
 import { fixture, RAW } from "./fixture.ts";
 
 const kg = fixture();
 const follow = (args: Record<string, unknown>) => followRelationships(kg, args);
+
+describe("a verb and its particle with the object between them are written in the schema's order", () => {
+  test.each([
+    ["who bumped them off", "who bumped off them"],
+    ["Who is bumping any of them off?", "Who is bumping off any of them?"],
+    ["who bumped Ben Vale off", "who bumped off Ben Vale"],
+    ["Fay bumps him off in season 2", "Fay bumps off him in season 2"],
+    // Not a noun phrase between, which is not told by its form, and not across a comma.
+    ["who bumped her husband off", "who bumped her husband off"],
+    ["who bumped into them, off the record", "who bumped into them, off the record"],
+    ["who bumped off Ben Vale", "who bumped off Ben Vale"],
+  ])("%s", (typed, joined) => {
+    expect(particlesJoined(typed)).toBe(joined);
+  });
+});
 
 describe("a verb phrase that ends in \"the ... of\" is written in the schema's order", () => {
   test.each([
@@ -710,6 +725,9 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["Ada Vale's family: parents, kids and siblings. How many friends do they have?", form({ start: "Ada Vale", steps: "family, friends", show: "count" })],
     // not a list of another type, which is a step
     ["Ada Vale's family, and the bosses and staff of them. Who did they date?", form({ start: "Ada Vale", steps: "family, bosses or staff, date" })],
+    // a verb and its particle with the object between them
+    ["Ada Vale's friends. Who bumped them off?", form({ start: "Ada Vale", steps: "friends, killed by" })],
+    ["who bumped Ben Vale off", [{ name: "relationships_of", arguments: { character: "Ben Vale", kind: "killed by" } }]],
     // the same of a regular verb, whose past the schema does not list
     ["who caused the death of Ben Vale", [{ name: "relationships_of", arguments: { character: "Ben Vale", kind: "killed by" } }]],
     ["whose death did Fay Brook cause", [{ name: "relationships_of", arguments: { character: "Fay Brook", kind: "victims" } }]],

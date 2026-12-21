@@ -651,6 +651,30 @@ export function ownerPhrasesTurned(text: string): string {
   return out;
 }
 
+/** The particles of English verbs ("bump off", "do in"): for reading a verb of the
+ *  schema and its particle where the object stands between them. */
+const PARTICLES = new Set(["off", "out", "in", "up", "down", "away", "over"]);
+/** A pronoun as the object of a verb, alone or as some of several ("any of them"). */
+const OBJECT_PRONOUN = /^(?:(?:any|all|each|one|some|both|none|either|neither)\s+of\s+)?(?:them|him|her|it|us|me|you)$/i;
+/** The schema's verbs of two words, a verb and its particle, of a term that states the
+ *  subject of its verbs. */
+const PARTICLE_VERBS = SCHEMA.terms.filter((t) => t.subject).flatMap((t) => t.phrases ?? []).map((p) => words(p)).filter((w) => w.length === 2 && PARTICLES.has(w[1]!));
+
+/** A verb and its particle with the object between them, written in the schema's order:
+ *  "who bumped them off" -> "who bumped off them", "bumped Ben Vale off" -> "bumped off
+ *  Ben Vale". The object is a pronoun or a name (words with a capital), the two things
+ *  English puts there that are told by their form. */
+export function particlesJoined(text: string): string {
+  let out = text;
+  for (const [verb, particle] of PARTICLE_VERBS) {
+    const v = verb!;
+    const V = [v, `${v}s`, `${v}ing`, ...(v.endsWith("e") ? [`${v.slice(0, -1)}ing`, `${v}d`] : [`${v}ed`])].join("|");
+    out = out.replace(new RegExp(`\\b(${V})\\s+((?:[^\\s,.;:?!]+\\s+){0,2}?[^\\s,.;:?!]+)\\s+${particle}\\b`, "gi"), (all, verbForm: string, object: string) =>
+      OBJECT_PRONOUN.test(object) || object.split(/\s+/).every((w) => /^[A-Z]/.test(w)) ? `${verbForm} ${particle} ${object}` : all);
+  }
+  return out;
+}
+
 /** "mother-in-law", "brother in law", "in-laws": one kind, however it is hyphenated. */
 export const IN_LAW = /\b(?:(?:step)?(?:mother|father|sister|brother|son|daughter|parents?)[- ]in[- ]laws?|in-?laws?)\b/gi;
 
