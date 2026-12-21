@@ -157,6 +157,8 @@ A preposition or conjunction that the search keeps in a topic names none alone: 
 Not those that set a time ("after", "before", "since"), nor "against" and "over", which can say how things stand ("which marriages are over").
 The verb of a request names no topic where it stands first, with no question word before it, and straight before what is asked for: "rattle off the villains", "dig up every feud", "fetch me all the marriages".
 That is read from the position, so the verb need not be listed; "who rattled the villains" and "blackmail in season 3" stay searches.
+After what is asked for, a clause about what the asker will or should do says nothing of the story and ends the question: "who are the villains I should expect", "the bad guys we'll run into in season 2".
+That is read from "I" or "we" with "should", "can", "could", "would", "may", "am", "are" or a shortened verb ("I'm", "we'll", "I'd") straight after; "the villains I think died" says more than a list does and stays a search, as does a clause that names a kind or a group itself.
 What a question asks to have listed may be said by a phrase ("who went out with who"), and what stands before such a question is still the scene.
 
 A question that says something was so and names no kind is not a list of characters: "what took place in season 3" stays a search.

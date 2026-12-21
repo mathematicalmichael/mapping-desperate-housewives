@@ -35,6 +35,12 @@ describe("words about the list itself name no topic", () => {
     ["between which characters did a marriage exist", relationships({ kind: "marriage" })],
     ["which affairs are on the books", relationships({ kind: "affairs" })],
     ["which marriages can be found in season 2", relationships({ kind: "marriages", season: 2 })],
+    // A clause about the speaker after what is asked for says nothing of the story.
+    ["who are the villains I should expect", characters({ group: "villains" })],
+    ["who are the kids we'll run into in season 2", characters({ group: "kids", season: 2 })],
+    ["who are the villains I can look forward to", characters({ group: "villains" })],
+    ["who are the villains I think died", search("villains think died")],
+    ["who are the kids we saw get arrested", search("kids saw arrested")],
     // A preposition or conjunction alone.
     ["who is listed as a villain", characters({ group: "villain" })],
     ["the marriages across seasons 1 to 2", relationships({ kind: "marriages", season: "1-2" })],

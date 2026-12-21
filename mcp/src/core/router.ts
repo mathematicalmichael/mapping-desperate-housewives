@@ -1453,6 +1453,14 @@ const CARRIES = ["having", "carry|carries|carried|carrying on", "conduct|conduct
  *  time ("after", "before", "since"), which a season not read would hide behind, nor
  *  "against" and "over", which can say how things stand ("which marriages are over"). */
 const NO_TOPIC_ALONE = new Set(["as", "across", "through", "among", "amongst", "into", "within", "if", "than"]);
+/** The one who asks, as the subject of a clause, and what follows where the clause says
+ *  what the asker will, should or is about to do: "I should expect", "we'll run into",
+ *  "I'm dealing with". Not what the asker saw or thinks, which may tell of the story.
+ *  "Will", "must", "might" and "need" are left out: the speller would no longer know
+ *  "mist" for "most", or "ill" for "kill", if they were words the rules read. */
+const SPEAKER = new Set(["i", "we"]);
+const WILL_OR_SHOULD = new Set(["should", "would", "can", "could", "may", "ll", "m", "re", "d", "am", "are"]);
+declare(WILL_OR_SHOULD);
 /** What may stand between the verb of a request and what it asks for: "pull up every",
  *  "run through all", "fetch me the". */
 const AFTER_A_REQUEST = new Set(["up", "out", "off", "through", "over", "me"]);
@@ -1545,6 +1553,14 @@ function listCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
     if (NO_TOPIC_ALONE.has(ws[i]!) || UNNAMED.has(ws[i]!)) {
       i++;
       continue;
+    }
+    // "the villains I should expect", "the bad guys we'll run into": after what is asked
+    // for, a clause about what the speaker will or should do says nothing of the story. It
+    // ends the question, unless it names a kind or a group itself. "The villains I think
+    // died" says more than a list does, and its words are read as any others.
+    if (named.length && SPEAKER.has(ws[i]!) && !owned.has(i) && WILL_OR_SHOULD.has(ws[i + 1] ?? "")) {
+      if (ws.slice(i + 1).some((w) => !isStopword(w) && (toKind(w) !== undefined || !!toGroup(w, groups)))) return undefined;
+      break;
     }
     // "the bad guys": a group said in more than one word, which the schema lists too.
     const together = groupPhraseLength(ws, i);

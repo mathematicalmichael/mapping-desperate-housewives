@@ -3933,6 +3933,9 @@
   var IN_FULL = ["full", "complete", "whole", "entire", "comprehensive", "exhaustive", "combined", "single", "only", "solely", "purely", "strictly", "specifically", "simply"];
   var CARRIES = ["having", "carry|carries|carried|carrying on", "conduct|conducts|conducted|conducting", "engage|engages|engaged|engaging in", "locked in", "caught up in"];
   var NO_TOPIC_ALONE = new Set(["as", "across", "through", "among", "amongst", "into", "within", "if", "than"]);
+  var SPEAKER = new Set(["i", "we"]);
+  var WILL_OR_SHOULD = new Set(["should", "would", "can", "could", "may", "ll", "m", "re", "d", "am", "are"]);
+  declare(WILL_OR_SHOULD);
   var AFTER_A_REQUEST = new Set(["up", "out", "off", "through", "over", "me"]);
   var BEFORE_WHAT_IS_ASKED = new Set(["every", "all", "each", "the", "a", "an", "any"]);
   var spelt = (list) => list.flatMap((p) => p.split(" ").reduce((all, alts) => all.flatMap((a) => alts.split("|").map((w) => [...a, w])), [[]]));
@@ -3994,6 +3997,11 @@
       if (NO_TOPIC_ALONE.has(ws[i]) || UNNAMED.has(ws[i])) {
         i++;
         continue;
+      }
+      if (named.length && SPEAKER.has(ws[i]) && !owned.has(i) && WILL_OR_SHOULD.has(ws[i + 1] ?? "")) {
+        if (ws.slice(i + 1).some((w) => !isStopword(w) && (toKind(w) !== undefined || !!toGroup(w, groups))))
+          return;
+        break;
       }
       const together = groupPhraseLength(ws, i);
       if (together) {
