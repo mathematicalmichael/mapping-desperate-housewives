@@ -820,6 +820,12 @@ function chainAt(toks: Tok[], at: Thing): { steps: string[]; used: Set<number> }
       s -= 2;
       continue;
     }
+    // "someone on Bree's staff", "anyone among her kids": a person word joined to the
+    // people reached by "on" or "among" is one of them.
+    if (steps.length && s >= 2 && plain(toks[s - 1]) && ["on", "among", "amongst"].includes(toks[s - 1]!.word) && plain(toks[s - 2]) && SOMEONE.has(toks[s - 2]!.word) && !toks[s - 2]!.comma) {
+      s -= 2;
+      continue;
+    }
     if (clauseBefore()) continue;
     // "the enemies of ...": the one step that ends just before "of" ("the ex husbands of",
     // not "married friends of").

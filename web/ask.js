@@ -3388,6 +3388,10 @@
         s -= 2;
         continue;
       }
+      if (steps.length && s >= 2 && plain(toks[s - 1]) && ["on", "among", "amongst"].includes(toks[s - 1].word) && plain(toks[s - 2]) && SOMEONE.has(toks[s - 2].word) && !toks[s - 2].comma) {
+        s -= 2;
+        continue;
+      }
       if (clauseBefore())
         continue;
       let j = s - 1;

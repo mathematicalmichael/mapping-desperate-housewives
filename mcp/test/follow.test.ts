@@ -574,6 +574,9 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     // "at odds" with its "with" moved to the front
     ["with whom were Fay Brook's staff at odds", form({ start: "Fay Brook", steps: "staff, at odds" })],
     ["with which characters were the sons and daughters of anyone who employed Gus at odds", form({ start: "Gus", steps: "boss, sons or daughters, at odds" })],
+    // a person word joined to the people reached by "on" or "among" is one of them
+    ["which people shared a workplace with a colleague of someone on Fay Brook's staff", form({ start: "Fay Brook", steps: "staff, colleague, workplace" })],
+    ["who dated anyone among Ada Vale's friends", form({ start: "Ada Vale", steps: "friends, dated" })],
     // a clause with two auxiliaries is a step as one with one is
     ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
     ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
