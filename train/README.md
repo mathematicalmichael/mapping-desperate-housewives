@@ -44,3 +44,31 @@ That is a ceiling: a model that learnt its labels perfectly would score no highe
 
 Every use of `cactus-compute` goes through `train/cactus.sh`, which turns its usage reporting off and refuses to run if it is on.
 The environment is managed with `uv` (`train/pyproject.toml`, `train/uv.lock`).
+
+## The size of the built file
+
+The model file the app ships, `web/vendor/cactus/needle3.cact`, is 35.3 MB.
+`cactus build --lora` writes a 63.4 MB file for the same model with an adapter merged in.
+The adapter is not the reason: it is added into weights the model already has.
+The published file stores 115 of its weight matrices at 2 bits a weight and 7 at 4 bits; the local build writes all of them at 4 bits.
+`train/pack.py` reads the width of every tensor from the published file and writes the checkpoint at those widths.
+With no adapter it gives the published file back: 576 of its 580 tensors byte for byte, the other four differing in 2 to 7 bytes of 3.76 million.
+
+```
+train/cactus.sh --python train/pack.py --out train/out/base.w2.cact --compare
+train/cactus.sh --python train/pack.py --lora train/out/NAME.safetensors --out train/out/NAME.w2.cact
+train/cactus.sh --python train/pack.py --lora train/out/NAME.safetensors --tuned-bits 4 --out train/out/NAME.w24.cact
+```
+
+`--tuned-bits 4` keeps 4 bits for the 100 attention matrices the adapter changes and the published 2 bits for the rest.
+Training rounds the weights to 4 bits on every step, so an adapter learns changes that survive 4-bit rounding, not 2-bit.
+On the 732 written questions kept out of every training file (correct / abstained / wrong, the rules at 95.2 / 2.0 / 2.7):
+
+| Packing | Size | `ft-closed-p10-typos-e4-lr30.e3` | `ft-closed-p40-typos-e2-lr30` |
+| --- | --- | --- | --- |
+| every matrix at 4 bits (`cactus build`) | 63.4 MB | 94.8 / 0.3 / 4.9 | 95.8 / 0.0 / 4.2 |
+| 4 bits for the matrices the adapter changes | 44.3 MB | 94.5 / 0.1 / 5.3 | 96.0 / 0.0 / 4.0 |
+| the published widths | 35.3 MB | 88.3 / 1.4 / 10.4 | 91.5 / 0.5 / 7.9 |
+
+A file with those matrices at 3 bits (49.4 MB) loads, but the engine had not finished the 732 questions after 35 minutes, against 14 for the others, so it was not scored.
+Training with the weights rounded to the published widths has not been tried.
