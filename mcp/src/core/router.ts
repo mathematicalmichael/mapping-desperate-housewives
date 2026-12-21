@@ -417,7 +417,20 @@ const NONE = new Set(["never", "no", "without", "none", "nobody", "zero"]);
 const isNot = (w: string): boolean => w === "not" || (/n ?t$/.test(w) && AUXILIARY.has(w.replace(/ ?n ?t$/, "")));
 
 /** The words that put a name in its own phrase: "to Bree and to Susan". */
-const BEFORE_A_NAME = new Set(["of", "to", "with", "by", "among", "for", "from"]);
+const BEFORE_A_NAME = new Set(["of", "to", "with", "by", "among", "for", "from", "in", "around"]);
+/** Words that say one of those named comes before the other in a count: "whose friends
+ *  outnumber the other's", "who comes out ahead", "who comes out on top", "who tops it". */
+const AHEAD = ["outnumber", "outnumbers", "outnumbered", "outnumbering", "ahead", "top", "tops", "leaderboard"];
+/** Words that say the same people stand in two places: "where do the two lists overlap",
+ *  "linked to Bree and Susan alike", "which names show up twice". */
+const IN_BOTH = ["overlap", "overlaps", "overlapping", "intersect", "intersects", "intersection", "alike", "twice"];
+/** Phrases that say a thing of each one named. They ask for the people each has only
+ *  where the question asks for people: "who is tied to the two of them", not "how are
+ *  the two of them tied". */
+const OF_EACH = ["as well as", "at once", "the two of them", "the pair of them", "every one of them", "all of them"];
+/** The words that ask for people. */
+const ASKS_PEOPLE = new Set(["who", "whom", "whose", "anyone", "anybody", "everyone", "everybody", "people", "characters", "names"]);
+declare([...AHEAD, ...IN_BOTH, ...OF_EACH.flatMap((p) => p.split(" "))]);
 /** "all three of them": a number that makes "all" mean what "both" means of two. */
 const SEVERAL = new Set(["three", "four", "five", "six", "3", "4", "5", "6"]);
 
@@ -454,11 +467,18 @@ function cueOf(toks: Tok[], named: Mention[]): { show: Cue; fewest?: true } | un
   };
   if (people === 0 && negated()) return { show: "none" };
   if (w.some((x, i) => (x === "fewest" || x === "least") && w[i - 1] !== "at") || ranks(SMALLEST, SMALLER)) return { show: "rank", fewest: true };
-  if (w.some((x, i) => x === "most" && w[i - 1] !== "at") || ranks(BIGGEST, BIGGER)) return { show: "rank" };
+  if (w.some((x, i) => x === "most" && w[i - 1] !== "at") || ranks(BIGGEST, BIGGER) || has(...AHEAD)) return { show: "rank" };
   if (pair("how", "many") || pair("number", "of")) return { show: "count" };
   if (people < 2) return undefined;
-  if (has("both", "common", "mutual", "same")) return { show: "common" };
-  if (has("share", "shares", "shared") && !w.some((x) => ONE_TIE.has(x))) return { show: "common" };
+  if (has("both", "common", "mutual", "same", ...IN_BOTH)) return { show: "common" };
+  // "Who do Bree and Susan share a connection with" asks for people; "what connection do
+  // Bree and Susan share" asks for the one between the two.
+  const asksPeople = !has("how") && w.some((x) => ASKS_PEOPLE.has(x));
+  if (has("share", "shares", "shared") && (asksPeople || !w.some((x) => ONE_TIE.has(x)))) return { show: "common" };
+  const said = w.join(" ");
+  if (asksPeople && OF_EACH.some((p) => ` ${said} `.includes(` ${p} `))) return { show: "common" };
+  // "Bree, Susan and Edie all": what follows is said of each of them.
+  if (asksPeople && toks.some((t, i) => t.word === "all" && !!toks[i - 1]?.inMention && named.some((m) => m.end === i))) return { show: "common" };
   // "each" of them, where "each other" is the pair; "all three".
   if (w.some((x, i) => (x === "each" && w[i + 1] !== "other") || (x === "all" && SEVERAL.has(w[i + 1] ?? "")))) return { show: "common" };
   // "connected to Bree and to Susan": the same word before each name asks the question

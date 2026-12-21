@@ -3030,7 +3030,12 @@
   var EVERYONE2 = new Set(["any", "anyone", "anybody", "everyone", "everybody", "all", "every", "the", "other", "others"]);
   var NONE = new Set(["never", "no", "without", "none", "nobody", "zero"]);
   var isNot = (w) => w === "not" || /n ?t$/.test(w) && AUXILIARY.has(w.replace(/ ?n ?t$/, ""));
-  var BEFORE_A_NAME = new Set(["of", "to", "with", "by", "among", "for", "from"]);
+  var BEFORE_A_NAME = new Set(["of", "to", "with", "by", "among", "for", "from", "in", "around"]);
+  var AHEAD = ["outnumber", "outnumbers", "outnumbered", "outnumbering", "ahead", "top", "tops", "leaderboard"];
+  var IN_BOTH = ["overlap", "overlaps", "overlapping", "intersect", "intersects", "intersection", "alike", "twice"];
+  var OF_EACH = ["as well as", "at once", "the two of them", "the pair of them", "every one of them", "all of them"];
+  var ASKS_PEOPLE = new Set(["who", "whom", "whose", "anyone", "anybody", "everyone", "everybody", "people", "characters", "names"]);
+  declare([...AHEAD, ...IN_BOTH, ...OF_EACH.flatMap((p) => p.split(" "))]);
   var SEVERAL = new Set(["three", "four", "five", "six", "3", "4", "5", "6"]);
   function cueOf(toks, named) {
     const people = named.length;
@@ -3069,15 +3074,21 @@
       return { show: "none" };
     if (w.some((x, i) => (x === "fewest" || x === "least") && w[i - 1] !== "at") || ranks(SMALLEST, SMALLER))
       return { show: "rank", fewest: true };
-    if (w.some((x, i) => x === "most" && w[i - 1] !== "at") || ranks(BIGGEST, BIGGER))
+    if (w.some((x, i) => x === "most" && w[i - 1] !== "at") || ranks(BIGGEST, BIGGER) || has(...AHEAD))
       return { show: "rank" };
     if (pair("how", "many") || pair("number", "of"))
       return { show: "count" };
     if (people < 2)
       return;
-    if (has("both", "common", "mutual", "same"))
+    if (has("both", "common", "mutual", "same", ...IN_BOTH))
       return { show: "common" };
-    if (has("share", "shares", "shared") && !w.some((x) => ONE_TIE.has(x)))
+    const asksPeople = !has("how") && w.some((x) => ASKS_PEOPLE.has(x));
+    if (has("share", "shares", "shared") && (asksPeople || !w.some((x) => ONE_TIE.has(x))))
+      return { show: "common" };
+    const said = w.join(" ");
+    if (asksPeople && OF_EACH.some((p) => ` ${said} `.includes(` ${p} `)))
+      return { show: "common" };
+    if (asksPeople && toks.some((t, i) => t.word === "all" && !!toks[i - 1]?.inMention && named.some((m) => m.end === i)))
       return { show: "common" };
     if (w.some((x, i) => x === "each" && w[i + 1] !== "other" || x === "all" && SEVERAL.has(w[i + 1] ?? "")))
       return { show: "common" };
