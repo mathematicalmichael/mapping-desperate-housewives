@@ -589,6 +589,9 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["Ada Vale's kids. Who employed somebody on that list?", form({ start: "Ada Vale", steps: "kids, boss" })],
     ["Ada Vale's friends. Who did anyone in that lot kill?", form({ start: "Ada Vale", steps: "friends, victims" })],
     ["Ada Vale's friends: who are the kids of any of those?", form({ start: "Ada Vale", steps: "friends, kids" })],
+    // "by" straight after a verb of a directed kind names who did it, not how it came about
+    ["which people were done away with by a friend of Ada Vale", form({ start: "Ada Vale", steps: "friend, victims" })],
+    ["who was done away with by a date of Ada Vale in season 2", form({ start: "Ada Vale", steps: "date, victims", seasons: 2 })],
     // a noun with its article straight after the person word is the subject of the verb after the name
     ["who was in conflict with anyone that a child of Ben Vale has dated", form({ start: "Ben Vale", steps: "child, dated, conflict" })],
     ["who killed anyone that a friend of Ada Vale worked for", form({ start: "Ada Vale", steps: "friend, boss, killed by" })],

@@ -396,7 +396,8 @@ const LIVED = new Set(["went", "go", "goes", "going", "gone", "been", "got", "ge
  *  beside them. Their `kind` is taken off, so that nothing reads them as one.
  *    - How it came about: a kind word that names no people, after "through", "via" or
  *      "by", once a kind has been said: "ex-wives of Bree through divorce", "the former
- *      spouse, by divorce, of ...", "friends through work".
+ *      spouse, by divorce, of ...", "friends through work". Not after the verb of a
+ *      directed kind, where "by" names who did it: "done away with by a friend of".
  *    - The same kind again after "as", when a verb has said it: "who did Gus work for as
  *      an employee" says Gus's end of what "work for" asked for.
  *    - Examples: every kind word after "including", once a kind has been said. "The
@@ -423,7 +424,10 @@ function describing(toks: Tok[]): Tok[] {
     while (plain(toks[k]) && (ARTICLES.has(toks[k]!.word) || QUANTIFIERS.has(toks[k]!.word) || toks[k]!.word === "of")) k++;
     if (!toks[k]?.kind || toks[k]!.inMention) continue;
     const said = phraseAt(toks, k);
-    if (MEANS.has(t.word) && !LIVED.has(toks[i - 1]!.word) && !namesPeople(said.text)) clear(said);
+    // "done away with by a friend of Ada": "by" straight after a verb of a directed kind
+    // names who did it, not how it came about.
+    const acted = t.word === "by" && toks[i - 1]!.kind ? phrasesOf(toks).find((p) => p.end === i) : undefined;
+    if (MEANS.has(t.word) && !LIVED.has(toks[i - 1]!.word) && !namesPeople(said.text) && !(acted && actEnds(acted.text))) clear(said);
     if (t.word !== "as") continue;
     const before = phrasesOf(toks).filter((p) => p.end <= i && oneClause(p.end - 1, i)).pop();
     const [a, b] = [before && toKind(before.text), toKind(said.text)];

@@ -3111,7 +3111,8 @@
       if (!toks[k]?.kind || toks[k].inMention)
         continue;
       const said = phraseAt2(toks, k);
-      if (MEANS.has(t.word) && !LIVED.has(toks[i - 1].word) && !namesPeople(said.text))
+      const acted = t.word === "by" && toks[i - 1].kind ? phrasesOf(toks).find((p) => p.end === i) : undefined;
+      if (MEANS.has(t.word) && !LIVED.has(toks[i - 1].word) && !namesPeople(said.text) && !(acted && actEnds(acted.text)))
         clear(said);
       if (t.word !== "as")
         continue;
