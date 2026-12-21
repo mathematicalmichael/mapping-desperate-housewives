@@ -881,6 +881,16 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["friendless villains", form({ start: "antagonist", steps: "friend", show: "none" })],
     ["neighbors nobody worked for", form({ start: "neighbor", steps: "employees", show: "none" })],
     ["among the villains, who is nobody's parent", form({ start: "antagonist", steps: "children", show: "none" })],
+    // an unnamed person straight before the verb, after the group, is its subject: the group is acted on
+    ["which villains went without anyone employing them", form({ start: "antagonist", steps: "boss", show: "none" })],
+    ["which of the villains had no one killing them", form({ start: "antagonist", steps: "killed by", show: "none" })],
+    ["which of the villains did nobody kill", form({ start: "antagonist", steps: "killed by", show: "none" })],
+    // in the passive that person is the one acted on, and the group acts
+    ["by which of the villains was no one employed", form({ start: "antagonist", steps: "employees", show: "none" })],
+    ["by which of the villains was nobody killed", form({ start: "antagonist", steps: "victims", show: "none" })],
+    ["which villains was nobody employed by", form({ start: "antagonist", steps: "employees", show: "none" })],
+    // with the person after the verb the group acts, as before
+    ["which villains killed nobody", form({ start: "antagonist", steps: "victims", show: "none" })],
     // that the role is denied changes nothing about whose it is
     ["which of the villains was not the boss of anyone", form({ start: "antagonist", steps: "employees", show: "none" })],
     ["which of the villains was never the boss of anyone", form({ start: "antagonist", steps: "employees", show: "none" })],

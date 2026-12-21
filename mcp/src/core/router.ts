@@ -964,6 +964,16 @@ function sided(toks: Tok[], text: string, of?: { start: number; end: number }, f
   const at = act.at;
   const by = toks[act.end]?.word === "by";
   if (!of) return act.ends[by || PASSIVE.has(toks[at - 1]?.word ?? "") ? 1 : 0]!;
+  // "anyone employing them", "did nobody kill": an unnamed person straight before the
+  // verb, after what is spoken of, is the verb's subject, and what is spoken of is acted
+  // on. In the passive that person is the one acted on: "by which of them was no one
+  // employed", "was nobody employed by".
+  const someone = subjectBefore(ws, at);
+  if (someone >= of.end) {
+    const be = ws[someone - 1] === "no" ? someone - 2 : someone - 1;
+    const passive = by || (!ws[at]!.endsWith("ing") && (PASSIVE.has(ws[at - 1] ?? "") || PASSIVE.has(ws[be] ?? "")));
+    return act.ends[passive ? 0 : 1]!;
+  }
   const before = of.end <= at;
   // A participle that is not in -ed is a passive where "be" stands straight before it,
   // or straight before what it is said of with the verb straight after: "were slain",

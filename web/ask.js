@@ -3559,6 +3559,12 @@
     const by = toks[act.end]?.word === "by";
     if (!of)
       return act.ends[by || PASSIVE.has(toks[at - 1]?.word ?? "") ? 1 : 0];
+    const someone = subjectBefore(ws, at);
+    if (someone >= of.end) {
+      const be = ws[someone - 1] === "no" ? someone - 2 : someone - 1;
+      const passive = by || !ws[at].endsWith("ing") && (PASSIVE.has(ws[at - 1] ?? "") || PASSIVE.has(ws[be] ?? ""));
+      return act.ends[passive ? 0 : 1];
+    }
     const before = of.end <= at;
     const strict = !toks[at].word.endsWith("ing") && !PERFECT.has(toks[at - 1]?.word ?? "") && (PASSIVE.has(toks[at - 1]?.word ?? "") || PASSIVE.has(toks[of.start - 1]?.word ?? "") && of.end === at);
     const passive = by || strict || toks[at].word.endsWith("ed") && !PERFECT.has(toks[at - 1]?.word ?? "") && (PASSIVE.has(toks[of.start - 1]?.word ?? "") || toks.slice(of.end, at).some((t) => PASSIVE.has(t.word)));
