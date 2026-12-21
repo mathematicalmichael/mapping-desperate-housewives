@@ -3359,12 +3359,59 @@
     return;
   }
   var AT_LARGE = new Set([...SPOKEN_OF, "everyone", "everybody", "anyone", "anybody", "cast"]);
+  var IS_THERE = ["show|shows|showed|showing up", "turn|turns|turned|turning up", "is|are|was|were|be|been seen|present|featured", "part of", "count|counts|counted as|among", "make|makes|made|making up"];
+  var WAS_SO = ["take|takes|took|taking place", "on record", "end|ends|ended|ending up", "wind|winds|wound|winding up", "as in"];
+  var WHOLE_SHOW = ["across|over|throughout the|its whole|entire series|show|run", "whole|entire series|show|run", "run of", "series", "throughout"];
+  var SEASONS_TOGETHER = ["at least one", "either one", "either", "inclusive"];
+  var spelt = (list) => list.flatMap((p) => p.split(" ").reduce((all, alts) => all.flatMap((a) => alts.split("|").map((w) => [...a, w])), [[]]));
+  var NO_TOPIC = { there: spelt(IS_THERE), so: spelt(WAS_SO), whole: spelt(WHOLE_SHOW), together: spelt(SEASONS_TOGETHER) };
+  var phraseOf = (phrases, ws, i) => Math.max(0, ...phrases.filter((p) => p.every((w, k) => ws[i + k] === w)).map((p) => p.length));
   function askedWords(r, groups) {
     const toks = tokens(r);
     const lists = (t) => AT_LARGE.has(t.word) || !isStopword(t.word) && (!!toGroup(t.word, groups) || toKind(t.word) !== undefined);
     const { at, sure } = opening(toks);
     const opens = at > 0 && (sure || !toks.slice(0, at).some(lists)) && toks.slice(at).some(lists);
-    return r.raw.slice(opens ? at : 0).flatMap((w) => words(w)).filter((w) => !isStopword(w));
+    return r.raw.slice(opens ? at : 0).flatMap((w) => words(w));
+  }
+  function listCall(kg, r) {
+    const withSeason = (args) => r.season !== undefined ? { ...args, season: r.season } : args;
+    const groups = new Set(kg.characters.map((c) => c.group));
+    const ws = askedWords(r, groups);
+    const named = [];
+    let listing = false;
+    let so = false;
+    for (let i = 0;i < ws.length; ) {
+      const [what, n] = Object.entries(NO_TOPIC).map(([k, ps]) => [k, phraseOf(ps, ws, i)]).reduce((a, b) => b[1] > a[1] ? b : a);
+      if (n) {
+        if (what === "so")
+          so = true;
+        i += n;
+        continue;
+      }
+      const run = phraseLength(ws, i);
+      const text = ws.slice(i, i + Math.max(run, 1)).join(" ");
+      i += Math.max(run, 1);
+      if (run < 2) {
+        if (LISTING.has(stem(text)))
+          listing = true;
+        if (isStopword(text) || LISTING.has(stem(text)) || AT_LARGE.has(text))
+          continue;
+      }
+      const group = run < 2 ? toGroup(text, groups) : undefined;
+      const kind = toKind(text);
+      if (!group && kind === undefined)
+        return;
+      const whole = kind ? text.split(" ").find((w) => WHOLE_KIND.has(stem(w))) : undefined;
+      named.push({ text: whole ?? text, group, kind, whole: !!whole });
+    }
+    if (!so && named.every((n) => n.group) && (named.length || listing || r.season !== undefined)) {
+      return { name: "list_characters", arguments: withSeason(named.length ? { group: named[0].text } : {}) };
+    }
+    const whole = named.find((n) => n.whole);
+    if (named.length && named.every((n) => n.whole || n.kind === null) && (whole || r.season !== undefined)) {
+      return { name: "list_relationships", arguments: withSeason(whole ? { kind: whole.text } : {}) };
+    }
+    return;
   }
   reads([
     ...LISTING_WORDS,
@@ -3396,7 +3443,9 @@
     ...OPENERS,
     ...SPOKEN_OF,
     ...FURTHER,
-    ..."most fewest least many than both common mutual same share shares shared each other single among with without whose out not children people men women".split(" ")
+    ..."most fewest least many than both common mutual same share shares shared each other single among with without whose out not children people men women".split(" "),
+    ...AT_LARGE,
+    ...Object.values(NO_TOPIC).flat(2).filter((w) => !isStopword(w))
   ]);
   var handOn = (r, calls) => {
     const { respelt, unread } = r.spelt;
@@ -3424,18 +3473,9 @@
       }
       return [relationshipsOf2(r, only.character, kindSaid(r))];
     }
-    const groups = new Set(kg.characters.map((c) => c.group));
-    const content = askedWords(r, groups);
-    const groupWord = content.find((w) => toGroup(w, groups));
-    if (content.every((w) => toGroup(w, groups) || LISTING.has(stem(w))) && (content.length || r.season !== undefined)) {
-      return [{ name: "list_characters", arguments: withSeason(groupWord ? { group: groupWord } : {}) }];
-    }
-    const anyKind = (w) => toKind(w) === null;
-    const names = (w) => WHOLE_KIND.has(stem(w)) && !!toKind(w);
-    const kindNamed = content.find(names);
-    if (content.length && content.every((w) => names(w) || anyKind(w) || LISTING.has(stem(w))) && (kindNamed || content.some(anyKind) && r.season !== undefined)) {
-      return [{ name: "list_relationships", arguments: withSeason(kindNamed ? { kind: kindNamed } : {}) }];
-    }
+    const list = listCall(kg, r);
+    if (list)
+      return [list];
     if (r.content.length && r.content.length <= 3) {
       const m = resolveName(kg, r.content.join(" "));
       if (m && (m.score >= 0.7 || m.score >= 0.55 && r.content.some((w) => nameLike(kg, w))))

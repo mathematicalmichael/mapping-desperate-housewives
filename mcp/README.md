@@ -111,6 +111,18 @@ Which words count is decided on the question itself, not on what was said before
   "The neighbors in season 2, who are they?" lists the neighbors, and there every word counts as before.
   What a question can name is a group, a kind of relationship, or people at large ("which characters", "everyone").
 
+Some phrases name no topic either, and a question made of them and of a group or a kind still asks for a list.
+They are four short lists in `router.ts`, matched as whole phrases, so "which weddings took place" is a list and "who took the kids" is a search.
+
+| The phrase says | Examples | So |
+|---|---|---|
+| only that someone is there | "show up", "turn up", "are seen", "are present", "part of", "count as", "counted among", "make up" | "which teens turn up in season 3" lists the teens |
+| only that a relationship was so | "took place", "on record", "ended up", "as in" | "which divorces are on record" lists the divorces |
+| the whole show | "across the whole series", "over its entire run" | no season is meant |
+| how the seasons named go together | "in either", "in at least one of them", "inclusive" | several seasons are read as any one of them already |
+
+A question that says something was so and names no kind is not a list of characters: "what took place in season 3" stays a search.
+
 ### A search says how many it found
 
 `search_story` returns its best matches, at most eight, and counts everything that matched: "Showing the best 8 of 32 relationships that mention "blackmail". Give a limit of 32 to see them all."
