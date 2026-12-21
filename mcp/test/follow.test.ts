@@ -568,6 +568,9 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["which characters were at odds with anyone who shared a workplace with a colleague of Fay Brook", form({ start: "Fay Brook", steps: "colleague, workplace, at odds with" })],
     ["which characters were at odds with someone who died at the hands of a son or daughter of Ben Vale", form({ start: "Ben Vale", steps: "son or daughter, victims, at odds with" })],
     ["the people who died at the hands of Fay Brook, who had they been feuding with", form({ start: "Fay Brook", steps: "victims, feuding" })],
+    // a phrase of belonging with "as" says the kind word after it of the person word
+    ["which people were killed by someone Ada Vale counts as a friend", form({ start: "Ada Vale", steps: "friend, victims" })],
+    ["who dated anyone Ada Vale regarded as an enemy", form({ start: "Ada Vale", steps: "enemy, dated" })],
     // a clause with two auxiliaries is a step as one with one is
     ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
     ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],

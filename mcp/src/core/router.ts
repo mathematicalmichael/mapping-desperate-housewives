@@ -795,6 +795,10 @@ function chainAt(toks: Tok[], at: Thing): { steps: string[]; used: Set<number> }
     if (before >= 0 && !toks[e - 1]!.comma) {
       let j = e;
       for (let n = 0; n < 5 && plain(toks[j]) && LIGHT.has(toks[j]!.word) && !toks[j]!.comma; n++) j++;
+      // "someone Bree counts as a friend", "anyone she regarded as an enemy": a phrase of
+      // belonging says the kind word after it of the person word.
+      const as = phraseOf(NO_TOPIC.there, toks.map((t) => (plain(t) ? t.word : "")), j);
+      if (as && toks[j + as - 1]!.word === "as") for (j += as; plain(toks[j]) && ARTICLES.has(toks[j]!.word); ) j++;
       if (toks[j]?.kind) {
         const p = phraseAt(toks, j);
         // "anyone Bree was the boss of", "whoever they were a mother to": the role is

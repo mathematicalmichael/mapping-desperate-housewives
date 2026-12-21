@@ -285,6 +285,7 @@ The rules read a question into the form by a closed set of signs (`formCall` in 
 | a possessive on a kind word, or "of" | a chain | "Bree's husband's enemies", "the kids of Paul's victims" |
 | a person word with a kind word in its clause | a step | "the people Bree has been married to", "whoever killed Rex", "someone employed by Gaby" |
 | the same, with one verb straight after "who" that only carries the kind word | the same step | "someone who died at the hands of Paul", "anyone who shared a workplace with a colleague of Lynette" |
+| a person word, the name, and a phrase of belonging with "as" before the kind word | the same step | "someone Tom counts as a friend", "anyone she regarded as an enemy" |
 | a kind word that names people straight before the name, and after the name only that the person has them ("has had", "made") or the same kind as a verb | a step: those people are the name's | "the bosses Lynette has had, who were they friends with", "the enemies Paul made", "who is a parent to the kids Bob has", "the spouses Bree divorced" |
 | a noun for people in the place of the person word | the same step: the graph records no sex, so the noun narrows nothing | "the men Susan was married to", "the guys Gaby had affairs with", "the folks Paul worked with" |
 | "one of", "any of", "some of" before the people a step reached | still those people, and what is said of the one is a step from them | "who dated someone who worked for one of Bree's kids", "whoever killed any of them" |

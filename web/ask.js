@@ -3367,6 +3367,10 @@
         let j = e;
         for (let n = 0;n < 5 && plain(toks[j]) && LIGHT.has(toks[j].word) && !toks[j].comma; n++)
           j++;
+        const as = phraseOf(NO_TOPIC.there, toks.map((t) => plain(t) ? t.word : ""), j);
+        if (as && toks[j + as - 1].word === "as")
+          for (j += as;plain(toks[j]) && ARTICLES.has(toks[j].word); )
+            j++;
         if (toks[j]?.kind) {
           const p = phraseAt2(toks, j);
           const then = toks[p.end + 1];
