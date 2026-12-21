@@ -6,7 +6,8 @@
 #
 # A model is scored with the tools of the training file its name carries (the longest of
 # spans, closed-typos, closed-n50, ...), and with the closed one's if it carries none. An adapter with no model file beside it is built first. Writes
-# train/out/fit.NAME.txt and train/out/bench.NAME.dev.txt, and keeps the model's answers
+# train/out/fit.NAME.txt, train/out/bench.NAME.dev.txt and the same for the dev questions
+# with typing errors (bench.NAME.typos-words.dev.txt, .typos-names.), and keeps the answers
 # in train/out/cache/. No GPU is needed; on a machine with many cores, as a job:
 #   lightning job run --machine CPU_X_16 --reuse-snapshot=false score-1 \
 #     "cd mapping-desperate-housewives && ./train/score.sh closed-e12 closed-e12-r64"
@@ -29,5 +30,9 @@ for name in "$@"; do
   grep -E "^== |exactly" "$out/fit.$name.txt" || true
   bun train/bench.ts --weights "$out/$name.cact" --tools "$out/$variant.tools.json" --split dev --jobs "$jobs" > "$out/bench.$name.dev.txt" 2>&1 || echo "bench failed for $name"
   grep -E "^== |written \(five|both answer" "$out/bench.$name.dev.txt" || true
+  for set in typos-words typos-names; do
+    bun train/bench.ts --weights "$out/$name.cact" --tools "$out/$variant.tools.json" --split dev --jobs "$jobs" --questions "eval/questions.$set.jsonl" > "$out/bench.$name.$set.dev.txt" 2>&1 || echo "bench on $set failed for $name"
+    echo "-- $set"; grep -E "^== |written \(five" "$out/bench.$name.$set.dev.txt" || true
+  done
 done
 echo "done $(date -u +%H:%M:%S)"
