@@ -515,6 +515,13 @@ describe("vocabulary", () => {
     expect(toKind("family (aunts, uncles and cousins)")?.label).toBe("family (aunts, uncles and cousins)");
   });
 
+  test("rivals are a kind of their own, and enemies the whole type", () => {
+    expect(toKind("rivals")?.kinds).toEqual(["rival"]);
+    expect(toKind("rivalries")?.label).toBe("antagonistic (rival)");
+    expect(toKind("enemies")?.kinds).toBeUndefined();
+    expect(toKind("enemies")?.label).toBe("antagonistic");
+  });
+
   test("words for two different kinds in one phrase are not read as either", () => {
     expect(toKind("sister friends")).toBeUndefined();
     expect(toKind("killer husband")).toBeUndefined();
