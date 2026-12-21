@@ -17,9 +17,11 @@ call, not the answer.
     python3 train/build_forms.py            # writes train/forms.jsonl and train/batches/
     python3 train/build_forms.py --regold   # after a change to the graph: work out the answers
                                             # of the forms already drawn again, and draw nothing
-    python3 train/build_forms.py --more     # a second draw of the same size, apart from the
-                                            # evaluation set and from the first draw: ids u-...,
-                                            # added to train/forms.jsonl, batches b16 to b30
+    python3 train/build_forms.py --more     # another draw of the same size, apart from the
+                                            # evaluation set and from every draw before it,
+                                            # added to train/forms.jsonl: the second has ids
+                                            # u-... and batches b16 to b30, the third v-... and
+                                            # b31 to b45
 """
 import json
 import math
@@ -136,24 +138,23 @@ def main():
         return regold(graph, kg)
     chars = kg.characters
     more = "--more" in sys.argv
-    seed = SEED + 1 if more else SEED
+    earlier = []
+    if more:
+        with open(OUT, encoding="utf-8") as f:
+            earlier = [json.loads(line) for line in f]
+    draw = len({f["id"][0] for f in earlier})  # 0 for the first draw, 1 for the second, ...
+    seed = SEED + draw
     rng = random.Random(seed)
 
     with open(os.path.join(ROOT, "eval", "forms.jsonl"), encoding="utf-8") as f:
         held = [json.loads(line) for line in f]
     taken = {same_question(f, f["family"] in SMALL) for f in held}
-    earlier = []
-    if more:
-        with open(OUT, encoding="utf-8") as f:
-            earlier = [json.loads(line) for line in f]
-        if any(f["id"].startswith("u-") for f in earlier):
-            sys.exit("the second draw is already in train/forms.jsonl")
-        taken |= {same_question(f, f["family"] in SMALL) for f in earlier if f["family"] in SIZES}
+    taken |= {same_question(f, f["family"] in SMALL) for f in earlier if f["family"] in SIZES}
 
     # Draw with the evaluation set's own code: more than needed, since some are left out.
     with tempfile.TemporaryDirectory() as tmp:
         drawn.SEED, drawn.OUT = seed, os.path.join(tmp, "forms.jsonl")
-        drawn.SIZES = {family: math.ceil(n * (3 if more else 1.5)) + 10 for family, n in SIZES.items()}
+        drawn.SIZES = {family: math.ceil(n * (1.5 + 1.5 * draw)) + 10 for family, n in SIZES.items()}
         argv, sys.argv = sys.argv, ["build_forms.py", "--draw"]
         try:
             drawn.main()
@@ -232,7 +233,7 @@ def main():
         for i, f in enumerate(mine):
             f.pop("split", None)
             f.pop("id", None)
-            numbered.append({"id": f"{'u' if more else 't'}-{family}-{i + 1:03d}", **f, "mark": marks(f)})
+            numbered.append({"id": f"{'tuvw'[draw]}-{family}-{i + 1:03d}", **f, "mark": marks(f)})
     clash = {same_question(f, f["family"] in SMALL) for f in numbered if f["family"] in SIZES} & taken
     if clash:
         sys.exit(f"{len(clash)} forms are also in the evaluation set")
@@ -244,7 +245,7 @@ def main():
     rng.shuffle(order)
     for b in range(BATCH_COUNT):
         mine = sorted(order[b::BATCH_COUNT])
-        with open(os.path.join(BATCHES, f"b{b + 1 + (BATCH_COUNT if more else 0):02d}.jsonl"), "w", encoding="utf-8") as f:
+        with open(os.path.join(BATCHES, f"b{b + 1 + BATCH_COUNT * draw:02d}.jsonl"), "w", encoding="utf-8") as f:
             f.write("".join(json.dumps(numbered[i], ensure_ascii=False) + "\n" for i in mine))
     by_family = {}
     for f in numbered:

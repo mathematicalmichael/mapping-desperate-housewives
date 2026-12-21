@@ -251,7 +251,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     # The questions of the second draw of forms (ids u-..., batches b16 on) are kept out of
     # the files that were made before it, which stay line for line as they were.
-    second = lambda row: row["id"].startswith("u-") or (row["id"].startswith("x-b") and int(row["id"][3:5]) > 15)  # noqa: E731
+    second = lambda row: row["id"][0] in "uvw" or (row["id"].startswith("x-b") and int(row["id"][3:5]) > 15)  # noqa: E731
     everything, rows = rows, [row for row in rows if not second(row)]
     sets = [("closed", rows), ("spans", rows)]
     if "--typos" in sys.argv:
