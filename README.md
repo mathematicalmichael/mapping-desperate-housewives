@@ -165,6 +165,7 @@ When a relationship changes its nature, it is two records, not one with a compro
 2. Edit `data/graph.json`. A new record needs every field shown above; `seasons` should list only seasons you give evidence for. Follow the existing ids: characters are the full name in lower case (`carolprudy`), relationships are `source-target-kind` (`addison-carolprudy-spouse`).
 3. Run `make check`. It validates ids, endpoints, groups, types and kinds, looks up every quote in the corpus, checks that `status` matches the evidence, and rewrites the file in its canonical layout.
 4. Run `make serve`, open [http://localhost:8000](http://localhost:8000), and click your record to see it as a reader will.
+   `uv run scripts/browser_test.py` does the clicking for the whole page in a headless browser; see [`scripts/README.md`](scripts/README.md).
 5. Open a pull request.
 
 **Guidelines**
