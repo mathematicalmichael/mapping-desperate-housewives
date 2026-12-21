@@ -608,6 +608,11 @@ const PERSON_WORDS = new Set(["people", "person", "persons", "someone", "somebod
 /** Words for a person or people left unnamed, as the subject of what is said next:
  *  "nobody worked for them", "is anyone's boss", "a mother to anyone". */
 const SOMEONE = new Set([...PERSON_WORDS, "nobody", "folks", "characters", "character"]);
+/** The nouns that head a clause said of people: the person words, and the nouns for
+ *  people that say their sex or nothing more ("the men she married", "the guys she
+ *  dated", "the folks she worked with"). The graph does not record sex, so the noun
+ *  narrows nothing. */
+const HEADS = new Set([...SOMEONE, "men", "man", "women", "woman", "guys", "guy", "ladies", "lady", "gals", "fellows"]);
 /** "one of the kids", "any of them": some of a group, which is still the group. */
 const QUANTIFIERS = new Set(["one", "any", "some", "each", "all", "most", "many", "several", "few", "either", "both"]);
 const RELATIVE = new Set(["who", "whom", "that", "which"]);
@@ -662,7 +667,7 @@ function chainAt(toks: Tok[], at: Thing): { steps: string[]; used: Set<number> }
     // "those who were foes", "someone in conflict with": a verb needs its "who".
     if (j >= 0 && plain(toks[j]) && RELATIVE.has(toks[j]!.word)) j--;
     else if (verb) return -1;
-    if (!(j >= 0 && plain(toks[j]) && PERSON_WORDS.has(toks[j]!.word) && !toks[j]!.comma)) return -1;
+    if (!(j >= 0 && plain(toks[j]) && HEADS.has(toks[j]!.word) && !toks[j]!.comma)) return -1;
     while (j > 0 && ARTICLES.has(toks[j - 1]!.word)) j--;
     return j;
   };
@@ -1420,7 +1425,7 @@ function listCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
  *  is not passed over (see spelling.ts). */
 declare([
   ...LISTING_WORDS, ...PASSIVE, ...PERFECT, ...OPENING_VERBS, ...ONE_TIE, ...BIGGEST, ...SMALLEST, ...BIGGER, ...SMALLER, ...NUMBER, ...EVERYONE, ...NONE,
-  ...BEFORE_A_NAME, ...SEVERAL, ...ARTICLES, ...AUXILIARY, ...LIGHT, ...PERSON_WORDS, ...SOMEONE, ...QUANTIFIERS, ...RELATIVE, ...PREPOSITIONS,
+  ...BEFORE_A_NAME, ...SEVERAL, ...ARTICLES, ...AUXILIARY, ...LIGHT, ...PERSON_WORDS, ...SOMEONE, ...HEADS, ...QUANTIFIERS, ...RELATIVE, ...PREPOSITIONS,
   ...PRONOUNS.keys(), ...THEY.keys(), ...DEMONSTRATIVES, ...QUESTION_WORDS, ...OPENERS, ...SPOKEN_OF, ...FURTHER,
   ..."most fewest least many than both common mutual same share shares shared each other single among with without whose out not children people men women during including".split(" "),
   // Of the phrases that name no topic, the words that are not filler anywhere else:

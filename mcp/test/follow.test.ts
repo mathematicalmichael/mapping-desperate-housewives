@@ -389,6 +389,11 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["who are the folks of anyone Ada married", form({ start: "Ada Vale", steps: "married, folks" })],
     // what is said of a pronoun before the question opens is the scene, as of the name
     ["Fay has a few people on her payroll, so how many people work for her?", form({ start: "Fay Brook", steps: "employees", show: "count" })],
+    // a noun for people heads a clause as "people" does
+    ["who killed the men Ada was married to", form({ start: "Ada Vale", steps: "married, killed by" })],
+    ["who dated the guys Ada had affairs with", form({ start: "Ada Vale", steps: "affairs, dated" })],
+    ["who are the kids of the women Ben Vale married", form({ start: "Ben Vale", steps: "married, kids" })],
+    ["the folks Gus worked for, who are their kids", form({ start: "Gus", steps: "boss, kids" })],
     // a clause with two auxiliaries is a step as one with one is
     ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
     ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],

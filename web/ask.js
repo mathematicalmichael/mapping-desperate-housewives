@@ -3234,6 +3234,7 @@
   }
   var PERSON_WORDS = new Set(["people", "person", "persons", "someone", "somebody", "anyone", "anybody", "everyone", "everybody", "whoever", "whomever", "those", "ones", "one"]);
   var SOMEONE = new Set([...PERSON_WORDS, "nobody", "folks", "characters", "character"]);
+  var HEADS = new Set([...SOMEONE, "men", "man", "women", "woman", "guys", "guy", "ladies", "lady", "gals", "fellows"]);
   var QUANTIFIERS = new Set(["one", "any", "some", "each", "all", "most", "many", "several", "few", "either", "both"]);
   var RELATIVE = new Set(["who", "whom", "that", "which"]);
   var PREPOSITIONS = new Set(["for", "to", "with", "from", "by", "under"]);
@@ -3258,7 +3259,7 @@
         j--;
       else if (verb)
         return -1;
-      if (!(j >= 0 && plain(toks[j]) && PERSON_WORDS.has(toks[j].word) && !toks[j].comma))
+      if (!(j >= 0 && plain(toks[j]) && HEADS.has(toks[j].word) && !toks[j].comma))
         return -1;
       while (j > 0 && ARTICLES.has(toks[j - 1].word))
         j--;
@@ -3911,6 +3912,7 @@
     ...LIGHT,
     ...PERSON_WORDS,
     ...SOMEONE,
+    ...HEADS,
     ...QUANTIFIERS,
     ...RELATIVE,
     ...PREPOSITIONS,

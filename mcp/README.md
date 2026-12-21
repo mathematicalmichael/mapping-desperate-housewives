@@ -282,6 +282,7 @@ The rules read a question into the form by a closed set of signs (`formCall` in 
 | --- | --- | --- |
 | a possessive on a kind word, or "of" | a chain | "Bree's husband's enemies", "the kids of Paul's victims" |
 | a person word with a kind word in its clause | a step | "the people Bree has been married to", "whoever killed Rex", "someone employed by Gaby" |
+| a noun for people in the place of the person word | the same step: the graph records no sex, so the noun narrows nothing | "the men Susan was married to", "the guys Gaby had affairs with", "the folks Paul worked with" |
 | a verb beside a chain | one more step, its side taken from word order | "who killed Bree's husband", "who does Gaby's husband work for" |
 | a name first, then kind words, and no verb to make a sentence | the kind words are steps in order | "tom scavo spouse children" |
 | "he", "she", "him", "his", "her", after the name | the person named, and steps hang on it as on the name | "Besides Carlos himself, who are the parents of his children" |
@@ -614,7 +615,7 @@ Tune on `dev`, and read `test` for a final number.
 - **Older data still loads.**
   A graph without `kind`, direction, `aliases` or quoted `evidence` (the file before its review) is read as before: kinds are matched against descriptions, parent and child are told apart where the data allows, nothing is inferred, and relationships show as unverified.
 - **A chain is read by the signs in the table above and by nothing else.**
-  "The enemies of Bree's husband", "who killed Bree's husband" and "the people Bree has been married to" are followed; a clause on a noun that is not a person word ("the people who work for the man Gaby had an affair with") is not.
+  "The enemies of Bree's husband", "who killed Bree's husband" and "the people Bree has been married to" are followed; a clause on a noun that names no people ("the people who work for the firm Gaby hired") is not.
   A chain that also names its middle ("the enemies of Bree's husband Orson") is still read as a question about two people, unless Needle is on and picks the one it is about.
   A follow-up that changes one slot of the last question is not read.
 - **"None" is about the record.**
