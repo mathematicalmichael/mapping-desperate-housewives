@@ -442,6 +442,18 @@ describe("how a word of the schema is read", () => {
     expect(routeByRules(kg, "who has Fay Brook slain")).toEqual(of("Fay Brook", "victims"));
     expect(routeByRules(kg, "who is Fay Brook killing")).toEqual(of("Fay Brook", "victims"));
   });
+
+  test("an adjective in -ble after \"be\" is no passive: it is said of the one who did it", () => {
+    expect(routeByRules(kg, "who is responsible for the death of Ben Vale")).toEqual(of("Ben Vale", "killed by"));
+    expect(routeByRules(kg, "who was Fay Brook responsible for the death of")).toEqual(of("Fay Brook", "victims"));
+    expect(routeByRules(kg, "Fay Brook is responsible for the death of whom")).toEqual(of("Fay Brook", "victims"));
+    expect(routeByRules(kg, "who is responsible for the deaths of Ada Vale's friends")).toEqual([{ name: "follow_relationships", arguments: { start: "Ada Vale", steps: "friends, killed by" } }]);
+    expect(routeByRules(kg, "who was responsible for the deaths of the most people")).toEqual([{ name: "follow_relationships", arguments: { steps: "victims", show: "rank" } }]);
+    expect(routeByRules(kg, "which of the villains is responsible for the death of no one")).toEqual([{ name: "follow_relationships", arguments: { start: "antagonist", steps: "victims", show: "none" } }]);
+    // Nor is a form in -ing, and a participle still is.
+    expect(routeByRules(kg, "who was killing the most people")).toEqual([{ name: "follow_relationships", arguments: { steps: "victims", show: "rank" } }]);
+    expect(routeByRules(kg, "who was killed by the most people")).toEqual([{ name: "follow_relationships", arguments: { steps: "killed by", show: "rank" } }]);
+  });
 });
 
 describe("routeByRules: chains, counts, rankings and comparisons", () => {

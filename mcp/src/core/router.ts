@@ -274,6 +274,10 @@ function actAt(ws: string[], text: string, from = 0): { ends: [acting: string, a
   return at < 0 ? undefined : { ends, at, end: at + Math.max(phraseLength(ws, at), 1) };
 }
 
+/** May the word after "be" be a passive participle? Not a form in -ing, and not an
+ *  adjective in -ble: "is responsible for the death of" is said of the one who did it. */
+const mayBePassive = (word: string): boolean => !word.endsWith("ing") && !/[ai]ble$/.test(word);
+
 function directed(r: Reading, c: Character, kind: string | undefined): string | undefined {
   if (!kind) return kind;
   const named = r.mentions.find((x) => x.character === c);
@@ -295,7 +299,7 @@ function directed(r: Reading, c: Character, kind: string | undefined): string | 
   // "is Paul killing" and "is the one with the most kills" are not.
   // And a participle that is not in -ed, where "be" stands straight before it or
   // straight before the name with the verb straight after: "was slain", "was Rex slain".
-  const strict = !toks[at]!.endsWith("ing") && !PERFECT.has(toks[at - 1] ?? "") && (PASSIVE.has(toks[at - 1] ?? "") || (PASSIVE.has(toks[m.start - 1] ?? "") && m.end === at));
+  const strict = mayBePassive(toks[at]!) && !PERFECT.has(toks[at - 1] ?? "") && (PASSIVE.has(toks[at - 1] ?? "") || (PASSIVE.has(toks[m.start - 1] ?? "") && m.end === at));
   const passive = by || strict || (toks[at]!.endsWith("ed") && !PERFECT.has(toks[at - 1] ?? "") && (PASSIVE.has(toks[m.start - 1] ?? "") || toks.slice(m.end, at).some((t) => PASSIVE.has(t))));
   const acting = before ? !passive : by;
   return act.ends[acting ? 0 : 1];
@@ -982,7 +986,7 @@ function sided(toks: Tok[], text: string, of?: { start: number; end: number }, f
   if (!act) return text;
   const at = act.at;
   const by = toks[act.end]?.word === "by";
-  if (!of) return act.ends[by || PASSIVE.has(toks[at - 1]?.word ?? "") || others(at) ? 1 : 0]!;
+  if (!of) return act.ends[by || (mayBePassive(toks[at]!.word) && PASSIVE.has(toks[at - 1]?.word ?? "")) || others(at) ? 1 : 0]!;
   // "anyone employing them", "did nobody kill": an unnamed person straight before the
   // verb, after what is spoken of, is the verb's subject, and what is spoken of is acted
   // on. In the passive that person is the one acted on: "by which of them was no one
@@ -990,14 +994,14 @@ function sided(toks: Tok[], text: string, of?: { start: number; end: number }, f
   const someone = subjectBefore(ws, at);
   if (someone >= of.end) {
     const be = ws[someone - 1] === "no" ? someone - 2 : someone - 1;
-    const passive = by || (!ws[at]!.endsWith("ing") && (PASSIVE.has(ws[at - 1] ?? "") || PASSIVE.has(ws[be] ?? "")));
+    const passive = by || (mayBePassive(ws[at]!) && (PASSIVE.has(ws[at - 1] ?? "") || PASSIVE.has(ws[be] ?? "")));
     return act.ends[passive ? 0 : 1]!;
   }
   const before = of.end <= at;
   // A participle that is not in -ed is a passive where "be" stands straight before it,
   // or straight before what it is said of with the verb straight after: "were slain",
   // "were the villains slain". Not "is Paul killing".
-  const strict = !toks[at]!.word.endsWith("ing") && !PERFECT.has(toks[at - 1]?.word ?? "") && (PASSIVE.has(toks[at - 1]?.word ?? "") || (PASSIVE.has(toks[of.start - 1]?.word ?? "") && of.end === at));
+  const strict = mayBePassive(toks[at]!.word) && !PERFECT.has(toks[at - 1]?.word ?? "") && (PASSIVE.has(toks[at - 1]?.word ?? "") || (PASSIVE.has(toks[of.start - 1]?.word ?? "") && of.end === at));
   const passive = by || strict || (toks[at]!.word.endsWith("ed") && !PERFECT.has(toks[at - 1]?.word ?? "") && (PASSIVE.has(toks[of.start - 1]?.word ?? "") || toks.slice(of.end, at).some((t) => PASSIVE.has(t.word))));
   return act.ends[(before ? !passive : by) ? 0 : 1]!;
 }

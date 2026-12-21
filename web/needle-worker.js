@@ -259,7 +259,8 @@
           "do away with",
           "did away with",
           "done away with",
-          "cause the death of"
+          "cause the death of",
+          "responsible for the death of"
         ],
         type: "antagonistic",
         kinds: [

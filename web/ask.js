@@ -257,7 +257,8 @@
           "do away with",
           "did away with",
           "done away with",
-          "cause the death of"
+          "cause the death of",
+          "responsible for the death of"
         ],
         type: "antagonistic",
         kinds: [
@@ -3069,6 +3070,7 @@
     const at = ws.findIndex((w, k) => k >= from && !!w && said.includes(stem(w)));
     return at < 0 ? undefined : { ends, at, end: at + Math.max(phraseLength(ws, at), 1) };
   }
+  var mayBePassive = (word) => !word.endsWith("ing") && !/[ai]ble$/.test(word);
   function directed(r, c, kind) {
     if (!kind)
       return kind;
@@ -3087,7 +3089,7 @@
     const at = act.at;
     const before = m.end <= at;
     const by = toks[act.end] === "by";
-    const strict = !toks[at].endsWith("ing") && !PERFECT.has(toks[at - 1] ?? "") && (PASSIVE.has(toks[at - 1] ?? "") || PASSIVE.has(toks[m.start - 1] ?? "") && m.end === at);
+    const strict = mayBePassive(toks[at]) && !PERFECT.has(toks[at - 1] ?? "") && (PASSIVE.has(toks[at - 1] ?? "") || PASSIVE.has(toks[m.start - 1] ?? "") && m.end === at);
     const passive = by || strict || toks[at].endsWith("ed") && !PERFECT.has(toks[at - 1] ?? "") && (PASSIVE.has(toks[m.start - 1] ?? "") || toks.slice(m.end, at).some((t) => PASSIVE.has(t)));
     const acting = before ? !passive : by;
     return act.ends[acting ? 0 : 1];
@@ -3569,15 +3571,15 @@
     const at = act.at;
     const by = toks[act.end]?.word === "by";
     if (!of)
-      return act.ends[by || PASSIVE.has(toks[at - 1]?.word ?? "") || others(at) ? 1 : 0];
+      return act.ends[by || mayBePassive(toks[at].word) && PASSIVE.has(toks[at - 1]?.word ?? "") || others(at) ? 1 : 0];
     const someone = subjectBefore(ws, at);
     if (someone >= of.end) {
       const be = ws[someone - 1] === "no" ? someone - 2 : someone - 1;
-      const passive = by || !ws[at].endsWith("ing") && (PASSIVE.has(ws[at - 1] ?? "") || PASSIVE.has(ws[be] ?? ""));
+      const passive = by || mayBePassive(ws[at]) && (PASSIVE.has(ws[at - 1] ?? "") || PASSIVE.has(ws[be] ?? ""));
       return act.ends[passive ? 0 : 1];
     }
     const before = of.end <= at;
-    const strict = !toks[at].word.endsWith("ing") && !PERFECT.has(toks[at - 1]?.word ?? "") && (PASSIVE.has(toks[at - 1]?.word ?? "") || PASSIVE.has(toks[of.start - 1]?.word ?? "") && of.end === at);
+    const strict = mayBePassive(toks[at].word) && !PERFECT.has(toks[at - 1]?.word ?? "") && (PASSIVE.has(toks[at - 1]?.word ?? "") || PASSIVE.has(toks[of.start - 1]?.word ?? "") && of.end === at);
     const passive = by || strict || toks[at].word.endsWith("ed") && !PERFECT.has(toks[at - 1]?.word ?? "") && (PASSIVE.has(toks[of.start - 1]?.word ?? "") || toks.slice(of.end, at).some((t) => PASSIVE.has(t.word)));
     return act.ends[(before ? !passive : by) ? 0 : 1];
   }
