@@ -1,0 +1,111 @@
+// Ways of putting the rules and one or two tuned models together, scored side by side.
+//
+//   bun train/combine.ts --model A=train/out/cache/KEY.json [--model B=...]
+//                        [--questions FILE] [--split dev|test]
+//
+// Each --model names the answers a model gave (the file train/bench.ts keeps and prints
+// the place of; for the test split the file beside it ending .test.json is read). Nothing
+// is asked of a model here: a question with no kept answer is an error.
+//
+// A source "answers" when it makes a call that the tools run with every argument
+// understood (the scorer's own test); two sources "agree" when their answers are the
+// same. The ways, with R the rules, A the first model and B the second:
+//
+//   R, A, B              each alone
+//   R then A             the rules' answer, and A's where the rules have none
+//   A then R             the other way round
+//   R and A agree        an answer only where both answer and agree: otherwise none
+//   R unless A differs   as "R then A", but none where both answer and differ
+//   A and B agree        the two models only: an answer where they agree
+//   two of three         the answer two of R, A, B share; none where no two agree
+//   two of three, else R then A
+//                        the same, falling back to "R then A" where no two agree
+//   R unless A and B agree against it
+//                        "R then A", but the models' answer where they agree with each
+//                        other and not with the rules
+//
+// Only totals are printed, so the test split may be given.
+
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { callTool, routeByRules, type Result, type ToolCall } from "../mcp/src/core/index.ts";
+import type { NeedleResponse } from "../mcp/src/needle/engine.ts";
+import { loadFromDisk, REPO_ROOT } from "../mcp/src/node/disk.ts";
+import { abstains, score, type Row, type Scored } from "../mcp/eval/score.ts";
+import { runTuned } from "./tuned.ts";
+
+const args = (name: string) => process.argv.flatMap((a, i) => (a === name ? [process.argv[i + 1]!] : []));
+const split = args("--split")[0] ?? "dev";
+const rows: Row[] = readFileSync(args("--questions")[0] ?? resolve(REPO_ROOT, "eval/questions.jsonl"), "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l));
+const selected = rows.filter((r) => r.split === split && r.style !== "template");
+const kg = loadFromDisk();
+
+interface Entry {
+  res: Result | undefined;
+  scored: Scored;
+}
+const none = (row: Row): Entry => ({ res: undefined, scored: score(row, [], undefined) });
+const entry = (row: Row, calls: ToolCall[], res: Result | undefined): Entry => ({ res, scored: score(row, calls, res) });
+const has = (e: Entry) => !abstains(e.res);
+const same = (a: Entry, b: Entry) => has(a) && has(b) && JSON.stringify(a.scored.answer) === JSON.stringify(b.scored.answer);
+
+const rules: Entry[] = selected.map((row) => {
+  const calls = routeByRules(kg, row.q);
+  return entry(row, calls, calls[0] ? callTool(kg, calls[0]) : undefined);
+});
+const models = args("--model").map((spec) => {
+  const [name, file] = [spec.slice(0, spec.indexOf("=")), spec.slice(spec.indexOf("=") + 1)];
+  const kept = JSON.parse(readFileSync(split === "test" ? file.replace(/\.json$/, ".test.json") : file, "utf8")) as Record<string, NeedleResponse>;
+  return {
+    name,
+    entries: selected.map((row) => {
+      const r = kept[row.q];
+      if (!r) throw new Error(`${file} has no answer for "${row.q}"`);
+      const calls = r.function_calls.length ? r.function_calls : (r.suppressed_calls ?? []);
+      return entry(row, calls, calls[0] ? runTuned(kg, calls[0]) : undefined);
+    }),
+  };
+});
+
+const ways: [string, Entry[]][] = [["R: the rules", rules]];
+const each = (f: (i: number) => Entry): Entry[] => selected.map((_, i) => f(i));
+const [a, b] = [models[0], models[1]];
+if (a) {
+  const A = a.entries;
+  const then = (x: Entry[], y: Entry[]) => each((i) => (has(x[i]!) ? x[i]! : y[i]!));
+  ways.push([`A: ${a.name}`, A]);
+  if (b) ways.push([`B: ${b.name}`, b.entries]);
+  ways.push(["R then A", then(rules, A)], ["A then R", then(A, rules)]);
+  ways.push(["R and A agree", each((i) => (same(rules[i]!, A[i]!) ? rules[i]! : none(selected[i]!)))]);
+  ways.push(["R unless A differs", each((i) => (has(rules[i]!) && has(A[i]!) && !same(rules[i]!, A[i]!) ? none(selected[i]!) : then(rules, A)[i]!))]);
+  if (b) {
+    const B = b.entries;
+    const two = (i: number): Entry | undefined => (same(rules[i]!, A[i]!) || same(rules[i]!, B[i]!) ? rules[i]! : same(A[i]!, B[i]!) ? A[i]! : undefined);
+    ways.push(["R then B", then(rules, B)]);
+    ways.push(["A and B agree", each((i) => (same(A[i]!, B[i]!) ? A[i]! : none(selected[i]!)))]);
+    ways.push(["R then (A and B agree)", each((i) => (has(rules[i]!) ? rules[i]! : same(A[i]!, B[i]!) ? A[i]! : none(selected[i]!)))]);
+    ways.push(["two of three", each((i) => two(i) ?? none(selected[i]!))]);
+    ways.push(["two of three, else R then A", each((i) => two(i) ?? then(rules, A)[i]!)]);
+    ways.push(["R unless A and B agree against it", each((i) => (same(A[i]!, B[i]!) && !same(rules[i]!, A[i]!) ? A[i]! : then(rules, A)[i]!))]);
+  }
+}
+
+const pct = (n: number) => `${((100 * n) / selected.length).toFixed(1)}%`.padStart(7);
+const width = Math.max(...ways.map(([name]) => name.length));
+console.log(`${split}, ${selected.length} written questions${args("--questions")[0] ? ` of ${args("--questions")[0]}` : ""}`);
+console.log(`${"".padEnd(width)}  correct  abstained    wrong   right of those answered`);
+for (const [name, entries] of ways) {
+  const count = (o: string) => entries.filter((e) => e.scored.outcome === o).length;
+  const [c, n, w] = [count("correct"), count("abstained"), count("wrong")];
+  console.log(`${name.padEnd(width)}  ${pct(c)}    ${pct(n)}  ${pct(w)}   ${c + w ? ((100 * c) / (c + w)).toFixed(1) : "-"}%`);
+}
+if (a) {
+  // Where the rules answer: is the first model's agreement a sign the answer is right?
+  const answered = selected.map((_, i) => i).filter((i) => has(rules[i]!));
+  const right = (is: number[]) => is.filter((i) => rules[i]!.scored.outcome === "correct").length;
+  const agreed = answered.filter((i) => same(rules[i]!, a.entries[i]!));
+  const differed = answered.filter((i) => has(a.entries[i]!) && !same(rules[i]!, a.entries[i]!));
+  const silent = answered.filter((i) => !has(a.entries[i]!));
+  console.log(`\nThe rules answer ${answered.length}. A agrees on ${agreed.length} (the rules right on ${right(agreed)}), differs on ${differed.length} (the rules right on ${right(differed)}, ` +
+    `A right on ${differed.filter((i) => a.entries[i]!.scored.outcome === "correct").length}), has no answer on ${silent.length} (the rules right on ${right(silent)}).`);
+}
