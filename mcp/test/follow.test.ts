@@ -651,6 +651,12 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["who has a villain for a mother or father", form({ start: "antagonist", steps: "children" })],
     ["whose husband or wife was a villain in season 2", form({ start: "antagonist", steps: "husband or wife", seasons: 2 })],
     ["who has a villain as a boss", form({ start: "antagonist", steps: "employees" })],
+    // a second word for the same group, joined to the first, says the group again
+    ["who did the villains and baddies kill", form({ start: "antagonist", steps: "victims" })],
+    ["which villains or criminals never married", form({ start: "antagonist", steps: "married", show: "none" })],
+    ["how many friends do the kids and the teenagers have", form({ start: "child", steps: "friends", show: "count" })],
+    ["which of the kids or teens has the most friends", form({ start: "child", steps: "friends", show: "rank" })],
+    ["who are the parents of the kids and teens", form({ start: "child", steps: "parents" })],
     // what a relationship ended in is what it is, and the kind it was before adds nothing
     ["whose marriage to Ben Vale ended in divorce", [{ name: "relationships_of", arguments: { character: "Ben Vale", kind: "divorce" } }]],
     ["which people had a marriage to one of the villains that ended in divorce", form({ start: "antagonist", steps: "divorce" })],

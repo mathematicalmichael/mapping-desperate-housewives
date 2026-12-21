@@ -338,6 +338,7 @@ After one kind of a type, the word for the whole type adds nothing: "everyone th
 "A villain" is the group where it is the subject of a verb: "everybody a villain killed", "whoever a villain has worked for".
 It is the group too where a role is said of it: "who had a villain as a former spouse", "who has a villain for a mother or father", "whose husband or wife was a villain"; the question then asks for the other end of that role from the group.
 What a group has is the kind, and the group is the one that has it, whichever word could be either: "which kids did the villains have", "every child a villain has" and "the kids the villains have" ask for the villains' children.
+A second word for the same group, joined to the first by "and" or "or", says the group again and names nothing of its own: "who did the kids and teens date", "which villains or criminals never married".
 With no one named, "them" and "they" stand for the group word said last before them ("the show had scary villains, so which of them killed the most people").
 The group is looked for after the word that opens the question first, and the kind asked about is the first one said after that word.
 "Romance isn't what they are known for, but which of them ..." opens at "which" (see below for where a question opens).

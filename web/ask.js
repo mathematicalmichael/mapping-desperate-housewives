@@ -3878,7 +3878,14 @@
         j--;
       return toks[j]?.word === "than";
     };
-    const isGroup = (t, i = toks.indexOf(t)) => !t.inMention && !t.less && !!toGroup(t.core, groups) && !pronoun(i);
+    const again = (i) => {
+      let j = i - 1;
+      while (j >= 0 && ARTICLES.has(toks[j].word))
+        j--;
+      const first = toks[j - 1];
+      return j >= 1 && ["and", "or"].includes(toks[j].word) && !!first && !first.inMention && !!toGroup(first.core, groups) && toGroup(first.core, groups) === toGroup(toks[i].core, groups);
+    };
+    const isGroup = (t, i = toks.indexOf(t)) => !t.inMention && !t.less && !!toGroup(t.core, groups) && !pronoun(i) && !again(i);
     const opens = opensAt(toks);
     const describes = (j) => {
       const t = toks[j];

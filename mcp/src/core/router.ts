@@ -1363,7 +1363,15 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
     while (j >= 0 && (EVERYONE.has(toks[j]!.word) || toks[j]!.word === "of")) j--;
     return toks[j]?.word === "than";
   };
-  const isGroup = (t: Tok, i = toks.indexOf(t)) => !t.inMention && !t.less && !!toGroup(t.core, groups) && !pronoun(i);
+  // "the kids and teens", "children or teenagers": a second word for the same group,
+  // joined to the first, says it again and names no group of its own.
+  const again = (i: number): boolean => {
+    let j = i - 1;
+    while (j >= 0 && ARTICLES.has(toks[j]!.word)) j--;
+    const first = toks[j - 1];
+    return j >= 1 && ["and", "or"].includes(toks[j]!.word) && !!first && !first.inMention && !!toGroup(first.core, groups) && toGroup(first.core, groups) === toGroup(toks[i]!.core, groups);
+  };
+  const isGroup = (t: Tok, i = toks.indexOf(t)) => !t.inMention && !t.less && !!toGroup(t.core, groups) && !pronoun(i) && !again(i);
   const opens = opensAt(toks);
   /** A describing word between an article and the group word: "the younger kids". */
   const describes = (j: number): boolean => {
