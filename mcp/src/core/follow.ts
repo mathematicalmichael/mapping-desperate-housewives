@@ -31,7 +31,7 @@ import { resolveName } from "./names.ts";
 import { charHit, limitArg, plural, relHit, result, saidSeasons, seasonArg, tiesOf, typeOrder, type Seasons } from "./query.ts";
 import { SCHEMA } from "./schema.ts";
 import type { Character, FormAnswer, Hop, KnowledgeGraph, Reached, Relationship, Result, Show, StartGroup } from "./types.ts";
-import { during, inSeasons, toGroup, toKind, words, type KindFilter } from "./vocab.ts";
+import { during, inSeasons, kindWordAlone, toGroup, toKind, words, type KindFilter } from "./vocab.ts";
 
 const TOOL = "follow_relationships";
 
@@ -208,7 +208,7 @@ export function followRelationships(kg: KnowledgeGraph, args: { start?: unknown;
 
   const given = stepsOf(args.steps);
   if (typeof given === "string") {
-    return fail(`"${given}" is not a kind of relationship I recognise.`, "steps", ["Steps are kind words in order, separated by commas: married, kids, parents, siblings, affair, dating, friends, enemies, victims, killed by, boss, employees, coworkers, family, romantic, work; or any."]);
+    return fail(`"${given}" is not a kind of relationship I recognise.`, "steps", [...(kindWordAlone(given) ? [kindWordAlone(given)!] : []), "Steps are kind words in order, separated by commas: married, kids, parents, siblings, affair, dating, friends, enemies, victims, killed by, boss, employees, coworkers, family, romantic, work; or any."]);
   }
 
   let show: Show = "list";

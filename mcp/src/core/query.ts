@@ -9,7 +9,7 @@ import { searchRelationships } from "./search.ts";
 import type { Character, CharacterHit, InferredHit, KnowledgeGraph, Relationship, RelationshipHit, Result } from "./types.ts";
 import { REL_TYPES } from "./types.ts";
 import { PERIOD, formerOf } from "./schema.ts";
-import { during, inPeriod, inSeasons, readSeasons, seasonsText, toGroup, toKind, type KindFilter } from "./vocab.ts";
+import { during, inPeriod, inSeasons, kindWordAlone, readSeasons, seasonsText, toGroup, toKind, type KindFilter } from "./vocab.ts";
 
 /** Evidence entries carried per relationship in a result. Legacy name-matched cites run
  *  to 170 per relationship; quoted evidence is what a reader needs, a few at a time. */
@@ -265,7 +265,7 @@ export function relationshipsOf(kg: KnowledgeGraph, args: { character?: unknown;
     understood.kind = kind.label;
   } else if (kind === undefined) {
     misread.push("kind");
-    notes.push(`"${String(args.kind)}" is not a kind of relationship I recognise, so every kind is shown.`);
+    notes.push(kindWordAlone(args.kind) ?? `"${String(args.kind)}" is not a kind of relationship I recognise, so every kind is shown.`);
   }
   const { rels, found } = tiesOf(kg, c, kind ?? null, season, notes);
   const other = (r: Relationship) => (r.source === c.id ? r.target : r.source);
@@ -496,7 +496,7 @@ export function listRelationships(kg: KnowledgeGraph, args: { kind?: unknown; se
     return result(tool, {
       ok: false,
       summary: `"${String(args.kind)}" is not a kind of relationship I recognise.`,
-      notes: ["Kinds: married, divorced, parents, siblings, in-laws, dating, affairs, friends, neighbors, rivals, enemies, killed, employers, coworkers; or a type: family, romantic, antagonistic, employment."],
+      notes: [...(kindWordAlone(args.kind) ? [kindWordAlone(args.kind)!] : []), "Kinds: married, divorced, parents, siblings, in-laws, dating, affairs, friends, neighbors, rivals, enemies, killed, employers, coworkers; or a type: family, romantic, antagonistic, employment."],
       misread: ["kind"],
     });
   }

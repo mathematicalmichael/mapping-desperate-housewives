@@ -183,7 +183,8 @@ interface Tok {
   core: string;
   possessive: boolean;
   inMention: boolean;
-  /** Names a kind of relationship ("husband", "enemies", "killed", "ex-wife"). */
+  /** Names a kind of relationship ("husband", "enemies", "killed", "ex-wife"), or takes
+   *  one from the word before it ("partners"). */
   kind: boolean;
   /** Names one only together with the next word ("works for"). */
   joins?: boolean;
@@ -204,7 +205,7 @@ function tokens(r: Reading): Tok[] {
     const inMention = r.mentions.some((m) => i >= m.start && i < m.end);
     const less = !inMention && /.less$/i.test(whole) && !toKind(whole) && !!toKind(whole.slice(0, -4));
     const core = less ? whole.slice(0, -4) : whole;
-    return { word: words(core).join(" "), core, possessive, inMention, ...(less ? { less } : {}), kind: !inMention && !!toKind(core), comma: /,\W*$/.test(raw), breaks: /[,;:.?!]\W*$/.test(raw) && !r.mentions.some((m) => i >= m.start && i < m.end - 1) };
+    return { word: words(core).join(" "), core, possessive, inMention, ...(less ? { less } : {}), kind: !inMention && (!!toKind(core) || takesKindBefore(core)), comma: /,\W*$/.test(raw), breaks: /[,;:.?!]\W*$/.test(raw) && !r.mentions.some((m) => i >= m.start && i < m.end - 1) };
   });
   // "went out with", "works for", "killed by": words that name a kind, or one end of
   // one, only together. The schema lists them.
@@ -238,7 +239,7 @@ function opening(toks: Tok[]): { at: number; sure: boolean } {
   };
   for (const found of [
     toks.findIndex((t, i) => asks(t) && begins(i)),
-    toks.findIndex((t, i) => plain(t) && AUXILIARY.has(t.word) && begins(i)),
+    toks.findIndex((t, i) => plain(t) && OPENING_VERBS.has(t.word) && begins(i)),
     toks.findIndex((t) => plain(t) && t.word === "how"),
   ]) if (found >= 0) return { at: found, sure: true };
   return { at: toks.findIndex(asks), sure: false };
@@ -253,6 +254,10 @@ function asked(toks: Tok[], phrases: Phrase[]): Phrase[] {
   const after = sure ? phrases.filter((p) => p.start > at) : [];
   return after.length ? after : phrases;
 }
+
+/** The verbs a question can open with: "does Karl have ...", "is Bree married". Not the
+ *  forms that open no question ("been thinking about it, ..."). */
+const OPENING_VERBS = new Set(["is", "are", "was", "were", "do", "does", "did", "has", "have", "had"]);
 
 /** One tie, in the singular: what "what relationship do Bree and Susan share" asks for
  *  is the one between the two, not the people each has ties to. */
@@ -641,8 +646,9 @@ function kindSaid(r: Reading): string | undefined {
   }
   // A list, or a phrase of the schema ("went out with"), is passed whole.
   if (first && (first.listed || toks[first.start]!.joins)) return first.text;
-  // With the scene left out, the kind is the first one the question itself says.
-  return first && phrases.length < all.length ? first.text : r.kind;
+  // With the scene left out, the kind is the first one the question itself says. So is
+  // a word that does not say which kind alone ("partners"): the tool says what it could be.
+  return first && (phrases.length < all.length || !toKind(first.text)) ? first.text : r.kind;
 }
 
 function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {

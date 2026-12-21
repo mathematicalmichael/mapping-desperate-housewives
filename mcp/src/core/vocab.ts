@@ -182,11 +182,14 @@ function phraseRules(named: boolean): PhraseRule[] {
     // "season 6 through the end", "the sixth season until the finale"
     [rx(`\\b(?:from\\s+)?${one}\\s+(?:to|through|thru|until|till|up\\s+to)\\s+the\\s+(?:very\\s+)?(?:end|finale|last)\\b`), (m) => from(num(m[1] ?? m[2]!))],
     // "after season 5", "before the third season", "from season 6 on", "through season 3",
-    // "prior to season 5"
-    [rx(`\\b(${BEFORE_A_PERIOD.map(([w]) => w).join("|")})\\s+${one}(?:\\s+${ON}\\b)?`), (m) => {
+    // "prior to season 5"; "from season 3" with nothing after it is that season
+    [rx(`\\b(${BEFORE_A_PERIOD.map(([w]) => w).join("|")})\\s+${one}(\\s+${ON}\\b)?`), (m) => {
       const word = m[1]!.replace(/\s+/g, " ");
+      const n = num(m[2] ?? m[3]!);
+      // "the villain from season 3" is of that season; "from season 3 on" runs from it.
+      if (word === "from" && !m[4]) return [n];
       const range = BEFORE_A_PERIOD.find(([w]) => new RegExp(`^(?:${w})$`).test(word))?.[1] ?? "upTo";
-      return ranged(range, num(m[2] ?? m[3]!));
+      return ranged(range, n);
     }],
     // "season 5 onwards", "season 5 and later", "season 3 or earlier", "the fourth season
     // onward", "season 3 on" where the sentence ends
@@ -469,6 +472,21 @@ export function otherEnd(text: string): string | undefined {
 const TAKES_KIND_BEFORE = new Set((SCHEMA.questions.takes_kind_before ?? "").split(/\s+/).filter(Boolean).map(stem));
 export const takesKindBefore = (v: string): boolean => TAKES_KIND_BEFORE.has(stem(words(v).pop() ?? ""));
 
+/** What to say when such a word stands alone ("partners"): the kind it has after the
+ *  word its own term lists before it, and that any other kind comes from the word
+ *  before it too. Undefined for any other words. */
+export function kindWordAlone(v: unknown): string | undefined {
+  if (typeof v !== "string") return undefined;
+  const said = words(v).filter((w) => !isStopword(w));
+  const word = said.find((w) => TAKES_KIND_BEFORE.has(stem(w)));
+  if (!word || said.some((w) => !TAKES_KIND_BEFORE.has(stem(w)) && KIND_BY_WORD.has(stem(w)))) return undefined;
+  const own = SCHEMA.terms.find((t) => t.words.split(" ").some((w) => stem(w) === stem(word)));
+  const listed = own?.words.split(" ") ?? [];
+  const before = listed[listed.findIndex((w) => stem(w) === stem(word)) - 1];
+  const others = [...new Set(SCHEMA.terms.map((t) => t.type))].filter((t) => t !== own?.type);
+  return `"${word}" on its own does not say which kind of relationship. It takes its kind from the word before it${own && before ? `: "${before} ${word}" is ${own.label}` : ""}; other readings are ${others.join(", ")}. Say which.`;
+}
+
 /** "mother-in-law", "brother in law", "in-laws": one kind, however it is hyphenated. */
 export const IN_LAW = /\b(?:(?:step)?(?:mother|father|sister|brother|son|daughter|parents?)[- ]in[- ]laws?|in-?laws?)\b/gi;
 
@@ -550,6 +568,8 @@ function oneKind(v: string): KindFilter | null | undefined {
   // "affair partners", "romantic partner": the second word takes its kind from the first.
   const content = toks.filter((t) => !isStopword(t)).filter((t, i, all) => !(i > 0 && TAKES_KIND_BEFORE.has(t) && KIND_BY_WORD.has(all[i - 1]!) && !TAKES_KIND_BEFORE.has(all[i - 1]!)));
   if (!content.length) return null;
+  // "partners" with no kind word beside it does not say which kind: not understood.
+  if (content.some((t) => TAKES_KIND_BEFORE.has(t)) && !content.some((t) => !TAKES_KIND_BEFORE.has(t) && KIND_BY_WORD.has(t))) return undefined;
   // "romantic affair", "family (spouse)": the more specific word wins.
   const found = content.map((t) => KIND_BY_WORD.get(t)).filter((k): k is KindFilter => !!k);
   let best = found.find((k) => k.kinds) ?? found[0];
