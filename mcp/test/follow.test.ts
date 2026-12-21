@@ -634,6 +634,10 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["Ada Vale's friends: who murdered any of those?", form({ start: "Ada Vale", steps: "friends, killed by" })],
     ["Ada Vale's kids. Who employed somebody on that list?", form({ start: "Ada Vale", steps: "kids, boss" })],
     ["Ada Vale's friends. Who did anyone in that lot kill?", form({ start: "Ada Vale", steps: "friends, victims" })],
+    // a plural in the possessive names people even where the word could be a verb
+    ["Ada Vale's friends, then their dates, then the dates' parents.", form({ start: "Ada Vale", steps: "friends, dates, parents" })],
+    ["Ada Vale's dates. Who are the dates' parents?", form({ start: "Ada Vale", steps: "dates, parents" })],
+    ["Find Ben Vale's killer, then that killer's dates, then tell me those dates' parents.", form({ start: "Ben Vale", steps: "killer, dates, parents" })],
     ["Ada Vale's friends: who are the kids of any of those?", form({ start: "Ada Vale", steps: "friends, kids" })],
     // "by" straight after a verb of a directed kind names who did it, not how it came about
     ["which people were done away with by a friend of Ada Vale", form({ start: "Ada Vale", steps: "friend, victims" })],

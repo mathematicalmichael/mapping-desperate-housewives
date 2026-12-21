@@ -1174,6 +1174,9 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   /** The words from `from` on that stand for the people the steps so far have reached:
    *  "they", "them", "their"; "those people"; and a kind word said again, "those bosses",
    *  "that killer", which has to be the kind of the step before it. */
+  /** "the dates' parents", "those dates' bosses": a plural in the possessive names people
+   *  even where the word could be a verb. */
+  const owners = (p: Phrase): boolean => p.possessive && /[^s]s$/.test(words(p.text).pop() ?? "");
   const references = (from: number): { thing: Thing; kind?: string; definite?: boolean }[] => {
     const out: { thing: Thing; kind?: string; definite?: boolean }[] = [];
     for (let i = from; i < toks.length; i++) {
@@ -1186,7 +1189,7 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
       // Not where someone else's follows ("the children those parents have"): those are
       // further people.
       const further = toks[the?.end ?? 0];
-      if (the && namesPeople(the.text) && !(further && (further.inMention || (!further.kind && (DEMONSTRATIVES.has(further.word) || THEY.has(further.word) || PRONOUNS.has(further.word))))))
+      if (the && (namesPeople(the.text) || owners(the)) && !(further && (further.inMention || (!further.kind && (DEMONSTRATIVES.has(further.word) || THEY.has(further.word) || PRONOUNS.has(further.word))))))
         out.push({ thing: { start: i, end: the.end, possessive: the.possessive }, kind: the.text, definite: true });
       // "anyone in that lot", "any of those", "somebody on that list": after a word for
       // some of a group and its preposition, a demonstrative points back at the people
@@ -1207,7 +1210,7 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
       const noun = !next.kind && ["same", "other"].includes(next.word) ? i + 2 : i + 1;
       if (toks[noun] && !toks[noun]!.kind && !toks[noun]!.inMention && HEADS.has(toks[noun]!.word)) out.push({ thing: { start: i, end: noun + 1, possessive: toks[noun]!.possessive } });
       const said = toks[noun]?.kind ? phrases.find((p) => p.start === noun) : undefined;
-      if (said && namesPeople(said.text)) out.push({ thing: { start: i, end: said.end, possessive: said.possessive }, kind: said.text });
+      if (said && (namesPeople(said.text) || owners(said))) out.push({ thing: { start: i, end: said.end, possessive: said.possessive }, kind: said.text });
     }
     return out;
   };

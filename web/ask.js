@@ -3710,6 +3710,7 @@
       const [ks, kr] = [toKind(step), toKind(ref)];
       return !!ks && !!kr && ks.type === kr.type && !kr.kinds && !!ks.kinds;
     };
+    const owners = (p) => p.possessive && /[^s]s$/.test(words(p.text).pop() ?? "");
     const references = (from) => {
       const out = [];
       for (let i = from;i < toks.length; i++) {
@@ -3720,7 +3721,7 @@
           out.push({ thing: { start: i, end: i + 1, possessive: THEY.get(t.word) } });
         const the = t.word === "the" && next?.kind ? phrases.find((p) => p.start === i + 1) : undefined;
         const further = toks[the?.end ?? 0];
-        if (the && namesPeople(the.text) && !(further && (further.inMention || !further.kind && (DEMONSTRATIVES.has(further.word) || THEY.has(further.word) || PRONOUNS.has(further.word)))))
+        if (the && (namesPeople(the.text) || owners(the)) && !(further && (further.inMention || !further.kind && (DEMONSTRATIVES.has(further.word) || THEY.has(further.word) || PRONOUNS.has(further.word)))))
           out.push({ thing: { start: i, end: the.end, possessive: the.possessive }, kind: the.text, definite: true });
         const [some, part] = [toks[i - 2], toks[i - 1]];
         const someOf = !!some && !!part && !some.kind && !some.inMention && (QUANTIFIERS.has(some.word) || PERSON_WORDS.has(some.word)) && SOME_OF.has(part.word);
@@ -3739,7 +3740,7 @@
         if (toks[noun] && !toks[noun].kind && !toks[noun].inMention && HEADS.has(toks[noun].word))
           out.push({ thing: { start: i, end: noun + 1, possessive: toks[noun].possessive } });
         const said = toks[noun]?.kind ? phrases.find((p) => p.start === noun) : undefined;
-        if (said && namesPeople(said.text))
+        if (said && (namesPeople(said.text) || owners(said)))
           out.push({ thing: { start: i, end: said.end, possessive: said.possessive }, kind: said.text });
       }
       return out;
