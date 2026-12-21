@@ -1898,7 +1898,7 @@
     if (a === b && mb.alternatives[0])
       b = mb.alternatives[0];
     if (a === b)
-      return relationshipsOf(kg, { character: a.id, season: asked });
+      return relationshipsOf(kg, { character: a.id, kind: args.kind, season: asked });
     if (ma.alternatives.length)
       notes.push(also(ma.alternatives));
     const otherB = mb.alternatives.filter((c) => c !== b);
@@ -1909,6 +1909,33 @@
     const understood = { first: a.name, second: b.name, ...season ? { season: saidSeasons(season) } : {} };
     const both = [charHit(a), charHit(b)];
     const ever = (kg.edgesOf.get(a.id) ?? []).filter((r) => r.source === b.id || r.target === b.id);
+    const kind = toKind(args.kind);
+    if (kind === undefined) {
+      misread.push("kind");
+      notes.push(kindWordAlone(args.kind) ?? `"${String(args.kind)}" is not a kind of relationship I recognise, so everything between the two is shown.`);
+    } else if (kind) {
+      understood.kind = kind.label;
+      const between = (c, o) => {
+        const { rels, found } = tiesOf(kg, c, kind, season, [], true);
+        return { rels: rels.filter((r) => r.source === o.id || r.target === o.id), found: found.filter((i) => i.other === o) };
+      };
+      const [ofA, ofB] = [between(a, b), between(b, a)];
+      const rels = [...new Set([...ofA.rels, ...ofB.rels])].sort((x, y) => (x.seasons[0] ?? 9) - (y.seasons[0] ?? 9) || typeOrder(x.type) - typeOrder(y.type));
+      const found = ofA.found.length ? ofA.found : ofB.found;
+      const others = ever.filter((r) => !rels.includes(r));
+      if (others.length)
+        notes.push(`Not shown: ${plural(others.length, "other relationship")} recorded between them. Ask without the kind to see ${others.length === 1 ? "it" : "them"}.`);
+      const follows = found.map((i) => ` It follows from other relationships that ${i.other.name} is ${i.self.name}'s ${i.label}.`).join("");
+      return result(tool, {
+        summary: `${a.name} and ${b.name} have ${rels.length ? plural(rels.length, `${kind.label} relationship`) : `no ${kind.label} relationship`} recorded between them${where}.${follows}`,
+        understood,
+        characters: both,
+        relationships: rels.map((r) => relHit(kg, r, season)),
+        ...inferredHits(kg, found, rels, season),
+        notes,
+        misread
+      });
+    }
     const direct = ever.filter((r) => during(season, r.seasons));
     const outside = ever.filter((r) => !direct.includes(r));
     const elsewhere = `${plural(outside.length, "relationship")} between them ${outside.length === 1 ? "is" : "are"} recorded${inSeasons([...new Set(outside.flatMap((r) => r.seasons))].sort((x, y) => x - y))}`;
@@ -2624,7 +2651,8 @@
         properties: {
           first: { type: "string", description: "the first character's name as written in the request" },
           second: { type: "string", description: "the second character's name as written in the request" },
-          season: { type: "string", needle: false, description: `only what holds between the two in ${SEASONS}. Leave out for everything` }
+          season: { type: "string", needle: false, description: `only what holds between the two in ${SEASONS}. Leave out for everything` },
+          kind: { type: "string", needle: false, description: "for a yes-or-no question about one kind of relationship between the two (were they married, did one work for the other): the kind as worded in the request, e.g. married, affair, worked for. Leave out for everything between them" }
         },
         required: ["first", "second"]
       },

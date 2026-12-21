@@ -349,7 +349,7 @@ function shortestPaths(kg: KnowledgeGraph, a: string, b: string, seasons: Season
   return paths;
 }
 
-export function connectionBetween(kg: KnowledgeGraph, args: { first?: unknown; second?: unknown; season?: unknown; seasons?: unknown }): Result {
+export function connectionBetween(kg: KnowledgeGraph, args: { first?: unknown; second?: unknown; kind?: unknown; season?: unknown; seasons?: unknown }): Result {
   const tool = "connection_between";
   const ma = typeof args.first === "string" ? resolveName(kg, args.first) : null;
   if (!ma) return unknownName(kg, tool, args.first);
@@ -362,7 +362,7 @@ export function connectionBetween(kg: KnowledgeGraph, args: { first?: unknown; s
   const asked = seasonGiven(args);
   // "Juanita and Juanita Solis": if both names landed on one character, try the runner-up.
   if (a === b && mb.alternatives[0]) b = mb.alternatives[0];
-  if (a === b) return relationshipsOf(kg, { character: a.id, season: asked });
+  if (a === b) return relationshipsOf(kg, { character: a.id, kind: args.kind, season: asked });
   if (ma.alternatives.length) notes.push(also(ma.alternatives));
   const otherB = mb.alternatives.filter((c) => c !== b);
   if (otherB.length) notes.push(also(otherB));
@@ -374,6 +374,35 @@ export function connectionBetween(kg: KnowledgeGraph, args: { first?: unknown; s
   const both = [charHit(a), charHit(b)];
 
   const ever = (kg.edgesOf.get(a.id) ?? []).filter((r) => r.source === b.id || r.target === b.id);
+  // "Were Ada and Ben married", "did Cal work for Dee": with a kind, the answer is what
+  // of that kind holds between the two, read from either end, and "none" where nothing
+  // does. What else there is between them is counted in a note and not shown.
+  const kind = toKind(args.kind);
+  if (kind === undefined) {
+    misread.push("kind");
+    notes.push(kindWordAlone(args.kind) ?? `"${String(args.kind)}" is not a kind of relationship I recognise, so everything between the two is shown.`);
+  } else if (kind) {
+    understood.kind = kind.label;
+    const between = (c: Character, o: Character) => {
+      const { rels, found } = tiesOf(kg, c, kind, season, [], true);
+      return { rels: rels.filter((r) => r.source === o.id || r.target === o.id), found: found.filter((i) => i.other === o) };
+    };
+    const [ofA, ofB] = [between(a, b), between(b, a)];
+    const rels = [...new Set([...ofA.rels, ...ofB.rels])].sort((x, y) => (x.seasons[0] ?? 9) - (y.seasons[0] ?? 9) || typeOrder(x.type) - typeOrder(y.type));
+    const found = ofA.found.length ? ofA.found : ofB.found;
+    const others = ever.filter((r) => !rels.includes(r));
+    if (others.length) notes.push(`Not shown: ${plural(others.length, "other relationship")} recorded between them. Ask without the kind to see ${others.length === 1 ? "it" : "them"}.`);
+    const follows = found.map((i) => ` It follows from other relationships that ${i.other.name} is ${i.self.name}'s ${i.label}.`).join("");
+    return result(tool, {
+      summary: `${a.name} and ${b.name} have ${rels.length ? plural(rels.length, `${kind.label} relationship`) : `no ${kind.label} relationship`} recorded between them${where}.${follows}`,
+      understood,
+      characters: both,
+      relationships: rels.map((r) => relHit(kg, r, season)),
+      ...inferredHits(kg, found, rels, season),
+      notes,
+      misread,
+    });
+  }
   const direct = ever.filter((r) => during(season, r.seasons));
   const outside = ever.filter((r) => !direct.includes(r));
   const elsewhere = `${plural(outside.length, "relationship")} between them ${outside.length === 1 ? "is" : "are"} recorded${inSeasons([...new Set(outside.flatMap((r) => r.seasons))].sort((x, y) => x - y))}`;

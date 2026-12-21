@@ -36,7 +36,7 @@ bun src/cli.ts --tool follow_relationships start=Bree steps=husband,enemies seas
 | Tool | Arguments | Answers |
 | --- | --- | --- |
 | `relationships_of` | `character`, `kind`?, `season`? | Who one character is connected to: "Lynette's family", "who killed Martha Huber" |
-| `connection_between` | `first`, `second`, `season`? | How two characters are connected, directly or through others; with a season, only what holds between them in it |
+| `connection_between` | `first`, `second`, `kind`?, `season`? | How two characters are connected, directly or through others; with a season, only what holds between them in it; with a kind, a yes-or-no answer: what of that kind holds between them, or that nothing does |
 | `list_characters` | `group`?, `season`? | "the kids in season 2", "villains", "everyone in season 4" |
 | `list_relationships` | `kind`?, `season`? | Every relationship of a kind, with no character named: "all the affairs", "who got married in season 3" |
 | `search_story` | `text`, `season`?, `limit`? | Events and topics: "poisoned", "plane crash", "blackmail" |
@@ -189,6 +189,11 @@ Whatever is not understood in a season phrase is said and never dropped: "season
 The same goes for a word that makes a range or leaves a season out, when it stands beside a phrase that was read without it: "season 4 through the middle of the show" and "every season except the last" are said back as not understood.
 A count of seasons that names none is not a season either: "two seasons", or the slip "two season", is said back as not understood and is not read as season 2, while "season two", "two" alone and "the last two seasons" are read as before.
 A caller that guessed the argument sees it in `misread`.
+
+With a `kind`, `connection_between` answers a yes-or-no question about the two: "were Susan and Mike married" (`kind: married`) lists the marriages recorded between them, and "did Bree have an affair with Karl" lists the affair or says that none is recorded.
+The kind is read from either end, so `kind: mother` finds the record whichever of the two is named first, and the answer never falls back to a path through other people.
+What else is recorded between the two is counted in a note and not shown.
+The rules do not send a kind yet, and Needle is not offered the argument: it is there for a caller that reads the tool list, and for a tuned model's own tool definitions.
 
 `connection_between` takes a season too: "were Susan and Mike married in season 8" lists what holds between the two in season 8 and notes how many relationships in other seasons it left out.
 If nothing holds between them in the season but something does in others, it says which seasons and does not fall back to a path through other people.

@@ -74,6 +74,8 @@ export const TOOLS: ToolDef[] = [
         // Kept from Needle: the rules read the season out of the question, and an argument
         // Needle is offered is one it fills in.
         season: { type: "string", needle: false, description: `only what holds between the two in ${SEASONS}. Leave out for everything` },
+        // Kept from Needle for the same reason. For a yes-or-no question about one kind.
+        kind: { type: "string", needle: false, description: "for a yes-or-no question about one kind of relationship between the two (were they married, did one work for the other): the kind as worded in the request, e.g. married, affair, worked for. Leave out for everything between them" },
       },
       required: ["first", "second"],
     },

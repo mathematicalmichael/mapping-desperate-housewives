@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { buildGraph, callTool, connectionBetween, followRelationships, listCharacters, listRelationships, relationshipsOf, renderResult, searchStory, seasonRange, toKind, toSeason } from "../src/core/index.ts";
+import { buildGraph, callTool, connectionBetween, mcpTools, needleTools, followRelationships, listCharacters, listRelationships, relationshipsOf, renderResult, searchStory, seasonRange, toKind, toSeason } from "../src/core/index.ts";
 import { inflected, namesPeople, stem } from "../src/core/vocab.ts";
 import { loadFromDisk } from "../src/node/disk.ts";
 import { fixture } from "./fixture.ts";
@@ -254,6 +254,55 @@ describe("connection_between", () => {
     expect(r.ok).toBe(false);
     expect(r.summary).toContain("Zebediah");
   });
+});
+
+describe("connection_between with a kind: a yes-or-no question about the two", () => {
+  const between = (first: string, second: string, kind: string, more: Record<string, unknown> = {}) => connectionBetween(kg, { first, second, kind, ...more });
+
+  test("what of that kind holds between them, and only that", () => {
+    const r = between("Ada", "Ben Vale", "married");
+    expect(ids(r)).toEqual(["ada-ben-spouse"]);
+    expect(r.understood).toEqual({ first: "Ada Vale", second: "Ben Vale", kind: "family (spouse)" });
+    expect(r.summary).toBe("Ada Vale and Ben Vale have 1 family (spouse) relationship recorded between them.");
+    expect(r.misread).toEqual([]);
+  });
+
+  test("none of that kind is an answer, with what else there is counted and not shown", () => {
+    const r = between("Ada", "Ben Vale", "affair");
+    expect(r.ok).toBe(true);
+    expect(ids(r)).toEqual([]);
+    expect(r.summary).toBe("Ada Vale and Ben Vale have no romantic (affair) relationship recorded between them.");
+    expect(r.notes).toContain("Not shown: 1 other relationship recorded between them. Ask without the kind to see it.");
+    // Nothing at all between the two: no path through others is offered as an answer.
+    expect(ids(between("Cal", "Gus", "friends"))).toEqual([]);
+  });
+
+  test("a kind with a direction is read from either end", () => {
+    for (const [first, second, kind] of [["Ada", "Cal", "mother"], ["Cal", "Ada", "mother"], ["Cal", "Ada", "son"], ["Fay", "Gus", "worked for"], ["Gus", "Fay", "boss"]] as const) {
+      expect([first, kind, ids(between(first, second, kind)).length]).toEqual([first, kind, 1]);
+    }
+    expect(ids(between("Fay", "Ben Vale", "killed"))).toEqual(["fay-ben-killer"]);
+  });
+
+  test("a season limits it as it does without a kind", () => {
+    expect(ids(between("Ada", "Ben Vale", "married", { season: 2 }))).toEqual(["ada-ben-spouse"]);
+    const r = between("Ada", "Ben Vale", "married", { season: 3 });
+    expect(ids(r)).toEqual([]);
+    expect(r.summary).toBe("Ada Vale and Ben Vale have no family (spouse) relationship recorded between them in season 3.");
+  });
+
+  test("a kind that is not understood is said, and everything between the two is shown", () => {
+    const r = between("Ada", "Ben Vale", "zzz");
+    expect(r.misread).toEqual(["kind"]);
+    expect(ids(r)).toEqual(["ada-ben-spouse"]);
+    expect(ids(connectionBetween(kg, { first: "Ada", second: "Ben Vale" }))).toEqual(["ada-ben-spouse"]);
+  });
+});
+
+test("the kind on connection_between is offered over MCP and kept from Needle", () => {
+  const args = (tools: { name: string }[], key: "inputSchema" | "parameters") => Object.keys((tools.find((t) => t.name === "connection_between") as any)[key].properties);
+  expect(args(mcpTools(), "inputSchema")).toEqual(["first", "second", "season", "kind"]);
+  expect(args(needleTools(), "parameters")).toEqual(["first", "second"]);
 });
 
 describe("every tool takes the season as `season` or as `seasons`", () => {
