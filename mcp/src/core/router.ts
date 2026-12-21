@@ -780,8 +780,9 @@ const PRONOUNS = new Map<string, "person" | "owner" | "either">([["he", "person"
  *  plural without it, the collectives among them ("his staff", "her offspring"). */
 const several = (text: string): boolean =>
   /[^s]s$/.test(words(text).pop() ?? "") || ["children", "people", "men", "women"].includes(words(text).pop() ?? "") || COLLECTIVES.has(words(text).pop() ?? "");
-/** Words that stand for the people the steps so far have reached; true for the possessive. */
-const THEY = new Map<string, boolean>([["they", false], ["them", false], ["their", true]]);
+/** Words that stand for the people the steps so far have reached; true for the possessive.
+ *  "theirs" stands after "of" as "them" does: "siblings of theirs". */
+const THEY = new Map<string, boolean>([["they", false], ["them", false], ["their", true], ["theirs", false]]);
 /** "those bosses", "that killer", "these people": people already spoken of, said again. */
 const DEMONSTRATIVES = new Set(["those", "these", "that"]);
 /** What joins a word for some of a group to the group: "any of", "anyone in", "one among". */

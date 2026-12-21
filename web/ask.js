@@ -3414,7 +3414,7 @@
   var PREPOSITIONS = new Set(["for", "to", "with", "from", "by", "under"]);
   var PRONOUNS = new Map([["he", "person"], ["she", "person"], ["him", "person"], ["his", "owner"], ["her", "either"]]);
   var several = (text) => /[^s]s$/.test(words(text).pop() ?? "") || ["children", "people", "men", "women"].includes(words(text).pop() ?? "") || COLLECTIVES.has(words(text).pop() ?? "");
-  var THEY = new Map([["they", false], ["them", false], ["their", true]]);
+  var THEY = new Map([["they", false], ["them", false], ["their", true], ["theirs", false]]);
   var DEMONSTRATIVES = new Set(["those", "these", "that"]);
   var SOME_OF = new Set(["of", "in", "on", "among", "from"]);
   var QUESTION_WORDS = new Set(["who", "whom", "whose", "which", "what", "how"]);

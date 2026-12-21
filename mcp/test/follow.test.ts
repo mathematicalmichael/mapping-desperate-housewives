@@ -725,6 +725,10 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["Ada Vale's family: parents, kids and siblings. How many friends do they have?", form({ start: "Ada Vale", steps: "family, friends", show: "count" })],
     // not a list of another type, which is a step
     ["Ada Vale's family, and the bosses and staff of them. Who did they date?", form({ start: "Ada Vale", steps: "family, bosses or staff, date" })],
+    // "theirs" after "of" points back at the people so far, as "them" does
+    ["think of everybody Ada Vale had a working relationship with, bosses and colleagues and so on, how many siblings of theirs are on the show?", form({ start: "Ada Vale", steps: "working, siblings", show: "count" })],
+    ["Ada Vale's dates, their bosses, and which friends of theirs", form({ start: "Ada Vale", steps: "dates, bosses, friends" })],
+    ["Ada Vale's friends. Who are the enemies of theirs?", form({ start: "Ada Vale", steps: "friends, enemies" })],
     // a verb and its particle with the object between them
     ["Ada Vale's friends. Who bumped them off?", form({ start: "Ada Vale", steps: "friends, killed by" })],
     ["who bumped Ben Vale off", [{ name: "relationships_of", arguments: { character: "Ben Vale", kind: "killed by" } }]],
