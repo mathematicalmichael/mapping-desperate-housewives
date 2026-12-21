@@ -1,7 +1,7 @@
 #!/bin/sh
 # What a GPU job runs: train one labelling of the questions and build the model file.
 #
-#   lightning job run --machine l4 needle-closed-e3 \
+#   lightning job run --machine L40S --reuse-snapshot=false needle-closed-e3 \
 #     "cd mapping-desperate-housewives && ./train/job.sh closed 3"
 #
 # A job starts in the home folder of a snapshot of the Studio, so the command is written

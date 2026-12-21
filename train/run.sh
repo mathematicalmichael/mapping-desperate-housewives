@@ -7,6 +7,9 @@
 # browser engine loads) and train/out/<name>.log. NO_SCORE=1 leaves the scoring out
 # (train/job.sh, on a GPU machine). LR, RANK and ALPHA set the learning rate and the
 # adapter's rank and scale; unset, they are the trainer's own (1e-4, 16, 32).
+# SAVE_EPOCHS=4,8 also keeps the adapter as it stood after those epochs.
+# The training is train/finetune.py: the package's, with a step that compiles once
+# for each rank and is then loaded from train/jax-cache.
 # The test split is not scored here:
 #   bun train/bench.ts --weights train/out/<name>.cact --split test
 set -e
@@ -20,9 +23,9 @@ log=$out/$name.log
 {
   date
   echo "epochs $epochs  lr ${LR:-default}  rank ${RANK:-default}  alpha ${ALPHA:-default}"
-  "$here/cactus.sh" finetune "$out/$variant.jsonl" --epochs "$epochs" --batch-size 16 --max-len 1024 --val-split 0.05 \
-    ${LR:+--lr "$LR"} ${RANK:+--lora-rank "$RANK"} ${ALPHA:+--lora-alpha "$ALPHA"} \
-    --checkpoint-dir "$here/../checkpoints" --out "$out/$name.safetensors"
+  "$here/cactus.sh" --python "$here/finetune.py" "$out/$variant.jsonl" --epochs "$epochs" --batch-size 16 --max-len 1024 --val-split 0.05 \
+    ${LR:+--lr "$LR"} ${RANK:+--lora-rank "$RANK"} ${ALPHA:+--lora-alpha "$ALPHA"} ${SAVE_EPOCHS:+--save-epochs "$SAVE_EPOCHS"} \
+    --out "$out/$name.safetensors"
   "$here/cactus.sh" build --lora "$out/$name.safetensors" --out "$out/$name.cact"
   ls -l "$out/$name.cact"
   [ -n "$NO_SCORE" ] || bun "$here/bench.ts" --weights "$out/$name.cact" --tools "$out/$variant.tools.json" --split dev
