@@ -4071,7 +4071,8 @@
       const phrase = phraseLength(ws, i);
       const run = phrase < 2 && toKind(ws[i]) && ws[i + 1] !== undefined && takesKindBefore(ws[i + 1]) && toKind(`${ws[i]} ${ws[i + 1]}`) ? 2 : phrase;
       const text = ws.slice(i, i + Math.max(run, 1)).join(" ");
-      const bare = BE.has(ws[i - 1] ?? "");
+      const joined = ["or", "and"].includes(ws[i - 1] ?? "") && !!named.length && named[named.length - 1].bare && named[named.length - 1].end === i - 1;
+      const bare = BE.has(ws[i - 1] ?? "") || joined;
       const of = owned.has(i - 1) && A_SECOND.has(ws[ws[i - 1] === "s" ? i - 2 : i - 1] ?? "");
       i += Math.max(run, 1);
       if (run < 2) {
@@ -4094,7 +4095,7 @@
       if (!group && kind === undefined)
         return;
       const whole = kind ? text.split(" ").find((w) => WHOLE_KIND.has(stem(w))) : undefined;
-      named.push({ text: whole ?? text, group, kind, whole: !!whole, bare, next: before(i), of });
+      named.push({ text: whole ?? text, group, kind, whole: !!whole, bare, next: before(i), of, end: i });
     }
     const same = (xs) => xs.every((x) => x === xs[0]);
     const two = pairs || second && named.some((n) => n.kind && (!n.group || n.of)) || named.length > 0 && named.every((n) => n.bare && n.whole);

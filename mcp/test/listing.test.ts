@@ -44,6 +44,9 @@ describe("words about the list itself name no topic", () => {
     // A kind word and one that takes its kind from it name the kind together.
     ["every pair of business partners in season 2", relationships({ kind: "business partners", season: 2 })],
     ["which pairs were affair partners", relationships({ kind: "affair" })],
+    // Joined to a word that stands straight after "be", a word stands there too.
+    ["which characters were colleagues or coworkers", relationships({ kind: "colleagues" })],
+    ["who were coworkers and colleagues in season 2", relationships({ kind: "coworkers", season: 2 })],
     // A preposition or conjunction alone.
     ["who is listed as a villain", characters({ group: "villain" })],
     ["the marriages across seasons 1 to 2", relationships({ kind: "marriages", season: "1-2" })],

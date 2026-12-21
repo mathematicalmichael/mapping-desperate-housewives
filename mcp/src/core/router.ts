@@ -1601,7 +1601,7 @@ function listCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   /** The words that name something: a group, a kind (null for "relationships", which
    *  is any kind), or both. `whole` when the word names a whole kind on its own, and
    *  `bare` when it stands straight after "be". */
-  const named: { text: string; group: string | undefined; kind: ReturnType<typeof toKind>; whole: boolean; bare: boolean; next: boolean; of?: boolean }[] = [];
+  const named: { text: string; group: string | undefined; kind: ReturnType<typeof toKind>; whole: boolean; bare: boolean; next: boolean; of?: boolean; end?: number }[] = [];
   /** Is the word that ends before `i` followed straight by one that names something,
    *  with no possessive between: "dating relationships", not "the kids' relationships". */
   const before = (i: number): boolean => i < ws.length && !isStopword(ws[i]!) && (toKind(ws[i]!) !== undefined || !!toGroup(ws[i]!, groups)) && !owned.has(i - 1);
@@ -1646,7 +1646,9 @@ function listCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
     const phrase = phraseLength(ws, i);
     const run = phrase < 2 && toKind(ws[i]!) && ws[i + 1] !== undefined && takesKindBefore(ws[i + 1]!) && toKind(`${ws[i]} ${ws[i + 1]}`) ? 2 : phrase;
     const text = ws.slice(i, i + Math.max(run, 1)).join(" ");
-    const bare = BE.has(ws[i - 1] ?? "");
+    // Straight after "be", or joined to a word that is: "were colleagues or coworkers".
+    const joined = ["or", "and"].includes(ws[i - 1] ?? "") && !!named.length && named[named.length - 1]!.bare && named[named.length - 1]!.end === i - 1;
+    const bare = BE.has(ws[i - 1] ?? "") || joined;
     const of = owned.has(i - 1) && A_SECOND.has(ws[ws[i - 1] === "s" ? i - 2 : i - 1] ?? "");
     i += Math.max(run, 1);
     if (run < 2) {
@@ -1670,7 +1672,7 @@ function listCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
     if (!group && kind === undefined) return undefined;
     // "killed by" names the whole kind as "killed" does: by its word that names one.
     const whole = kind ? text.split(" ").find((w) => WHOLE_KIND.has(stem(w))) : undefined;
-    named.push({ text: whole ?? text, group, kind, whole: !!whole, bare, next: before(i), of });
+    named.push({ text: whole ?? text, group, kind, whole: !!whole, bare, next: before(i), of, end: i });
   }
   const same = <T>(xs: T[]): boolean => xs.every((x) => x === xs[0]);
   // An unnamed second person makes pairs of a kind that is named, and nothing of a group.
