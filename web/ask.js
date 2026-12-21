@@ -3425,8 +3425,16 @@
     const rest = toks[k].breaks ? [] : toks.slice(k + 1, toks.findIndex((t, i) => i > k && t.breaks) + 1 || toks.length);
     if (is && rest.every((t) => !t.word || plain(t) && ["in", "during", "on", "at"].includes(t.word)))
       return true;
-    for (k++;k < toks.length && plain(toks[k]) && (ARTICLES.has(toks[k].word) || ["any", "single", "which", "what", "how", "many", "most", "fewest"].includes(toks[k].word) || BIGGER.has(toks[k].word) || SMALLER.has(toks[k].word)); )
-      k++;
+    let counted = false;
+    for (k++;k < toks.length && plain(toks[k]); k++) {
+      const w = toks[k].word;
+      const size = ["most", "fewest"].includes(w) || BIGGER.has(w) || SMALLER.has(w) || BIGGEST.has(w) || SMALLEST.has(w);
+      if (!size && !ARTICLES.has(w) && !["any", "single", "which", "what", "how", "many"].includes(w) && !(counted && (NUMBER.has(w) || w === "of")))
+        break;
+      counted ||= size;
+    }
+    if (!of && counted && unnamed(toks[k]))
+      return true;
     const whom = plain(toks[k]) && ["who", "whom"].includes(toks[k].word);
     const head = !!of && k < of.end && toks.slice(k + 1, Math.max(of.start, k + 1)).every((t) => plain(t) && (RELATIVE.has(t.word) || LIGHT.has(t.word) || ARTICLES.has(t.word)));
     if (head && !is)
@@ -3712,9 +3720,16 @@
       return j >= 0 && ws.includes(toks[j].word);
     };
     const lead = toks.findIndex((t) => !ARTICLES.has(t.word) && !t.less);
+    const measures = (j) => {
+      while (ARTICLES.has(toks[j]?.word ?? ""))
+        j++;
+      const w = toks[j]?.word ?? "";
+      return !toks[j]?.kind && (w === "most" || w === "fewest" || BIGGER.has(w) || SMALLER.has(w) || BIGGEST.has(w) || SMALLEST.has(w));
+    };
+    const measured = (i) => !toks[i].possessive && measures(i - 1) && !ARTICLES.has(toks[i - 1].word) || toks[i + 1]?.word === "of" && measures(i + 2);
     const sign = (i) => {
       const t = toks[i];
-      if (!isGroup(t))
+      if (!isGroup(t) || t.kind && measured(i))
         return 0;
       if (!t.kind || t.possessive || after(i, "which", "what", "of", "among"))
         return 2;
@@ -3735,7 +3750,7 @@
     let at = gi;
     if (gi < 0 && them >= 0) {
       for (let i = them - 1;i >= 0 && gi < 0; i--)
-        if (isGroup(toks[i]))
+        if (isGroup(toks[i]) && !(toks[i].kind && measured(i)))
           gi = i;
       at = gi < 0 ? -1 : them;
     }

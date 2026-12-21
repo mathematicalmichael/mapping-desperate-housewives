@@ -863,7 +863,16 @@ function ownRole(toks: Tok[], p: Phrase, of?: { start: number; end: number }): b
   // leaves behind when it is taken out ("... the mother of in season 3").
   const rest = toks[k]!.breaks ? [] : toks.slice(k + 1, toks.findIndex((t, i) => i > k && t.breaks) + 1 || toks.length);
   if (is && rest.every((t) => !t.word || (plain(t) && ["in", "during", "on", "at"].includes(t.word)))) return true;
-  for (k++; k < toks.length && plain(toks[k]) && (ARTICLES.has(toks[k]!.word) || ["any", "single", "which", "what", "how", "many", "most", "fewest"].includes(toks[k]!.word) || BIGGER.has(toks[k]!.word) || SMALLER.has(toks[k]!.word)); ) k++;
+  let counted = false;
+  for (k++; k < toks.length && plain(toks[k]); k++) {
+    const w = toks[k]!.word;
+    const size = ["most", "fewest"].includes(w) || BIGGER.has(w) || SMALLER.has(w) || BIGGEST.has(w) || SMALLEST.has(w);
+    if (!size && !ARTICLES.has(w) && !["any", "single", "which", "what", "how", "many"].includes(w) && !(counted && (NUMBER.has(w) || w === "of"))) break;
+    counted ||= size;
+  }
+  // "who was the boss of the most people", "the employer of the greatest number of
+  // people": with no one named, the role is said of the one asked about.
+  if (!of && counted && unnamed(toks[k])) return true;
   const whom = plain(toks[k]) && ["who", "whom"].includes(toks[k]!.word);
   // "a parent to anyone Bree dated", "mother to someone who worked for Bree": the unnamed
   // person is the head of the clause that holds the thing, so the role is said of the
@@ -1212,9 +1221,17 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   // when "the" stands before it ("who did the villains kill") or when it leads the
   // question ("villains with no spouse").
   const lead = toks.findIndex((t) => !ARTICLES.has(t.word) && !t.less);
+  /** "more coworkers", "the most enemies", "the boss of more people": a word that is
+   *  measured, or a role said of the people measured, is the kind and not the group. */
+  const measures = (j: number): boolean => {
+    while (ARTICLES.has(toks[j]?.word ?? "")) j++;
+    const w = toks[j]?.word ?? "";
+    return !toks[j]?.kind && (w === "most" || w === "fewest" || BIGGER.has(w) || SMALLER.has(w) || BIGGEST.has(w) || SMALLEST.has(w));
+  };
+  const measured = (i: number): boolean => (!toks[i]!.possessive && measures(i - 1) && !ARTICLES.has(toks[i - 1]!.word)) || (toks[i + 1]?.word === "of" && measures(i + 2));
   const sign = (i: number): number => {
     const t = toks[i]!;
-    if (!isGroup(t)) return 0;
+    if (!isGroup(t) || (t.kind && measured(i))) return 0;
     if (!t.kind || t.possessive || after(i, "which", "what", "of", "among")) return 2;
     // "the family feuds": after an article, a word straight before one that names
     // people describes them, and is not a group of its own.
@@ -1234,7 +1251,7 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   let gi = first(opens + 1, toks.length);
   let at = gi;
   if (gi < 0 && them >= 0) {
-    for (let i = them - 1; i >= 0 && gi < 0; i--) if (isGroup(toks[i]!)) gi = i;
+    for (let i = them - 1; i >= 0 && gi < 0; i--) if (isGroup(toks[i]!) && !(toks[i]!.kind && measured(i))) gi = i;
     at = gi < 0 ? -1 : them;
   }
   if (gi < 0 && opens > 0) at = gi = first(0, opens);

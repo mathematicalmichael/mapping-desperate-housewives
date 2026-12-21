@@ -511,6 +511,11 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     // a kind word that names several people in the singular is its own collection
     ["who's got the biggest staff", form({ steps: "staff", show: "rank" })],
     ["whose payroll was the longest in season 3", form({ steps: "payroll", show: "rank", seasons: 3 })],
+    // a word that is measured, or a role said of the people measured, is the kind and
+    // not a group, though it names one
+    ["who has more coworkers than everybody else, name them", form({ steps: "coworkers", show: "rank" })],
+    ["who was the boss of the most people", form({ steps: "employees", show: "rank" })],
+    ["which person was the employer of the greatest number of people", form({ steps: "employees", show: "rank" })],
     // a clause with two auxiliaries is a step as one with one is
     ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
     ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
