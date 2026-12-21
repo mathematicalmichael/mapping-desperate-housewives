@@ -17,6 +17,10 @@ describe("a role said of the person named asks for the other end", () => {
     ["Gus has been an employee of whom?", of("Gus", "boss")],
     ["Fay was the employer of which people in season 3?", of("Fay Brook", "employees", 3)],
     ["Is Fay the boss of anyone?", of("Fay Brook", "employees")],
+    // The person, "is", and "whose" before the role.
+    ["Fay Brook was whose boss? Name everyone.", of("Fay Brook", "employees")],
+    ["Ada Vale is whose mother", of("Ada Vale", "children")],
+    ["Gus has been whose employee in season 2?", of("Gus", "boss", 2)],
     ["Ada Vale is a mother to whom?", of("Ada Vale", "children")],
     // The one asked about came first, and the clause ends with the preposition.
     ["Who is Ada Vale the mother of?", of("Ada Vale", "children")],
@@ -86,10 +90,23 @@ describe("a role said of the person named asks for the other end", () => {
     expect(routeByRules(kg, "how many friends did Ada Vale marry")).toEqual(of("Ada Vale", "friends, marry"));
   });
 
-  test("a role with no other end on record is not answered as if it were asked of the person", () => {
-    // "wife" says which of the two a spouse is, and the graph does not say who the husband is.
-    expect(routeByRules(kg, "Ada Vale is the wife of whom?")).toEqual([{ name: "search_story", arguments: { text: "wife" } }]);
-    // Nor after "whose" with more asked: not answered as "who did Gus work for".
+  test.each([
+    // "wife" says which of the two a spouse is. Said of the person named, there is nothing
+    // to tell apart: whoever is her spouse is the one she is the wife of.
+    ["Ada Vale is the wife of whom?", of("Ada Vale", "spouse")],
+    ["Whose wife has Ada Vale been?", of("Ada Vale", "spouse")],
+    ["Whose husband is Ben Vale, or was he at some point?", of("Ben Vale", "spouse")],
+    ["Which people has Ada Vale been the wife of in season 2?", of("Ada Vale", "spouse", 2)],
+    ["Whose sister is Ada Vale?", of("Ada Vale", "sibling")],
+    ["how many people has Ada Vale been the wife of", follow({ start: "Ada Vale", steps: "spouse", show: "count" })],
+    // Said of her wife, it is the role as before.
+    ["who is Ada Vale's wife", of("Ada Vale", "wife")],
+  ])("a role of a kind with no sides, said of the person named: %s", (q, calls) => {
+    expect(routeByRules(kg, q)).toEqual(calls);
+  });
+
+  test("a role with no other end on record is not answered when it is said of someone else", () => {
+    // The graph does not say who the husband is: not answered as "who did Gus work for".
     expect(routeByRules(kg, "whose wife did Gus work for")).toEqual([{ name: "search_story", arguments: { text: "wife work" } }]);
     expect(routeByRules(kg, "who has a wife who worked for Gus")).toEqual([{ name: "search_story", arguments: { text: "wife worked" } }]);
     // A role with another end is answered.

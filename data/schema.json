@@ -331,6 +331,7 @@
     {
       "label": "employment",
       "words": "work works worked working job jobs employment professional career professionally",
+      "ties": "work job jobs employment career",
       "type": "employment"
     }
   ],

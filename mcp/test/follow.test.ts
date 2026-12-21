@@ -638,10 +638,35 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["Ada Vale's friends, then their dates, then the dates' parents.", form({ start: "Ada Vale", steps: "friends, dates, parents" })],
     ["Ada Vale's dates. Who are the dates' parents?", form({ start: "Ada Vale", steps: "dates, parents" })],
     ["Find Ben Vale's killer, then that killer's dates, then tell me those dates' parents.", form({ start: "Ben Vale", steps: "killer, dates, parents" })],
+    // with no one spoken of, people who are counted before the verb are its subject, and the one asked about is at the other end
+    ["which person did the most people report to", form({ steps: "employees", show: "rank" })],
+    ["name the character more people answered to than anybody else", form({ steps: "employees", show: "rank" })],
+    ["who did more people kill than anyone else", form({ steps: "killed by", show: "rank" })],
+    // "nobody" there is said what is asked of the one after "than"
+    ["nobody answered to more people than which character", form({ steps: "boss", show: "rank" })],
+    // a role's verb phrase in the passive, with "by" after it, is said of the other end
+    ["who among the villains was worked for by the most people", form({ start: "antagonist", steps: "employees", show: "rank" })],
+    ["which villain was reported to by the most people", form({ start: "antagonist", steps: "employees", show: "rank" })],
+    ["which of the villains was reported to by no one", form({ start: "antagonist", steps: "employees", show: "none" })],
+    ["which person was answered to by more people than anyone else", form({ steps: "employees", show: "rank" })],
+    ["who worked for the most people", form({ steps: "boss", show: "rank" })],
+    // a word that names the tie and no person is the scene for a kind of its type beside it, and no step
+    ["Ada Vale's friends all hold jobs, so who do they work for?", form({ start: "Ada Vale", steps: "friends, boss" })],
+    ["Ada Vale's kids and their jobs: how many bosses have they had?", form({ start: "Ada Vale", steps: "kids, bosses", show: "count" })],
+    ["Find the people Ada Vale answered to at work, then give me everyone they've been wed to.", form({ start: "Ada Vale", steps: "boss, wed" })],
+    ["who did Ada Vale's friends report to in their employment", form({ start: "Ada Vale", steps: "friends, boss" })],
+    ["How many work colleagues does Ada Vale have?", form({ start: "Ada Vale", steps: "colleagues", show: "count" })],
+    // not where it heads a noun for people, nor where a preposition gives it an object
+    ["how many coworkers do Ada Vale's work contacts have?", form({ start: "Ada Vale", steps: "work, coworkers", show: "count" })],
+    ["Which people handed a job to somebody who had worked under Ada Vale?", form({ start: "Ada Vale", steps: "employees, job" })],
     // a word for people and what "they" did, where that is the step just taken, are the people it reached
     ["Ada Vale has children, they got married, so who did the people they married date?", form({ start: "Ada Vale", steps: "children, married, date" })],
     ["Ada Vale has friends, and they work for some people. Who are the kids of the people they work for?", form({ start: "Ada Vale", steps: "friends, boss, kids" })],
     ["Ada Vale has friends. They dated people. Who did those people they dated marry?", form({ start: "Ada Vale", steps: "friends, dated, marry" })],
+    // not when a kind was said since, of the people just reached: that is a step, and the words stand for the people it reaches
+    ["Ada Vale dated someone, and that someone dated other people too. Who employed the people they dated?", form({ start: "Ada Vale", steps: "dated, dated, boss" })],
+    ["Ada Vale dated a few people. Those people dated others in turn. Who did the people they dated marry?", form({ start: "Ada Vale", steps: "dated, dated, marry" })],
+    ["Ada Vale worked for some people, and those people worked for others themselves. Who are the kids of the ones they worked for?", form({ start: "Ada Vale", steps: "boss, boss, kids" })],
     // and where it is no step yet, it is one
     ["Ada Vale has friends. Who did the people they dated marry?", form({ start: "Ada Vale", steps: "friends, dated, marry" })],
     // a demonstrative with a noun for several people taken together points back at the people so far
@@ -862,6 +887,20 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["friendless villains", form({ start: "antagonist", steps: "friend", show: "none" })],
     ["neighbors nobody worked for", form({ start: "neighbor", steps: "employees", show: "none" })],
     ["among the villains, who is nobody's parent", form({ start: "antagonist", steps: "children", show: "none" })],
+    // an unnamed person straight before the verb, after the group, is its subject: the group is acted on
+    ["which villains went without anyone employing them", form({ start: "antagonist", steps: "boss", show: "none" })],
+    ["which of the villains had no one killing them", form({ start: "antagonist", steps: "killed by", show: "none" })],
+    ["which of the villains did nobody kill", form({ start: "antagonist", steps: "killed by", show: "none" })],
+    // in the passive that person is the one acted on, and the group acts
+    ["by which of the villains was no one employed", form({ start: "antagonist", steps: "employees", show: "none" })],
+    ["by which of the villains was nobody killed", form({ start: "antagonist", steps: "victims", show: "none" })],
+    ["which villains was nobody employed by", form({ start: "antagonist", steps: "employees", show: "none" })],
+    // with the person after the verb the group acts, as before
+    ["which villains killed nobody", form({ start: "antagonist", steps: "victims", show: "none" })],
+    // that the role is denied changes nothing about whose it is
+    ["which of the villains was not the boss of anyone", form({ start: "antagonist", steps: "employees", show: "none" })],
+    ["which of the villains was never the boss of anyone", form({ start: "antagonist", steps: "employees", show: "none" })],
+    ["who among the villains was not the mother of anyone", form({ start: "antagonist", steps: "children", show: "none" })],
     // "not" and "n't" before the kind word, where the question is asked
     ["which villains didn't kill anyone", form({ start: "antagonist", steps: "victims", show: "none" })],
     ["which of the housewives don't have any kids", form({ start: "housewife", steps: "kids", show: "none" })],
@@ -1025,6 +1064,16 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     // for its whole type: the kind.
     ["who has Ada had work ties with, such as coworkers", "work"],
     ["which colleagues did Ada work with", "colleagues"],
+    // A word that names the tie and no person, beside a kind of its type: the kind.
+    ["Ada has had quite a career. Who were her coworkers?", "coworkers"],
+    ["who are Ada's work colleagues", "colleagues"],
+    // A list of several kinds of the type spells the whole type out, wherever it stands.
+    ["Pull up everybody in Ada's work life: bosses, underlings, colleagues.", "work"],
+    ["who are all the people Ada had a working relationship with, bosses, staff, coworkers?", "working"],
+    ["Bosses, coworkers, underlings, anyone like that: give me everyone Ada knew professionally.", "professionally"],
+    ["which bosses, staff and colleagues were in Ada's working life", "working"],
+    ["name the bosses, underlings and coworkers in Ada's work life", "work"],
+    ["Ada's relatives: parents, siblings, the lot", "relatives"],
     // A kind word said before the question opens sets the scene.
     ["I adore my sister, so who is Ada married to", "married"],
     ["her work life is a mess, so who exactly is Ada divorced from", "divorced"],
@@ -1033,6 +1082,13 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["Ada's husband, who is he", "husband"],
     // A pronoun for one person does not mean several.
     ["Ada's kids are a handful, so who is her husband", "husband"],
+    // A pronoun for the person, as an object in a later clause than the name, stands where
+    // the person stands for the verb.
+    ["Ben dies in the story. Who's the one that kills him?", "killed by"],
+    ["Ben was feared. Who was killed by him?", "victims"],
+    ["Fay ran the place, so who worked for her?", "employees"],
+    ["Ada had kids. Who killed her?", "killed by"],
+    ["Ben was a nasty man. Who did he kill?", "victims"],
     // A role noun is not its verb.
     ["who were the employees Fay had", "employees"],
     ["who employed Ada", "boss"],

@@ -16,7 +16,7 @@ import { JOINS_NAMES, respell, strange, type Spelt } from "./spelling.ts";
 import { callTool, trustworthy } from "./tools.ts";
 import type { Character, KnowledgeGraph, ToolCall } from "./types.ts";
 import { SCHEMA, formerOf, wordList } from "./schema.ts";
-import { IN_LAW, actEnds, groupPhraseLength, groupPhrasesJoined, inPeriod, inflected, isStopword, looseSeasonWord, namesPeople, otherEnd, ownerPhrasesTurned, phraseLength, phraseWordOnly, rolePhrase, roleWord, seasonsInText, seasonsText, stem, takesKindBefore, toGroup, toKind, unhyphened, words } from "./vocab.ts";
+import { IN_LAW, actEnds, groupPhraseLength, groupPhrasesJoined, inPeriod, inflected, isStopword, looseSeasonWord, namesAnyKind, namesPeople, otherEnd, ownerPhrasesTurned, phraseLength, phraseWordOnly, rolePhrase, roleWord, seasonsInText, seasonsText, stem, takesKindBefore, tieNamed, toGroup, toKind, unhyphened, words } from "./vocab.ts";
 
 /** The words the rules in this file read by name: declared to the speller, and kept here
  *  to tell them from the words the schema has only inside a phrase. */
@@ -229,7 +229,11 @@ function phraseEnd(ws: string[], text: string, from: number, to: number, before:
     const p = rolePhrase(ws, k);
     // "at the hands of" does not answer for "at odds with": more than a filler word is shared.
     if (!p || !said.includes(stem(ws[k]!)) || !ws.slice(k, k + p.length).some((w) => !isStopword(w) && said.includes(stem(w)))) continue;
-    return before(k) === false || heldBy(ws, k, p.length) ? p.other : p.role;
+    const other = before(k) === false || heldBy(ws, k, p.length);
+    // "was worked for by the most people", "who is reported to by Bree": the phrase's
+    // verb in the passive, with "by" after the phrase, is said of the other end.
+    const passive = ws[k + p.length] === "by" && ws[k]!.endsWith("ed") && PASSIVE.has(ws[k - 1] ?? "");
+    return other !== passive ? p.other : p.role;
   }
   return undefined;
 }
@@ -272,9 +276,14 @@ function actAt(ws: string[], text: string, from = 0): { ends: [acting: string, a
 
 function directed(r: Reading, c: Character, kind: string | undefined): string | undefined {
   if (!kind) return kind;
-  const m = r.mentions.find((x) => x.character === c);
-  if (!m || m.possessive) return kind;
+  const named = r.mentions.find((x) => x.character === c);
+  if (!named || named.possessive) return kind;
   const toks = r.raw.map((w) => words(w).join(" "));
+  // "Rex dies. Who kills him?", "she ran the firm, so who worked for her": a pronoun for
+  // the person, as an object in a later clause than the name, stands where the person
+  // stands for the verb. ("Her" before a kind word is whose, not whom.)
+  const object = toks.findIndex((w, i) => i >= named.end && (w === "him" || (w === "her" && !toKind(toks[i + 1] ?? ""))) && r.raw.slice(named.end - 1, i).some((x) => /[.?!,;:]\W*$/.test(x)));
+  const m = object >= 0 ? { start: object, end: object + 1 } : named;
   const end = phraseEnd(toks, kind, 0, toks.length, (k) => m.end <= k && subjectBefore(toks, k) < m.end);
   if (end) return end;
   const act = actAt(toks, kind);
@@ -452,6 +461,25 @@ function describing(toks: Tok[]): Tok[] {
     const was = all.slice(0, n).reverse().find((p) => toKind(p.text)?.type === b?.type);
     const a = was && toKind(was.text);
     if (was && a?.kinds && b?.kinds && String(a.kinds) !== String(b.kinds)) clear(was);
+  });
+  // "her kids had jobs, so who did they work for", "who did she answer to at work": a
+  // word that names the tie itself and no person (the schema's `ties`) is the scene for
+  // a kind of its type said beside it, and no kind of its own. Not where it heads a noun
+  // nothing else reads, which are people ("work contacts"), or the ties as such ("work
+  // ties"), nor where a preposition after it gives it an object.
+  phrasesOf(toks).forEach((p, n, all) => {
+    const tie = tieNamed(toks[p.start]!.word);
+    // "work colleagues": straight before a kind word of its type, in one phrase with it.
+    const rest = toKind(toks.slice(p.start + 1, p.end).map((t) => t.core).join(" "));
+    if (tie && p.end > p.start + 1 && rest?.type === tie && rest.kinds) clear({ ...p, end: p.start + 1 });
+    const type = p.end === p.start + 1 ? tie : undefined;
+    if (!type) return;
+    const [t, noun] = [toks[p.start]!, toks[p.end]];
+    const heads = !!noun && !t.comma && !t.breaks && plain(noun) && /^[a-z]+$/.test(noun.word) && !isStopword(noun.word) && (!isRead(noun.word) || namesAnyKind(noun.word));
+    const beside = [all[n - 1], all[n + 1]].some((q) => !!q && toKind(q.text)?.type === type && !!toKind(q.text)?.kinds);
+    // "gave a job to somebody": with a preposition after it the tie is said to be someone's.
+    const to = !!noun && !t.comma && !t.breaks && plain(noun) && PREPOSITIONS.has(noun.word);
+    if (!heads && !to && beside) clear(p);
   });
   // Examples of what has been said: every kind word after "including", to the end.
   const from = toks.findIndex((t, i) => plain(t) && t.word === "including" && toks.slice(0, i).some((x) => x.kind && !x.inMention));
@@ -925,19 +953,46 @@ function chainAt(toks: Tok[], at: Thing): { steps: string[]; used: Set<number> }
   return { steps, used };
 }
 
+/** The words that deny what a verb says. */
+const DENIES = new Set(["not", "never"]);
+
+/** Are the unnamed people at `j` counted: "more people", "the most people"? Not "nobody":
+ *  "nobody worked for more people than which character" says of nobody what it asks of
+ *  the character. */
+const counted = (ws: string[], j: number): boolean => {
+  const w = ws[j - 1] ?? "";
+  return ["most", "fewest"].includes(w) || BIGGER.has(w) || SMALLER.has(w) || BIGGEST.has(w) || SMALLEST.has(w);
+};
+
 /** A kind word that is a verb names one end of a directed record by where it stands:
  *  before what it is said of ("who killed Bree's husband": killed by), or after ("who
  *  did Bree's husband kill": victims). With nothing it is said of, the subject acts
  *  ("who killed the most people": victims). */
 function sided(toks: Tok[], text: string, of?: { start: number; end: number }, from = 0): string {
   const ws = toks.map((t) => (t.inMention ? "" : t.word));
-  const end = phraseEnd(ws, text, from, from + 8, (k) => (of ? of.end <= k && subjectBefore(ws, k) < of.end : undefined));
+  // With no one spoken of, "who did the most people work for" has its own subject, the
+  // people counted, so the one asked about is at the other end.
+  const others = (k: number) => {
+    const j = subjectBefore(ws, k);
+    return j >= 0 && counted(ws, j);
+  };
+  const end = phraseEnd(ws, text, from, from + 8, (k) => (of ? of.end <= k && subjectBefore(ws, k) < of.end : others(k) ? false : undefined));
   if (end) return end;
   const act = actAt(ws, text, from);
   if (!act) return text;
   const at = act.at;
   const by = toks[act.end]?.word === "by";
-  if (!of) return act.ends[by || PASSIVE.has(toks[at - 1]?.word ?? "") ? 1 : 0]!;
+  if (!of) return act.ends[by || PASSIVE.has(toks[at - 1]?.word ?? "") || others(at) ? 1 : 0]!;
+  // "anyone employing them", "did nobody kill": an unnamed person straight before the
+  // verb, after what is spoken of, is the verb's subject, and what is spoken of is acted
+  // on. In the passive that person is the one acted on: "by which of them was no one
+  // employed", "was nobody employed by".
+  const someone = subjectBefore(ws, at);
+  if (someone >= of.end) {
+    const be = ws[someone - 1] === "no" ? someone - 2 : someone - 1;
+    const passive = by || (!ws[at]!.endsWith("ing") && (PASSIVE.has(ws[at - 1] ?? "") || PASSIVE.has(ws[be] ?? "")));
+    return act.ends[passive ? 0 : 1]!;
+  }
   const before = of.end <= at;
   // A participle that is not in -ed is a passive where "be" stands straight before it,
   // or straight before what it is said of with the verb straight after: "were slain",
@@ -972,12 +1027,16 @@ function ownRole(toks: Tok[], p: Phrase, of?: { start: number; end: number }): b
   // their payroll": the thing, and straight after it what it is to the one asked about.
   if (j >= 0 && plain(toks[j]) && (["as", "for"].includes(toks[j]!.word) || (toks[j]!.word === "on" && OWNERS.has(toks[j + 1]?.word ?? ""))) && of?.end === j) return true;
   if (unnamed(toks[j]) && toks[j]!.possessive) return true;
+  // "Bree is whose boss": the thing, "is", and "whose" before the role, with no one after.
+  if (plain(toks[j]) && toks[j]!.word === "whose" && of && of.end <= j && !toks[of.end - 1]!.possessive && toks.slice(of.end, j).every(light) && !toks.slice(p.end).some((t) => t.kind || t.inMention)) return true;
   if (plain(toks[j]) && toks[j]!.word === "whose" && of && of.start >= p.end && toks.slice(p.end, of.start).every(light) && !toks.slice(of.end).some((t) => t.kind || t.inMention)) return true;
   let k = p.end;
   const after = toks[k]?.word ?? "";
   // "Bree is the mother": the thing, and nothing but "is" and an article before the role.
   // Not of a possessive: "Bree's kids for season 3" says whose the kids are.
-  const is = !!of && of.end <= p.start && !toks[of.end - 1]!.possessive && toks.slice(of.end, p.start).every(light);
+  // "was not the boss of anyone", "is never a parent to anyone": that it is denied changes
+  // nothing about whose role it is.
+  const is = !!of && of.end <= p.start && !toks[of.end - 1]!.possessive && toks.slice(of.end, p.start).every((t) => light(t) || (plain(t) && DENIES.has(t.word)));
   // "to how many people is Bree a boss", "of whom is Bree the mother": the preposition
   // has gone to the front with the word that asks, and the clause ends on the role.
   const fronted = toks.findIndex((t, i) => plain(t) && ["to", "of", "for"].includes(t.word) && (i === 0 || toks[i - 1]!.breaks) && plain(toks[i + 1]) && QUESTION_WORDS.has(toks[i + 1]!.word));
@@ -1009,12 +1068,18 @@ function ownRole(toks: Tok[], p: Phrase, of?: { start: number; end: number }): b
 
 /** What a question about one named person asks for when it says a role of that person:
  *  the other end of the role. "Bree is the mother of whom" asks for her children, and
- *  so does "who has Bree as their mother". `kind` is undefined where the role has no
- *  other end on record ("the wife of whom"); the whole is undefined where the question
+ *  so does "who has Bree as their mother". Where the kind has no sides ("the wife of
+ *  whom") it is the kind itself, her spouses; the whole is undefined where the question
  *  says no role of the person, or more than one kind. */
 function otherEndAsked(toks: Tok[], m: { start: number; end: number }): { kind: string | undefined } | undefined {
   const said = asked(toks, phrasesOf(toks));
-  if (said.length === 1) return ownRole(toks, said[0]!, m) ? { kind: otherEnd(said[0]!.text) } : undefined;
+  // "whose wife has Bree been": a role of a kind that has no sides, said of the person
+  // named, needs no telling apart. Whoever has that kind with her is at its other end.
+  const sideless = (text: string): string | undefined => {
+    const k = toKind(text);
+    return k?.role && !k.side && k.kinds?.length === 1 ? k.kinds[0] : undefined;
+  };
+  if (said.length === 1) return ownRole(toks, said[0]!, m) ? { kind: otherEnd(said[0]!.text) ?? sideless(said[0]!.text) } : undefined;
   // "how many kids is Bree a mother to": the role, and the people at its other end said
   // as well. They are what is asked for, in the words the question has for them.
   if (said.length !== 2) return undefined;
@@ -1090,7 +1155,14 @@ function kindSaid(r: Reading): string | undefined {
     if (new RegExp(IN_LAW.source, "i").test(said)) return r.kind;
   }
   const first = phrases[0];
-  const read = phrases.map((p) => ({ text: p.text, kind: toKind(p.text) }));
+  // "bosses, staff or coworkers": a list no one filter holds is still kinds of one type
+  // when each of them is.
+  const listed = (text: string): ReturnType<typeof toKind> => {
+    const each = text.split(" or ").map((k) => toKind(k));
+    const [one] = each;
+    return each.length > 1 && one && each.every((k) => !!k?.kinds && k.type === one.type) ? { ...one, label: text, kinds: [...new Set(each.flatMap((k) => k!.kinds!))] } : undefined;
+  };
+  const read = phrases.map((p) => ({ text: p.text, kind: toKind(p.text) ?? listed(p.text) }));
   const distinct = read.filter((x, i) => read.findIndex((o) => o.kind?.label === x.kind?.label) === i);
   if (distinct.length > 1) {
     const all = distinct.map((x) => x.text).join(", ");
@@ -1101,7 +1173,9 @@ function kindSaid(r: Reading): string | undefined {
     // whole type adds nothing ("how many colleagues did she work with").
     const whole = kinds.find((x) => !x.kind.kinds);
     if (whole && kinds.some((x) => x.kind.type !== whole.kind.type)) return all;
-    if (whole) return kinds.length === 2 && kinds[1] === whole ? kinds[0]!.text : whole.text;
+    // A list of several kinds of it gives examples wherever it stands ("bosses, coworkers,
+    // teachers: everyone she knew professionally").
+    if (whole) return kinds.length === 2 && kinds[1] === whole && toKind(kinds[0]!.text) ? kinds[0]!.text : whole.text;
     const [a, b] = kinds;
     if (kinds.length > 2) return all;
     const ended = (x: typeof a, y: typeof a) => x!.kind.kinds!.every((k) => y!.kind.kinds!.some((earlier) => formerOf(earlier).includes(k)));
@@ -1149,11 +1223,11 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   };
   /** The first kind phrase not already part of a chain, as a step; with `lo` and `hi`,
    *  the first that lies between them. */
-  const looseAt = (used: Set<number>, of?: { start: number; end: number }, lo = 0, hi = toks.length): { step: string; end: number } | undefined => {
+  const looseAt = (used: Set<number>, of?: { start: number; end: number }, lo = 0, hi = toks.length): { step: string; start: number; end: number } | undefined => {
     const p = phrases.find((x) => x.end > lo && x.start < hi && !used.has(x.start) && !alternative(used, x.start));
     // "a parent to more people", "who is Bree the boss of": the role of the one it is
     // said of, which asks for the other end.
-    return p && { step: (ownRole(toks, p, of) ? otherEnd(p.text) : undefined) ?? sided(toks, p.text, of, p.start), end: p.end };
+    return p && { step: (ownRole(toks, p, of) ? otherEnd(p.text) : undefined) ?? sided(toks, p.text, of, p.start), start: p.start, end: p.end };
   };
   const loose = (used: Set<number>, of?: { start: number; end: number }) => looseAt(used, of)?.step;
 
@@ -1183,8 +1257,8 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   /** "the dates' parents", "those dates' bosses": a plural in the possessive names people
    *  even where the word could be a verb. */
   const owners = (p: Phrase): boolean => p.possessive && /[^s]s$/.test(words(p.text).pop() ?? "");
-  const references = (from: number): { thing: Thing; kind?: string; definite?: boolean }[] => {
-    const out: { thing: Thing; kind?: string; definite?: boolean }[] = [];
+  const references = (from: number): { thing: Thing; kind?: string; definite?: boolean; did?: boolean }[] => {
+    const out: { thing: Thing; kind?: string; definite?: boolean; did?: boolean }[] = [];
     for (let i = from; i < toks.length; i++) {
       const [t, next] = [toks[i]!, toks[i + 1]];
       if (t.kind || t.inMention) continue;
@@ -1202,7 +1276,7 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
       if ((t.word === "the" || DEMONSTRATIVES.has(t.word)) && next && !next.kind && !next.inMention && HEADS.has(next.word)) {
         const k = RELATIVE.has(toks[i + 2]?.word ?? "") && !toks[i + 2]!.kind ? i + 3 : i + 2;
         const did = toks[k]?.word === "they" && !toks[k]!.kind ? phrases.find((p) => p.start === k + 1) : undefined;
-        if (did) out.push({ thing: { start: i, end: did.end, possessive: false }, kind: did.text, definite: true });
+        if (did) out.push({ thing: { start: i, end: did.end, possessive: false }, kind: did.text, definite: true, did: true });
       }
       // "anyone in that lot", "any of those", "somebody on that list": after a word for
       // some of a group and its preposition, a demonstrative points back at the people
@@ -1313,7 +1387,11 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
         }
         // The kind word said again stands for the step just taken, or for one said
         // between the two; with "the" only for the step just taken, said the same way.
-        const same = last !== undefined && samePeople(last, ref.kind);
+        // "the people they dated" is the step just taken only when no kind was said
+        // since: "... and that someone dated other people too. Who employed the people
+        // they dated?" has a step between, said of the people just reached, and the
+        // words stand for the people that one reaches.
+        const same = last !== undefined && samePeople(last, ref.kind) && !(ref.did && before);
         const between = !!before && (ref.definite ? samePeople(before.step, ref.kind) : refersTo(before.step, ref.kind));
         if (!same && !between && !(!ref.definite && last !== undefined && refersTo(last, ref.kind))) continue;
         next = { chain: c, before: same ? undefined : between ? before : undefined };
@@ -1321,7 +1399,16 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
       }
       if (!next) {
         const last = steps.length || whose ? looseAt(used, span, lo) : undefined;
-        if (last) steps.push(last.step);
+        // "her work life: bosses, staff, coworkers", "the bosses and coworkers in her work
+        // life": a list of kinds that name people, set off by punctuation from the word
+        // for the whole type they are kinds of or said to be in it, spells that word out
+        // and is no step from it.
+        const whole = toKind(steps[steps.length - 1] ?? "");
+        const within = (a: number, b: number) => a < b && toks[b - 1]!.word === "in" && toks.slice(a, b - 1).every((t) => !t.kind && !t.inMention && ["is", "are", "was", "were"].includes(t.word));
+        const list = last?.step.split(" or ") ?? [];
+        const apart = !!last && ((last.start > 0 && (toks[last.start - 1]!.comma || toks[last.start - 1]!.breaks)) || within(last.end, span.start));
+        const spelt = !!whole && !whole.kinds && list.length > 1 && apart && namesPeople(last!.step) && list.every((k) => toKind(k)?.type === whole.type);
+        if (last && !spelt) steps.push(last.step);
         return asksFor(steps);
       }
       if (next.before) steps.push(next.before.step);
@@ -1907,8 +1994,8 @@ function byRules(kg: KnowledgeGraph, r: Reading): ToolCall[] {
       }
     }
     // "Bree is the mother of whom", "who has Bree as their boss": the role is said of
-    // the person named, and what is asked for is the other end of it. A role with no
-    // other end on record ("the wife of whom") is not answered as if it were asked of her.
+    // the person named, and what is asked for is the other end of it. A role of a kind
+    // with no sides ("the wife of whom") asks for whoever has that kind with her.
     const own = otherEndAsked(tokens(r), only);
     if (own && !own.kind) return [{ name: "search_story", arguments: withSeason({ text: r.content.join(" ") }) }];
     if (own) return [{ name: "relationships_of", arguments: withSeason({ character: only.character.name, kind: own.kind }) }];
@@ -1975,7 +2062,15 @@ function kindNotRead(r: Reading, calls: ToolCall[]): string[] {
   const bare = call!.name === "relationships_of" && sure && !toks.slice(at).some(ofPerson);
   const clause = toks.map((_, i) => toks.slice(0, i).filter((t) => t.breaks).length);
   const named = new Set(bare ? toks.flatMap((t, i) => (t.inMention ? [clause[i]!] : [])) : []);
-  return [...new Set(toks.filter((t, i) => (!sure || i >= at || named.has(clause[i]!)) && passed(t, i)).map((t) => t.word))];
+  // "whatever the relationship is", "any kind of tie", "in some relationship": the question
+  // says in a word of its own that relationships as such are asked for, so it has said
+  // its kind, and what else nothing reads is not one. Not where a word nothing reads
+  // stands straight before that word and says what kind of it ("a frosty relationship").
+  const asSuch = (t: Tok, i: number) => (!sure || i >= at) && !t.inMention && !t.kind && namesAnyKind(t.word) && !isStopword(t.word) && !SOMEONE.has(t.word) && !(i > 0 && passed(toks[i - 1]!, i - 1));
+  // What a person named is said to own is still not read ("ties to Ada's bakery").
+  const owned = (i: number) => !!toks[i - 1]?.inMention && toks[i - 1]!.possessive;
+  const any = toks.some(asSuch);
+  return [...new Set(toks.filter((t, i) => (!sure || i >= at || named.has(clause[i]!)) && passed(t, i) && (!any || owned(i))).map((t) => t.word))];
 }
 
 /** The words by which a speaker says someone is their own. */
@@ -1991,6 +2086,22 @@ function speakersOwn(r: Reading): string[] {
   const { at, sure } = opening(toks);
   const person = (t: Tok | undefined) => !!t && (t.inMention ? /^[a-z]/.test(t.core) : t.kind || !!toGroup(t.core));
   return toks.flatMap((t, i) => (THE_SPEAKERS.has(t.word) && !t.inMention && (!sure || i >= at) && person(toks[i + 1]) ? [`${t.word} ${toks[i + 1]!.word}`] : []));
+}
+
+/** What the person named is said to own, where nothing reads it, is not someone of the
+ *  story: "Ada's actor's mother", "the husband of Ada's stunt double", "Ada's car: who
+ *  drives it". The word straight after a name in the possessive is said back when it is
+ *  itself in the possessive or no kind word follows it (before a kind word it describes:
+ *  "Ada's late husband"), whatever else was read. Before the question opens it is the
+ *  asker's own scene ("I'm digging into Ada's backstory, so who ...") and is passed over. */
+function ownedNotRead(r: Reading, calls: ToolCall[]): string[] {
+  if (!calls.length || calls[0]!.name === "search_story") return [];
+  const toks = tokens(r);
+  const { at, sure } = opening(toks);
+  const unread = (t: Tok) => !t.inMention && !t.kind && /^[a-z]+$/.test(t.word) && !isStopword(t.word) && !isRead(t.word) && toKind(t.core) === undefined && !toGroup(t.core);
+  // "a friend of Ada's, considering only season 2": after a comma the name owns nothing.
+  const owner = (t: Tok | undefined) => !!t && t.inMention && t.possessive && !t.comma && !t.breaks;
+  return toks.flatMap((t, i) => ((!sure || i >= at) && owner(toks[i - 1]) && unread(t) && (t.possessive || !(toks[i + 1]?.kind || toks[i + 1]?.inMention)) ? [t.word] : []));
 }
 
 /** How many words read by nothing a question may have before they are weighed. */
@@ -2023,7 +2134,7 @@ function outweighed(r: Reading, calls: ToolCall[]): string[] {
 function ruled(kg: KnowledgeGraph, question: string): { r: Reading; calls: ToolCall[] } {
   const r = read(kg, question);
   const calls = byRules(kg, r);
-  const passed = [...kindNotRead(r, calls), ...speakersOwn(r), ...outweighed(r, calls)].filter((w) => !r.spelt.unread.some((u) => u.typed === w));
+  const passed = [...new Set([...kindNotRead(r, calls), ...speakersOwn(r), ...ownedNotRead(r, calls), ...outweighed(r, calls)])].filter((w) => !r.spelt.unread.some((u) => u.typed === w));
   if (passed.length) r.spelt.unread = [...r.spelt.unread, ...passed.map((typed) => ({ typed, may: [] }))];
   const { unread } = r.spelt;
   // A word left unread with one reading is one the speller would not vouch for ("fan"

@@ -91,6 +91,19 @@ def schema_problems(schema=SCHEMA):
             for side in ("source", "target"):
                 if not any(r["kind"] == kinds[0] and r.get("side") == side and not r.get("pattern") for r in schema["roles"]):
                     found.append(f"schema: term {term['label']!r} has a subject, but no role of {kinds[0]!r} on the {side} side without a pattern names that end")
+    # A term may list those of its words that name the tie itself and never a person in
+    # it ("job", "work", "career"). Each must be one of the term's own words.
+    for term in schema["terms"]:
+        ties = term.get("ties")
+        if ties is None:
+            continue
+        if not isinstance(ties, str) or not ties.split():
+            found.append(f"schema: term {term['label']!r} has ties that are not a list of words in one string")
+            continue
+        own = set(term["words"].split())
+        for word in ties.split():
+            if word not in own:
+                found.append(f"schema: term {term['label']!r} lists the tie {word!r}, which is not one of its words")
     for role in schema["roles"]:
         spec = schema["kinds"].get(role["kind"])
         if spec is None:

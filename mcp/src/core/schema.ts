@@ -37,6 +37,9 @@ export interface TermDef {
   words: string;
   /** The kind said in more than one word: "went out with". */
   phrases?: string[];
+  /** Those of the term's words that name the tie itself and never a person in it: "job",
+   *  "work", "career". "Her kids had jobs" speaks of no one the kids are tied to. */
+  ties?: string;
   type: string;
   kinds?: string[];
   /** For a term of one directed kind: the end of the record that is the subject of the
