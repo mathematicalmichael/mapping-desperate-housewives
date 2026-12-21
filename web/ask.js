@@ -1374,6 +1374,37 @@
     const inLaw = new RegExp(`^(?:${IN_LAW.source})$`, "i");
     return text.replace(/\b([a-z]+)-([a-z]+)\b/gi, (typed, a, b) => vocabularyForm(a + b) && !(vocabularyForm(a) && vocabularyForm(b)) && !inLaw.test(typed) ? a + b : typed);
   }
+  var OF_A_NOUN = (() => {
+    const by = new Map;
+    for (const p of SCHEMA.terms.filter((t) => t.subject).flatMap((t) => t.phrases ?? [])) {
+      const w = words(p);
+      if (w.length < 4 || w[w.length - 1] !== "of" || w[w.length - 3] !== "the")
+        continue;
+      const noun = w[w.length - 2];
+      by.set(noun, (by.get(noun) ?? new Set).add(w.slice(0, -3).join(" ")));
+    }
+    const plural = (n) => n.endsWith("fe") ? n.slice(0, -2) + "ves" : n.endsWith("f") ? n.slice(0, -1) + "ves" : n.endsWith("y") ? n.slice(0, -1) + "ies" : n + "s";
+    const either = (xs) => xs.map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+")).join("|");
+    const forms = (v) => [v, `${v}s`, `${v}ing`, ...v.endsWith("e") ? [`${v.slice(0, -1)}ing`] : []];
+    return [...by].map(([noun, verbs]) => ({ noun, N: either([noun, plural(noun)]), plurals: either([plural(noun)]), V: either([...new Set([...verbs].flatMap(forms))].sort((a, b) => b.length - a.length)) }));
+  })();
+  var OWNER_AS_OBJECT = { their: "them", her: "her", his: "him", whose: "whom", its: "it" };
+  var OWNER_AS_SUBJECT = { their: "they", her: "she", his: "he", whose: "who", its: "it" };
+  var NOT_IN_AN_OWNER = new Set(["at", "in", "on", "to", "with", "for", "from", "by", "about", "into", "over"]);
+  function ownerPhrasesTurned(text) {
+    let out = text;
+    const isOwner = (w) => w.toLowerCase() in OWNER_AS_OBJECT || /['’]s?$/.test(w);
+    const bare = (w, as) => as[w.toLowerCase()] ?? w.replace(/['’]s?$/, "");
+    for (const { noun, N, plurals, V } of OF_A_NOUN) {
+      const of = `the ${noun} of`;
+      out = out.replace(new RegExp(`\\b(?:had|has|have|having)\\s+(?:their|his|her|its)(?:\\s+own)?\\s+(?:${N})\\s+(${V})\\s+by\\b`, "gi"), (_, v) => `were ${v} ${of} by`);
+      out = out.replace(new RegExp(`(\\S+)\\s+(?:${N})\\s+((?:(?:had|has|have)\\s+)?(?:was|were|is|are|got|been|being))\\s+(${V})\\s+by\\b`, "gi"), (all, owner, be, v) => isOwner(owner) ? `${bare(owner, OWNER_AS_SUBJECT)} ${be} ${v} ${of} by` : all);
+      out = out.replace(new RegExp(`\\bwhose\\s+(?:${N})\\s+(did|does|do|has|have|had|will|would|could|can)\\s+([^,.;:?!]+?)\\s+(${V})\\b`, "gi"), (_, aux, who, v) => `whom ${aux} ${who} ${v} ${of}`);
+      out = out.replace(new RegExp(`\\b(${V})\\s+((?:[^\\s,.;:?!]+\\s+){0,4}?)([^\\s,.;:?!]+)\\s+(?:${N})\\b`, "gi"), (all, v, before, owner) => isOwner(owner) && !words(before).some((w) => NOT_IN_AN_OWNER.has(w)) ? `${v} ${of} ${before}${bare(owner, OWNER_AS_OBJECT)}` : all);
+      out = out.replace(new RegExp(`\\b(${V})\\s+the\\s+(?:${plurals})\\s+of\\b`, "gi"), (_, v) => `${v} ${of}`);
+    }
+    return out;
+  }
   var IN_LAW = /\b(?:(?:step)?(?:mother|father|sister|brother|son|daughter|parents?)[- ]in[- ]laws?|in-?laws?)\b/gi;
   var ANY_WORDS = ["relationship", "relationships", "connection", "connections", "connected", "tie", "ties", "link", "links", "everyone", "all", "any", "people"];
   var ANY_KIND = new Set(ANY_WORDS.map(stem));
@@ -2889,7 +2920,8 @@
       const after = !family && m.end - m.start === 1 && !m.possessive && !ends.test(raw[m.end - 1]) ? raw[m.end] ?? "" : "";
       const next = norm(after.replace(/['’]s?(?=\W*$)/, ""));
       const capital = /^\W*[A-Z][a-z]/.test(after);
-      const rest = /^[a-z]{3,}$/.test(next) && !JOINS_NAMES.has(next) && !unread.some((u) => u.typed === next) && strange(kg, next, capital);
+      const asWritten = capital || !/^\W*[A-Z]/.test(raw[m.start]);
+      const rest = asWritten && /^[a-z]{3,}$/.test(next) && !JOINS_NAMES.has(next) && !unread.some((u) => u.typed === next) && strange(kg, next, capital);
       const theirs = rest ? [m.character, ...m.alternatives].map((c) => ({ c, f: familyNameNear(c, next) })).find((x) => x.f) : undefined;
       if (theirs) {
         mentions.push({ ...m, character: theirs.c, alternatives: [], end: m.end + 1, text: `${m.text} ${after}`, possessive: /['’]s?\W*$/.test(after) });
@@ -2950,10 +2982,11 @@
     const [scene, asked] = [seasonsInText(before), seasonsInText(own)];
     return scene.seasons?.length && asked.seasons?.length ? asked : undefined;
   }
+  var ASKS_WHO = new Set(["who", "whom", "whose", "whoever", "whomever"]);
   var ASKS = new Set(["who", "whom", "whose", "which", "what", "how"]);
   function read(kg, typed) {
     const spelt = respell(kg, typed);
-    const question = unhyphened(spelt.text);
+    const question = ownerPhrasesTurned(unhyphened(spelt.text));
     const whole = seasonsInText(question);
     const text = groupPhrasesJoined(whole.rest);
     const s = ownSeasons(question) ?? whole;
@@ -3109,7 +3142,8 @@
       if (!toks[k]?.kind || toks[k].inMention)
         continue;
       const said = phraseAt2(toks, k);
-      if (MEANS.has(t.word) && !LIVED.has(toks[i - 1].word) && !namesPeople(said.text))
+      const acted = t.word === "by" && toks[i - 1].kind ? phrasesOf(toks).find((p) => p.end === i) : undefined;
+      if (MEANS.has(t.word) && !LIVED.has(toks[i - 1].word) && !namesPeople(said.text) && !(acted && actEnds(acted.text)))
         clear(said);
       if (t.word !== "as")
         continue;
@@ -3322,6 +3356,7 @@
   var several = (text) => /[^s]s$/.test(words(text).pop() ?? "") || ["children", "people", "men", "women"].includes(words(text).pop() ?? "") || COLLECTIVES.has(words(text).pop() ?? "");
   var THEY = new Map([["they", false], ["them", false], ["their", true]]);
   var DEMONSTRATIVES = new Set(["those", "these", "that"]);
+  var SOME_OF = new Set(["of", "in", "on", "among", "from"]);
   var QUESTION_WORDS = new Set(["who", "whom", "whose", "which", "what", "how"]);
   var OPENERS = new Set(["so", "but", "and", "then", "or", "ok", "okay", "well", "by", "with", "for", "of", "to", "from", "in", "about", "among"]);
   var SPOKEN_OF = new Set(["people", "person", "persons", "characters", "character", "ones", "folks", "individuals"]);
@@ -3667,6 +3702,17 @@
         const further = toks[the?.end ?? 0];
         if (the && namesPeople(the.text) && !(further && (further.inMention || !further.kind && (DEMONSTRATIVES.has(further.word) || THEY.has(further.word) || PRONOUNS.has(further.word)))))
           out.push({ thing: { start: i, end: the.end, possessive: the.possessive }, kind: the.text, definite: true });
+        const [some, part] = [toks[i - 2], toks[i - 1]];
+        const someOf = !!some && !!part && !some.kind && !some.inMention && (QUANTIFIERS.has(some.word) || PERSON_WORDS.has(some.word)) && SOME_OF.has(part.word);
+        if (DEMONSTRATIVES.has(t.word) && someOf) {
+          const noun = !t.breaks && !!next && !next.inMention;
+          if (!noun)
+            out.push({ thing: { start: i, end: i + 1, possessive: false } });
+          else if (!next.kind && !HEADS.has(next.word))
+            out.push({ thing: { start: i, end: i + 2, possessive: false } });
+          if (!noun || !next.kind && !HEADS.has(next.word))
+            continue;
+        }
         if (!DEMONSTRATIVES.has(t.word) || !next || next.inMention)
           continue;
         const noun = !next.kind && ["same", "other"].includes(next.word) ? i + 2 : i + 1;
@@ -4104,7 +4150,7 @@
         i += n;
         continue;
       }
-      if (NO_TOPIC_ALONE.has(ws[i]) || UNNAMED.has(ws[i])) {
+      if (NO_TOPIC_ALONE.has(ws[i]) || UNNAMED.has(ws[i]) || ws[i] === "else" && UNNAMED.has(ws[i - 1] ?? "")) {
         i++;
         continue;
       }
@@ -4112,15 +4158,6 @@
         if (ws.slice(i + 1).some((w) => !isStopword(w) && (toKind(w) !== undefined || !!toGroup(w, groups))))
           return;
         break;
-      }
-      const some = ws[i + 1] === "one" && ws[i + 2] === "another" ? 2 : A_SECOND.has(ws[i + 1] ?? "") || ws[i + 1] === "whose" ? 1 : 0;
-      const owner = some && (SPOKEN_OF.has(ws[i + some + 1] ?? "") || ws[i + some + 1] === "else") ? some + 1 : some;
-      const turned = owner && ws[i + owner + 1] !== undefined ? [ws[i], "the", ws[i + owner + 1], "of"] : undefined;
-      if (turned && phraseLength(turned, 0) === turned.length && toKind(turned.join(" "))) {
-        named.push({ text: turned.join(" "), group: undefined, kind: toKind(turned.join(" ")), whole: false, bare: false, next: false });
-        pairs = true;
-        i += owner + 2;
-        continue;
       }
       const together = groupPhraseLength(ws, i);
       if (together) {
@@ -4283,12 +4320,42 @@
     const ofSpeaker = (i) => speaker(toks[i - 1]) || speaker(toks[i - 2]);
     const outside = (i) => ONLY_IN_A_PHRASE.has(toks[i].word) && (!!toks[i - 1]?.inMention || !!toks[i + 1]?.inMention) && !PHRASES_OF_SEVERAL.some((p) => p.some((w, k) => w === toks[i].word && p.every((x, j) => toks[i - k + j]?.word === x)));
     const passed = (t, i) => !t.inMention && /^[a-z]+$/.test(t.word) && !isStopword(t.word) && (!isRead(t.word) || outside(i) || !t.kind && phraseWordOnly(t.word) && !RULE_WORDS.has(t.word)) && !NAMES_NO_KIND.has(t.word) && toKind(t.core) === undefined && !toGroup(t.core) && !ofSpeaker(i);
-    return [...new Set(toks.filter((t, i) => (!sure || i >= at) && passed(t, i)).map((t) => t.word))];
+    const ofPerson = (t) => t.inMention || t.kind || ASKS_WHO.has(t.word) || PRONOUNS.has(t.word) || THEY.has(t.word) || !!toGroup(t.core);
+    const bare = call.name === "relationships_of" && sure && !toks.slice(at).some(ofPerson);
+    const clause = toks.map((_, i) => toks.slice(0, i).filter((t) => t.breaks).length);
+    const named = new Set(bare ? toks.flatMap((t, i) => t.inMention ? [clause[i]] : []) : []);
+    return [...new Set(toks.filter((t, i) => (!sure || i >= at || named.has(clause[i])) && passed(t, i)).map((t) => t.word))];
+  }
+  var THE_SPEAKERS = new Set(["my", "our"]);
+  function speakersOwn(r) {
+    const toks = tokens(r);
+    const { at, sure } = opening(toks);
+    const person = (t) => !!t && (t.inMention ? /^[a-z]/.test(t.core) : t.kind || !!toGroup(t.core));
+    return toks.flatMap((t, i) => THE_SPEAKERS.has(t.word) && !t.inMention && (!sure || i >= at) && person(toks[i + 1]) ? [`${t.word} ${toks[i + 1].word}`] : []);
+  }
+  var UNREAD_TO_WEIGH = 3;
+  function outweighed(r, calls) {
+    if (!calls.length || calls[0].name === "search_story")
+      return [];
+    const toks = tokens(r);
+    const { at, sure } = opening(toks);
+    let start = Math.max(at, 0);
+    if (!sure)
+      while (start > 0 && !toks[start - 1].breaks)
+        start--;
+    const asked = r.raw.findIndex((w, i) => i >= start && /\?\W*$/.test(w));
+    const end = asked >= 0 ? asked + 1 : toks.length;
+    const speaker = (t) => t?.word.split(" ")[0] === "i";
+    const content = toks.map((t, i) => ({ t, i })).filter(({ t, i }) => i >= start && i < end && !t.inMention && /^[a-z]+$/.test(t.word) && !isStopword(t.word) && !speaker(toks[i - 1]) && !speaker(toks[i - 2]));
+    const unread = content.filter(({ t }) => !t.kind && !isRead(t.word) && toKind(t.core) === undefined && !toGroup(t.core));
+    const names = r.mentions.filter((m) => m.start >= start && m.start < end).length;
+    const read = content.length - unread.length + names;
+    return unread.length >= UNREAD_TO_WEIGH && unread.length > read ? unread.map(({ t }) => t.word) : [];
   }
   function ruled(kg, question) {
     const r = read(kg, question);
     const calls = byRules(kg, r);
-    const passed = kindNotRead(r, calls).filter((w) => !r.spelt.unread.some((u) => u.typed === w));
+    const passed = [...kindNotRead(r, calls), ...speakersOwn(r), ...outweighed(r, calls)].filter((w) => !r.spelt.unread.some((u) => u.typed === w));
     if (passed.length)
       r.spelt.unread = [...r.spelt.unread, ...passed.map((typed) => ({ typed, may: [] }))];
     const { unread } = r.spelt;

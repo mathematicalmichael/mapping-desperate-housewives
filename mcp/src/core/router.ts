@@ -16,7 +16,7 @@ import { JOINS_NAMES, respell, strange, type Spelt } from "./spelling.ts";
 import { callTool, trustworthy } from "./tools.ts";
 import type { Character, KnowledgeGraph, ToolCall } from "./types.ts";
 import { SCHEMA, formerOf, wordList } from "./schema.ts";
-import { IN_LAW, actEnds, groupPhraseLength, groupPhrasesJoined, inPeriod, inflected, isStopword, looseSeasonWord, namesPeople, otherEnd, phraseLength, phraseWordOnly, rolePhrase, roleWord, seasonsInText, seasonsText, stem, takesKindBefore, toGroup, toKind, unhyphened, words } from "./vocab.ts";
+import { IN_LAW, actEnds, groupPhraseLength, groupPhrasesJoined, inPeriod, inflected, isStopword, looseSeasonWord, namesPeople, otherEnd, ownerPhrasesTurned, phraseLength, phraseWordOnly, rolePhrase, roleWord, seasonsInText, seasonsText, stem, takesKindBefore, toGroup, toKind, unhyphened, words } from "./vocab.ts";
 
 /** The words the rules in this file read by name: declared to the speller, and kept here
  *  to tell them from the words the schema has only inside a phrase. */
@@ -75,7 +75,8 @@ export const RULES = { leadingPossessiveSlip: true };
  *  A word nothing knows straight after a first name alone is the rest of that name too:
  *  "Hal Kozlow" is not the Hal the graph has, whose family name is another. With a small
  *  letter the word must also be no typing error from a known one ("Ada knoow" is "know");
- *  with a capital a typing error from a filler word does not count ("Ada Snow"). One
+ *  with a capital a typing error from a filler word does not count ("Ada Snow"). After a
+ *  first name with a capital, a word in small letters is no name ("Fay barely"). One
  *  letter from the person's own family name, it is that name mistyped. */
 function fullNames(kg: KnowledgeGraph, found: Mention[], raw: string[], unread: { typed: string }[]) {
   const ends = /[,;:.?!]\W*$/;
@@ -90,7 +91,9 @@ function fullNames(kg: KnowledgeGraph, found: Mention[], raw: string[], unread: 
     const after = !family && m.end - m.start === 1 && !m.possessive && !ends.test(raw[m.end - 1]!) ? (raw[m.end] ?? "") : "";
     const next = norm(after.replace(/['’]s?(?=\W*$)/, ""));
     const capital = /^\W*[A-Z][a-z]/.test(after);
-    const rest = /^[a-z]{3,}$/.test(next) && !JOINS_NAMES.has(next) && !unread.some((u) => u.typed === next) && strange(kg, next, capital);
+    // The rest of a name is written as its start is: after "Fay", "barely" is no name.
+    const asWritten = capital || !/^\W*[A-Z]/.test(raw[m.start]!);
+    const rest = asWritten && /^[a-z]{3,}$/.test(next) && !JOINS_NAMES.has(next) && !unread.some((u) => u.typed === next) && strange(kg, next, capital);
     const theirs = rest ? [m.character, ...m.alternatives].map((c) => ({ c, f: familyNameNear(c, next) })).find((x) => x.f) : undefined;
     if (theirs) {
       mentions.push({ ...m, character: theirs.c, alternatives: [], end: m.end + 1, text: `${m.text} ${after}`, possessive: /['’]s?\W*$/.test(after) });
@@ -165,13 +168,15 @@ function ownSeasons(question: string): ReturnType<typeof seasonsInText> | undefi
   const [scene, asked] = [seasonsInText(before), seasonsInText(own)];
   return scene.seasons?.length && asked.seasons?.length ? asked : undefined;
 }
+/** The words that ask for a person. */
+const ASKS_WHO = new Set(["who", "whom", "whose", "whoever", "whomever"]);
 /** The words a question asks with, wherever they stand. */
 const ASKS = new Set(["who", "whom", "whose", "which", "what", "how"]);
 
 function read(kg: KnowledgeGraph, typed: string): Reading {
   const spelt = respell(kg, typed);
   // "co-workers" is "coworkers": one word of the vocabulary, not two that it lacks.
-  const question = unhyphened(spelt.text);
+  const question = ownerPhrasesTurned(unhyphened(spelt.text));
   const whole = seasonsInText(question);
   const text = groupPhrasesJoined(whole.rest);
   const s = ownSeasons(question) ?? whole;
@@ -391,7 +396,8 @@ const LIVED = new Set(["went", "go", "goes", "going", "gone", "been", "got", "ge
  *  beside them. Their `kind` is taken off, so that nothing reads them as one.
  *    - How it came about: a kind word that names no people, after "through", "via" or
  *      "by", once a kind has been said: "ex-wives of Bree through divorce", "the former
- *      spouse, by divorce, of ...", "friends through work".
+ *      spouse, by divorce, of ...", "friends through work". Not after the verb of a
+ *      directed kind, where "by" names who did it: "done away with by a friend of".
  *    - The same kind again after "as", when a verb has said it: "who did Gus work for as
  *      an employee" says Gus's end of what "work for" asked for.
  *    - Examples: every kind word after "including", once a kind has been said. "The
@@ -418,7 +424,10 @@ function describing(toks: Tok[]): Tok[] {
     while (plain(toks[k]) && (ARTICLES.has(toks[k]!.word) || QUANTIFIERS.has(toks[k]!.word) || toks[k]!.word === "of")) k++;
     if (!toks[k]?.kind || toks[k]!.inMention) continue;
     const said = phraseAt(toks, k);
-    if (MEANS.has(t.word) && !LIVED.has(toks[i - 1]!.word) && !namesPeople(said.text)) clear(said);
+    // "done away with by a friend of Ada": "by" straight after a verb of a directed kind
+    // names who did it, not how it came about.
+    const acted = t.word === "by" && toks[i - 1]!.kind ? phrasesOf(toks).find((p) => p.end === i) : undefined;
+    if (MEANS.has(t.word) && !LIVED.has(toks[i - 1]!.word) && !namesPeople(said.text) && !(acted && actEnds(acted.text))) clear(said);
     if (t.word !== "as") continue;
     const before = phrasesOf(toks).filter((p) => p.end <= i && oneClause(p.end - 1, i)).pop();
     const [a, b] = [before && toKind(before.text), toKind(said.text)];
@@ -718,6 +727,8 @@ const several = (text: string): boolean =>
 const THEY = new Map<string, boolean>([["they", false], ["them", false], ["their", true]]);
 /** "those bosses", "that killer", "these people": people already spoken of, said again. */
 const DEMONSTRATIVES = new Set(["those", "these", "that"]);
+/** What joins a word for some of a group to the group: "any of", "anyone in", "one among". */
+const SOME_OF = new Set(["of", "in", "on", "among", "from"]);
 /** The words a question opens with. */
 const QUESTION_WORDS = new Set(["who", "whom", "whose", "which", "what", "how"]);
 /** What may stand before the question word at the start of its clause. */
@@ -1158,6 +1169,19 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
       const further = toks[the?.end ?? 0];
       if (the && namesPeople(the.text) && !(further && (further.inMention || (!further.kind && (DEMONSTRATIVES.has(further.word) || THEY.has(further.word) || PRONOUNS.has(further.word))))))
         out.push({ thing: { start: i, end: the.end, possessive: the.possessive }, kind: the.text, definite: true });
+      // "anyone in that lot", "any of those", "somebody on that list": after a word for
+      // some of a group and its preposition, a demonstrative points back at the people
+      // so far, whatever noun it has.
+      const [some, part] = [toks[i - 2], toks[i - 1]];
+      const someOf = !!some && !!part && !some.kind && !some.inMention && (QUANTIFIERS.has(some.word) || PERSON_WORDS.has(some.word)) && SOME_OF.has(part.word);
+      if (DEMONSTRATIVES.has(t.word) && someOf) {
+        const noun = !t.breaks && !!next && !next.inMention;
+        // "any of those" alone; "that lot" with a noun that is no kind word and no word
+        // for people, which are read below.
+        if (!noun) out.push({ thing: { start: i, end: i + 1, possessive: false } });
+        else if (!next!.kind && !HEADS.has(next!.word)) out.push({ thing: { start: i, end: i + 2, possessive: false } });
+        if (!noun || (!next!.kind && !HEADS.has(next!.word))) continue;
+      }
       if (!DEMONSTRATIVES.has(t.word) || !next || next.inMention) continue;
       // "those people", "that someone", "those same guys", "those other people": a noun
       // for people.
@@ -1667,7 +1691,8 @@ function listCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
       i += n;
       continue;
     }
-    if (NO_TOPIC_ALONE.has(ws[i]!) || UNNAMED.has(ws[i]!)) {
+    // "someone else": the word after an unnamed person adds nothing.
+    if (NO_TOPIC_ALONE.has(ws[i]!) || UNNAMED.has(ws[i]!) || (ws[i] === "else" && UNNAMED.has(ws[i - 1] ?? ""))) {
       i++;
       continue;
     }
@@ -1678,19 +1703,6 @@ function listCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
     if (named.length && SPEAKER.has(ws[i]!) && !owned.has(i) && WILL_OR_SHOULD.has(ws[i + 1] ?? "")) {
       if (ws.slice(i + 1).some((w) => !isStopword(w) && (toKind(w) !== undefined || !!toGroup(w, groups)))) return undefined;
       break;
-    }
-    // "took another's life", "took whose life": a phrase of the schema that ends in "the
-    // ... of" with the one it is said of put before its noun, as "took the life of
-    // another". The second person makes pairs of it.
-    const some = ws[i + 1] === "one" && ws[i + 2] === "another" ? 2 : A_SECOND.has(ws[i + 1] ?? "") || ws[i + 1] === "whose" ? 1 : 0;
-    // "another character's life", "someone else's life".
-    const owner = some && (SPOKEN_OF.has(ws[i + some + 1] ?? "") || ws[i + some + 1] === "else") ? some + 1 : some;
-    const turned = owner && ws[i + owner + 1] !== undefined ? [ws[i]!, "the", ws[i + owner + 1]!, "of"] : undefined;
-    if (turned && phraseLength(turned, 0) === turned.length && toKind(turned.join(" "))) {
-      named.push({ text: turned.join(" "), group: undefined, kind: toKind(turned.join(" ")), whole: false, bare: false, next: false });
-      pairs = true;
-      i += owner + 2;
-      continue;
     }
     // "the bad guys": a group said in more than one word, which the schema lists too.
     const together = groupPhraseLength(ws, i);
@@ -1867,7 +1879,8 @@ const NAMES_NO_KIND = new Set([...OF_ANY_KIND, ...OF_ANY_KIND.map((w) => `${w}s`
  *  answer is not given as if every kind had been asked for. Not a word that says "of
  *  any kind", and not what the speaker says of themselves ("I mean", "I'm wondering").
  *  A word the schema has only inside a phrase is not read where the phrase is not said:
- *  "payroll" in "on her payroll". */
+ *  "payroll" in "on her payroll". Before the question opens only the clause that names
+ *  the person counts, and only when the question itself speaks of no person. */
 function kindNotRead(r: Reading, calls: ToolCall[]): string[] {
   const [call] = calls;
   const every = calls.length === 1 && ((call!.name === "relationships_of" && !call!.arguments.kind) || (call!.name === "follow_relationships" && !call!.arguments.steps));
@@ -1882,13 +1895,62 @@ function kindNotRead(r: Reading, calls: ToolCall[]): string[] {
     ONLY_IN_A_PHRASE.has(toks[i]!.word) && (!!toks[i - 1]?.inMention || !!toks[i + 1]?.inMention) && !PHRASES_OF_SEVERAL.some((p) => p.some((w, k) => w === toks[i]!.word && p.every((x, j) => toks[i - k + j]?.word === x)));
   const passed = (t: Tok, i: number) =>
     !t.inMention && /^[a-z]+$/.test(t.word) && !isStopword(t.word) && (!isRead(t.word) || outside(i) || (!t.kind && phraseWordOnly(t.word) && !RULE_WORDS.has(t.word))) && !NAMES_NO_KIND.has(t.word) && toKind(t.core) === undefined && !toGroup(t.core) && !ofSpeaker(i);
-  return [...new Set(toks.filter((t, i) => (!sure || i >= at) && passed(t, i)).map((t) => t.word))];
+  // One person named before the question opens, and a question that speaks of no person
+  // ("how does it go", "what would be on it", "how many"): the clause the name stands in
+  // says what is asked about them.
+  const ofPerson = (t: Tok) => t.inMention || t.kind || ASKS_WHO.has(t.word) || PRONOUNS.has(t.word) || THEY.has(t.word) || !!toGroup(t.core);
+  const bare = call!.name === "relationships_of" && sure && !toks.slice(at).some(ofPerson);
+  const clause = toks.map((_, i) => toks.slice(0, i).filter((t) => t.breaks).length);
+  const named = new Set(bare ? toks.flatMap((t, i) => (t.inMention ? [clause[i]!] : [])) : []);
+  return [...new Set(toks.filter((t, i) => (!sure || i >= at || named.has(clause[i]!)) && passed(t, i)).map((t) => t.word))];
+}
+
+/** The words by which a speaker says someone is their own. */
+const THE_SPEAKERS = new Set(["my", "our"]);
+
+/** A person the speaker calls their own is no one of the story: "my boss", "our kids",
+ *  "our baby". From where the question opens on, a kind word, a group word or a name in
+ *  small letters straight after "my" or "our" is said back with it, whatever else was
+ *  read. Before the question opens it is the asker's own scene ("my sister and I are
+ *  arguing: who ...") and is passed over as it was. */
+function speakersOwn(r: Reading): string[] {
+  const toks = tokens(r);
+  const { at, sure } = opening(toks);
+  const person = (t: Tok | undefined) => !!t && (t.inMention ? /^[a-z]/.test(t.core) : t.kind || !!toGroup(t.core));
+  return toks.flatMap((t, i) => (THE_SPEAKERS.has(t.word) && !t.inMention && (!sure || i >= at) && person(toks[i + 1]) ? [`${t.word} ${toks[i + 1]!.word}`] : []));
+}
+
+/** How many words read by nothing a question may have before they are weighed. */
+const UNREAD_TO_WEIGH = 3;
+
+/** A message answered on the strength of a name and a kind word, while most of what it
+ *  says was read by nothing, is about something else: "how much would a wedding planner
+ *  charge Ada's husband for a marquee". In the question itself, from the clause that
+ *  opens it to its question mark, the words nothing reads are counted against what was
+ *  read: the names, the kind and group words and the words a rule reads. Three or more
+ *  that outnumber what was read are said back, and the message is not answered. What
+ *  stands before the question opens or after its question mark is the asker's own scene
+ *  and is not counted, nor is what the speaker says of themselves ("I'm curious"). */
+function outweighed(r: Reading, calls: ToolCall[]): string[] {
+  if (!calls.length || calls[0]!.name === "search_story") return [];
+  const toks = tokens(r);
+  const { at, sure } = opening(toks);
+  let start = Math.max(at, 0);
+  if (!sure) while (start > 0 && !toks[start - 1]!.breaks) start--;
+  const asked = r.raw.findIndex((w, i) => i >= start && /\?\W*$/.test(w));
+  const end = asked >= 0 ? asked + 1 : toks.length;
+  const speaker = (t: Tok | undefined) => t?.word.split(" ")[0] === "i";
+  const content = toks.map((t, i) => ({ t, i })).filter(({ t, i }) => i >= start && i < end && !t.inMention && /^[a-z]+$/.test(t.word) && !isStopword(t.word) && !speaker(toks[i - 1]) && !speaker(toks[i - 2]));
+  const unread = content.filter(({ t }) => !t.kind && !isRead(t.word) && toKind(t.core) === undefined && !toGroup(t.core));
+  const names = r.mentions.filter((m) => m.start >= start && m.start < end).length;
+  const read = content.length - unread.length + names;
+  return unread.length >= UNREAD_TO_WEIGH && unread.length > read ? unread.map(({ t }) => t.word) : [];
 }
 
 function ruled(kg: KnowledgeGraph, question: string): { r: Reading; calls: ToolCall[] } {
   const r = read(kg, question);
   const calls = byRules(kg, r);
-  const passed = kindNotRead(r, calls).filter((w) => !r.spelt.unread.some((u) => u.typed === w));
+  const passed = [...kindNotRead(r, calls), ...speakersOwn(r), ...outweighed(r, calls)].filter((w) => !r.spelt.unread.some((u) => u.typed === w));
   if (passed.length) r.spelt.unread = [...r.spelt.unread, ...passed.map((typed) => ({ typed, may: [] }))];
   const { unread } = r.spelt;
   // A word left unread with one reading is one the speller would not vouch for ("fan"

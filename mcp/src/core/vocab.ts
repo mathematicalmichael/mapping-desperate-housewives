@@ -576,6 +576,58 @@ export function unhyphened(text: string): string {
     vocabularyForm(a + b) && !(vocabularyForm(a) && vocabularyForm(b)) && !inLaw.test(typed) ? a + b : typed);
 }
 
+/** The verb phrases of the schema that end in "the <noun> of" ("took the life of"), by
+ *  their noun, with the words that stand before "the": the phrases of a term that states
+ *  the subject of its verbs. English says such a phrase in other orders too, with the
+ *  verb's object as the owner of the noun. A role's phrase ("on the payroll of") is no
+ *  verb and is not turned. */
+const OF_A_NOUN = (() => {
+  const by = new Map<string, Set<string>>();
+  for (const p of SCHEMA.terms.filter((t) => t.subject).flatMap((t) => t.phrases ?? [])) {
+    const w = words(p);
+    if (w.length < 4 || w[w.length - 1] !== "of" || w[w.length - 3] !== "the") continue;
+    const noun = w[w.length - 2]!;
+    by.set(noun, (by.get(noun) ?? new Set()).add(w.slice(0, -3).join(" ")));
+  }
+  const plural = (n: string) => (n.endsWith("fe") ? n.slice(0, -2) + "ves" : n.endsWith("f") ? n.slice(0, -1) + "ves" : n.endsWith("y") ? n.slice(0, -1) + "ies" : n + "s");
+  const either = (xs: string[]) => xs.map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+")).join("|");
+  // The forms of a verb the schema lists, and the regular ones it leaves out ("taking").
+  const forms = (v: string) => [v, `${v}s`, `${v}ing`, ...(v.endsWith("e") ? [`${v.slice(0, -1)}ing`] : [])];
+  return [...by].map(([noun, verbs]) => ({ noun, N: either([noun, plural(noun)]), plurals: either([plural(noun)]), V: either([...new Set([...verbs].flatMap(forms))].sort((a, b) => b.length - a.length)) }));
+})();
+/** An owner as the object of a verb, and as the subject of one. */
+const OWNER_AS_OBJECT: Record<string, string> = { their: "them", her: "her", his: "him", whose: "whom", its: "it" };
+const OWNER_AS_SUBJECT: Record<string, string> = { their: "they", her: "she", his: "he", whose: "who", its: "it" };
+/** A word that cannot stand inside the owner of the noun: with one between the verb and
+ *  the noun, the verb has another object ("took a look at her life"). */
+const NOT_IN_AN_OWNER = new Set(["at", "in", "on", "to", "with", "for", "from", "by", "about", "into", "over"]);
+
+/** A phrase that ends in "the <noun> of" written in the order the schema has it, where
+ *  the question says it another way:
+ *    the owner before the noun      "took Ada's life", "took any of their lives"  -> "took the life of Ada", "... of any of them"
+ *    the noun in the plural         "took the lives of her friends"               -> "took the life of her friends"
+ *    "whose" asked of the noun      "whose life did Fay take"                     -> "whom did Fay take the life of"
+ *    the passive, the noun subject  "whose life was taken by Fay"                 -> "who was taken the life of by Fay"
+ *    the passive after "have"       "had their lives taken by Fay"                -> "were taken the life of by Fay"
+ *  The last two are no English, but they are what the rules read a passive from: a form
+ *  of "be", the phrase, "by". */
+export function ownerPhrasesTurned(text: string): string {
+  let out = text;
+  const isOwner = (w: string) => w.toLowerCase() in OWNER_AS_OBJECT || /['’]s?$/.test(w);
+  const bare = (w: string, as: Record<string, string>) => as[w.toLowerCase()] ?? w.replace(/['’]s?$/, "");
+  for (const { noun, N, plurals, V } of OF_A_NOUN) {
+    const of = `the ${noun} of`;
+    out = out.replace(new RegExp(`\\b(?:had|has|have|having)\\s+(?:their|his|her|its)(?:\\s+own)?\\s+(?:${N})\\s+(${V})\\s+by\\b`, "gi"), (_, v: string) => `were ${v} ${of} by`);
+    out = out.replace(new RegExp(`(\\S+)\\s+(?:${N})\\s+((?:(?:had|has|have)\\s+)?(?:was|were|is|are|got|been|being))\\s+(${V})\\s+by\\b`, "gi"), (all, owner: string, be: string, v: string) =>
+      isOwner(owner) ? `${bare(owner, OWNER_AS_SUBJECT)} ${be} ${v} ${of} by` : all);
+    out = out.replace(new RegExp(`\\bwhose\\s+(?:${N})\\s+(did|does|do|has|have|had|will|would|could|can)\\s+([^,.;:?!]+?)\\s+(${V})\\b`, "gi"), (_, aux: string, who: string, v: string) => `whom ${aux} ${who} ${v} ${of}`);
+    out = out.replace(new RegExp(`\\b(${V})\\s+((?:[^\\s,.;:?!]+\\s+){0,4}?)([^\\s,.;:?!]+)\\s+(?:${N})\\b`, "gi"), (all, v: string, before: string, owner: string) =>
+      isOwner(owner) && !words(before).some((w) => NOT_IN_AN_OWNER.has(w)) ? `${v} ${of} ${before}${bare(owner, OWNER_AS_OBJECT)}` : all);
+    out = out.replace(new RegExp(`\\b(${V})\\s+the\\s+(?:${plurals})\\s+of\\b`, "gi"), (_, v: string) => `${v} ${of}`);
+  }
+  return out;
+}
+
 /** "mother-in-law", "brother in law", "in-laws": one kind, however it is hyphenated. */
 export const IN_LAW = /\b(?:(?:step)?(?:mother|father|sister|brother|son|daughter|parents?)[- ]in[- ]laws?|in-?laws?)\b/gi;
 
