@@ -3,7 +3,7 @@
 // picks badly from closed enums when the question uses a synonym, so the tools take
 // free text and normalise it here.
 
-import { PERIOD, SCHEMA, pattern } from "./schema.ts";
+import { DIRECTED_KINDS, PERIOD, SCHEMA, pattern } from "./schema.ts";
 import type { RelType } from "./types.ts";
 
 const STOP = new Set(
@@ -346,13 +346,66 @@ export const IN_LAW = /\b(?:(?:step)?(?:mother|father|sister|brother|son|daughte
 const ANY_KIND = new Set(["relationship", "relationships", "connection", "connections", "connected", "tie", "ties", "link", "links", "everyone", "all", "any", "people"].map(stem));
 
 /** "affair" / "her enemies" / "married to" -> a filter. `null` = the words name no
- *  particular kind; `undefined` = there were words but none was recognised. */
+ *  particular kind; `undefined` = there were words but none was recognised, or they name
+ *  alternatives that no one filter covers ("friends or enemies"). */
 export function toKind(v: unknown): KindFilter | null | undefined {
   if (typeof v !== "string") return null;
   // A kind's own label reads back as that kind, whatever narrower words it contains
   // ("family (parent and child)" is not a request for parents only).
   const own = KINDS.find((k) => k.label === v.trim().toLowerCase());
   if (own) return { label: own.label, ...own.filter };
+  // "husbands or wives", "dated or had an affair", "kids, step-kids included": words
+  // joined by "or", "and" or a comma are alternatives, and ask for all of them.
+  const alternatives = v.split(/,|\/|\b(?:or|and)\b/i).filter((s) => s.trim());
+  if (alternatives.length > 1) {
+    const read = alternatives.map(oneKind).filter((k): k is KindFilter => !!k);
+    if (read.length === 1) return read[0];
+    if (read.length > 1) {
+      // "former husbands or wives": where the alternatives have no one filter as they
+      // stand, the words that describe the first are meant for each.
+      const lead = v.slice(0, v.indexOf(alternatives[0]!) + alternatives[0]!.length).trim().split(/\s+/).slice(0, -1).join(" ");
+      const each = lead ? alternatives.map((a, i) => oneKind(i ? `${lead} ${a}` : a)).filter((k): k is KindFilter => !!k) : [];
+      return together(read) ?? (each.length === read.length ? together(each) : undefined);
+    }
+  }
+  return oneKind(v);
+}
+
+/** The one filter that covers all of these, if there is one. Roles of one kind give the
+ *  role that holds them both (mother or father: parents; husband or wife: spouse). Kinds
+ *  of one type give the kinds together (dated or had an affair), where neither has a side
+ *  or a condition of its own. Anything else has no single filter. */
+function together(found: KindFilter[]): KindFilter | undefined {
+  const distinct = found.filter((k, i) => found.findIndex((o) => o.label === k.label) === i);
+  const first = distinct[0]!;
+  if (distinct.length === 1) return first;
+  if (distinct.some((k) => k.type !== first.type)) return undefined;
+  // One of them is the whole type already: "romantic or dating".
+  const whole = distinct.find((k) => !k.kinds && !k.pattern);
+  if (whole) return whole;
+  const termOf = (k: KindFilter) => KINDS.find((t) => t.filter.kinds === k.kinds);
+  const term = termOf(first);
+  if (term && distinct.every((k) => termOf(k) === term)) {
+    const filter: KindFilter = { label: term.label, ...term.filter };
+    if (!first.side || distinct.some((k) => k.side !== first.side)) return filter;
+    // The same end of a directed kind: the role that says no more than the end.
+    const general = ROLES.map(([, r]) => r).find((r) => !!term.filter.kinds?.includes(r.kind) && r.side === first.side && !r.pattern);
+    return general ? { ...filter, label: `${term.label.split(" (")[0]} (${general.label})`, side: first.side } : undefined;
+  }
+  // Different kinds of one type. Each must be a kind that reads back by its own name.
+  const plain = (k: KindFilter) => !!k.kinds && !k.side && !k.role && !k.must && !k.derive && k.kinds.every((name) => !DIRECTED_KINDS.includes(name) && oneKind(name)?.kinds === k.kinds);
+  if (!distinct.every(plain)) return undefined;
+  const typeLabel = KINDS.find((t) => t.filter.type === first.type && !t.filter.kinds)?.label ?? first.type;
+  const kinds = [...new Set(distinct.flatMap((k) => k.kinds!))];
+  const all = (key: "pattern" | "mention") => {
+    const sources = distinct.map((k) => k[key]?.source);
+    return sources.every((s) => s) ? { [key]: new RegExp(sources.join("|"), "i") } : {};
+  };
+  return { label: `${typeLabel} (${kinds.join(" or ")})`, type: first.type, kinds, ...all("pattern"), ...all("mention") };
+}
+
+/** One kind, from words that name no alternatives. */
+function oneKind(v: string): KindFilter | null | undefined {
   // "ex-husband", "ex-wives": the hyphen parts into two words below, and "ex" is the more
   // specific of them.
   const text = v

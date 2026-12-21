@@ -284,6 +284,14 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     // not a person word's clause: the verb is the sentence's own
     ["by which people were friends of Ada employed", form({ start: "Ada Vale", steps: "friends, boss" })],
     ["which people were employed by a friend of Ada's", form({ start: "Ada Vale", steps: "friend, employees" })],
+    // kind words joined by "or", "and" or a comma are one step
+    ["who are the sons or daughters of Ada's friends", form({ start: "Ada Vale", steps: "friends, sons or daughters" })],
+    ["who dated or had an affair with Fay's victims", form({ start: "Fay Brook", steps: "victims, dated or affair" })],
+    ["who do the people Ada dated or married work for", form({ start: "Ada Vale", steps: "dated or married, boss" })],
+    ["the husbands or wives of Cal's parents", form({ start: "Cal Vale", steps: "parents, husbands or wives" })],
+    ["the spouses, current or former, of Ada's enemies", form({ start: "Ada Vale", steps: "enemies, spouses or former" })],
+    ["who has the most husbands or wives", form({ steps: "husbands or wives", show: "rank" })],
+    ["how many sons and daughters does Ada have", form({ start: "Ada Vale", steps: "sons or daughters", show: "count" })],
     // "ex-" before a plural
     ["the ex-wives of Ben Vale's killers", form({ start: "Ben Vale", steps: "killers, ex-wives" })],
     ["who are Ada's ex-husbands friends with", form({ start: "Ada Vale", steps: "ex-husbands, friends" })],
@@ -336,6 +344,18 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["the garden party", "search_story"],
   ])("%s stays with %s", (q, tool) => {
     expect(routeByRules(kg, q)[0]!.name).toBe(tool);
+  });
+
+  test("a list of kind words about one person is passed whole", () => {
+    expect(routeByRules(kg, "Ada's sons or daughters")).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale", kind: "sons or daughters" } }]);
+    expect(routeByRules(kg, "who are Ada's kids, step-kids included")).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale", kind: "kids or step-kids" } }]);
+    // Straight after "or", a kind word of another type is still an alternative, and the tool says it has no one filter for the two.
+    const mixed = routeByRules(kg, "who has the most friends or enemies");
+    expect(mixed).toEqual(form({ steps: "friends or enemies", show: "rank" }));
+    expect(followRelationships(kg, mixed[0]!.arguments).misread).toEqual(["steps"]);
+    expect(relationshipsOf(kg, routeByRules(kg, "Ada's friends or enemies")[0]!.arguments).misread).toEqual(["kind"]);
+    // One word, one kind: as before.
+    expect(routeByRules(kg, "Ada's ex husband")).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale", kind: "ex" } }]);
   });
 
   test("a season range goes to the tool that was already right", () => {

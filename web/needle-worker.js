@@ -900,6 +900,50 @@
     const own = KINDS.find((k) => k.label === v.trim().toLowerCase());
     if (own)
       return { label: own.label, ...own.filter };
+    const alternatives = v.split(/,|\/|\b(?:or|and)\b/i).filter((s) => s.trim());
+    if (alternatives.length > 1) {
+      const read = alternatives.map(oneKind).filter((k) => !!k);
+      if (read.length === 1)
+        return read[0];
+      if (read.length > 1) {
+        const lead = v.slice(0, v.indexOf(alternatives[0]) + alternatives[0].length).trim().split(/\s+/).slice(0, -1).join(" ");
+        const each = lead ? alternatives.map((a, i) => oneKind(i ? `${lead} ${a}` : a)).filter((k) => !!k) : [];
+        return together(read) ?? (each.length === read.length ? together(each) : undefined);
+      }
+    }
+    return oneKind(v);
+  }
+  function together(found) {
+    const distinct = found.filter((k, i) => found.findIndex((o) => o.label === k.label) === i);
+    const first = distinct[0];
+    if (distinct.length === 1)
+      return first;
+    if (distinct.some((k) => k.type !== first.type))
+      return;
+    const whole = distinct.find((k) => !k.kinds && !k.pattern);
+    if (whole)
+      return whole;
+    const termOf = (k) => KINDS.find((t) => t.filter.kinds === k.kinds);
+    const term = termOf(first);
+    if (term && distinct.every((k) => termOf(k) === term)) {
+      const filter = { label: term.label, ...term.filter };
+      if (!first.side || distinct.some((k) => k.side !== first.side))
+        return filter;
+      const general = ROLES.map(([, r]) => r).find((r) => !!term.filter.kinds?.includes(r.kind) && r.side === first.side && !r.pattern);
+      return general ? { ...filter, label: `${term.label.split(" (")[0]} (${general.label})`, side: first.side } : undefined;
+    }
+    const plain = (k) => !!k.kinds && !k.side && !k.role && !k.must && !k.derive && k.kinds.every((name) => !DIRECTED_KINDS.includes(name) && oneKind(name)?.kinds === k.kinds);
+    if (!distinct.every(plain))
+      return;
+    const typeLabel = KINDS.find((t) => t.filter.type === first.type && !t.filter.kinds)?.label ?? first.type;
+    const kinds = [...new Set(distinct.flatMap((k) => k.kinds))];
+    const all = (key) => {
+      const sources = distinct.map((k) => k[key]?.source);
+      return sources.every((s) => s) ? { [key]: new RegExp(sources.join("|"), "i") } : {};
+    };
+    return { label: `${typeLabel} (${kinds.join(" or ")})`, type: first.type, kinds, ...all("pattern"), ...all("mention") };
+  }
+  function oneKind(v) {
     const text = v.replace(IN_LAW, "inlaw").replace(/co-work/gi, "cowork").replace(/\b(kill|murder)\w*\s+by\b/gi, "killer").replace(/\bwork\w*\s+(for|under)\b/gi, "boss").replace(/\b(hired|employed)\s+by\b/gi, "boss");
     const toks = words(text).map(stem);
     const content = toks.filter((t) => !isStopword(t)).filter((t, i, all) => !(i > 0 && TAKES_KIND_BEFORE.has(t) && KIND_BY_WORD.has(all[i - 1]) && !TAKES_KIND_BEFORE.has(all[i - 1])));

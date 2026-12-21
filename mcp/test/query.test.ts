@@ -486,6 +486,35 @@ describe("vocabulary", () => {
     expect(toKind("worked for")?.type).toBe("employment");
   });
 
+  test("words joined by or, and or a comma are alternatives with one filter between them", () => {
+    // roles of one kind: the role that holds them both, or the kind
+    expect(toKind("sons or daughters")?.label).toBe("family (children)");
+    expect(toKind("mothers and fathers")?.label).toBe("family (parents)");
+    expect(toKind("husband or wife")?.label).toBe("family (spouse)");
+    expect(toKind("husband or wife")?.role).toBeUndefined();
+    expect(toKind("brothers, sisters")?.label).toBe("family (sibling)");
+    expect(toKind("mother or son")?.side).toBeUndefined();
+    expect(toKind("kids, step-kids")?.label).toBe("family (children)");
+    // kinds of one type: both
+    expect(toKind("dated or had an affair")?.kinds?.slice().sort()).toEqual(["affair", "dating"]);
+    expect(toKind("dated or had an affair")?.label).toBe("romantic (dating or affair)");
+    expect(toKind("spouses or ex-spouses")?.kinds?.slice().sort()).toEqual(["ex-spouse", "spouse"]);
+    // one of them is the whole type
+    expect(toKind("romantic or dating")?.label).toBe("romantic");
+    // a describing word before the first is meant for each
+    expect(toKind("former husbands or wives")?.label).toBe("family (ex-spouse)");
+    // the same thing twice, and a word that is no kind
+    expect(toKind("affairs and flings")?.kinds).toEqual(["affair"]);
+    expect(toKind("friends or whatever")?.kinds).toEqual(["friend"]);
+    // no one filter: different types, or one end of a kind with another kind
+    expect(toKind("friends or enemies")).toBeUndefined();
+    expect(toKind("husband or kids")).toBeUndefined();
+    // the label of such a filter reads back, and a kind's own label is not taken apart
+    expect(toKind(toKind("dated or had an affair")!.label)?.kinds?.slice().sort()).toEqual(["affair", "dating"]);
+    expect(toKind("friends and neighbors")?.label).toBe("friends and neighbors");
+    expect(toKind("family (aunts, uncles and cousins)")?.label).toBe("family (aunts, uncles and cousins)");
+  });
+
   test("a word that takes its kind from the kind word before it", () => {
     expect(toKind("affair partners")?.kinds).toEqual(["affair"]);
     expect(toKind("dating partner")?.kinds).toEqual(["dating"]);

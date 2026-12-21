@@ -133,6 +133,10 @@ What it means:
 - **A step** from a character is the people at the other end of that character's relationships that the word asks for, on the side it names ("kids" and not parents, "boss" and not employees), holding in at least one season asked for.
   It is what `relationships_of` returns for the same word, inferred ties included and marked, with one difference: a relationship recorded without a kind matches only a word for its whole type (`work`, `family`) or `any`.
   Its description is not searched for the kind.
+- **Kind words joined by "or", "and" or a comma** are one step when one filter holds them all, and a kind that was not understood otherwise.
+  Two ends of one kind give the kind (`sons or daughters` is children, `husband or wife` is a spouse, `mother or son` is parent and child both ways).
+  Two kinds of one type give both (`dated or had an affair`), unless either is one end of a directed kind.
+  Words of different types (`friends or enemies`) have no one filter, and the result says the step was not understood.
 - **A kind that has ended** counts when no season is asked for.
   The schema can say that one kind records another as ended (`"former": "spouse"` on `ex-spouse`).
   A step over the earlier kind, and `relationships_of` with it, then takes both: who someone has been married to includes who they are divorced from, also from before the first season.
