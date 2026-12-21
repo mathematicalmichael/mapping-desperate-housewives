@@ -624,7 +624,9 @@ function phraseAt(toks: Tok[], i: number): Phrase {
     parts.push(toks.slice(k, next));
     end = next;
   }
-  return { start: i, end, text: parts.map((p) => p.map((t) => t.core).join(" ")).join(" or "), possessive: toks[end - 1]!.possessive, listed: parts.length > 1 };
+  // "family members", "staff member": the people of the kind, said with a noun for one of them.
+  const member = !toks[end - 1]!.possessive && !toks[end - 1]!.comma && plain(toks[end]) && ["member", "members"].includes(toks[end]!.word) ? 1 : 0;
+  return { start: i, end: end + member, text: parts.map((p) => p.map((t) => t.core).join(" ")).join(" or "), possessive: toks[end + member - 1]!.possessive, listed: parts.length > 1 };
 }
 
 /** Every kind phrase of the question, in order. */
@@ -862,10 +864,14 @@ function ownRole(toks: Tok[], p: Phrase, of?: { start: number; end: number }): b
   if (plain(toks[j]) && toks[j]!.word === "whose" && of && of.start >= p.end && toks.slice(p.end, of.start).every(light) && !toks.slice(of.end).some((t) => t.kind || t.inMention)) return true;
   let k = p.end;
   const after = toks[k]?.word ?? "";
-  if (!["to", "for", "of"].includes(after)) return false;
   // "Bree is the mother": the thing, and nothing but "is" and an article before the role.
   // Not of a possessive: "Bree's kids for season 3" says whose the kids are.
   const is = !!of && of.end <= p.start && !toks[of.end - 1]!.possessive && toks.slice(of.end, p.start).every(light);
+  // "to how many people is Bree a boss", "of whom is Bree the mother": the preposition
+  // has gone to the front with the word that asks, and the clause ends on the role.
+  const fronted = toks.findIndex((t, i) => plain(t) && ["to", "of", "for"].includes(t.word) && (i === 0 || toks[i - 1]!.breaks) && plain(toks[i + 1]) && QUESTION_WORDS.has(toks[i + 1]!.word));
+  if (is && fronted >= 0 && fronted < of!.start && !toks.slice(p.end).some((t) => t.kind || t.inMention)) return true;
+  if (!["to", "for", "of"].includes(after)) return false;
   // "who is Bree the mother of": the clause ends there, but for what a season phrase
   // leaves behind when it is taken out ("... the mother of in season 3").
   const rest = toks[k]!.breaks ? [] : toks.slice(k + 1, toks.findIndex((t, i) => i > k && t.breaks) + 1 || toks.length);
@@ -874,7 +880,7 @@ function ownRole(toks: Tok[], p: Phrase, of?: { start: number; end: number }): b
   for (k++; k < toks.length && plain(toks[k]); k++) {
     const w = toks[k]!.word;
     const size = ["most", "fewest"].includes(w) || BIGGER.has(w) || SMALLER.has(w) || BIGGEST.has(w) || SMALLEST.has(w);
-    if (!size && !ARTICLES.has(w) && !["any", "single", "which", "what", "how", "many"].includes(w) && !(counted && (NUMBER.has(w) || w === "of"))) break;
+    if (!size && !ARTICLES.has(w) && !QUANTIFIERS.has(w) && !["single", "which", "what", "how"].includes(w) && !(counted && (NUMBER.has(w) || w === "of"))) break;
     counted ||= size;
   }
   // "who was the boss of the most people", "the employer of the greatest number of
@@ -897,7 +903,16 @@ function ownRole(toks: Tok[], p: Phrase, of?: { start: number; end: number }): b
  *  says no role of the person, or more than one kind. */
 function otherEndAsked(toks: Tok[], m: { start: number; end: number }): { kind: string | undefined } | undefined {
   const said = asked(toks, phrasesOf(toks));
-  return said.length === 1 && ownRole(toks, said[0]!, m) ? { kind: otherEnd(said[0]!.text) } : undefined;
+  if (said.length === 1) return ownRole(toks, said[0]!, m) ? { kind: otherEnd(said[0]!.text) } : undefined;
+  // "how many kids is Bree a mother to": the role, and the people at its other end said
+  // as well. They are what is asked for, in the words the question has for them.
+  if (said.length !== 2) return undefined;
+  for (const [role, others] of [[said[1]!, said[0]!], [said[0]!, said[1]!]]) {
+    const other = ownRole(toks, role!, m) ? otherEnd(role!.text) : undefined;
+    const [ko, ks] = [other ? toKind(other) : undefined, toKind(others!.text)];
+    if (ko && ks && ko.type === ks.type && String(ko.kinds) === String(ks.kinds) && ko.side === ks.side) return { kind: others!.text };
+  }
+  return undefined;
 }
 
 /** Words that set a phrase apart from the one before it as something further. */
@@ -1192,7 +1207,9 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
     if (own) return own.kind && cue?.show === "count" ? call(m.character.name, [own.kind], "count") : undefined;
     // "how many kids does Bree have": people, where relationships_of counts relationships.
     const kind = kindSaid(r);
-    if (cue?.show === "count" && kind) return call(m.character.name, [directed(r, m.character, kind) ?? kind], "count");
+    // Two kinds that nothing joined are not two steps: the other tool says it could not
+    // tell what was asked.
+    if (cue?.show === "count" && kind && !kind.includes(", ")) return call(m.character.name, [directed(r, m.character, kind) ?? kind], "count");
     return undefined;
   }
 

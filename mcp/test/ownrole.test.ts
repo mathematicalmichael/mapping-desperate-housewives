@@ -66,6 +66,26 @@ describe("a role said of the person named asks for the other end", () => {
     expect(routeByRules(kg, "is Fay a boss to anyone")).toEqual(of("Fay Brook", "employees"));
   });
 
+  test("the role, and the people at its other end said as well: they are what is asked for", () => {
+    expect(routeByRules(kg, "how many kids is Ada Vale a mother to in season 2")).toEqual(follow({ start: "Ada Vale", steps: "kids", show: "count", seasons: 2 }));
+    expect(routeByRules(kg, "which kids is Ada Vale the mother of")).toEqual(of("Ada Vale", "kids"));
+  });
+
+  test("the preposition gone to the front with the word that asks", () => {
+    expect(routeByRules(kg, "to how many people is Fay Brook a boss")).toEqual(follow({ start: "Fay Brook", steps: "employees", show: "count" }));
+    expect(routeByRules(kg, "of whom is Ada Vale the mother")).toEqual(of("Ada Vale", "children"));
+    expect(routeByRules(kg, "to how many kids is Ada Vale a mother")).toEqual(follow({ start: "Ada Vale", steps: "kids", show: "count" }));
+    expect(routeByRules(kg, "to which people is Ada Vale's husband a boss")).toEqual(follow({ start: "Ada Vale", steps: "husband, employees" }));
+  });
+
+  test("a role said of several unnamed people is the person's own", () => {
+    expect(routeByRules(kg, "Fay Brook was the boss of several people. how many people did those workers marry?")).toEqual(follow({ start: "Fay Brook", steps: "employees, marry", show: "count" }));
+  });
+
+  test("two kinds that nothing joins are not two steps of a count", () => {
+    expect(routeByRules(kg, "how many friends did Ada Vale marry")).toEqual(of("Ada Vale", "friends, marry"));
+  });
+
   test("a role with no other end on record is not answered as if it were asked of the person", () => {
     // "wife" says which of the two a spouse is, and the graph does not say who the husband is.
     expect(routeByRules(kg, "Ada Vale is the wife of whom?")).toEqual([{ name: "search_story", arguments: { text: "wife" } }]);

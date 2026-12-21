@@ -3242,7 +3242,8 @@
       parts.push(toks.slice(k, next));
       end = next;
     }
-    return { start: i, end, text: parts.map((p) => p.map((t) => t.core).join(" ")).join(" or "), possessive: toks[end - 1].possessive, listed: parts.length > 1 };
+    const member = !toks[end - 1].possessive && !toks[end - 1].comma && plain(toks[end]) && ["member", "members"].includes(toks[end].word) ? 1 : 0;
+    return { start: i, end: end + member, text: parts.map((p) => p.map((t) => t.core).join(" ")).join(" or "), possessive: toks[end + member - 1].possessive, listed: parts.length > 1 };
   }
   function phrasesOf(toks) {
     const out = [];
@@ -3423,9 +3424,12 @@
       return true;
     let k = p.end;
     const after = toks[k]?.word ?? "";
+    const is = !!of && of.end <= p.start && !toks[of.end - 1].possessive && toks.slice(of.end, p.start).every(light);
+    const fronted = toks.findIndex((t, i) => plain(t) && ["to", "of", "for"].includes(t.word) && (i === 0 || toks[i - 1].breaks) && plain(toks[i + 1]) && QUESTION_WORDS.has(toks[i + 1].word));
+    if (is && fronted >= 0 && fronted < of.start && !toks.slice(p.end).some((t) => t.kind || t.inMention))
+      return true;
     if (!["to", "for", "of"].includes(after))
       return false;
-    const is = !!of && of.end <= p.start && !toks[of.end - 1].possessive && toks.slice(of.end, p.start).every(light);
     const rest = toks[k].breaks ? [] : toks.slice(k + 1, toks.findIndex((t, i) => i > k && t.breaks) + 1 || toks.length);
     if (is && rest.every((t) => !t.word || plain(t) && ["in", "during", "on", "at"].includes(t.word)))
       return true;
@@ -3433,7 +3437,7 @@
     for (k++;k < toks.length && plain(toks[k]); k++) {
       const w = toks[k].word;
       const size = ["most", "fewest"].includes(w) || BIGGER.has(w) || SMALLER.has(w) || BIGGEST.has(w) || SMALLEST.has(w);
-      if (!size && !ARTICLES.has(w) && !["any", "single", "which", "what", "how", "many"].includes(w) && !(counted && (NUMBER.has(w) || w === "of")))
+      if (!size && !ARTICLES.has(w) && !QUANTIFIERS.has(w) && !["single", "which", "what", "how"].includes(w) && !(counted && (NUMBER.has(w) || w === "of")))
         break;
       counted ||= size;
     }
@@ -3447,7 +3451,17 @@
   }
   function otherEndAsked(toks, m) {
     const said = asked(toks, phrasesOf(toks));
-    return said.length === 1 && ownRole(toks, said[0], m) ? { kind: otherEnd2(said[0].text) } : undefined;
+    if (said.length === 1)
+      return ownRole(toks, said[0], m) ? { kind: otherEnd2(said[0].text) } : undefined;
+    if (said.length !== 2)
+      return;
+    for (const [role, others] of [[said[1], said[0]], [said[0], said[1]]]) {
+      const other = ownRole(toks, role, m) ? otherEnd2(role.text) : undefined;
+      const [ko, ks] = [other ? toKind(other) : undefined, toKind(others.text)];
+      if (ko && ks && ko.type === ks.type && String(ko.kinds) === String(ks.kinds) && ko.side === ks.side)
+        return { kind: others.text };
+    }
+    return;
   }
   var FURTHER = new Set(["other", "also", "else", "too"]);
   function restates(toks, a, b) {
@@ -3692,7 +3706,7 @@
       if (own)
         return own.kind && cue?.show === "count" ? call(m.character.name, [own.kind], "count") : undefined;
       const kind = kindSaid(r);
-      if (cue?.show === "count" && kind)
+      if (cue?.show === "count" && kind && !kind.includes(", "))
         return call(m.character.name, [directed(r, m.character, kind) ?? kind], "count");
       return;
     }

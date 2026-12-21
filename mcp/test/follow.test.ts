@@ -529,6 +529,9 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     // "between them" begins no step, and takes no kind word away from the question
     ["how many friends do Ada Vale's kids have between them", form({ start: "Ada Vale", steps: "kids, friends", show: "count" })],
     ["how many bosses have the people Ada Vale hired had between them", form({ start: "Ada Vale", steps: "employees, bosses", show: "count" })],
+    // "family members", "a family member of": the people of the kind
+    ["how many people did a family member of Ada Vale work for", form({ start: "Ada Vale", steps: "family, boss", show: "count" })],
+    ["how many enemies do Ada Vale's family members have", form({ start: "Ada Vale", steps: "family, enemies", show: "count" })],
     // a clause with two auxiliaries is a step as one with one is
     ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
     ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
