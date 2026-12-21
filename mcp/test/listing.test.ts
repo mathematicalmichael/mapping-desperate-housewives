@@ -82,6 +82,45 @@ describe("phrases that name no topic", () => {
   });
 });
 
+describe("each list of such phrases is a class, not the wordings met so far", () => {
+  test.each([
+    // Verbs of appearing.
+    ["which teens pop up in season 2?", characters({ group: "teens", season: 2 })],
+    ["which villains feature in season 3", characters({ group: "villains", season: 3 })],
+    ["who figures in season 1", characters({ season: 1 })],
+    ["which neighbors are shown in season 2?", characters({ group: "neighbors", season: 2 })],
+    ["which kids come up in season 3", characters({ group: "kids", season: 3 })],
+    // Belonging to a group.
+    ["which characters belong to the villains?", characters({ group: "villains" })],
+    ["who are the members of the cast in season 2", characters({ season: 2 })],
+    ["which cast members are in season 3", characters({ season: 3 })],
+    ["who is considered a villain", characters({ group: "villain" })],
+    ["which characters are regarded as housewives", characters({ group: "housewives" })],
+    // A relationship was so.
+    ["which divorces occurred in season 2", relationships({ kind: "divorces", season: 2 })],
+    ["which marriages are recorded in season 1?", relationships({ kind: "marriages", season: 1 })],
+    ["the killings, namely who murdered who", relationships({ kind: "killings" })],
+    // The whole show.
+    ["who are the villains overall", characters({ group: "villains" })],
+    ["which affairs were there from beginning to end", relationships({ kind: "affairs" })],
+    ["who got married at any point", relationships({ kind: "married" })],
+    ["which rivalries were there throughout the full run", relationships({ kind: "rivalries" })],
+    // The seasons together.
+    ["which kids are in one or the other of seasons 1 and 2", characters({ group: "kids", season: "1-2" })],
+  ])("%s", (question, expected) => {
+    expect(routeByRules(kg, question)).toEqual(expected);
+  });
+
+  test.each([
+    ["which kids came up with the plan", search("kids came plan")],
+    ["who figured out the affairs", search("figured affairs")],
+    ["which kids are considered a handful", search("kids considered handful")],
+    ["who belongs in jail", search("belongs jail")],
+  ])("%s stays a search", (question, expected) => {
+    expect(routeByRules(kg, question)).toEqual(expected);
+  });
+});
+
 describe("a word that names a group and a kind both", () => {
   test("is the group, on its own or after an article", () => {
     expect(routeByRules(kg, "colleagues season 3")).toEqual(characters({ group: "colleagues", season: 3 }));
