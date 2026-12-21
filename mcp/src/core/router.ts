@@ -482,6 +482,8 @@ const OF_EACH = ["as well as", "at once", "the two of them", "the pair of them",
 /** The words that ask for people. */
 const ASKS_PEOPLE = new Set(["who", "whom", "whose", "anyone", "anybody", "everyone", "everybody", "people", "characters", "names"]);
 declare([...AHEAD, ...IN_BOTH, ...OF_EACH.flatMap((p) => p.split(" "))]);
+/** Kind words that name several people in the singular. */
+const COLLECTIVES = new Set(["staff", "payroll", "offspring", "kin", "kinfolk", "kinsfolk"]);
 /** "all three of them": a number that makes "all" mean what "both" means of two. */
 const SEVERAL = new Set(["three", "four", "five", "six", "3", "4", "5", "6"]);
 
@@ -502,6 +504,9 @@ function cueOf(toks: Tok[], named: Mention[]): { show: Cue; fewest?: true } | un
       // "whose list of friends is the longest", "the highest affair count": the size is
       // said of the people counted, wherever the word for them stands.
       if (best.has(x) && w.some((y) => NUMBER.has(y) || COLLECTION.has(y))) return true;
+      // "the biggest staff", "whose payroll was the longest": a kind word that names
+      // several people in the singular is its own collection.
+      if (best.has(x) && toks.some((t, k) => k >= scene && t.kind && COLLECTIVES.has(t.core))) return true;
       if (!better.has(x)) return false;
       const than = w.indexOf("than", i + 1);
       return people >= 2 || (people === 0 && than > 0 && EVERYONE.has(w[than + 1] ?? ""));
@@ -657,7 +662,7 @@ const PRONOUNS = new Map<string, "person" | "owner" | "either">([["he", "person"
 /** Does the kind word name several people? A plural in -s, or one of the few that are
  *  plural without it, the collectives among them ("his staff", "her offspring"). */
 const several = (text: string): boolean =>
-  /[^s]s$/.test(words(text).pop() ?? "") || ["children", "people", "men", "women", "staff", "payroll", "offspring", "kin", "kinfolk", "kinsfolk"].includes(words(text).pop() ?? "");
+  /[^s]s$/.test(words(text).pop() ?? "") || ["children", "people", "men", "women"].includes(words(text).pop() ?? "") || COLLECTIVES.has(words(text).pop() ?? "");
 /** Words that stand for the people the steps so far have reached; true for the possessive. */
 const THEY = new Map<string, boolean>([["they", false], ["them", false], ["their", true]]);
 /** "those bosses", "that killer", "these people": people already spoken of, said again. */

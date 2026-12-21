@@ -3123,6 +3123,7 @@
   var OF_EACH = ["as well as", "at once", "the two of them", "the pair of them", "every one of them", "all of them"];
   var ASKS_PEOPLE = new Set(["who", "whom", "whose", "anyone", "anybody", "everyone", "everybody", "people", "characters", "names"]);
   declare([...AHEAD, ...IN_BOTH, ...OF_EACH.flatMap((p) => p.split(" "))]);
+  var COLLECTIVES = new Set(["staff", "payroll", "offspring", "kin", "kinfolk", "kinsfolk"]);
   var SEVERAL = new Set(["three", "four", "five", "six", "3", "4", "5", "6"]);
   function cueOf(toks, named) {
     const people = named.length;
@@ -3139,6 +3140,8 @@
           return true;
       }
       if (best.has(x) && w.some((y) => NUMBER.has(y) || COLLECTION.has(y)))
+        return true;
+      if (best.has(x) && toks.some((t, k) => k >= scene && t.kind && COLLECTIVES.has(t.core)))
         return true;
       if (!better.has(x))
         return false;
@@ -3255,7 +3258,7 @@
   var RELATIVE = new Set(["who", "whom", "that", "which"]);
   var PREPOSITIONS = new Set(["for", "to", "with", "from", "by", "under"]);
   var PRONOUNS = new Map([["he", "person"], ["she", "person"], ["him", "person"], ["his", "owner"], ["her", "either"]]);
-  var several = (text) => /[^s]s$/.test(words(text).pop() ?? "") || ["children", "people", "men", "women", "staff", "payroll", "offspring", "kin", "kinfolk", "kinsfolk"].includes(words(text).pop() ?? "");
+  var several = (text) => /[^s]s$/.test(words(text).pop() ?? "") || ["children", "people", "men", "women"].includes(words(text).pop() ?? "") || COLLECTIVES.has(words(text).pop() ?? "");
   var THEY = new Map([["they", false], ["them", false], ["their", true]]);
   var DEMONSTRATIVES = new Set(["those", "these", "that"]);
   var QUESTION_WORDS = new Set(["who", "whom", "whose", "which", "what", "how"]);

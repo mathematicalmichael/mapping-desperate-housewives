@@ -508,6 +508,9 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["whose list of bosses is the longest", form({ steps: "bosses", show: "rank" })],
     // not of anything else
     ["who has the longest marriage", [{ name: "search_story", arguments: { text: "longest marriage" } }]],
+    // a kind word that names several people in the singular is its own collection
+    ["who's got the biggest staff", form({ steps: "staff", show: "rank" })],
+    ["whose payroll was the longest in season 3", form({ steps: "payroll", show: "rank", seasons: 3 })],
     // a clause with two auxiliaries is a step as one with one is
     ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
     ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
