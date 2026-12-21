@@ -1156,6 +1156,14 @@
     const other = p?.role?.side ? ROLES.map(([, r]) => r).find((r) => r.kind === p.role.kind && !!r.side && r.side !== p.role.side && !r.pattern) : undefined;
     return p?.role && other ? { length: p.stems.length, role: p.role.label, other: other.label } : undefined;
   }
+  function otherEnd2(text) {
+    const k = toKind(text);
+    if (!k)
+      return;
+    if (!k.side)
+      return k.role ? undefined : text;
+    return ROLES.map(([, r]) => r).find((r) => !!k.kinds?.includes(r.kind) && !!r.side && r.side !== k.side && !r.pattern)?.label;
+  }
   var TAKES_KIND_BEFORE = new Set((SCHEMA.questions.takes_kind_before ?? "").split(/\s+/).filter(Boolean).map(stem));
   var takesKindBefore = (v) => TAKES_KIND_BEFORE.has(stem(words(v).pop() ?? ""));
   var IN_LAW = /\b(?:(?:step)?(?:mother|father|sister|brother|son|daughter|parents?)[- ]in[- ]laws?|in-?laws?)\b/gi;
@@ -2361,6 +2369,12 @@
     }
     return;
   }
+  function subjectBefore(ws, k) {
+    let j = k - 1;
+    while (j >= 0 && LIGHT.has(ws[j]))
+      j--;
+    return j >= 0 && SOMEONE.has(ws[j]) ? j : -1;
+  }
   var actOf = (text) => words(text).filter((w) => !roleWord(w)).map(stem).find((w) => w in ENDS);
   function directed(r, c, kind) {
     if (!kind)
@@ -2370,7 +2384,7 @@
     if (!m || m.possessive)
       return kind;
     const toks = r.raw.map((w) => words(w).join(" "));
-    const end = phraseEnd(toks, kind, 0, toks.length, (k) => m.end <= k);
+    const end = phraseEnd(toks, kind, 0, toks.length, (k) => m.end <= k && subjectBefore(toks, k) < m.end);
     if (end)
       return end;
     if (!verb)
@@ -2380,7 +2394,7 @@
       return kind;
     const before = m.end <= at;
     const by = toks[at + 1] === "by";
-    const passive = by || !toks[at].endsWith("ing") && (PASSIVE.has(toks[m.start - 1] ?? "") || toks.slice(m.end, at).some((t) => PASSIVE.has(t)));
+    const passive = by || toks[at].endsWith("ed") && (PASSIVE.has(toks[m.start - 1] ?? "") || toks.slice(m.end, at).some((t) => PASSIVE.has(t)));
     const acting = before ? !passive : by;
     return ENDS[verb][acting ? 0 : 1];
   }
@@ -2524,6 +2538,8 @@
     return out;
   }
   var PERSON_WORDS = new Set(["people", "person", "persons", "someone", "somebody", "anyone", "anybody", "everyone", "everybody", "whoever", "whomever", "those", "ones", "one"]);
+  var SOMEONE = new Set([...PERSON_WORDS, "nobody", "folks", "characters", "character"]);
+  var QUANTIFIERS = new Set(["one", "any", "some", "each", "all", "most", "many", "several", "few", "either", "both"]);
   var RELATIVE = new Set(["who", "whom", "that", "which"]);
   var PREPOSITIONS = new Set(["for", "to", "with", "from", "by", "under"]);
   var PRONOUNS = new Map([["he", "person"], ["she", "person"], ["him", "person"], ["his", "owner"], ["her", "either"]]);
@@ -2619,7 +2635,8 @@
     return { steps, used };
   }
   function sided(toks, text, of, from = 0) {
-    const end = phraseEnd(toks.map((t) => t.inMention ? "" : t.word), text, from, from + 8, (k) => of ? of.end <= k : undefined);
+    const ws = toks.map((t) => t.inMention ? "" : t.word);
+    const end = phraseEnd(ws, text, from, from + 8, (k) => of ? of.end <= k && subjectBefore(ws, k) < of.end : undefined);
     if (end)
       return end;
     const verb = actOf(text);
@@ -2632,8 +2649,26 @@
     if (!of)
       return ENDS[verb][by || PASSIVE.has(toks[at - 1]?.word ?? "") ? 1 : 0];
     const before = of.end <= at;
-    const passive = by || !toks[at].word.endsWith("ing") && (PASSIVE.has(toks[of.start - 1]?.word ?? "") || toks.slice(of.end, at).some((t) => PASSIVE.has(t.word)));
+    const passive = by || toks[at].word.endsWith("ed") && (PASSIVE.has(toks[of.start - 1]?.word ?? "") || toks.slice(of.end, at).some((t) => PASSIVE.has(t.word)));
     return ENDS[verb][(before ? !passive : by) ? 0 : 1];
+  }
+  function ownRole(toks, p, of) {
+    if (!namesPeople(p.text))
+      return false;
+    const unnamed = (t) => !!t && !t.inMention && !t.kind && SOMEONE.has(t.word);
+    let j = p.start - 1;
+    while (j >= 0 && ARTICLES.has(toks[j].word))
+      j--;
+    if (j >= 0 && toks[j].word === "as" && of?.end === j)
+      return true;
+    if (unnamed(toks[j]) && toks[j].possessive)
+      return true;
+    let k = p.end;
+    if (!["to", "for"].includes(toks[k]?.word ?? ""))
+      return false;
+    for (k++;k < toks.length && (ARTICLES.has(toks[k].word) || ["any", "single"].includes(toks[k].word)); )
+      k++;
+    return unnamed(toks[k]);
   }
   var FURTHER = new Set(["other", "also", "else", "too"]);
   function restates(toks, a, b) {
@@ -2824,21 +2859,106 @@
       return;
     }
     const groups = new Set(kg.characters.map((c) => c.group));
-    const isGroup = (t) => !t.inMention && !!toGroup(t.core, groups);
-    const after = (i, ...ws) => {
+    const pronoun = (i) => {
       let j = i - 1;
+      if (toks[j]?.word === "each")
+        return true;
+      while (j >= 0 && (EVERYONE2.has(toks[j].word) || toks[j].word === "of"))
+        j--;
+      return toks[j]?.word === "than";
+    };
+    const isGroup = (t, i = toks.indexOf(t)) => !t.inMention && !!toGroup(t.core, groups) && !pronoun(i);
+    const opens = toks.findIndex((t) => !t.kind && !t.inMention && QUESTION_WORDS.has(t.word));
+    const describes = (j) => {
+      const t = toks[j];
+      return !!t && !t.kind && !t.inMention && !!t.word && !isStopword(t.word) && !QUESTION_WORDS.has(t.word) && t.word !== "most" && t.word !== "fewest" && ARTICLES.has(toks[j - 1]?.word ?? "");
+    };
+    const after = (i, ...ws) => {
+      let j = describes(i - 1) ? i - 2 : i - 1;
       while (j >= 0 && ARTICLES.has(toks[j].word))
         j--;
       if (j >= 1 && toks[j].word === "of" && NUMBER.has(toks[j - 1].word))
         return false;
       return j >= 0 && ws.includes(toks[j].word);
     };
-    const gi = toks.findIndex((t, i) => isGroup(t) && (!t.kind || t.possessive || after(i, "which", "what", "of", "among")));
+    const lead = toks.findIndex((t) => !ARTICLES.has(t.word));
+    const sign = (i) => {
+      const t = toks[i];
+      if (!isGroup(t))
+        return 0;
+      if (!t.kind || t.possessive || after(i, "which", "what", "of", "among"))
+        return 2;
+      const next = phrases.find((p) => p.start === i + 1);
+      if (i > 0 && !t.comma && next && namesPeople(next.text))
+        return 0;
+      return i === lead || toks[i - 1]?.word === "the" ? 1 : 0;
+    };
+    const first = (from, to) => {
+      for (const sure of [2, 1])
+        for (let i = from;i < to; i++)
+          if (sign(i) === sure)
+            return i;
+      return -1;
+    };
+    const them = toks.findIndex((t, i) => i > opens && !t.kind && !t.inMention && (t.word === "them" || t.word === "they"));
+    let gi = first(opens + 1, toks.length);
+    let at = gi;
+    if (gi < 0 && them >= 0) {
+      for (let i = them - 1;i >= 0 && gi < 0; i--)
+        if (isGroup(toks[i]))
+          gi = i;
+      at = gi < 0 ? -1 : them;
+    }
+    if (gi < 0 && opens > 0)
+      at = gi = first(0, opens);
     const group = gi < 0 ? undefined : toGroup(toks[gi].core, groups);
-    const chain = gi < 0 ? { steps: [], used: new Set } : chainAt(toks, { start: gi, end: gi + 1, possessive: toks[gi].possessive });
-    const last = loose(chain.used, gi < 0 ? undefined : { start: Math.min(...chain.used), end: Math.max(...chain.used) + 1 });
+    let thing;
+    if (at >= 0) {
+      let s = at;
+      while (s > 0 && ARTICLES.has(toks[s - 1].word))
+        s--;
+      if (s >= 2 && toks[s - 1].word === "of" && QUANTIFIERS.has(toks[s - 2].word) && toks[s - 3]?.word !== "which")
+        s -= 2;
+      thing = { start: s, end: at + 1, possessive: toks[at].possessive };
+    }
+    const chain = thing ? chainAt(toks, thing) : { steps: [], used: new Set };
+    const used = new Set(chain.used);
+    if (gi >= 0)
+      used.add(phrases.find((p) => p.start <= gi && gi < p.end)?.start ?? gi);
+    const span = thing && { start: Math.min(...chain.used), end: Math.max(...chain.used) + 1 };
+    const free = phrases.filter((p) => !used.has(p.start) && !alternative(used, p.start));
+    const put = free.find((p) => p.start > opens) ?? (chain.steps.length ? undefined : free[0]);
+    const home = span ? clauseStart(span.start) : -1;
+    const sameKind = (a, b) => {
+      const [ka, kb] = [toKind(a), toKind(b)];
+      return !!ka && !!kb && ka.type === kb.type && String(ka.kinds) === String(kb.kinds);
+    };
+    const said = (put && span && clauseStart(put.start) !== home ? free.find((p) => clauseStart(p.start) === home && sameKind(p.text, put.text)) : undefined) ?? put;
+    const last = said && (ownRole(toks, said, span) ? otherEnd2(said.text) : sided(toks, said.text, span, said.start));
+    if (said && last === undefined)
+      return;
     const steps = last && (cue || chain.steps.length) ? [...chain.steps, last] : chain.steps;
     const anyWord = toks.some((t) => !t.inMention && !t.kind && !!t.word && !isStopword(t.word) && toKind(t.core) === null);
+    const who = opens >= 0 && (["who", "whom"].includes(toks[opens].word) || SPOKEN_OF.has(toks[opens + 1]?.word ?? ""));
+    const asksFor = (s) => {
+      if (describes(s - 1))
+        s -= 2;
+      while (s > 0 && ARTICLES.has(toks[s - 1].word))
+        s--;
+      if (s === 0)
+        return true;
+      const [w, w1, w2] = [toks[s - 1].word, toks[s - 2]?.word, toks[s - 3]?.word];
+      if (["which", "what", "among"].includes(w))
+        return true;
+      if (w !== "of")
+        return false;
+      if (w1 === "one" && w2 === "which")
+        return true;
+      return s === 1 || toks[s - 2].breaks || ["which", "who", "whom", "out"].includes(w1);
+    };
+    const head = !!thing && ["with", "without", "who", "that", "whose"].includes(toks[thing.end]?.word ?? "");
+    if (thing && (cue?.show === "rank" || cue?.show === "none") && opens >= 0 && at > opens && !asksFor(thing.start) && !head)
+      return;
     if (cue?.show === "rank" && (steps.length || anyWord))
       return call(group, steps, "rank");
     if (cue?.show === "none" && steps.length)
@@ -2847,6 +2967,13 @@
       return call(group, steps, "count");
     if (!cue && group && chain.steps.length)
       return call(group, steps);
+    if (cue || !group || !thing || !said || !last)
+      return;
+    const beside = thing.start === at && said.start === thing.end && namesPeople(said.text) && !toks[thing.end - 1].comma;
+    const coordinate = toks.slice(said.end, thing.start).every((t) => ["and", "or"].includes(t.word) || ARTICLES.has(t.word)) && said.end <= thing.start && namesPeople(said.text);
+    const scene = said.start < opens && clauseStart(said.start) !== home;
+    if (beside || who && !asksFor(thing.start) && !coordinate && !scene)
+      return call(group, [last]);
     return;
   }
   function byRules(kg, r) {

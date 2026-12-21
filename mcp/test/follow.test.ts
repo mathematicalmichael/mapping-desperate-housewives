@@ -377,6 +377,42 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     // a group to start from
     ["the kids' parents", form({ start: "child", steps: "parents" })],
     ["the parents of the villains", form({ start: "antagonist", steps: "parents" })],
+    // some of a group is the group
+    ["which characters are the kids of one of the villains", form({ start: "antagonist", steps: "kids" })],
+    // a kind said of a group, in a question that asks who and not which of the group
+    ["who did the villains kill", form({ start: "antagonist", steps: "victims" })],
+    ["who killed the villains", form({ start: "antagonist", steps: "killed by" })],
+    ["by whom were the villains killed", form({ start: "antagonist", steps: "killed by" })],
+    ["which people died at the hands of any of the villains", form({ start: "antagonist", steps: "victims" })],
+    ["who have the kids worked for", form({ start: "child", steps: "boss" })],
+    ["who works for the housewives in season 2", form({ start: "housewife", steps: "employees", seasons: 2 })],
+    ["who did the neighbours have affairs with", form({ start: "neighbor", steps: "affairs" })],
+    ["which people went out with one of the housewives", form({ start: "housewife", steps: "went out with" })],
+    // a group and then a word that names people, with nothing else
+    ["villains victims season 2", form({ start: "antagonist", steps: "victims", seasons: 2 })],
+    ["housewives employees", form({ start: "housewife", steps: "employees" })],
+    // a word that is a group and a kind: "the" before it, or leading the question
+    ["who were the kids married to", form({ start: "child", steps: "married" })],
+    ["villain with most kills", form({ start: "antagonist", steps: "victims", show: "rank" })],
+    ["villains with no spouse", form({ start: "antagonist", steps: "spouse", show: "none" })],
+    ["kids who never married", form({ start: "child", steps: "married", show: "none" })],
+    ["which is the villain with the most kills", form({ start: "antagonist", steps: "victims", show: "rank" })],
+    ["which of the younger kids has the most friends", form({ start: "child", steps: "friends", show: "rank" })],
+    // "them" is the group said last before it
+    ["the show had some scary villains, so which of them killed the most people", form({ start: "antagonist", steps: "victims", show: "rank" })],
+    ["some of the kids grow up, so who were any of them married to", form({ start: "child", steps: "married" })],
+    // the group's own clause says which end of the kind it is at
+    ["whenever one of the villains got killed, who was it that did the killing", form({ start: "antagonist", steps: "killed by" })],
+    // the kind asked about is the one said after the question opens
+    ["affairs aside, which of the housewives has the most friends", form({ start: "housewife", steps: "friends", show: "rank" })],
+    // a role said of the group itself asks for the other end
+    ["who has one of the kids as a parent", form({ start: "child", steps: "children" })],
+    ["which people have one of the housewives as their mother or step-mother", form({ start: "housewife", steps: "children" })],
+    ["which of the housewives was never a mother to anyone", form({ start: "housewife", steps: "children", show: "none" })],
+    // an unnamed person just before a role's phrase is the one it is said of
+    ["which neighbors never had anyone working for them", form({ start: "neighbor", steps: "employees", show: "none" })],
+    ["Fay Brook had staff, so how many people actually worked for her", form({ start: "Fay Brook", steps: "employees", show: "count" })],
+    ["how many people did Fay Brook work for", form({ start: "Fay Brook", steps: "boss", show: "count" })],
   ])("%s", (q, calls) => {
     expect(routeByRules(kg, q)).toEqual(calls);
   });
@@ -422,6 +458,22 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["Ada and Fay", "connection_between"],
     ["how is cal related to gus", "connection_between"],
     ["villains", "list_characters"],
+    // The group is what the question asks for, and a list of the others does not answer it.
+    ["which villains killed someone", "search_story"],
+    ["who among the villains killed someone", "search_story"],
+    // Under "most" or "never", the group is not the one asked about.
+    ["who never worked for the housewives", "search_story"],
+    ["who did the housewives date the most", "search_story"],
+    // Not a question about who.
+    ["what do the housewives think about marriage", "search_story"],
+    // A kind word from before the question opened is not said of the group.
+    ["there are so many children here, who are all the kids", "search_story"],
+    // "each other" names no group.
+    ["who were rivals with each other in season 2", "search_story"],
+    // A role with no other end to ask for.
+    ["which of the housewives was never a wife to anyone", "search_story"],
+    // After an article, a group word before one that names people describes them.
+    ["who had the family feuds", "list_relationships"],
     ["all the affairs", "list_relationships"],
     ["the garden party", "search_story"],
   ])("%s stays with %s", (q, tool) => {

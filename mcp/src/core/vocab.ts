@@ -371,6 +371,16 @@ export function rolePhrase(ws: string[], i: number): { length: number; role: str
   return p?.role && other ? { length: p.stems.length, role: p.role.label, other: other.label } : undefined;
 }
 
+/** The kind at the other end of this one: the parent's "children", the boss's
+ *  "employees". The words themselves when the kind has no ends ("friend"), and undefined
+ *  when it has none to give ("wife": the graph does not say who the husband is). */
+export function otherEnd(text: string): string | undefined {
+  const k = toKind(text);
+  if (!k) return undefined;
+  if (!k.side) return k.role ? undefined : text;
+  return ROLES.map(([, r]) => r).find((r) => !!k.kinds?.includes(r.kind) && !!r.side && r.side !== k.side && !r.pattern)?.label;
+}
+
 /** Words that take their kind from the kind word before them: "affair partner" is the
  *  affair, "business partner" the business. Alone, such a word means what its term says. */
 const TAKES_KIND_BEFORE = new Set((SCHEMA.questions.takes_kind_before ?? "").split(/\s+/).filter(Boolean).map(stem));

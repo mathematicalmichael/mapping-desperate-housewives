@@ -185,6 +185,22 @@ The rules read a question into the form by a closed set of signs (`formCall` in 
 | with two or more names: "both", "in common", "share", "the same", "each", "all three"; or the same word before each name | `common` | "who do Susan and Edie both know", "who is connected to Susan and to Edie" |
 | "never", "no", "without", of a group or of everyone | `none` | "which housewives never had an affair" |
 | a group word, or no name at all | the start set | "the housewives' husbands" |
+| a group and one kind said of it, in a question that asks who and not which of the group | the group's people at the other end | "who did the villains kill", "who works for any of the housewives" |
+| a group word and then a word that names people, with nothing else | the same | "villains victims" |
+
+Many words name both a group and a kind ("kids", "husbands", "enemies").
+Such a word is the group when it is a possessive, follows "which", is what "of" or "among" points at, has "the" before it ("who did the kids marry") or leads the question ("kids who never married"); after an article and straight before a word that names people it only describes them ("the family feuds").
+"One of the kids" and "any of the kids" are the kids.
+With no one named, "them" and "they" stand for the group word said last before them ("the show had scary villains, so which of them killed the most people").
+The group is looked for after the word that opens the question first, and the kind asked about is the first one said after that word.
+A question whose answer would be members of the group, with no "most", "never" or "how many" to say how, is left to the search ("which villains killed someone"), and so is one where "most" or "never" is asked of someone other than the group ("who never worked for the housewives").
+
+Which end of a directed kind is asked for comes from where the words stand:
+
+- a verb before what it is said of asks who did it ("who killed the villains"), and after it who it was done to ("who did the villains kill"); a passive is the verb in "-ed" after "was", "were", "got" or before "by";
+- a role's phrase from the schema names that role of whoever comes before it ("who does Bree work for": her boss) and the other end of whoever comes after it ("who works for Bree");
+- an unnamed person just before such a phrase is the one it is said of, so anyone else is at the other end ("the neighbors nobody worked for", "how many people actually worked for him");
+- a role said of the group itself asks for the other end: "who has one of the kids as a parent" and "which housewives are a mother to anyone" are about children, not parents. A role with no other end recorded ("a wife to anyone") is not read.
 
 A question that one of the other five tools answers stays with it: "Bree's husband" is still `relationships_of`.
 When a question about one person holds two kind phrases that none of these signs joins, they count as one kind if they say the same thing ("her victims, the people she killed"), if one narrows the other ("which of her husbands did she marry first"), if one is the other ended ("which spouses is she divorced from"), or if one is the whole type and the rest are examples of it ("work ties, such as bosses or doctors").

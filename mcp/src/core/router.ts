@@ -14,7 +14,7 @@ import { inStory } from "./search.ts";
 import { callTool, trustworthy } from "./tools.ts";
 import type { Character, KnowledgeGraph, ToolCall } from "./types.ts";
 import { SCHEMA, formerOf, wordList } from "./schema.ts";
-import { IN_LAW, inPeriod, inflected, isStopword, looseSeasonWord, namesPeople, phraseLength, rolePhrase, roleWord, seasonsInText, seasonsText, stem, takesKindBefore, toGroup, toKind, words } from "./vocab.ts";
+import { IN_LAW, inPeriod, inflected, isStopword, looseSeasonWord, namesPeople, otherEnd, phraseLength, rolePhrase, roleWord, seasonsInText, seasonsText, stem, takesKindBefore, toGroup, toKind, words } from "./vocab.ts";
 
 /** Words that mean "list them" rather than naming a topic to search for. */
 const LISTING = new Set(["cast", "everyone", "everybody", "people", "new", "appear", "appears", "appeared", "introduced", "name", "names"].map(stem));
@@ -105,6 +105,17 @@ function phraseEnd(ws: string[], text: string, from: number, to: number, before:
   return undefined;
 }
 
+/** Where the person word stands that the words at `k` are said of, when one comes just
+ *  before them: "anyone working for", "people actually worked for", "nobody is employed
+ *  by". Then whoever else is spoken of is at the other end: "the neighbors nobody worked
+ *  for" asks about their employees, as "who works for the neighbors" does. -1 when the
+ *  word before is anything else ("the people Bree worked for"). */
+function subjectBefore(ws: string[], k: number): number {
+  let j = k - 1;
+  while (j >= 0 && LIGHT.has(ws[j]!)) j--;
+  return j >= 0 && SOMEONE.has(ws[j]!) ? j : -1;
+}
+
 /** The verb in these words whose subject is the source of a record. "employees" is not
  *  "employ": a word that names people is not the verb. */
 const actOf = (text: string): string | undefined => words(text).filter((w) => !roleWord(w)).map(stem).find((w) => w in ENDS);
@@ -115,15 +126,16 @@ function directed(r: Reading, c: Character, kind: string | undefined): string | 
   const m = r.mentions.find((x) => x.character === c);
   if (!m || m.possessive) return kind;
   const toks = r.raw.map((w) => words(w).join(" "));
-  const end = phraseEnd(toks, kind, 0, toks.length, (k) => m.end <= k);
+  const end = phraseEnd(toks, kind, 0, toks.length, (k) => m.end <= k && subjectBefore(toks, k) < m.end);
   if (end) return end;
   if (!verb) return kind;
   const at = toks.findIndex((t) => stem(t) === verb);
   if (at < 0) return kind;
   const before = m.end <= at;
   const by = toks[at + 1] === "by";
-  // "was Rex killed", "Rex got killed", "who was Martha killed by" - but not "is Paul killing".
-  const passive = by || (!toks[at]!.endsWith("ing") && (PASSIVE.has(toks[m.start - 1] ?? "") || toks.slice(m.end, at).some((t) => PASSIVE.has(t))));
+  // "was Rex killed", "Rex got killed", "who was Martha killed by": the verb in -ed, which
+  // "is Paul killing" and "is the one with the most kills" are not.
+  const passive = by || (toks[at]!.endsWith("ed") && (PASSIVE.has(toks[m.start - 1] ?? "") || toks.slice(m.end, at).some((t) => PASSIVE.has(t))));
   const acting = before ? !passive : by;
   return ENDS[verb]![acting ? 0 : 1];
 }
@@ -156,6 +168,8 @@ const connectionBetween = (r: Reading, a: Character, b: Character): ToolCall => 
 //   rank         "most", "fewest", and "more" between two names
 //   common       "both", "in common", "share", between two or more names
 //   none         "never", "no", "without", of a group or of everyone
+//   a group      a group word and one kind said of it: "who did the villains kill",
+//                "villains victims" (see the end of formCall)
 // A question that one of the other tools answers is left to it.
 
 interface Tok {
@@ -334,6 +348,11 @@ function phrasesOf(toks: Tok[]): Phrase[] {
 
 /** Words that stand for people not named: the head of a relative clause. */
 const PERSON_WORDS = new Set(["people", "person", "persons", "someone", "somebody", "anyone", "anybody", "everyone", "everybody", "whoever", "whomever", "those", "ones", "one"]);
+/** Words for a person or people left unnamed, as the subject of what is said next:
+ *  "nobody worked for them", "is anyone's boss", "a mother to anyone". */
+const SOMEONE = new Set([...PERSON_WORDS, "nobody", "folks", "characters", "character"]);
+/** "one of the kids", "any of them": some of a group, which is still the group. */
+const QUANTIFIERS = new Set(["one", "any", "some", "each", "all", "most", "many", "several", "few", "either", "both"]);
 const RELATIVE = new Set(["who", "whom", "that", "which"]);
 const PREPOSITIONS = new Set(["for", "to", "with", "from", "by", "under"]);
 
@@ -454,7 +473,8 @@ function chainAt(toks: Tok[], at: Thing): { steps: string[]; used: Set<number> }
  *  did Bree's husband kill": victims). With nothing it is said of, the subject acts
  *  ("who killed the most people": victims). */
 function sided(toks: Tok[], text: string, of?: { start: number; end: number }, from = 0): string {
-  const end = phraseEnd(toks.map((t) => (t.inMention ? "" : t.word)), text, from, from + 8, (k) => (of ? of.end <= k : undefined));
+  const ws = toks.map((t) => (t.inMention ? "" : t.word));
+  const end = phraseEnd(ws, text, from, from + 8, (k) => (of ? of.end <= k && subjectBefore(ws, k) < of.end : undefined));
   if (end) return end;
   const verb = actOf(text);
   if (!verb) return text;
@@ -463,8 +483,26 @@ function sided(toks: Tok[], text: string, of?: { start: number; end: number }, f
   const by = toks[at + 1]?.word === "by";
   if (!of) return ENDS[verb]![by || PASSIVE.has(toks[at - 1]?.word ?? "") ? 1 : 0]!;
   const before = of.end <= at;
-  const passive = by || (!toks[at]!.word.endsWith("ing") && (PASSIVE.has(toks[of.start - 1]?.word ?? "") || toks.slice(of.end, at).some((t) => PASSIVE.has(t.word))));
+  const passive = by || (toks[at]!.word.endsWith("ed") && (PASSIVE.has(toks[of.start - 1]?.word ?? "") || toks.slice(of.end, at).some((t) => PASSIVE.has(t.word))));
   return ENDS[verb]![(before ? !passive : by) ? 0 : 1]!;
+}
+
+/** Does the question say this role of the thing itself, and so ask for the other end of
+ *  it? "who has Bree as a mother" (Bree is the mother: her children), "which of them is a
+ *  parent to anyone", "who is nobody's boss". The frames: "as" straight after the thing;
+ *  "to" or "for" and an unnamed person after the role; an unnamed person's possessive
+ *  before it. */
+function ownRole(toks: Tok[], p: Phrase, of?: { start: number; end: number }): boolean {
+  if (!namesPeople(p.text)) return false;
+  const unnamed = (t: Tok | undefined) => !!t && !t.inMention && !t.kind && SOMEONE.has(t.word);
+  let j = p.start - 1;
+  while (j >= 0 && ARTICLES.has(toks[j]!.word)) j--;
+  if (j >= 0 && toks[j]!.word === "as" && of?.end === j) return true;
+  if (unnamed(toks[j]) && toks[j]!.possessive) return true;
+  let k = p.end;
+  if (!["to", "for"].includes(toks[k]?.word ?? "")) return false;
+  for (k++; k < toks.length && (ARTICLES.has(toks[k]!.word) || ["any", "single"].includes(toks[k]!.word)); ) k++;
+  return unnamed(toks[k]);
 }
 
 /** Words that set a phrase apart from the one before it as something further. */
@@ -683,29 +721,126 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
 
   // No one is named: a group, or everyone.
   const groups = new Set(kg.characters.map((c) => c.group));
-  const isGroup = (t: Tok) => !t.inMention && !!toGroup(t.core, groups);
-  const after = (i: number, ...ws: string[]) => {
+  // "each other" and "than any of the others" speak of people already in the question,
+  // whatever group the word "other" names.
+  const pronoun = (i: number): boolean => {
     let j = i - 1;
+    if (toks[j]?.word === "each") return true;
+    while (j >= 0 && (EVERYONE.has(toks[j]!.word) || toks[j]!.word === "of")) j--;
+    return toks[j]?.word === "than";
+  };
+  const isGroup = (t: Tok, i = toks.indexOf(t)) => !t.inMention && !!toGroup(t.core, groups) && !pronoun(i);
+  const opens = toks.findIndex((t) => !t.kind && !t.inMention && QUESTION_WORDS.has(t.word));
+  /** A describing word between an article and the group word: "the younger kids". */
+  const describes = (j: number): boolean => {
+    const t = toks[j];
+    return !!t && !t.kind && !t.inMention && !!t.word && !isStopword(t.word) && !QUESTION_WORDS.has(t.word) && t.word !== "most" && t.word !== "fewest" && ARTICLES.has(toks[j - 1]?.word ?? "");
+  };
+  const after = (i: number, ...ws: string[]) => {
+    let j = describes(i - 1) ? i - 2 : i - 1;
     while (j >= 0 && ARTICLES.has(toks[j]!.word)) j--;
     // "the number of enemies" counts enemies; its "of" does not point at a group.
     if (j >= 1 && toks[j]!.word === "of" && NUMBER.has(toks[j - 1]!.word)) return false;
     return j >= 0 && ws.includes(toks[j]!.word);
   };
   // Many words name both a group and a kind ("kids", "husbands", "enemies"). One is the
-  // group asked about when it can be nothing else, when it is a possessive, when it
-  // follows "which", or when it is what "of" or "among" points at.
-  const gi = toks.findIndex((t, i) => isGroup(t) && (!t.kind || t.possessive || after(i, "which", "what", "of", "among")));
+  // group spoken of for sure (2) when it can be nothing else, when it is a possessive,
+  // when it follows "which", or when it is what "of" or "among" points at. It may be (1)
+  // when "the" stands before it ("who did the villains kill") or when it leads the
+  // question ("villains with no spouse").
+  const lead = toks.findIndex((t) => !ARTICLES.has(t.word));
+  const sign = (i: number): number => {
+    const t = toks[i]!;
+    if (!isGroup(t)) return 0;
+    if (!t.kind || t.possessive || after(i, "which", "what", "of", "among")) return 2;
+    // "the family feuds": after an article, a word straight before one that names
+    // people describes them, and is not a group of its own.
+    const next = phrases.find((p) => p.start === i + 1);
+    if (i > 0 && !t.comma && next && namesPeople(next.text)) return 0;
+    return i === lead || toks[i - 1]?.word === "the" ? 1 : 0;
+  };
+  const first = (from: number, to: number): number => {
+    for (const sure of [2, 1]) for (let i = from; i < to; i++) if (sign(i) === sure) return i;
+    return -1;
+  };
+  // The group is looked for where the question is asked, after the word that opens it;
+  // then in "them" or "they", which with no one named stand for the group word said last
+  // before them ("the show had scary villains, so which of them ..."); then in what was
+  // said before the question opened ("among the villains, who ...").
+  const them = toks.findIndex((t, i) => i > opens && !t.kind && !t.inMention && (t.word === "them" || t.word === "they"));
+  let gi = first(opens + 1, toks.length);
+  let at = gi;
+  if (gi < 0 && them >= 0) {
+    for (let i = them - 1; i >= 0 && gi < 0; i--) if (isGroup(toks[i]!)) gi = i;
+    at = gi < 0 ? -1 : them;
+  }
+  if (gi < 0 && opens > 0) at = gi = first(0, opens);
   const group = gi < 0 ? undefined : toGroup(toks[gi]!.core, groups);
-  const chain = gi < 0 ? { steps: [] as string[], used: new Set<number>() } : chainAt(toks, { start: gi, end: gi + 1, possessive: toks[gi]!.possessive });
-  const last = loose(chain.used, gi < 0 ? undefined : { start: Math.min(...chain.used), end: Math.max(...chain.used) + 1 });
+  // The group as it is spoken of: with its article, and with "one of" or "any of".
+  let thing: Thing | undefined;
+  if (at >= 0) {
+    let s = at;
+    while (s > 0 && ARTICLES.has(toks[s - 1]!.word)) s--;
+    if (s >= 2 && toks[s - 1]!.word === "of" && QUANTIFIERS.has(toks[s - 2]!.word) && toks[s - 3]?.word !== "which") s -= 2;
+    thing = { start: s, end: at + 1, possessive: toks[at]!.possessive };
+  }
+  const chain = thing ? chainAt(toks, thing) : { steps: [] as string[], used: new Set<number>() };
+  const used = new Set(chain.used);
+  if (gi >= 0) used.add(phrases.find((p) => p.start <= gi && gi < p.end)?.start ?? gi);
+  const span = thing && { start: Math.min(...chain.used), end: Math.max(...chain.used) + 1 };
+  // The kind asked about is the first said once the question has opened: what comes
+  // before sets the scene. When the group stands in an earlier clause that says the same
+  // kind of it ("whenever one of the villains got killed, who did the killing"), that
+  // clause is where the group's end of it can be read.
+  const free = phrases.filter((p) => !used.has(p.start) && !alternative(used, p.start));
+  const put = free.find((p) => p.start > opens) ?? (chain.steps.length ? undefined : free[0]);
+  const home = span ? clauseStart(span.start) : -1;
+  const sameKind = (a: string, b: string) => {
+    const [ka, kb] = [toKind(a), toKind(b)];
+    return !!ka && !!kb && ka.type === kb.type && String(ka.kinds) === String(kb.kinds);
+  };
+  const said = (put && span && clauseStart(put.start) !== home ? free.find((p) => clauseStart(p.start) === home && sameKind(p.text, put.text)) : undefined) ?? put;
+  const last = said && (ownRole(toks, said, span) ? otherEnd(said.text) : sided(toks, said.text, span, said.start));
+  // A role said of the group itself that has no other end to ask for ("is anyone's wife").
+  if (said && last === undefined) return undefined;
   const steps = last && (cue || chain.steps.length) ? [...chain.steps, last] : chain.steps;
   const anyWord = toks.some((t) => !t.inMention && !t.kind && !!t.word && !isStopword(t.word) && toKind(t.core) === null);
+
+  const who = opens >= 0 && (["who", "whom"].includes(toks[opens]!.word) || SPOKEN_OF.has(toks[opens + 1]?.word ?? ""));
+  const asksFor = (s: number): boolean => {
+    // "which of the younger kids": one describing word may stand before the group.
+    if (describes(s - 1)) s -= 2;
+    while (s > 0 && ARTICLES.has(toks[s - 1]!.word)) s--;
+    if (s === 0) return true;
+    const [w, w1, w2] = [toks[s - 1]!.word, toks[s - 2]?.word, toks[s - 3]?.word];
+    if (["which", "what", "among"].includes(w)) return true;
+    if (w !== "of") return false;
+    if (w1 === "one" && w2 === "which") return true;
+    return s === 1 || toks[s - 2]!.breaks || ["which", "who", "whom", "out"].includes(w1!);
+  };
+  // "who never worked for the villains", "who did the villains kill the most": the group
+  // is not the one asked about, and no form here asks about the others. The head of a
+  // phrase is ("who is the villain with the most kills").
+  const head = !!thing && ["with", "without", "who", "that", "whose"].includes(toks[thing.end]?.word ?? "");
+  if (thing && (cue?.show === "rank" || cue?.show === "none") && opens >= 0 && at > opens && !asksFor(thing.start) && !head) return undefined;
 
   if (cue?.show === "rank" && (steps.length || anyWord)) return call(group, steps, "rank");
   if (cue?.show === "none" && steps.length) return call(group, steps, "none");
   if (cue?.show === "count" && group && steps.length) return call(group, steps, "count");
   // "the housewives' husbands", "the kids of the villains".
   if (!cue && group && chain.steps.length) return call(group, steps);
+  if (cue || !group || !thing || !said || !last) return undefined;
+  // A group and one kind said of it, with nothing else to go by. Two things make a
+  // question of that: the kind word names people and stands straight after the group
+  // ("villains victims", as "tom scavo spouse" of a name); or the question asks who, and
+  // the group is not what it asks for ("who did the villains kill", "which people work
+  // for any of the kids": not "which villains killed someone", whose answer is villains).
+  const beside = thing.start === at && said.start === thing.end && namesPeople(said.text) && !toks[thing.end - 1]!.comma;
+  // "the villains and the housewives": two groups side by side, neither said of the other.
+  const coordinate = toks.slice(said.end, thing.start).every((t) => ["and", "or"].includes(t.word) || ARTICLES.has(t.word)) && said.end <= thing.start && namesPeople(said.text);
+  // Nor is a kind word from before the question opened, in a clause the group is not in.
+  const scene = said.start < opens && clauseStart(said.start) !== home;
+  if (beside || (who && !asksFor(thing.start) && !coordinate && !scene)) return call(group, [last]);
   return undefined;
 }
 
