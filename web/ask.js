@@ -3903,10 +3903,12 @@
       return;
     const beside = thing.start === at && said.start === thing.end && namesPeople(said.text) && !toks[thing.end - 1].comma;
     const coordinate = toks.slice(said.end, thing.start).every((t) => ["and", "or"].includes(t.word) || ARTICLES.has(t.word)) && said.end <= thing.start && namesPeople(said.text) && !inflected(said.text);
+    const joins = toks.slice(thing.end, said.start);
+    const coordinateAfter = thing.end <= said.start && joins.some((t) => ["and", "or"].includes(t.word)) && joins.every((t) => ["and", "or", "the", "all"].includes(t.word)) && said.end === said.start + 1 && isGroup(toks[said.start], said.start) && !inflected(said.text);
     const scene = said.start < opens && clauseStart(said.start) !== home;
     const mutual = said.text.split(" ").some((_, i, ws) => phraseOf(NO_TOPIC.pairs, ws, i) > 0);
     const later = opens >= said.end && said.start >= thing.end;
-    if (beside || who && (later || !asksFor(thing.start)) && !coordinate && !scene && !mutual)
+    if (beside || who && (later || !asksFor(thing.start)) && !coordinate && !coordinateAfter && !scene && !mutual)
       return call(group, [last]);
     return;
   }

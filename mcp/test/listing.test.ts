@@ -47,6 +47,9 @@ describe("words about the list itself name no topic", () => {
     // Joined to a word that stands straight after "be", a word stands there too.
     ["which characters were colleagues or coworkers", relationships({ kind: "colleagues" })],
     ["who were coworkers and colleagues in season 2", relationships({ kind: "coworkers", season: 2 })],
+    // Two groups joined by "and" or "or" are neither said of the other.
+    ["which characters were the villains or the kids", search("villains kids")],
+    ["who are the kids and the villains", search("kids villains")],
     // A preposition or conjunction alone.
     ["who is listed as a villain", characters({ group: "villain" })],
     ["the marriages across seasons 1 to 2", relationships({ kind: "marriages", season: "1-2" })],

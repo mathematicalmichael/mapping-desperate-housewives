@@ -1430,6 +1430,11 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   // "the villains and the housewives": two groups side by side, neither said of the other.
   // A verb form before the group is said of it ("who employed the housewives").
   const coordinate = toks.slice(said.end, thing.start).every((t) => ["and", "or"].includes(t.word) || ARTICLES.has(t.word)) && said.end <= thing.start && namesPeople(said.text) && !inflected(said.text);
+  // The same with the group first, when the word after it names a group too: "the
+  // villains or the kids".
+  const joins = toks.slice(thing.end, said.start);
+  const coordinateAfter = thing.end <= said.start && joins.some((t) => ["and", "or"].includes(t.word)) && joins.every((t) => ["and", "or", "the", "all"].includes(t.word))
+    && said.end === said.start + 1 && isGroup(toks[said.start]!, said.start) && !inflected(said.text);
   // Nor is a kind word from before the question opened, in a clause the group is not in.
   const scene = said.start < opens && clauseStart(said.start) !== home;
   // Nor one said with a reciprocal ("who worked together as coworkers"): that is said
@@ -1438,7 +1443,7 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   // "the villains were killed by which characters", "neighbors dated who": the group, the
   // kind said of it, and then the word that asks, so the group is not what is asked for.
   const later = opens >= said.end && said.start >= thing.end;
-  if (beside || (who && (later || !asksFor(thing.start)) && !coordinate && !scene && !mutual)) return call(group, [last]);
+  if (beside || (who && (later || !asksFor(thing.start)) && !coordinate && !coordinateAfter && !scene && !mutual)) return call(group, [last]);
   return undefined;
 }
 
