@@ -179,7 +179,8 @@ The page (`index.html`, `web/`) knows nothing about the show beyond the number o
    | `groups` | the character groups, each with the words people use for it ("kids", "villains") |
    | `types`, `kinds` | the relationship types and the kinds within each; for a directed kind, how it reads in each direction; for a kind that records another as ended (`"former": "spouse"` on `ex-spouse`), which one |
    | `terms`, `roles` | the words that ask for a kind ("affair", "married to") or for one end of it ("dad", "boss"), with the wording to look for in descriptions |
-   | `names`, `search`, `questions` | forms of address ("Mrs."), names that are also ordinary words, synonyms for the search |
+   | `names`, `search` | forms of address ("Mrs."), names that are also ordinary words, synonyms for the search |
+   | `questions` | how some words behave in a question: `whole_kind`, the words that on their own ask for every relationship of their kind ("affairs"); `takes_kind_before`, the words that take their kind from the kind word before them ("affair partner", "business partner") and keep their own term's meaning alone |
 
    What stays in code: the colours and line styles of the types in `index.html`, the examples in the tool descriptions (`mcp/src/core/tools.ts`), the family reasoning (step-parents, half-siblings, in-laws) in `mcp/src/core/kin.ts` and `query.ts`, and the phrases a single word cannot hold ("killed by", "works for", "ex-husband", "in-law") in `mcp/src/core/vocab.ts` and `router.ts`. The argument names `season` and `seasons`, the `seasons` field of the graph and some notes keep the word "season" whatever `period.name` is.
 

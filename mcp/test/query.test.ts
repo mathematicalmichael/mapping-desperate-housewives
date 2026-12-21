@@ -486,9 +486,21 @@ describe("vocabulary", () => {
     expect(toKind("worked for")?.type).toBe("employment");
   });
 
+  test("a word that takes its kind from the kind word before it", () => {
+    expect(toKind("affair partners")?.kinds).toEqual(["affair"]);
+    expect(toKind("dating partner")?.kinds).toEqual(["dating"]);
+    expect(toKind("romantic partners")?.label).toBe("romantic");
+    expect(toKind("business partners")?.kinds).toEqual(["coworker"]);
+    // Alone, and after a word that is no kind word, it means what its own term says.
+    expect(toKind("partners")?.kinds).toEqual(["coworker"]);
+    expect(toKind("her partners")?.kinds).toEqual(["coworker"]);
+  });
+
   test("what sort of word a kind word is: one that names people, an -ed or -ing form", () => {
     for (const w of ["husband", "boss", "enemy", "killers", "rivals", "siblings", "ex-wives"]) expect([w, namesPeople(w)]).toEqual([w, true]);
     for (const w of ["adopted", "business", "dating", "married", "murder", "ex"]) expect([w, namesPeople(w)]).toEqual([w, false]);
+    // A word in -s that also has an -ed or -ing form listed is a verb, not a plural.
+    for (const w of ["kills", "dates", "works", "hires", "marries"]) expect([w, namesPeople(w)]).toEqual([w, false]);
     for (const w of ["married", "dating", "killed", "worked", "divorced"]) expect([w, inflected(w)]).toEqual([w, true]);
     // Nothing plainer is listed for these, so they are words of their own.
     for (const w of ["sibling", "wedding", "adopted", "husband"]) expect([w, inflected(w)]).toEqual([w, false]);

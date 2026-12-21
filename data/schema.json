@@ -371,6 +371,7 @@
     }
   ],
   "questions": {
+    "takes_kind_before": "partner partners",
     "whole_kind": "affair affairs cheat cheated cheating fling flings marriage marriages married marry wedding weddings divorce divorces divorced dating dated romance romances romantic murder murders murdered murderer murderers kill killed killing killings victim victims sibling siblings friendship friendships friends rivalry rivalries rival rivals feud feuds family families relatives coworker coworkers colleague colleagues employee employees hired"
   },
   "names": {

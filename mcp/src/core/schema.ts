@@ -58,7 +58,13 @@ interface Schema {
   kinds: Record<string, KindDef>;
   terms: TermDef[];
   roles: RoleDef[];
-  questions: { whole_kind: string };
+  questions: {
+    /** Words that, on their own, ask for every relationship of their kind ("affairs"). */
+    whole_kind: string;
+    /** Words that take their kind from the kind word before them ("affair partner",
+     *  "business partner") and keep their own term's meaning alone. */
+    takes_kind_before?: string;
+  };
   names: { titles: string; common_words: string };
   search: { synonyms: string[] };
 }

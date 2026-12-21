@@ -14,7 +14,7 @@ import { inStory } from "./search.ts";
 import { callTool, trustworthy } from "./tools.ts";
 import type { Character, KnowledgeGraph, ToolCall } from "./types.ts";
 import { SCHEMA, wordList } from "./schema.ts";
-import { IN_LAW, inPeriod, inflected, isStopword, looseSeasonWord, namesPeople, seasonsInText, seasonsText, stem, toGroup, toKind, words } from "./vocab.ts";
+import { IN_LAW, inPeriod, inflected, isStopword, looseSeasonWord, namesPeople, seasonsInText, seasonsText, stem, takesKindBefore, toGroup, toKind, words } from "./vocab.ts";
 
 /** Words that mean "list them" rather than naming a topic to search for. */
 const LISTING = new Set(["cast", "everyone", "everybody", "people", "new", "appear", "appears", "appeared", "introduced", "name", "names"].map(stem));
@@ -194,6 +194,8 @@ function continues(toks: Tok[], j: number): boolean {
   const [a, b] = [toks[j - 1], toks[j]];
   if (!a || !b || !a.kind || !b.kind || a.possessive) return false;
   if (a.joins) return true;
+  // "affair partners", "dating partner": a word that takes its kind from the one before.
+  if (takesKindBefore(b.core)) return !namesPeople(a.core);
   if (toKind(a.core)?.type !== toKind(b.core)?.type) return false;
   return !namesPeople(a.core) && !inflected(b.core);
 }

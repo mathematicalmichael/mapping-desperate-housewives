@@ -255,6 +255,11 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["who has Ada's cousin married", form({ start: "Ada Vale", steps: "cousin, married" })],
     ["who did the killers of Ada's husband kill", form({ start: "Ada Vale", steps: "husband, killers, victims" })],
     ["who married the rivals of Fay", form({ start: "Fay Brook", steps: "rivals, married" })],
+    // a word that takes its kind from the kind word before it is part of that step
+    ["who did Ada's affair partners date", form({ start: "Ada Vale", steps: "affair partners, date" })],
+    ["who have Ada's romantic partners worked for", form({ start: "Ada Vale", steps: "romantic partners, boss" })],
+    ["the kids of Fay's business partners", form({ start: "Fay Brook", steps: "business partners, kids" })],
+    ["the partners of Ada's enemies", form({ start: "Ada Vale", steps: "enemies, partners" })],
     // "ex-" before a plural
     ["the ex-wives of Ben Vale's killers", form({ start: "Ben Vale", steps: "killers, ex-wives" })],
     ["who are Ada's ex-husbands friends with", form({ start: "Ada Vale", steps: "ex-husbands, friends" })],
@@ -288,6 +293,7 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["Ada's ex husband", "relationships_of"],
     ["Ada's adopted son", "relationships_of"],
     ["Fay's murder victims", "relationships_of"],
+    ["Ada's dating partners", "relationships_of"],
     // A word joined by "or", "and" or a comma is another word for the same step.
     ["Ada's ex-husbands or ex-wives", "relationships_of"],
     ["Ada's kids, step-kids included", "relationships_of"],

@@ -80,6 +80,12 @@ def schema_problems(schema=SCHEMA):
             found.append(f"schema: role {role['label']!r} names unknown kind {role['kind']!r}")
         elif role.get("side") and not spec.get("directed"):
             found.append(f"schema: role {role['label']!r} has a side, but {role['kind']!r} is not directed")
+    # A word that takes its kind from the kind word before it ("affair partner") keeps
+    # the meaning of its own term when it stands alone, so it must be a word of one.
+    term_words = {word for term in schema["terms"] for word in term["words"].split()}
+    for word in schema["questions"].get("takes_kind_before", "").split():
+        if word not in term_words:
+            found.append(f"schema: questions.takes_kind_before has {word!r}, which is not a word of any term")
     return found
 
 

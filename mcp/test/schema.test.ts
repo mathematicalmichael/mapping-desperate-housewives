@@ -3,7 +3,7 @@
 
 import { expect, test } from "bun:test";
 import { DIRECTED_KINDS, KIND_DEFS, PERIOD, SCHEMA, TYPES, formerOf, pattern, wordList } from "../src/core/schema.ts";
-import { KIN, PERIOD_PHRASE, stem, toGroup, toKind, toSeasons } from "../src/core/vocab.ts";
+import { KIN, PERIOD_PHRASE, stem, takesKindBefore, toGroup, toKind, toSeasons } from "../src/core/vocab.ts";
 
 test("every kind belongs to a declared type, and a directed kind reads both ways", () => {
   for (const [kind, def] of Object.entries(KIND_DEFS)) {
@@ -97,6 +97,15 @@ test("a word belongs to one term only, and to one role only", () => {
   };
   expect(clashes(SCHEMA.terms)).toEqual([]);
   expect(clashes(SCHEMA.roles)).toEqual([]);
+});
+
+test("a word that takes its kind from the word before it is also a word of a term", () => {
+  // Alone it has to mean something, and that is its own term's kind.
+  for (const word of wordList(SCHEMA.questions.takes_kind_before ?? "")) {
+    expect([word, takesKindBefore(word), !!toKind(word)]).toEqual([word, true, true]);
+    expect([word, SCHEMA.terms.some((t) => wordList(t.words).includes(word))]).toEqual([word, true]);
+  }
+  expect(takesKindBefore("friend")).toBe(false);
 });
 
 test("every role word reads as its role", () => {

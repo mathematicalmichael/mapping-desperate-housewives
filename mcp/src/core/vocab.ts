@@ -334,6 +334,11 @@ for (const k of KINDS) for (const w of k.words.split(" ")) KIND_BY_WORD.set(stem
 const ROLE_BY_WORD = new Map<string, Role>();
 for (const [ws, role] of ROLES) for (const w of ws.split(" ")) ROLE_BY_WORD.set(stem(w), role);
 
+/** Words that take their kind from the kind word before them: "affair partner" is the
+ *  affair, "business partner" the business. Alone, such a word means what its term says. */
+const TAKES_KIND_BEFORE = new Set((SCHEMA.questions.takes_kind_before ?? "").split(/\s+/).filter(Boolean).map(stem));
+export const takesKindBefore = (v: string): boolean => TAKES_KIND_BEFORE.has(stem(words(v).pop() ?? ""));
+
 /** "mother-in-law", "brother in law", "in-laws": one kind, however it is hyphenated. */
 export const IN_LAW = /\b(?:(?:step)?(?:mother|father|sister|brother|son|daughter|parents?)[- ]in[- ]laws?|in-?laws?)\b/gi;
 
@@ -358,7 +363,8 @@ export function toKind(v: unknown): KindFilter | null | undefined {
     .replace(/\bwork\w*\s+(for|under)\b/gi, "boss")
     .replace(/\b(hired|employed)\s+by\b/gi, "boss");
   const toks = words(text).map(stem);
-  const content = toks.filter((t) => !isStopword(t));
+  // "affair partners", "romantic partner": the second word takes its kind from the first.
+  const content = toks.filter((t) => !isStopword(t)).filter((t, i, all) => !(i > 0 && TAKES_KIND_BEFORE.has(t) && KIND_BY_WORD.has(all[i - 1]!) && !TAKES_KIND_BEFORE.has(all[i - 1]!)));
   if (!content.length) return null;
   // "romantic affair", "family (spouse)": the more specific word wins.
   const found = content.map((t) => KIND_BY_WORD.get(t)).filter((k): k is KindFilter => !!k);
@@ -391,15 +397,20 @@ for (const [g, ws] of GROUPS) for (const w of ws.split(" ")) GROUP_BY_WORD.set(s
 // The schema lists the words; these two tell, from the lists and the word's ending, how a
 // word sits in a sentence, which is what parts one step of a chain from the next.
 
-/** Does the word name people: a role or a group ("husband", "boss", "enemy"), or any
- *  plural ("rivals", "siblings")? Such a word is the head of its phrase. */
+const KIND_WORDS = KINDS.flatMap((k) => k.words.split(" "));
+/** The stems of kind words that are listed in a plain form: "marry", "kill", "date". */
+const PLAIN_FORMS = new Set(KIND_WORDS.filter((w) => !/(ed|ing)$/.test(w)).map(stem));
+/** The stems of those listed in an -ed or -ing form: the verbs among them. */
+const VERB_STEMS = new Set(KIND_WORDS.filter((w) => /(ed|ing)$/.test(w)).map(stem));
+
+/** Does the word name people: a role or a group ("husband", "boss", "enemy"), or a plural
+ *  ("rivals", "siblings")? Such a word is the head of its phrase. A word in -s whose
+ *  -ed or -ing form is listed is taken as a verb, not a plural ("kills", "dates",
+ *  "works"), which leaves out the few that are both ("her dates"). */
 export function namesPeople(v: string): boolean {
   const w = words(v).pop() ?? "";
-  return ROLE_BY_WORD.has(stem(w)) || GROUP_BY_WORD.has(stem(w)) || (w.length > 3 && /[^s]s$/.test(w));
+  return ROLE_BY_WORD.has(stem(w)) || GROUP_BY_WORD.has(stem(w)) || (w.length > 3 && /[^s]s$/.test(w) && !VERB_STEMS.has(stem(w)));
 }
-
-/** The stems of kind words that are listed in a plain form: "marry", "kill", "date". */
-const PLAIN_FORMS = new Set(KINDS.flatMap((k) => k.words.split(" ")).filter((w) => !/(ed|ing)$/.test(w)).map(stem));
 
 /** Is the word the -ed or -ing form of a kind word ("married", "dating", "killed")?
  *  "sibling" and "wedding" are not: nothing plainer is listed for them. */

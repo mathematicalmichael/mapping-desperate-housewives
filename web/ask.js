@@ -374,6 +374,7 @@
       }
     ],
     questions: {
+      takes_kind_before: "partner partners",
       whole_kind: "affair affairs cheat cheated cheating fling flings marriage marriages married marry wedding weddings divorce divorces divorced dating dated romance romances romantic murder murders murdered murderer murderers kill killed killing killings victim victims sibling siblings friendship friendships friends rivalry rivalries rival rivals feud feuds family families relatives coworker coworkers colleague colleagues employee employees hired"
     },
     names: {
@@ -1109,6 +1110,8 @@
   for (const [ws, role] of ROLES)
     for (const w of ws.split(" "))
       ROLE_BY_WORD.set(stem(w), role);
+  var TAKES_KIND_BEFORE = new Set((SCHEMA.questions.takes_kind_before ?? "").split(/\s+/).filter(Boolean).map(stem));
+  var takesKindBefore = (v) => TAKES_KIND_BEFORE.has(stem(words(v).pop() ?? ""));
   var IN_LAW = /\b(?:(?:step)?(?:mother|father|sister|brother|son|daughter|parents?)[- ]in[- ]laws?|in-?laws?)\b/gi;
   var ANY_KIND = new Set(["relationship", "relationships", "connection", "connections", "connected", "tie", "ties", "link", "links", "everyone", "all", "any", "people"].map(stem));
   function toKind(v) {
@@ -1119,7 +1122,7 @@
       return { label: own.label, ...own.filter };
     const text = v.replace(IN_LAW, "inlaw").replace(/co-work/gi, "cowork").replace(/\b(kill|murder)\w*\s+by\b/gi, "killer").replace(/\bwork\w*\s+(for|under)\b/gi, "boss").replace(/\b(hired|employed)\s+by\b/gi, "boss");
     const toks = words(text).map(stem);
-    const content = toks.filter((t) => !isStopword(t));
+    const content = toks.filter((t) => !isStopword(t)).filter((t, i, all) => !(i > 0 && TAKES_KIND_BEFORE.has(t) && KIND_BY_WORD.has(all[i - 1]) && !TAKES_KIND_BEFORE.has(all[i - 1])));
     if (!content.length)
       return null;
     const found = content.map((t) => KIND_BY_WORD.get(t)).filter((k) => !!k);
@@ -1143,11 +1146,13 @@
   for (const [g, ws] of GROUPS)
     for (const w of ws.split(" "))
       GROUP_BY_WORD.set(stem(w), g);
+  var KIND_WORDS = KINDS.flatMap((k) => k.words.split(" "));
+  var PLAIN_FORMS = new Set(KIND_WORDS.filter((w) => !/(ed|ing)$/.test(w)).map(stem));
+  var VERB_STEMS = new Set(KIND_WORDS.filter((w) => /(ed|ing)$/.test(w)).map(stem));
   function namesPeople(v) {
     const w = words(v).pop() ?? "";
-    return ROLE_BY_WORD.has(stem(w)) || GROUP_BY_WORD.has(stem(w)) || w.length > 3 && /[^s]s$/.test(w);
+    return ROLE_BY_WORD.has(stem(w)) || GROUP_BY_WORD.has(stem(w)) || w.length > 3 && /[^s]s$/.test(w) && !VERB_STEMS.has(stem(w));
   }
-  var PLAIN_FORMS = new Set(KINDS.flatMap((k) => k.words.split(" ")).filter((w) => !/(ed|ing)$/.test(w)).map(stem));
   function inflected(v) {
     const w = words(v).pop() ?? "";
     return /(ed|ing)$/.test(w) && PLAIN_FORMS.has(stem(w));
@@ -2307,6 +2312,8 @@
       return false;
     if (a.joins)
       return true;
+    if (takesKindBefore(b.core))
+      return !namesPeople(a.core);
     if (toKind(a.core)?.type !== toKind(b.core)?.type)
       return false;
     return !namesPeople(a.core) && !inflected(b.core);
