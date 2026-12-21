@@ -32,6 +32,7 @@ describe("routeByRules", () => {
     ["find all the affairs", [{ name: "list_relationships", arguments: { kind: "affairs" } }]],
     ["who got married in season 1", [{ name: "list_relationships", arguments: { kind: "married", season: 1 } }]],
     ["murders", [{ name: "list_relationships", arguments: { kind: "murders" } }]],
+    ["killings in season 2", [{ name: "list_relationships", arguments: { kind: "killings", season: 2 } }]],
     ["all the relationships in season 3", [{ name: "list_relationships", arguments: { season: 3 } }]],
     // ... but a word that only implies a kind is a topic, and so is a kind with a topic beside it.
     ["blackmail", [{ name: "search_story", arguments: { text: "blackmail" } }]],

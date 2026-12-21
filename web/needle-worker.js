@@ -753,6 +753,8 @@
       return t.slice(0, -4);
     if (t.endsWith("ies") || t.endsWith("ied"))
       return t.slice(0, -3) + "y";
+    if (t.endsWith("ings") && t.length > 5)
+      return stem(t.slice(0, -1));
     for (const suf of ["ing", "ed", "es", "s"]) {
       if (t.endsWith(suf) && t.length - suf.length >= 3 && !(suf === "s" && t.endsWith("ss"))) {
         let base = t.slice(0, -suf.length);
@@ -1026,8 +1028,8 @@
     for (const w of ws.split(" "))
       GROUP_BY_WORD.set(stem(w), g);
   var KIND_WORDS = KINDS.flatMap((k) => k.words.split(" "));
-  var PLAIN_FORMS = new Set(KIND_WORDS.filter((w) => !/(ed|ing)$/.test(w)).map(stem));
-  var VERB_STEMS = new Set(KIND_WORDS.filter((w) => /(ed|ing)$/.test(w)).map(stem));
+  var PLAIN_FORMS = new Set(KIND_WORDS.filter((w) => !/(ed|ings?)$/.test(w)).map(stem));
+  var VERB_STEMS = new Set(KIND_WORDS.filter((w) => /(ed|ing)$/.test(w)).map(stem).filter((w) => PLAIN_FORMS.has(w)));
   function toGroup(v, known = []) {
     if (typeof v !== "string")
       return;

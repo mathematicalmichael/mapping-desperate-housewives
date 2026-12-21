@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { buildGraph, callTool, connectionBetween, followRelationships, listCharacters, listRelationships, relationshipsOf, renderResult, searchStory, seasonRange, toKind, toSeason } from "../src/core/index.ts";
-import { inflected, namesPeople } from "../src/core/vocab.ts";
+import { inflected, namesPeople, stem } from "../src/core/vocab.ts";
 import { loadFromDisk } from "../src/node/disk.ts";
 import { fixture } from "./fixture.ts";
 
@@ -552,6 +552,12 @@ describe("vocabulary", () => {
   test("what sort of word a kind word is: one that names people, an -ed or -ing form", () => {
     for (const w of ["husband", "boss", "enemy", "killers", "rivals", "siblings", "ex-wives"]) expect([w, namesPeople(w)]).toEqual([w, true]);
     for (const w of ["adopted", "business", "dating", "married", "murder", "ex"]) expect([w, namesPeople(w)]).toEqual([w, false]);
+    // The plural of an -ing word is that word: "killings" is "killing", which is "kill".
+    expect(stem("killings")).toBe(stem("kill"));
+    expect(stem("meetings")).toBe(stem("meet"));
+    expect(stem("things")).toBe("thing");
+    expect(toKind("killings")?.kinds).toEqual(["killer"]);
+    expect(namesPeople("killings")).toBe(false);
     // A word in -s that also has an -ed or -ing form listed is a verb, not a plural.
     for (const w of ["kills", "dates", "works", "hires", "marries"]) expect([w, namesPeople(w)]).toEqual([w, false]);
     for (const w of ["married", "dating", "killed", "worked", "divorced"]) expect([w, inflected(w)]).toEqual([w, true]);

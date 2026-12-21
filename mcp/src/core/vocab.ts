@@ -24,6 +24,8 @@ export function stem(t: string): string {
   if (t.length <= 3) return t;
   if (t.endsWith("ically")) return t.slice(0, -4); // romantically -> romantic
   if (t.endsWith("ies") || t.endsWith("ied")) return t.slice(0, -3) + "y";
+  // The plural of an -ing word is that word: killings -> killing -> kill.
+  if (t.endsWith("ings") && t.length > 5) return stem(t.slice(0, -1));
   for (const suf of ["ing", "ed", "es", "s"]) {
     if (t.endsWith(suf) && t.length - suf.length >= 3 && !(suf === "s" && t.endsWith("ss"))) {
       let base = t.slice(0, -suf.length);
@@ -512,9 +514,10 @@ for (const [g, ws] of GROUPS) for (const w of ws.split(" ")) GROUP_BY_WORD.set(s
 
 const KIND_WORDS = KINDS.flatMap((k) => k.words.split(" "));
 /** The stems of kind words that are listed in a plain form: "marry", "kill", "date". */
-const PLAIN_FORMS = new Set(KIND_WORDS.filter((w) => !/(ed|ing)$/.test(w)).map(stem));
-/** The stems of those listed in an -ed or -ing form: the verbs among them. */
-const VERB_STEMS = new Set(KIND_WORDS.filter((w) => /(ed|ing)$/.test(w)).map(stem));
+const PLAIN_FORMS = new Set(KIND_WORDS.filter((w) => !/(ed|ings?)$/.test(w)).map(stem));
+/** The stems of those also listed in an -ed or -ing form: the verbs among them.
+ *  "sibling" and "wedding" have no plainer form, so "siblings" is a plural. */
+const VERB_STEMS = new Set(KIND_WORDS.filter((w) => /(ed|ing)$/.test(w)).map(stem).filter((w) => PLAIN_FORMS.has(w)));
 
 /** Does the word name people: a role or a group ("husband", "boss", "enemy"), or a plural
  *  ("rivals", "siblings")? Such a word is the head of its phrase. A word in -s whose
