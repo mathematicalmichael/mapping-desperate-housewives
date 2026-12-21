@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { buildGraph, followRelationships, relationshipsOf, renderResult, routeByRules, RULES, seasonsInText, toSeasons, toShow } from "../src/core/index.ts";
+import { buildGraph, followRelationships, relationshipsOf, renderResult, routeByRules, RULES, seasonsInText, toKind, toSeasons, toShow } from "../src/core/index.ts";
 import type { Result } from "../src/core/index.ts";
 import { loadFromDisk } from "../src/node/disk.ts";
 import { fixture, RAW } from "./fixture.ts";
@@ -338,6 +338,36 @@ describe("follow_relationships on the real graph", () => {
   });
 });
 
+describe("how a word of the schema is read", () => {
+  const of = (character: string, kind?: string) => [{ name: "relationships_of", arguments: kind ? { character, kind } : { character } }];
+  test("a word whose stem the search passes over is read in its own form only", () => {
+    expect(routeByRules(kg, "who was Ada Vale seeing")).toEqual(of("Ada Vale", "seeing"));
+    expect(toKind("seeing")?.kinds).toEqual(["dating"]);
+    expect(toKind("see")).toBeNull();
+    expect(toKind("seen")).toBeUndefined();
+    expect(routeByRules(kg, "who has Ada Vale been seen with")).toEqual(of("Ada Vale"));
+  });
+
+  test("an adverb that names a whole type asks for the type", () => {
+    expect(toKind("seeing romantically")?.label).toBe("romantic");
+    expect(toKind("dated romantically")?.kinds).toBeUndefined();
+    // An adjective describes, and the one kind stands.
+    expect(toKind("romantic affair")?.kinds).toEqual(["affair"]);
+  });
+
+  test("a word for people at large is a kind only as someone's", () => {
+    expect(routeByRules(kg, "who are Cal Vale's folks")).toEqual(of("Cal Vale", "folks"));
+    expect(routeByRules(kg, "Cal Vale and their folks")[0]!.arguments.kind).toBe("folks");
+    expect(routeByRules(kg, "the folks Gus worked with")).toEqual(of("Gus", "worked with"));
+  });
+
+  test("a collective names several people", () => {
+    expect(routeByRules(kg, "who is on Fay's payroll")).toEqual(of("Fay Brook", "payroll"));
+    expect(routeByRules(kg, "who did away with Ben Vale")).toEqual(of("Ben Vale", "did away with"));
+    expect(routeByRules(kg, "who was Ben Vale done in by")).toEqual(of("Ben Vale", "killed by"));
+  });
+});
+
 describe("routeByRules: chains, counts, rankings and comparisons", () => {
   const form = (args: Record<string, unknown>) => [{ name: "follow_relationships", arguments: args }];
   test.each([
@@ -352,6 +382,13 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["Ada's husband's enemies in seasons 1 to 2", form({ start: "Ada Vale", steps: "husband, enemies", seasons: "1-2" })],
     // where a step ends: at a word that names people, and before an -ed or -ing form,
     // even when the next word is of the same type of relationship
+    // words and phrases of the schema as steps
+    ["who had beef with Ada's kids", form({ start: "Ada Vale", steps: "kids, beef with" })],
+    ["who did Gus's workers fall out with", form({ start: "Gus", steps: "workers, fall out with" })],
+    ["Ada's kids: who were they seeing", form({ start: "Ada Vale", steps: "kids, seeing" })],
+    ["who are the folks of anyone Ada married", form({ start: "Ada Vale", steps: "married, folks" })],
+    // what is said of a pronoun before the question opens is the scene, as of the name
+    ["Fay has a few people on her payroll, so how many people work for her?", form({ start: "Fay Brook", steps: "employees", show: "count" })],
     // a clause with two auxiliaries is a step as one with one is
     ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
     ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],

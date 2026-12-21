@@ -15,7 +15,7 @@ describe("kind words not read do not give an every-kind answer", () => {
     expect(unread("who are Ada Vale's bandmates")).toEqual(["bandmates"]);
     // "hands" is a word of the phrase "at the hands of", which is not said here.
     expect(unread("at whose hands did Ben Vale perish")).toEqual(["hands", "perish"]);
-    expect(unread("who was on Fay Brook's payroll")).toEqual(["payroll"]);
+    expect(unread("who was on Fay Brook's speed dial")).toEqual(["speed", "dial"]);
     expect(unread("who was on the payroll of Fay Brook")).toBeUndefined();
     // The same with two people and "common".
     expect(route("who is on speaking terms with Ada Vale and with Fay Brook alike")).toEqual([

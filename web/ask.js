@@ -122,7 +122,7 @@
       },
       {
         label: "family (parent and child)",
-        words: "parent mother father mom mum mommy dad daddy son daughter child children kid kids baby babies stepmother stepfather stepson stepdaughter adopted offspring stepchild stepchildren stepkid stepkids kiddo kiddos",
+        words: "parent mother father mom mum mommy dad daddy son daughter child children kid kids baby babies stepmother stepfather stepson stepdaughter adopted offspring stepchild stepchildren stepkid stepkids kiddo kiddos folks",
         type: "family",
         kinds: [
           "parent"
@@ -202,15 +202,13 @@
       },
       {
         label: "romantic (dating)",
-        words: "date dated dating boyfriend girlfriend engaged fiance fiancee sweetheart sweethearts beau beaus",
+        words: "date dated dating boyfriend girlfriend engaged fiance fiancee sweetheart sweethearts beau beaus seeing",
         phrases: [
           "go out with",
           "goes out with",
           "going out with",
           "went out with",
           "gone out with",
-          "seeing each other",
-          "seeing one another",
           "go out together",
           "going out together",
           "went out together"
@@ -255,7 +253,10 @@
           "bump off",
           "take the life of",
           "took the life of",
-          "taken the life of"
+          "taken the life of",
+          "do away with",
+          "did away with",
+          "done away with"
         ],
         type: "antagonistic",
         kinds: [
@@ -286,13 +287,17 @@
           "have it in for",
           "has it in for",
           "had it in for",
-          "up against"
+          "up against",
+          "beef with",
+          "fall out with",
+          "fell out with",
+          "fallen out with"
         ],
         type: "antagonistic"
       },
       {
         label: "employment (employer)",
-        words: "boss bosses employer employers employee employees employs employed hire hired hires staff gardener gardeners nanny nannies maid maids subordinate subordinates underling underlings supervisor supervisors",
+        words: "boss bosses employer employers employee employees employs employed hire hired hires staff gardener gardeners nanny nannies maid maids subordinate subordinates underling underlings supervisor supervisors worker workers payroll",
         type: "employment",
         kinds: [
           "employer"
@@ -346,7 +351,7 @@
       },
       {
         label: "parents",
-        words: "parent parents",
+        words: "parent parents folks",
         kind: "parent",
         side: "target"
       },
@@ -411,7 +416,7 @@
       },
       {
         label: "employees",
-        words: "employee employees staff subordinate subordinates underling underlings",
+        words: "employee employees staff subordinate subordinates underling underlings worker workers payroll",
         kind: "employer",
         side: "source"
       },
@@ -452,7 +457,8 @@
           "slain by",
           "bumped off by",
           "life was taken by",
-          "lives were taken by"
+          "lives were taken by",
+          "done in by"
         ],
         kind: "killer",
         side: "target"
@@ -1280,10 +1286,12 @@
       }
     };
   });
+  var OWN_FORM = new Set(KINDS.flatMap((k) => k.words.split(" ")).filter((w) => isStopword(stem(w)) && !isStopword(w)));
+  var key = (w) => OWN_FORM.has(w) ? w : stem(w);
   var KIND_BY_WORD = new Map;
   for (const k of KINDS)
     for (const w of k.words.split(" "))
-      KIND_BY_WORD.set(stem(w), { label: k.label, ...k.filter });
+      KIND_BY_WORD.set(key(w), { label: k.label, ...k.filter });
   var ROLE_BY_WORD = new Map;
   for (const [ws, role] of ROLES)
     for (const w of ws.split(" "))
@@ -1343,7 +1351,7 @@
   var ANY_WORDS = ["relationship", "relationships", "connection", "connections", "connected", "tie", "ties", "link", "links", "everyone", "all", "any", "people"];
   var ANY_KIND = new Set(ANY_WORDS.map(stem));
   function vocabularyStem(word) {
-    const s = stem(word.toLowerCase());
+    const s = key(word.toLowerCase());
     return KIND_BY_WORD.has(s) || ROLE_BY_WORD.has(s) || GROUP_BY_WORD.has(s) || ANY_KIND.has(s) || TAKES_KIND_BEFORE.has(s) || (PHRASE_STEMS.has(s) || GROUP_PHRASE_STEMS.has(s)) && !isStopword(word.toLowerCase()) ? s : undefined;
   }
   function formsOf(word) {
@@ -1443,10 +1451,11 @@
   function oneKind(v) {
     const text = v.replace(IN_LAW, "inlaw").replace(/co-work/gi, "cowork");
     const toks = [];
-    const stems = words(text).map(stem);
+    const typed = words(text);
+    const stems = typed.map(stem);
     for (let i = 0;i < stems.length; i++) {
       const p = phraseAt(stems, i);
-      toks.push(p ? p.word : stems[i]);
+      toks.push(p ? p.word : key(typed[i]));
       if (p)
         i += p.stems.length - 1;
     }
@@ -1459,6 +1468,9 @@
     let best = found.find((k) => k.kinds) ?? found[0];
     if (!best)
       return content.every((t) => ANY_KIND.has(t)) ? null : undefined;
+    const how = typed.map((w) => /.{4}ally$/.test(w) ? KIND_BY_WORD.get(key(w)) : undefined).find((k) => k && !k.kinds);
+    if (how && found.every((k) => k.type === how.type))
+      return how;
     for (const other of found) {
       if (!other.kinds || other.label === best.label)
         continue;
@@ -3000,8 +3012,18 @@
       });
       i += n - 1;
     }
+    toks.forEach((t, i) => {
+      if (!t.kind || t.joins || !AT_LARGE_TOO.has(t.word))
+        return;
+      const prev = toks[i - 1];
+      if (!(prev && (prev.possessive || OWNERS.has(prev.word))) && toks[i + 1]?.word !== "of")
+        t.kind = false;
+    });
     return describing(toks);
   }
+  var OWNERS = new Set(["their", "his", "her", "whose", "my", "your", "our", "its"]);
+  declare(OWNERS);
+  var AT_LARGE_TOO = new Set(["people", "person", "persons", "characters", "character", "ones", "folks", "individuals"]);
   var MEANS = new Set(["through", "via", "by"]);
   var LIVED = new Set(["went", "go", "goes", "going", "gone", "been", "got", "get", "came", "come"]);
   function describing(toks) {
@@ -3216,7 +3238,7 @@
   var RELATIVE = new Set(["who", "whom", "that", "which"]);
   var PREPOSITIONS = new Set(["for", "to", "with", "from", "by", "under"]);
   var PRONOUNS = new Map([["he", "person"], ["she", "person"], ["him", "person"], ["his", "owner"], ["her", "either"]]);
-  var several = (text) => /[^s]s$/.test(words(text).pop() ?? "") || ["children", "people", "men", "women"].includes(words(text).pop() ?? "");
+  var several = (text) => /[^s]s$/.test(words(text).pop() ?? "") || ["children", "people", "men", "women", "staff", "payroll", "offspring", "kin", "kinfolk", "kinsfolk"].includes(words(text).pop() ?? "");
   var THEY = new Map([["they", false], ["them", false], ["their", true]]);
   var DEMONSTRATIVES = new Set(["those", "these", "that"]);
   var QUESTION_WORDS = new Set(["who", "whom", "whose", "which", "what", "how"]);
@@ -3499,7 +3521,7 @@
       }
       const open = opening(toks);
       const again = things.find((t) => !t.name && t.start > open.at);
-      if (open.sure && again && from.name && from.possessive && chain.steps.length && Math.max(...chain.used) < open.at && !meant(chain.steps[chain.steps.length - 1]))
+      if (open.sure && again && from.possessive && chain.steps.length && Math.max(...chain.used) < open.at && !meant(chain.steps[chain.steps.length - 1]))
         chain = chainAt(toks, again);
       const steps = [...chain.steps];
       const used = new Set(chain.used);

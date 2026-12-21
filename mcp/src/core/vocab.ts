@@ -439,8 +439,14 @@ const KINDS: { words: string; filter: Omit<KindFilter, "label">; label: string }
   };
 });
 
+/** Words of the schema whose stem is a word the search passes over: "seeing" for dating,
+ *  where "see" is filler. Such a word is read in its own form only. */
+const OWN_FORM = new Set(KINDS.flatMap((k) => k.words.split(" ")).filter((w) => isStopword(stem(w)) && !isStopword(w)));
+/** What a word of a question is looked up by: its stem, or itself where only that form
+ *  is in the vocabulary. */
+const key = (w: string): string => (OWN_FORM.has(w) ? w : stem(w));
 const KIND_BY_WORD = new Map<string, KindFilter>();
-for (const k of KINDS) for (const w of k.words.split(" ")) KIND_BY_WORD.set(stem(w), { label: k.label, ...k.filter });
+for (const k of KINDS) for (const w of k.words.split(" ")) KIND_BY_WORD.set(key(w), { label: k.label, ...k.filter });
 const ROLE_BY_WORD = new Map<string, Role>();
 for (const [ws, role] of ROLES) for (const w of ws.split(" ")) ROLE_BY_WORD.set(stem(w), role);
 const ROLE_WORDS = new Set(ROLES.flatMap(([ws]) => ws.split(" ")));
@@ -546,7 +552,7 @@ const ANY_KIND = new Set(ANY_WORDS.map(stem));
  *  one that asks for any kind, or a word of a phrase ("went out with"). Undefined for
  *  any other word. */
 export function vocabularyStem(word: string): string | undefined {
-  const s = stem(word.toLowerCase());
+  const s = key(word.toLowerCase());
   return KIND_BY_WORD.has(s) || ROLE_BY_WORD.has(s) || GROUP_BY_WORD.has(s) || ANY_KIND.has(s) || TAKES_KIND_BEFORE.has(s) || ((PHRASE_STEMS.has(s) || GROUP_PHRASE_STEMS.has(s)) && !isStopword(word.toLowerCase())) ? s : undefined;
 }
 
@@ -659,10 +665,11 @@ function oneKind(v: string): KindFilter | null | undefined {
   const text = v.replace(IN_LAW, "inlaw").replace(/co-work/gi, "cowork");
   // "went out with", "killed by", "works for": a phrase stands for a word of its entry.
   const toks: string[] = [];
-  const stems = words(text).map(stem);
+  const typed = words(text);
+  const stems = typed.map(stem);
   for (let i = 0; i < stems.length; i++) {
     const p = phraseAt(stems, i);
-    toks.push(p ? p.word : stems[i]!);
+    toks.push(p ? p.word : key(typed[i]!));
     if (p) i += p.stems.length - 1;
   }
   // "affair partners", "romantic partner": the second word takes its kind from the first.
@@ -674,6 +681,11 @@ function oneKind(v: string): KindFilter | null | undefined {
   const found = content.map((t) => KIND_BY_WORD.get(t)).filter((k): k is KindFilter => !!k);
   let best = found.find((k) => k.kinds) ?? found[0];
   if (!best) return content.every((t) => ANY_KIND.has(t)) ? null : undefined;
+  // "seeing romantically", "involved professionally": an adverb that names a whole type
+  // says how the word beside it is meant, so the type is asked for and not the one
+  // kind of it ("a romantic affair" is still the affair: an adjective describes).
+  const how = typed.map((w) => (/.{4}ally$/.test(w) ? KIND_BY_WORD.get(key(w)) : undefined)).find((k) => k && !k.kinds);
+  if (how && found.every((k) => k.type === how.type)) return how;
   // Words for two different kinds have no one reading ("sister friends", "killer
   // husband"): better to say so than to pick one. A word for a whole type only describes
   // ("family friend", "romantic rival"), and a kind with the kind it records as ended is

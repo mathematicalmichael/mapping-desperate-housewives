@@ -46,6 +46,10 @@ Every argument is free text.
 The season is taken under either name, `season` or `seasons`, by every tool: a caller that learnt one name from one tool can use it on the next.
 Names can be nicknames, partial or misspelt (`Gaby`, `Mrs. McCluskey`, `orsen`); `kind` and `group` take ordinary words (`affair`, `married`, `dad`, `worked for`, `villains`) that `src/core/vocab.ts` maps onto the graph's vocabulary.
 The word tables themselves are data: `../data/schema.json`, which also tells the validator which kinds exist and which have a direction (see "Adapting this to another show" in the main README).
+Three things about how a word of that file is read are in the code, because they are about English and not about the show.
+A word whose stem is a word the search passes over is read in its own form only: "seeing" is dating, and "see" and "seen" are not.
+An adverb that names a whole type says how the word beside it is meant, so "seeing romantically" asks for the type and not for dating alone; an adjective describes, and "a romantic affair" is still the affair.
+A word for people at large that the schema also gives a kind ("folks": people, and someone's parents) is the kind only as someone's: after a possessive ("Bree's folks", "their folks") or before "of"; "the folks she worked with" are people.
 That file is bound into the browser bundle when it is built, so run `make build` after editing it; the server and the CLI read it when they start.
 `--graph` chooses another graph, not another schema.
 Each result states how it understood the arguments, lists the matching relationships with their evidence (episode id, source, section, quote), and says so when an argument was not understood or when a relationship has no checked evidence behind it.

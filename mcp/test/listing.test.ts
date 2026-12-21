@@ -85,7 +85,7 @@ describe("people two by two are a relationship", () => {
 
 describe("phrases and words the schema gives for a kind or a group", () => {
   test.each([
-    ["which couples were seeing each other", relationships({ kind: "seeing each other" })],
+    ["which couples were seeing each other", relationships({ kind: "seeing" })],
     ["who was sneaking around with who in season 2", relationships({ kind: "sneaking around", season: 2 })],
     ["who is vying with who", relationships({ kind: "vying" })],
     ["all the trysts in season 1", relationships({ kind: "trysts", season: 1 })],

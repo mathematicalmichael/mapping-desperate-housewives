@@ -314,8 +314,22 @@ function tokens(r: Reading): Tok[] {
     });
     i += n - 1;
   }
+  // A word for people at large that names a kind too ("folks": people, and someone's
+  // parents) is the kind only as someone's: after a possessive ("Bree's folks", "their
+  // folks") or before "of" ("the folks of anyone she dated"). "The folks she worked
+  // with" are people.
+  toks.forEach((t, i) => {
+    if (!t.kind || t.joins || !AT_LARGE_TOO.has(t.word)) return;
+    const prev = toks[i - 1];
+    if (!(prev && (prev.possessive || OWNERS.has(prev.word))) && toks[i + 1]?.word !== "of") t.kind = false;
+  });
   return describing(toks);
 }
+/** The words that say whose: "their folks", "whose folks". */
+const OWNERS = new Set(["their", "his", "her", "whose", "my", "your", "our", "its"]);
+declare(OWNERS);
+/** Words for people at large, which the schema may give a kind as well. */
+const AT_LARGE_TOO = new Set(["people", "person", "persons", "characters", "character", "ones", "folks", "individuals"]);
 
 /** Before a kind word, these say how the step before it came about: "through", "via",
  *  and "by" where it is no part of a phrase ("killed by"). */
@@ -612,8 +626,9 @@ interface Thing {
  *  is theirs ("his"), or either ("her"). */
 const PRONOUNS = new Map<string, "person" | "owner" | "either">([["he", "person"], ["she", "person"], ["him", "person"], ["his", "owner"], ["her", "either"]]);
 /** Does the kind word name several people? A plural in -s, or one of the few that are
- *  plural without it. */
-const several = (text: string): boolean => /[^s]s$/.test(words(text).pop() ?? "") || ["children", "people", "men", "women"].includes(words(text).pop() ?? "");
+ *  plural without it, the collectives among them ("his staff", "her offspring"). */
+const several = (text: string): boolean =>
+  /[^s]s$/.test(words(text).pop() ?? "") || ["children", "people", "men", "women", "staff", "payroll", "offspring", "kin", "kinfolk", "kinsfolk"].includes(words(text).pop() ?? "");
 /** Words that stand for the people the steps so far have reached; true for the possessive. */
 const THEY = new Map<string, boolean>([["they", false], ["them", false], ["their", true]]);
 /** "those bosses", "that killer", "these people": people already spoken of, said again. */
@@ -966,7 +981,7 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
     // picks the person up again after it, and the question is asked of the pronoun.
     const open = opening(toks);
     const again = things.find((t) => !t.name && t.start > open.at);
-    if (open.sure && again && from.name && from.possessive && chain.steps.length && Math.max(...chain.used) < open.at && !meant(chain.steps[chain.steps.length - 1])) chain = chainAt(toks, again);
+    if (open.sure && again && from.possessive && chain.steps.length && Math.max(...chain.used) < open.at && !meant(chain.steps[chain.steps.length - 1])) chain = chainAt(toks, again);
     const steps = [...chain.steps];
     const used = new Set(chain.used);
     const opens = open.at;

@@ -119,7 +119,7 @@
     },
     {
       "label": "family (parent and child)",
-      "words": "parent mother father mom mum mommy dad daddy son daughter child children kid kids baby babies stepmother stepfather stepson stepdaughter adopted offspring stepchild stepchildren stepkid stepkids kiddo kiddos",
+      "words": "parent mother father mom mum mommy dad daddy son daughter child children kid kids baby babies stepmother stepfather stepson stepdaughter adopted offspring stepchild stepchildren stepkid stepkids kiddo kiddos folks",
       "type": "family",
       "kinds": [
         "parent"
@@ -199,15 +199,13 @@
     },
     {
       "label": "romantic (dating)",
-      "words": "date dated dating boyfriend girlfriend engaged fiance fiancee sweetheart sweethearts beau beaus",
+      "words": "date dated dating boyfriend girlfriend engaged fiance fiancee sweetheart sweethearts beau beaus seeing",
       "phrases": [
         "go out with",
         "goes out with",
         "going out with",
         "went out with",
         "gone out with",
-        "seeing each other",
-        "seeing one another",
         "go out together",
         "going out together",
         "went out together"
@@ -252,7 +250,10 @@
         "bump off",
         "take the life of",
         "took the life of",
-        "taken the life of"
+        "taken the life of",
+        "do away with",
+        "did away with",
+        "done away with"
       ],
       "type": "antagonistic",
       "kinds": [
@@ -283,13 +284,17 @@
         "have it in for",
         "has it in for",
         "had it in for",
-        "up against"
+        "up against",
+        "beef with",
+        "fall out with",
+        "fell out with",
+        "fallen out with"
       ],
       "type": "antagonistic"
     },
     {
       "label": "employment (employer)",
-      "words": "boss bosses employer employers employee employees employs employed hire hired hires staff gardener gardeners nanny nannies maid maids subordinate subordinates underling underlings supervisor supervisors",
+      "words": "boss bosses employer employers employee employees employs employed hire hired hires staff gardener gardeners nanny nannies maid maids subordinate subordinates underling underlings supervisor supervisors worker workers payroll",
       "type": "employment",
       "kinds": [
         "employer"
@@ -343,7 +348,7 @@
     },
     {
       "label": "parents",
-      "words": "parent parents",
+      "words": "parent parents folks",
       "kind": "parent",
       "side": "target"
     },
@@ -408,7 +413,7 @@
     },
     {
       "label": "employees",
-      "words": "employee employees staff subordinate subordinates underling underlings",
+      "words": "employee employees staff subordinate subordinates underling underlings worker workers payroll",
       "kind": "employer",
       "side": "source"
     },
@@ -449,7 +454,8 @@
         "slain by",
         "bumped off by",
         "life was taken by",
-        "lives were taken by"
+        "lives were taken by",
+        "done in by"
       ],
       "kind": "killer",
       "side": "target"
