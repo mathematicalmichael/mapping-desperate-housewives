@@ -121,6 +121,16 @@ def main():
         return optax.apply_updates(lora, updates), opt_state, loss
 
     eval_step = jax.jit(loss_fn)
+
+    def full(ids, mask):
+        """The last batch of an epoch is short, and a batch of another size is another
+        program to compile. Fill it with copies of its first row that count for nothing:
+        the loss is a sum over counted tokens divided by their number, so it is unchanged."""
+        short = batch - len(ids)
+        if short > 0:
+            ids = np.concatenate([ids, np.repeat(ids[:1], short, axis=0)])
+            mask = np.concatenate([mask, np.zeros((short, mask.shape[1]), mask.dtype)])
+        return jnp.asarray(ids), jnp.asarray(mask)
     scale_value = jnp.float32(scale)
 
     if args.program_id:
@@ -149,7 +159,7 @@ def main():
             idx = order[start:start + batch]
             t0 = time.time()
             lora, opt_state, loss = train_step(lora, opt_state, params, scale_value, jnp.float32(rates[step_i]),
-                                               jnp.asarray(seqs[idx]), jnp.asarray(masks[idx]))
+                                               *full(seqs[idx], masks[idx]))
             last = float(loss)
             if first is None:
                 first = time.time() - t0
@@ -161,7 +171,7 @@ def main():
                 emit("step", f"{step_i}/{total_steps}  loss {last:.4f}")
         line = f"{epoch + 1}/{args.epochs}  loss {last:.4f}  mean {sums / seen:.4f}"
         if n_val > 0:
-            val = np.mean([float(eval_step(lora, params, scale_value, jnp.asarray(val_seqs[i:i + batch]), jnp.asarray(val_masks[i:i + batch])))
+            val = np.mean([float(eval_step(lora, params, scale_value, *full(val_seqs[i:i + batch], val_masks[i:i + batch])))
                            for i in range(0, n_val, batch)])
             line += f"  val {val:.4f}"
         emit("epoch", line)
