@@ -70,3 +70,19 @@ describe("kind words not read do not give an every-kind answer", () => {
     expect(unread("how are Ada and Fay related, cinema or not")).toBeUndefined();
   });
 });
+
+describe("one person named before the question opens, and a question that speaks of no person", () => {
+  test("the clause the name stands in says what is asked, and its unread words are said back", () => {
+    expect(unread("If Ada Vale opened a bakery, what would be on it?")).toEqual(["opened", "bakery"]);
+    expect(unread("There's an Ada line about gardening that everybody quotes. How does it go?")).toEqual(["line", "gardening", "quotes"]);
+    expect(unread("ada vale trophies for gardening, how many")).toEqual(["trophies", "gardening"]);
+  });
+
+  test("a question that speaks of the person is answered as before", () => {
+    expect(unread("I keep thinking about Ada lately. Who is she tied to?")).toBeUndefined();
+    expect(unread("Ada Vale is a puzzle to me, who is she connected to?")).toBeUndefined();
+    expect(unread("Ada Vale is a puzzle to me, what do we know of her?")).toBeUndefined();
+    // Two people, and a question that says what is asked of them.
+    expect(route("Ada Vale gets around. So does Fay Brook. Which people are the same?")[0]!.unread).toBeUndefined();
+  });
+});

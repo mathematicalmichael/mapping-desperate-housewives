@@ -168,6 +168,8 @@ function ownSeasons(question: string): ReturnType<typeof seasonsInText> | undefi
   const [scene, asked] = [seasonsInText(before), seasonsInText(own)];
   return scene.seasons?.length && asked.seasons?.length ? asked : undefined;
 }
+/** The words that ask for a person. */
+const ASKS_WHO = new Set(["who", "whom", "whose", "whoever", "whomever"]);
 /** The words a question asks with, wherever they stand. */
 const ASKS = new Set(["who", "whom", "whose", "which", "what", "how"]);
 
@@ -1870,7 +1872,8 @@ const NAMES_NO_KIND = new Set([...OF_ANY_KIND, ...OF_ANY_KIND.map((w) => `${w}s`
  *  answer is not given as if every kind had been asked for. Not a word that says "of
  *  any kind", and not what the speaker says of themselves ("I mean", "I'm wondering").
  *  A word the schema has only inside a phrase is not read where the phrase is not said:
- *  "payroll" in "on her payroll". */
+ *  "payroll" in "on her payroll". Before the question opens only the clause that names
+ *  the person counts, and only when the question itself speaks of no person. */
 function kindNotRead(r: Reading, calls: ToolCall[]): string[] {
   const [call] = calls;
   const every = calls.length === 1 && ((call!.name === "relationships_of" && !call!.arguments.kind) || (call!.name === "follow_relationships" && !call!.arguments.steps));
@@ -1885,7 +1888,14 @@ function kindNotRead(r: Reading, calls: ToolCall[]): string[] {
     ONLY_IN_A_PHRASE.has(toks[i]!.word) && (!!toks[i - 1]?.inMention || !!toks[i + 1]?.inMention) && !PHRASES_OF_SEVERAL.some((p) => p.some((w, k) => w === toks[i]!.word && p.every((x, j) => toks[i - k + j]?.word === x)));
   const passed = (t: Tok, i: number) =>
     !t.inMention && /^[a-z]+$/.test(t.word) && !isStopword(t.word) && (!isRead(t.word) || outside(i) || (!t.kind && phraseWordOnly(t.word) && !RULE_WORDS.has(t.word))) && !NAMES_NO_KIND.has(t.word) && toKind(t.core) === undefined && !toGroup(t.core) && !ofSpeaker(i);
-  return [...new Set(toks.filter((t, i) => (!sure || i >= at) && passed(t, i)).map((t) => t.word))];
+  // One person named before the question opens, and a question that speaks of no person
+  // ("how does it go", "what would be on it", "how many"): the clause the name stands in
+  // says what is asked about them.
+  const ofPerson = (t: Tok) => t.inMention || t.kind || ASKS_WHO.has(t.word) || PRONOUNS.has(t.word) || THEY.has(t.word) || !!toGroup(t.core);
+  const bare = call!.name === "relationships_of" && sure && !toks.slice(at).some(ofPerson);
+  const clause = toks.map((_, i) => toks.slice(0, i).filter((t) => t.breaks).length);
+  const named = new Set(bare ? toks.flatMap((t, i) => (t.inMention ? [clause[i]!] : [])) : []);
+  return [...new Set(toks.filter((t, i) => (!sure || i >= at || named.has(clause[i]!)) && passed(t, i)).map((t) => t.word))];
 }
 
 function ruled(kg: KnowledgeGraph, question: string): { r: Reading; calls: ToolCall[] } {

@@ -2951,6 +2951,7 @@
     const [scene, asked] = [seasonsInText(before), seasonsInText(own)];
     return scene.seasons?.length && asked.seasons?.length ? asked : undefined;
   }
+  var ASKS_WHO = new Set(["who", "whom", "whose", "whoever", "whomever"]);
   var ASKS = new Set(["who", "whom", "whose", "which", "what", "how"]);
   function read(kg, typed) {
     const spelt = respell(kg, typed);
@@ -4284,7 +4285,11 @@
     const ofSpeaker = (i) => speaker(toks[i - 1]) || speaker(toks[i - 2]);
     const outside = (i) => ONLY_IN_A_PHRASE.has(toks[i].word) && (!!toks[i - 1]?.inMention || !!toks[i + 1]?.inMention) && !PHRASES_OF_SEVERAL.some((p) => p.some((w, k) => w === toks[i].word && p.every((x, j) => toks[i - k + j]?.word === x)));
     const passed = (t, i) => !t.inMention && /^[a-z]+$/.test(t.word) && !isStopword(t.word) && (!isRead(t.word) || outside(i) || !t.kind && phraseWordOnly(t.word) && !RULE_WORDS.has(t.word)) && !NAMES_NO_KIND.has(t.word) && toKind(t.core) === undefined && !toGroup(t.core) && !ofSpeaker(i);
-    return [...new Set(toks.filter((t, i) => (!sure || i >= at) && passed(t, i)).map((t) => t.word))];
+    const ofPerson = (t) => t.inMention || t.kind || ASKS_WHO.has(t.word) || PRONOUNS.has(t.word) || THEY.has(t.word) || !!toGroup(t.core);
+    const bare = call.name === "relationships_of" && sure && !toks.slice(at).some(ofPerson);
+    const clause = toks.map((_, i) => toks.slice(0, i).filter((t) => t.breaks).length);
+    const named = new Set(bare ? toks.flatMap((t, i) => t.inMention ? [clause[i]] : []) : []);
+    return [...new Set(toks.filter((t, i) => (!sure || i >= at || named.has(clause[i])) && passed(t, i)).map((t) => t.word))];
   }
   function ruled(kg, question) {
     const r = read(kg, question);
