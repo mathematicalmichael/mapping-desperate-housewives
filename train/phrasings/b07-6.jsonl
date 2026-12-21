@@ -1,0 +1,72 @@
+{"form": "t-relationships-024", "style": "plain", "q": "Who on the show worked together as coworkers?", "spans": {"steps": ["coworkers"]}}
+{"form": "t-relationships-024", "style": "chatty", "q": "so setting the love lives aside for a second, which characters are colleagues of each other on the show?", "spans": {"steps": ["colleagues"]}}
+{"form": "t-relationships-024", "style": "terse", "q": "all coworker pairs", "spans": {"steps": ["coworker"]}}
+{"form": "t-relationships-024", "style": "reworded", "q": "Which pairs of characters have been one another's workmates?", "spans": {"steps": ["workmates"]}}
+{"form": "t-relationships-024", "style": "casual-names", "q": "who works with who as co-workers?", "spans": {"steps": ["co-workers"]}}
+{"form": "t-relationships-024", "style": "free", "q": "Run through every pair of people who were business partners or coworkers.", "spans": {"steps": ["business partners or coworkers"]}}
+{"form": "t-kin-006", "style": "plain", "q": "Which characters are Kayla Huntington's grandparents?", "spans": {"people": ["Kayla Huntington"], "steps": ["grandparents"]}}
+{"form": "t-kin-006", "style": "chatty", "q": "Kayla Huntington's background is such a tangle, so who exactly are her grandparents?", "spans": {"people": ["Kayla Huntington"], "steps": ["grandparents"]}}
+{"form": "t-kin-006", "style": "terse", "q": "kayla huntington grandparents", "spans": {"people": ["kayla huntington"], "steps": ["grandparents"]}}
+{"form": "t-kin-006", "style": "reworded", "q": "Who is a grandmother or grandfather to Kayla Huntington?", "spans": {"people": ["Kayla Huntington"], "steps": ["grandmother or grandfather to"]}}
+{"form": "t-kin-006", "style": "casual-names", "q": "who are kayla scavo's grandma and grandpa?", "spans": {"people": ["kayla scavo"], "steps": ["grandma and grandpa"]}}
+{"form": "t-kin-006", "style": "free", "q": "Kayla Huntington must have grandmothers and grandfathers somewhere. Name them.", "spans": {"people": ["Kayla Huntington"], "steps": ["grandmothers and grandfathers"]}}
+{"form": "t-kin-010", "style": "plain", "q": "Who are the grandchildren of Lily?", "spans": {"people": ["Lily"], "steps": ["grandchildren"]}}
+{"form": "t-kin-010", "style": "chatty", "q": "ok this is a long shot given how little she is, but who are Lily's grandkids, if there are any?", "spans": {"people": ["Lily"], "steps": ["grandkids"]}}
+{"form": "t-kin-010", "style": "terse", "q": "lily grandchildren", "spans": {"people": ["lily"], "steps": ["grandchildren"]}}
+{"form": "t-kin-010", "style": "reworded", "q": "Which characters are grandsons or granddaughters of Lily?", "spans": {"people": ["Lily"], "steps": ["grandsons or granddaughters"]}}
+{"form": "t-kin-010", "style": "casual-names", "q": "who are baby lily's grandbabies?", "spans": {"people": ["baby lily"], "steps": ["grandbabies"]}}
+{"form": "t-kin-010", "style": "free", "q": "Show me Lily's grandchildren, every one of them.", "spans": {"people": ["Lily"], "steps": ["grandchildren"]}}
+{"form": "t-kin-024", "style": "plain", "q": "Who are Gloria Hodge's grandkids?", "spans": {"people": ["Gloria Hodge"], "steps": ["grandkids"]}}
+{"form": "t-kin-024", "style": "chatty", "q": "I mostly remember Gloria Hodge for the scheming, but out of curiosity who are her grandchildren?", "spans": {"people": ["Gloria Hodge"], "steps": ["grandchildren"]}}
+{"form": "t-kin-024", "style": "terse", "q": "gloria hodge grandchildren list", "spans": {"people": ["gloria hodge"], "steps": ["grandchildren"]}}
+{"form": "t-kin-024", "style": "reworded", "q": "Which people count as a grandchild of Gloria Hodge, through any of her children?", "spans": {"people": ["Gloria Hodge"], "steps": ["grandchild of"]}}
+{"form": "t-kin-024", "style": "casual-names", "q": "who are gloria's grandchildren?", "spans": {"people": ["gloria"], "steps": ["grandchildren"]}}
+{"form": "t-kin-024", "style": "free", "q": "Name each grandson and granddaughter Gloria Hodge has.", "spans": {"people": ["Gloria Hodge"], "steps": ["grandson and granddaughter"]}}
+{"form": "t-kin-032", "style": "plain", "q": "Who are the brothers and sisters of Katherine Mayfair?", "spans": {"people": ["Katherine Mayfair"], "steps": ["brothers and sisters"]}}
+{"form": "t-kin-032", "style": "chatty", "q": "we hear a lot about her past, so who are Katherine Mayfair's siblings, half and step ones included?", "spans": {"people": ["Katherine Mayfair"], "steps": ["siblings"]}}
+{"form": "t-kin-032", "style": "terse", "q": "katherine mayfair siblings", "spans": {"people": ["katherine mayfair"], "steps": ["siblings"]}}
+{"form": "t-kin-032", "style": "reworded", "q": "Which characters are a brother or sister to Katherine Mayfair, whether full, half or step?", "spans": {"people": ["Katherine Mayfair"], "steps": ["brother or sister to"]}}
+{"form": "t-kin-032", "style": "casual-names", "q": "who are mrs. mayfair's brothers or sisters?", "spans": {"people": ["mrs. mayfair"], "steps": ["brothers or sisters"]}}
+{"form": "t-kin-032", "style": "free", "q": "List Katherine Mayfair's sibs, half and step ones too.", "spans": {"people": ["Katherine Mayfair"], "steps": ["sibs"]}}
+{"form": "t-yesno-031", "style": "plain", "q": "Was Carolyn Bigsby ever an enemy of Preston Scavo?", "spans": {"people": ["Carolyn Bigsby", "Preston Scavo"], "steps": ["enemy of"]}}
+{"form": "t-yesno-031", "style": "chatty", "q": "ok I'll just ask, did Carolyn Bigsby and Preston Scavo ever have beef with each other?", "spans": {"people": ["Carolyn Bigsby", "Preston Scavo"], "steps": ["have beef with"]}}
+{"form": "t-yesno-031", "style": "terse", "q": "carolyn bigsby preston scavo enemies yes or no", "spans": {"people": ["carolyn bigsby", "preston scavo"], "steps": ["enemies"]}}
+{"form": "t-yesno-031", "style": "reworded", "q": "Were Preston Scavo and Carolyn Bigsby at any point at odds with one another?", "spans": {"people": ["Carolyn Bigsby", "Preston Scavo"], "steps": ["at odds with"]}}
+{"form": "t-yesno-031", "style": "casual-names", "q": "were carolyn and preston ever foes?", "spans": {"people": ["carolyn", "preston"], "steps": ["foes"]}}
+{"form": "t-yesno-031", "style": "free", "q": "Tell me whether Mrs. Bigsby counted Preston Scavo among her rivals or enemies.", "spans": {"people": ["Mrs. Bigsby", "Preston Scavo"], "steps": ["rivals or enemies"]}}
+{"form": "t-yesno-043", "style": "plain", "q": "Was Irina Korsakov killed by Eddie Orlofsky in season 2?", "spans": {"people": ["Eddie Orlofsky", "Irina Korsakov"], "steps": ["killed by"], "seasons": "season 2"}}
+{"form": "t-yesno-043", "style": "chatty", "q": "my memory of the timeline is hazy, so did Eddie Orlofsky kill Irina Korsakov during season 2?", "spans": {"people": ["Eddie Orlofsky", "Irina Korsakov"], "steps": ["kill"], "seasons": "season 2"}}
+{"form": "t-yesno-043", "style": "terse", "q": "eddie orlofsky killed irina korsakov season 2 true or false", "spans": {"people": ["eddie orlofsky", "irina korsakov"], "steps": ["killed"], "seasons": "season 2"}}
+{"form": "t-yesno-043", "style": "reworded", "q": "Did Irina Korsakov die at the hands of Eddie Orlofsky in the second season?", "spans": {"people": ["Eddie Orlofsky", "Irina Korsakov"], "steps": ["die at the hands of"], "seasons": "the second season"}}
+{"form": "t-yesno-043", "style": "casual-names", "q": "did eddie kill irina in s2?", "spans": {"people": ["eddie", "irina"], "steps": ["kill"], "seasons": "s2"}}
+{"form": "t-yesno-043", "style": "free", "q": "Season two: is Eddie Orlofsky the killer of Irina Korsakov at that point, yes or no?", "spans": {"people": ["Eddie Orlofsky", "Irina Korsakov"], "steps": ["killer of"], "seasons": "Season two"}}
+{"form": "t-yesno-052", "style": "plain", "q": "Is Juanita Solis related to Orson Hodge?", "spans": {"people": ["Juanita Solis", "Orson Hodge"], "steps": ["related to"]}}
+{"form": "t-yesno-052", "style": "chatty", "q": "ok silly question maybe, but are Juanita Solis and Orson Hodge family in any way?", "spans": {"people": ["Juanita Solis", "Orson Hodge"], "steps": ["family"]}}
+{"form": "t-yesno-052", "style": "terse", "q": "juanita solis orson hodge related", "spans": {"people": ["juanita solis", "orson hodge"], "steps": ["related"]}}
+{"form": "t-yesno-052", "style": "reworded", "q": "Does any family tie exist between Orson Hodge and Juanita Solis?", "spans": {"people": ["Juanita Solis", "Orson Hodge"], "steps": ["family tie"]}}
+{"form": "t-yesno-052", "style": "casual-names", "q": "are juanita and orson relatives?", "spans": {"people": ["juanita", "orson"], "steps": ["relatives"]}}
+{"form": "t-yesno-052", "style": "free", "q": "Juanita Solis and Orson Hodge. Kin, yes or no?", "spans": {"people": ["Juanita Solis", "Orson Hodge"], "steps": ["Kin"]}}
+{"form": "t-topic-012", "style": "plain", "q": "Who handled the paperwork for the offshore account?", "spans": {"topic": "offshore account"}}
+{"form": "t-topic-012", "style": "chatty", "q": "I vaguely remember a money storyline, so who was looking after the offshore account and its paperwork?", "spans": {"topic": "offshore account"}}
+{"form": "t-topic-012", "style": "terse", "q": "offshore account who handled it", "spans": {"topic": "offshore account"}}
+{"form": "t-topic-012", "style": "reworded", "q": "By whom was the paperwork for the account held offshore taken care of?", "spans": {"topic": "account held offshore"}}
+{"form": "t-topic-012", "style": "casual-names", "q": "who dealt with the overseas bank account?", "spans": {"topic": "overseas bank account"}}
+{"form": "t-topic-012", "style": "free", "q": "Show me who was mixed up in the offshore banking stuff.", "spans": {"topic": "offshore banking"}}
+{"form": "t-topic-016", "style": "plain", "q": "Who was the intruder in the house that led to a miscarriage?", "spans": {"topic": "intruder"}}
+{"form": "t-topic-016", "style": "chatty", "q": "ugh that scene still gets me, who was the intruder someone was fleeing when she fell and miscarried?", "spans": {"topic": "intruder"}}
+{"form": "t-topic-016", "style": "terse", "q": "house intruder fall miscarriage who was it", "spans": {"topic": "intruder"}}
+{"form": "t-topic-016", "style": "reworded", "q": "Which character was identified to the police as the person who had intruded into a home?", "spans": {"topic": "intruded into a home"}}
+{"form": "t-topic-016", "style": "casual-names", "q": "what happened with the break-in where someone fell and lost her baby?", "spans": {"topic": "break-in"}}
+{"form": "t-topic-016", "style": "free", "q": "Someone miscarried after running from an intruder. Who was involved?", "spans": {"topic": "intruder"}}
+{"form": "t-topic-056", "style": "plain", "q": "Which detective was investigating the murder?", "spans": {"topic": "investigating the murder"}}
+{"form": "t-topic-056", "style": "chatty", "q": "so there's that bit where the cops start asking around, who ended up being questioned in the murder investigation?", "spans": {"topic": "murder investigation"}}
+{"form": "t-topic-056", "style": "terse", "q": "murder investigation detective questioning", "spans": {"topic": "murder investigation"}}
+{"form": "t-topic-056", "style": "reworded", "q": "Who was interviewed by the police as part of the inquiry into a killing?", "spans": {"topic": "inquiry into a killing"}}
+{"form": "t-topic-056", "style": "casual-names", "q": "who did the cops grill in the homicide case?", "spans": {"topic": "homicide case"}}
+{"form": "t-topic-056", "style": "free", "q": "Tell me what happened in the police questioning over the murder.", "spans": {"topic": "police questioning"}}
+{"form": "t-topic-058", "style": "plain", "q": "Which couple divorced after a fatal car accident?", "spans": {"topic": "fatal car accident"}}
+{"form": "t-topic-058", "style": "chatty", "q": "I remember a couple splitting up after somebody died in a car accident and then getting back together, who was that?", "spans": {"topic": "car accident"}}
+{"form": "t-topic-058", "style": "terse", "q": "divorce after fatal car accident couple", "spans": {"topic": "fatal car accident"}}
+{"form": "t-topic-058", "style": "reworded", "q": "Whose marriage was ended by divorce in the wake of a deadly road accident?", "spans": {"topic": "deadly road accident"}}
+{"form": "t-topic-058", "style": "casual-names", "q": "who split up after the deadly car crash?", "spans": {"topic": "car crash"}}
+{"form": "t-topic-058", "style": "free", "q": "There was a fatal car accident, then a divorce, then a remarriage. Who are we talking about?", "spans": {"topic": "fatal car accident"}}

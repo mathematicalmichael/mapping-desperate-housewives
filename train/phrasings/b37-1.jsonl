@@ -1,0 +1,72 @@
+{"form": "v-hop-003", "style": "plain", "q": "Who was Zach Young in conflict with?", "spans": {"people": ["Zach Young"], "steps": ["in conflict with"]}}
+{"form": "v-hop-003", "style": "chatty", "q": "that kid collects grudges like trading cards. who all counts as an enemy of Zach Young, rivals and killings included?", "spans": {"people": ["Zach Young"], "steps": ["enemy of"]}}
+{"form": "v-hop-003", "style": "terse", "q": "zach young enemies list", "spans": {"people": ["zach young"], "steps": ["enemies"]}}
+{"form": "v-hop-003", "style": "reworded", "q": "Which people did Zach Young have as adversaries?", "spans": {"people": ["Zach Young"], "steps": ["adversaries"]}}
+{"form": "v-hop-003", "style": "casual-names", "q": "who's zachary got bad blood with", "spans": {"people": ["zachary"], "steps": ["bad blood with"]}}
+{"form": "v-hop-003", "style": "free", "q": "Who would call Zach Young their enemy?", "spans": {"people": ["Zach Young"], "steps": ["enemy"]}}
+{"form": "v-hop-008", "style": "plain", "q": "Who was Eddie Orlofsky killed by?", "spans": {"people": ["Eddie Orlofsky"], "steps": ["killed by"]}}
+{"form": "v-hop-008", "style": "chatty", "q": "I can't remember how his story wraps up, does somebody kill Eddie Orlofsky in the end, and who?", "spans": {"people": ["Eddie Orlofsky"], "steps": ["kill"]}}
+{"form": "v-hop-008", "style": "terse", "q": "eddie orlofsky killer", "spans": {"people": ["eddie orlofsky"], "steps": ["killer"]}}
+{"form": "v-hop-008", "style": "reworded", "q": "Who is responsible for the death of Eddie Orlofsky?", "spans": {"people": ["Eddie Orlofsky"], "steps": ["responsible for the death of"]}}
+{"form": "v-hop-008", "style": "casual-names", "q": "who offed eddie", "spans": {"people": ["eddie"], "steps": ["offed"]}}
+{"form": "v-hop-008", "style": "free", "q": "Eddie Orlofsky's life was taken by somebody, or was it? Tell me who.", "spans": {"people": ["Eddie Orlofsky"], "steps": ["life was taken by"]}}
+{"form": "v-hop-010", "style": "plain", "q": "Who were Betty Applewhite's relatives in season 1?", "spans": {"people": ["Betty Applewhite"], "steps": ["relatives"], "seasons": "season 1"}}
+{"form": "v-hop-010", "style": "chatty", "q": "she moves in right at the end of the year with all that mystery around her, so who's on record as family to Betty Applewhite in season 1?", "spans": {"people": ["Betty Applewhite"], "steps": ["family to"], "seasons": "season 1"}}
+{"form": "v-hop-010", "style": "terse", "q": "betty applewhite family s1", "spans": {"people": ["betty applewhite"], "steps": ["family"], "seasons": "s1"}}
+{"form": "v-hop-010", "style": "reworded", "q": "In the first season, which people was Betty Applewhite related to?", "spans": {"people": ["Betty Applewhite"], "steps": ["related to"], "seasons": "the first season"}}
+{"form": "v-hop-010", "style": "casual-names", "q": "betty's family members in season one?", "spans": {"people": ["betty"], "steps": ["family members"], "seasons": "season one"}}
+{"form": "v-hop-010", "style": "free", "q": "Season 1 only: everyone in Betty Applewhite's family tree.", "spans": {"people": ["Betty Applewhite"], "steps": ["family tree"], "seasons": "Season 1"}}
+{"form": "v-hop-017", "style": "plain", "q": "Which relatives did Jane Carlson have in seasons 5 and 6?", "spans": {"people": ["Jane Carlson"], "steps": ["relatives"], "seasons": "seasons 5 and 6"}}
+{"form": "v-hop-017", "style": "chatty", "q": "I only know her from the final year, so this may come up empty, but who was related to Jane Carlson back in season 5 or 6?", "spans": {"people": ["Jane Carlson"], "steps": ["related to"], "seasons": "season 5 or 6"}}
+{"form": "v-hop-017", "style": "terse", "q": "jane carlson relatives s5-6", "spans": {"people": ["jane carlson"], "steps": ["relatives"], "seasons": "s5-6"}}
+{"form": "v-hop-017", "style": "reworded", "q": "Across the fifth and sixth seasons, who belonged to the family of Jane Carlson?", "spans": {"people": ["Jane Carlson"], "steps": ["family of"], "seasons": "the fifth and sixth seasons"}}
+{"form": "v-hop-017", "style": "casual-names", "q": "who's in jane's family, seasons 5-6", "spans": {"people": ["jane"], "steps": ["family"], "seasons": "seasons 5-6"}}
+{"form": "v-hop-017", "style": "free", "q": "Jane Carlson. All her relations, seasons five and six only.", "spans": {"people": ["Jane Carlson"], "steps": ["relations"], "seasons": "seasons five and six"}}
+{"form": "v-hop-025", "style": "plain", "q": "Who was Alex Cominis connected to through work in season 7?", "spans": {"people": ["Alex Cominis"], "steps": ["connected to through work"], "seasons": "season 7"}}
+{"form": "v-hop-025", "style": "chatty", "q": "he's a doctor if I remember right, so who did Alex Cominis deal with professionally in season 7, bosses, staff, colleagues, that sort of thing?", "spans": {"people": ["Alex Cominis"], "steps": ["deal with professionally"], "seasons": "season 7"}}
+{"form": "v-hop-025", "style": "terse", "q": "alex cominis work relationships season 7", "spans": {"people": ["alex cominis"], "steps": ["work relationships"], "seasons": "season 7"}}
+{"form": "v-hop-025", "style": "reworded", "q": "With whom did Alex Cominis have professional dealings in the seventh season?", "spans": {"people": ["Alex Cominis"], "steps": ["professional dealings"], "seasons": "the seventh season"}}
+{"form": "v-hop-025", "style": "casual-names", "q": "who did alex know from work in s7", "spans": {"people": ["alex"], "steps": ["know from work"], "seasons": "s7"}}
+{"form": "v-hop-025", "style": "free", "q": "Season seven. Show the people in Alex Cominis's working life.", "spans": {"people": ["Alex Cominis"], "steps": ["working life"], "seasons": "Season seven"}}
+{"form": "v-hop-039", "style": "plain", "q": "Which people did Mary Alice Young go out with?", "spans": {"people": ["Mary Alice Young"], "steps": ["go out with"]}}
+{"form": "v-hop-039", "style": "chatty", "q": "we mostly see her as a wife and mother, but did Mary Alice Young have any boyfriends we know of, and who were they?", "spans": {"people": ["Mary Alice Young"], "steps": ["boyfriends"]}}
+{"form": "v-hop-039", "style": "terse", "q": "mary alice young dating history", "spans": {"people": ["mary alice young"], "steps": ["dating"]}}
+{"form": "v-hop-039", "style": "reworded", "q": "By whom was Mary Alice Young courted, leaving aside marriages and affairs?", "spans": {"people": ["Mary Alice Young"], "steps": ["courted"]}}
+{"form": "v-hop-039", "style": "casual-names", "q": "who did angela forrest date", "spans": {"people": ["angela forrest"], "steps": ["date"]}}
+{"form": "v-hop-039", "style": "free", "q": "Mary Alice Young must have been on dates with someone. With whom?", "spans": {"people": ["Mary Alice Young"], "steps": ["been on dates with"]}}
+{"form": "v-hop-058", "style": "plain", "q": "Who were Rex Van de Kamp's work contacts in seasons 3 and 6?", "spans": {"people": ["Rex Van de Kamp"], "steps": ["work contacts"], "seasons": "seasons 3 and 6"}}
+{"form": "v-hop-058", "style": "chatty", "q": "pretty sure he's dead and buried by then, but humour me, who shows up as a work relationship for Rex Van de Kamp in season 3 or season 6?", "spans": {"people": ["Rex Van de Kamp"], "steps": ["work relationship"], "seasons": "season 3 or season 6"}}
+{"form": "v-hop-058", "style": "terse", "q": "rex van de kamp work relationships s3 s6", "spans": {"people": ["rex van de kamp"], "steps": ["work relationships"], "seasons": "s3 s6"}}
+{"form": "v-hop-058", "style": "reworded", "q": "Which people had a job-related tie to Rex Van de Kamp in the third and sixth seasons?", "spans": {"people": ["Rex Van de Kamp"], "steps": ["job-related tie"], "seasons": "the third and sixth seasons"}}
+{"form": "v-hop-058", "style": "casual-names", "q": "who did dr. van de kamp deal with at work in seasons 3 and 6", "spans": {"people": ["dr. van de kamp"], "steps": ["deal with at work"], "seasons": "seasons 3 and 6"}}
+{"form": "v-hop-058", "style": "free", "q": "Seasons three and six. Anybody Rex Van de Kamp knew through work?", "spans": {"people": ["Rex Van de Kamp"], "steps": ["knew through work"], "seasons": "Seasons three and six"}}
+{"form": "v-hop-069", "style": "plain", "q": "Who is Katherine Mayfair divorced from?", "spans": {"people": ["Katherine Mayfair"], "steps": ["divorced from"]}}
+{"form": "v-hop-069", "style": "chatty", "q": "there's a whole messy backstory there, I know. who are the ex-husbands or ex-wives of Katherine Mayfair?", "spans": {"people": ["Katherine Mayfair"], "steps": ["ex-husbands or ex-wives"]}}
+{"form": "v-hop-069", "style": "terse", "q": "katherine mayfair former spouses", "spans": {"people": ["katherine mayfair"], "steps": ["former spouses"]}}
+{"form": "v-hop-069", "style": "reworded", "q": "Which people has Katherine Mayfair ended a marriage with through divorce?", "spans": {"people": ["Katherine Mayfair"], "steps": ["ended a marriage with through divorce"]}}
+{"form": "v-hop-069", "style": "casual-names", "q": "who has kathy divorced", "spans": {"people": ["kathy"], "steps": ["divorced"]}}
+{"form": "v-hop-069", "style": "free", "q": "Katherine Mayfair is someone's ex-wife. Whose?", "spans": {"people": ["Katherine Mayfair"], "steps": ["ex-wife"]}}
+{"form": "v-hop-070", "style": "plain", "q": "Who has Austin McCann worked alongside?", "spans": {"people": ["Austin McCann"], "steps": ["worked alongside"]}}
+{"form": "v-hop-070", "style": "chatty", "q": "can't say I ever saw him hold down a job, but does Austin McCann have any coworkers or business partners on record, and who?", "spans": {"people": ["Austin McCann"], "steps": ["coworkers or business partners"]}}
+{"form": "v-hop-070", "style": "terse", "q": "austin mccann coworkers", "spans": {"people": ["austin mccann"], "steps": ["coworkers"]}}
+{"form": "v-hop-070", "style": "reworded", "q": "Which people did Austin McCann have as colleagues or partners in business?", "spans": {"people": ["Austin McCann"], "steps": ["colleagues or partners in business"]}}
+{"form": "v-hop-070", "style": "casual-names", "q": "austin's work buddies, who are they", "spans": {"people": ["austin"], "steps": ["work buddies"]}}
+{"form": "v-hop-070", "style": "free", "q": "Austin McCann shared a workplace or a business with whom?", "spans": {"people": ["Austin McCann"], "steps": ["shared a workplace or a business with"]}}
+{"form": "v-hop-082", "style": "plain", "q": "Who are Lee McDermott's relatives?", "spans": {"people": ["Lee McDermott"], "steps": ["relatives"]}}
+{"form": "v-hop-082", "style": "chatty", "q": "he's one of my favourites and I realise I couldn't name his family. who is Lee McDermott related to, by blood or marriage?", "spans": {"people": ["Lee McDermott"], "steps": ["related to"]}}
+{"form": "v-hop-082", "style": "terse", "q": "lee mcdermott family members", "spans": {"people": ["lee mcdermott"], "steps": ["family members"]}}
+{"form": "v-hop-082", "style": "reworded", "q": "Which people make up the family of Lee McDermott?", "spans": {"people": ["Lee McDermott"], "steps": ["family"]}}
+{"form": "v-hop-082", "style": "casual-names", "q": "who's in lee's family", "spans": {"people": ["lee"], "steps": ["family"]}}
+{"form": "v-hop-082", "style": "free", "q": "Lee McDermott's relations, every one of them, please.", "spans": {"people": ["Lee McDermott"], "steps": ["relations"]}}
+{"form": "v-hop-117", "style": "plain", "q": "Who are Mike Delfino's ex-wives or ex-husbands?", "spans": {"people": ["Mike Delfino"], "steps": ["ex-wives or ex-husbands"]}}
+{"form": "v-hop-117", "style": "chatty", "q": "I know there's at least one divorce in his history. who is Mike Delfino divorced from, all told?", "spans": {"people": ["Mike Delfino"], "steps": ["divorced from"]}}
+{"form": "v-hop-117", "style": "terse", "q": "mike delfino divorced from", "spans": {"people": ["mike delfino"], "steps": ["divorced from"]}}
+{"form": "v-hop-117", "style": "reworded", "q": "Which people are former spouses of Mike Delfino?", "spans": {"people": ["Mike Delfino"], "steps": ["former spouses"]}}
+{"form": "v-hop-117", "style": "casual-names", "q": "mr. delfino's ex wives?", "spans": {"people": ["mr. delfino"], "steps": ["ex wives"]}}
+{"form": "v-hop-117", "style": "free", "q": "Somebody divorced Mike Delfino. Tell me who.", "spans": {"people": ["Mike Delfino"], "steps": ["divorced"]}}
+{"form": "v-chain2-041", "style": "plain", "q": "Who are the spouses of Marisa Sanchez's enemies?", "spans": {"people": ["Marisa Sanchez"], "steps": ["enemies", "spouses"]}}
+{"form": "v-chain2-041", "style": "chatty", "q": "ok so somebody clearly was an enemy of Marisa Sanchez, and I want to know who that person or those people have been married to?", "spans": {"people": ["Marisa Sanchez"], "steps": ["an enemy of", "been married to"]}}
+{"form": "v-chain2-041", "style": "terse", "q": "marisa sanchez enemies spouses", "spans": {"people": ["marisa sanchez"], "steps": ["enemies", "spouses"]}}
+{"form": "v-chain2-041", "style": "reworded", "q": "Which people became the husband or wife of someone who was in conflict with Marisa Sanchez?", "spans": {"people": ["Marisa Sanchez"], "steps": ["in conflict with", "husband or wife"]}}
+{"form": "v-chain2-041", "style": "casual-names", "q": "who did marisa's enemies marry", "spans": {"people": ["marisa"], "steps": ["enemies", "marry"]}}
+{"form": "v-chain2-041", "style": "free", "q": "Marisa Sanchez has adversaries. Who are they married to, now or in the past?", "spans": {"people": ["Marisa Sanchez"], "steps": ["adversaries", "married to"]}}

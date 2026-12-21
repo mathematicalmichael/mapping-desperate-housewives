@@ -1,0 +1,72 @@
+{"form": "u-relationships-029", "style": "plain", "q": "Who were rivals in seasons 6 and 8?", "spans": {"steps": ["rivals"], "seasons": "seasons 6 and 8"}}
+{"form": "u-relationships-029", "style": "chatty", "q": "I'm putting together a list of the show's big rivalries, so which ones were going on in season 6 or season 8?", "spans": {"steps": ["rivalries"], "seasons": "season 6 or season 8"}}
+{"form": "u-relationships-029", "style": "terse", "q": "rival pairs s6 s8", "spans": {"steps": ["rival"], "seasons": "s6 s8"}}
+{"form": "u-relationships-029", "style": "reworded", "q": "Which characters were set against each other as rivals in season six and season eight?", "spans": {"steps": ["rivals"], "seasons": "season six and season eight"}}
+{"form": "u-relationships-029", "style": "casual-names", "q": "who was up against who in seasons 6 and 8", "spans": {"steps": ["up against"], "seasons": "seasons 6 and 8"}}
+{"form": "u-relationships-029", "style": "free", "q": "Seasons 6 and 8 only: all the rivalries on record, please.", "spans": {"steps": ["rivalries"], "seasons": "Seasons 6 and 8"}}
+{"form": "u-kin-010", "style": "plain", "q": "Who are Caleb Applewhite's brothers and sisters?", "spans": {"people": ["Caleb Applewhite"], "steps": ["brothers and sisters"]}}
+{"form": "u-kin-010", "style": "chatty", "q": "that whole basement business was so sad, so who does the show give Caleb Applewhite for siblings?", "spans": {"people": ["Caleb Applewhite"], "steps": ["siblings"]}}
+{"form": "u-kin-010", "style": "terse", "q": "caleb applewhite brothers sisters", "spans": {"people": ["caleb applewhite"], "steps": ["brothers sisters"]}}
+{"form": "u-kin-010", "style": "reworded", "q": "Which characters are brother or sister to Caleb Applewhite, half and step relations included?", "spans": {"people": ["Caleb Applewhite"], "steps": ["brother or sister"]}}
+{"form": "u-kin-010", "style": "casual-names", "q": "who are caleb's siblings", "spans": {"people": ["caleb"], "steps": ["siblings"]}}
+{"form": "u-kin-010", "style": "free", "q": "Whose brother is Caleb Applewhite?", "spans": {"people": ["Caleb Applewhite"], "steps": ["Whose brother"]}}
+{"form": "u-kin-023", "style": "plain", "q": "Who are the in-laws of Alma Hodge?", "spans": {"people": ["Alma Hodge"], "steps": ["in-laws"]}}
+{"form": "u-kin-023", "style": "chatty", "q": "marrying into that family can't have been fun, so who did Alma Hodge end up with as in-laws?", "spans": {"people": ["Alma Hodge"], "steps": ["in-laws"]}}
+{"form": "u-kin-023", "style": "terse", "q": "alma hodge in-laws", "spans": {"people": ["alma hodge"], "steps": ["in-laws"]}}
+{"form": "u-kin-023", "style": "reworded", "q": "Which characters are Alma Hodge's relatives by marriage?", "spans": {"people": ["Alma Hodge"], "steps": ["relatives by marriage"]}}
+{"form": "u-kin-023", "style": "casual-names", "q": "who are alma's in laws", "spans": {"people": ["alma"], "steps": ["in laws"]}}
+{"form": "u-kin-023", "style": "free", "q": "Alma Hodge married into a family. Who became her mother-in-law, father-in-law and so on?", "spans": {"people": ["Alma Hodge"], "steps": ["mother-in-law, father-in-law and so on"]}}
+{"form": "u-kin-026", "style": "plain", "q": "Who are the siblings of Porter Scavo?", "spans": {"people": ["Porter Scavo"], "steps": ["siblings"]}}
+{"form": "u-kin-026", "style": "chatty", "q": "there are so many of them in that house I can't keep count, so who are all of Porter Scavo's brothers and sisters, half ones too?", "spans": {"people": ["Porter Scavo"], "steps": ["brothers and sisters"]}}
+{"form": "u-kin-026", "style": "terse", "q": "porter scavo siblings list", "spans": {"people": ["porter scavo"], "steps": ["siblings"]}}
+{"form": "u-kin-026", "style": "reworded", "q": "With which characters does Porter Scavo share a mother or a father?", "spans": {"people": ["Porter Scavo"], "steps": ["share a mother or a father"]}}
+{"form": "u-kin-026", "style": "casual-names", "q": "who are porter's brothers n sisters", "spans": {"people": ["porter"], "steps": ["brothers n sisters"]}}
+{"form": "u-kin-026", "style": "free", "q": "Sibling list for Porter Scavo, step and half included.", "spans": {"people": ["Porter Scavo"], "steps": ["Sibling"]}}
+{"form": "u-kin-039", "style": "plain", "q": "Who are the grandchildren of Felicia Tilman?", "spans": {"people": ["Felicia Tilman"], "steps": ["grandchildren"]}}
+{"form": "u-kin-039", "style": "chatty", "q": "she's terrifying, but technically she'd be somebody's grandma, so who are Felicia Tilman's grandkids?", "spans": {"people": ["Felicia Tilman"], "steps": ["grandkids"]}}
+{"form": "u-kin-039", "style": "terse", "q": "felicia tilman grandchildren", "spans": {"people": ["felicia tilman"], "steps": ["grandchildren"]}}
+{"form": "u-kin-039", "style": "reworded", "q": "Felicia Tilman is grandmother to which characters?", "spans": {"people": ["Felicia Tilman"], "steps": ["grandmother to"]}}
+{"form": "u-kin-039", "style": "casual-names", "q": "who are felicia tillman's grandchildren", "spans": {"people": ["felicia tillman"], "steps": ["grandchildren"]}}
+{"form": "u-kin-039", "style": "free", "q": "Whose grandmother is Felicia Tilman?", "spans": {"people": ["Felicia Tilman"], "steps": ["Whose grandmother"]}}
+{"form": "u-yesno-029", "style": "plain", "q": "Was Eddie Orlofsky ever married to Carmen Sanchez?", "spans": {"people": ["Eddie Orlofsky", "Carmen Sanchez"], "steps": ["married"]}}
+{"form": "u-yesno-029", "style": "chatty", "q": "humor me on this one, did Eddie Orlofsky and Carmen Sanchez ever get married to each other?", "spans": {"people": ["Eddie Orlofsky", "Carmen Sanchez"], "steps": ["married"]}}
+{"form": "u-yesno-029", "style": "terse", "q": "eddie orlofsky carmen sanchez married or not", "spans": {"people": ["eddie orlofsky", "carmen sanchez"], "steps": ["married"]}}
+{"form": "u-yesno-029", "style": "reworded", "q": "Is there a marriage on record between Eddie Orlofsky and Carmen Sanchez?", "spans": {"people": ["Eddie Orlofsky", "Carmen Sanchez"], "steps": ["marriage"]}}
+{"form": "u-yesno-029", "style": "casual-names", "q": "were eddie and carmen husband and wife", "spans": {"people": ["eddie", "carmen"], "steps": ["husband and wife"]}}
+{"form": "u-yesno-029", "style": "free", "q": "Yes or no: Carmen Sanchez was once Eddie Orlofsky's spouse.", "spans": {"people": ["Eddie Orlofsky", "Carmen Sanchez"], "steps": ["spouse"]}}
+{"form": "u-topic-003", "style": "plain", "q": "Who was accused of being a gold digger?", "spans": {"topic": "gold digger"}}
+{"form": "u-topic-003", "style": "chatty", "q": "there's a storyline where a mom is convinced her son's fiancee is only after money, who was that about?", "spans": {"topic": "only after money"}}
+{"form": "u-topic-003", "style": "terse", "q": "gold digger fiancee storyline", "spans": {"topic": "gold digger"}}
+{"form": "u-topic-003", "style": "reworded", "q": "Which bride-to-be did a suspicious mother try to expose as a fortune hunter?", "spans": {"topic": "fortune hunter"}}
+{"form": "u-topic-003", "style": "casual-names", "q": "who thought her kid's fiancee was a golddigger", "spans": {"topic": "golddigger"}}
+{"form": "u-topic-003", "style": "free", "q": "Find the plot about unmasking a money-grubbing fiancee.", "spans": {"topic": "money-grubbing fiancee"}}
+{"form": "u-topic-020", "style": "plain", "q": "Who had an abusive stepfather?", "spans": {"topic": "abusive stepfather"}}
+{"form": "u-topic-020", "style": "chatty", "q": "the last season has someone's stepfather coming back and stirring up childhood abuse, whose stepfather was that?", "spans": {"topic": "childhood abuse"}}
+{"form": "u-topic-020", "style": "terse", "q": "abusive stepfather returns", "spans": {"topic": "abusive stepfather"}}
+{"form": "u-topic-020", "style": "reworded", "q": "Which character's old trauma was reopened when the man who had abused her came back?", "spans": {"topic": "abused"}}
+{"form": "u-topic-020", "style": "casual-names", "q": "whose creepy stepdad shows up again", "spans": {"topic": "stepdad"}}
+{"form": "u-topic-020", "style": "free", "q": "Tell me about the stepfather who mistreated one of the women when she was young.", "spans": {"topic": "stepfather who mistreated"}}
+{"form": "u-topic-041", "style": "plain", "q": "Whose mother found out he was seeing a housewife?", "spans": {"topic": "seeing a housewife"}}
+{"form": "u-topic-041", "style": "chatty", "q": "early on there's a mom who works out her teenage son is sleeping with a married woman on the street, who is the mom?", "spans": {"topic": "sleeping with a married woman"}}
+{"form": "u-topic-041", "style": "terse", "q": "mother discovers son affair with housewife", "spans": {"topic": "affair with housewife"}}
+{"form": "u-topic-041", "style": "reworded", "q": "Which parent asked someone to talk her son into going to college?", "spans": {"topic": "going to college"}}
+{"form": "u-topic-041", "style": "casual-names", "q": "who begged someone to get her kid to go to college", "spans": {"topic": "go to college"}}
+{"form": "u-topic-041", "style": "free", "q": "A mother suspected the wrong woman of seeing her son. Who was the mother?", "spans": {"topic": "suspected the wrong woman"}}
+{"form": "u-topic-047", "style": "plain", "q": "Who was killed in the car crash?", "spans": {"topic": "car crash"}}
+{"form": "u-topic-047", "style": "chatty", "q": "there's a villain whose whole motive is that his wife died in a collision, so who was the wife that died in that crash?", "spans": {"topic": "crash"}}
+{"form": "u-topic-047", "style": "terse", "q": "car accident wife killed revenge", "spans": {"topic": "car accident"}}
+{"form": "u-topic-047", "style": "reworded", "q": "Whose death in a road collision set a husband on a path of revenge?", "spans": {"topic": "road collision"}}
+{"form": "u-topic-047", "style": "casual-names", "q": "who died in the car wreck that started the whole revenge thing", "spans": {"topic": "car wreck"}}
+{"form": "u-topic-047", "style": "free", "q": "Somebody's first wife died when two cars collided. Who was she?", "spans": {"topic": "cars collided"}}
+{"form": "u-topic-053", "style": "plain", "q": "Who was the district attorney in the big court case?", "spans": {"topic": "district attorney"}}
+{"form": "u-topic-053", "style": "chatty", "q": "in the final season there's this huge trial, and I can't remember who the prosecutor was?", "spans": {"topic": "prosecutor"}}
+{"form": "u-topic-053", "style": "terse", "q": "high-profile trial prosecutor", "spans": {"topic": "trial"}}
+{"form": "u-topic-053", "style": "reworded", "q": "By whom was the high-profile case near the end of the show prosecuted?", "spans": {"topic": "prosecuted"}}
+{"form": "u-topic-053", "style": "casual-names", "q": "who's the DA that went after one of the women in court", "spans": {"topic": "DA"}}
+{"form": "u-topic-053", "style": "free", "q": "Tell me who led the prosecution in the show's big courtroom storyline.", "spans": {"topic": "prosecution"}}
+{"form": "u-topic-058", "style": "plain", "q": "Who got help making friends after moving to the street?", "spans": {"topic": "making friends"}}
+{"form": "u-topic-058", "style": "chatty", "q": "in that flashback episode someone new to the lane has no friends at all until the handyman steps in, who was the newcomer?", "spans": {"topic": "new to the lane"}}
+{"form": "u-topic-058", "style": "terse", "q": "handyman helps newcomer make friends", "spans": {"topic": "make friends"}}
+{"form": "u-topic-058", "style": "reworded", "q": "Which new arrival was introduced to the other women through the handyman's help?", "spans": {"topic": "new arrival"}}
+{"form": "u-topic-058", "style": "casual-names", "q": "who was lonely when she first moved in and got set up with friends", "spans": {"topic": "first moved in"}}
+{"form": "u-topic-058", "style": "free", "q": "Someone moved in and knew nobody. Who helped her fit in?", "spans": {"topic": "moved in"}}

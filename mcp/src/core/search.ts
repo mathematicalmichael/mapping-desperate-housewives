@@ -57,6 +57,20 @@ function indexOf(kg: KnowledgeGraph): SearchIndex {
   return idx;
 }
 
+const wordSets = new WeakMap<KnowledgeGraph, Set<string>>();
+
+/** Every word of the story text as it is written there, not stemmed: the nearest thing
+ *  to a dictionary the graph carries. A word found here is a word, whatever it is near. */
+export function storyWords(kg: KnowledgeGraph): Set<string> {
+  let set = wordSets.get(kg);
+  if (!set) {
+    set = new Set<string>();
+    for (const rel of kg.relationships) for (const t of words([rel.description, rel.type, rel.kind ?? "", ...rel.evidence.flatMap((e) => [e.claim ?? "", e.quote ?? ""])].join(" "))) set.add(t);
+    wordSets.set(kg, set);
+  }
+  return set;
+}
+
 /** Does this word, or a synonym of it, occur anywhere in the story text? A word that
  *  does is a topic to search for, not a misspelt name ("arson" is one letter from Orson). */
 export function inStory(kg: KnowledgeGraph, word: string): boolean {

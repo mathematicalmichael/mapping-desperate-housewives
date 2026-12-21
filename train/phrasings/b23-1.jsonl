@@ -1,0 +1,72 @@
+{"form": "u-hop-025", "style": "plain", "q": "Who are the people Paul Young has divorced?", "spans": {"people": ["Paul Young"], "steps": ["divorced"]}}
+{"form": "u-hop-025", "style": "chatty", "q": "ok so Paul Young has a messy past, I get that, but who exactly did he end up legally divorced from over the years?", "spans": {"people": ["Paul Young"], "steps": ["divorced from"]}}
+{"form": "u-hop-025", "style": "terse", "q": "paul young ex spouses", "spans": {"people": ["paul young"], "steps": ["ex spouses"]}}
+{"form": "u-hop-025", "style": "reworded", "q": "Who counts as a former spouse of Paul Young?", "spans": {"people": ["Paul Young"], "steps": ["former spouse"]}}
+{"form": "u-hop-025", "style": "casual-names", "q": "Who has Paul been through a divorce with?", "spans": {"people": ["Paul"], "steps": ["been through a divorce with"]}}
+{"form": "u-hop-025", "style": "free", "q": "Paul Young: any ex-husbands or ex-wives? List them.", "spans": {"people": ["Paul Young"], "steps": ["ex-husbands or ex-wives"]}}
+{"form": "u-hop-037", "style": "plain", "q": "Who were Kayla Huntington's relations from season 4 onward?", "spans": {"people": ["Kayla Huntington"], "steps": ["relations"], "seasons": "season 4 onward"}}
+{"form": "u-hop-037", "style": "chatty", "q": "I only started paying attention to Kayla Huntington late in the run, so who were her relatives in seasons 4 through 8?", "spans": {"people": ["Kayla Huntington"], "steps": ["relatives"], "seasons": "seasons 4 through 8"}}
+{"form": "u-hop-037", "style": "terse", "q": "kayla huntington family members s4-s8", "spans": {"people": ["kayla huntington"], "steps": ["family members"], "seasons": "s4-s8"}}
+{"form": "u-hop-037", "style": "reworded", "q": "Which people were kin to Kayla Huntington after season 3?", "spans": {"people": ["Kayla Huntington"], "steps": ["kin"], "seasons": "after season 3"}}
+{"form": "u-hop-037", "style": "casual-names", "q": "who's in kayla scavo's family in the last five seasons?", "spans": {"people": ["kayla scavo"], "steps": ["family"], "seasons": "the last five seasons"}}
+{"form": "u-hop-037", "style": "free", "q": "Kayla Huntington's family tree, seasons 4-8 only. Who's on it?", "spans": {"people": ["Kayla Huntington"], "steps": ["family tree"], "seasons": "seasons 4-8"}}
+{"form": "u-hop-057", "style": "plain", "q": "Who was Karen McCluskey employed by in season 5?", "spans": {"people": ["Karen McCluskey"], "steps": ["employed by"], "seasons": "season 5"}}
+{"form": "u-hop-057", "style": "chatty", "q": "random question, but during season 5 did Karen McCluskey have a job with anyone, and if so who was she working for?", "spans": {"people": ["Karen McCluskey"], "steps": ["working for"], "seasons": "season 5"}}
+{"form": "u-hop-057", "style": "terse", "q": "karen mccluskey bosses season 5", "spans": {"people": ["karen mccluskey"], "steps": ["bosses"], "seasons": "season 5"}}
+{"form": "u-hop-057", "style": "reworded", "q": "Which people served as Karen McCluskey's employers in the fifth season?", "spans": {"people": ["Karen McCluskey"], "steps": ["employers"], "seasons": "the fifth season"}}
+{"form": "u-hop-057", "style": "casual-names", "q": "Who did Mrs. McCluskey work for in season five?", "spans": {"people": ["Mrs. McCluskey"], "steps": ["work for"], "seasons": "season five"}}
+{"form": "u-hop-057", "style": "free", "q": "Show me whoever Karen McCluskey was working under in s5.", "spans": {"people": ["Karen McCluskey"], "steps": ["working under"], "seasons": "s5"}}
+{"form": "u-hop-062", "style": "plain", "q": "Who has Gabrielle Solis dated or had an affair with?", "spans": {"people": ["Gabrielle Solis"], "steps": ["dated or had an affair with"]}}
+{"form": "u-hop-062", "style": "chatty", "q": "ok I lose track every rewatch: who are all the people Gabrielle Solis has had a romance with over the years?", "spans": {"people": ["Gabrielle Solis"], "steps": ["had a romance with"]}}
+{"form": "u-hop-062", "style": "terse", "q": "gabrielle solis love interests", "spans": {"people": ["gabrielle solis"], "steps": ["love interests"]}}
+{"form": "u-hop-062", "style": "reworded", "q": "With which people was Gabrielle Solis ever romantically involved?", "spans": {"people": ["Gabrielle Solis"], "steps": ["romantically involved"]}}
+{"form": "u-hop-062", "style": "casual-names", "q": "who has gaby been with romantically?", "spans": {"people": ["gaby"], "steps": ["been with romantically"]}}
+{"form": "u-hop-062", "style": "free", "q": "Give me the rundown of Gabrielle Solis's flings and romances.", "spans": {"people": ["Gabrielle Solis"], "steps": ["flings and romances"]}}
+{"form": "u-hop-066", "style": "plain", "q": "Who did Sophie Bremmer go out with in seasons 7 and 8?", "spans": {"people": ["Sophie Bremmer"], "steps": ["go out with"], "seasons": "seasons 7 and 8"}}
+{"form": "u-hop-066", "style": "chatty", "q": "this is a bit of a deep cut, but in the last two seasons was Sophie Bremmer dating anybody, and who?", "spans": {"people": ["Sophie Bremmer"], "steps": ["dating"], "seasons": "the last two seasons"}}
+{"form": "u-hop-066", "style": "terse", "q": "sophie bremmer dated s7 s8", "spans": {"people": ["sophie bremmer"], "steps": ["dated"], "seasons": "s7 s8"}}
+{"form": "u-hop-066", "style": "reworded", "q": "Which people were Sophie Bremmer's boyfriends or girlfriends from season 7 on?", "spans": {"people": ["Sophie Bremmer"], "steps": ["boyfriends or girlfriends"], "seasons": "season 7 on"}}
+{"form": "u-hop-066", "style": "casual-names", "q": "who was sophie seeing after season 6?", "spans": {"people": ["sophie"], "steps": ["seeing"], "seasons": "after season 6"}}
+{"form": "u-hop-066", "style": "free", "q": "Pull up Sophie Bremmer's dating history for the final two seasons.", "spans": {"people": ["Sophie Bremmer"], "steps": ["dating history"], "seasons": "the final two seasons"}}
+{"form": "u-hop-111", "style": "plain", "q": "Who are Ellie Leonard's relatives?", "spans": {"people": ["Ellie Leonard"], "steps": ["relatives"]}}
+{"form": "u-hop-111", "style": "chatty", "q": "so Ellie Leonard just kind of shows up, and I'm curious, who is she actually related to on the show?", "spans": {"people": ["Ellie Leonard"], "steps": ["related to"]}}
+{"form": "u-hop-111", "style": "terse", "q": "ellie leonard family members", "spans": {"people": ["ellie leonard"], "steps": ["family members"]}}
+{"form": "u-hop-111", "style": "reworded", "q": "Which characters belong to the family of Ellie Leonard, in-laws included?", "spans": {"people": ["Ellie Leonard"], "steps": ["family"]}}
+{"form": "u-hop-111", "style": "casual-names", "q": "who are ellie's relations?", "spans": {"people": ["ellie"], "steps": ["relations"]}}
+{"form": "u-hop-111", "style": "free", "q": "Ellie Leonard. Any kin at all? Name them.", "spans": {"people": ["Ellie Leonard"], "steps": ["kin"]}}
+{"form": "u-hop-118", "style": "plain", "q": "Who was Lynette Scavo having an affair with in season 6?", "spans": {"people": ["Lynette Scavo"], "steps": ["having an affair with"], "seasons": "season 6"}}
+{"form": "u-hop-118", "style": "chatty", "q": "wait, did I miss something in season 6? who, if anyone, did Lynette Scavo cheat with that year?", "spans": {"people": ["Lynette Scavo"], "steps": ["cheat with"], "seasons": "season 6"}}
+{"form": "u-hop-118", "style": "terse", "q": "lynette scavo affairs season 6", "spans": {"people": ["lynette scavo"], "steps": ["affairs"], "seasons": "season 6"}}
+{"form": "u-hop-118", "style": "reworded", "q": "During the sixth season, which people were affair partners of Lynette Scavo?", "spans": {"people": ["Lynette Scavo"], "steps": ["affair partners"], "seasons": "the sixth season"}}
+{"form": "u-hop-118", "style": "casual-names", "q": "Who did Mrs. Scavo have an affair with in s6?", "spans": {"people": ["Mrs. Scavo"], "steps": ["have an affair with"], "seasons": "s6"}}
+{"form": "u-hop-118", "style": "free", "q": "Tell me who Lynette Scavo was sneaking around with in season six.", "spans": {"people": ["Lynette Scavo"], "steps": ["sneaking around with"], "seasons": "season six"}}
+{"form": "u-hop-128", "style": "plain", "q": "Who is Travers McLain friends with?", "spans": {"people": ["Travers McLain"], "steps": ["friends with"]}}
+{"form": "u-hop-128", "style": "chatty", "q": "ok so that kid Travers McLain, I'm trying to remember, who were his friends on the show?", "spans": {"people": ["Travers McLain"], "steps": ["friends"]}}
+{"form": "u-hop-128", "style": "terse", "q": "travers mclain friends list", "spans": {"people": ["travers mclain"], "steps": ["friends"]}}
+{"form": "u-hop-128", "style": "reworded", "q": "Which characters does Travers McLain count as pals?", "spans": {"people": ["Travers McLain"], "steps": ["pals"]}}
+{"form": "u-hop-128", "style": "casual-names", "q": "who are travers's buddies?", "spans": {"people": ["travers"], "steps": ["buddies"]}}
+{"form": "u-hop-128", "style": "free", "q": "Whose friend is Travers McLain?", "spans": {"people": ["Travers McLain"], "steps": ["friend"]}}
+{"form": "u-hop-134", "style": "plain", "q": "Who were Justin's romantic partners?", "spans": {"people": ["Justin"], "steps": ["romantic partners"]}}
+{"form": "u-hop-134", "style": "chatty", "q": "hey quick one, I remember Justin from the early episodes, who did he date or have an affair with?", "spans": {"people": ["Justin"], "steps": ["date or have an affair with"]}}
+{"form": "u-hop-134", "style": "terse", "q": "justin love interests list", "spans": {"people": ["justin"], "steps": ["love interests"]}}
+{"form": "u-hop-134", "style": "reworded", "q": "With whom did Justin have a romance of any kind, dating or an affair?", "spans": {"people": ["Justin"], "steps": ["romance"]}}
+{"form": "u-hop-134", "style": "casual-names", "q": "which people did justin have a romantic thing with", "spans": {"people": ["justin"], "steps": ["have a romantic thing with"]}}
+{"form": "u-hop-134", "style": "free", "q": "Justin. Boyfriends, girlfriends, flings: who was there?", "spans": {"people": ["Justin"], "steps": ["Boyfriends, girlfriends, flings"]}}
+{"form": "u-hop-135", "style": "plain", "q": "Who has Tom Scavo had a working relationship with?", "spans": {"people": ["Tom Scavo"], "steps": ["working relationship with"]}}
+{"form": "u-hop-135", "style": "chatty", "q": "I'm trying to map out Tom Scavo's career, so who are all the people he's been connected to through work, like bosses, staff, colleagues, even his doctor?", "spans": {"people": ["Tom Scavo"], "steps": ["connected to through work"]}}
+{"form": "u-hop-135", "style": "terse", "q": "tom scavo work contacts", "spans": {"people": ["tom scavo"], "steps": ["work contacts"]}}
+{"form": "u-hop-135", "style": "reworded", "q": "Which people have professional ties to Tom Scavo?", "spans": {"people": ["Tom Scavo"], "steps": ["professional ties to"]}}
+{"form": "u-hop-135", "style": "casual-names", "q": "who's tommy had work dealings with?", "spans": {"people": ["tommy"], "steps": ["work dealings with"]}}
+{"form": "u-hop-135", "style": "free", "q": "List everyone in Tom Scavo's professional circle: employers, employees, coworkers, and the professionals he went to.", "spans": {"people": ["Tom Scavo"], "steps": ["professional circle"]}}
+{"form": "u-hop-150", "style": "plain", "q": "Who were Bree Van de Kamp's employees in season 5?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["employees"], "seasons": "season 5"}}
+{"form": "u-hop-150", "style": "chatty", "q": "so I'm on season 5 right now and wondering, who did Bree Van de Kamp actually have working for her?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["working for"], "seasons": "season 5"}}
+{"form": "u-hop-150", "style": "terse", "q": "bree van de kamp staff s5", "spans": {"people": ["bree van de kamp"], "steps": ["staff"], "seasons": "s5"}}
+{"form": "u-hop-150", "style": "reworded", "q": "Which people did Bree Van de Kamp employ over the course of the fifth season?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["employ"], "seasons": "the fifth season"}}
+{"form": "u-hop-150", "style": "casual-names", "q": "who worked for bree in season five?", "spans": {"people": ["bree"], "steps": ["worked for"], "seasons": "season five"}}
+{"form": "u-hop-150", "style": "free", "q": "Whose boss was Bree Van de Kamp in season 5?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["boss"], "seasons": "season 5"}}
+{"form": "u-chain2-040", "style": "plain", "q": "Who were the people working for Katherine Mayfair married to during the first six seasons?", "spans": {"people": ["Katherine Mayfair"], "steps": ["working for", "married to"], "seasons": "the first six seasons"}}
+{"form": "u-chain2-040", "style": "chatty", "q": "bear with me here: thinking about seasons 1 through 6, who are the husbands or wives of the folks Katherine Mayfair employed?", "spans": {"people": ["Katherine Mayfair"], "steps": ["employed", "husbands or wives"], "seasons": "seasons 1 through 6"}}
+{"form": "u-chain2-040", "style": "terse", "q": "katherine mayfair employees spouses s1-6", "spans": {"people": ["katherine mayfair"], "steps": ["employees", "spouses"], "seasons": "s1-6"}}
+{"form": "u-chain2-040", "style": "reworded", "q": "Before season 7, which people had wed someone who was employed by Katherine Mayfair?", "spans": {"people": ["Katherine Mayfair"], "steps": ["employed by", "wed"], "seasons": "Before season 7"}}
+{"form": "u-chain2-040", "style": "casual-names", "q": "who were kathy's workers married to in seasons 1-6?", "spans": {"people": ["kathy"], "steps": ["workers", "married to"], "seasons": "seasons 1-6"}}
+{"form": "u-chain2-040", "style": "free", "q": "Katherine Mayfair had people working under her. Seasons one to six only: who had those people tied the knot with?", "spans": {"people": ["Katherine Mayfair"], "steps": ["working under", "tied the knot with"], "seasons": "Seasons one to six"}}

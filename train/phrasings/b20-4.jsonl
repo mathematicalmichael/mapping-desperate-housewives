@@ -1,0 +1,72 @@
+{"form": "u-compare-058", "style": "plain", "q": "Does Carlos Solis or Noah Taylor have more kids in season 1?", "spans": {"people": ["Carlos Solis", "Noah Taylor"], "steps": ["kids"], "seasons": "season 1", "cue": "more"}}
+{"form": "u-compare-058", "style": "chatty", "q": "going way back to the very beginning here, which one had more children as of season one, Carlos Solis or Noah Taylor?", "spans": {"people": ["Carlos Solis", "Noah Taylor"], "steps": ["children"], "seasons": "season one", "cue": "more"}}
+{"form": "u-compare-058", "style": "terse", "q": "carlos solis vs noah taylor children s1 more", "spans": {"people": ["carlos solis", "noah taylor"], "steps": ["children"], "seasons": "s1", "cue": "more"}}
+{"form": "u-compare-058", "style": "reworded", "q": "During the first season, which man was a father to the greater number of characters: Carlos Solis or Noah Taylor?", "spans": {"people": ["Carlos Solis", "Noah Taylor"], "steps": ["father to"], "seasons": "the first season", "cue": "the greater number of"}}
+{"form": "u-compare-058", "style": "casual-names", "q": "Carlos or Noah, who had more kids in season 1?", "spans": {"people": ["Carlos", "Noah"], "steps": ["kids"], "seasons": "season 1", "cue": "more"}}
+{"form": "u-compare-058", "style": "free", "q": "Season 1. Compare the offspring of Carlos Solis and Noah Taylor and tell me whose count is higher.", "spans": {"people": ["Carlos Solis", "Noah Taylor"], "steps": ["offspring"], "seasons": "Season 1", "cue": "higher"}}
+{"form": "u-common-017", "style": "plain", "q": "Who do John Rowland and Rex Van de Kamp both have a connection to?", "spans": {"people": ["John Rowland", "Rex Van de Kamp"], "cue": "both"}}
+{"form": "u-common-017", "style": "chatty", "q": "these two seem like they live in separate storylines, but who do John Rowland and Rex Van de Kamp have in common?", "spans": {"people": ["John Rowland", "Rex Van de Kamp"], "cue": "in common"}}
+{"form": "u-common-017", "style": "terse", "q": "john rowland rex van de kamp mutual connections", "spans": {"people": ["john rowland", "rex van de kamp"], "cue": "mutual"}}
+{"form": "u-common-017", "style": "reworded", "q": "Which characters are linked to John Rowland as well as to Rex Van de Kamp?", "spans": {"people": ["John Rowland", "Rex Van de Kamp"], "cue": "as well as"}}
+{"form": "u-common-017", "style": "casual-names", "q": "Who do John and Dr. Van de Kamp both know?", "spans": {"people": ["John", "Dr. Van de Kamp"], "cue": "both"}}
+{"form": "u-common-017", "style": "free", "q": "Find the overlap between John Rowland's connections and Rex Van de Kamp's.", "spans": {"people": ["John Rowland", "Rex Van de Kamp"], "cue": "overlap"}}
+{"form": "u-common-051", "style": "plain", "q": "Which characters are connected to both Bob Hunter and Lee McDermott?", "spans": {"people": ["Bob Hunter", "Lee McDermott"], "cue": "both"}}
+{"form": "u-common-051", "style": "chatty", "q": "I'm mapping out the couple's circle, so who do Bob Hunter and Lee McDermott share as a connection?", "spans": {"people": ["Bob Hunter", "Lee McDermott"], "cue": "share"}}
+{"form": "u-common-051", "style": "terse", "q": "bob hunter lee mcdermott shared connections", "spans": {"people": ["bob hunter", "lee mcdermott"], "cue": "shared"}}
+{"form": "u-common-051", "style": "reworded", "q": "Name everyone with ties to Bob Hunter and to Lee McDermott alike.", "spans": {"people": ["Bob Hunter", "Lee McDermott"], "cue": "alike"}}
+{"form": "u-common-051", "style": "casual-names", "q": "who do bob and lee have in common", "spans": {"people": ["bob", "lee"], "cue": "in common"}}
+{"form": "u-common-051", "style": "free", "q": "Bob Hunter knows some people. Lee McDermott knows some people. Who's on both lists?", "spans": {"people": ["Bob Hunter", "Lee McDermott"], "cue": "both"}}
+{"form": "u-common-075", "style": "plain", "q": "Which people do Mary Alice Young and Eli Scruggs have in common?", "spans": {"people": ["Mary Alice Young", "Eli Scruggs"], "cue": "in common"}}
+{"form": "u-common-075", "style": "chatty", "q": "thinking about the handyman episode, who are the people that both Mary Alice Young and Eli Scruggs had some kind of relationship with?", "spans": {"people": ["Mary Alice Young", "Eli Scruggs"], "cue": "both"}}
+{"form": "u-common-075", "style": "terse", "q": "mary alice young eli scruggs common connections", "spans": {"people": ["mary alice young", "eli scruggs"], "cue": "common"}}
+{"form": "u-common-075", "style": "reworded", "q": "Which characters are tied to each of Mary Alice Young and Eli Scruggs?", "spans": {"people": ["Mary Alice Young", "Eli Scruggs"], "cue": "each of"}}
+{"form": "u-common-075", "style": "casual-names", "q": "Who are Mrs. Young and Eli both linked to?", "spans": {"people": ["Mrs. Young", "Eli"], "cue": "both"}}
+{"form": "u-common-075", "style": "free", "q": "Shared contacts, please: Mary Alice Young on one side, Eli Scruggs on the other.", "spans": {"people": ["Mary Alice Young", "Eli Scruggs"], "cue": "Shared"}}
+{"form": "u-pair-021", "style": "plain", "q": "What is the relationship between Danielle Van de Kamp and Austin McCann?", "spans": {"people": ["Danielle Van de Kamp", "Austin McCann"]}}
+{"form": "u-pair-021", "style": "chatty", "q": "remind me because I've forgotten the details, what's the story between Danielle Van de Kamp and Austin McCann?", "spans": {"people": ["Danielle Van de Kamp", "Austin McCann"]}}
+{"form": "u-pair-021", "style": "terse", "q": "danielle van de kamp austin mccann connection", "spans": {"people": ["danielle van de kamp", "austin mccann"]}}
+{"form": "u-pair-021", "style": "reworded", "q": "In what way is Austin McCann tied to Danielle Van de Kamp?", "spans": {"people": ["Danielle Van de Kamp", "Austin McCann"]}}
+{"form": "u-pair-021", "style": "casual-names", "q": "What's the deal with Danielle and Austin?", "spans": {"people": ["Danielle", "Austin"]}}
+{"form": "u-pair-021", "style": "free", "q": "Danielle Van de Kamp and Austin McCann. What links them?", "spans": {"people": ["Danielle Van de Kamp", "Austin McCann"]}}
+{"form": "u-pair-031", "style": "plain", "q": "What connects Iris Beckley and Patrick Logan?", "spans": {"people": ["Iris Beckley", "Patrick Logan"]}}
+{"form": "u-pair-031", "style": "chatty", "q": "I must have blinked and missed her, so what's the link between Iris Beckley and Patrick Logan supposed to be?", "spans": {"people": ["Iris Beckley", "Patrick Logan"]}}
+{"form": "u-pair-031", "style": "terse", "q": "iris beckley patrick logan relationship", "spans": {"people": ["iris beckley", "patrick logan"]}}
+{"form": "u-pair-031", "style": "reworded", "q": "By what relationship is Patrick Logan associated with Iris Beckley?", "spans": {"people": ["Iris Beckley", "Patrick Logan"]}}
+{"form": "u-pair-031", "style": "casual-names", "q": "What's Iris to Patrick?", "spans": {"people": ["Iris", "Patrick"]}}
+{"form": "u-pair-031", "style": "free", "q": "Show me every tie on record between Iris Beckley and Patrick Logan.", "spans": {"people": ["Iris Beckley", "Patrick Logan"]}}
+{"form": "u-pair-038", "style": "plain", "q": "How does Orson Hodge know Alex Cominis?", "spans": {"people": ["Orson Hodge", "Alex Cominis"]}}
+{"form": "u-pair-038", "style": "chatty", "q": "I didn't even realise these two crossed paths, so in what way are Orson Hodge and Alex Cominis connected?", "spans": {"people": ["Orson Hodge", "Alex Cominis"]}}
+{"form": "u-pair-038", "style": "terse", "q": "orson hodge alex cominis how connected", "spans": {"people": ["orson hodge", "alex cominis"]}}
+{"form": "u-pair-038", "style": "reworded", "q": "What is the nature of the relationship that exists between Orson Hodge and Alex Cominis?", "spans": {"people": ["Orson Hodge", "Alex Cominis"]}}
+{"form": "u-pair-038", "style": "casual-names", "q": "What's the connection between Dr. Orson and Alex?", "spans": {"people": ["Dr. Orson", "Alex"]}}
+{"form": "u-pair-038", "style": "free", "q": "Explain the Orson Hodge and Alex Cominis connection to me like I've never seen the show.", "spans": {"people": ["Orson Hodge", "Alex Cominis"]}}
+{"form": "u-pair-045", "style": "plain", "q": "How are Charles McLain and Edie Britt related to each other?", "spans": {"people": ["Charles McLain", "Edie Britt"]}}
+{"form": "u-pair-045", "style": "chatty", "q": "his name rings a bell but I can't place it, what was Charles McLain to Edie Britt?", "spans": {"people": ["Charles McLain", "Edie Britt"]}}
+{"form": "u-pair-045", "style": "terse", "q": "charles mclain edie britt link", "spans": {"people": ["charles mclain", "edie britt"]}}
+{"form": "u-pair-045", "style": "reworded", "q": "Which relationships are recorded between Edie Britt and Charles McLain?", "spans": {"people": ["Charles McLain", "Edie Britt"]}}
+{"form": "u-pair-045", "style": "casual-names", "q": "How do Charles and Ms. Britt know each other?", "spans": {"people": ["Charles", "Ms. Britt"]}}
+{"form": "u-pair-045", "style": "free", "q": "What have Charles McLain and Edie Britt got to do with one another?", "spans": {"people": ["Charles McLain", "Edie Britt"]}}
+{"form": "u-pair-058", "style": "plain", "q": "How were Danielle Van de Kamp and Caleb Applewhite connected in seasons 4 through 7?", "spans": {"people": ["Danielle Van de Kamp", "Caleb Applewhite"], "seasons": "seasons 4 through 7"}}
+{"form": "u-pair-058", "style": "chatty", "q": "ok narrowing it down a lot here, what relationship was there between Danielle Van de Kamp and Caleb Applewhite in seasons 4 to 7?", "spans": {"people": ["Danielle Van de Kamp", "Caleb Applewhite"], "seasons": "seasons 4 to 7"}}
+{"form": "u-pair-058", "style": "terse", "q": "danielle van de kamp caleb applewhite connection s4-7", "spans": {"people": ["danielle van de kamp", "caleb applewhite"], "seasons": "s4-7"}}
+{"form": "u-pair-058", "style": "reworded", "q": "Between season 4 and season 7, what ties existed linking Caleb Applewhite with Danielle Van de Kamp?", "spans": {"people": ["Danielle Van de Kamp", "Caleb Applewhite"], "seasons": "Between season 4 and season 7"}}
+{"form": "u-pair-058", "style": "casual-names", "q": "What's the link between Danielle and Caleb in seasons 4-7?", "spans": {"people": ["Danielle", "Caleb"], "seasons": "seasons 4-7"}}
+{"form": "u-pair-058", "style": "free", "q": "Seasons four through seven only: Danielle Van de Kamp and Caleb Applewhite, what are they to each other?", "spans": {"people": ["Danielle Van de Kamp", "Caleb Applewhite"], "seasons": "Seasons four through seven"}}
+{"form": "u-pair-061", "style": "plain", "q": "What is Lily's relationship to Carlos Solis?", "spans": {"people": ["Lily", "Carlos Solis"]}}
+{"form": "u-pair-061", "style": "chatty", "q": "I only half remember that storyline, so how exactly does Lily fit in with Carlos Solis?", "spans": {"people": ["Lily", "Carlos Solis"]}}
+{"form": "u-pair-061", "style": "terse", "q": "lily carlos solis how related", "spans": {"people": ["lily", "carlos solis"]}}
+{"form": "u-pair-061", "style": "reworded", "q": "Carlos Solis is linked to Lily through what kind of bond?", "spans": {"people": ["Lily", "Carlos Solis"]}}
+{"form": "u-pair-061", "style": "casual-names", "q": "How is baby Lily connected to Carlos?", "spans": {"people": ["baby Lily", "Carlos"]}}
+{"form": "u-pair-061", "style": "free", "q": "Lily and Carlos Solis: spell out the connection for me.", "spans": {"people": ["Lily", "Carlos Solis"]}}
+{"form": "u-rank-007", "style": "plain", "q": "Which character had the most people working for them across seasons 2, 3 and 4?", "spans": {"steps": ["working for"], "seasons": "seasons 2, 3 and 4", "cue": "the most"}}
+{"form": "u-rank-007", "style": "chatty", "q": "I'm curious who the biggest boss on the show was for a while, so who had the largest number of employees during seasons two through four?", "spans": {"steps": ["employees"], "seasons": "seasons two through four", "cue": "the largest number of"}}
+{"form": "u-rank-007", "style": "terse", "q": "most employees s2-4", "spans": {"steps": ["employees"], "seasons": "s2-4", "cue": "most"}}
+{"form": "u-rank-007", "style": "reworded", "q": "Between season 2 and season 4, who employed more people than anyone else?", "spans": {"steps": ["employed"], "seasons": "Between season 2 and season 4", "cue": "more"}}
+{"form": "u-rank-007", "style": "casual-names", "q": "Who's got the most staff in seasons 2-4?", "spans": {"steps": ["staff"], "seasons": "seasons 2-4", "cue": "the most"}}
+{"form": "u-rank-007", "style": "free", "q": "Seasons 2 to 4. Whose payroll was the longest?", "spans": {"steps": ["payroll"], "seasons": "Seasons 2 to 4", "cue": "the longest"}}
+{"form": "u-rank-023", "style": "plain", "q": "In season 2, which of the villains was in conflict with the most people?", "spans": {"group": "villains", "steps": ["in conflict with"], "seasons": "season 2", "cue": "the most"}}
+{"form": "u-rank-023", "style": "chatty", "q": "that year had some nasty pieces of work, so out of the villains who ended up with the largest number of enemies in season two?", "spans": {"group": "villains", "steps": ["enemies"], "seasons": "season two", "cue": "the largest number of"}}
+{"form": "u-rank-023", "style": "terse", "q": "villain most enemies s2", "spans": {"group": "villain", "steps": ["enemies"], "seasons": "s2", "cue": "most"}}
+{"form": "u-rank-023", "style": "reworded", "q": "Among the antagonists, who had more foes than any other during the second season?", "spans": {"group": "antagonists", "steps": ["foes"], "seasons": "the second season", "cue": "more"}}
+{"form": "u-rank-023", "style": "casual-names", "q": "Which of the bad guys had the most enemies in season 2?", "spans": {"group": "bad guys", "steps": ["enemies"], "seasons": "season 2", "cue": "the most"}}
+{"form": "u-rank-023", "style": "free", "q": "Season 2 baddies only: who made the most adversaries?", "spans": {"group": "baddies", "steps": ["adversaries"], "seasons": "Season 2", "cue": "the most"}}

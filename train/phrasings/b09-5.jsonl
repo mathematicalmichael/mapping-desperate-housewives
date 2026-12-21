@@ -1,0 +1,72 @@
+{"form": "t-pair-079", "style": "plain", "q": "What links Susan Mayer and Adam Mayfair?", "spans": {"people": ["Susan Mayer", "Adam Mayfair"]}}
+{"form": "t-pair-079", "style": "chatty", "q": "so I vaguely recall these two crossing paths, how exactly is Susan Mayer connected to Adam Mayfair?", "spans": {"people": ["Susan Mayer", "Adam Mayfair"]}}
+{"form": "t-pair-079", "style": "terse", "q": "susan mayer and adam mayfair how do they know each other", "spans": {"people": ["susan mayer", "adam mayfair"]}}
+{"form": "t-pair-079", "style": "reworded", "q": "Of what nature is the association between Susan Mayer and Adam Mayfair?", "spans": {"people": ["Susan Mayer", "Adam Mayfair"]}}
+{"form": "t-pair-079", "style": "casual-names", "q": "how do susan delfino and dr. mayfair know each other?", "spans": {"people": ["susan delfino", "dr. mayfair"]}}
+{"form": "t-pair-079", "style": "free", "q": "Look up Susan Mayer and Adam Mayfair for me and say what they are to each other.", "spans": {"people": ["Susan Mayer", "Adam Mayfair"]}}
+{"form": "t-rank-002", "style": "plain", "q": "In season 8, which character works alongside the most people?", "spans": {"steps": ["works alongside"], "seasons": "season 8", "cue": "the most"}}
+{"form": "t-rank-002", "style": "chatty", "q": "ok so just for season 8, I'm wondering who on the show ends up with the largest number of coworkers or business partners?", "spans": {"steps": ["coworkers or business partners"], "seasons": "season 8", "cue": "the largest number of"}}
+{"form": "t-rank-002", "style": "terse", "q": "most coworkers season 8", "spans": {"steps": ["coworkers"], "seasons": "season 8", "cue": "most"}}
+{"form": "t-rank-002", "style": "reworded", "q": "Which person on the show can claim more colleagues than anyone else in the eighth season?", "spans": {"steps": ["colleagues"], "seasons": "the eighth season", "cue": "more"}}
+{"form": "t-rank-002", "style": "casual-names", "q": "who's got the most work buddies in s8?", "spans": {"steps": ["work buddies"], "seasons": "s8", "cue": "the most"}}
+{"form": "t-rank-002", "style": "free", "q": "Season 8. Top of the list for number of coworkers, who is it?", "spans": {"steps": ["coworkers"], "seasons": "Season 8", "cue": "Top of the list"}}
+{"form": "t-rank-004", "style": "plain", "q": "Which character has had the most people working for them?", "spans": {"steps": ["working for"], "cue": "the most"}}
+{"form": "t-rank-004", "style": "chatty", "q": "lots of people run businesses on this show, so who would you say has the biggest number of employees overall?", "spans": {"steps": ["employees"], "cue": "the biggest number of"}}
+{"form": "t-rank-004", "style": "terse", "q": "character with most employees", "spans": {"steps": ["employees"], "cue": "most"}}
+{"form": "t-rank-004", "style": "reworded", "q": "Which character was worked for by more people than any other?", "spans": {"steps": ["worked for by"], "cue": "more"}}
+{"form": "t-rank-004", "style": "casual-names", "q": "who has the most staff?", "spans": {"steps": ["staff"], "cue": "the most"}}
+{"form": "t-rank-004", "style": "free", "q": "Show me whoever tops the list for people employed.", "spans": {"steps": ["employed"], "cue": "tops the list"}}
+{"form": "t-rank-043", "style": "plain", "q": "From season 3 onward, who has the most colleagues?", "spans": {"steps": ["colleagues"], "seasons": "season 3 onward", "cue": "the most"}}
+{"form": "t-rank-043", "style": "chatty", "q": "I'm not fussed about the very beginning, so which character racks up the most coworkers from season 3 on?", "spans": {"steps": ["coworkers"], "seasons": "season 3 on", "cue": "the most"}}
+{"form": "t-rank-043", "style": "terse", "q": "most coworkers after season 2", "spans": {"steps": ["coworkers"], "seasons": "after season 2", "cue": "most"}}
+{"form": "t-rank-043", "style": "reworded", "q": "Which character had the largest number of people they worked alongside or were in business with in seasons 3 through 8?", "spans": {"steps": ["worked alongside or were in business with"], "seasons": "seasons 3 through 8", "cue": "the largest number of"}}
+{"form": "t-rank-043", "style": "casual-names", "q": "who has the most workmates since season 3?", "spans": {"steps": ["workmates"], "seasons": "since season 3", "cue": "the most"}}
+{"form": "t-rank-043", "style": "free", "q": "Seasons 3-8. Whoever has more coworkers than everybody else, name them.", "spans": {"steps": ["coworkers"], "seasons": "Seasons 3-8", "cue": "more"}}
+{"form": "t-none-003", "style": "plain", "q": "Which neighbors never worked for anyone?", "spans": {"group": "neighbors", "steps": ["worked for"], "cue": "never"}}
+{"form": "t-none-003", "style": "chatty", "q": "so among the neighbors on the street, I'm curious which ones don't have a boss at all as far as we know?", "spans": {"group": "neighbors", "steps": ["boss"], "cue": "don't"}}
+{"form": "t-none-003", "style": "terse", "q": "neighbors with no bosses", "spans": {"group": "neighbors", "steps": ["bosses"], "cue": "no"}}
+{"form": "t-none-003", "style": "reworded", "q": "Which of the neighbors were employed by nobody?", "spans": {"group": "neighbors", "steps": ["employed by"], "cue": "nobody"}}
+{"form": "t-none-003", "style": "casual-names", "q": "which of the neighbours have no boss?", "spans": {"group": "neighbours", "steps": ["boss"], "cue": "no"}}
+{"form": "t-none-003", "style": "free", "q": "List the neighbors without a single employer.", "spans": {"group": "neighbors", "steps": ["employer"], "cue": "without"}}
+{"form": "t-none-019", "style": "plain", "q": "Which villains never dated or had an affair with anyone?", "spans": {"group": "villains", "steps": ["dated or had an affair with"], "cue": "never"}}
+{"form": "t-none-019", "style": "chatty", "q": "ok this is kind of sad, but which of the villains have no love interests whatsoever over the whole show?", "spans": {"group": "villains", "steps": ["love interests"], "cue": "no"}}
+{"form": "t-none-019", "style": "terse", "q": "villains without romantic partners", "spans": {"group": "villains", "steps": ["romantic partners"], "cue": "without"}}
+{"form": "t-none-019", "style": "reworded", "q": "Among the antagonists, who was romantically involved with no one?", "spans": {"group": "antagonists", "steps": ["romantically involved with"], "cue": "no one"}}
+{"form": "t-none-019", "style": "casual-names", "q": "which of the bad guys have no romantic partners?", "spans": {"group": "bad guys", "steps": ["romantic partners"], "cue": "no"}}
+{"form": "t-none-019", "style": "free", "q": "Show me the villains who haven't been romantically linked to anybody.", "spans": {"group": "villains", "steps": ["romantically linked to"], "cue": "haven't"}}
+{"form": "t-none-025", "style": "plain", "q": "Which kids had no enemies in season 1?", "spans": {"group": "kids", "steps": ["enemies"], "seasons": "season 1", "cue": "no"}}
+{"form": "t-none-025", "style": "chatty", "q": "season 1 was pretty dramatic for everyone, but which of the kids managed to get through it without being in conflict with anybody?", "spans": {"group": "kids", "steps": ["in conflict with"], "seasons": "season 1", "cue": "without"}}
+{"form": "t-none-025", "style": "terse", "q": "kids without enemies season 1", "spans": {"group": "kids", "steps": ["enemies"], "seasons": "season 1", "cue": "without"}}
+{"form": "t-none-025", "style": "reworded", "q": "In the first season, which of the children were at odds with nobody?", "spans": {"group": "children", "steps": ["at odds with"], "seasons": "the first season", "cue": "nobody"}}
+{"form": "t-none-025", "style": "casual-names", "q": "which of the children and teens have no enemies in s1?", "spans": {"group": "children and teens", "steps": ["enemies"], "seasons": "s1", "cue": "no"}}
+{"form": "t-none-025", "style": "free", "q": "Season 1 only. Name the kids who never had a foe.", "spans": {"group": "kids", "steps": ["foe"], "seasons": "Season 1", "cue": "never"}}
+{"form": "t-relationships-012", "style": "plain", "q": "Which characters were coworkers in season 4?", "spans": {"steps": ["coworkers"], "seasons": "season 4"}}
+{"form": "t-relationships-012", "style": "chatty", "q": "I'm putting together a little chart of season 4, can you give me all the pairs of people who worked together that season?", "spans": {"steps": ["worked together"], "seasons": "season 4"}}
+{"form": "t-relationships-012", "style": "terse", "q": "coworker relationships season 4", "spans": {"steps": ["coworker"], "seasons": "season 4"}}
+{"form": "t-relationships-012", "style": "reworded", "q": "What working partnerships between colleagues are recorded for the fourth season?", "spans": {"steps": ["colleagues"], "seasons": "the fourth season"}}
+{"form": "t-relationships-012", "style": "casual-names", "q": "who were workmates in s4?", "spans": {"steps": ["workmates"], "seasons": "s4"}}
+{"form": "t-relationships-012", "style": "free", "q": "Show me every coworker pairing. Season 4 only.", "spans": {"steps": ["coworker"], "seasons": "Season 4"}}
+{"form": "t-relationships-013", "style": "plain", "q": "What affairs took place in seasons 1 and 2?", "spans": {"steps": ["affairs"], "seasons": "seasons 1 and 2"}}
+{"form": "t-relationships-013", "style": "chatty", "q": "the early drama was so juicy lol, can you run through everybody who was having an affair in the first two seasons?", "spans": {"steps": ["having an affair"], "seasons": "the first two seasons"}}
+{"form": "t-relationships-013", "style": "terse", "q": "affairs seasons 1-2", "spans": {"steps": ["affairs"], "seasons": "seasons 1-2"}}
+{"form": "t-relationships-013", "style": "reworded", "q": "Which pairs of characters were carrying on an affair before season 3?", "spans": {"steps": ["affair"], "seasons": "before season 3"}}
+{"form": "t-relationships-013", "style": "casual-names", "q": "who was cheating with who in s1 and s2?", "spans": {"steps": ["cheating with"], "seasons": "s1 and s2"}}
+{"form": "t-relationships-013", "style": "free", "q": "Give me the full rundown of extramarital affairs, first two seasons.", "spans": {"steps": ["affairs"], "seasons": "first two seasons"}}
+{"form": "t-relationships-015", "style": "plain", "q": "Which couples were divorced in season 4?", "spans": {"steps": ["divorced"], "seasons": "season 4"}}
+{"form": "t-relationships-015", "style": "chatty", "q": "trying to keep the marriages straight here, who all counts as ex-spouses of each other during season 4?", "spans": {"steps": ["ex-spouses"], "seasons": "season 4"}}
+{"form": "t-relationships-015", "style": "terse", "q": "divorces season 4", "spans": {"steps": ["divorces"], "seasons": "season 4"}}
+{"form": "t-relationships-015", "style": "reworded", "q": "Which former husbands and wives are on record for the fourth season?", "spans": {"steps": ["former husbands and wives"], "seasons": "the fourth season"}}
+{"form": "t-relationships-015", "style": "casual-names", "q": "what split-up marriages are there in s4?", "spans": {"steps": ["split-up marriages"], "seasons": "s4"}}
+{"form": "t-relationships-015", "style": "free", "q": "List every ex-husband and ex-wife pairing that holds in season 4.", "spans": {"steps": ["ex-husband and ex-wife"], "seasons": "season 4"}}
+{"form": "t-relationships-025", "style": "plain", "q": "Who is divorced from whom from season 5 onward?", "spans": {"steps": ["divorced from"], "seasons": "season 5 onward"}}
+{"form": "t-relationships-025", "style": "chatty", "q": "after the five-year jump everything changed, so can you tell me all the divorces that are on the books from season 5 on?", "spans": {"steps": ["divorces"], "seasons": "season 5 on"}}
+{"form": "t-relationships-025", "style": "terse", "q": "ex-spouses seasons 5-8", "spans": {"steps": ["ex-spouses"], "seasons": "seasons 5-8"}}
+{"form": "t-relationships-025", "style": "reworded", "q": "Which marriages had ended in divorce as far as seasons 5 through 8 are concerned?", "spans": {"steps": ["ended in divorce"], "seasons": "seasons 5 through 8"}}
+{"form": "t-relationships-025", "style": "casual-names", "q": "who are the divorced couples after season 4?", "spans": {"steps": ["divorced"], "seasons": "after season 4"}}
+{"form": "t-relationships-025", "style": "free", "q": "Season 5 and later: show me all the pairs of former spouses.", "spans": {"steps": ["former spouses"], "seasons": "Season 5 and later"}}
+{"form": "t-relationships-028", "style": "plain", "q": "Which characters had affairs with each other in seasons 1 through 7?", "spans": {"steps": ["had affairs with"], "seasons": "seasons 1 through 7"}}
+{"form": "t-relationships-028", "style": "chatty", "q": "I want the complete scorecard for almost the whole run, so what are all the affairs that happened before season 8?", "spans": {"steps": ["affairs"], "seasons": "before season 8"}}
+{"form": "t-relationships-028", "style": "terse", "q": "all affairs s1-7", "spans": {"steps": ["affairs"], "seasons": "s1-7"}}
+{"form": "t-relationships-028", "style": "reworded", "q": "What extramarital involvements are recorded across seasons one to seven?", "spans": {"steps": ["extramarital involvements"], "seasons": "seasons one to seven"}}
+{"form": "t-relationships-028", "style": "casual-names", "q": "who was sneaking around with who in the first seven seasons?", "spans": {"steps": ["sneaking around with"], "seasons": "the first seven seasons"}}
+{"form": "t-relationships-028", "style": "free", "q": "Pull up every affair on the show, seasons 1-7.", "spans": {"steps": ["affair"], "seasons": "seasons 1-7"}}

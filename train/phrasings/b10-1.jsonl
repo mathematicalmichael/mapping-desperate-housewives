@@ -1,0 +1,72 @@
+{"form": "t-hop-002", "style": "plain", "q": "Who are the mothers and fathers of Juanita Solis?", "spans": {"people": ["Juanita Solis"], "steps": ["mothers and fathers"]}}
+{"form": "t-hop-002", "style": "chatty", "q": "hey quick one, I always lose track of this family, who all are Juanita Solis's parents again?", "spans": {"people": ["Juanita Solis"], "steps": ["parents"]}}
+{"form": "t-hop-002", "style": "terse", "q": "juanita solis parents", "spans": {"people": ["juanita solis"], "steps": ["parents"]}}
+{"form": "t-hop-002", "style": "reworded", "q": "Juanita Solis is the daughter of which people?", "spans": {"people": ["Juanita Solis"], "steps": ["daughter of"]}}
+{"form": "t-hop-002", "style": "casual-names", "q": "who are juanita's mom and dad?", "spans": {"people": ["juanita"], "steps": ["mom and dad"]}}
+{"form": "t-hop-002", "style": "free", "q": "Tell me who Juanita Solis's folks are.", "spans": {"people": ["Juanita Solis"], "steps": ["folks"]}}
+{"form": "t-hop-003", "style": "plain", "q": "Who has Susan Mayer had an affair with?", "spans": {"people": ["Susan Mayer"], "steps": ["had an affair with"]}}
+{"form": "t-hop-003", "style": "chatty", "q": "ok be honest with me, who was Susan Mayer having an affair with over the course of the show?", "spans": {"people": ["Susan Mayer"], "steps": ["having an affair with"]}}
+{"form": "t-hop-003", "style": "terse", "q": "susan mayer affairs", "spans": {"people": ["susan mayer"], "steps": ["affairs"]}}
+{"form": "t-hop-003", "style": "reworded", "q": "With which people was Susan Mayer involved in an affair?", "spans": {"people": ["Susan Mayer"], "steps": ["involved in an affair"]}}
+{"form": "t-hop-003", "style": "casual-names", "q": "who did susie have affairs with?", "spans": {"people": ["susie"], "steps": ["have affairs with"]}}
+{"form": "t-hop-003", "style": "free", "q": "Who was the other party in an affair with Susan Mayer?", "spans": {"people": ["Susan Mayer"], "steps": ["in an affair with"]}}
+{"form": "t-hop-007", "style": "plain", "q": "Who was Angie Bolen in conflict with?", "spans": {"people": ["Angie Bolen"], "steps": ["in conflict with"]}}
+{"form": "t-hop-007", "style": "chatty", "q": "just got to the season with the Bolens and I'm curious, who all did Angie Bolen end up clashing with on the show?", "spans": {"people": ["Angie Bolen"], "steps": ["clashing with"]}}
+{"form": "t-hop-007", "style": "terse", "q": "angie bolen enemies list", "spans": {"people": ["angie bolen"], "steps": ["enemies"]}}
+{"form": "t-hop-007", "style": "reworded", "q": "Which characters were at odds with Angie Bolen?", "spans": {"people": ["Angie Bolen"], "steps": ["at odds with"]}}
+{"form": "t-hop-007", "style": "casual-names", "q": "who was angela deluca feuding with?", "spans": {"people": ["angela deluca"], "steps": ["feuding with"]}}
+{"form": "t-hop-007", "style": "free", "q": "Give me everyone who counts as a foe of Angie Bolen.", "spans": {"people": ["Angie Bolen"], "steps": ["foe"]}}
+{"form": "t-hop-024", "style": "plain", "q": "Who has Patrick Logan dated?", "spans": {"people": ["Patrick Logan"], "steps": ["dated"]}}
+{"form": "t-hop-024", "style": "chatty", "q": "random question while I'm bingeing, who was Patrick Logan dating at any point?", "spans": {"people": ["Patrick Logan"], "steps": ["dating"]}}
+{"form": "t-hop-024", "style": "terse", "q": "patrick logan dating history", "spans": {"people": ["patrick logan"], "steps": ["dating"]}}
+{"form": "t-hop-024", "style": "reworded", "q": "Which people were once in a dating relationship with Patrick Logan?", "spans": {"people": ["Patrick Logan"], "steps": ["in a dating relationship with"]}}
+{"form": "t-hop-024", "style": "casual-names", "q": "who did patrick go out with?", "spans": {"people": ["patrick"], "steps": ["go out with"]}}
+{"form": "t-hop-024", "style": "free", "q": "Whose boyfriend was Patrick Logan?", "spans": {"people": ["Patrick Logan"], "steps": ["boyfriend"]}}
+{"form": "t-hop-048", "style": "plain", "q": "Who has Tom Scavo killed?", "spans": {"people": ["Tom Scavo"], "steps": ["killed"]}}
+{"form": "t-hop-048", "style": "chatty", "q": "ok this might sound silly, but who, if anybody, did Tom Scavo kill during the show?", "spans": {"people": ["Tom Scavo"], "steps": ["kill"]}}
+{"form": "t-hop-048", "style": "terse", "q": "tom scavo victims", "spans": {"people": ["tom scavo"], "steps": ["victims"]}}
+{"form": "t-hop-048", "style": "reworded", "q": "Which characters died at the hands of Tom Scavo?", "spans": {"people": ["Tom Scavo"], "steps": ["died at the hands of"]}}
+{"form": "t-hop-048", "style": "casual-names", "q": "who got killed by tommy?", "spans": {"people": ["tommy"], "steps": ["killed by"]}}
+{"form": "t-hop-048", "style": "free", "q": "Whose killer is Tom Scavo?", "spans": {"people": ["Tom Scavo"], "steps": ["killer"]}}
+{"form": "t-hop-053", "style": "plain", "q": "Which characters are enemies of Tom Scavo?", "spans": {"people": ["Tom Scavo"], "steps": ["enemies"]}}
+{"form": "t-hop-053", "style": "chatty", "q": "he seems like such a nice guy, so I'm wondering, who did Tom Scavo actually have bad blood with?", "spans": {"people": ["Tom Scavo"], "steps": ["bad blood with"]}}
+{"form": "t-hop-053", "style": "terse", "q": "tom scavo rivals and enemies", "spans": {"people": ["tom scavo"], "steps": ["rivals and enemies"]}}
+{"form": "t-hop-053", "style": "reworded", "q": "With whom was Tom Scavo on hostile terms?", "spans": {"people": ["Tom Scavo"], "steps": ["on hostile terms"]}}
+{"form": "t-hop-053", "style": "casual-names", "q": "who's tommy scavo been feuding with?", "spans": {"people": ["tommy scavo"], "steps": ["feuding with"]}}
+{"form": "t-hop-053", "style": "free", "q": "Show me Tom Scavo's foes.", "spans": {"people": ["Tom Scavo"], "steps": ["foes"]}}
+{"form": "t-hop-116", "style": "plain", "q": "Who are the sons and daughters of Jane Carlson?", "spans": {"people": ["Jane Carlson"], "steps": ["sons and daughters"]}}
+{"form": "t-hop-116", "style": "chatty", "q": "I only half paid attention when she showed up, who is Jane Carlson a mom to?", "spans": {"people": ["Jane Carlson"], "steps": ["mom to"]}}
+{"form": "t-hop-116", "style": "terse", "q": "jane carlson children", "spans": {"people": ["jane carlson"], "steps": ["children"]}}
+{"form": "t-hop-116", "style": "reworded", "q": "Jane Carlson is the parent of which characters?", "spans": {"people": ["Jane Carlson"], "steps": ["parent of"]}}
+{"form": "t-hop-116", "style": "casual-names", "q": "who are jane's kids?", "spans": {"people": ["jane"], "steps": ["kids"]}}
+{"form": "t-hop-116", "style": "free", "q": "Whose mother is Jane Carlson?", "spans": {"people": ["Jane Carlson"], "steps": ["mother"]}}
+{"form": "t-hop-132", "style": "plain", "q": "What sons or daughters does Claudia Sanchez have?", "spans": {"people": ["Claudia Sanchez"], "steps": ["sons or daughters"]}}
+{"form": "t-hop-132", "style": "chatty", "q": "wait I'm blanking here, which kids belong to Claudia Sanchez on the show?", "spans": {"people": ["Claudia Sanchez"], "steps": ["kids"]}}
+{"form": "t-hop-132", "style": "terse", "q": "claudia sanchez offspring", "spans": {"people": ["claudia sanchez"], "steps": ["offspring"]}}
+{"form": "t-hop-132", "style": "reworded", "q": "Who are the people that have Claudia Sanchez as a parent?", "spans": {"people": ["Claudia Sanchez"], "steps": ["parent"]}}
+{"form": "t-hop-132", "style": "casual-names", "q": "who are claudia's children?", "spans": {"people": ["claudia"], "steps": ["children"]}}
+{"form": "t-hop-132", "style": "free", "q": "I need the names of every child Claudia Sanchez has.", "spans": {"people": ["Claudia Sanchez"], "steps": ["child"]}}
+{"form": "t-hop-145", "style": "plain", "q": "Who were Grace Sanchez's relatives in season 6?", "spans": {"people": ["Grace Sanchez"], "steps": ["relatives"], "seasons": "season 6"}}
+{"form": "t-hop-145", "style": "chatty", "q": "so in the sixth season, when all that drama was going on, who counted as family to Grace Sanchez?", "spans": {"people": ["Grace Sanchez"], "steps": ["family"], "seasons": "the sixth season"}}
+{"form": "t-hop-145", "style": "terse", "q": "grace sanchez family s6", "spans": {"people": ["grace sanchez"], "steps": ["family"], "seasons": "s6"}}
+{"form": "t-hop-145", "style": "reworded", "q": "To which characters was Grace Sanchez related during season six?", "spans": {"people": ["Grace Sanchez"], "steps": ["related"], "seasons": "season six"}}
+{"form": "t-hop-145", "style": "casual-names", "q": "who are grace's kin in season 6?", "spans": {"people": ["grace"], "steps": ["kin"], "seasons": "season 6"}}
+{"form": "t-hop-145", "style": "free", "q": "Season 6 only: list Grace Sanchez's family members.", "spans": {"people": ["Grace Sanchez"], "steps": ["family members"], "seasons": "Season 6"}}
+{"form": "t-chain2-002", "style": "plain", "q": "Who are the ex-husbands and ex-wives of the people Tom Scavo worked for?", "spans": {"people": ["Tom Scavo"], "steps": ["worked for", "ex-husbands and ex-wives"]}}
+{"form": "t-chain2-002", "style": "chatty", "q": "ok weird one: thinking about everybody Tom Scavo has had as a boss, who did those people get divorced from?", "spans": {"people": ["Tom Scavo"], "steps": ["boss", "divorced from"]}}
+{"form": "t-chain2-002", "style": "terse", "q": "tom scavo bosses ex spouses", "spans": {"people": ["tom scavo"], "steps": ["bosses", "ex spouses"]}}
+{"form": "t-chain2-002", "style": "reworded", "q": "Which people were once married to, and are now divorced from, someone who employed Tom Scavo?", "spans": {"people": ["Tom Scavo"], "steps": ["employed", "divorced from"]}}
+{"form": "t-chain2-002", "style": "casual-names", "q": "who are tommy's bosses' ex-wives or ex-husbands?", "spans": {"people": ["tommy"], "steps": ["bosses", "ex-wives or ex-husbands"]}}
+{"form": "t-chain2-002", "style": "free", "q": "Tom Scavo's employers: show me who they divorced.", "spans": {"people": ["Tom Scavo"], "steps": ["employers", "divorced"]}}
+{"form": "t-chain2-026", "style": "plain", "q": "From season 6 onward, who were the bosses of Katherine Mayfair's enemies?", "spans": {"people": ["Katherine Mayfair"], "steps": ["enemies", "bosses"], "seasons": "season 6 onward"}}
+{"form": "t-chain2-026", "style": "chatty", "q": "I'm on the last stretch now and wondering, the people Katherine Mayfair was feuding with, who were they working for in seasons 6 through 8?", "spans": {"people": ["Katherine Mayfair"], "steps": ["feuding with", "working for"], "seasons": "seasons 6 through 8"}}
+{"form": "t-chain2-026", "style": "terse", "q": "katherine mayfair enemies employers s6-8", "spans": {"people": ["katherine mayfair"], "steps": ["enemies", "employers"], "seasons": "s6-8"}}
+{"form": "t-chain2-026", "style": "reworded", "q": "Counting only what happened after season 5, which people had someone at odds with Katherine Mayfair on their payroll?", "spans": {"people": ["Katherine Mayfair"], "steps": ["at odds with", "on their payroll"], "seasons": "after season 5"}}
+{"form": "t-chain2-026", "style": "casual-names", "q": "who did kathy's enemies work for from season 6 on?", "spans": {"people": ["kathy"], "steps": ["enemies", "work for"], "seasons": "season 6 on"}}
+{"form": "t-chain2-026", "style": "free", "q": "Katherine Mayfair had her share of foes. In the last three seasons, who employed them?", "spans": {"people": ["Katherine Mayfair"], "steps": ["foes", "employed"], "seasons": "the last three seasons"}}
+{"form": "t-chain2-028", "style": "plain", "q": "Who did the people Tom Scavo married have affairs with?", "spans": {"people": ["Tom Scavo"], "steps": ["married", "have affairs with"]}}
+{"form": "t-chain2-028", "style": "chatty", "q": "ok so there was cheating drama in that household iirc, who was anyone married to Tom Scavo having an affair with?", "spans": {"people": ["Tom Scavo"], "steps": ["married to", "having an affair with"]}}
+{"form": "t-chain2-028", "style": "terse", "q": "tom scavo spouses affair partners", "spans": {"people": ["tom scavo"], "steps": ["spouses", "affair partners"]}}
+{"form": "t-chain2-028", "style": "reworded", "q": "With whom did anyone wed to Tom Scavo carry on an affair?", "spans": {"people": ["Tom Scavo"], "steps": ["wed to", "carry on an affair"]}}
+{"form": "t-chain2-028", "style": "casual-names", "q": "who was tommy's spouse having affairs with?", "spans": {"people": ["tommy"], "steps": ["spouse", "having affairs with"]}}
+{"form": "t-chain2-028", "style": "free", "q": "Tom Scavo has been married. Whoever that was to, tell me who they had an affair with.", "spans": {"people": ["Tom Scavo"], "steps": ["been married", "had an affair with"]}}

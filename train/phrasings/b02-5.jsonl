@@ -1,0 +1,72 @@
+{"form": "t-rank-051", "style": "plain", "q": "Who has the most colleagues in seasons 5 through 8?", "spans": {"steps": ["colleagues"], "seasons": "seasons 5 through 8", "cue": "the most"}}
+{"form": "t-rank-051", "style": "chatty", "q": "so many people got jobs later in the show, I'm wondering who worked alongside the most people from season 5 onward?", "spans": {"steps": ["worked alongside"], "seasons": "season 5 onward", "cue": "the most"}}
+{"form": "t-rank-051", "style": "terse", "q": "most coworkers season 5-8", "spans": {"steps": ["coworkers"], "seasons": "season 5-8", "cue": "most"}}
+{"form": "t-rank-051", "style": "reworded", "q": "After season 4, which character had more coworkers and business partners than anyone else?", "spans": {"steps": ["coworkers and business partners"], "seasons": "After season 4", "cue": "more"}}
+{"form": "t-rank-051", "style": "casual-names", "q": "Which person on the show has the most co-workers from season 5 on?", "spans": {"steps": ["co-workers"], "seasons": "season 5 on", "cue": "the most"}}
+{"form": "t-rank-051", "style": "free", "q": "Show me whoever tops the list for workmates, season 5 to season 8.", "spans": {"steps": ["workmates"], "seasons": "season 5 to season 8", "cue": "tops"}}
+{"form": "t-none-004", "style": "plain", "q": "Which housewives never had an affair?", "spans": {"group": "housewives", "steps": ["affair"], "cue": "never"}}
+{"form": "t-none-004", "style": "chatty", "q": "feels like everyone on this show cheats, so which of the housewives actually have no affairs to their name?", "spans": {"group": "housewives", "steps": ["affairs"], "cue": "no"}}
+{"form": "t-none-004", "style": "terse", "q": "housewives without affairs", "spans": {"group": "housewives", "steps": ["affairs"], "cue": "without"}}
+{"form": "t-none-004", "style": "reworded", "q": "Among the housewives, who are the ones that haven't been in an affair with anybody?", "spans": {"group": "housewives", "steps": ["in an affair with"], "cue": "haven't"}}
+{"form": "t-none-004", "style": "casual-names", "q": "Which of the leading ladies have no affair partners?", "spans": {"group": "leading ladies", "steps": ["affair partners"], "cue": "no"}}
+{"form": "t-none-004", "style": "free", "q": "Show me the housewives with zero affair partners.", "spans": {"group": "housewives", "steps": ["affair partners"], "cue": "zero"}}
+{"form": "t-grouplist-009", "style": "plain", "q": "Who are all the people the housewives have gone out with?", "spans": {"group": "housewives", "steps": ["gone out with"]}}
+{"form": "t-grouplist-009", "style": "chatty", "q": "I want the complete rundown for a rewatch podcast, who has any one of the housewives dated over the whole show?", "spans": {"group": "housewives", "steps": ["dated"]}}
+{"form": "t-grouplist-009", "style": "terse", "q": "housewives dating partners list", "spans": {"group": "housewives", "steps": ["dating partners"]}}
+{"form": "t-grouplist-009", "style": "reworded", "q": "Which characters have been a boyfriend or girlfriend to one or more of the housewives?", "spans": {"group": "housewives", "steps": ["boyfriend or girlfriend"]}}
+{"form": "t-grouplist-009", "style": "casual-names", "q": "Who did the main women of the show date?", "spans": {"group": "main women", "steps": ["date"]}}
+{"form": "t-grouplist-009", "style": "free", "q": "Give me everybody the housewives were seeing, all in one list.", "spans": {"group": "housewives", "steps": ["seeing"]}}
+{"form": "t-grouplist-025", "style": "plain", "q": "Who have the housewives worked with?", "spans": {"group": "housewives", "steps": ["worked with"]}}
+{"form": "t-grouplist-025", "style": "chatty", "q": "between all their different jobs and businesses, who ended up being coworkers or business partners of the housewives?", "spans": {"group": "housewives", "steps": ["coworkers or business partners"]}}
+{"form": "t-grouplist-025", "style": "terse", "q": "housewives colleagues list", "spans": {"group": "housewives", "steps": ["colleagues"]}}
+{"form": "t-grouplist-025", "style": "reworded", "q": "Which characters have shared a workplace or a business with any of the housewives?", "spans": {"group": "housewives", "steps": ["shared a workplace or a business with"]}}
+{"form": "t-grouplist-025", "style": "casual-names", "q": "Who are the coworkers of the leading ladies?", "spans": {"group": "leading ladies", "steps": ["coworkers"]}}
+{"form": "t-grouplist-025", "style": "free", "q": "List the workmates of the housewives, every one of them together.", "spans": {"group": "housewives", "steps": ["workmates"]}}
+{"form": "t-grouplist-030", "style": "plain", "q": "Who were the housewives' bosses?", "spans": {"group": "housewives", "steps": ["bosses"]}}
+{"form": "t-grouplist-030", "style": "chatty", "q": "they all had jobs at some point I think, so who did the housewives end up working for?", "spans": {"group": "housewives", "steps": ["working for"]}}
+{"form": "t-grouplist-030", "style": "terse", "q": "housewives employers", "spans": {"group": "housewives", "steps": ["employers"]}}
+{"form": "t-grouplist-030", "style": "reworded", "q": "Which characters have employed any of the housewives?", "spans": {"group": "housewives", "steps": ["employed"]}}
+{"form": "t-grouplist-030", "style": "casual-names", "q": "Who have the main ladies of the show worked for?", "spans": {"group": "main ladies", "steps": ["worked for"]}}
+{"form": "t-grouplist-030", "style": "free", "q": "Show me everyone the housewives answered to at a job.", "spans": {"group": "housewives", "steps": ["answered to"]}}
+{"form": "t-characters-038", "style": "plain", "q": "Which kids appear in seasons 3 through 8?", "spans": {"group": "kids", "seasons": "seasons 3 through 8"}}
+{"form": "t-characters-038", "style": "chatty", "q": "I'm making a cheat sheet for my mom, who are all the kids on the show from season 3 onward?", "spans": {"group": "kids", "seasons": "season 3 onward"}}
+{"form": "t-characters-038", "style": "terse", "q": "kids characters s3-8", "spans": {"group": "kids", "seasons": "s3-8"}}
+{"form": "t-characters-038", "style": "reworded", "q": "Name the children who show up after season 2.", "spans": {"group": "children", "seasons": "after season 2"}}
+{"form": "t-characters-038", "style": "casual-names", "q": "Who are the children and teens from season 3 on?", "spans": {"group": "children and teens", "seasons": "season 3 on"}}
+{"form": "t-characters-038", "style": "free", "q": "List every kid that's around in season 3 or later.", "spans": {"group": "kid", "seasons": "season 3 or later"}}
+{"form": "t-relationships-008", "style": "plain", "q": "Which characters were coworkers in seasons 6 through 8?", "spans": {"steps": ["coworkers"], "seasons": "seasons 6 through 8"}}
+{"form": "t-relationships-008", "style": "chatty", "q": "trying to map out the work stuff late in the show, who worked together from season 6 onward?", "spans": {"steps": ["worked together"], "seasons": "season 6 onward"}}
+{"form": "t-relationships-008", "style": "terse", "q": "coworker relationships s6-8", "spans": {"steps": ["coworker"], "seasons": "s6-8"}}
+{"form": "t-relationships-008", "style": "reworded", "q": "After season 5, which pairs of characters were colleagues of one another?", "spans": {"steps": ["colleagues"], "seasons": "After season 5"}}
+{"form": "t-relationships-008", "style": "casual-names", "q": "What are all the co-worker pairings from season 6 on?", "spans": {"steps": ["co-worker"], "seasons": "season 6 on"}}
+{"form": "t-relationships-008", "style": "free", "q": "Show me who was whose workmate, season 6 to season 8.", "spans": {"steps": ["workmate"], "seasons": "season 6 to season 8"}}
+{"form": "t-relationships-014", "style": "plain", "q": "Which couples were dating from season 6 onward?", "spans": {"steps": ["dating"], "seasons": "season 6 onward"}}
+{"form": "t-relationships-014", "style": "chatty", "q": "I need a refresher on the love lives in the back half, who was going out with who in seasons 6 through 8?", "spans": {"steps": ["going out with"], "seasons": "seasons 6 through 8"}}
+{"form": "t-relationships-014", "style": "terse", "q": "dating relationships seasons 6-8", "spans": {"steps": ["dating"], "seasons": "seasons 6-8"}}
+{"form": "t-relationships-014", "style": "reworded", "q": "List every pair of characters who were seeing each other after season 5.", "spans": {"steps": ["seeing each other"], "seasons": "after season 5"}}
+{"form": "t-relationships-014", "style": "casual-names", "q": "What are all the boyfriend/girlfriend relationships from season 6 on?", "spans": {"steps": ["boyfriend/girlfriend"], "seasons": "season 6 on"}}
+{"form": "t-relationships-014", "style": "free", "q": "Who dated whom? Just season 6, 7 and 8 please.", "spans": {"steps": ["dated"], "seasons": "season 6, 7 and 8"}}
+{"form": "t-relationships-021", "style": "plain", "q": "Who killed whom in seasons 3 and 8?", "spans": {"steps": ["killed"], "seasons": "seasons 3 and 8"}}
+{"form": "t-relationships-021", "style": "chatty", "q": "ok morbid curiosity, what were all the killings that happened in season 3 or season 8?", "spans": {"steps": ["killings"], "seasons": "season 3 or season 8"}}
+{"form": "t-relationships-021", "style": "terse", "q": "killings s3 and s8", "spans": {"steps": ["killings"], "seasons": "s3 and s8"}}
+{"form": "t-relationships-021", "style": "reworded", "q": "Which characters were killed, and by whom, during the third and eighth seasons?", "spans": {"steps": ["killed"], "seasons": "the third and eighth seasons"}}
+{"form": "t-relationships-021", "style": "casual-names", "q": "List every case of someone killing someone in seasons 3 and 8.", "spans": {"steps": ["killing"], "seasons": "seasons 3 and 8"}}
+{"form": "t-relationships-021", "style": "free", "q": "Seasons 3 and 8 only. Show me each killer with their victim.", "spans": {"steps": ["killer"], "seasons": "Seasons 3 and 8"}}
+{"form": "t-relationships-033", "style": "plain", "q": "Which rivalries were there in seasons 5 through 8?", "spans": {"steps": ["rivalries"], "seasons": "seasons 5 through 8"}}
+{"form": "t-relationships-033", "style": "chatty", "q": "the later seasons had so much competition going on, can you tell me who was rivals with who from season 5 onward?", "spans": {"steps": ["rivals with"], "seasons": "season 5 onward"}}
+{"form": "t-relationships-033", "style": "terse", "q": "rival relationships s5-8", "spans": {"steps": ["rival"], "seasons": "s5-8"}}
+{"form": "t-relationships-033", "style": "reworded", "q": "After season 4, which pairs of characters were one another's rivals?", "spans": {"steps": ["rivals"], "seasons": "After season 4"}}
+{"form": "t-relationships-033", "style": "casual-names", "q": "Which characters had a rivalry going from season 5 on?", "spans": {"steps": ["rivalry"], "seasons": "season 5 on"}}
+{"form": "t-relationships-033", "style": "free", "q": "Show me every rivalry on record. Season 5 or later only.", "spans": {"steps": ["rivalry"], "seasons": "Season 5 or later"}}
+{"form": "t-kin-007", "style": "plain", "q": "Who are the brothers and sisters of Bradley Scott?", "spans": {"people": ["Bradley Scott"], "steps": ["brothers and sisters"]}}
+{"form": "t-kin-007", "style": "chatty", "q": "minor character question, I know, but who are Bradley Scott's siblings on the show?", "spans": {"people": ["Bradley Scott"], "steps": ["siblings"]}}
+{"form": "t-kin-007", "style": "terse", "q": "bradley scott siblings", "spans": {"people": ["bradley scott"], "steps": ["siblings"]}}
+{"form": "t-kin-007", "style": "reworded", "q": "Which characters is Bradley Scott a brother to?", "spans": {"people": ["Bradley Scott"], "steps": ["brother to"]}}
+{"form": "t-kin-007", "style": "casual-names", "q": "Who are bradley's brothers or sisters?", "spans": {"people": ["bradley"], "steps": ["brothers or sisters"]}}
+{"form": "t-kin-007", "style": "free", "q": "Bradley Scott's family tree, sibling level. Who's there?", "spans": {"people": ["Bradley Scott"], "steps": ["sibling"]}}
+{"form": "t-kin-023", "style": "plain", "q": "Who does Alex Cominis have as grandchildren?", "spans": {"people": ["Alex Cominis"], "steps": ["grandchildren"]}}
+{"form": "t-kin-023", "style": "chatty", "q": "might be a silly question since he's young, but who would be Alex Cominis's grandsons and granddaughters going by the family tree?", "spans": {"people": ["Alex Cominis"], "steps": ["grandsons and granddaughters"]}}
+{"form": "t-kin-023", "style": "terse", "q": "alex cominis grandchildren", "spans": {"people": ["alex cominis"], "steps": ["grandchildren"]}}
+{"form": "t-kin-023", "style": "reworded", "q": "To which characters is Alex Cominis a grandparent?", "spans": {"people": ["Alex Cominis"], "steps": ["grandparent"]}}
+{"form": "t-kin-023", "style": "casual-names", "q": "Who are alex's grandkids?", "spans": {"people": ["alex"], "steps": ["grandkids"]}}
+{"form": "t-kin-023", "style": "free", "q": "Whose grandfather is Alex Cominis?", "spans": {"people": ["Alex Cominis"], "steps": ["grandfather"]}}

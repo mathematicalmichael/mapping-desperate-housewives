@@ -1,0 +1,72 @@
+{"form": "t-kin-036", "style": "plain", "q": "Who are the grandsons and granddaughters of Carlos Solis?", "spans": {"people": ["Carlos Solis"], "steps": ["grandsons and granddaughters"]}}
+{"form": "t-kin-036", "style": "chatty", "q": "this might be a silly one, but who would Carlos Solis's grandkids be on the show?", "spans": {"people": ["Carlos Solis"], "steps": ["grandkids"]}}
+{"form": "t-kin-036", "style": "terse", "q": "carlos solis grandchildren", "spans": {"people": ["carlos solis"], "steps": ["grandchildren"]}}
+{"form": "t-kin-036", "style": "reworded", "q": "Carlos Solis is a grandfather to which characters?", "spans": {"people": ["Carlos Solis"], "steps": ["grandfather"]}}
+{"form": "t-kin-036", "style": "casual-names", "q": "who are carlos' grandbabies?", "spans": {"people": ["carlos"], "steps": ["grandbabies"]}}
+{"form": "t-kin-036", "style": "free", "q": "Whose grandpa is Carlos Solis?", "spans": {"people": ["Carlos Solis"], "steps": ["grandpa"]}}
+{"form": "t-kin-042", "style": "plain", "q": "Which characters are grandchildren of Julie Mayer?", "spans": {"people": ["Julie Mayer"], "steps": ["grandchildren"]}}
+{"form": "t-kin-042", "style": "chatty", "q": "I'm filling in a family tree and want every branch covered, so who would be listed as Julie Mayer's grandkids?", "spans": {"people": ["Julie Mayer"], "steps": ["grandkids"]}}
+{"form": "t-kin-042", "style": "terse", "q": "julie mayer children's children", "spans": {"people": ["julie mayer"], "steps": ["children's children"]}}
+{"form": "t-kin-042", "style": "reworded", "q": "Julie Mayer is a grandmother to whom?", "spans": {"people": ["Julie Mayer"], "steps": ["grandmother"]}}
+{"form": "t-kin-042", "style": "casual-names", "q": "who are julies grand kids", "spans": {"people": ["julie"], "steps": ["grand kids"]}}
+{"form": "t-kin-042", "style": "free", "q": "Go two generations down from Julie Mayer. Who's there?", "spans": {"people": ["Julie Mayer"], "steps": ["two generations down"]}}
+{"form": "t-yesno-006", "style": "plain", "q": "Is MJ Delfino a relative of Susan Mayer?", "spans": {"people": ["MJ Delfino", "Susan Mayer"], "steps": ["relative"]}}
+{"form": "t-yesno-006", "style": "chatty", "q": "ok dumb question probably, but are MJ Delfino and Susan Mayer actually related, by blood or marriage or whatever?", "spans": {"people": ["MJ Delfino", "Susan Mayer"], "steps": ["related"]}}
+{"form": "t-yesno-006", "style": "terse", "q": "mj delfino susan mayer same family", "spans": {"people": ["mj delfino", "susan mayer"], "steps": ["family"]}}
+{"form": "t-yesno-006", "style": "reworded", "q": "Does a family tie exist between Susan Mayer and MJ Delfino?", "spans": {"people": ["MJ Delfino", "Susan Mayer"], "steps": ["family tie"]}}
+{"form": "t-yesno-006", "style": "casual-names", "q": "is m.j. kin to susie?", "spans": {"people": ["m.j.", "susie"], "steps": ["kin"]}}
+{"form": "t-yesno-006", "style": "free", "q": "MJ Delfino and Susan Mayer. Relatives, yes or no?", "spans": {"people": ["MJ Delfino", "Susan Mayer"], "steps": ["Relatives"]}}
+{"form": "t-yesno-014", "style": "plain", "q": "Did Adam Mayfair and Sylvia Greene have an affair?", "spans": {"people": ["Adam Mayfair", "Sylvia Greene"], "steps": ["have an affair"]}}
+{"form": "t-yesno-014", "style": "chatty", "q": "I remember some accusation flying around, so was Adam Mayfair really having an affair with Sylvia Greene?", "spans": {"people": ["Adam Mayfair", "Sylvia Greene"], "steps": ["having an affair with"]}}
+{"form": "t-yesno-014", "style": "terse", "q": "adam mayfair affair with sylvia greene true or false", "spans": {"people": ["adam mayfair", "sylvia greene"], "steps": ["affair with"]}}
+{"form": "t-yesno-014", "style": "reworded", "q": "Was Sylvia Greene at any time involved in an affair with Adam Mayfair?", "spans": {"people": ["Adam Mayfair", "Sylvia Greene"], "steps": ["involved in an affair with"]}}
+{"form": "t-yesno-014", "style": "casual-names", "q": "did dr. mayfair have an affair with sylvia?", "spans": {"people": ["dr. mayfair", "sylvia"], "steps": ["have an affair with"]}}
+{"form": "t-yesno-014", "style": "free", "q": "Adam Mayfair and Sylvia Greene: affair or no affair?", "spans": {"people": ["Adam Mayfair", "Sylvia Greene"], "steps": ["affair"]}}
+{"form": "t-yesno-019", "style": "plain", "q": "Has Karen McCluskey ever had an affair with Noah Taylor?", "spans": {"people": ["Karen McCluskey", "Noah Taylor"], "steps": ["had an affair with"]}}
+{"form": "t-yesno-019", "style": "chatty", "q": "this one came up in a group chat and nobody knew, was there an affair between Karen McCluskey and Noah Taylor at some point?", "spans": {"people": ["Karen McCluskey", "Noah Taylor"], "steps": ["affair"]}}
+{"form": "t-yesno-019", "style": "terse", "q": "did karen mccluskey noah taylor have affair", "spans": {"people": ["karen mccluskey", "noah taylor"], "steps": ["have affair"]}}
+{"form": "t-yesno-019", "style": "reworded", "q": "Were Noah Taylor and Karen McCluskey ever partners in an affair?", "spans": {"people": ["Karen McCluskey", "Noah Taylor"], "steps": ["partners in an affair"]}}
+{"form": "t-yesno-019", "style": "casual-names", "q": "were mrs mccluskey and noah having an affair?", "spans": {"people": ["mrs mccluskey", "noah"], "steps": ["having an affair"]}}
+{"form": "t-yesno-019", "style": "free", "q": "Is it true that Karen McCluskey carried on an affair with Noah Taylor?", "spans": {"people": ["Karen McCluskey", "Noah Taylor"], "steps": ["carried on an affair with"]}}
+{"form": "t-yesno-030", "style": "plain", "q": "Was Eddie Orlofsky ever an enemy of Julie Mayer?", "spans": {"people": ["Eddie Orlofsky", "Julie Mayer"], "steps": ["enemy"]}}
+{"form": "t-yesno-030", "style": "chatty", "q": "I'm fuzzy on the details of that storyline, were Eddie Orlofsky and Julie Mayer in conflict with each other at any point?", "spans": {"people": ["Eddie Orlofsky", "Julie Mayer"], "steps": ["in conflict with"]}}
+{"form": "t-yesno-030", "style": "terse", "q": "eddie orlofsky julie mayer enemies", "spans": {"people": ["eddie orlofsky", "julie mayer"], "steps": ["enemies"]}}
+{"form": "t-yesno-030", "style": "reworded", "q": "Did Julie Mayer and Eddie Orlofsky ever stand at odds with one another?", "spans": {"people": ["Eddie Orlofsky", "Julie Mayer"], "steps": ["at odds with"]}}
+{"form": "t-yesno-030", "style": "casual-names", "q": "did eddie and julie have beef?", "spans": {"people": ["eddie", "julie"], "steps": ["have beef"]}}
+{"form": "t-yesno-030", "style": "free", "q": "Yes or no, were Eddie Orlofsky and Julie Mayer foes at some point?", "spans": {"people": ["Eddie Orlofsky", "Julie Mayer"], "steps": ["foes"]}}
+{"form": "t-yesno-036", "style": "plain", "q": "Is Karl Mayer friends with John Rowland?", "spans": {"people": ["Karl Mayer", "John Rowland"], "steps": ["friends with"]}}
+{"form": "t-yesno-036", "style": "chatty", "q": "can't remember if they even shared a scene, but were Karl Mayer and John Rowland ever friends on the show?", "spans": {"people": ["Karl Mayer", "John Rowland"], "steps": ["friends"]}}
+{"form": "t-yesno-036", "style": "terse", "q": "karl mayer john rowland friendship", "spans": {"people": ["karl mayer", "john rowland"], "steps": ["friendship"]}}
+{"form": "t-yesno-036", "style": "reworded", "q": "Would John Rowland be counted among the pals of Karl Mayer?", "spans": {"people": ["Karl Mayer", "John Rowland"], "steps": ["pals"]}}
+{"form": "t-yesno-036", "style": "casual-names", "q": "are karl and john buddies?", "spans": {"people": ["karl", "john"], "steps": ["buddies"]}}
+{"form": "t-yesno-036", "style": "free", "q": "Karl Mayer, John Rowland. Friends? Yes or no.", "spans": {"people": ["Karl Mayer", "John Rowland"], "steps": ["Friends"]}}
+{"form": "t-yesno-038", "style": "plain", "q": "Is Angie Bolen a relative of Nick Bolen in season 8?", "spans": {"people": ["Angie Bolen", "Nick Bolen"], "steps": ["relative"], "seasons": "season 8"}}
+{"form": "t-yesno-038", "style": "chatty", "q": "ok jumping ahead for a sec, are Angie Bolen and Nick Bolen family in the eighth season?", "spans": {"people": ["Angie Bolen", "Nick Bolen"], "steps": ["family"], "seasons": "the eighth season"}}
+{"form": "t-yesno-038", "style": "terse", "q": "angie bolen nick bolen related season 8", "spans": {"people": ["angie bolen", "nick bolen"], "steps": ["related"], "seasons": "season 8"}}
+{"form": "t-yesno-038", "style": "reworded", "q": "During season eight, does any family tie link Nick Bolen to Angie Bolen?", "spans": {"people": ["Angie Bolen", "Nick Bolen"], "steps": ["family tie"], "seasons": "season eight"}}
+{"form": "t-yesno-038", "style": "casual-names", "q": "are angie and dominick related in s8?", "spans": {"people": ["angie", "dominick"], "steps": ["related"], "seasons": "s8"}}
+{"form": "t-yesno-038", "style": "free", "q": "Season 8. Angie Bolen and Nick Bolen. Kin or not?", "spans": {"people": ["Angie Bolen", "Nick Bolen"], "steps": ["Kin"], "seasons": "Season 8"}}
+{"form": "t-yesno-041", "style": "plain", "q": "Are Chloe and Jane Carlson relatives of each other?", "spans": {"people": ["Chloe", "Jane Carlson"], "steps": ["relatives"]}}
+{"form": "t-yesno-041", "style": "chatty", "q": "I only caught a couple of her episodes, so help me out, is Chloe part of Jane Carlson's family?", "spans": {"people": ["Chloe", "Jane Carlson"], "steps": ["family"]}}
+{"form": "t-yesno-041", "style": "terse", "q": "chloe jane carlson family relation", "spans": {"people": ["chloe", "jane carlson"], "steps": ["family relation"]}}
+{"form": "t-yesno-041", "style": "reworded", "q": "Do Jane Carlson and Chloe share a family connection?", "spans": {"people": ["Chloe", "Jane Carlson"], "steps": ["family connection"]}}
+{"form": "t-yesno-041", "style": "casual-names", "q": "is chloe related to jane?", "spans": {"people": ["chloe", "jane"], "steps": ["related"]}}
+{"form": "t-yesno-041", "style": "free", "q": "Tell me yes or no: are Chloe and Jane Carlson kin?", "spans": {"people": ["Chloe", "Jane Carlson"], "steps": ["kin"]}}
+{"form": "t-topic-001", "style": "plain", "q": "Which characters bonded over shared guilt about a death?", "spans": {"topic": "shared guilt"}}
+{"form": "t-topic-001", "style": "chatty", "q": "there's a storyline where a death weighs on a couple of them and brings them closer, I can't place it, so who was sharing that guilt?", "spans": {"topic": "guilt"}}
+{"form": "t-topic-001", "style": "terse", "q": "friends bonding over guilt about a death", "spans": {"topic": "guilt about a death"}}
+{"form": "t-topic-001", "style": "reworded", "q": "By whom was the burden of guilt for someone's death carried together?", "spans": {"topic": "guilt"}}
+{"form": "t-topic-001", "style": "casual-names", "q": "who on the show had a guilty conscience about somebody dying?", "spans": {"topic": "guilty conscience"}}
+{"form": "t-topic-001", "style": "free", "q": "Remorse over a death brought some characters closer. Who were they?", "spans": {"topic": "Remorse"}}
+{"form": "t-topic-007", "style": "plain", "q": "Who lost their virginity as a teenager on the show?", "spans": {"topic": "lost their virginity"}}
+{"form": "t-topic-007", "style": "chatty", "q": "I vaguely remember a reveal about something that happened to a teenager years before, so who was involved in that whole virginity storyline?", "spans": {"topic": "virginity"}}
+{"form": "t-topic-007", "style": "terse", "q": "lost virginity as teenager who", "spans": {"topic": "lost virginity"}}
+{"form": "t-topic-007", "style": "reworded", "q": "Which pair of characters does the story of a teenage first sexual experience involve?", "spans": {"topic": "first sexual experience"}}
+{"form": "t-topic-007", "style": "casual-names", "q": "who had their first time as a teen?", "spans": {"topic": "first time"}}
+{"form": "t-topic-007", "style": "free", "q": "A visit twelve years later ended with two people sleeping together again. Who were they?", "spans": {"topic": "sleeping together"}}
+{"form": "t-topic-055", "style": "plain", "q": "Who conspired to get a woman back together with her ex-husband?", "spans": {"topic": "conspired"}}
+{"form": "t-topic-055", "style": "chatty", "q": "there was this plot where an ex-wife got help trying to win her husband back, so who was in on that scheme?", "spans": {"topic": "scheme"}}
+{"form": "t-topic-055", "style": "terse", "q": "mother matchmaking son marriage who", "spans": {"topic": "matchmaking"}}
+{"form": "t-topic-055", "style": "reworded", "q": "Between which characters was a plot hatched to reunite a divorced couple?", "spans": {"topic": "plot"}}
+{"form": "t-topic-055", "style": "casual-names", "q": "who was in cahoots to get exes back together?", "spans": {"topic": "in cahoots"}}
+{"form": "t-topic-055", "style": "free", "q": "Somebody arranged a marriage for her son and later tried to patch it back up. Who was that?", "spans": {"topic": "arranged a marriage"}}

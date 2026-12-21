@@ -1,0 +1,72 @@
+{"form": "t-kin-047", "style": "plain", "q": "Who are the brothers and sisters of Renee Perry?", "spans": {"people": ["Renee Perry"], "steps": ["brothers and sisters"]}}
+{"form": "t-kin-047", "style": "chatty", "q": "we never hear much about her family, so who are Renee Perry's siblings, half and step ones included?", "spans": {"people": ["Renee Perry"], "steps": ["siblings"]}}
+{"form": "t-kin-047", "style": "terse", "q": "renee perry siblings", "spans": {"people": ["renee perry"], "steps": ["siblings"]}}
+{"form": "t-kin-047", "style": "reworded", "q": "Which people stand in a sibling relationship to Renee Perry?", "spans": {"people": ["Renee Perry"], "steps": ["sibling"]}}
+{"form": "t-kin-047", "style": "casual-names", "q": "Who are Renee's sibs?", "spans": {"people": ["Renee"], "steps": ["sibs"]}}
+{"form": "t-kin-047", "style": "free", "q": "Whose sister is Renee Perry?", "spans": {"people": ["Renee Perry"], "steps": ["sister"]}}
+{"form": "t-yesno-003", "style": "plain", "q": "Was Lila Dash killed by Susan Mayer?", "spans": {"people": ["Susan Mayer", "Lila Dash"], "steps": ["killed by"]}}
+{"form": "t-yesno-003", "style": "chatty", "q": "wait I'm confused about the backstory, is it true that Susan Mayer killed Lila Dash?", "spans": {"people": ["Susan Mayer", "Lila Dash"], "steps": ["killed"]}}
+{"form": "t-yesno-003", "style": "terse", "q": "did susan mayer kill lila dash", "spans": {"people": ["susan mayer", "lila dash"], "steps": ["kill"]}}
+{"form": "t-yesno-003", "style": "reworded", "q": "Did Lila Dash die at the hands of Susan Mayer?", "spans": {"people": ["Susan Mayer", "Lila Dash"], "steps": ["die at the hands of"]}}
+{"form": "t-yesno-003", "style": "casual-names", "q": "did susan kill lila?", "spans": {"people": ["susan", "lila"], "steps": ["kill"]}}
+{"form": "t-yesno-003", "style": "free", "q": "Quick yes or no: is Susan Mayer Lila Dash's killer?", "spans": {"people": ["Susan Mayer", "Lila Dash"], "steps": ["killer"]}}
+{"form": "t-yesno-010", "style": "plain", "q": "Did Noah Taylor and Zach Young ever become enemies?", "spans": {"people": ["Noah Taylor", "Zach Young"], "steps": ["enemies"]}}
+{"form": "t-yesno-010", "style": "chatty", "q": "ok so those two had a complicated thing going on, but were Zach Young and Noah Taylor ever actually enemies?", "spans": {"people": ["Noah Taylor", "Zach Young"], "steps": ["enemies"]}}
+{"form": "t-yesno-010", "style": "terse", "q": "noah taylor zach young enemies yes or no", "spans": {"people": ["noah taylor", "zach young"], "steps": ["enemies"]}}
+{"form": "t-yesno-010", "style": "reworded", "q": "Have Noah Taylor and Zach Young at any time stood against each other as foes?", "spans": {"people": ["Noah Taylor", "Zach Young"], "steps": ["foes"]}}
+{"form": "t-yesno-010", "style": "casual-names", "q": "Was Noah ever an enemy of Zach?", "spans": {"people": ["Noah", "Zach"], "steps": ["enemy"]}}
+{"form": "t-yesno-010", "style": "free", "q": "Noah Taylor versus Zach Young: was there bad blood between them?", "spans": {"people": ["Noah Taylor", "Zach Young"], "steps": ["bad blood"]}}
+{"form": "t-yesno-012", "style": "plain", "q": "Was Libby Collins ever married to Karen McCluskey?", "spans": {"people": ["Libby Collins", "Karen McCluskey"], "steps": ["married to"]}}
+{"form": "t-yesno-012", "style": "chatty", "q": "this might be a dumb question, but did Karen McCluskey and Libby Collins ever get married to each other?", "spans": {"people": ["Libby Collins", "Karen McCluskey"], "steps": ["married"]}}
+{"form": "t-yesno-012", "style": "terse", "q": "libby collins karen mccluskey married", "spans": {"people": ["libby collins", "karen mccluskey"], "steps": ["married"]}}
+{"form": "t-yesno-012", "style": "reworded", "q": "Have Libby Collins and Karen McCluskey ever been each other's spouse?", "spans": {"people": ["Libby Collins", "Karen McCluskey"], "steps": ["spouse"]}}
+{"form": "t-yesno-012", "style": "casual-names", "q": "Were Libby and Mrs. McCluskey ever married?", "spans": {"people": ["Libby", "Mrs. McCluskey"], "steps": ["married"]}}
+{"form": "t-yesno-012", "style": "free", "q": "Did Libby Collins and Karen McCluskey ever tie the knot with each other?", "spans": {"people": ["Libby Collins", "Karen McCluskey"], "steps": ["tie the knot"]}}
+{"form": "t-yesno-049", "style": "plain", "q": "Did Ian Hainsworth ever marry Libby Collins?", "spans": {"people": ["Ian Hainsworth", "Libby Collins"], "steps": ["marry"]}}
+{"form": "t-yesno-049", "style": "chatty", "q": "hang on, I think I'm mixing up characters, was Ian Hainsworth married to Libby Collins at any point in the show?", "spans": {"people": ["Ian Hainsworth", "Libby Collins"], "steps": ["married to"]}}
+{"form": "t-yesno-049", "style": "terse", "q": "ian hainsworth libby collins ever spouses", "spans": {"people": ["ian hainsworth", "libby collins"], "steps": ["spouses"]}}
+{"form": "t-yesno-049", "style": "reworded", "q": "Is there a marriage on record between Libby Collins and Ian Hainsworth?", "spans": {"people": ["Ian Hainsworth", "Libby Collins"], "steps": ["marriage"]}}
+{"form": "t-yesno-049", "style": "casual-names", "q": "were ian and libby ever married", "spans": {"people": ["ian", "libby"], "steps": ["married"]}}
+{"form": "t-yesno-049", "style": "free", "q": "Ian Hainsworth, Libby Collins. Husband and wife at any time, yes or no?", "spans": {"people": ["Ian Hainsworth", "Libby Collins"], "steps": ["Husband and wife"]}}
+{"form": "t-yesno-058", "style": "plain", "q": "In season 6, is Wayne Davis an enemy of Matthew Applewhite?", "spans": {"people": ["Wayne Davis", "Matthew Applewhite"], "steps": ["enemy"], "seasons": "season 6"}}
+{"form": "t-yesno-058", "style": "chatty", "q": "random thought while rewatching, were Matthew Applewhite and Wayne Davis enemies during season 6?", "spans": {"people": ["Wayne Davis", "Matthew Applewhite"], "steps": ["enemies"], "seasons": "season 6"}}
+{"form": "t-yesno-058", "style": "terse", "q": "wayne davis matthew applewhite enemies s6", "spans": {"people": ["wayne davis", "matthew applewhite"], "steps": ["enemies"], "seasons": "s6"}}
+{"form": "t-yesno-058", "style": "reworded", "q": "Did any feud pit Wayne Davis against Matthew Applewhite over the course of season six?", "spans": {"people": ["Wayne Davis", "Matthew Applewhite"], "steps": ["feud"], "seasons": "season six"}}
+{"form": "t-yesno-058", "style": "casual-names", "q": "Were Wayne and Matthew enemies in the sixth season?", "spans": {"people": ["Wayne", "Matthew"], "steps": ["enemies"], "seasons": "the sixth season"}}
+{"form": "t-yesno-058", "style": "free", "q": "Season 6 only. Wayne Davis and Matthew Applewhite, at each other's throats or not?", "spans": {"people": ["Wayne Davis", "Matthew Applewhite"], "steps": ["at each other's throats"], "seasons": "Season 6"}}
+{"form": "t-yesno-059", "style": "plain", "q": "Is Katherine Mayfair related to Bree Van de Kamp?", "spans": {"people": ["Katherine Mayfair", "Bree Van de Kamp"], "steps": ["related to"]}}
+{"form": "t-yesno-059", "style": "chatty", "q": "they bicker like sisters sometimes lol, but are Bree Van de Kamp and Katherine Mayfair actually family?", "spans": {"people": ["Katherine Mayfair", "Bree Van de Kamp"], "steps": ["family"]}}
+{"form": "t-yesno-059", "style": "terse", "q": "katherine mayfair bree van de kamp related", "spans": {"people": ["katherine mayfair", "bree van de kamp"], "steps": ["related"]}}
+{"form": "t-yesno-059", "style": "reworded", "q": "Does any family tie exist between Katherine Mayfair and Bree Van de Kamp?", "spans": {"people": ["Katherine Mayfair", "Bree Van de Kamp"], "steps": ["family tie"]}}
+{"form": "t-yesno-059", "style": "casual-names", "q": "Are Katherine and Bree relatives?", "spans": {"people": ["Katherine", "Bree"], "steps": ["relatives"]}}
+{"form": "t-yesno-059", "style": "free", "q": "Tell me whether Katherine Mayfair is kin to Bree Van de Kamp.", "spans": {"people": ["Katherine Mayfair", "Bree Van de Kamp"], "steps": ["kin to"]}}
+{"form": "t-topic-004", "style": "plain", "q": "Who switched off the ventilator of a dying man?", "spans": {"topic": "ventilator"}}
+{"form": "t-topic-004", "style": "chatty", "q": "there was this storyline about a grandfather's fortune, who was it that ended up with the big inheritance?", "spans": {"topic": "inheritance"}}
+{"form": "t-topic-004", "style": "terse", "q": "ventilator switched off death", "spans": {"topic": "ventilator switched off"}}
+{"form": "t-topic-004", "style": "reworded", "q": "Which dying grandfather had his life support turned off, and by whom?", "spans": {"topic": "life support"}}
+{"form": "t-topic-004", "style": "casual-names", "q": "Who pulled the plug on their grandpa?", "spans": {"topic": "pulled the plug"}}
+{"form": "t-topic-004", "style": "free", "q": "Somebody killed a relative who was on a breathing machine and came into money. What happened there?", "spans": {"topic": "breathing machine"}}
+{"form": "t-topic-015", "style": "plain", "q": "Which girlfriend left without knowing she was pregnant?", "spans": {"topic": "pregnant"}}
+{"form": "t-topic-015", "style": "chatty", "q": "ok there was a storyline about a woman who moved out on her boyfriend and only later found out she was expecting, who was involved in that?", "spans": {"topic": "expecting"}}
+{"form": "t-topic-015", "style": "terse", "q": "ex girlfriend unknown pregnancy", "spans": {"topic": "pregnancy"}}
+{"form": "t-topic-015", "style": "reworded", "q": "Who was the live-in partner that walked out before realizing a baby was on the way?", "spans": {"topic": "baby was on the way"}}
+{"form": "t-topic-015", "style": "casual-names", "q": "Who got knocked up and split before she even knew it?", "spans": {"topic": "knocked up"}}
+{"form": "t-topic-015", "style": "free", "q": "A live-in girlfriend moves out. She's carrying his son and has no idea. Who are they?", "spans": {"topic": "carrying his son"}}
+{"form": "t-topic-034", "style": "plain", "q": "Who fought over control of the catering business?", "spans": {"topic": "catering business"}}
+{"form": "t-topic-034", "style": "chatty", "q": "so there were these two super perfectionist homemakers on the lane who were always trying to outdo each other, who were they?", "spans": {"topic": "perfectionist homemakers"}}
+{"form": "t-topic-034", "style": "terse", "q": "catering company power struggle", "spans": {"topic": "catering company"}}
+{"form": "t-topic-034", "style": "reworded", "q": "Between which two people did a struggle arise about who ran the catering firm?", "spans": {"topic": "catering firm"}}
+{"form": "t-topic-034", "style": "casual-names", "q": "What was the fight over the food business about?", "spans": {"topic": "food business"}}
+{"form": "t-topic-034", "style": "free", "q": "Two rival homemakers, both perfectionists. Who am I thinking of?", "spans": {"topic": "rival homemakers"}}
+{"form": "t-topic-041", "style": "plain", "q": "Who was hurt in the drunk driving accident?", "spans": {"topic": "drunk driving accident"}}
+{"form": "t-topic-041", "style": "chatty", "q": "there was that awful storyline where someone drove drunk and hit a person, who was behind the wheel and who got hit?", "spans": {"topic": "drove drunk"}}
+{"form": "t-topic-041", "style": "terse", "q": "drunk driving crash who was involved", "spans": {"topic": "drunk driving crash"}}
+{"form": "t-topic-041", "style": "reworded", "q": "Which characters were involved when an intoxicated driver seriously injured somebody?", "spans": {"topic": "intoxicated driver"}}
+{"form": "t-topic-041", "style": "casual-names", "q": "Who was in the DUI wreck?", "spans": {"topic": "DUI wreck"}}
+{"form": "t-topic-041", "style": "free", "q": "Show me the car accident where the driver had been drinking.", "spans": {"topic": "car accident"}}
+{"form": "t-topic-060", "style": "plain", "q": "Who had a son he didn't know about?", "spans": {"topic": "son he didn't know about"}}
+{"form": "t-topic-060", "style": "chatty", "q": "wasn't there a storyline with a secret son that the dad only learned about later, who were they?", "spans": {"topic": "secret son"}}
+{"form": "t-topic-060", "style": "terse", "q": "unknown son revealed to dad", "spans": {"topic": "unknown son"}}
+{"form": "t-topic-060", "style": "reworded", "q": "To which man was it revealed that he had a hidden child?", "spans": {"topic": "hidden child"}}
+{"form": "t-topic-060", "style": "casual-names", "q": "Who found out he had a surprise kid?", "spans": {"topic": "surprise kid"}}
+{"form": "t-topic-060", "style": "free", "q": "A man learns he's a dad only when someone finally tells him. Who's the man and who's the boy?", "spans": {"topic": "learns he's a dad"}}

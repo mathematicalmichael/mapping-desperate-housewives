@@ -1,0 +1,72 @@
+{"form": "u-grouplist-037", "style": "plain", "q": "Who were the housewives married to in seasons 7 and 8?", "spans": {"group": "housewives", "steps": ["married to"], "seasons": "seasons 7 and 8"}}
+{"form": "u-grouplist-037", "style": "chatty", "q": "for the last two seasons, can you give me everyone who was a husband or wife to one of the housewives?", "spans": {"group": "housewives", "steps": ["husband or wife to"], "seasons": "the last two seasons"}}
+{"form": "u-grouplist-037", "style": "terse", "q": "housewives spouses s7-8", "spans": {"group": "housewives", "steps": ["spouses"], "seasons": "s7-8"}}
+{"form": "u-grouplist-037", "style": "reworded", "q": "From season 7 on, which people had any of the housewives wed?", "spans": {"group": "housewives", "steps": ["wed"], "seasons": "season 7 on"}}
+{"form": "u-grouplist-037", "style": "casual-names", "q": "who are the main ladies hitched to after season 6?", "spans": {"group": "main ladies", "steps": ["hitched to"], "seasons": "after season 6"}}
+{"form": "u-grouplist-037", "style": "free", "q": "Season 7 or 8. Every spouse of every housewife, one list.", "spans": {"group": "housewife", "steps": ["spouse of"], "seasons": "Season 7 or 8"}}
+{"form": "u-grouplist-045", "style": "plain", "q": "Who killed any of the villains in the first six seasons?", "spans": {"group": "villains", "steps": ["killed"], "seasons": "the first six seasons"}}
+{"form": "u-grouplist-045", "style": "chatty", "q": "a lot of them end up dead sooner or later, so in seasons 1 to 6, who were the villains killed by?", "spans": {"group": "villains", "steps": ["killed by"], "seasons": "seasons 1 to 6"}}
+{"form": "u-grouplist-045", "style": "terse", "q": "villains killers s1-6", "spans": {"group": "villains", "steps": ["killers"], "seasons": "s1-6"}}
+{"form": "u-grouplist-045", "style": "reworded", "q": "Before season 7, which people were the killers of one of the antagonists?", "spans": {"group": "antagonists", "steps": ["killers of"], "seasons": "Before season 7"}}
+{"form": "u-grouplist-045", "style": "casual-names", "q": "who took the lives of the baddies in seasons 1-6?", "spans": {"group": "baddies", "steps": ["took the lives of"], "seasons": "seasons 1-6"}}
+{"form": "u-grouplist-045", "style": "free", "q": "Somebody did away with the bad guys. Who, counting seasons one through six only?", "spans": {"group": "bad guys", "steps": ["did away with"], "seasons": "seasons one through six"}}
+{"form": "u-characters-018", "style": "plain", "q": "Which housewives are on the show in season 7?", "spans": {"group": "housewives", "seasons": "season 7"}}
+{"form": "u-characters-018", "style": "chatty", "q": "just starting season seven tonight, so who are the housewives I should expect to see?", "spans": {"group": "housewives", "seasons": "season seven"}}
+{"form": "u-characters-018", "style": "terse", "q": "housewives in s7", "spans": {"group": "housewives", "seasons": "s7"}}
+{"form": "u-characters-018", "style": "reworded", "q": "During the seventh season, which characters make up the housewives?", "spans": {"group": "housewives", "seasons": "the seventh season"}}
+{"form": "u-characters-018", "style": "casual-names", "q": "who are the main ladies in season 7?", "spans": {"group": "main ladies", "seasons": "season 7"}}
+{"form": "u-characters-018", "style": "free", "q": "Give me the season 7 lineup of housewives.", "spans": {"group": "housewives", "seasons": "season 7"}}
+{"form": "u-characters-020", "style": "plain", "q": "Who are the kids seen in seasons 1 through 6?", "spans": {"group": "kids", "seasons": "seasons 1 through 6"}}
+{"form": "u-characters-020", "style": "chatty", "q": "I'm putting together a who's-who and don't want anyone from the final two years in it, so which children show up at any point in the first six seasons?", "spans": {"group": "children", "seasons": "the first six seasons"}}
+{"form": "u-characters-020", "style": "terse", "q": "kids s1-6 list", "spans": {"group": "kids", "seasons": "s1-6"}}
+{"form": "u-characters-020", "style": "reworded", "q": "Name the children and teenagers who turn up before season 7.", "spans": {"group": "children and teenagers", "seasons": "before season 7"}}
+{"form": "u-characters-020", "style": "casual-names", "q": "who are the kiddos in seasons 1 to 6?", "spans": {"group": "kiddos", "seasons": "seasons 1 to 6"}}
+{"form": "u-characters-020", "style": "free", "q": "Seasons one to six: list the youngsters on the show.", "spans": {"group": "youngsters", "seasons": "Seasons one to six"}}
+{"form": "u-relationships-004", "style": "plain", "q": "Which marriages are there in season 1?", "spans": {"steps": ["marriages"], "seasons": "season 1"}}
+{"form": "u-relationships-004", "style": "chatty", "q": "I'm back at the very start, so who is married to whom in the first season?", "spans": {"steps": ["married to"], "seasons": "the first season"}}
+{"form": "u-relationships-004", "style": "terse", "q": "married couples season 1", "spans": {"steps": ["married couples"], "seasons": "season 1"}}
+{"form": "u-relationships-004", "style": "reworded", "q": "Which pairs of characters were wed to each other during season one?", "spans": {"steps": ["wed"], "seasons": "season one"}}
+{"form": "u-relationships-004", "style": "casual-names", "q": "who are all the spouses in s1?", "spans": {"steps": ["spouses"], "seasons": "s1"}}
+{"form": "u-relationships-004", "style": "free", "q": "Show me every husband-and-wife or other wedded pair on record for season 1.", "spans": {"steps": ["wedded pair"], "seasons": "season 1"}}
+{"form": "u-relationships-008", "style": "plain", "q": "Who killed whom in seasons 5 and 8?", "spans": {"steps": ["killed"], "seasons": "seasons 5 and 8"}}
+{"form": "u-relationships-008", "style": "chatty", "q": "I want the body count for two years in particular, so what killings happen in season 5 and season 8?", "spans": {"steps": ["killings"], "seasons": "season 5 and season 8"}}
+{"form": "u-relationships-008", "style": "terse", "q": "killings season 5 season 8", "spans": {"steps": ["killings"], "seasons": "season 5 season 8"}}
+{"form": "u-relationships-008", "style": "reworded", "q": "Which characters lost their lives at someone's hands, and whose hands, in the fifth and eighth seasons?", "spans": {"steps": ["lost their lives at someone's hands"], "seasons": "the fifth and eighth seasons"}}
+{"form": "u-relationships-008", "style": "casual-names", "q": "who offed who in s5 and s8?", "spans": {"steps": ["offed"], "seasons": "s5 and s8"}}
+{"form": "u-relationships-008", "style": "free", "q": "List each killer and victim pair for season 5 or season 8.", "spans": {"steps": ["killer and victim"], "seasons": "season 5 or season 8"}}
+{"form": "u-relationships-020", "style": "plain", "q": "Who were coworkers in seasons 5 and 8?", "spans": {"steps": ["coworkers"], "seasons": "seasons 5 and 8"}}
+{"form": "u-relationships-020", "style": "chatty", "q": "trying to remember who actually had jobs together, so which coworker pairs are there in season 5 and in season 8?", "spans": {"steps": ["coworker"], "seasons": "season 5 and in season 8"}}
+{"form": "u-relationships-020", "style": "terse", "q": "coworker relationships s5 s8", "spans": {"steps": ["coworker relationships"], "seasons": "s5 s8"}}
+{"form": "u-relationships-020", "style": "reworded", "q": "Which characters were colleagues or business partners of one another in the fifth or the eighth season?", "spans": {"steps": ["colleagues or business partners"], "seasons": "the fifth or the eighth season"}}
+{"form": "u-relationships-020", "style": "casual-names", "q": "who are all the workmates in season 5 and season 8?", "spans": {"steps": ["workmates"], "seasons": "season 5 and season 8"}}
+{"form": "u-relationships-020", "style": "free", "q": "Pull up everybody who worked alongside somebody else, seasons five and eight only.", "spans": {"steps": ["worked alongside"], "seasons": "seasons five and eight"}}
+{"form": "u-relationships-025", "style": "plain", "q": "Who was dating whom in season 2?", "spans": {"steps": ["dating"], "seasons": "season 2"}}
+{"form": "u-relationships-025", "style": "chatty", "q": "there were so many couples that year that I lost track, which dating relationships were going on in season 2?", "spans": {"steps": ["dating relationships"], "seasons": "season 2"}}
+{"form": "u-relationships-025", "style": "terse", "q": "dating couples s2", "spans": {"steps": ["dating"], "seasons": "s2"}}
+{"form": "u-relationships-025", "style": "reworded", "q": "Which pairs of characters were going out with each other during the second season?", "spans": {"steps": ["going out with"], "seasons": "the second season"}}
+{"form": "u-relationships-025", "style": "casual-names", "q": "who's seeing who in the 2nd season?", "spans": {"steps": ["seeing"], "seasons": "the 2nd season"}}
+{"form": "u-relationships-025", "style": "free", "q": "Every pair that dated in season two, please.", "spans": {"steps": ["dated"], "seasons": "season two"}}
+{"form": "u-relationships-030", "style": "plain", "q": "Which characters were married to each other in seasons 4 and 7?", "spans": {"steps": ["married to"], "seasons": "seasons 4 and 7"}}
+{"form": "u-relationships-030", "style": "chatty", "q": "I want to compare two years, so what marriages are on record for season 4 and for season 7?", "spans": {"steps": ["marriages"], "seasons": "season 4 and for season 7"}}
+{"form": "u-relationships-030", "style": "terse", "q": "marriages s4 and s7", "spans": {"steps": ["marriages"], "seasons": "s4 and s7"}}
+{"form": "u-relationships-030", "style": "reworded", "q": "Who was the spouse of whom in either the fourth season or the seventh?", "spans": {"steps": ["spouse of"], "seasons": "the fourth season or the seventh"}}
+{"form": "u-relationships-030", "style": "casual-names", "q": "who are the married couples in season 4 or season 7?", "spans": {"steps": ["married couples"], "seasons": "season 4 or season 7"}}
+{"form": "u-relationships-030", "style": "free", "q": "Seasons 4 and 7 only: list everyone who was hitched to someone.", "spans": {"steps": ["hitched to"], "seasons": "Seasons 4 and 7"}}
+{"form": "u-kin-001", "style": "plain", "q": "Who were the grandparents of Juanita \"Mama\" Solis?", "spans": {"people": ["Juanita \"Mama\" Solis"], "steps": ["grandparents"]}}
+{"form": "u-kin-001", "style": "chatty", "q": "we hear a bit about the older generation now and then, so I'm wondering who Mama Solis's grandparents were?", "spans": {"people": ["Mama Solis"], "steps": ["grandparents"]}}
+{"form": "u-kin-001", "style": "terse", "q": "mama solis grandparents", "spans": {"people": ["mama solis"], "steps": ["grandparents"]}}
+{"form": "u-kin-001", "style": "reworded", "q": "Which people were grandmother or grandfather to Juanita Solis Sr.?", "spans": {"people": ["Juanita Solis Sr."], "steps": ["grandmother or grandfather to"]}}
+{"form": "u-kin-001", "style": "casual-names", "q": "who are mama solis's grandma and grandpa?", "spans": {"people": ["mama solis"], "steps": ["grandma and grandpa"]}}
+{"form": "u-kin-001", "style": "free", "q": "Whose grandchild was Juanita \"Mama\" Solis?", "spans": {"people": ["Juanita \"Mama\" Solis"], "steps": ["Whose grandchild"]}}
+{"form": "u-kin-022", "style": "plain", "q": "Who are the brothers and sisters of Juanita \"Mama\" Solis?", "spans": {"people": ["Juanita \"Mama\" Solis"], "steps": ["brothers and sisters"]}}
+{"form": "u-kin-022", "style": "chatty", "q": "I've been wondering whether she grew up in a big family, so who are Mama Solis's siblings, half and step ones included?", "spans": {"people": ["Mama Solis"], "steps": ["siblings"]}}
+{"form": "u-kin-022", "style": "terse", "q": "juanita solis sr siblings", "spans": {"people": ["juanita solis sr"], "steps": ["siblings"]}}
+{"form": "u-kin-022", "style": "reworded", "q": "Which people is Juanita \"Mama\" Solis a sister to?", "spans": {"people": ["Juanita \"Mama\" Solis"], "steps": ["sister to"]}}
+{"form": "u-kin-022", "style": "casual-names", "q": "does anyone know who Mama Solis's bros and sisters are?", "spans": {"people": ["Mama Solis"], "steps": ["bros and sisters"]}}
+{"form": "u-kin-022", "style": "free", "q": "Brother or sister, half or step: list them all for Juanita Solis Sr.", "spans": {"people": ["Juanita Solis Sr."], "steps": ["Brother or sister"]}}
+{"form": "u-kin-030", "style": "plain", "q": "Which grandchildren does John Rowland have?", "spans": {"people": ["John Rowland"], "steps": ["grandchildren"]}}
+{"form": "u-kin-030", "style": "chatty", "q": "this is a deep cut, but who would count as John Rowland's grandkids?", "spans": {"people": ["John Rowland"], "steps": ["grandkids"]}}
+{"form": "u-kin-030", "style": "terse", "q": "john rowland grandchildren", "spans": {"people": ["john rowland"], "steps": ["grandchildren"]}}
+{"form": "u-kin-030", "style": "reworded", "q": "Which people is John Rowland a grandfather to?", "spans": {"people": ["John Rowland"], "steps": ["grandfather to"]}}
+{"form": "u-kin-030", "style": "casual-names", "q": "who are john's grandsons and granddaughters?", "spans": {"people": ["john"], "steps": ["grandsons and granddaughters"]}}
+{"form": "u-kin-030", "style": "free", "q": "John Rowland as a grandpa. Who calls him that?", "spans": {"people": ["John Rowland"], "steps": ["grandpa"]}}

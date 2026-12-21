@@ -1,0 +1,72 @@
+{"form": "v-chain2-035", "style": "plain", "q": "Who was in conflict with the enemies of Juanita \"Mama\" Solis?", "spans": {"people": ["Juanita \"Mama\" Solis"], "steps": ["enemies", "in conflict with"]}}
+{"form": "v-chain2-035", "style": "chatty", "q": "she wasn't shy about making enemies. so who did Mama Solis's enemies have as enemies themselves?", "spans": {"people": ["Mama Solis"], "steps": ["enemies", "enemies"]}}
+{"form": "v-chain2-035", "style": "terse", "q": "mama solis enemies' enemies", "spans": {"people": ["mama solis"], "steps": ["enemies", "enemies"]}}
+{"form": "v-chain2-035", "style": "reworded", "q": "Which people were adversaries of an adversary of Juanita \"Mama\" Solis?", "spans": {"people": ["Juanita \"Mama\" Solis"], "steps": ["adversary", "adversaries"]}}
+{"form": "v-chain2-035", "style": "casual-names", "q": "juanita solis sr. had rivals and enemies, who did they clash with", "spans": {"people": ["juanita solis sr."], "steps": ["rivals and enemies", "clash with"]}}
+{"form": "v-chain2-035", "style": "free", "q": "Mama Solis feuded with people. Those people feuded with others. Who are the others?", "spans": {"people": ["Mama Solis"], "steps": ["feuded with", "feuded with"]}}
+{"form": "v-chain2-036", "style": "plain", "q": "Which children do Lynette Scavo's parents have besides her?", "spans": {"people": ["Lynette Scavo"], "steps": ["parents", "children"]}}
+{"form": "v-chain2-036", "style": "chatty", "q": "trying to work out her side of the family. the parents and step-parents of Lynette Scavo, what kids do they have apart from her?", "spans": {"people": ["Lynette Scavo"], "steps": ["parents and step-parents", "kids"]}}
+{"form": "v-chain2-036", "style": "terse", "q": "lynette scavo parents other kids", "spans": {"people": ["lynette scavo"], "steps": ["parents", "kids"]}}
+{"form": "v-chain2-036", "style": "reworded", "q": "Lynette Scavo's mother and father have which sons and daughters besides her?", "spans": {"people": ["Lynette Scavo"], "steps": ["mother and father", "sons and daughters"]}}
+{"form": "v-chain2-036", "style": "casual-names", "q": "mrs. scavo's parents, who are their other children", "spans": {"people": ["mrs. scavo"], "steps": ["parents", "children"]}}
+{"form": "v-chain2-036", "style": "free", "q": "Take Lynette Scavo's parents. Now list their offspring, leaving her out.", "spans": {"people": ["Lynette Scavo"], "steps": ["parents", "offspring"]}}
+{"form": "v-chain2-038", "style": "plain", "q": "Who have Gloria Hodge's enemies dated?", "spans": {"people": ["Gloria Hodge"], "steps": ["enemies", "dated"]}}
+{"form": "v-chain2-038", "style": "chatty", "q": "she's got no shortage of people who can't stand her. who did those enemies of Gloria Hodge go out with?", "spans": {"people": ["Gloria Hodge"], "steps": ["enemies of", "go out with"]}}
+{"form": "v-chain2-038", "style": "terse", "q": "gloria hodge enemies dating partners", "spans": {"people": ["gloria hodge"], "steps": ["enemies", "dating partners"]}}
+{"form": "v-chain2-038", "style": "reworded", "q": "Which people were boyfriends or girlfriends of someone opposed to Gloria Hodge?", "spans": {"people": ["Gloria Hodge"], "steps": ["opposed to", "boyfriends or girlfriends"]}}
+{"form": "v-chain2-038", "style": "casual-names", "q": "gloria's enemies, who've they dated", "spans": {"people": ["gloria"], "steps": ["enemies", "dated"]}}
+{"form": "v-chain2-038", "style": "free", "q": "List the dates of anyone Gloria Hodge was in conflict with.", "spans": {"people": ["Gloria Hodge"], "steps": ["in conflict with", "dates"]}}
+{"form": "v-chain2-056", "style": "plain", "q": "Who are the parents of the people Mary Alice Young killed?", "spans": {"people": ["Mary Alice Young"], "steps": ["killed", "parents"]}}
+{"form": "v-chain2-056", "style": "chatty", "q": "this goes back to the very start of the story. the person Mary Alice Young killed, who was their mother or father?", "spans": {"people": ["Mary Alice Young"], "steps": ["killed", "mother or father"]}}
+{"form": "v-chain2-056", "style": "terse", "q": "mary alice young victims parents", "spans": {"people": ["mary alice young"], "steps": ["victims", "parents"]}}
+{"form": "v-chain2-056", "style": "reworded", "q": "Which people were parents to a victim of Mary Alice Young?", "spans": {"people": ["Mary Alice Young"], "steps": ["victim", "parents to"]}}
+{"form": "v-chain2-056", "style": "casual-names", "q": "who are the parents of whoever mary alice killed", "spans": {"people": ["mary alice"], "steps": ["killed", "parents"]}}
+{"form": "v-chain2-056", "style": "free", "q": "Mary Alice Young took a life. Find that person's mom and dad.", "spans": {"people": ["Mary Alice Young"], "steps": ["took a life", "mom and dad"]}}
+{"form": "v-chain2-060", "style": "plain", "q": "Who were the bosses of the people Bree Van de Kamp dated?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["dated", "bosses"]}}
+{"form": "v-chain2-060", "style": "chatty", "q": "she's dated a fair few people between marriages. who employed the ones Bree Van de Kamp went out with?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["went out with", "employed"]}}
+{"form": "v-chain2-060", "style": "terse", "q": "bree van de kamp boyfriends employers", "spans": {"people": ["bree van de kamp"], "steps": ["boyfriends", "employers"]}}
+{"form": "v-chain2-060", "style": "reworded", "q": "Under which employers did the sweethearts of Bree Van de Kamp work?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["sweethearts", "employers"]}}
+{"form": "v-chain2-060", "style": "casual-names", "q": "bree's boyfriends, who did they work for", "spans": {"people": ["bree"], "steps": ["boyfriends", "work for"]}}
+{"form": "v-chain2-060", "style": "free", "q": "For every person who dated Bree Van de Kamp, name their employer.", "spans": {"people": ["Bree Van de Kamp"], "steps": ["dated", "employer"]}}
+{"form": "v-chain2-063", "style": "plain", "q": "Who are the ex-spouses of the people Katherine Mayfair was romantically involved with?", "spans": {"people": ["Katherine Mayfair"], "steps": ["romantically involved with", "ex-spouses"]}}
+{"form": "v-chain2-063", "style": "chatty", "q": "her love life overlaps with half the street. who were the people Katherine Mayfair dated or had affairs with divorced from?", "spans": {"people": ["Katherine Mayfair"], "steps": ["dated or had affairs with", "divorced from"]}}
+{"form": "v-chain2-063", "style": "terse", "q": "katherine mayfair romantic partners ex spouses", "spans": {"people": ["katherine mayfair"], "steps": ["romantic partners", "ex spouses"]}}
+{"form": "v-chain2-063", "style": "reworded", "q": "Which former husbands or wives belong to a lover or sweetheart of Katherine Mayfair?", "spans": {"people": ["Katherine Mayfair"], "steps": ["lover or sweetheart", "former husbands or wives"]}}
+{"form": "v-chain2-063", "style": "casual-names", "q": "kathy's love interests, who are their ex-wives or ex-husbands", "spans": {"people": ["kathy"], "steps": ["love interests", "ex-wives or ex-husbands"]}}
+{"form": "v-chain2-063", "style": "free", "q": "Katherine Mayfair had romances. The people in them had divorces. From whom?", "spans": {"people": ["Katherine Mayfair"], "steps": ["romances", "divorces"]}}
+{"form": "v-chain2-082", "style": "plain", "q": "Who are the children of the people Lila Dash married?", "spans": {"people": ["Lila Dash"], "steps": ["married", "children"]}}
+{"form": "v-chain2-082", "style": "chatty", "q": "tragic little family. whoever Lila Dash was married to, what kids does he or she have?", "spans": {"people": ["Lila Dash"], "steps": ["was married to", "kids"]}}
+{"form": "v-chain2-082", "style": "terse", "q": "lila dash spouse children", "spans": {"people": ["lila dash"], "steps": ["spouse", "children"]}}
+{"form": "v-chain2-082", "style": "reworded", "q": "Which sons and daughters, step and adopted included, does a husband or wife of Lila Dash have?", "spans": {"people": ["Lila Dash"], "steps": ["husband or wife", "sons and daughters"]}}
+{"form": "v-chain2-082", "style": "casual-names", "q": "lila's husband's kids, who are they", "spans": {"people": ["lila"], "steps": ["husband", "kids"]}}
+{"form": "v-chain2-082", "style": "free", "q": "Lila Dash's other half has offspring. Who?", "spans": {"people": ["Lila Dash"], "steps": ["other half", "offspring"]}}
+{"form": "v-chain2-097", "style": "plain", "q": "Who did Rick Coletti's enemies go out with?", "spans": {"people": ["Rick Coletti"], "steps": ["enemies", "go out with"]}}
+{"form": "v-chain2-097", "style": "chatty", "q": "the chef stirred up some jealousy, I recall. the people who were Rick Coletti's rivals or enemies, who were they dating?", "spans": {"people": ["Rick Coletti"], "steps": ["rivals or enemies", "dating"]}}
+{"form": "v-chain2-097", "style": "terse", "q": "rick coletti enemies dated", "spans": {"people": ["rick coletti"], "steps": ["enemies", "dated"]}}
+{"form": "v-chain2-097", "style": "reworded", "q": "Which people had a dating relationship with an adversary of Rick Coletti?", "spans": {"people": ["Rick Coletti"], "steps": ["adversary", "had a dating relationship with"]}}
+{"form": "v-chain2-097", "style": "casual-names", "q": "who were rick colleti's enemies seeing", "spans": {"people": ["rick colleti"], "steps": ["enemies", "seeing"]}}
+{"form": "v-chain2-097", "style": "free", "q": "Rick Coletti had someone against him. Give me that person's boyfriends and girlfriends.", "spans": {"people": ["Rick Coletti"], "steps": ["against", "boyfriends and girlfriends"]}}
+{"form": "v-chain2-110", "style": "plain", "q": "Who was killed by someone Katherine Mayfair was married to?", "spans": {"people": ["Katherine Mayfair"], "steps": ["was married to", "killed by"]}}
+{"form": "v-chain2-110", "style": "chatty", "q": "she has terrible luck with husbands, doesn't she. who did the people Katherine Mayfair married end up killing?", "spans": {"people": ["Katherine Mayfair"], "steps": ["married", "killing"]}}
+{"form": "v-chain2-110", "style": "terse", "q": "katherine mayfair spouses victims", "spans": {"people": ["katherine mayfair"], "steps": ["spouses", "victims"]}}
+{"form": "v-chain2-110", "style": "reworded", "q": "Whose lives were taken by a husband or wife of Katherine Mayfair?", "spans": {"people": ["Katherine Mayfair"], "steps": ["husband or wife", "lives were taken by"]}}
+{"form": "v-chain2-110", "style": "casual-names", "q": "mrs. mayfair's husbands, who did they kill", "spans": {"people": ["mrs. mayfair"], "steps": ["husbands", "kill"]}}
+{"form": "v-chain2-110", "style": "free", "q": "One of Katherine Mayfair's spouses is a killer. Who died?", "spans": {"people": ["Katherine Mayfair"], "steps": ["spouses", "killer"]}}
+{"form": "v-chain2-126", "style": "plain", "q": "Who are the children of the person who killed Patrick Logan?", "spans": {"people": ["Patrick Logan"], "steps": ["killed", "children"]}}
+{"form": "v-chain2-126", "style": "chatty", "q": "he got what was coming, frankly. whoever it was that killed Patrick Logan, who are that person's kids?", "spans": {"people": ["Patrick Logan"], "steps": ["killed", "kids"]}}
+{"form": "v-chain2-126", "style": "terse", "q": "patrick logan killer children", "spans": {"people": ["patrick logan"], "steps": ["killer", "children"]}}
+{"form": "v-chain2-126", "style": "reworded", "q": "Which people are sons or daughters of whoever ended the life of Patrick Logan?", "spans": {"people": ["Patrick Logan"], "steps": ["ended the life of", "sons or daughters"]}}
+{"form": "v-chain2-126", "style": "casual-names", "q": "the kids of whoever killed patrick, who are they", "spans": {"people": ["patrick"], "steps": ["killed", "kids"]}}
+{"form": "v-chain2-126", "style": "free", "q": "Patrick Logan was killed. The killer is a parent. Of whom?", "spans": {"people": ["Patrick Logan"], "steps": ["was killed", "a parent"]}}
+{"form": "v-chain2-128", "style": "plain", "q": "Who else were Rick Coletti's affair partners romantically involved with?", "spans": {"people": ["Rick Coletti"], "steps": ["affair partners", "romantically involved with"]}}
+{"form": "v-chain2-128", "style": "chatty", "q": "ok so Rick Coletti had an affair with someone, right, and I'm curious who else that someone dated or had affairs with?", "spans": {"people": ["Rick Coletti"], "steps": ["had an affair with", "dated or had affairs with"]}}
+{"form": "v-chain2-128", "style": "terse", "q": "rick coletti affair partners other romances", "spans": {"people": ["rick coletti"], "steps": ["affair partners", "romances"]}}
+{"form": "v-chain2-128", "style": "reworded", "q": "Which people were lovers or sweethearts of anyone with whom Rick Coletti had an affair?", "spans": {"people": ["Rick Coletti"], "steps": ["had an affair", "lovers or sweethearts"]}}
+{"form": "v-chain2-128", "style": "casual-names", "q": "who else has rick's affair partner been involved with romantically", "spans": {"people": ["rick"], "steps": ["affair partner", "been involved with romantically"]}}
+{"form": "v-chain2-128", "style": "free", "q": "Rick Coletti's affairs. Then those people's love lives. Who turns up?", "spans": {"people": ["Rick Coletti"], "steps": ["affairs", "love lives"]}}
+{"form": "v-chain2-142", "style": "plain", "q": "Who have Ben Faulkner's friends dated?", "spans": {"people": ["Ben Faulkner"], "steps": ["friends", "dated"]}}
+{"form": "v-chain2-142", "style": "chatty", "q": "he's fairly new to the street but he's got friends there. who did Ben Faulkner's friends go out with over the years?", "spans": {"people": ["Ben Faulkner"], "steps": ["friends", "go out with"]}}
+{"form": "v-chain2-142", "style": "terse", "q": "ben faulkner friends dating partners", "spans": {"people": ["ben faulkner"], "steps": ["friends", "dating partners"]}}
+{"form": "v-chain2-142", "style": "reworded", "q": "Which people were a boyfriend or girlfriend of someone Ben Faulkner counts as a friend?", "spans": {"people": ["Ben Faulkner"], "steps": ["a friend", "boyfriend or girlfriend"]}}
+{"form": "v-chain2-142", "style": "casual-names", "q": "ben's friends, who did they date", "spans": {"people": ["ben"], "steps": ["friends", "date"]}}
+{"form": "v-chain2-142", "style": "free", "q": "Dating histories of everybody Ben Faulkner is friends with, merged into one list.", "spans": {"people": ["Ben Faulkner"], "steps": ["friends with", "Dating"]}}

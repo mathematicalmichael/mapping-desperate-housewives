@@ -74,6 +74,36 @@ def schema_problems(schema=SCHEMA):
         for kind in term.get("kinds", []):
             if schema["kinds"].get(kind, {}).get("type") != term["type"]:
                 found.append(f"schema: term {term['label']!r} names kind {kind!r}, which is not a {term['type']} kind")
+    # A term may say which end of its kind's record is the subject of its verbs and
+    # phrases ("killed", "took the life of": the killer, the record's source). That is
+    # said of one directed kind, and each end needs a word to answer with: a role of
+    # that kind on each side that no pattern narrows ("victims", "killed by").
+    for term in schema["terms"]:
+        subject = term.get("subject")
+        if subject is None:
+            continue
+        kinds = term.get("kinds", [])
+        if subject not in ("source", "target"):
+            found.append(f"schema: term {term['label']!r} has the subject {subject!r}, which must be 'source' or 'target'")
+        elif len(kinds) != 1 or not schema["kinds"].get(kinds[0], {}).get("directed"):
+            found.append(f"schema: term {term['label']!r} has a subject, so it must name one kind, and a directed one")
+        else:
+            for side in ("source", "target"):
+                if not any(r["kind"] == kinds[0] and r.get("side") == side and not r.get("pattern") for r in schema["roles"]):
+                    found.append(f"schema: term {term['label']!r} has a subject, but no role of {kinds[0]!r} on the {side} side without a pattern names that end")
+    # A term may list those of its words that name the tie itself and never a person in
+    # it ("job", "work", "career"). Each must be one of the term's own words.
+    for term in schema["terms"]:
+        ties = term.get("ties")
+        if ties is None:
+            continue
+        if not isinstance(ties, str) or not ties.split():
+            found.append(f"schema: term {term['label']!r} has ties that are not a list of words in one string")
+            continue
+        own = set(term["words"].split())
+        for word in ties.split():
+            if word not in own:
+                found.append(f"schema: term {term['label']!r} lists the tie {word!r}, which is not one of its words")
     for role in schema["roles"]:
         spec = schema["kinds"].get(role["kind"])
         if spec is None:
@@ -89,18 +119,23 @@ def schema_problems(schema=SCHEMA):
     # A phrase is a kind, or one end of a kind, said in more than one word ("went out
     # with", "killed by"). It reads as its term or role by way of that entry's first
     # word, and like a word it belongs to one entry only.
+    # A group has phrases too ("bad guys"), listed apart in group_phrases under the
+    # group's name, and a phrase belongs to one term, role or group.
     seen = {}
-    for key in ("terms", "roles"):
-        for entry in schema[key]:
-            for phrase in entry.get("phrases", []):
-                where = f"{key} {entry['label']!r}"
-                parts = phrase.split() if isinstance(phrase, str) else []
-                if len(parts) < 2 or phrase != " ".join(parts) or not all(part.isalpha() and part.islower() for part in parts):
-                    found.append(f"schema: {where} has the phrase {phrase!r}, which must be two or more lower-case words with one space between")
-                elif phrase in seen:
-                    found.append(f"schema: the phrase {phrase!r} is in {seen[phrase]} and in {where}")
-                else:
-                    seen[phrase] = where
+    listed = [(f"{key} {entry['label']!r}", entry.get("phrases", [])) for key in ("terms", "roles") for entry in schema[key]]
+    for group, phrases in schema.get("group_phrases", {}).items():
+        if group not in schema["groups"]:
+            found.append(f"schema: group_phrases names {group!r}, which is not a group")
+        listed.append((f"group_phrases {group!r}", phrases if isinstance(phrases, list) else [phrases]))
+    for where, phrases in listed:
+        for phrase in phrases:
+            parts = phrase.split() if isinstance(phrase, str) else []
+            if len(parts) < 2 or phrase != " ".join(parts) or not all(part.isalpha() and part.islower() for part in parts):
+                found.append(f"schema: {where} has the phrase {phrase!r}, which must be two or more lower-case words with one space between")
+            elif phrase in seen:
+                found.append(f"schema: the phrase {phrase!r} is in {seen[phrase]} and in {where}")
+            else:
+                seen[phrase] = where
     return found
 
 
@@ -215,6 +250,9 @@ def problems(graph):
                 found.append(f"{r['id']}: unknown {end} character {r[end]!r}")
         if r["type"] not in TYPES:
             found.append(f"{where}: unknown type {r['type']!r}")
+        if "kind" not in r:
+            found.append(f"{where}: has no kind; for type {r['type']!r} it is one of "
+                         f"{', '.join(k for k, t in KINDS.items() if t == r['type'])}")
         if "kind" in r and KINDS.get(r["kind"]) != r["type"]:
             found.append(f"{where}: kind {r['kind']!r} does not go with type {r['type']!r}")
         if r["seasons"] != sorted(set(r["seasons"])) or not set(r["seasons"]) <= PERIODS:

@@ -1,0 +1,72 @@
+{"form": "t-hop-015", "style": "plain", "q": "Who is Gabrielle Solis friends with?", "spans": {"people": ["Gabrielle Solis"], "steps": ["friends with"]}}
+{"form": "t-hop-015", "style": "chatty", "q": "so I've lost track honestly, who would Gabrielle Solis actually call her friends on the show?", "spans": {"people": ["Gabrielle Solis"], "steps": ["friends"]}}
+{"form": "t-hop-015", "style": "terse", "q": "gabrielle solis friends list", "spans": {"people": ["gabrielle solis"], "steps": ["friends"]}}
+{"form": "t-hop-015", "style": "reworded", "q": "Which characters are counted among the pals of Gabrielle Solis?", "spans": {"people": ["Gabrielle Solis"], "steps": ["pals"]}}
+{"form": "t-hop-015", "style": "casual-names", "q": "Who are Gaby's friends?", "spans": {"people": ["Gaby"], "steps": ["friends"]}}
+{"form": "t-hop-015", "style": "free", "q": "Show me everybody Gabrielle Solis is buddies with.", "spans": {"people": ["Gabrielle Solis"], "steps": ["buddies with"]}}
+{"form": "t-hop-023", "style": "plain", "q": "Who was Maisy Gibbons in conflict with in season 5?", "spans": {"people": ["Maisy Gibbons"], "steps": ["in conflict with"], "seasons": "season 5"}}
+{"form": "t-hop-023", "style": "chatty", "q": "hey so I'm curious about one specific year, who exactly counted as Maisy Gibbons's enemies in season 5?", "spans": {"people": ["Maisy Gibbons"], "steps": ["enemies"], "seasons": "season 5"}}
+{"form": "t-hop-023", "style": "terse", "q": "maisy gibbons enemies season 5", "spans": {"people": ["maisy gibbons"], "steps": ["enemies"], "seasons": "season 5"}}
+{"form": "t-hop-023", "style": "reworded", "q": "In the fifth season, which people was Maisy Gibbons at odds with?", "spans": {"people": ["Maisy Gibbons"], "steps": ["at odds with"], "seasons": "the fifth season"}}
+{"form": "t-hop-023", "style": "casual-names", "q": "who did maisy have beef with in s5", "spans": {"people": ["maisy"], "steps": ["have beef with"], "seasons": "s5"}}
+{"form": "t-hop-023", "style": "free", "q": "List the foes Maisy Gibbons had in season 5.", "spans": {"people": ["Maisy Gibbons"], "steps": ["foes"], "seasons": "season 5"}}
+{"form": "t-hop-047", "style": "plain", "q": "Who has Bree Van de Kamp worked alongside?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["worked alongside"]}}
+{"form": "t-hop-047", "style": "chatty", "q": "ok random question while I'm thinking of it, who exactly were Bree Van de Kamp's coworkers?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["coworkers"]}}
+{"form": "t-hop-047", "style": "terse", "q": "bree van de kamp co-workers", "spans": {"people": ["bree van de kamp"], "steps": ["co-workers"]}}
+{"form": "t-hop-047", "style": "reworded", "q": "Which people have been colleagues of Bree Van de Kamp?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["colleagues"]}}
+{"form": "t-hop-047", "style": "casual-names", "q": "Who did Mrs. Van de Kamp work with?", "spans": {"people": ["Mrs. Van de Kamp"], "steps": ["work with"]}}
+{"form": "t-hop-047", "style": "free", "q": "Bree Van de Kamp must have had workmates. Who were they?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["workmates"]}}
+{"form": "t-hop-050", "style": "plain", "q": "Who were Susan Mayer's enemies during season 2?", "spans": {"people": ["Susan Mayer"], "steps": ["enemies"], "seasons": "season 2"}}
+{"form": "t-hop-050", "style": "chatty", "q": "so I'm doing a rewatch and can't remember, who was Susan Mayer feuding with back in season 2?", "spans": {"people": ["Susan Mayer"], "steps": ["feuding with"], "seasons": "season 2"}}
+{"form": "t-hop-050", "style": "terse", "q": "s2 susan mayer rivals", "spans": {"people": ["susan mayer"], "steps": ["rivals"], "seasons": "s2"}}
+{"form": "t-hop-050", "style": "reworded", "q": "Which characters did Susan Mayer clash with over the course of the second season?", "spans": {"people": ["Susan Mayer"], "steps": ["clash with"], "seasons": "the second season"}}
+{"form": "t-hop-050", "style": "casual-names", "q": "Who were Susan's foes in season two?", "spans": {"people": ["Susan"], "steps": ["foes"], "seasons": "season two"}}
+{"form": "t-hop-050", "style": "free", "q": "Tell me who Susan Mayer was up against in season 2.", "spans": {"people": ["Susan Mayer"], "steps": ["up against"], "seasons": "season 2"}}
+{"form": "t-hop-067", "style": "plain", "q": "Who was Bree Van de Kamp killed by?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["killed by"]}}
+{"form": "t-hop-067", "style": "chatty", "q": "wait, I feel like I missed an episode, who is it that ends up killing Bree Van de Kamp?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["killing"]}}
+{"form": "t-hop-067", "style": "terse", "q": "bree van de kamp killer", "spans": {"people": ["bree van de kamp"], "steps": ["killer"]}}
+{"form": "t-hop-067", "style": "reworded", "q": "Bree Van de Kamp was slain by which character?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["slain by"]}}
+{"form": "t-hop-067", "style": "casual-names", "q": "who killed bree?", "spans": {"people": ["bree"], "steps": ["killed"]}}
+{"form": "t-hop-067", "style": "free", "q": "Whose victim was Bree Van de Kamp?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["victim"]}}
+{"form": "t-hop-069", "style": "plain", "q": "Who has Tom Scavo cheated with?", "spans": {"people": ["Tom Scavo"], "steps": ["cheated with"]}}
+{"form": "t-hop-069", "style": "chatty", "q": "ok be honest with me, who was Tom Scavo having an affair with, because I swear I remember something like that", "spans": {"people": ["Tom Scavo"], "steps": ["having an affair with"]}}
+{"form": "t-hop-069", "style": "terse", "q": "tom scavo affairs", "spans": {"people": ["tom scavo"], "steps": ["affairs"]}}
+{"form": "t-hop-069", "style": "reworded", "q": "With which characters was Tom Scavo unfaithful?", "spans": {"people": ["Tom Scavo"], "steps": ["unfaithful"]}}
+{"form": "t-hop-069", "style": "casual-names", "q": "Who did Tom have an affair with?", "spans": {"people": ["Tom"], "steps": ["have an affair with"]}}
+{"form": "t-hop-069", "style": "free", "q": "Tom Scavo's affair partners, who are they?", "spans": {"people": ["Tom Scavo"], "steps": ["affair partners"]}}
+{"form": "t-hop-097", "style": "plain", "q": "Which ex-husbands or ex-wives did Carlos Solis have in season 1?", "spans": {"people": ["Carlos Solis"], "steps": ["ex-husbands or ex-wives"], "seasons": "season 1"}}
+{"form": "t-hop-097", "style": "chatty", "q": "this might be a silly one, but who were Carlos Solis's ex-spouses back in season 1, if you only look at that year?", "spans": {"people": ["Carlos Solis"], "steps": ["ex-spouses"], "seasons": "season 1"}}
+{"form": "t-hop-097", "style": "terse", "q": "carlos solis former spouses s1", "spans": {"people": ["carlos solis"], "steps": ["former spouses"], "seasons": "s1"}}
+{"form": "t-hop-097", "style": "reworded", "q": "During the first season, to whom was Carlos Solis formerly married?", "spans": {"people": ["Carlos Solis"], "steps": ["formerly married"], "seasons": "the first season"}}
+{"form": "t-hop-097", "style": "casual-names", "q": "Who is Mr. Solis divorced from in season 1?", "spans": {"people": ["Mr. Solis"], "steps": ["divorced from"], "seasons": "season 1"}}
+{"form": "t-hop-097", "style": "free", "q": "Just season one, please: anyone Carlos Solis had gotten a divorce from.", "spans": {"people": ["Carlos Solis"], "steps": ["gotten a divorce from"], "seasons": "season one"}}
+{"form": "t-hop-134", "style": "plain", "q": "Who were Edie Britt's romantic partners?", "spans": {"people": ["Edie Britt"], "steps": ["romantic partners"]}}
+{"form": "t-hop-134", "style": "chatty", "q": "ok so she got around a bit lol, who are all the people Edie Britt had a romance with?", "spans": {"people": ["Edie Britt"], "steps": ["had a romance with"]}}
+{"form": "t-hop-134", "style": "terse", "q": "edie britt love interests", "spans": {"people": ["edie britt"], "steps": ["love interests"]}}
+{"form": "t-hop-134", "style": "reworded", "q": "Which characters were romantically linked to Edie Britt?", "spans": {"people": ["Edie Britt"], "steps": ["romantically linked to"]}}
+{"form": "t-hop-134", "style": "casual-names", "q": "Who has Edie been romantically involved with?", "spans": {"people": ["Edie"], "steps": ["been romantically involved with"]}}
+{"form": "t-hop-134", "style": "free", "q": "Give me the rundown of Edie Britt's lovers.", "spans": {"people": ["Edie Britt"], "steps": ["lovers"]}}
+{"form": "t-hop-146", "style": "plain", "q": "Who has Katherine Mayfair gone out with?", "spans": {"people": ["Katherine Mayfair"], "steps": ["gone out with"]}}
+{"form": "t-hop-146", "style": "chatty", "q": "I only remember one of them, so who were all the people Katherine Mayfair dated on the show?", "spans": {"people": ["Katherine Mayfair"], "steps": ["dated"]}}
+{"form": "t-hop-146", "style": "terse", "q": "katherine mayfair dating history", "spans": {"people": ["katherine mayfair"], "steps": ["dating"]}}
+{"form": "t-hop-146", "style": "reworded", "q": "Which characters were dating partners of Katherine Mayfair?", "spans": {"people": ["Katherine Mayfair"], "steps": ["dating partners"]}}
+{"form": "t-hop-146", "style": "casual-names", "q": "who did katherine date", "spans": {"people": ["katherine"], "steps": ["date"]}}
+{"form": "t-hop-146", "style": "free", "q": "Whose girlfriend has Katherine Mayfair been?", "spans": {"people": ["Katherine Mayfair"], "steps": ["girlfriend"]}}
+{"form": "t-chain2-012", "style": "plain", "q": "Who were the enemies of the people Orson Hodge had an affair with?", "spans": {"people": ["Orson Hodge"], "steps": ["had an affair with", "enemies"]}}
+{"form": "t-chain2-012", "style": "chatty", "q": "I'm trying to untangle this one: whoever Orson Hodge was having an affair with, who were they feuding with?", "spans": {"people": ["Orson Hodge"], "steps": ["having an affair with", "feuding with"]}}
+{"form": "t-chain2-012", "style": "terse", "q": "orson hodge affair partners enemies", "spans": {"people": ["orson hodge"], "steps": ["affair partners", "enemies"]}}
+{"form": "t-chain2-012", "style": "reworded", "q": "Which people were in conflict with anyone Orson Hodge was unfaithful with?", "spans": {"people": ["Orson Hodge"], "steps": ["unfaithful with", "in conflict with"]}}
+{"form": "t-chain2-012", "style": "casual-names", "q": "who are the foes of anyone orson had an affair with", "spans": {"people": ["orson"], "steps": ["had an affair with", "foes"]}}
+{"form": "t-chain2-012", "style": "free", "q": "Take whoever Orson Hodge cheated with, then tell me who those people clashed with.", "spans": {"people": ["Orson Hodge"], "steps": ["cheated with", "clashed with"]}}
+{"form": "t-chain2-013", "style": "plain", "q": "Who were Karen McCluskey's dates friends with?", "spans": {"people": ["Karen McCluskey"], "steps": ["dates", "friends with"]}}
+{"form": "t-chain2-013", "style": "chatty", "q": "ok this is a weird one, but the folks Karen McCluskey went out with, who did they count as their buddies?", "spans": {"people": ["Karen McCluskey"], "steps": ["went out with", "buddies"]}}
+{"form": "t-chain2-013", "style": "terse", "q": "friends of karen mccluskey dating partners", "spans": {"people": ["karen mccluskey"], "steps": ["dating partners", "friends"]}}
+{"form": "t-chain2-013", "style": "reworded", "q": "Which characters were pals with somebody Karen McCluskey was seeing?", "spans": {"people": ["Karen McCluskey"], "steps": ["seeing", "pals with"]}}
+{"form": "t-chain2-013", "style": "casual-names", "q": "Who are the friends of anyone Mrs McCluskey dated?", "spans": {"people": ["Mrs McCluskey"], "steps": ["dated", "friends"]}}
+{"form": "t-chain2-013", "style": "free", "q": "Karen McCluskey had a love life too. List the friends of whoever she went on dates with.", "spans": {"people": ["Karen McCluskey"], "steps": ["went on dates with", "friends"]}}
+{"form": "t-chain2-017", "style": "plain", "q": "Who did the people Carlos Solis dated go out with in seasons 3 to 6?", "spans": {"people": ["Carlos Solis"], "steps": ["dated", "go out with"], "seasons": "seasons 3 to 6"}}
+{"form": "t-chain2-017", "style": "chatty", "q": "so from season 3 through season 6, whoever Carlos Solis was seeing, who else were those people dating?", "spans": {"people": ["Carlos Solis"], "steps": ["seeing", "dating"], "seasons": "season 3 through season 6"}}
+{"form": "t-chain2-017", "style": "terse", "q": "carlos solis dating partners dated who s3-s6", "spans": {"people": ["carlos solis"], "steps": ["dating partners", "dated"], "seasons": "s3-s6"}}
+{"form": "t-chain2-017", "style": "reworded", "q": "Counting only seasons three through six, which characters went out with someone Carlos Solis had also dated?", "spans": {"people": ["Carlos Solis"], "steps": ["dated", "went out with"], "seasons": "seasons three through six"}}
+{"form": "t-chain2-017", "style": "casual-names", "q": "in seasons 3-6, who dated the people carlos went out with?", "spans": {"people": ["carlos"], "steps": ["went out with", "dated"], "seasons": "seasons 3-6"}}
+{"form": "t-chain2-017", "style": "free", "q": "Seasons 3, 4, 5 and 6 only. Carlos Solis was seeing some people; who were their other dating partners?", "spans": {"people": ["Carlos Solis"], "steps": ["seeing", "dating partners"], "seasons": "Seasons 3, 4, 5 and 6"}}

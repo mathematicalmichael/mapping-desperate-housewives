@@ -1,0 +1,72 @@
+{"form": "t-common-029", "style": "plain", "q": "Who is connected to both Caleb Applewhite and Mary Alice Young?", "spans": {"people": ["Caleb Applewhite", "Mary Alice Young"], "cue": "both"}}
+{"form": "t-common-029", "style": "chatty", "q": "these two seem like they'd have nothing to do with each other, but which characters do Caleb Applewhite and Mary Alice Young have in common?", "spans": {"people": ["Caleb Applewhite", "Mary Alice Young"], "cue": "in common"}}
+{"form": "t-common-029", "style": "terse", "q": "caleb applewhite mary alice young shared connections", "spans": {"people": ["caleb applewhite", "mary alice young"], "cue": "shared"}}
+{"form": "t-common-029", "style": "reworded", "q": "Which characters have ties to Caleb Applewhite as well as to Mary Alice Young?", "spans": {"people": ["Caleb Applewhite", "Mary Alice Young"], "cue": "as well as"}}
+{"form": "t-common-029", "style": "casual-names", "q": "Who do caleb and Mary Alice both have a connection to?", "spans": {"people": ["caleb", "Mary Alice"], "cue": "both"}}
+{"form": "t-common-029", "style": "free", "q": "Show me the mutual connections of Caleb Applewhite and Mary Alice Young.", "spans": {"people": ["Caleb Applewhite", "Mary Alice Young"], "cue": "mutual"}}
+{"form": "t-common-042", "style": "plain", "q": "Who has a relationship with all three of Angie Bolen, Edie Britt and Julie Mayer?", "spans": {"people": ["Angie Bolen", "Edie Britt", "Julie Mayer"], "cue": "all three"}}
+{"form": "t-common-042", "style": "chatty", "q": "trying to find the link here, which people are Angie Bolen, Edie Britt and Julie Mayer each connected to?", "spans": {"people": ["Angie Bolen", "Edie Britt", "Julie Mayer"], "cue": "each"}}
+{"form": "t-common-042", "style": "terse", "q": "angie bolen edie britt julie mayer common connections", "spans": {"people": ["angie bolen", "edie britt", "julie mayer"], "cue": "common"}}
+{"form": "t-common-042", "style": "reworded", "q": "Which characters are tied to Angie Bolen, to Edie Britt and to Julie Mayer alike?", "spans": {"people": ["Angie Bolen", "Edie Britt", "Julie Mayer"], "cue": "alike"}}
+{"form": "t-common-042", "style": "casual-names", "q": "Who are angie, edie and julie all connected to?", "spans": {"people": ["angie", "edie", "julie"], "cue": "all"}}
+{"form": "t-common-042", "style": "free", "q": "Angie Bolen, Edie Britt, Julie Mayer. Show me the connections shared by every one of them.", "spans": {"people": ["Angie Bolen", "Edie Britt", "Julie Mayer"], "cue": "shared"}}
+{"form": "t-pair-009", "style": "plain", "q": "What was the relationship between Susan Mayer and Beth Young in season 2?", "spans": {"people": ["Susan Mayer", "Beth Young"], "seasons": "season 2"}}
+{"form": "t-pair-009", "style": "chatty", "q": "I'm only on season 2 so no spoilers past that, how do Susan Mayer and Beth Young know each other at that point?", "spans": {"people": ["Susan Mayer", "Beth Young"], "seasons": "season 2"}}
+{"form": "t-pair-009", "style": "terse", "q": "susan mayer beth young connection s2", "spans": {"people": ["susan mayer", "beth young"], "seasons": "s2"}}
+{"form": "t-pair-009", "style": "reworded", "q": "During the second season, in what ways were Susan Mayer and Beth Young linked?", "spans": {"people": ["Susan Mayer", "Beth Young"], "seasons": "the second season"}}
+{"form": "t-pair-009", "style": "casual-names", "q": "How are Susan Delfino and beth connected in season 2?", "spans": {"people": ["Susan Delfino", "beth"], "seasons": "season 2"}}
+{"form": "t-pair-009", "style": "free", "q": "Susan Mayer and Beth Young, season two. What ties them together?", "spans": {"people": ["Susan Mayer", "Beth Young"], "seasons": "season two"}}
+{"form": "t-pair-027", "style": "plain", "q": "What is Edie Britt's relationship to Bree Van de Kamp?", "spans": {"people": ["Edie Britt", "Bree Van de Kamp"]}}
+{"form": "t-pair-027", "style": "chatty", "q": "been wondering this for a while, what exactly is the deal between Bree Van de Kamp and Edie Britt?", "spans": {"people": ["Edie Britt", "Bree Van de Kamp"]}}
+{"form": "t-pair-027", "style": "terse", "q": "edie britt bree van de kamp relationship", "spans": {"people": ["edie britt", "bree van de kamp"]}}
+{"form": "t-pair-027", "style": "reworded", "q": "In what ways are Edie Britt and Bree Van de Kamp linked to one another?", "spans": {"people": ["Edie Britt", "Bree Van de Kamp"]}}
+{"form": "t-pair-027", "style": "casual-names", "q": "How are edie and bree connected?", "spans": {"people": ["edie", "bree"]}}
+{"form": "t-pair-027", "style": "free", "q": "Tell me everything that connects Edie Britt with Bree Van de Kamp.", "spans": {"people": ["Edie Britt", "Bree Van de Kamp"]}}
+{"form": "t-pair-044", "style": "plain", "q": "How do Austin McCann and Julie Mayer know each other?", "spans": {"people": ["Austin McCann", "Julie Mayer"]}}
+{"form": "t-pair-044", "style": "chatty", "q": "I keep mixing up the teenagers, so what's the connection between Austin McCann and Julie Mayer?", "spans": {"people": ["Austin McCann", "Julie Mayer"]}}
+{"form": "t-pair-044", "style": "terse", "q": "austin mccann julie mayer how connected", "spans": {"people": ["austin mccann", "julie mayer"]}}
+{"form": "t-pair-044", "style": "reworded", "q": "Which relationships exist between Austin McCann and Julie Mayer?", "spans": {"people": ["Austin McCann", "Julie Mayer"]}}
+{"form": "t-pair-044", "style": "casual-names", "q": "What's the relationship between austin and julie?", "spans": {"people": ["austin", "julie"]}}
+{"form": "t-pair-044", "style": "free", "q": "Austin McCann. Julie Mayer. What are they to each other?", "spans": {"people": ["Austin McCann", "Julie Mayer"]}}
+{"form": "t-pair-045", "style": "plain", "q": "What connects Jane Carlson and Chloe?", "spans": {"people": ["Jane Carlson", "Chloe"]}}
+{"form": "t-pair-045", "style": "chatty", "q": "ok so there's Jane Carlson and then there's Chloe, and I honestly can't remember what those two have to do with each other, can you tell me?", "spans": {"people": ["Jane Carlson", "Chloe"]}}
+{"form": "t-pair-045", "style": "terse", "q": "jane carlson chloe relationship", "spans": {"people": ["jane carlson", "chloe"]}}
+{"form": "t-pair-045", "style": "reworded", "q": "By what relationship is Jane Carlson tied to Chloe?", "spans": {"people": ["Jane Carlson", "Chloe"]}}
+{"form": "t-pair-045", "style": "casual-names", "q": "How are jane and chloe connected?", "spans": {"people": ["jane", "chloe"]}}
+{"form": "t-pair-045", "style": "free", "q": "Show me the link between Jane Carlson and Chloe.", "spans": {"people": ["Jane Carlson", "Chloe"]}}
+{"form": "t-pair-047", "style": "plain", "q": "What kind of relationship did Mary Alice Young and Bree Van de Kamp have?", "spans": {"people": ["Mary Alice Young", "Bree Van de Kamp"]}}
+{"form": "t-pair-047", "style": "chatty", "q": "since she narrates the whole thing I got curious, how was Mary Alice Young connected to Bree Van de Kamp exactly?", "spans": {"people": ["Mary Alice Young", "Bree Van de Kamp"]}}
+{"form": "t-pair-047", "style": "terse", "q": "mary alice young bree van de kamp connection", "spans": {"people": ["mary alice young", "bree van de kamp"]}}
+{"form": "t-pair-047", "style": "reworded", "q": "What is on record as linking Mary Alice Young with Bree Van de Kamp?", "spans": {"people": ["Mary Alice Young", "Bree Van de Kamp"]}}
+{"form": "t-pair-047", "style": "casual-names", "q": "How do Mary Alice and Mrs. Van de Kamp know each other?", "spans": {"people": ["Mary Alice", "Mrs. Van de Kamp"]}}
+{"form": "t-pair-047", "style": "free", "q": "whats the conection between Mary Alice Young and Bree Van de Kamp", "spans": {"people": ["Mary Alice Young", "Bree Van de Kamp"]}}
+{"form": "t-pair-050", "style": "plain", "q": "How does Danielle Van de Kamp know Mr. Faladi?", "spans": {"people": ["Danielle Van de Kamp", "Mr. Faladi"]}}
+{"form": "t-pair-050", "style": "chatty", "q": "I remember there was some storyline with these two, so what's the relationship between Danielle Van de Kamp and Mr. Faladi?", "spans": {"people": ["Danielle Van de Kamp", "Mr. Faladi"]}}
+{"form": "t-pair-050", "style": "terse", "q": "danielle van de kamp mr faladi connection", "spans": {"people": ["danielle van de kamp", "mr faladi"]}}
+{"form": "t-pair-050", "style": "reworded", "q": "In what way was Mr. Faladi linked to Danielle Van de Kamp?", "spans": {"people": ["Danielle Van de Kamp", "Mr. Faladi"]}}
+{"form": "t-pair-050", "style": "casual-names", "q": "How are danielle and Mr. Falati connected?", "spans": {"people": ["danielle", "Mr. Falati"]}}
+{"form": "t-pair-050", "style": "free", "q": "Danielle Van de Kamp and Mr. Faladi. What's the story between them?", "spans": {"people": ["Danielle Van de Kamp", "Mr. Faladi"]}}
+{"form": "t-rank-007", "style": "plain", "q": "Which character has the most ex-husbands or ex-wives in seasons 5 through 8?", "spans": {"steps": ["ex-husbands or ex-wives"], "seasons": "seasons 5 through 8", "cue": "the most"}}
+{"form": "t-rank-007", "style": "chatty", "q": "ok so counting only season 5 onward, who on the show is divorced from the most people?", "spans": {"steps": ["divorced from"], "seasons": "season 5 onward", "cue": "the most"}}
+{"form": "t-rank-007", "style": "terse", "q": "most ex-spouses s5-8", "spans": {"steps": ["ex-spouses"], "seasons": "s5-8", "cue": "most"}}
+{"form": "t-rank-007", "style": "reworded", "q": "After season 4, who has been divorced from more people than anyone else?", "spans": {"steps": ["divorced from"], "seasons": "After season 4", "cue": "more"}}
+{"form": "t-rank-007", "style": "casual-names", "q": "Which person on the show has the most ex-spouses from season 5 on?", "spans": {"steps": ["ex-spouses"], "seasons": "season 5 on", "cue": "the most"}}
+{"form": "t-rank-007", "style": "free", "q": "Show me the character with the largest number of divorces behind them, counting season 5 to season 8 only.", "spans": {"steps": ["divorces"], "seasons": "season 5 to season 8", "cue": "the largest number of"}}
+{"form": "t-rank-018", "style": "plain", "q": "Which housewife has the most friends in season 8?", "spans": {"group": "housewife", "steps": ["friends"], "seasons": "season 8", "cue": "the most"}}
+{"form": "t-rank-018", "style": "chatty", "q": "by the end I lost track of who was still close with who, so which of the housewives is friends with the most people in season 8?", "spans": {"group": "housewives", "steps": ["friends with"], "seasons": "season 8", "cue": "the most"}}
+{"form": "t-rank-018", "style": "terse", "q": "housewives most friends s8", "spans": {"group": "housewives", "steps": ["friends"], "seasons": "s8", "cue": "most"}}
+{"form": "t-rank-018", "style": "reworded", "q": "Among the housewives, who is befriended by more people than any of the others during the eighth season?", "spans": {"group": "housewives", "steps": ["befriended by"], "seasons": "the eighth season", "cue": "more"}}
+{"form": "t-rank-018", "style": "casual-names", "q": "Which of the main ladies has the most friends in season 8?", "spans": {"group": "main ladies", "steps": ["friends"], "seasons": "season 8", "cue": "the most"}}
+{"form": "t-rank-018", "style": "free", "q": "Season eight only: of all the housewives, whose circle of friends is the biggest?", "spans": {"group": "housewives", "steps": ["friends"], "seasons": "Season eight", "cue": "the biggest"}}
+{"form": "t-rank-022", "style": "plain", "q": "Which kid on the show has the most enemies?", "spans": {"group": "kid", "steps": ["enemies"], "cue": "the most"}}
+{"form": "t-rank-022", "style": "chatty", "q": "there's so much drama on this show even for them, so which of the kids ended up in conflict with the most people?", "spans": {"group": "kids", "steps": ["in conflict with"], "cue": "the most"}}
+{"form": "t-rank-022", "style": "terse", "q": "kids with most foes", "spans": {"group": "kids", "steps": ["foes"], "cue": "most"}}
+{"form": "t-rank-022", "style": "reworded", "q": "Among the children, who has been at odds with a greater number of people than any other?", "spans": {"group": "children", "steps": ["at odds with"], "cue": "greater"}}
+{"form": "t-rank-022", "style": "casual-names", "q": "Which of the youngsters has the most enemies?", "spans": {"group": "youngsters", "steps": ["enemies"], "cue": "the most"}}
+{"form": "t-rank-022", "style": "free", "q": "Show me the kid with the longest list of enemies.", "spans": {"group": "kid", "steps": ["enemies"], "cue": "the longest"}}
+{"form": "t-rank-024", "style": "plain", "q": "Which neighbor has been married to the most people from season 4 onward?", "spans": {"group": "neighbor", "steps": ["married to"], "seasons": "season 4 onward", "cue": "the most"}}
+{"form": "t-rank-024", "style": "chatty", "q": "ok weird stat I want to know, which of the neighbors racked up the most spouses in seasons 4 through 8?", "spans": {"group": "neighbors", "steps": ["spouses"], "seasons": "seasons 4 through 8", "cue": "the most"}}
+{"form": "t-rank-024", "style": "terse", "q": "neighbors most marriages s4-8", "spans": {"group": "neighbors", "steps": ["marriages"], "seasons": "s4-8", "cue": "most"}}
+{"form": "t-rank-024", "style": "reworded", "q": "After season 3, who among the neighbors was wed to more people than anybody else in that group?", "spans": {"group": "neighbors", "steps": ["wed to"], "seasons": "After season 3", "cue": "more"}}
+{"form": "t-rank-024", "style": "casual-names", "q": "Which of the neighbours has the most husbands or wives from season 4 on?", "spans": {"group": "neighbours", "steps": ["husbands or wives"], "seasons": "season 4 on", "cue": "the most"}}
+{"form": "t-rank-024", "style": "free", "q": "Season 4 to season 8. Out of the neighbors, whose list of spouses is the longest?", "spans": {"group": "neighbors", "steps": ["spouses"], "seasons": "Season 4 to season 8", "cue": "the longest"}}

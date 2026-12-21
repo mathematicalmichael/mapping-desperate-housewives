@@ -1,0 +1,72 @@
+{"form": "t-common-069", "style": "plain", "q": "Who is friends with both Renee Perry and Karen McCluskey?", "spans": {"people": ["Renee Perry", "Karen McCluskey"], "steps": ["friends with"], "cue": "both"}}
+{"form": "t-common-069", "style": "chatty", "q": "they seem like such opposites, but which friends did Renee Perry and Karen McCluskey actually share on the show?", "spans": {"people": ["Renee Perry", "Karen McCluskey"], "steps": ["friends"], "cue": "share"}}
+{"form": "t-common-069", "style": "terse", "q": "renee perry karen mccluskey mutual friends", "spans": {"people": ["renee perry", "karen mccluskey"], "steps": ["friends"], "cue": "mutual"}}
+{"form": "t-common-069", "style": "reworded", "q": "Which people count as a pal of Karen McCluskey and of Renee Perry alike?", "spans": {"people": ["Renee Perry", "Karen McCluskey"], "steps": ["pal"], "cue": "alike"}}
+{"form": "t-common-069", "style": "casual-names", "q": "what friends do renee and mrs. mccluskey have in common?", "spans": {"people": ["renee", "mrs. mccluskey"], "steps": ["friends"], "cue": "in common"}}
+{"form": "t-common-069", "style": "free", "q": "Renee Perry's buddies, Karen McCluskey's buddies. Give me the names on both lists.", "spans": {"people": ["Renee Perry", "Karen McCluskey"], "steps": ["buddies"], "cue": "both"}}
+{"form": "t-common-077", "style": "plain", "q": "Who has dated all three of Andrew Van de Kamp, Katherine Mayfair and Edie Britt?", "spans": {"people": ["Andrew Van de Kamp", "Katherine Mayfair", "Edie Britt"], "steps": ["dated"], "cue": "all three"}}
+{"form": "t-common-077", "style": "chatty", "q": "ok this is a long shot, but which dating partner, if any, did Andrew Van de Kamp, Katherine Mayfair and Edie Britt have in common?", "spans": {"people": ["Andrew Van de Kamp", "Katherine Mayfair", "Edie Britt"], "steps": ["dating partner"], "cue": "in common"}}
+{"form": "t-common-077", "style": "terse", "q": "andrew van de kamp katherine mayfair edie britt shared dates", "spans": {"people": ["andrew van de kamp", "katherine mayfair", "edie britt"], "steps": ["dates"], "cue": "shared"}}
+{"form": "t-common-077", "style": "reworded", "q": "Which people went out with each of Edie Britt, Andrew Van de Kamp and Katherine Mayfair?", "spans": {"people": ["Andrew Van de Kamp", "Katherine Mayfair", "Edie Britt"], "steps": ["went out with"], "cue": "each of"}}
+{"form": "t-common-077", "style": "casual-names", "q": "who did andrew, kathy and edie all date?", "spans": {"people": ["andrew", "kathy", "edie"], "steps": ["date"], "cue": "all"}}
+{"form": "t-common-077", "style": "free", "q": "Andrew Van de Kamp, Katherine Mayfair, Edie Britt. Show me anybody every one of them has been dating.", "spans": {"people": ["Andrew Van de Kamp", "Katherine Mayfair", "Edie Britt"], "steps": ["been dating"], "cue": "every one of them"}}
+{"form": "t-common-082", "style": "plain", "q": "Who has a connection to both Caleb Applewhite and Libby Collins?", "spans": {"people": ["Caleb Applewhite", "Libby Collins"], "cue": "both"}}
+{"form": "t-common-082", "style": "chatty", "q": "I can't think why these two would overlap, but who do Caleb Applewhite and Libby Collins have in common as far as relationships go?", "spans": {"people": ["Caleb Applewhite", "Libby Collins"], "cue": "in common"}}
+{"form": "t-common-082", "style": "terse", "q": "caleb applewhite libby collins common connections", "spans": {"people": ["caleb applewhite", "libby collins"], "cue": "common"}}
+{"form": "t-common-082", "style": "reworded", "q": "Which characters are tied to Libby Collins and likewise to Caleb Applewhite?", "spans": {"people": ["Caleb Applewhite", "Libby Collins"], "cue": "likewise"}}
+{"form": "t-common-082", "style": "casual-names", "q": "who are caleb and libby both linked to?", "spans": {"people": ["caleb", "libby"], "cue": "both"}}
+{"form": "t-common-082", "style": "free", "q": "Find the mutual connections of Caleb Applewhite and Libby Collins.", "spans": {"people": ["Caleb Applewhite", "Libby Collins"], "cue": "mutual"}}
+{"form": "t-common-089", "style": "plain", "q": "Which enemies did Caleb Applewhite and Orson Hodge share?", "spans": {"people": ["Caleb Applewhite", "Orson Hodge"], "steps": ["enemies"], "cue": "share"}}
+{"form": "t-common-089", "style": "chatty", "q": "so here's a strange pairing for you, who was in conflict with both Caleb Applewhite and Orson Hodge?", "spans": {"people": ["Caleb Applewhite", "Orson Hodge"], "steps": ["in conflict with"], "cue": "both"}}
+{"form": "t-common-089", "style": "terse", "q": "caleb applewhite orson hodge common enemies", "spans": {"people": ["caleb applewhite", "orson hodge"], "steps": ["enemies"], "cue": "common"}}
+{"form": "t-common-089", "style": "reworded", "q": "Who was at odds with Orson Hodge and with Caleb Applewhite as well?", "spans": {"people": ["Caleb Applewhite", "Orson Hodge"], "steps": ["at odds with"], "cue": "as well"}}
+{"form": "t-common-089", "style": "casual-names", "q": "which foes do caleb and orson have in common?", "spans": {"people": ["caleb", "orson"], "steps": ["foes"], "cue": "in common"}}
+{"form": "t-common-089", "style": "free", "q": "Put Caleb Applewhite's rivals and enemies next to Orson Hodge's. Which names show up twice?", "spans": {"people": ["Caleb Applewhite", "Orson Hodge"], "steps": ["rivals and enemies"], "cue": "show up twice"}}
+{"form": "t-pair-014", "style": "plain", "q": "What is the relationship between Rex Van de Kamp and Andrew Van de Kamp in seasons 4 and 5?", "spans": {"people": ["Rex Van de Kamp", "Andrew Van de Kamp"], "seasons": "seasons 4 and 5"}}
+{"form": "t-pair-014", "style": "chatty", "q": "ok so I'm confused about the timeline, what exactly links Rex Van de Kamp and Andrew Van de Kamp if you only look at seasons 4 to 5?", "spans": {"people": ["Rex Van de Kamp", "Andrew Van de Kamp"], "seasons": "seasons 4 to 5"}}
+{"form": "t-pair-014", "style": "terse", "q": "rex van de kamp andrew van de kamp relationship s4-5", "spans": {"people": ["rex van de kamp", "andrew van de kamp"], "seasons": "s4-5"}}
+{"form": "t-pair-014", "style": "reworded", "q": "During season 4 or season 5, in what ways were Andrew Van de Kamp and Rex Van de Kamp tied to each other?", "spans": {"people": ["Rex Van de Kamp", "Andrew Van de Kamp"], "seasons": "season 4 or season 5"}}
+{"form": "t-pair-014", "style": "casual-names", "q": "how are rex and andrew connected in seasons 4-5?", "spans": {"people": ["rex", "andrew"], "seasons": "seasons 4-5"}}
+{"form": "t-pair-014", "style": "free", "q": "Rex Van de Kamp, Andrew Van de Kamp, seasons four and five. What are they to each other?", "spans": {"people": ["Rex Van de Kamp", "Andrew Van de Kamp"], "seasons": "seasons four and five"}}
+{"form": "t-pair-021", "style": "plain", "q": "What is the relationship between Lynette Scavo and Penny Scavo?", "spans": {"people": ["Lynette Scavo", "Penny Scavo"]}}
+{"form": "t-pair-021", "style": "chatty", "q": "sorry if this is obvious, I just started the show, but how exactly do Lynette Scavo and Penny Scavo know each other?", "spans": {"people": ["Lynette Scavo", "Penny Scavo"]}}
+{"form": "t-pair-021", "style": "terse", "q": "lynette scavo penny scavo connection", "spans": {"people": ["lynette scavo", "penny scavo"]}}
+{"form": "t-pair-021", "style": "reworded", "q": "In what way is Penny Scavo tied to Lynette Scavo?", "spans": {"people": ["Lynette Scavo", "Penny Scavo"]}}
+{"form": "t-pair-021", "style": "casual-names", "q": "how are lynette and baby penny related?", "spans": {"people": ["lynette", "baby penny"]}}
+{"form": "t-pair-021", "style": "free", "q": "Tell me what Lynette Scavo is to Penny Scavo.", "spans": {"people": ["Lynette Scavo", "Penny Scavo"]}}
+{"form": "t-pair-042", "style": "plain", "q": "How do Karl Mayer and Julie Mayer know each other?", "spans": {"people": ["Karl Mayer", "Julie Mayer"]}}
+{"form": "t-pair-042", "style": "chatty", "q": "they've got the same last name so I assume there's something there, what's the link between Karl Mayer and Julie Mayer?", "spans": {"people": ["Karl Mayer", "Julie Mayer"]}}
+{"form": "t-pair-042", "style": "terse", "q": "karl mayer and julie mayer how related", "spans": {"people": ["karl mayer", "julie mayer"]}}
+{"form": "t-pair-042", "style": "reworded", "q": "By what relationship, or relationships, are Julie Mayer and Karl Mayer joined?", "spans": {"people": ["Karl Mayer", "Julie Mayer"]}}
+{"form": "t-pair-042", "style": "casual-names", "q": "whats the deal with karl and julie, how are they connected?", "spans": {"people": ["karl", "julie"]}}
+{"form": "t-pair-042", "style": "free", "q": "Karl Mayer and Julie Mayer. Explain the connection.", "spans": {"people": ["Karl Mayer", "Julie Mayer"]}}
+{"form": "t-pair-048", "style": "plain", "q": "What connects Bree Van de Kamp and Gloria Hodge?", "spans": {"people": ["Bree Van de Kamp", "Gloria Hodge"]}}
+{"form": "t-pair-048", "style": "chatty", "q": "I keep seeing Gloria Hodge mentioned alongside Bree Van de Kamp in recaps, so what's the relationship between the two of them?", "spans": {"people": ["Bree Van de Kamp", "Gloria Hodge"]}}
+{"form": "t-pair-048", "style": "terse", "q": "bree van de kamp gloria hodge relationship", "spans": {"people": ["bree van de kamp", "gloria hodge"]}}
+{"form": "t-pair-048", "style": "reworded", "q": "Which ties exist between Gloria Hodge and Bree Van de Kamp?", "spans": {"people": ["Bree Van de Kamp", "Gloria Hodge"]}}
+{"form": "t-pair-048", "style": "casual-names", "q": "how do bree hodge and gloria know each other?", "spans": {"people": ["bree hodge", "gloria"]}}
+{"form": "t-pair-048", "style": "free", "q": "hey, look up Bree Van de Kamp and Gloria Hodge and tell me how the two are linked", "spans": {"people": ["Bree Van de Kamp", "Gloria Hodge"]}}
+{"form": "t-pair-069", "style": "plain", "q": "How is Deirdre Taylor related to Kendra Taylor?", "spans": {"people": ["Deirdre Taylor", "Kendra Taylor"]}}
+{"form": "t-pair-069", "style": "chatty", "q": "I'm fuzzy on the backstory here, could you tell me what Deirdre Taylor and Kendra Taylor are to one another?", "spans": {"people": ["Deirdre Taylor", "Kendra Taylor"]}}
+{"form": "t-pair-069", "style": "terse", "q": "deirdre taylor kendra taylor link", "spans": {"people": ["deirdre taylor", "kendra taylor"]}}
+{"form": "t-pair-069", "style": "reworded", "q": "What relationship is on record between Kendra Taylor and Deirdre Taylor?", "spans": {"people": ["Deirdre Taylor", "Kendra Taylor"]}}
+{"form": "t-pair-069", "style": "casual-names", "q": "how are dierdre and kendra connected?", "spans": {"people": ["dierdre", "kendra"]}}
+{"form": "t-pair-069", "style": "free", "q": "Deirdre Taylor and Kendra Taylor share a surname. What's the actual connection?", "spans": {"people": ["Deirdre Taylor", "Kendra Taylor"]}}
+{"form": "t-pair-080", "style": "plain", "q": "What was the relationship between Gabrielle Solis and Yao Lin from season 4 onward?", "spans": {"people": ["Gabrielle Solis", "Yao Lin"], "seasons": "season 4 onward"}}
+{"form": "t-pair-080", "style": "chatty", "q": "so I remember Yao Lin from the show, and I'm wondering what her connection to Gabrielle Solis looks like in seasons 4 through 8?", "spans": {"people": ["Gabrielle Solis", "Yao Lin"], "seasons": "seasons 4 through 8"}}
+{"form": "t-pair-080", "style": "terse", "q": "gabrielle solis yao lin connection s4-8", "spans": {"people": ["gabrielle solis", "yao lin"], "seasons": "s4-8"}}
+{"form": "t-pair-080", "style": "reworded", "q": "After season 3, by what ties are Yao Lin and Gabrielle Solis linked?", "spans": {"people": ["Gabrielle Solis", "Yao Lin"], "seasons": "After season 3"}}
+{"form": "t-pair-080", "style": "casual-names", "q": "how are gaby and yao-lin connected from season 4 on?", "spans": {"people": ["gaby", "yao-lin"], "seasons": "season 4 on"}}
+{"form": "t-pair-080", "style": "free", "q": "Gabrielle Solis and Yao Lin. Season four and later only. How do they relate?", "spans": {"people": ["Gabrielle Solis", "Yao Lin"], "seasons": "Season four and later"}}
+{"form": "t-rank-015", "style": "plain", "q": "Which neighbor had the most husbands or wives in season 7?", "spans": {"group": "neighbor", "steps": ["husbands or wives"], "seasons": "season 7", "cue": "the most"}}
+{"form": "t-rank-015", "style": "chatty", "q": "ok fun one for you, if we only count season 7, who among the neighbors has the most marriages to their name?", "spans": {"group": "neighbors", "steps": ["marriages"], "seasons": "season 7", "cue": "the most"}}
+{"form": "t-rank-015", "style": "terse", "q": "neighbor with most spouses season 7", "spans": {"group": "neighbor", "steps": ["spouses"], "seasons": "season 7", "cue": "most"}}
+{"form": "t-rank-015", "style": "reworded", "q": "Among the neighbours, who was wed to the largest number of people during season seven?", "spans": {"group": "neighbours", "steps": ["wed to"], "seasons": "season seven", "cue": "the largest number of"}}
+{"form": "t-rank-015", "style": "casual-names", "q": "which of the next-door neighbors had the most spouses in s7?", "spans": {"group": "next-door neighbors", "steps": ["spouses"], "seasons": "s7", "cue": "the most"}}
+{"form": "t-rank-015", "style": "free", "q": "Season 7. The neighbors. Who's been married more than any of the others?", "spans": {"group": "neighbors", "steps": ["been married"], "seasons": "Season 7", "cue": "more"}}
+{"form": "t-rank-049", "style": "plain", "q": "Who had the most people working for them in season 2?", "spans": {"steps": ["working for"], "seasons": "season 2", "cue": "the most"}}
+{"form": "t-rank-049", "style": "chatty", "q": "ok random stat I'm after, out of everybody on the show, who had the most employees under them in season 2?", "spans": {"steps": ["employees"], "seasons": "season 2", "cue": "the most"}}
+{"form": "t-rank-049", "style": "terse", "q": "most employees season 2 character", "spans": {"steps": ["employees"], "seasons": "season 2", "cue": "most"}}
+{"form": "t-rank-049", "style": "reworded", "q": "During the second season, which character employed the largest number of people?", "spans": {"steps": ["employed"], "seasons": "the second season", "cue": "the largest number of"}}
+{"form": "t-rank-049", "style": "casual-names", "q": "who's got the biggest staff in s2?", "spans": {"steps": ["staff"], "seasons": "s2", "cue": "the biggest"}}
+{"form": "t-rank-049", "style": "free", "q": "Season 2 only: name the person more people worked for than anybody else.", "spans": {"steps": ["worked for"], "seasons": "Season 2", "cue": "more"}}

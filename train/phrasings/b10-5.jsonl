@@ -1,0 +1,72 @@
+{"form": "t-none-024", "style": "plain", "q": "Which of the housewives had no employer in season 2?", "spans": {"group": "housewives", "steps": ["employer"], "seasons": "season 2", "cue": "no"}}
+{"form": "t-none-024", "style": "chatty", "q": "so some of them had jobs in season two, I think, but which housewives weren't working for anybody?", "spans": {"group": "housewives", "steps": ["working for"], "seasons": "season two", "cue": "weren't"}}
+{"form": "t-none-024", "style": "terse", "q": "housewives zero bosses s2", "spans": {"group": "housewives", "steps": ["bosses"], "seasons": "s2", "cue": "zero"}}
+{"form": "t-none-024", "style": "reworded", "q": "In the second season, which of the main women went without anyone to report to?", "spans": {"group": "main women", "steps": ["report to"], "seasons": "the second season", "cue": "without"}}
+{"form": "t-none-024", "style": "casual-names", "q": "which of the leading ladies didn't have a boss in season 2?", "spans": {"group": "leading ladies", "steps": ["boss"], "seasons": "season 2", "cue": "didn't"}}
+{"form": "t-none-024", "style": "free", "q": "Season 2, housewives only: who never worked for anybody?", "spans": {"group": "housewives", "steps": ["worked for"], "seasons": "Season 2", "cue": "never"}}
+{"form": "t-none-032", "style": "plain", "q": "Which of the neighbors had nobody working for them in the first two seasons?", "spans": {"group": "neighbors", "steps": ["working for"], "seasons": "the first two seasons", "cue": "nobody"}}
+{"form": "t-none-032", "style": "chatty", "q": "not everyone on the street can afford hired help lol, so which neighbors had no employees in seasons 1 and 2?", "spans": {"group": "neighbors", "steps": ["employees"], "seasons": "seasons 1 and 2", "cue": "no"}}
+{"form": "t-none-032", "style": "terse", "q": "neighbors without employees s1-2", "spans": {"group": "neighbors", "steps": ["employees"], "seasons": "s1-2", "cue": "without"}}
+{"form": "t-none-032", "style": "reworded", "q": "Before season 3, which of the other residents of the street were never anyone's boss?", "spans": {"group": "other residents of the street", "steps": ["boss"], "seasons": "Before season 3", "cue": "never"}}
+{"form": "t-none-032", "style": "casual-names", "q": "which of the neighbours didn't employ anyone in seasons 1-2?", "spans": {"group": "neighbours", "steps": ["employ"], "seasons": "seasons 1-2", "cue": "didn't"}}
+{"form": "t-none-032", "style": "free", "q": "Neighbors in seasons one and two: who had zero staff?", "spans": {"group": "Neighbors", "steps": ["staff"], "seasons": "seasons one and two", "cue": "zero"}}
+{"form": "t-none-042", "style": "plain", "q": "Which of the kids were not in conflict with anyone in seasons 4 through 7?", "spans": {"group": "kids", "steps": ["in conflict with"], "seasons": "seasons 4 through 7", "cue": "not"}}
+{"form": "t-none-042", "style": "chatty", "q": "some of them are little angels compared to the adults, so which of the kids had no enemies at all in seasons 4-7?", "spans": {"group": "kids", "steps": ["enemies"], "seasons": "seasons 4-7", "cue": "no"}}
+{"form": "t-none-042", "style": "terse", "q": "kids without enemies s4-7", "spans": {"group": "kids", "steps": ["enemies"], "seasons": "s4-7", "cue": "without"}}
+{"form": "t-none-042", "style": "reworded", "q": "Across seasons four to seven, which children never found themselves at odds with another character?", "spans": {"group": "children", "steps": ["at odds with"], "seasons": "seasons four to seven", "cue": "never"}}
+{"form": "t-none-042", "style": "casual-names", "q": "which of the children and teens have zero foes from s4 to s7?", "spans": {"group": "children and teens", "steps": ["foes"], "seasons": "s4 to s7", "cue": "zero"}}
+{"form": "t-none-042", "style": "free", "q": "Seasons 4, 5, 6 and 7. Give me every kid who made it through with nobody as a rival or enemy.", "spans": {"group": "kid", "steps": ["rival or enemy"], "seasons": "Seasons 4, 5, 6 and 7", "cue": "nobody"}}
+{"form": "t-none-043", "style": "plain", "q": "Which neighbors had no enemies in seasons 5 and 6?", "spans": {"group": "neighbors", "steps": ["enemies"], "seasons": "seasons 5 and 6", "cue": "no"}}
+{"form": "t-none-043", "style": "chatty", "q": "ok so there's a lot of feuding going on in seasons five and six, but which of the neighbors weren't in conflict with anybody?", "spans": {"group": "neighbors", "steps": ["in conflict with"], "seasons": "seasons five and six", "cue": "weren't"}}
+{"form": "t-none-043", "style": "terse", "q": "neighbors zero rivals or enemies s5-6", "spans": {"group": "neighbors", "steps": ["rivals or enemies"], "seasons": "s5-6", "cue": "zero"}}
+{"form": "t-none-043", "style": "reworded", "q": "In seasons 5-6, which of the other people living on the street were never at odds with anyone?", "spans": {"group": "other people living on the street", "steps": ["at odds with"], "seasons": "seasons 5-6", "cue": "never"}}
+{"form": "t-none-043", "style": "casual-names", "q": "which of the neighbours don't have any enemies in season 5 or 6?", "spans": {"group": "neighbours", "steps": ["enemies"], "seasons": "season 5 or 6", "cue": "don't"}}
+{"form": "t-none-043", "style": "free", "q": "Show me the neighbors without a single foe during season 5 and season 6.", "spans": {"group": "neighbors", "steps": ["foe"], "seasons": "season 5 and season 6", "cue": "without"}}
+{"form": "t-grouplist-032", "style": "plain", "q": "Which characters are the sons and daughters of the villains?", "spans": {"group": "villains", "steps": ["sons and daughters"]}}
+{"form": "t-grouplist-032", "style": "chatty", "q": "must be rough growing up in a house like that, so who are all the offspring of the show's villains?", "spans": {"group": "villains", "steps": ["offspring"]}}
+{"form": "t-grouplist-032", "style": "terse", "q": "children of antagonists", "spans": {"group": "antagonists", "steps": ["children"]}}
+{"form": "t-grouplist-032", "style": "reworded", "q": "Which people have an antagonist for a mother, father or step-parent?", "spans": {"group": "antagonist", "steps": ["mother, father or step-parent"]}}
+{"form": "t-grouplist-032", "style": "casual-names", "q": "who are the bad guys' kids?", "spans": {"group": "bad guys", "steps": ["kids"]}}
+{"form": "t-grouplist-032", "style": "free", "q": "Whose mom or dad is one of the baddies? One combined list, please.", "spans": {"group": "baddies", "steps": ["mom or dad"]}}
+{"form": "t-grouplist-041", "style": "plain", "q": "Who did the neighbors date or have affairs with from season 5 onward?", "spans": {"group": "neighbors", "steps": ["date or have affairs with"], "seasons": "season 5 onward"}}
+{"form": "t-grouplist-041", "style": "chatty", "q": "even the side characters get a love life eventually, so who were the neighbors romantically involved with in seasons 5 through 8?", "spans": {"group": "neighbors", "steps": ["romantically involved with"], "seasons": "seasons 5 through 8"}}
+{"form": "t-grouplist-041", "style": "terse", "q": "neighbors romantic partners s5-8", "spans": {"group": "neighbors", "steps": ["romantic partners"], "seasons": "s5-8"}}
+{"form": "t-grouplist-041", "style": "reworded", "q": "After season 4, which characters were love interests of the other residents of the street?", "spans": {"group": "other residents of the street", "steps": ["love interests"], "seasons": "After season 4"}}
+{"form": "t-grouplist-041", "style": "casual-names", "q": "who were the neighbours seeing or having affairs with in the last four seasons?", "spans": {"group": "neighbours", "steps": ["seeing or having affairs with"], "seasons": "the last four seasons"}}
+{"form": "t-grouplist-041", "style": "free", "q": "Since season 5, the neighbors have had dates and affairs. With whom?", "spans": {"group": "neighbors", "steps": ["dates and affairs"], "seasons": "Since season 5"}}
+{"form": "t-characters-015", "style": "plain", "q": "Which villains appear in season 8?", "spans": {"group": "villains", "seasons": "season 8"}}
+{"form": "t-characters-015", "style": "chatty", "q": "I'm about to start it and want to know what I'm in for, who are the bad guys in season 8?", "spans": {"group": "bad guys", "seasons": "season 8"}}
+{"form": "t-characters-015", "style": "terse", "q": "season 8 villains", "spans": {"group": "villains", "seasons": "season 8"}}
+{"form": "t-characters-015", "style": "reworded", "q": "Which characters filled the villain role during the eighth season?", "spans": {"group": "villain", "seasons": "the eighth season"}}
+{"form": "t-characters-015", "style": "casual-names", "q": "who are the baddies in s8?", "spans": {"group": "baddies", "seasons": "s8"}}
+{"form": "t-characters-015", "style": "free", "q": "List season eight's antagonists.", "spans": {"group": "antagonists", "seasons": "season eight"}}
+{"form": "t-characters-022", "style": "plain", "q": "Which neighbors were on the show in season 4?", "spans": {"group": "neighbors", "seasons": "season 4"}}
+{"form": "t-characters-022", "style": "chatty", "q": "it's been ages since I watched it, who were the neighbors around during season 4 again?", "spans": {"group": "neighbors", "seasons": "season 4"}}
+{"form": "t-characters-022", "style": "terse", "q": "s4 neighbors list", "spans": {"group": "neighbors", "seasons": "s4"}}
+{"form": "t-characters-022", "style": "reworded", "q": "Which other residents of the street are present in the fourth season?", "spans": {"group": "other residents of the street", "seasons": "the fourth season"}}
+{"form": "t-characters-022", "style": "casual-names", "q": "who are the neighbours in season four?", "spans": {"group": "neighbours", "seasons": "season four"}}
+{"form": "t-characters-022", "style": "free", "q": "Give me the season 4 lineup of neighbors.", "spans": {"group": "neighbors", "seasons": "season 4"}}
+{"form": "t-characters-030", "style": "plain", "q": "Which kids appear in season 1?", "spans": {"group": "kids", "seasons": "season 1"}}
+{"form": "t-characters-030", "style": "chatty", "q": "starting a rewatch from the very beginning, so who are all the children and teenagers in season one?", "spans": {"group": "children and teenagers", "seasons": "season one"}}
+{"form": "t-characters-030", "style": "terse", "q": "kids in s1", "spans": {"group": "kids", "seasons": "s1"}}
+{"form": "t-characters-030", "style": "reworded", "q": "Which children are part of the first season's cast of characters?", "spans": {"group": "children", "seasons": "the first season"}}
+{"form": "t-characters-030", "style": "casual-names", "q": "who are the kiddos in season 1?", "spans": {"group": "kiddos", "seasons": "season 1"}}
+{"form": "t-characters-030", "style": "free", "q": "Season 1 only: list the youngsters.", "spans": {"group": "youngsters", "seasons": "Season 1"}}
+{"form": "t-relationships-031", "style": "plain", "q": "Who was dating whom in season 5?", "spans": {"steps": ["dating"], "seasons": "season 5"}}
+{"form": "t-relationships-031", "style": "chatty", "q": "I want the full romantic rundown, so what are all the dating relationships going on in the fifth season?", "spans": {"steps": ["dating"], "seasons": "the fifth season"}}
+{"form": "t-relationships-031", "style": "terse", "q": "s5 dating couples", "spans": {"steps": ["dating"], "seasons": "s5"}}
+{"form": "t-relationships-031", "style": "reworded", "q": "Which pairs of characters were going out with each other during season five?", "spans": {"steps": ["going out with"], "seasons": "season five"}}
+{"form": "t-relationships-031", "style": "casual-names", "q": "which twosomes were seeing each other in season 5?", "spans": {"steps": ["seeing each other"], "seasons": "season 5"}}
+{"form": "t-relationships-031", "style": "free", "q": "Season 5. Every pair that dated, please.", "spans": {"steps": ["dated"], "seasons": "Season 5"}}
+{"form": "t-kin-027", "style": "plain", "q": "Who are the in-laws of Ian Hainsworth?", "spans": {"people": ["Ian Hainsworth"], "steps": ["in-laws"]}}
+{"form": "t-kin-027", "style": "chatty", "q": "I can never keep the extended families straight, so who exactly counts as Ian Hainsworth's in-laws?", "spans": {"people": ["Ian Hainsworth"], "steps": ["in-laws"]}}
+{"form": "t-kin-027", "style": "terse", "q": "ian hainsworth in laws", "spans": {"people": ["ian hainsworth"], "steps": ["in laws"]}}
+{"form": "t-kin-027", "style": "reworded", "q": "Which characters are relatives by marriage of Ian Hainsworth?", "spans": {"people": ["Ian Hainsworth"], "steps": ["relatives by marriage"]}}
+{"form": "t-kin-027", "style": "casual-names", "q": "who are ian's inlaws?", "spans": {"people": ["ian"], "steps": ["inlaws"]}}
+{"form": "t-kin-027", "style": "free", "q": "Show me Ian Hainsworth's family through marriage.", "spans": {"people": ["Ian Hainsworth"], "steps": ["family through marriage"]}}
+{"form": "t-kin-028", "style": "plain", "q": "Who does Nick Bolen have as in-laws?", "spans": {"people": ["Nick Bolen"], "steps": ["in-laws"]}}
+{"form": "t-kin-028", "style": "chatty", "q": "ok so with all the secrets in that family I got curious, who would be the in-laws of Nick Bolen?", "spans": {"people": ["Nick Bolen"], "steps": ["in-laws"]}}
+{"form": "t-kin-028", "style": "terse", "q": "nick bolen relatives by marriage", "spans": {"people": ["nick bolen"], "steps": ["relatives by marriage"]}}
+{"form": "t-kin-028", "style": "reworded", "q": "Which people are Nick Bolen's kin by marriage?", "spans": {"people": ["Nick Bolen"], "steps": ["kin by marriage"]}}
+{"form": "t-kin-028", "style": "casual-names", "q": "who are dominick's in-laws?", "spans": {"people": ["dominick"], "steps": ["in-laws"]}}
+{"form": "t-kin-028", "style": "free", "q": "Whose in-law is Nick Bolen?", "spans": {"people": ["Nick Bolen"], "steps": ["in-law"]}}

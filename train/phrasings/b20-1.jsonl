@@ -1,0 +1,72 @@
+{"form": "u-hop-002", "style": "plain", "q": "Who are Ed Ferrara's relatives?", "spans": {"people": ["Ed Ferrara"], "steps": ["relatives"]}}
+{"form": "u-hop-002", "style": "chatty", "q": "so I'm trying to piece together his side of things, who counts as family for Ed Ferrara?", "spans": {"people": ["Ed Ferrara"], "steps": ["family"]}}
+{"form": "u-hop-002", "style": "terse", "q": "ed ferrara family members", "spans": {"people": ["ed ferrara"], "steps": ["family members"]}}
+{"form": "u-hop-002", "style": "reworded", "q": "Which characters is Ed Ferrara related to, whether by blood or by marriage?", "spans": {"people": ["Ed Ferrara"], "steps": ["related to"]}}
+{"form": "u-hop-002", "style": "casual-names", "q": "Who's in Ed's family?", "spans": {"people": ["Ed"], "steps": ["family"]}}
+{"form": "u-hop-002", "style": "free", "q": "List everybody who is kin to Ed Ferrara.", "spans": {"people": ["Ed Ferrara"], "steps": ["kin to"]}}
+{"form": "u-hop-008", "style": "plain", "q": "Who are the kids of Hector Sanchez?", "spans": {"people": ["Hector Sanchez"], "steps": ["kids"]}}
+{"form": "u-hop-008", "style": "chatty", "q": "I can never keep that household straight, so which children does Hector Sanchez have?", "spans": {"people": ["Hector Sanchez"], "steps": ["children"]}}
+{"form": "u-hop-008", "style": "terse", "q": "hector sanchez children names", "spans": {"people": ["hector sanchez"], "steps": ["children"]}}
+{"form": "u-hop-008", "style": "reworded", "q": "Hector Sanchez is a parent to which characters?", "spans": {"people": ["Hector Sanchez"], "steps": ["parent to"]}}
+{"form": "u-hop-008", "style": "casual-names", "q": "hector's kids, who are they?", "spans": {"people": ["hector"], "steps": ["kids"]}}
+{"form": "u-hop-008", "style": "free", "q": "Show me every son or daughter of Hector Sanchez.", "spans": {"people": ["Hector Sanchez"], "steps": ["son or daughter"]}}
+{"form": "u-hop-039", "style": "plain", "q": "Who are the mother and father of Lydia Lindquist?", "spans": {"people": ["Lydia Lindquist"], "steps": ["mother and father"]}}
+{"form": "u-hop-039", "style": "chatty", "q": "quick one because I blanked on this during my rewatch, who are Lydia Lindquist's parents again?", "spans": {"people": ["Lydia Lindquist"], "steps": ["parents"]}}
+{"form": "u-hop-039", "style": "terse", "q": "lydia lindquist parents", "spans": {"people": ["lydia lindquist"], "steps": ["parents"]}}
+{"form": "u-hop-039", "style": "reworded", "q": "Lydia Lindquist is the child of which characters?", "spans": {"people": ["Lydia Lindquist"], "steps": ["child of"]}}
+{"form": "u-hop-039", "style": "casual-names", "q": "Who are Lydia's folks?", "spans": {"people": ["Lydia"], "steps": ["folks"]}}
+{"form": "u-hop-039", "style": "free", "q": "Whose daughter is Lydia Lindquist?", "spans": {"people": ["Lydia Lindquist"], "steps": ["daughter"]}}
+{"form": "u-hop-048", "style": "plain", "q": "Which characters are part of Katherine Mayfair's family?", "spans": {"people": ["Katherine Mayfair"], "steps": ["family"]}}
+{"form": "u-hop-048", "style": "chatty", "q": "ok she shows up with so much baggage, who exactly are Katherine Mayfair's relatives on the show?", "spans": {"people": ["Katherine Mayfair"], "steps": ["relatives"]}}
+{"form": "u-hop-048", "style": "terse", "q": "katherine mayfair relatives list", "spans": {"people": ["katherine mayfair"], "steps": ["relatives"]}}
+{"form": "u-hop-048", "style": "reworded", "q": "To whom is Katherine Mayfair related, by birth or through marriage?", "spans": {"people": ["Katherine Mayfair"], "steps": ["related"]}}
+{"form": "u-hop-048", "style": "casual-names", "q": "who is Kathy related to?", "spans": {"people": ["Kathy"], "steps": ["related to"]}}
+{"form": "u-hop-048", "style": "free", "q": "Katherine Mayfair's kin. Name them all.", "spans": {"people": ["Katherine Mayfair"], "steps": ["kin"]}}
+{"form": "u-hop-049", "style": "plain", "q": "Which characters are Paul Young's children?", "spans": {"people": ["Paul Young"], "steps": ["children"]}}
+{"form": "u-hop-049", "style": "chatty", "q": "he's creepy, sure, but he's also somebody's dad, so who are Paul Young's kids?", "spans": {"people": ["Paul Young"], "steps": ["kids"]}}
+{"form": "u-hop-049", "style": "terse", "q": "paul young kids", "spans": {"people": ["paul young"], "steps": ["kids"]}}
+{"form": "u-hop-049", "style": "reworded", "q": "Name the offspring of Paul Young, including any he adopted.", "spans": {"people": ["Paul Young"], "steps": ["offspring"]}}
+{"form": "u-hop-049", "style": "casual-names", "q": "who are paul's children", "spans": {"people": ["paul"], "steps": ["children"]}}
+{"form": "u-hop-049", "style": "free", "q": "Paul Young is the father of which characters?", "spans": {"people": ["Paul Young"], "steps": ["father of"]}}
+{"form": "u-hop-064", "style": "plain", "q": "Who was Susan Mayer dating in season 6?", "spans": {"people": ["Susan Mayer"], "steps": ["dating"], "seasons": "season 6"}}
+{"form": "u-hop-064", "style": "chatty", "q": "my memory of that year is fuzzy, who did Susan Mayer go out with during season six?", "spans": {"people": ["Susan Mayer"], "steps": ["go out with"], "seasons": "season six"}}
+{"form": "u-hop-064", "style": "terse", "q": "susan mayer dated s6", "spans": {"people": ["susan mayer"], "steps": ["dated"], "seasons": "s6"}}
+{"form": "u-hop-064", "style": "reworded", "q": "Which characters were Susan Mayer's dates over the course of the sixth season?", "spans": {"people": ["Susan Mayer"], "steps": ["dates"], "seasons": "the sixth season"}}
+{"form": "u-hop-064", "style": "casual-names", "q": "Who did Susie date in season 6?", "spans": {"people": ["Susie"], "steps": ["date"], "seasons": "season 6"}}
+{"form": "u-hop-064", "style": "free", "q": "Show me Susan Mayer's dating history for season 6.", "spans": {"people": ["Susan Mayer"], "steps": ["dating"], "seasons": "season 6"}}
+{"form": "u-hop-076", "style": "plain", "q": "Who worked for Bree Van de Kamp during the first five seasons?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["worked for"], "seasons": "the first five seasons"}}
+{"form": "u-hop-076", "style": "chatty", "q": "ok so I'm curious about her as a boss, who did Bree Van de Kamp have working for her in seasons 1 through 5?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["working for"], "seasons": "seasons 1 through 5"}}
+{"form": "u-hop-076", "style": "terse", "q": "bree van de kamp employees s1-5", "spans": {"people": ["bree van de kamp"], "steps": ["employees"], "seasons": "s1-5"}}
+{"form": "u-hop-076", "style": "reworded", "q": "Which people were employed by Bree Van de Kamp at any point before season 6?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["employed by"], "seasons": "before season 6"}}
+{"form": "u-hop-076", "style": "casual-names", "q": "Who were Mrs. Van de Kamp's staff in seasons 1-5?", "spans": {"people": ["Mrs. Van de Kamp"], "steps": ["staff"], "seasons": "seasons 1-5"}}
+{"form": "u-hop-076", "style": "free", "q": "Seasons one to five. Who did Bree Van de Kamp employ?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["employ"], "seasons": "Seasons one to five"}}
+{"form": "u-hop-079", "style": "plain", "q": "Who was Orson Hodge killed by?", "spans": {"people": ["Orson Hodge"], "steps": ["killed by"]}}
+{"form": "u-hop-079", "style": "chatty", "q": "hang on, I must have skipped an episode, who is it that ends up killing Orson Hodge?", "spans": {"people": ["Orson Hodge"], "steps": ["killing"]}}
+{"form": "u-hop-079", "style": "terse", "q": "orson hodge killer", "spans": {"people": ["orson hodge"], "steps": ["killer"]}}
+{"form": "u-hop-079", "style": "reworded", "q": "The person who took the life of Orson Hodge, who was it?", "spans": {"people": ["Orson Hodge"], "steps": ["took the life of"]}}
+{"form": "u-hop-079", "style": "casual-names", "q": "Who killed Orson?", "spans": {"people": ["Orson"], "steps": ["killed"]}}
+{"form": "u-hop-079", "style": "free", "q": "Somebody bumped off Orson Hodge. Who?", "spans": {"people": ["Orson Hodge"], "steps": ["bumped off"]}}
+{"form": "u-hop-110", "style": "plain", "q": "Who has Melanie Foster been involved with romantically?", "spans": {"people": ["Melanie Foster"], "steps": ["involved with romantically"]}}
+{"form": "u-hop-110", "style": "chatty", "q": "she's only around briefly but I'm curious, who were Melanie Foster's love interests?", "spans": {"people": ["Melanie Foster"], "steps": ["love interests"]}}
+{"form": "u-hop-110", "style": "terse", "q": "melanie foster romances", "spans": {"people": ["melanie foster"], "steps": ["romances"]}}
+{"form": "u-hop-110", "style": "reworded", "q": "Which characters did Melanie Foster date or carry on an affair with?", "spans": {"people": ["Melanie Foster"], "steps": ["date or carry on an affair with"]}}
+{"form": "u-hop-110", "style": "casual-names", "q": "Who were Melanie's boyfriends and lovers?", "spans": {"people": ["Melanie"], "steps": ["boyfriends and lovers"]}}
+{"form": "u-hop-110", "style": "free", "q": "Melanie Foster's love life: who's in it?", "spans": {"people": ["Melanie Foster"], "steps": ["love life"]}}
+{"form": "u-hop-122", "style": "plain", "q": "Who were George Williams's victims?", "spans": {"people": ["George Williams"], "steps": ["victims"]}}
+{"form": "u-hop-122", "style": "chatty", "q": "I remember him being bad news, but who did George Williams actually end up killing?", "spans": {"people": ["George Williams"], "steps": ["killing"]}}
+{"form": "u-hop-122", "style": "terse", "q": "george williams who he killed", "spans": {"people": ["george williams"], "steps": ["killed"]}}
+{"form": "u-hop-122", "style": "reworded", "q": "Which characters died at the hands of George Williams?", "spans": {"people": ["George Williams"], "steps": ["died at the hands of"]}}
+{"form": "u-hop-122", "style": "casual-names", "q": "Which people did Mr. Williams kill?", "spans": {"people": ["Mr. Williams"], "steps": ["kill"]}}
+{"form": "u-hop-122", "style": "free", "q": "George Williams has blood on his hands. Whose?", "spans": {"people": ["George Williams"], "steps": ["blood on his hands"]}}
+{"form": "u-hop-126", "style": "plain", "q": "Who is or was Richard Watson's spouse?", "spans": {"people": ["Richard Watson"], "steps": ["spouse"]}}
+{"form": "u-hop-126", "style": "chatty", "q": "so I only vaguely remember the guy, who did Richard Watson ever tie the knot with?", "spans": {"people": ["Richard Watson"], "steps": ["tie the knot with"]}}
+{"form": "u-hop-126", "style": "terse", "q": "richard watson married to", "spans": {"people": ["richard watson"], "steps": ["married to"]}}
+{"form": "u-hop-126", "style": "reworded", "q": "To whom has Richard Watson been wed, currently or in the past?", "spans": {"people": ["Richard Watson"], "steps": ["wed"]}}
+{"form": "u-hop-126", "style": "casual-names", "q": "Who's Richard married to, or used to be?", "spans": {"people": ["Richard"], "steps": ["married to"]}}
+{"form": "u-hop-126", "style": "free", "q": "List every husband or wife Richard Watson has had.", "spans": {"people": ["Richard Watson"], "steps": ["husband or wife"]}}
+{"form": "u-hop-132", "style": "plain", "q": "Who was Rick Coletti in conflict with?", "spans": {"people": ["Rick Coletti"], "steps": ["in conflict with"]}}
+{"form": "u-hop-132", "style": "chatty", "q": "he clearly rubbed somebody the wrong way, so who were Rick Coletti's enemies exactly?", "spans": {"people": ["Rick Coletti"], "steps": ["enemies"]}}
+{"form": "u-hop-132", "style": "terse", "q": "rick coletti foes", "spans": {"people": ["rick coletti"], "steps": ["foes"]}}
+{"form": "u-hop-132", "style": "reworded", "q": "Which characters were at odds with Rick Coletti?", "spans": {"people": ["Rick Coletti"], "steps": ["at odds with"]}}
+{"form": "u-hop-132", "style": "casual-names", "q": "Who did Rick Colleti have beef with?", "spans": {"people": ["Rick Colleti"], "steps": ["have beef with"]}}
+{"form": "u-hop-132", "style": "free", "q": "Whose enemy was Rick Coletti?", "spans": {"people": ["Rick Coletti"], "steps": ["enemy"]}}

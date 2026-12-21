@@ -1,0 +1,72 @@
+{"form": "v-hop-001", "style": "plain", "q": "Who was Kayla Huntington in conflict with?", "spans": {"people": ["Kayla Huntington"], "steps": ["in conflict with"]}}
+{"form": "v-hop-001", "style": "chatty", "q": "that kid was a piece of work if you ask me, so who ended up being enemies with Kayla Huntington?", "spans": {"people": ["Kayla Huntington"], "steps": ["enemies with"]}}
+{"form": "v-hop-001", "style": "terse", "q": "kayla huntington enemies", "spans": {"people": ["kayla huntington"], "steps": ["enemies"]}}
+{"form": "v-hop-001", "style": "reworded", "q": "Against which characters was Kayla Huntington pitted?", "spans": {"people": ["Kayla Huntington"], "steps": ["pitted"]}}
+{"form": "v-hop-001", "style": "casual-names", "q": "who were kayla's enemies or rivals", "spans": {"people": ["kayla"], "steps": ["enemies or rivals"]}}
+{"form": "v-hop-001", "style": "free", "q": "Name everyone who had a feud, a rivalry or worse going with Kayla Huntington.", "spans": {"people": ["Kayla Huntington"], "steps": ["a feud, a rivalry or worse"]}}
+{"form": "v-hop-019", "style": "plain", "q": "Who did Matthew Applewhite date or have an affair with?", "spans": {"people": ["Matthew Applewhite"], "steps": ["date or have an affair with"]}}
+{"form": "v-hop-019", "style": "chatty", "q": "he spent half his time sneaking around that house, so who was Matthew Applewhite romantically involved with?", "spans": {"people": ["Matthew Applewhite"], "steps": ["romantically involved with"]}}
+{"form": "v-hop-019", "style": "terse", "q": "matthew applewhite romantic partners", "spans": {"people": ["matthew applewhite"], "steps": ["romantic partners"]}}
+{"form": "v-hop-019", "style": "reworded", "q": "Which characters had a romance, open or illicit, with Matthew Applewhite?", "spans": {"people": ["Matthew Applewhite"], "steps": ["had a romance, open or illicit, with"]}}
+{"form": "v-hop-019", "style": "casual-names", "q": "who was matthew dating or fooling around with", "spans": {"people": ["matthew"], "steps": ["dating or fooling around with"]}}
+{"form": "v-hop-019", "style": "free", "q": "Matthew Applewhite's love life, everything on file: who's in it?", "spans": {"people": ["Matthew Applewhite"], "steps": ["love life"]}}
+{"form": "v-hop-020", "style": "plain", "q": "Who is or was Libby Collins's spouse?", "spans": {"people": ["Libby Collins"], "steps": ["spouse"]}}
+{"form": "v-hop-020", "style": "chatty", "q": "I only know her from the one storyline, so who, if anybody, has Libby Collins been married to?", "spans": {"people": ["Libby Collins"], "steps": ["married to"]}}
+{"form": "v-hop-020", "style": "terse", "q": "libby collins husband or wife", "spans": {"people": ["libby collins"], "steps": ["husband or wife"]}}
+{"form": "v-hop-020", "style": "reworded", "q": "To whom has Libby Collins been wed?", "spans": {"people": ["Libby Collins"], "steps": ["wed"]}}
+{"form": "v-hop-020", "style": "casual-names", "q": "who did libby marry", "spans": {"people": ["libby"], "steps": ["marry"]}}
+{"form": "v-hop-020", "style": "free", "q": "Wedding ring check: Libby Collins. Any husbands or wives, past or present? Who?", "spans": {"people": ["Libby Collins"], "steps": ["husbands or wives"]}}
+{"form": "v-hop-060", "style": "plain", "q": "Who has Preston Scavo had an affair with?", "spans": {"people": ["Preston Scavo"], "steps": ["had an affair with"]}}
+{"form": "v-hop-060", "style": "chatty", "q": "no idea whether he's the cheating type, but I'm asking anyway: who were Preston Scavo's affair partners?", "spans": {"people": ["Preston Scavo"], "steps": ["affair partners"]}}
+{"form": "v-hop-060", "style": "terse", "q": "preston scavo affairs who with", "spans": {"people": ["preston scavo"], "steps": ["affairs"]}}
+{"form": "v-hop-060", "style": "reworded", "q": "With which characters did Preston Scavo carry on illicitly?", "spans": {"people": ["Preston Scavo"], "steps": ["carry on illicitly"]}}
+{"form": "v-hop-060", "style": "casual-names", "q": "who did preston cheat with", "spans": {"people": ["preston"], "steps": ["cheat with"]}}
+{"form": "v-hop-060", "style": "free", "q": "Looking for names here: anyone on record as being in an extramarital fling with Preston Scavo.", "spans": {"people": ["Preston Scavo"], "steps": ["extramarital fling"]}}
+{"form": "v-hop-062", "style": "plain", "q": "Who were Caleb Applewhite's enemies from season 5 onward?", "spans": {"people": ["Caleb Applewhite"], "steps": ["enemies"], "seasons": "season 5 onward"}}
+{"form": "v-hop-062", "style": "chatty", "q": "I can't remember when he drops out of the story, but for the record who was Caleb Applewhite in conflict with in seasons 5 to 8?", "spans": {"people": ["Caleb Applewhite"], "steps": ["in conflict with"], "seasons": "seasons 5 to 8"}}
+{"form": "v-hop-062", "style": "terse", "q": "caleb applewhite enemies s5-8", "spans": {"people": ["caleb applewhite"], "steps": ["enemies"], "seasons": "s5-8"}}
+{"form": "v-hop-062", "style": "reworded", "q": "After season 4, who stood opposed to Caleb Applewhite?", "spans": {"people": ["Caleb Applewhite"], "steps": ["opposed to"], "seasons": "After season 4"}}
+{"form": "v-hop-062", "style": "casual-names", "q": "who were caleb's foes in the last four seasons", "spans": {"people": ["caleb"], "steps": ["foes"], "seasons": "the last four seasons"}}
+{"form": "v-hop-062", "style": "free", "q": "Seasons five, six, seven and eight. Caleb Applewhite. Enemies and rivals, if any.", "spans": {"people": ["Caleb Applewhite"], "steps": ["Enemies and rivals"], "seasons": "Seasons five, six, seven and eight"}}
+{"form": "v-hop-074", "style": "plain", "q": "Who are Rose de Luca's relatives?", "spans": {"people": ["Rose de Luca"], "steps": ["relatives"]}}
+{"form": "v-hop-074", "style": "chatty", "q": "she only gets a few minutes of screen time as I recall, so who is actually family to Rose de Luca?", "spans": {"people": ["Rose de Luca"], "steps": ["family to"]}}
+{"form": "v-hop-074", "style": "terse", "q": "rose de luca family members", "spans": {"people": ["rose de luca"], "steps": ["family members"]}}
+{"form": "v-hop-074", "style": "reworded", "q": "Which characters are kin to Rose de Luca?", "spans": {"people": ["Rose de Luca"], "steps": ["kin to"]}}
+{"form": "v-hop-074", "style": "casual-names", "q": "who's related to rose de luca", "spans": {"people": ["rose de luca"], "steps": ["related to"]}}
+{"form": "v-hop-074", "style": "free", "q": "Spouses, exes, parents, kids, siblings, in-laws, the lot: who has Rose de Luca got?", "spans": {"people": ["Rose de Luca"], "steps": ["Spouses, exes, parents, kids, siblings, in-laws, the lot"]}}
+{"form": "v-hop-089", "style": "plain", "q": "Who has Justin dated?", "spans": {"people": ["Justin"], "steps": ["dated"]}}
+{"form": "v-hop-089", "style": "chatty", "q": "he was around for a while in the early years and then vanished, so who did Justin go out with?", "spans": {"people": ["Justin"], "steps": ["go out with"]}}
+{"form": "v-hop-089", "style": "terse", "q": "justin dating history", "spans": {"people": ["justin"], "steps": ["dating"]}}
+{"form": "v-hop-089", "style": "reworded", "q": "Which characters were in a dating relationship with Justin?", "spans": {"people": ["Justin"], "steps": ["in a dating relationship with"]}}
+{"form": "v-hop-089", "style": "casual-names", "q": "who was justin's bf or gf", "spans": {"people": ["justin"], "steps": ["bf or gf"]}}
+{"form": "v-hop-089", "style": "free", "q": "Justin. Dates only, no affairs, no marriages. Who?", "spans": {"people": ["Justin"], "steps": ["Dates"]}}
+{"form": "v-hop-100", "style": "plain", "q": "Who was Bradley Scott married to?", "spans": {"people": ["Bradley Scott"], "steps": ["married to"]}}
+{"form": "v-hop-100", "style": "chatty", "q": "I remember him mostly from the office scenes, so who was the spouse of Bradley Scott?", "spans": {"people": ["Bradley Scott"], "steps": ["spouse"]}}
+{"form": "v-hop-100", "style": "terse", "q": "bradley scott spouse", "spans": {"people": ["bradley scott"], "steps": ["spouse"]}}
+{"form": "v-hop-100", "style": "reworded", "q": "Which character did Bradley Scott take as a wife or husband?", "spans": {"people": ["Bradley Scott"], "steps": ["take as a wife or husband"]}}
+{"form": "v-hop-100", "style": "casual-names", "q": "who's bradley married to", "spans": {"people": ["bradley"], "steps": ["married to"]}}
+{"form": "v-hop-100", "style": "free", "q": "If Bradley Scott filled out a form with a 'spouse, current or former' box, whose name or names would go in it?", "spans": {"people": ["Bradley Scott"], "steps": ["spouse, current or former"]}}
+{"form": "v-hop-133", "style": "plain", "q": "Who is Deirdre Taylor divorced from?", "spans": {"people": ["Deirdre Taylor"], "steps": ["divorced from"]}}
+{"form": "v-hop-133", "style": "chatty", "q": "her past is such a mess of secrets that I lost track, so who were Deirdre Taylor's ex-husbands or ex-wives?", "spans": {"people": ["Deirdre Taylor"], "steps": ["ex-husbands or ex-wives"]}}
+{"form": "v-hop-133", "style": "terse", "q": "deirdre taylor ex-spouses", "spans": {"people": ["deirdre taylor"], "steps": ["ex-spouses"]}}
+{"form": "v-hop-133", "style": "reworded", "q": "Which characters count as a divorced former spouse of Deirdre Taylor?", "spans": {"people": ["Deirdre Taylor"], "steps": ["divorced former spouse"]}}
+{"form": "v-hop-133", "style": "casual-names", "q": "who did dierdre get divorced from", "spans": {"people": ["dierdre"], "steps": ["get divorced from"]}}
+{"form": "v-hop-133", "style": "free", "q": "Any divorces in Deirdre Taylor's past? I want the other party each time.", "spans": {"people": ["Deirdre Taylor"], "steps": ["divorces"]}}
+{"form": "v-hop-145", "style": "plain", "q": "Who were Sam Allen's parents in season 5?", "spans": {"people": ["Sam Allen"], "steps": ["parents"], "seasons": "season 5"}}
+{"form": "v-hop-145", "style": "chatty", "q": "I'm testing how far back the records go, so who are the mother and father of Sam Allen in season five?", "spans": {"people": ["Sam Allen"], "steps": ["mother and father"], "seasons": "season five"}}
+{"form": "v-hop-145", "style": "terse", "q": "sam allen parents s5", "spans": {"people": ["sam allen"], "steps": ["parents"], "seasons": "s5"}}
+{"form": "v-hop-145", "style": "reworded", "q": "In the fifth season, Sam Allen is the child of which characters?", "spans": {"people": ["Sam Allen"], "steps": ["the child of"], "seasons": "the fifth season"}}
+{"form": "v-hop-145", "style": "casual-names", "q": "who's sam's mom and dad in season 5", "spans": {"people": ["sam"], "steps": ["mom and dad"], "seasons": "season 5"}}
+{"form": "v-hop-145", "style": "free", "q": "Limit this to season 5. Sam Allen's parents, step and adoptive included. Who?", "spans": {"people": ["Sam Allen"], "steps": ["parents"], "seasons": "season 5"}}
+{"form": "v-chain2-004", "style": "plain", "q": "Who killed the people Bree Van de Kamp was married to?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["married to", "killed"]}}
+{"form": "v-chain2-004", "style": "chatty", "q": "widowhood seems to follow her around, so who was responsible for killing a husband of Bree Van de Kamp?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["husband", "responsible for killing"]}}
+{"form": "v-chain2-004", "style": "terse", "q": "bree van de kamp spouses killers", "spans": {"people": ["bree van de kamp"], "steps": ["spouses", "killers"]}}
+{"form": "v-chain2-004", "style": "reworded", "q": "The spouses of Bree Van de Kamp were killed by which characters?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["spouses", "killed by"]}}
+{"form": "v-chain2-004", "style": "casual-names", "q": "who murdered mrs hodge's husbands", "spans": {"people": ["mrs hodge"], "steps": ["husbands", "murdered"]}}
+{"form": "v-chain2-004", "style": "free", "q": "Take anyone who ever wed Bree Van de Kamp. If one of them was murdered, I want the killer.", "spans": {"people": ["Bree Van de Kamp"], "steps": ["wed", "killer"]}}
+{"form": "v-chain2-011", "style": "plain", "q": "Who are the enemies of the people Adam Mayfair dated or had an affair with?", "spans": {"people": ["Adam Mayfair"], "steps": ["dated or had an affair with", "enemies"]}}
+{"form": "v-chain2-011", "style": "chatty", "q": "his wandering eye caused a lot of trouble, so who did Adam Mayfair's girlfriends and affair partners come into conflict with?", "spans": {"people": ["Adam Mayfair"], "steps": ["girlfriends and affair partners", "come into conflict with"]}}
+{"form": "v-chain2-011", "style": "terse", "q": "adam mayfair romantic partners enemies", "spans": {"people": ["adam mayfair"], "steps": ["romantic partners", "enemies"]}}
+{"form": "v-chain2-011", "style": "reworded", "q": "Which characters were foes of someone romantically involved with Adam Mayfair?", "spans": {"people": ["Adam Mayfair"], "steps": ["romantically involved with", "foes"]}}
+{"form": "v-chain2-011", "style": "casual-names", "q": "who had feuds with dr mayfair's lovers and dates", "spans": {"people": ["dr mayfair"], "steps": ["lovers and dates", "had feuds with"]}}
+{"form": "v-chain2-011", "style": "free", "q": "Adam Mayfair had romances. The people in them had enemies. List the enemies.", "spans": {"people": ["Adam Mayfair"], "steps": ["romances", "enemies"]}}

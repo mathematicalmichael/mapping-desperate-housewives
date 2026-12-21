@@ -1,0 +1,72 @@
+{"form": "u-none-037", "style": "plain", "q": "Which housewives didn't have any coworkers in season 2?", "spans": {"group": "housewives", "steps": ["coworkers"], "seasons": "season 2", "cue": "didn't"}}
+{"form": "u-none-037", "style": "chatty", "q": "rewatching season 2 and it struck me how few of them actually go to an office. which of the housewives have nobody they work with that season?", "spans": {"group": "housewives", "steps": ["work with"], "seasons": "season 2", "cue": "nobody"}}
+{"form": "u-none-037", "style": "terse", "q": "housewives no colleagues season 2", "spans": {"group": "housewives", "steps": ["colleagues"], "seasons": "season 2", "cue": "no"}}
+{"form": "u-none-037", "style": "reworded", "q": "In the second season, which of the housewives lacked a single co-worker or business partner?", "spans": {"group": "housewives", "steps": ["co-worker or business partner"], "seasons": "the second season", "cue": "lacked"}}
+{"form": "u-none-037", "style": "casual-names", "q": "which of the main women had no workmates in s2", "spans": {"group": "main women", "steps": ["workmates"], "seasons": "s2", "cue": "no"}}
+{"form": "u-none-037", "style": "free", "q": "Season two: show me the housewives without anyone they worked alongside.", "spans": {"group": "housewives", "steps": ["worked alongside"], "seasons": "Season two", "cue": "without"}}
+{"form": "u-grouplist-022", "style": "plain", "q": "Who were the housewives' affair partners in seasons 7 and 8?", "spans": {"group": "housewives", "steps": ["affair partners"], "seasons": "seasons 7 and 8"}}
+{"form": "u-grouplist-022", "style": "chatty", "q": "ok I'm near the end now, and I want the dirt: from season 7 on, who were the housewives cheating with?", "spans": {"group": "housewives", "steps": ["cheating with"], "seasons": "season 7 on"}}
+{"form": "u-grouplist-022", "style": "terse", "q": "housewives affairs s7-8", "spans": {"group": "housewives", "steps": ["affairs"], "seasons": "s7-8"}}
+{"form": "u-grouplist-022", "style": "reworded", "q": "With whom did any of the housewives carry on an affair after season 6?", "spans": {"group": "housewives", "steps": ["carry on an affair"], "seasons": "after season 6"}}
+{"form": "u-grouplist-022", "style": "casual-names", "q": "who did the lead women have affairs with in seasons seven and eight", "spans": {"group": "lead women", "steps": ["have affairs with"], "seasons": "seasons seven and eight"}}
+{"form": "u-grouplist-022", "style": "free", "q": "List every person a housewife had an affair with, season 7 onward.", "spans": {"group": "housewife", "steps": ["had an affair with"], "seasons": "season 7 onward"}}
+{"form": "u-grouplist-042", "style": "plain", "q": "Who were the housewives' spouses during the first seven seasons?", "spans": {"group": "housewives", "steps": ["spouses"], "seasons": "the first seven seasons"}}
+{"form": "u-grouplist-042", "style": "chatty", "q": "there are so many weddings and divorces I can't keep up. across seasons 1 to 7, who have the housewives been married to, all of them together?", "spans": {"group": "housewives", "steps": ["been married to"], "seasons": "seasons 1 to 7"}}
+{"form": "u-grouplist-042", "style": "terse", "q": "housewives husbands s1-7", "spans": {"group": "housewives", "steps": ["husbands"], "seasons": "s1-7"}}
+{"form": "u-grouplist-042", "style": "reworded", "q": "Which people were wed to one of the housewives before season 8?", "spans": {"group": "housewives", "steps": ["wed to"], "seasons": "before season 8"}}
+{"form": "u-grouplist-042", "style": "casual-names", "q": "who did the main ladies marry in seasons 1 through 7", "spans": {"group": "main ladies", "steps": ["marry"], "seasons": "seasons 1 through 7"}}
+{"form": "u-grouplist-042", "style": "free", "q": "Give me one big list: everyone any housewife was married to, seasons one to seven.", "spans": {"group": "housewife", "steps": ["married to"], "seasons": "seasons one to seven"}}
+{"form": "u-characters-007", "style": "plain", "q": "Which neighbors appear in season 2?", "spans": {"group": "neighbors", "seasons": "season 2"}}
+{"form": "u-characters-007", "style": "chatty", "q": "so I'm on season 2 now and wondering, who are all the neighbors that show up?", "spans": {"group": "neighbors", "seasons": "season 2"}}
+{"form": "u-characters-007", "style": "terse", "q": "neighbors season 2 list", "spans": {"group": "neighbors", "seasons": "season 2"}}
+{"form": "u-characters-007", "style": "reworded", "q": "Who counted among the neighbors over the course of the second season?", "spans": {"group": "neighbors", "seasons": "the second season"}}
+{"form": "u-characters-007", "style": "casual-names", "q": "who are the neighbours in s2", "spans": {"group": "neighbours", "seasons": "s2"}}
+{"form": "u-characters-007", "style": "free", "q": "Season two. The neighbor characters. Who's there?", "spans": {"group": "neighbor", "seasons": "Season two"}}
+{"form": "u-characters-036", "style": "plain", "q": "Which villains appear in seasons 4 through 7?", "spans": {"group": "villains", "seasons": "seasons 4 through 7"}}
+{"form": "u-characters-036", "style": "chatty", "q": "I'm putting together a ranking for the middle stretch of the show, so who are the villains from season 4 to season 7?", "spans": {"group": "villains", "seasons": "season 4 to season 7"}}
+{"form": "u-characters-036", "style": "terse", "q": "antagonists s4-7", "spans": {"group": "antagonists", "seasons": "s4-7"}}
+{"form": "u-characters-036", "style": "reworded", "q": "Who served as the antagonists from the fourth season through the seventh?", "spans": {"group": "antagonists", "seasons": "the fourth season through the seventh"}}
+{"form": "u-characters-036", "style": "casual-names", "q": "who are the bad guys in seasons 4-7", "spans": {"group": "bad guys", "seasons": "seasons 4-7"}}
+{"form": "u-characters-036", "style": "free", "q": "Seasons four to seven: list the baddies.", "spans": {"group": "baddies", "seasons": "Seasons four to seven"}}
+{"form": "u-relationships-011", "style": "plain", "q": "Which characters were coworkers in the first five seasons?", "spans": {"steps": ["coworkers"], "seasons": "the first five seasons"}}
+{"form": "u-relationships-011", "style": "chatty", "q": "I'm trying to map out who had a job with whom early on, so what are all the coworker pairs from season 1 through season 5?", "spans": {"steps": ["coworker"], "seasons": "season 1 through season 5"}}
+{"form": "u-relationships-011", "style": "terse", "q": "coworker relationships s1-5", "spans": {"steps": ["coworker"], "seasons": "s1-5"}}
+{"form": "u-relationships-011", "style": "reworded", "q": "Who worked alongside whom before season 6?", "spans": {"steps": ["worked alongside"], "seasons": "before season 6"}}
+{"form": "u-relationships-011", "style": "casual-names", "q": "who were colleagues in seasons 1 to 5", "spans": {"steps": ["colleagues"], "seasons": "seasons 1 to 5"}}
+{"form": "u-relationships-011", "style": "free", "q": "Show me every pair of workmates, seasons one through five.", "spans": {"steps": ["workmates"], "seasons": "seasons one through five"}}
+{"form": "u-relationships-012", "style": "plain", "q": "Who was dating whom in seasons 2 and 6?", "spans": {"steps": ["dating"], "seasons": "seasons 2 and 6"}}
+{"form": "u-relationships-012", "style": "chatty", "q": "ok for my rewatch notes I want every dating relationship that was going on in season 2 or season 6, can you list them?", "spans": {"steps": ["dating"], "seasons": "season 2 or season 6"}}
+{"form": "u-relationships-012", "style": "terse", "q": "dating couples s2 s6", "spans": {"steps": ["dating"], "seasons": "s2 s6"}}
+{"form": "u-relationships-012", "style": "reworded", "q": "Which pairs went out together in either the second or the sixth season?", "spans": {"steps": ["went out together"], "seasons": "the second or the sixth season"}}
+{"form": "u-relationships-012", "style": "casual-names", "q": "who was going out with who in seasons two and six", "spans": {"steps": ["going out with"], "seasons": "seasons two and six"}}
+{"form": "u-relationships-012", "style": "free", "q": "Seasons 2 and 6 only. All the boyfriend-girlfriend type pairings, please.", "spans": {"steps": ["boyfriend-girlfriend type pairings"], "seasons": "Seasons 2 and 6"}}
+{"form": "u-relationships-027", "style": "plain", "q": "Which affairs took place in seasons 5 and 6?", "spans": {"steps": ["affairs"], "seasons": "seasons 5 and 6"}}
+{"form": "u-relationships-027", "style": "chatty", "q": "the middle of the show gets so messy. who was having an affair with whom in seasons 5 to 6?", "spans": {"steps": ["having an affair"], "seasons": "seasons 5 to 6"}}
+{"form": "u-relationships-027", "style": "terse", "q": "affairs s5-6", "spans": {"steps": ["affairs"], "seasons": "s5-6"}}
+{"form": "u-relationships-027", "style": "reworded", "q": "Who cheated with whom during the fifth and sixth seasons?", "spans": {"steps": ["cheated with"], "seasons": "the fifth and sixth seasons"}}
+{"form": "u-relationships-027", "style": "casual-names", "q": "who was sneaking around with who in season five or six", "spans": {"steps": ["sneaking around with"], "seasons": "season five or six"}}
+{"form": "u-relationships-027", "style": "free", "q": "Seasons 5-6. Every affair on record. Go.", "spans": {"steps": ["affair"], "seasons": "Seasons 5-6"}}
+{"form": "u-kin-004", "style": "plain", "q": "Who are the brothers and sisters of Ian Hainsworth?", "spans": {"people": ["Ian Hainsworth"], "steps": ["brothers and sisters"]}}
+{"form": "u-kin-004", "style": "chatty", "q": "we never hear much about his background, so does Ian Hainsworth have any siblings, and who are they?", "spans": {"people": ["Ian Hainsworth"], "steps": ["siblings"]}}
+{"form": "u-kin-004", "style": "terse", "q": "ian hainsworth siblings", "spans": {"people": ["ian hainsworth"], "steps": ["siblings"]}}
+{"form": "u-kin-004", "style": "reworded", "q": "Which characters share a parent with Ian Hainsworth, half and step included?", "spans": {"people": ["Ian Hainsworth"], "steps": ["share a parent with"]}}
+{"form": "u-kin-004", "style": "casual-names", "q": "who are ian's brothers or sisters", "spans": {"people": ["ian"], "steps": ["brothers or sisters"]}}
+{"form": "u-kin-004", "style": "free", "q": "Ian Hainsworth's sibs. Names?", "spans": {"people": ["Ian Hainsworth"], "steps": ["sibs"]}}
+{"form": "u-kin-009", "style": "plain", "q": "Which characters are Ed Ferrara's grandsons and granddaughters?", "spans": {"people": ["Ed Ferrara"], "steps": ["grandsons and granddaughters"]}}
+{"form": "u-kin-009", "style": "chatty", "q": "ok this is random, but I was wondering whether Ed Ferrara is a grandpa on the show, like who are his grandchildren?", "spans": {"people": ["Ed Ferrara"], "steps": ["grandchildren"]}}
+{"form": "u-kin-009", "style": "terse", "q": "ed ferrara grandchildren", "spans": {"people": ["ed ferrara"], "steps": ["grandchildren"]}}
+{"form": "u-kin-009", "style": "reworded", "q": "To whom is Ed Ferrara a grandfather?", "spans": {"people": ["Ed Ferrara"], "steps": ["grandfather"]}}
+{"form": "u-kin-009", "style": "casual-names", "q": "who are ed's grandkids", "spans": {"people": ["ed"], "steps": ["grandkids"]}}
+{"form": "u-kin-009", "style": "free", "q": "Ed Ferrara's children's children: who are they?", "spans": {"people": ["Ed Ferrara"], "steps": ["children's children"]}}
+{"form": "u-kin-018", "style": "plain", "q": "Who does Orson Hodge have for grandchildren?", "spans": {"people": ["Orson Hodge"], "steps": ["grandchildren"]}}
+{"form": "u-kin-018", "style": "chatty", "q": "this one's for a family tree I'm drawing: who would count as Orson Hodge's grandkids?", "spans": {"people": ["Orson Hodge"], "steps": ["grandkids"]}}
+{"form": "u-kin-018", "style": "terse", "q": "orson hodge grandchildren names", "spans": {"people": ["orson hodge"], "steps": ["grandchildren"]}}
+{"form": "u-kin-018", "style": "reworded", "q": "Which characters call Orson Hodge their grandfather?", "spans": {"people": ["Orson Hodge"], "steps": ["grandfather"]}}
+{"form": "u-kin-018", "style": "casual-names", "q": "orson's grandsons and granddaughters, who are they", "spans": {"people": ["orson"], "steps": ["grandsons and granddaughters"]}}
+{"form": "u-kin-018", "style": "free", "q": "Show me who Orson Hodge is a granddad to.", "spans": {"people": ["Orson Hodge"], "steps": ["granddad to"]}}
+{"form": "u-kin-029", "style": "plain", "q": "Who are Alejandro Perez's brothers and sisters?", "spans": {"people": ["Alejandro Perez"], "steps": ["brothers and sisters"]}}
+{"form": "u-kin-029", "style": "chatty", "q": "I only just found out about Alejandro Perez's backstory and now I'm curious, did he have any siblings and who were they?", "spans": {"people": ["Alejandro Perez"], "steps": ["siblings"]}}
+{"form": "u-kin-029", "style": "terse", "q": "alejandro perez brother sister", "spans": {"people": ["alejandro perez"], "steps": ["brother sister"]}}
+{"form": "u-kin-029", "style": "reworded", "q": "Which people are siblings to Alejandro Perez, counting half- and step-siblings?", "spans": {"people": ["Alejandro Perez"], "steps": ["siblings to"]}}
+{"form": "u-kin-029", "style": "casual-names", "q": "who are ramon sanchez's siblings", "spans": {"people": ["ramon sanchez"], "steps": ["siblings"]}}
+{"form": "u-kin-029", "style": "free", "q": "Alejandro Perez. Any sibs on record? List them.", "spans": {"people": ["Alejandro Perez"], "steps": ["sibs"]}}

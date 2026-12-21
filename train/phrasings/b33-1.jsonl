@@ -1,0 +1,72 @@
+{"form": "v-hop-005", "style": "plain", "q": "Which characters are Bree Van de Kamp's mother and father, step-parents included?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["mother and father"]}}
+{"form": "v-hop-005", "style": "chatty", "q": "we see so little of where she comes from, so I'm asking: who are Bree Van de Kamp's mum and dad?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["mum and dad"]}}
+{"form": "v-hop-005", "style": "terse", "q": "bree van de kamp parentage", "spans": {"people": ["bree van de kamp"], "steps": ["parentage"]}}
+{"form": "v-hop-005", "style": "reworded", "q": "Bree Van de Kamp is the daughter or stepdaughter of whom?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["daughter or stepdaughter of"]}}
+{"form": "v-hop-005", "style": "casual-names", "q": "Bree's parents are who?", "spans": {"people": ["Bree"], "steps": ["parents"]}}
+{"form": "v-hop-005", "style": "free", "q": "Fill in the blank for me: the parents of Bree Van de Kamp are ___.", "spans": {"people": ["Bree Van de Kamp"], "steps": ["parents"]}}
+{"form": "v-hop-007", "style": "plain", "q": "Which ex-husbands or ex-wives does Anne Schilling have?", "spans": {"people": ["Anne Schilling"], "steps": ["ex-husbands or ex-wives"]}}
+{"form": "v-hop-007", "style": "chatty", "q": "her marriage looked pretty miserable to me, so I'm wondering who Anne Schilling ended up divorced from?", "spans": {"people": ["Anne Schilling"], "steps": ["divorced from"]}}
+{"form": "v-hop-007", "style": "terse", "q": "anne schilling divorce who from", "spans": {"people": ["anne schilling"], "steps": ["divorce"]}}
+{"form": "v-hop-007", "style": "reworded", "q": "With which characters did Anne Schilling go through a divorce?", "spans": {"people": ["Anne Schilling"], "steps": ["go through a divorce"]}}
+{"form": "v-hop-007", "style": "casual-names", "q": "Who are Mrs. Schilling's ex-spouses?", "spans": {"people": ["Mrs. Schilling"], "steps": ["ex-spouses"]}}
+{"form": "v-hop-007", "style": "free", "q": "I'm filling in a chart and the column says FORMER SPOUSES. What goes in it for Anne Schilling?", "spans": {"people": ["Anne Schilling"], "steps": ["FORMER SPOUSES"]}}
+{"form": "v-hop-023", "style": "plain", "q": "Which characters has Gabrielle Solis killed?", "spans": {"people": ["Gabrielle Solis"], "steps": ["killed"]}}
+{"form": "v-hop-023", "style": "chatty", "q": "she's done some questionable things, I'll give you that, so who, if anyone, counts as a victim of Gabrielle Solis?", "spans": {"people": ["Gabrielle Solis"], "steps": ["victim"]}}
+{"form": "v-hop-023", "style": "terse", "q": "gabrielle solis body count names", "spans": {"people": ["gabrielle solis"], "steps": ["body count"]}}
+{"form": "v-hop-023", "style": "reworded", "q": "Who met their end by the hand of Gabrielle Solis?", "spans": {"people": ["Gabrielle Solis"], "steps": ["met their end by the hand of"]}}
+{"form": "v-hop-023", "style": "casual-names", "q": "who did gabby kill", "spans": {"people": ["gabby"], "steps": ["kill"]}}
+{"form": "v-hop-023", "style": "free", "q": "hey, look up Gabrielle Solis and tell me everybody she has ever offed", "spans": {"people": ["Gabrielle Solis"], "steps": ["offed"]}}
+{"form": "v-hop-064", "style": "plain", "q": "Who was Ellie Leonard on bad terms with in seasons 7 and 8?", "spans": {"people": ["Ellie Leonard"], "steps": ["on bad terms with"], "seasons": "seasons 7 and 8"}}
+{"form": "v-hop-064", "style": "chatty", "q": "I only remember her from one year, but for the sake of completeness who were Ellie Leonard's enemies from season 7 onward?", "spans": {"people": ["Ellie Leonard"], "steps": ["enemies"], "seasons": "season 7 onward"}}
+{"form": "v-hop-064", "style": "terse", "q": "ellie leonard enemies s7-8", "spans": {"people": ["ellie leonard"], "steps": ["enemies"], "seasons": "s7-8"}}
+{"form": "v-hop-064", "style": "reworded", "q": "After season 6, with whom was Ellie Leonard locked in conflict?", "spans": {"people": ["Ellie Leonard"], "steps": ["locked in conflict"], "seasons": "After season 6"}}
+{"form": "v-hop-064", "style": "casual-names", "q": "Who did Ellie have a feud with in seasons 7-8?", "spans": {"people": ["Ellie"], "steps": ["feud with"], "seasons": "seasons 7-8"}}
+{"form": "v-hop-064", "style": "free", "q": "Narrow it to seasons 7 & 8 and list Ellie Leonard's nemeses.", "spans": {"people": ["Ellie Leonard"], "steps": ["nemeses"], "seasons": "seasons 7 & 8"}}
+{"form": "v-hop-071", "style": "plain", "q": "Who has Karen McCluskey worked with?", "spans": {"people": ["Karen McCluskey"], "steps": ["worked with"]}}
+{"form": "v-hop-071", "style": "chatty", "q": "I honestly can't remember her ever having a job, but who would Karen McCluskey's coworkers or business partners have been?", "spans": {"people": ["Karen McCluskey"], "steps": ["coworkers or business partners"]}}
+{"form": "v-hop-071", "style": "terse", "q": "karen mccluskey colleagues", "spans": {"people": ["karen mccluskey"], "steps": ["colleagues"]}}
+{"form": "v-hop-071", "style": "reworded", "q": "Which characters shared a job or a business venture with Karen McCluskey?", "spans": {"people": ["Karen McCluskey"], "steps": ["shared a job or a business venture with"]}}
+{"form": "v-hop-071", "style": "casual-names", "q": "Who did McCluskey work alongside?", "spans": {"people": ["McCluskey"], "steps": ["work alongside"]}}
+{"form": "v-hop-071", "style": "free", "q": "Karen McCluskey at work. Anyone beside her on the job? Names if so.", "spans": {"people": ["Karen McCluskey"], "steps": ["beside her on the job"]}}
+{"form": "v-hop-087", "style": "plain", "q": "Who did Katherine Mayfair have conflicts with?", "spans": {"people": ["Katherine Mayfair"], "steps": ["have conflicts with"]}}
+{"form": "v-hop-087", "style": "chatty", "q": "she ruffled a lot of feathers when she moved back, so who all ended up as an enemy of Katherine Mayfair?", "spans": {"people": ["Katherine Mayfair"], "steps": ["enemy"]}}
+{"form": "v-hop-087", "style": "terse", "q": "katherine mayfair rivals and enemies", "spans": {"people": ["katherine mayfair"], "steps": ["rivals and enemies"]}}
+{"form": "v-hop-087", "style": "reworded", "q": "Which characters found themselves opposed to Katherine Mayfair?", "spans": {"people": ["Katherine Mayfair"], "steps": ["opposed to"]}}
+{"form": "v-hop-087", "style": "casual-names", "q": "Who's on Katherine's enemies list?", "spans": {"people": ["Katherine"], "steps": ["enemies"]}}
+{"form": "v-hop-087", "style": "free", "q": "pls list everyone katherine mayfair ever fueded with (yes i know i cant spell)", "spans": {"people": ["katherine mayfair"], "steps": ["fueded with"]}}
+{"form": "v-hop-092", "style": "plain", "q": "Who were Eddie Orlofsky's friends between season 2 and season 4?", "spans": {"people": ["Eddie Orlofsky"], "steps": ["friends"], "seasons": "between season 2 and season 4"}}
+{"form": "v-hop-092", "style": "chatty", "q": "I didn't think he was even around back then, but who was Eddie Orlofsky friendly with in seasons 2 through 4?", "spans": {"people": ["Eddie Orlofsky"], "steps": ["friendly with"], "seasons": "seasons 2 through 4"}}
+{"form": "v-hop-092", "style": "terse", "q": "eddie orlofsky friends s2-4", "spans": {"people": ["eddie orlofsky"], "steps": ["friends"], "seasons": "s2-4"}}
+{"form": "v-hop-092", "style": "reworded", "q": "Which characters could Eddie Orlofsky call a friend during seasons two, three and four?", "spans": {"people": ["Eddie Orlofsky"], "steps": ["friend"], "seasons": "seasons two, three and four"}}
+{"form": "v-hop-092", "style": "casual-names", "q": "Who were Eddie's mates in seasons 2-4?", "spans": {"people": ["Eddie"], "steps": ["mates"], "seasons": "seasons 2-4"}}
+{"form": "v-hop-092", "style": "free", "q": "Quick check for a fan wiki edit: seasons 2 to 4, Eddie Orlofsky, friendships. Who goes in?", "spans": {"people": ["Eddie Orlofsky"], "steps": ["friendships"], "seasons": "seasons 2 to 4"}}
+{"form": "v-hop-094", "style": "plain", "q": "Who were Bob Hunter's employers?", "spans": {"people": ["Bob Hunter"], "steps": ["employers"]}}
+{"form": "v-hop-094", "style": "chatty", "q": "he's a lawyer so I assume he mostly works for himself, but who has Bob Hunter actually had as a boss?", "spans": {"people": ["Bob Hunter"], "steps": ["boss"]}}
+{"form": "v-hop-094", "style": "terse", "q": "bob hunter worked for who", "spans": {"people": ["bob hunter"], "steps": ["worked for"]}}
+{"form": "v-hop-094", "style": "reworded", "q": "On whose payroll has Bob Hunter been?", "spans": {"people": ["Bob Hunter"], "steps": ["payroll"]}}
+{"form": "v-hop-094", "style": "casual-names", "q": "who did bob work under", "spans": {"people": ["bob"], "steps": ["work under"]}}
+{"form": "v-hop-094", "style": "free", "q": "Has Bob Hunter ever taken a paycheck from anybody? I'd like the names.", "spans": {"people": ["Bob Hunter"], "steps": ["taken a paycheck from"]}}
+{"form": "v-hop-129", "style": "plain", "q": "Who was Roy Bender friends with in seasons 3 to 7?", "spans": {"people": ["Roy Bender"], "steps": ["friends with"], "seasons": "seasons 3 to 7"}}
+{"form": "v-hop-129", "style": "chatty", "q": "he seems like an easygoing guy, so I'm trying to work out who Roy Bender's pals were from season 3 through season 7?", "spans": {"people": ["Roy Bender"], "steps": ["pals"], "seasons": "season 3 through season 7"}}
+{"form": "v-hop-129", "style": "terse", "q": "roy bender friends s3-7", "spans": {"people": ["roy bender"], "steps": ["friends"], "seasons": "s3-7"}}
+{"form": "v-hop-129", "style": "reworded", "q": "Between the third and seventh seasons, who enjoyed the friendship of Roy Bender?", "spans": {"people": ["Roy Bender"], "steps": ["friendship"], "seasons": "Between the third and seventh seasons"}}
+{"form": "v-hop-129", "style": "casual-names", "q": "Who were Roy's chums in seasons 3-7?", "spans": {"people": ["Roy"], "steps": ["chums"], "seasons": "seasons 3-7"}}
+{"form": "v-hop-129", "style": "free", "q": "For seasons three, four, five, six and seven, tell me who Roy Bender was on friendly terms with.", "spans": {"people": ["Roy Bender"], "steps": ["on friendly terms with"], "seasons": "seasons three, four, five, six and seven"}}
+{"form": "v-hop-137", "style": "plain", "q": "Who was Nora Huntington's boyfriend or lover in season 1?", "spans": {"people": ["Nora Huntington"], "steps": ["boyfriend or lover"], "seasons": "season 1"}}
+{"form": "v-hop-137", "style": "chatty", "q": "I know she shows up later with a kid in tow, but going back to season one, who was Nora Huntington romantically attached to?", "spans": {"people": ["Nora Huntington"], "steps": ["romantically attached to"], "seasons": "season one"}}
+{"form": "v-hop-137", "style": "terse", "q": "nora huntington romantic involvements s1", "spans": {"people": ["nora huntington"], "steps": ["romantic involvements"], "seasons": "s1"}}
+{"form": "v-hop-137", "style": "reworded", "q": "With whom was Nora Huntington carrying on, as a girlfriend or as a mistress, in the first season?", "spans": {"people": ["Nora Huntington"], "steps": ["as a girlfriend or as a mistress"], "seasons": "the first season"}}
+{"form": "v-hop-137", "style": "casual-names", "q": "Who was Nora seeing or sneaking around with in season 1?", "spans": {"people": ["Nora"], "steps": ["seeing or sneaking around with"], "seasons": "season 1"}}
+{"form": "v-hop-137", "style": "free", "q": "Dictating this, sorry for mistakes: Nora Huntington, season 1, anyone she was dating or cheating with, list them.", "spans": {"people": ["Nora Huntington"], "steps": ["dating or cheating with"], "seasons": "season 1"}}
+{"form": "v-chain2-014", "style": "plain", "q": "Who worked with the people Orson Hodge is divorced from?", "spans": {"people": ["Orson Hodge"], "steps": ["divorced from", "worked with"]}}
+{"form": "v-chain2-014", "style": "chatty", "q": "his exes kept busy after him I'm sure, so who were the colleagues or business partners of anyone Orson Hodge divorced?", "spans": {"people": ["Orson Hodge"], "steps": ["divorced", "colleagues or business partners"]}}
+{"form": "v-chain2-014", "style": "terse", "q": "orson hodge ex spouses coworkers", "spans": {"people": ["orson hodge"], "steps": ["ex spouses", "coworkers"]}}
+{"form": "v-chain2-014", "style": "reworded", "q": "Which characters shared a workplace or a business with a former spouse of Orson Hodge?", "spans": {"people": ["Orson Hodge"], "steps": ["former spouse", "shared a workplace or a business with"]}}
+{"form": "v-chain2-014", "style": "casual-names", "q": "Who did Orson's ex-wives go into business or work with?", "spans": {"people": ["Orson"], "steps": ["ex-wives", "go into business or work with"]}}
+{"form": "v-chain2-014", "style": "free", "q": "Orson Hodge plus a divorce gives you some former partners. Former partners plus a job gives you coworkers. Who are the coworkers?", "spans": {"people": ["Orson Hodge"], "steps": ["divorce", "coworkers"]}}
+{"form": "v-chain2-039", "style": "plain", "q": "Who are friends with the people Orson Hodge dated or had an affair with?", "spans": {"people": ["Orson Hodge"], "steps": ["dated or had an affair with", "friends with"]}}
+{"form": "v-chain2-039", "style": "chatty", "q": "I'm mapping out how far his social reach goes, so who do Orson Hodge's girlfriends and mistresses count as friends?", "spans": {"people": ["Orson Hodge"], "steps": ["girlfriends and mistresses", "friends"]}}
+{"form": "v-chain2-039", "style": "terse", "q": "orson hodge love interests friends", "spans": {"people": ["orson hodge"], "steps": ["love interests", "friends"]}}
+{"form": "v-chain2-039", "style": "reworded", "q": "Which characters are pals of someone romantically linked with Orson Hodge?", "spans": {"people": ["Orson Hodge"], "steps": ["romantically linked with", "pals"]}}
+{"form": "v-chain2-039", "style": "casual-names", "q": "who are the mates of orson's flames", "spans": {"people": ["orson"], "steps": ["flames", "mates"]}}
+{"form": "v-chain2-039", "style": "free", "q": "If Orson Hodge had a romance with you, I want to know who your friends are. So, who?", "spans": {"people": ["Orson Hodge"], "steps": ["romance", "friends"]}}

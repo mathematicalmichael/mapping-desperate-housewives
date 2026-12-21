@@ -1,0 +1,72 @@
+{"form": "u-kin-012", "style": "plain", "q": "Who are the brothers and sisters of Carlos Solis?", "spans": {"people": ["Carlos Solis"], "steps": ["brothers and sisters"]}}
+{"form": "u-kin-012", "style": "chatty", "q": "we see his mother, but I can't recall anyone else from that household. who are Carlos Solis's siblings, half and step ones included?", "spans": {"people": ["Carlos Solis"], "steps": ["siblings"]}}
+{"form": "u-kin-012", "style": "terse", "q": "carlos solis brother sister", "spans": {"people": ["carlos solis"], "steps": ["brother sister"]}}
+{"form": "u-kin-012", "style": "reworded", "q": "Who stands in the relation of sibling to Carlos Solis?", "spans": {"people": ["Carlos Solis"], "steps": ["sibling"]}}
+{"form": "u-kin-012", "style": "casual-names", "q": "who are carlos's sibs", "spans": {"people": ["carlos"], "steps": ["sibs"]}}
+{"form": "u-kin-012", "style": "free", "q": "Show me every brother or sister Carlos Solis has, halves and steps too.", "spans": {"people": ["Carlos Solis"], "steps": ["brother or sister"]}}
+{"form": "u-kin-024", "style": "plain", "q": "Who are Juanita Solis's grandmothers and grandfathers?", "spans": {"people": ["Juanita Solis"], "steps": ["grandmothers and grandfathers"]}}
+{"form": "u-kin-024", "style": "chatty", "q": "I'm drawing up a family tree for the youngest generation. who would Juanita Solis's parents' parents be?", "spans": {"people": ["Juanita Solis"], "steps": ["parents' parents"]}}
+{"form": "u-kin-024", "style": "terse", "q": "juanita solis grandma grandpa", "spans": {"people": ["juanita solis"], "steps": ["grandma grandpa"]}}
+{"form": "u-kin-024", "style": "reworded", "q": "Juanita Solis is the granddaughter of which people?", "spans": {"people": ["Juanita Solis"], "steps": ["the granddaughter of"]}}
+{"form": "u-kin-024", "style": "casual-names", "q": "who are little juanita's grandparents", "spans": {"people": ["juanita"], "steps": ["grandparents"]}}
+{"form": "u-kin-024", "style": "free", "q": "Tell me who Juanita Solis calls grandma or grandpa.", "spans": {"people": ["Juanita Solis"], "steps": ["grandma or grandpa"]}}
+{"form": "u-kin-037", "style": "plain", "q": "Who are the grandparents on record for Trip Weston?", "spans": {"people": ["Trip Weston"], "steps": ["grandparents"]}}
+{"form": "u-kin-037", "style": "chatty", "q": "he shows up so late in the show that we barely learn anything, but who were Trip Weston's grandfather and grandmother, on either side?", "spans": {"people": ["Trip Weston"], "steps": ["grandfather and grandmother"]}}
+{"form": "u-kin-037", "style": "terse", "q": "trip weston grandparent names", "spans": {"people": ["trip weston"], "steps": ["grandparent"]}}
+{"form": "u-kin-037", "style": "reworded", "q": "Which people are two generations above Trip Weston in his family?", "spans": {"people": ["Trip Weston"], "steps": ["two generations above"]}}
+{"form": "u-kin-037", "style": "casual-names", "q": "who are trip's grandfolks", "spans": {"people": ["trip"], "steps": ["grandfolks"]}}
+{"form": "u-kin-037", "style": "free", "q": "Whose grandson is Trip Weston?", "spans": {"people": ["Trip Weston"], "steps": ["grandson"]}}
+{"form": "u-kin-038", "style": "plain", "q": "Which people does John Rowland have as grandparents?", "spans": {"people": ["John Rowland"], "steps": ["grandparents"]}}
+{"form": "u-kin-038", "style": "chatty", "q": "we meet his mum and dad at one point, I think, but going one generation further back, who are the grandma and grandad of John Rowland?", "spans": {"people": ["John Rowland"], "steps": ["grandma and grandad"]}}
+{"form": "u-kin-038", "style": "terse", "q": "john rowland grandmother grandfather", "spans": {"people": ["john rowland"], "steps": ["grandmother grandfather"]}}
+{"form": "u-kin-038", "style": "reworded", "q": "Who are the parents of the mother and father of John Rowland?", "spans": {"people": ["John Rowland"], "steps": ["parents of the mother and father of"]}}
+{"form": "u-kin-038", "style": "casual-names", "q": "who are john's grandparents", "spans": {"people": ["john"], "steps": ["grandparents"]}}
+{"form": "u-kin-038", "style": "free", "q": "Any idea who John Rowland is a grandchild of?", "spans": {"people": ["John Rowland"], "steps": ["a grandchild of"]}}
+{"form": "u-kin-040", "style": "plain", "q": "Which people is Nick Bolen a grandson to?", "spans": {"people": ["Nick Bolen"], "steps": ["a grandson to"]}}
+{"form": "u-kin-040", "style": "chatty", "q": "this is a deep cut, I know, but who are Nick Bolen's granny and grandpa supposed to be?", "spans": {"people": ["Nick Bolen"], "steps": ["granny and grandpa"]}}
+{"form": "u-kin-040", "style": "terse", "q": "nick bolen maternal paternal grandparents", "spans": {"people": ["nick bolen"], "steps": ["grandparents"]}}
+{"form": "u-kin-040", "style": "reworded", "q": "Who are the forebears two generations back from Nick Bolen?", "spans": {"people": ["Nick Bolen"], "steps": ["two generations back"]}}
+{"form": "u-kin-040", "style": "casual-names", "q": "who were dominick bolen's grandparents", "spans": {"people": ["dominick bolen"], "steps": ["grandparents"]}}
+{"form": "u-kin-040", "style": "free", "q": "Nick Bolen's mom's parents and dad's parents, who are they?", "spans": {"people": ["Nick Bolen"], "steps": ["mom's parents and dad's parents"]}}
+{"form": "u-yesno-030", "style": "plain", "q": "Did Porter Scavo ever go out with Mary Alice Young?", "spans": {"people": ["Porter Scavo", "Mary Alice Young"], "steps": ["go out with"]}}
+{"form": "u-yesno-030", "style": "chatty", "q": "ok this is going to sound ridiculous, but were Porter Scavo and Mary Alice Young ever boyfriend and girlfriend?", "spans": {"people": ["Porter Scavo", "Mary Alice Young"], "steps": ["boyfriend and girlfriend"]}}
+{"form": "u-yesno-030", "style": "terse", "q": "porter scavo mary alice young dated yes or no", "spans": {"people": ["porter scavo", "mary alice young"], "steps": ["dated"]}}
+{"form": "u-yesno-030", "style": "reworded", "q": "Is there a dating relationship on record that involved both Porter Scavo and Mary Alice Young?", "spans": {"people": ["Porter Scavo", "Mary Alice Young"], "steps": ["a dating relationship"]}}
+{"form": "u-yesno-030", "style": "casual-names", "q": "did porter date mary alice", "spans": {"people": ["porter", "mary alice"], "steps": ["date"]}}
+{"form": "u-yesno-030", "style": "free", "q": "True or false: Porter Scavo was once dating Mary Alice Young.", "spans": {"people": ["Porter Scavo", "Mary Alice Young"], "steps": ["dating"]}}
+{"form": "u-yesno-032", "style": "plain", "q": "Is Alex Cominis married to Andrew Van de Kamp at any point?", "spans": {"people": ["Alex Cominis", "Andrew Van de Kamp"], "steps": ["married to"]}}
+{"form": "u-yesno-032", "style": "chatty", "q": "I missed a chunk of the later seasons, so tell me, did Alex Cominis and Andrew Van de Kamp ever tie the knot?", "spans": {"people": ["Alex Cominis", "Andrew Van de Kamp"], "steps": ["tie the knot"]}}
+{"form": "u-yesno-032", "style": "terse", "q": "alex cominis andrew van de kamp ever married", "spans": {"people": ["alex cominis", "andrew van de kamp"], "steps": ["married"]}}
+{"form": "u-yesno-032", "style": "reworded", "q": "Has a marriage ever joined Alex Cominis and Andrew Van de Kamp?", "spans": {"people": ["Alex Cominis", "Andrew Van de Kamp"], "steps": ["marriage"]}}
+{"form": "u-yesno-032", "style": "casual-names", "q": "did alex and andrew get hitched", "spans": {"people": ["alex", "andrew"], "steps": ["get hitched"]}}
+{"form": "u-yesno-032", "style": "free", "q": "Alex Cominis, Andrew Van de Kamp. Husbands, yes or no?", "spans": {"people": ["Alex Cominis", "Andrew Van de Kamp"], "steps": ["Husbands"]}}
+{"form": "u-yesno-039", "style": "plain", "q": "Was there an affair between Mr. Faladi and Danielle Van de Kamp?", "spans": {"people": ["Mr. Faladi", "Danielle Van de Kamp"], "steps": ["affair"]}}
+{"form": "u-yesno-039", "style": "chatty", "q": "my memory of this storyline is fuzzy, so did Danielle Van de Kamp have an affair with Mr. Faladi or am I making that up?", "spans": {"people": ["Mr. Faladi", "Danielle Van de Kamp"], "steps": ["have an affair with"]}}
+{"form": "u-yesno-039", "style": "terse", "q": "mr faladi danielle van de kamp affair true or not", "spans": {"people": ["mr faladi", "danielle van de kamp"], "steps": ["affair"]}}
+{"form": "u-yesno-039", "style": "reworded", "q": "Did Mr. Faladi and Danielle Van de Kamp ever conduct an affair?", "spans": {"people": ["Mr. Faladi", "Danielle Van de Kamp"], "steps": ["conduct an affair"]}}
+{"form": "u-yesno-039", "style": "casual-names", "q": "were danielle and mr falati having an affair", "spans": {"people": ["mr falati", "danielle"], "steps": ["having an affair"]}}
+{"form": "u-yesno-039", "style": "free", "q": "Mr. Faladi and Danielle Van de Kamp. Affair partners or not?", "spans": {"people": ["Mr. Faladi", "Danielle Van de Kamp"], "steps": ["Affair partners"]}}
+{"form": "u-yesno-040", "style": "plain", "q": "Is Ian Hainsworth a relative of Danielle Van de Kamp?", "spans": {"people": ["Ian Hainsworth", "Danielle Van de Kamp"], "steps": ["a relative of"]}}
+{"form": "u-yesno-040", "style": "chatty", "q": "ok I get all the in-law stuff mixed up. are Ian Hainsworth and Danielle Van de Kamp family in any way?", "spans": {"people": ["Ian Hainsworth", "Danielle Van de Kamp"], "steps": ["family"]}}
+{"form": "u-yesno-040", "style": "terse", "q": "ian hainsworth danielle van de kamp related", "spans": {"people": ["ian hainsworth", "danielle van de kamp"], "steps": ["related"]}}
+{"form": "u-yesno-040", "style": "reworded", "q": "Does any family tie exist between Ian Hainsworth and Danielle Van de Kamp?", "spans": {"people": ["Ian Hainsworth", "Danielle Van de Kamp"], "steps": ["family tie"]}}
+{"form": "u-yesno-040", "style": "casual-names", "q": "is ian related to danielle", "spans": {"people": ["ian", "danielle"], "steps": ["related to"]}}
+{"form": "u-yesno-040", "style": "free", "q": "Ian Hainsworth and Danielle Van de Kamp: kin or no kin?", "spans": {"people": ["Ian Hainsworth", "Danielle Van de Kamp"], "steps": ["kin"]}}
+{"form": "u-yesno-056", "style": "plain", "q": "Was Carmen Sanchez ever in conflict with Eddie Orlofsky?", "spans": {"people": ["Carmen Sanchez", "Eddie Orlofsky"], "steps": ["in conflict with"]}}
+{"form": "u-yesno-056", "style": "chatty", "q": "trying to remember if these two ever crossed paths badly. were Carmen Sanchez and Eddie Orlofsky enemies at any point?", "spans": {"people": ["Carmen Sanchez", "Eddie Orlofsky"], "steps": ["enemies"]}}
+{"form": "u-yesno-056", "style": "terse", "q": "carmen sanchez eddie orlofsky feud yes or no", "spans": {"people": ["carmen sanchez", "eddie orlofsky"], "steps": ["feud"]}}
+{"form": "u-yesno-056", "style": "reworded", "q": "Is there any record of Carmen Sanchez and Eddie Orlofsky being at odds with each other?", "spans": {"people": ["Carmen Sanchez", "Eddie Orlofsky"], "steps": ["at odds with"]}}
+{"form": "u-yesno-056", "style": "casual-names", "q": "did carmen and eddie have beef", "spans": {"people": ["carmen", "eddie"], "steps": ["have beef"]}}
+{"form": "u-yesno-056", "style": "free", "q": "Carmen Sanchez versus Eddie Orlofsky. Was that ever a thing, as in foes?", "spans": {"people": ["Carmen Sanchez", "Eddie Orlofsky"], "steps": ["foes"]}}
+{"form": "u-topic-008", "style": "plain", "q": "Who was in charge at the advertising agency?", "spans": {"topic": "advertising agency"}}
+{"form": "u-topic-008", "style": "chatty", "q": "there was this storyline about a boss who gets taken out drinking to make work easier, and I've lost the details. what happened with the drinking?", "spans": {"topic": "drinking"}}
+{"form": "u-topic-008", "style": "terse", "q": "ad agency boss fired", "spans": {"topic": "fired"}}
+{"form": "u-topic-008", "style": "reworded", "q": "Which characters were caught up in the firing at the ad agency?", "spans": {"topic": "firing"}}
+{"form": "u-topic-008", "style": "casual-names", "q": "who got sacked from the ad firm", "spans": {"topic": "sacked"}}
+{"form": "u-topic-008", "style": "free", "q": "Somebody on the show warns about working long hours. What was that about?", "spans": {"topic": "long hours"}}
+{"form": "u-topic-039", "style": "plain", "q": "Which characters have been frenemies since college?", "spans": {"topic": "frenemies"}}
+{"form": "u-topic-039", "style": "chatty", "q": "one of the women has an old friend who keeps meddling in her marriage, and I can't remember how it played out. what happened with the meddling?", "spans": {"topic": "meddling"}}
+{"form": "u-topic-039", "style": "terse", "q": "college rivalry who was involved", "spans": {"topic": "college rivalry"}}
+{"form": "u-topic-039", "style": "reworded", "q": "Between which characters did an old college friendship turn sour?", "spans": {"topic": "college friendship"}}
+{"form": "u-topic-039", "style": "casual-names", "q": "who are the two that were besties in college and now bicker", "spans": {"topic": "besties"}}
+{"form": "u-topic-039", "style": "free", "q": "Tell me about the marriage meddling storyline. Who was doing it and to whom?", "spans": {"topic": "marriage meddling"}}

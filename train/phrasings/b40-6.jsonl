@@ -1,0 +1,72 @@
+{"form": "v-kin-008", "style": "plain", "q": "Who are Martha Huber's brothers and sisters?", "spans": {"people": ["Martha Huber"], "steps": ["brothers and sisters"]}}
+{"form": "v-kin-008", "style": "chatty", "q": "she didn't strike me as the family type, so who are the siblings of Martha Huber?", "spans": {"people": ["Martha Huber"], "steps": ["siblings"]}}
+{"form": "v-kin-008", "style": "terse", "q": "martha huber siblings", "spans": {"people": ["martha huber"], "steps": ["siblings"]}}
+{"form": "v-kin-008", "style": "reworded", "q": "Which characters have Martha Huber as a sister?", "spans": {"people": ["Martha Huber"], "steps": ["as a sister"]}}
+{"form": "v-kin-008", "style": "casual-names", "q": "Mrs. Huber's brother or sister, who is it", "spans": {"people": ["Mrs. Huber"], "steps": ["brother or sister"]}}
+{"form": "v-kin-008", "style": "free", "q": "Whose sibling is Martha Huber?", "spans": {"people": ["Martha Huber"], "steps": ["sibling"]}}
+{"form": "v-kin-014", "style": "plain", "q": "Who are the grandkids of Anne Schilling?", "spans": {"people": ["Anne Schilling"], "steps": ["grandkids"]}}
+{"form": "v-kin-014", "style": "chatty", "q": "I'm tracing families two generations down, so who does Anne Schilling have as grandchildren?", "spans": {"people": ["Anne Schilling"], "steps": ["grandchildren"]}}
+{"form": "v-kin-014", "style": "terse", "q": "anne schilling grandchildren", "spans": {"people": ["anne schilling"], "steps": ["grandchildren"]}}
+{"form": "v-kin-014", "style": "reworded", "q": "Anne Schilling is a grandmother to which characters?", "spans": {"people": ["Anne Schilling"], "steps": ["a grandmother to"]}}
+{"form": "v-kin-014", "style": "casual-names", "q": "Mrs. Schilling's grandsons or granddaughters?", "spans": {"people": ["Mrs. Schilling"], "steps": ["grandsons or granddaughters"]}}
+{"form": "v-kin-014", "style": "free", "q": "Anne Schilling's children's children: who are they?", "spans": {"people": ["Anne Schilling"], "steps": ["children's children"]}}
+{"form": "v-kin-021", "style": "plain", "q": "Who are the siblings of Wayne Davis?", "spans": {"people": ["Wayne Davis"], "steps": ["siblings"]}}
+{"form": "v-kin-021", "style": "chatty", "q": "we never hear much about where he came from, so who are Wayne Davis's brothers or sisters?", "spans": {"people": ["Wayne Davis"], "steps": ["brothers or sisters"]}}
+{"form": "v-kin-021", "style": "terse", "q": "wayne davis brothers sisters", "spans": {"people": ["wayne davis"], "steps": ["brothers sisters"]}}
+{"form": "v-kin-021", "style": "reworded", "q": "Wayne Davis is a brother to which characters?", "spans": {"people": ["Wayne Davis"], "steps": ["a brother to"]}}
+{"form": "v-kin-021", "style": "casual-names", "q": "wayne's sibs?", "spans": {"people": ["wayne"], "steps": ["sibs"]}}
+{"form": "v-kin-021", "style": "free", "q": "Brothers, sisters, half or step: who has Wayne Davis got?", "spans": {"people": ["Wayne Davis"], "steps": ["Brothers, sisters, half or step"]}}
+{"form": "v-kin-038", "style": "plain", "q": "Who are Carlos Solis's relatives by marriage?", "spans": {"people": ["Carlos Solis"], "steps": ["relatives by marriage"]}}
+{"form": "v-kin-038", "style": "chatty", "q": "holiday dinners must be interesting, so who are the in-laws of Carlos Solis?", "spans": {"people": ["Carlos Solis"], "steps": ["in-laws"]}}
+{"form": "v-kin-038", "style": "terse", "q": "carlos solis in-laws", "spans": {"people": ["carlos solis"], "steps": ["in-laws"]}}
+{"form": "v-kin-038", "style": "reworded", "q": "Which characters are in-law relations of Carlos Solis?", "spans": {"people": ["Carlos Solis"], "steps": ["in-law relations"]}}
+{"form": "v-kin-038", "style": "casual-names", "q": "who are Mr. Solis's in laws", "spans": {"people": ["Mr. Solis"], "steps": ["in laws"]}}
+{"form": "v-kin-038", "style": "free", "q": "Carlos Solis's in-law crowd. Names, please.", "spans": {"people": ["Carlos Solis"], "steps": ["in-law crowd"]}}
+{"form": "v-yesno-008", "style": "plain", "q": "Was Nora Huntington killed by Carolyn Bigsby in season 5?", "spans": {"people": ["Carolyn Bigsby", "Nora Huntington"], "steps": ["killed by"], "seasons": "season 5"}}
+{"form": "v-yesno-008", "style": "chatty", "q": "I'm fuzzy on when things happened, so is it right that Carolyn Bigsby killed Nora Huntington during season 5?", "spans": {"people": ["Carolyn Bigsby", "Nora Huntington"], "steps": ["killed"], "seasons": "season 5"}}
+{"form": "v-yesno-008", "style": "terse", "q": "carolyn bigsby killed nora huntington season 5 true or false", "spans": {"people": ["carolyn bigsby", "nora huntington"], "steps": ["killed"], "seasons": "season 5"}}
+{"form": "v-yesno-008", "style": "reworded", "q": "In the fifth season, did Nora Huntington die at the hands of Carolyn Bigsby?", "spans": {"people": ["Carolyn Bigsby", "Nora Huntington"], "steps": ["die at the hands of"], "seasons": "the fifth season"}}
+{"form": "v-yesno-008", "style": "casual-names", "q": "was Mrs. Bigsby nora's killer in s5", "spans": {"people": ["Mrs. Bigsby", "nora"], "steps": ["killer"], "seasons": "s5"}}
+{"form": "v-yesno-008", "style": "free", "q": "Season five, Carolyn Bigsby as the killer of Nora Huntington. Yes or no?", "spans": {"people": ["Carolyn Bigsby", "Nora Huntington"], "steps": ["the killer of"], "seasons": "Season five"}}
+{"form": "v-yesno-057", "style": "plain", "q": "Did Keith Watson date Bree Van de Kamp?", "spans": {"people": ["Keith Watson", "Bree Van de Kamp"], "steps": ["date"]}}
+{"form": "v-yesno-057", "style": "chatty", "q": "my friend and I can't agree on this, were Keith Watson and Bree Van de Kamp ever dating?", "spans": {"people": ["Keith Watson", "Bree Van de Kamp"], "steps": ["dating"]}}
+{"form": "v-yesno-057", "style": "terse", "q": "keith watson bree van de kamp dated yes or no", "spans": {"people": ["keith watson", "bree van de kamp"], "steps": ["dated"]}}
+{"form": "v-yesno-057", "style": "reworded", "q": "Was Bree Van de Kamp at any point going out with Keith Watson?", "spans": {"people": ["Keith Watson", "Bree Van de Kamp"], "steps": ["going out with"]}}
+{"form": "v-yesno-057", "style": "casual-names", "q": "keith and Mrs. Hodge, were they ever an item", "spans": {"people": ["keith", "Mrs. Hodge"], "steps": ["an item"]}}
+{"form": "v-yesno-057", "style": "free", "q": "Keith Watson as Bree Van de Kamp's boyfriend: did that happen?", "spans": {"people": ["Keith Watson", "Bree Van de Kamp"], "steps": ["boyfriend"]}}
+{"form": "v-topic-001", "style": "plain", "q": "Who set out to destroy the man who killed her sister?", "spans": {"topic": "destroy the man who killed her sister"}}
+{"form": "v-topic-001", "style": "chatty", "q": "the big revenge plot, where a woman finds out who killed her sister and goes after him, who are the people in that?", "spans": {"topic": "finds out who killed her sister and goes after him"}}
+{"form": "v-topic-001", "style": "terse", "q": "revenge for sister's killing who", "spans": {"topic": "revenge for sister's killing"}}
+{"form": "v-topic-001", "style": "reworded", "q": "Which characters are part of the vendetta that began when a sister's killer was identified?", "spans": {"topic": "the vendetta that began when a sister's killer was identified"}}
+{"form": "v-topic-001", "style": "casual-names", "q": "who went on the warpath over a dead sister", "spans": {"topic": "on the warpath over a dead sister"}}
+{"form": "v-topic-001", "style": "free", "q": "Sister killed, killer found out, payback planned. Whose story is this?", "spans": {"topic": "Sister killed, killer found out, payback planned"}}
+{"form": "v-topic-018", "style": "plain", "q": "Who borrowed money from a loan shark?", "spans": {"topic": "borrowed money from a loan shark"}}
+{"form": "v-topic-018", "style": "chatty", "q": "there's a subplot late in the show about a shady lender leaning on someone to pay up, who was involved?", "spans": {"topic": "a shady lender leaning on someone to pay up"}}
+{"form": "v-topic-018", "style": "terse", "q": "loan shark debt who", "spans": {"topic": "loan shark debt"}}
+{"form": "v-topic-018", "style": "reworded", "q": "Which characters were tied up in the debt owed to a loan shark who demanded repayment?", "spans": {"topic": "the debt owed to a loan shark"}}
+{"form": "v-topic-018", "style": "casual-names", "q": "who's the guy getting squeezed by a money lender", "spans": {"topic": "getting squeezed by a money lender"}}
+{"form": "v-topic-018", "style": "free", "q": "What's the story with the loan shark?", "spans": {"topic": "loan shark"}}
+{"form": "v-topic-022", "style": "plain", "q": "Who was the boss at the advertising agency?", "spans": {"topic": "boss at the advertising agency"}}
+{"form": "v-topic-022", "style": "chatty", "q": "I remember some mess about dirty messages that a boss's wife found and somebody's husband getting the blame, who was that about?", "spans": {"topic": "dirty messages that a boss's wife found"}}
+{"form": "v-topic-022", "style": "terse", "q": "advertising agency boss promotion who", "spans": {"topic": "advertising agency boss promotion"}}
+{"form": "v-topic-022", "style": "reworded", "q": "Which characters were involved when an employee was promoted at the ad agency after a colleague was fired?", "spans": {"topic": "promoted at the ad agency after a colleague was fired"}}
+{"form": "v-topic-022", "style": "casual-names", "q": "who ran the ad firm and handed out the promotion", "spans": {"topic": "ran the ad firm"}}
+{"form": "v-topic-022", "style": "free", "q": "Racy messages, an angry wife, the wrong man blamed. Who's in that one?", "spans": {"topic": "Racy messages, an angry wife, the wrong man blamed"}}
+{"form": "v-topic-024", "style": "plain", "q": "Which plumber became a murder suspect after a house call?", "spans": {"topic": "plumber became a murder suspect after a house call"}}
+{"form": "v-topic-024", "style": "chatty", "q": "a woman calls a plumber over the same day she's killed and then he ends up suspected, who are the two people in that?", "spans": {"topic": "calls a plumber over the same day she's killed"}}
+{"form": "v-topic-024", "style": "terse", "q": "plumber visit murder suspect who", "spans": {"topic": "plumber visit murder suspect"}}
+{"form": "v-topic-024", "style": "reworded", "q": "Who was suspected of a killing because of traces left by a repair visit to the victim's home?", "spans": {"topic": "traces left by a repair visit to the victim's home"}}
+{"form": "v-topic-024", "style": "casual-names", "q": "who's the handyman that got fingered for a murder after fixing her pipes", "spans": {"topic": "fingered for a murder after fixing her pipes"}}
+{"form": "v-topic-024", "style": "free", "q": "Tell me about the plumbing job that turned into a murder case.", "spans": {"topic": "plumbing job that turned into a murder case"}}
+{"form": "v-topic-053", "style": "plain", "q": "Who was blackmailed over a secret until a disaster ended it?", "spans": {"topic": "blackmailed over a secret"}}
+{"form": "v-topic-053", "style": "chatty", "q": "one neighbor finds out another's secret and starts demanding money, and then something terrible cuts it short, who were they?", "spans": {"topic": "finds out another's secret and starts demanding money"}}
+{"form": "v-topic-053", "style": "terse", "q": "blackmail secret neighbor disaster who", "spans": {"topic": "blackmail secret neighbor disaster"}}
+{"form": "v-topic-053", "style": "reworded", "q": "Which characters were involved in the blackmail that was interrupted by a catastrophe?", "spans": {"topic": "the blackmail that was interrupted by a catastrophe"}}
+{"form": "v-topic-053", "style": "casual-names", "q": "who was shaking down a neighbor over her secret", "spans": {"topic": "shaking down a neighbor over her secret"}}
+{"form": "v-topic-053", "style": "free", "q": "Blackmail on the lane, ended by a disaster. Blackmailer and victim, please.", "spans": {"topic": "Blackmail on the lane, ended by a disaster"}}
+{"form": "v-topic-058", "style": "plain", "q": "Who pretended a reverend was her new boyfriend?", "spans": {"topic": "pretended a reverend was her new boyfriend"}}
+{"form": "v-topic-058", "style": "chatty", "q": "someone passed off her minister as a new man to keep an ex at bay and it backfired, who was involved in that?", "spans": {"topic": "passed off her minister as a new man"}}
+{"form": "v-topic-058", "style": "terse", "q": "fake boyfriend reverend who", "spans": {"topic": "fake boyfriend reverend"}}
+{"form": "v-topic-058", "style": "reworded", "q": "Which characters were part of the pretend romance with a clergyman that soured after he was turned down?", "spans": {"topic": "the pretend romance with a clergyman"}}
+{"form": "v-topic-058", "style": "casual-names", "q": "who used the pastor as a cover story and then got burned", "spans": {"topic": "used the pastor as a cover story"}}
+{"form": "v-topic-058", "style": "free", "q": "What happened with the church reverend who was passed off as somebody's new man?", "spans": {"topic": "church reverend who was passed off as somebody's new man"}}

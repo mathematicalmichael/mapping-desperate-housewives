@@ -1,0 +1,72 @@
+{"form": "u-hop-139", "style": "plain", "q": "Who were Donny's victims?", "spans": {"people": ["Donny"], "steps": ["victims"]}}
+{"form": "u-hop-139", "style": "chatty", "q": "I can never remember what that Donny guy did exactly. who did he end up killing?", "spans": {"people": ["Donny"], "steps": ["killing"]}}
+{"form": "u-hop-139", "style": "terse", "q": "donny killed who", "spans": {"people": ["donny"], "steps": ["killed"]}}
+{"form": "u-hop-139", "style": "reworded", "q": "Whose death was caused by Donny?", "spans": {"people": ["Donny"], "steps": ["death was caused by"]}}
+{"form": "u-hop-139", "style": "casual-names", "q": "who has donny killed off", "spans": {"people": ["donny"], "steps": ["killed off"]}}
+{"form": "u-hop-139", "style": "free", "q": "Show me Donny's kill list.", "spans": {"people": ["Donny"], "steps": ["kill list"]}}
+{"form": "u-hop-147", "style": "plain", "q": "Who were Monique Polier's romantic partners?", "spans": {"people": ["Monique Polier"], "steps": ["romantic partners"]}}
+{"form": "u-hop-147", "style": "chatty", "q": "I only vaguely remember Monique Polier from the flashbacks. who was she romantically linked to, whether dating or an affair?", "spans": {"people": ["Monique Polier"], "steps": ["romantically linked to"]}}
+{"form": "u-hop-147", "style": "terse", "q": "monique polier romances", "spans": {"people": ["monique polier"], "steps": ["romances"]}}
+{"form": "u-hop-147", "style": "reworded", "q": "Who was Monique Polier's lover or dating partner?", "spans": {"people": ["Monique Polier"], "steps": ["lover or dating partner"]}}
+{"form": "u-hop-147", "style": "casual-names", "q": "Who was Monique seeing, dates or affairs?", "spans": {"people": ["Monique"], "steps": ["seeing"]}}
+{"form": "u-hop-147", "style": "free", "q": "Whose love interest was Monique Polier?", "spans": {"people": ["Monique Polier"], "steps": ["love interest"]}}
+{"form": "u-chain2-038", "style": "plain", "q": "Who are the former spouses of Lynette Scavo's parents?", "spans": {"people": ["Lynette Scavo"], "steps": ["parents", "former spouses"]}}
+{"form": "u-chain2-038", "style": "chatty", "q": "trying to sort out the older generation here: Lynette Scavo's parents, step-parents too, who are their ex-husbands and ex-wives?", "spans": {"people": ["Lynette Scavo"], "steps": ["parents", "ex-husbands and ex-wives"]}}
+{"form": "u-chain2-038", "style": "terse", "q": "lynette scavo parents ex spouses", "spans": {"people": ["lynette scavo"], "steps": ["parents", "ex spouses"]}}
+{"form": "u-chain2-038", "style": "reworded", "q": "From which people are the mother and father of Lynette Scavo divorced?", "spans": {"people": ["Lynette Scavo"], "steps": ["mother and father", "divorced"]}}
+{"form": "u-chain2-038", "style": "casual-names", "q": "who did mrs scavo's parents divorce", "spans": {"people": ["mrs scavo"], "steps": ["parents", "divorce"]}}
+{"form": "u-chain2-038", "style": "free", "q": "Lynette Scavo's folks have divorces behind them. Who were they divorced from?", "spans": {"people": ["Lynette Scavo"], "steps": ["folks", "divorced from"]}}
+{"form": "u-chain2-042", "style": "plain", "q": "Who have the friends of Parker Scavo been employed by?", "spans": {"people": ["Parker Scavo"], "steps": ["friends", "employed by"]}}
+{"form": "u-chain2-042", "style": "chatty", "q": "ok random thought, Parker Scavo has a few pals on the show. who did those pals answer to at work?", "spans": {"people": ["Parker Scavo"], "steps": ["pals", "answer to at work"]}}
+{"form": "u-chain2-042", "style": "terse", "q": "parker scavo friends employers", "spans": {"people": ["parker scavo"], "steps": ["friends", "employers"]}}
+{"form": "u-chain2-042", "style": "reworded", "q": "Which people did those who are friendly with Parker Scavo work under?", "spans": {"people": ["Parker Scavo"], "steps": ["friendly with", "work under"]}}
+{"form": "u-chain2-042", "style": "casual-names", "q": "who did parker's buddies work for", "spans": {"people": ["parker"], "steps": ["buddies", "work for"]}}
+{"form": "u-chain2-042", "style": "free", "q": "Find the bosses of anyone who's a friend of Parker Scavo.", "spans": {"people": ["Parker Scavo"], "steps": ["a friend of", "bosses"]}}
+{"form": "u-chain2-052", "style": "plain", "q": "Which children do Tom Scavo's dating partners have in seasons 1 to 3?", "spans": {"people": ["Tom Scavo"], "steps": ["dating partners", "children"], "seasons": "seasons 1 to 3"}}
+{"form": "u-chain2-052", "style": "chatty", "q": "I'm stuck in the first three seasons here: the people Tom Scavo went out with, who are their kids?", "spans": {"people": ["Tom Scavo"], "steps": ["went out with", "kids"], "seasons": "the first three seasons"}}
+{"form": "u-chain2-052", "style": "terse", "q": "tom scavo dated who, their children, s1-3", "spans": {"people": ["tom scavo"], "steps": ["dated", "children"], "seasons": "s1-3"}}
+{"form": "u-chain2-052", "style": "reworded", "q": "Before season 4, which sons and daughters belonged to anyone who had been Tom Scavo's girlfriend or boyfriend?", "spans": {"people": ["Tom Scavo"], "steps": ["girlfriend or boyfriend", "sons and daughters"], "seasons": "Before season 4"}}
+{"form": "u-chain2-052", "style": "casual-names", "q": "who are the kids of anyone tommy was dating in seasons 1 through 3", "spans": {"people": ["tommy"], "steps": ["was dating", "kids"], "seasons": "seasons 1 through 3"}}
+{"form": "u-chain2-052", "style": "free", "q": "Seasons one to three. Take whoever Tom Scavo was the boyfriend of, and tell me who they are a parent to.", "spans": {"people": ["Tom Scavo"], "steps": ["the boyfriend of", "a parent to"], "seasons": "Seasons one to three"}}
+{"form": "u-chain2-072", "style": "plain", "q": "Who were the people working for Carlos Solis in conflict with?", "spans": {"people": ["Carlos Solis"], "steps": ["working for", "in conflict with"]}}
+{"form": "u-chain2-072", "style": "chatty", "q": "ok bear with me. everyone who has ever answered to Carlos Solis at work, who were their enemies?", "spans": {"people": ["Carlos Solis"], "steps": ["answered to", "enemies"]}}
+{"form": "u-chain2-072", "style": "terse", "q": "carlos solis staff enemies and rivals", "spans": {"people": ["carlos solis"], "steps": ["staff", "enemies and rivals"]}}
+{"form": "u-chain2-072", "style": "reworded", "q": "Which people were at odds with those employed by Carlos Solis?", "spans": {"people": ["Carlos Solis"], "steps": ["employed by", "at odds with"]}}
+{"form": "u-chain2-072", "style": "casual-names", "q": "who do carlos's employees have beef with", "spans": {"people": ["carlos"], "steps": ["employees", "have beef with"]}}
+{"form": "u-chain2-072", "style": "free", "q": "Find whoever feuded with an employee of Carlos Solis.", "spans": {"people": ["Carlos Solis"], "steps": ["an employee of", "feuded with"]}}
+{"form": "u-chain2-082", "style": "plain", "q": "Who else has gone out with someone Mike Delfino went out with?", "spans": {"people": ["Mike Delfino"], "steps": ["went out with", "gone out with"]}}
+{"form": "u-chain2-082", "style": "chatty", "q": "this is a bit six-degrees, but take everyone Mike Delfino has been out with: who did THEY date, apart from him?", "spans": {"people": ["Mike Delfino"], "steps": ["been out with", "date"]}}
+{"form": "u-chain2-082", "style": "terse", "q": "mike delfino dating partners their dates", "spans": {"people": ["mike delfino"], "steps": ["dating partners", "dates"]}}
+{"form": "u-chain2-082", "style": "reworded", "q": "Which people were dated by any of the girlfriends of Mike Delfino?", "spans": {"people": ["Mike Delfino"], "steps": ["girlfriends", "dated by"]}}
+{"form": "u-chain2-082", "style": "casual-names", "q": "mike's dates, who else were they dating", "spans": {"people": ["mike"], "steps": ["dates", "dating"]}}
+{"form": "u-chain2-082", "style": "free", "q": "Mike Delfino dated a few people. Show me who each of them was seeing, him aside.", "spans": {"people": ["Mike Delfino"], "steps": ["dated", "seeing"]}}
+{"form": "u-chain2-097", "style": "plain", "q": "Which people did Orson Hodge's friends have as bosses?", "spans": {"people": ["Orson Hodge"], "steps": ["friends", "bosses"]}}
+{"form": "u-chain2-097", "style": "chatty", "q": "I'm curious about the circle around Orson Hodge. the people he's friends with, who were they working for?", "spans": {"people": ["Orson Hodge"], "steps": ["friends with", "working for"]}}
+{"form": "u-chain2-097", "style": "terse", "q": "orson hodge friends worked for", "spans": {"people": ["orson hodge"], "steps": ["friends", "worked for"]}}
+{"form": "u-chain2-097", "style": "reworded", "q": "The companions of Orson Hodge were employed by which people?", "spans": {"people": ["Orson Hodge"], "steps": ["companions", "employed by"]}}
+{"form": "u-chain2-097", "style": "casual-names", "q": "Who do Dr. Orson's friends report to at work?", "spans": {"people": ["Dr. Orson"], "steps": ["friends", "report to"]}}
+{"form": "u-chain2-097", "style": "free", "q": "Look up Orson Hodge's friends, then tell me whose employee each one has been.", "spans": {"people": ["Orson Hodge"], "steps": ["friends", "employee"]}}
+{"form": "u-chain2-100", "style": "plain", "q": "Who are the children of the people Claudia Sanchez married?", "spans": {"people": ["Claudia Sanchez"], "steps": ["married", "children"]}}
+{"form": "u-chain2-100", "style": "chatty", "q": "I don't know much about Claudia Sanchez, honestly, but whoever she has been married to, who are that person's kids?", "spans": {"people": ["Claudia Sanchez"], "steps": ["been married to", "kids"]}}
+{"form": "u-chain2-100", "style": "terse", "q": "claudia sanchez spouse kids", "spans": {"people": ["claudia sanchez"], "steps": ["spouse", "kids"]}}
+{"form": "u-chain2-100", "style": "reworded", "q": "Which sons and daughters do the husbands of Claudia Sanchez have?", "spans": {"people": ["Claudia Sanchez"], "steps": ["husbands", "sons and daughters"]}}
+{"form": "u-chain2-100", "style": "casual-names", "q": "who are claudia's spouses' kids", "spans": {"people": ["claudia"], "steps": ["spouses", "kids"]}}
+{"form": "u-chain2-100", "style": "free", "q": "Start with whoever Claudia Sanchez tied the knot with. Who are they a parent to?", "spans": {"people": ["Claudia Sanchez"], "steps": ["tied the knot with", "a parent to"]}}
+{"form": "u-chain2-117", "style": "plain", "q": "Who have Mike Delfino's kids had affairs with?", "spans": {"people": ["Mike Delfino"], "steps": ["kids", "had affairs with"]}}
+{"form": "u-chain2-117", "style": "chatty", "q": "ok this one's a little gossipy: Mike Delfino's children, stepkids included, who was each of them having an affair with?", "spans": {"people": ["Mike Delfino"], "steps": ["children", "having an affair with"]}}
+{"form": "u-chain2-117", "style": "terse", "q": "mike delfino children affair partners", "spans": {"people": ["mike delfino"], "steps": ["children", "affair partners"]}}
+{"form": "u-chain2-117", "style": "reworded", "q": "With whom did the sons and daughters of Mike Delfino conduct affairs?", "spans": {"people": ["Mike Delfino"], "steps": ["sons and daughters", "conduct affairs"]}}
+{"form": "u-chain2-117", "style": "casual-names", "q": "Who did Mr. Delfino's children have an affair with?", "spans": {"people": ["Mr. Delfino"], "steps": ["children", "have an affair with"]}}
+{"form": "u-chain2-117", "style": "free", "q": "Show me the people who had an affair with a child of Mike Delfino.", "spans": {"people": ["Mike Delfino"], "steps": ["a child of", "had an affair with"]}}
+{"form": "u-chain3-001", "style": "plain", "q": "Who works alongside the children of Bree Van de Kamp's parents?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["parents", "children", "works alongside"]}}
+{"form": "u-chain3-001", "style": "chatty", "q": "weird way to ask, I know, but take Bree Van de Kamp's mother and father, then all of their kids. who are those kids' coworkers or business partners?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["mother and father", "kids", "coworkers or business partners"]}}
+{"form": "u-chain3-001", "style": "terse", "q": "bree van de kamp parents children coworkers", "spans": {"people": ["bree van de kamp"], "steps": ["parents", "children", "coworkers"]}}
+{"form": "u-chain3-001", "style": "reworded", "q": "Which colleagues do the offspring of Bree Van de Kamp's parents have?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["parents", "offspring", "colleagues"]}}
+{"form": "u-chain3-001", "style": "casual-names", "q": "who do the kids of bree's folks work with", "spans": {"people": ["bree"], "steps": ["folks", "kids", "work with"]}}
+{"form": "u-chain3-001", "style": "free", "q": "Go from Bree Van de Kamp to her parents, from them to their sons and daughters, and give me those people's co-workers.", "spans": {"people": ["Bree Van de Kamp"], "steps": ["parents", "sons and daughters", "co-workers"]}}
+{"form": "u-chain3-005", "style": "plain", "q": "Which people did the parents of Gabrielle Solis's children date or have affairs with?", "spans": {"people": ["Gabrielle Solis"], "steps": ["children", "parents", "date or have affairs with"]}}
+{"form": "u-chain3-005", "style": "chatty", "q": "this is convoluted, sorry. Gabrielle Solis has kids, those kids have parents and step-parents, and I'm after everyone those parents had a romance with", "spans": {"people": ["Gabrielle Solis"], "steps": ["kids", "parents", "had a romance with"]}}
+{"form": "u-chain3-005", "style": "terse", "q": "gabrielle solis kids' parents love interests", "spans": {"people": ["gabrielle solis"], "steps": ["kids", "parents", "love interests"]}}
+{"form": "u-chain3-005", "style": "reworded", "q": "The mothers and fathers of Gabrielle Solis's sons and daughters were lovers or dating partners of which people?", "spans": {"people": ["Gabrielle Solis"], "steps": ["sons and daughters", "mothers and fathers", "lovers or dating partners of"]}}
+{"form": "u-chain3-005", "style": "casual-names", "q": "who have the parents of gaby's kids been romantically linked to", "spans": {"people": ["gaby"], "steps": ["kids", "parents", "romantically linked to"]}}
+{"form": "u-chain3-005", "style": "free", "q": "Take Gabrielle Solis's children. Now take their parents. Who did those parents have romantic entanglements with?", "spans": {"people": ["Gabrielle Solis"], "steps": ["children", "parents", "have romantic entanglements with"]}}

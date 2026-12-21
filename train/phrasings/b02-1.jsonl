@@ -1,0 +1,72 @@
+{"form": "t-hop-008", "style": "plain", "q": "Who are Mike Delfino's spouses, past and present?", "spans": {"people": ["Mike Delfino"], "steps": ["spouses"]}}
+{"form": "t-hop-008", "style": "chatty", "q": "quick one for trivia night, who did Mike Delfino end up marrying at any point in the series?", "spans": {"people": ["Mike Delfino"], "steps": ["marrying"]}}
+{"form": "t-hop-008", "style": "terse", "q": "mike delfino married to", "spans": {"people": ["mike delfino"], "steps": ["married to"]}}
+{"form": "t-hop-008", "style": "reworded", "q": "To whom was Mike Delfino ever wed?", "spans": {"people": ["Mike Delfino"], "steps": ["wed"]}}
+{"form": "t-hop-008", "style": "casual-names", "q": "Who's mike been married to?", "spans": {"people": ["mike"], "steps": ["married to"]}}
+{"form": "t-hop-008", "style": "free", "q": "Whose husband has Mike Delfino been?", "spans": {"people": ["Mike Delfino"], "steps": ["husband"]}}
+{"form": "t-hop-017", "style": "plain", "q": "Which people has Dr. Albert Goldfine been employed by?", "spans": {"people": ["Dr. Albert Goldfine"], "steps": ["employed by"]}}
+{"form": "t-hop-017", "style": "chatty", "q": "hey, I'm curious about the therapist guy, Dr. Albert Goldfine, who were his bosses on the show?", "spans": {"people": ["Dr. Albert Goldfine"], "steps": ["bosses"]}}
+{"form": "t-hop-017", "style": "terse", "q": "dr albert goldfine employers", "spans": {"people": ["dr albert goldfine"], "steps": ["employers"]}}
+{"form": "t-hop-017", "style": "reworded", "q": "Who employed Dr. Albert Goldfine at any point?", "spans": {"people": ["Dr. Albert Goldfine"], "steps": ["employed"]}}
+{"form": "t-hop-017", "style": "casual-names", "q": "Who did Dr. Goldfine work for?", "spans": {"people": ["Dr. Goldfine"], "steps": ["work for"]}}
+{"form": "t-hop-017", "style": "free", "q": "Dr. Albert Goldfine must have answered to somebody at work. Who was he working for?", "spans": {"people": ["Dr. Albert Goldfine"], "steps": ["working for"]}}
+{"form": "t-hop-018", "style": "plain", "q": "In season 8, who counts as a parent of Julie Mayer?", "spans": {"people": ["Julie Mayer"], "steps": ["parent"], "seasons": "season 8"}}
+{"form": "t-hop-018", "style": "chatty", "q": "I just got to the end of the show and I'm confused, who are Julie Mayer's mom and dad as of season 8?", "spans": {"people": ["Julie Mayer"], "steps": ["mom and dad"], "seasons": "season 8"}}
+{"form": "t-hop-018", "style": "terse", "q": "julie mayer parents s8", "spans": {"people": ["julie mayer"], "steps": ["parents"], "seasons": "s8"}}
+{"form": "t-hop-018", "style": "reworded", "q": "Which characters are mother or father to Julie Mayer in the eighth season?", "spans": {"people": ["Julie Mayer"], "steps": ["mother or father"], "seasons": "the eighth season"}}
+{"form": "t-hop-018", "style": "casual-names", "q": "Who are julie's parents in season 8?", "spans": {"people": ["julie"], "steps": ["parents"], "seasons": "season 8"}}
+{"form": "t-hop-018", "style": "free", "q": "Whose daughter is Julie Mayer in season eight?", "spans": {"people": ["Julie Mayer"], "steps": ["daughter"], "seasons": "season eight"}}
+{"form": "t-hop-031", "style": "plain", "q": "Who was Karen McCluskey friends with in seasons 6 and 7?", "spans": {"people": ["Karen McCluskey"], "steps": ["friends with"], "seasons": "seasons 6 and 7"}}
+{"form": "t-hop-031", "style": "chatty", "q": "ok random question, during season 6 or season 7 who would you call a friend of Karen McCluskey?", "spans": {"people": ["Karen McCluskey"], "steps": ["friend"], "seasons": "season 6 or season 7"}}
+{"form": "t-hop-031", "style": "terse", "q": "karen mccluskey friends s6-7", "spans": {"people": ["karen mccluskey"], "steps": ["friends"], "seasons": "s6-7"}}
+{"form": "t-hop-031", "style": "reworded", "q": "Which characters did Karen McCluskey count as pals across seasons six and seven?", "spans": {"people": ["Karen McCluskey"], "steps": ["pals"], "seasons": "seasons six and seven"}}
+{"form": "t-hop-031", "style": "casual-names", "q": "Who are Mrs. McCluskey's friends in seasons 6-7?", "spans": {"people": ["Mrs. McCluskey"], "steps": ["friends"], "seasons": "seasons 6-7"}}
+{"form": "t-hop-031", "style": "free", "q": "show me who was buddies with Karen McCluskey in seasons 6 to 7", "spans": {"people": ["Karen McCluskey"], "steps": ["buddies with"], "seasons": "seasons 6 to 7"}}
+{"form": "t-hop-032", "style": "plain", "q": "Who were Katherine Mayfair's affair partners?", "spans": {"people": ["Katherine Mayfair"], "steps": ["affair partners"]}}
+{"form": "t-hop-032", "style": "chatty", "q": "I vaguely remember Katherine Mayfair sneaking around behind someone's back, so who did she have an affair with?", "spans": {"people": ["Katherine Mayfair"], "steps": ["have an affair with"]}}
+{"form": "t-hop-032", "style": "terse", "q": "katherine mayfair affairs", "spans": {"people": ["katherine mayfair"], "steps": ["affairs"]}}
+{"form": "t-hop-032", "style": "reworded", "q": "Which people were carrying on an affair with Katherine Mayfair?", "spans": {"people": ["Katherine Mayfair"], "steps": ["affair with"]}}
+{"form": "t-hop-032", "style": "casual-names", "q": "Who did Kathy have an affair with?", "spans": {"people": ["Kathy"], "steps": ["have an affair with"]}}
+{"form": "t-hop-032", "style": "free", "q": "Katherine Mayfair had something going on the side. Who was the affair with?", "spans": {"people": ["Katherine Mayfair"], "steps": ["affair with"]}}
+{"form": "t-hop-093", "style": "plain", "q": "Who was Karen McCluskey's spouse in season 1?", "spans": {"people": ["Karen McCluskey"], "steps": ["spouse"], "seasons": "season 1"}}
+{"form": "t-hop-093", "style": "chatty", "q": "just started the show, so only thinking about season 1 here, who's the husband or wife of Karen McCluskey?", "spans": {"people": ["Karen McCluskey"], "steps": ["husband or wife"], "seasons": "season 1"}}
+{"form": "t-hop-093", "style": "terse", "q": "karen mccluskey married to s1", "spans": {"people": ["karen mccluskey"], "steps": ["married to"], "seasons": "s1"}}
+{"form": "t-hop-093", "style": "reworded", "q": "During the first season, to which characters was Karen McCluskey wed?", "spans": {"people": ["Karen McCluskey"], "steps": ["wed"], "seasons": "the first season"}}
+{"form": "t-hop-093", "style": "casual-names", "q": "Who was McCluskey married to in season 1?", "spans": {"people": ["McCluskey"], "steps": ["married to"], "seasons": "season 1"}}
+{"form": "t-hop-093", "style": "free", "q": "Karen McCluskey, season one. Who had she tied the knot with?", "spans": {"people": ["Karen McCluskey"], "steps": ["tied the knot with"], "seasons": "season one"}}
+{"form": "t-hop-105", "style": "plain", "q": "Who were Lynette Scavo's employees in seasons 5 through 7?", "spans": {"people": ["Lynette Scavo"], "steps": ["employees"], "seasons": "seasons 5 through 7"}}
+{"form": "t-hop-105", "style": "chatty", "q": "I know she ran things for a while, so who actually worked for Lynette Scavo in seasons 5, 6 and 7?", "spans": {"people": ["Lynette Scavo"], "steps": ["worked for"], "seasons": "seasons 5, 6 and 7"}}
+{"form": "t-hop-105", "style": "terse", "q": "lynette scavo staff s5-7", "spans": {"people": ["lynette scavo"], "steps": ["staff"], "seasons": "s5-7"}}
+{"form": "t-hop-105", "style": "reworded", "q": "Which characters did Lynette Scavo employ over seasons five to seven?", "spans": {"people": ["Lynette Scavo"], "steps": ["employ"], "seasons": "seasons five to seven"}}
+{"form": "t-hop-105", "style": "casual-names", "q": "Who worked for lynette in seasons 5-7?", "spans": {"people": ["lynette"], "steps": ["worked for"], "seasons": "seasons 5-7"}}
+{"form": "t-hop-105", "style": "free", "q": "Whose boss was Lynette Scavo during seasons 5 to 7?", "spans": {"people": ["Lynette Scavo"], "steps": ["boss"], "seasons": "seasons 5 to 7"}}
+{"form": "t-hop-106", "style": "plain", "q": "Who was killed by Susan Mayer?", "spans": {"people": ["Susan Mayer"], "steps": ["killed by"]}}
+{"form": "t-hop-106", "style": "chatty", "q": "ok I can't believe I'm asking this about her of all people, but who has Susan Mayer killed on the show?", "spans": {"people": ["Susan Mayer"], "steps": ["killed"]}}
+{"form": "t-hop-106", "style": "terse", "q": "susan mayer victims", "spans": {"people": ["susan mayer"], "steps": ["victims"]}}
+{"form": "t-hop-106", "style": "reworded", "q": "Name the people whose lives were taken by Susan Mayer.", "spans": {"people": ["Susan Mayer"], "steps": ["lives were taken by"]}}
+{"form": "t-hop-106", "style": "casual-names", "q": "Who did Susan Delfino kill?", "spans": {"people": ["Susan Delfino"], "steps": ["kill"]}}
+{"form": "t-hop-106", "style": "free", "q": "Whose killer is Susan Mayer?", "spans": {"people": ["Susan Mayer"], "steps": ["killer"]}}
+{"form": "t-hop-110", "style": "plain", "q": "Who has Dylan Mayfair been in conflict with?", "spans": {"people": ["Dylan Mayfair"], "steps": ["in conflict with"]}}
+{"form": "t-hop-110", "style": "chatty", "q": "I'm trying to remember all the drama around her, who were Dylan Mayfair's enemies exactly?", "spans": {"people": ["Dylan Mayfair"], "steps": ["enemies"]}}
+{"form": "t-hop-110", "style": "terse", "q": "dylan mayfair foes", "spans": {"people": ["dylan mayfair"], "steps": ["foes"]}}
+{"form": "t-hop-110", "style": "reworded", "q": "Which people was Dylan Mayfair at odds with?", "spans": {"people": ["Dylan Mayfair"], "steps": ["at odds with"]}}
+{"form": "t-hop-110", "style": "casual-names", "q": "Who were dylan's enemies on the show?", "spans": {"people": ["dylan"], "steps": ["enemies"]}}
+{"form": "t-hop-110", "style": "free", "q": "Show me everybody Dylan Mayfair had bad blood with.", "spans": {"people": ["Dylan Mayfair"], "steps": ["bad blood with"]}}
+{"form": "t-hop-114", "style": "plain", "q": "Who are the people Katherine Mayfair killed?", "spans": {"people": ["Katherine Mayfair"], "steps": ["killed"]}}
+{"form": "t-hop-114", "style": "chatty", "q": "I feel like Katherine Mayfair took somebody out at one point, who did she end up killing?", "spans": {"people": ["Katherine Mayfair"], "steps": ["killing"]}}
+{"form": "t-hop-114", "style": "terse", "q": "katherine mayfair kills", "spans": {"people": ["katherine mayfair"], "steps": ["kills"]}}
+{"form": "t-hop-114", "style": "reworded", "q": "Which characters were slain by Katherine Mayfair?", "spans": {"people": ["Katherine Mayfair"], "steps": ["slain by"]}}
+{"form": "t-hop-114", "style": "casual-names", "q": "Who did Mrs. Mayfair kill?", "spans": {"people": ["Mrs. Mayfair"], "steps": ["kill"]}}
+{"form": "t-hop-114", "style": "free", "q": "Katherine Mayfair's victims. Who were they?", "spans": {"people": ["Katherine Mayfair"], "steps": ["victims"]}}
+{"form": "t-hop-125", "style": "plain", "q": "Who is or was Carolyn Bigsby's spouse?", "spans": {"people": ["Carolyn Bigsby"], "steps": ["spouse"]}}
+{"form": "t-hop-125", "style": "chatty", "q": "remind me, because I only caught part of her episode, who was Carolyn Bigsby married to again?", "spans": {"people": ["Carolyn Bigsby"], "steps": ["married to"]}}
+{"form": "t-hop-125", "style": "terse", "q": "carolyn bigsby spouses", "spans": {"people": ["carolyn bigsby"], "steps": ["spouses"]}}
+{"form": "t-hop-125", "style": "reworded", "q": "With which characters has Carolyn Bigsby been joined in marriage?", "spans": {"people": ["Carolyn Bigsby"], "steps": ["joined in marriage"]}}
+{"form": "t-hop-125", "style": "casual-names", "q": "who has carolyn been married to", "spans": {"people": ["carolyn"], "steps": ["married to"]}}
+{"form": "t-hop-125", "style": "free", "q": "Whose wife is Carolyn Bigsby, now or in the past?", "spans": {"people": ["Carolyn Bigsby"], "steps": ["wife"]}}
+{"form": "t-hop-138", "style": "plain", "q": "Who was Alex Cominis dating in seasons 6 and 7?", "spans": {"people": ["Alex Cominis"], "steps": ["dating"], "seasons": "seasons 6 and 7"}}
+{"form": "t-hop-138", "style": "chatty", "q": "I'm only asking about seasons 6 and 7 here, but who did Alex Cominis go out with?", "spans": {"people": ["Alex Cominis"], "steps": ["go out with"], "seasons": "seasons 6 and 7"}}
+{"form": "t-hop-138", "style": "terse", "q": "alex cominis dated s6-7", "spans": {"people": ["alex cominis"], "steps": ["dated"], "seasons": "s6-7"}}
+{"form": "t-hop-138", "style": "reworded", "q": "Which people were boyfriend or girlfriend to Alex Cominis during the sixth and seventh seasons?", "spans": {"people": ["Alex Cominis"], "steps": ["boyfriend or girlfriend"], "seasons": "the sixth and seventh seasons"}}
+{"form": "t-hop-138", "style": "casual-names", "q": "Who did alex date in seasons 6-7?", "spans": {"people": ["alex"], "steps": ["date"], "seasons": "seasons 6-7"}}
+{"form": "t-hop-138", "style": "free", "q": "Alex Cominis, seasons 6 to 7: who was he seeing?", "spans": {"people": ["Alex Cominis"], "steps": ["seeing"], "seasons": "seasons 6 to 7"}}

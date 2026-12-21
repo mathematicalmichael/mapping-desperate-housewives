@@ -37,8 +37,15 @@ export interface TermDef {
   words: string;
   /** The kind said in more than one word: "went out with". */
   phrases?: string[];
+  /** Those of the term's words that name the tie itself and never a person in it: "job",
+   *  "work", "career". "Her kids had jobs" speaks of no one the kids are tied to. */
+  ties?: string;
   type: string;
   kinds?: string[];
+  /** For a term of one directed kind: the end of the record that is the subject of the
+   *  term's verbs and phrases. "Killed" and "took the life of" are said of the killer,
+   *  the record's source, so the person they are said of is asked about as that end. */
+  subject?: "source" | "target";
   pattern?: string;
   mention?: string;
   must?: string;
@@ -59,6 +66,8 @@ export interface RoleDef {
 interface Schema {
   period: { name: string; first: number; last: number };
   groups: Record<string, string>;
+  /** A group said in more than one word, under the group's name: "bad guys". */
+  group_phrases?: Record<string, string[]>;
   types: string[];
   kinds: Record<string, KindDef>;
   terms: TermDef[];

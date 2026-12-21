@@ -1,0 +1,72 @@
+{"form": "t-common-046", "style": "plain", "q": "Who was an enemy of both Edie Britt and Sam Allen?", "spans": {"people": ["Edie Britt", "Sam Allen"], "steps": ["enemy"], "cue": "both"}}
+{"form": "t-common-046", "style": "chatty", "q": "this is for a trivia night I'm hosting, which enemies did Edie Britt and Sam Allen have in common?", "spans": {"people": ["Edie Britt", "Sam Allen"], "steps": ["enemies"], "cue": "in common"}}
+{"form": "t-common-046", "style": "terse", "q": "edie britt sam allen shared enemies", "spans": {"people": ["edie britt", "sam allen"], "steps": ["enemies"], "cue": "shared"}}
+{"form": "t-common-046", "style": "reworded", "q": "Which people clashed with Edie Britt and likewise with Sam Allen?", "spans": {"people": ["Edie Britt", "Sam Allen"], "steps": ["clashed with"], "cue": "likewise"}}
+{"form": "t-common-046", "style": "casual-names", "q": "Who are the mutual enemies of Edie Williams and Sam?", "spans": {"people": ["Edie Williams", "Sam"], "steps": ["enemies"], "cue": "mutual"}}
+{"form": "t-common-046", "style": "free", "q": "Show me the overlap between the people Sam Allen feuded with and the people Edie Britt feuded with.", "spans": {"people": ["Edie Britt", "Sam Allen"], "steps": ["feuded with"], "cue": "overlap"}}
+{"form": "t-common-063", "style": "plain", "q": "Which characters are connected to both Bree Van de Kamp and Lynette Scavo?", "spans": {"people": ["Bree Van de Kamp", "Lynette Scavo"], "cue": "both"}}
+{"form": "t-common-063", "style": "chatty", "q": "they've been neighbors forever so this list is probably long, but who do Lynette Scavo and Bree Van de Kamp have in common?", "spans": {"people": ["Bree Van de Kamp", "Lynette Scavo"], "cue": "in common"}}
+{"form": "t-common-063", "style": "terse", "q": "bree van de kamp lynette scavo mutual connections", "spans": {"people": ["bree van de kamp", "lynette scavo"], "cue": "mutual"}}
+{"form": "t-common-063", "style": "reworded", "q": "Who has a relationship of any kind with Bree Van de Kamp and with Lynette Scavo too?", "spans": {"people": ["Bree Van de Kamp", "Lynette Scavo"], "cue": "too"}}
+{"form": "t-common-063", "style": "casual-names", "q": "Who do Bree and Lynette both have ties to?", "spans": {"people": ["Bree", "Lynette"], "cue": "both"}}
+{"form": "t-common-063", "style": "free", "q": "Give me everyone the two of them share, Bree Van de Kamp and Lynette Scavo, whatever the relationship.", "spans": {"people": ["Bree Van de Kamp", "Lynette Scavo"], "cue": "share"}}
+{"form": "t-common-071", "style": "plain", "q": "Which of Eli Scruggs's friends are also friends of Julie Mayer?", "spans": {"people": ["Eli Scruggs", "Julie Mayer"], "steps": ["friends"], "cue": "also"}}
+{"form": "t-common-071", "style": "chatty", "q": "ok this just popped into my head, who was friends with both Eli Scruggs and Julie Mayer?", "spans": {"people": ["Eli Scruggs", "Julie Mayer"], "steps": ["friends with"], "cue": "both"}}
+{"form": "t-common-071", "style": "terse", "q": "eli scruggs julie mayer friends in common", "spans": {"people": ["eli scruggs", "julie mayer"], "steps": ["friends"], "cue": "in common"}}
+{"form": "t-common-071", "style": "reworded", "q": "Which people were on friendly terms with Eli Scruggs and Julie Mayer alike?", "spans": {"people": ["Eli Scruggs", "Julie Mayer"], "steps": ["on friendly terms with"], "cue": "alike"}}
+{"form": "t-common-071", "style": "casual-names", "q": "Who are Eli and Julie's mutual friends?", "spans": {"people": ["Eli", "Julie"], "steps": ["friends"], "cue": "mutual"}}
+{"form": "t-common-071", "style": "free", "q": "Whose friends include Julie Mayer as well as Eli Scruggs?", "spans": {"people": ["Eli Scruggs", "Julie Mayer"], "steps": ["friends"], "cue": "as well as"}}
+{"form": "t-common-079", "style": "plain", "q": "Who did both Katherine Mayfair and Sam Allen have a work relationship with?", "spans": {"people": ["Katherine Mayfair", "Sam Allen"], "steps": ["work relationship with"], "cue": "both"}}
+{"form": "t-common-079", "style": "chatty", "q": "thinking about who worked where on this show, which work contacts did Sam Allen and Katherine Mayfair have in common?", "spans": {"people": ["Katherine Mayfair", "Sam Allen"], "steps": ["work contacts"], "cue": "in common"}}
+{"form": "t-common-079", "style": "terse", "q": "katherine mayfair sam allen shared work connections", "spans": {"people": ["katherine mayfair", "sam allen"], "steps": ["work connections"], "cue": "shared"}}
+{"form": "t-common-079", "style": "reworded", "q": "Which characters were professionally tied to Katherine Mayfair and to Sam Allen as well?", "spans": {"people": ["Katherine Mayfair", "Sam Allen"], "steps": ["professionally tied to"], "cue": "as well"}}
+{"form": "t-common-079", "style": "casual-names", "q": "Who are Kathy and Sam's mutual work contacts?", "spans": {"people": ["Kathy", "Sam"], "steps": ["work contacts"], "cue": "mutual"}}
+{"form": "t-common-079", "style": "free", "q": "Bosses, employees, colleagues, whatever: who is connected through work to Sam Allen and Katherine Mayfair both?", "spans": {"people": ["Katherine Mayfair", "Sam Allen"], "steps": ["connected through work"], "cue": "both"}}
+{"form": "t-common-083", "style": "plain", "q": "Who counted both Eli Scruggs and Mary Alice Young as a friend?", "spans": {"people": ["Eli Scruggs", "Mary Alice Young"], "steps": ["friend"], "cue": "both"}}
+{"form": "t-common-083", "style": "chatty", "q": "this one makes me a little sad, but who were the shared friends of Mary Alice Young and Eli Scruggs?", "spans": {"people": ["Eli Scruggs", "Mary Alice Young"], "steps": ["friends"], "cue": "shared"}}
+{"form": "t-common-083", "style": "terse", "q": "eli scruggs mary alice young same friends", "spans": {"people": ["eli scruggs", "mary alice young"], "steps": ["friends"], "cue": "same"}}
+{"form": "t-common-083", "style": "reworded", "q": "By which characters were Eli Scruggs and Mary Alice Young each befriended?", "spans": {"people": ["Eli Scruggs", "Mary Alice Young"], "steps": ["befriended"], "cue": "each"}}
+{"form": "t-common-083", "style": "casual-names", "q": "Which friends do Eli and Mary-Alice have in common?", "spans": {"people": ["Eli", "Mary-Alice"], "steps": ["friends"], "cue": "in common"}}
+{"form": "t-common-083", "style": "free", "q": "Look at Eli Scruggs's friends, then Mary Alice Young's. Which names appear on both?", "spans": {"people": ["Eli Scruggs", "Mary Alice Young"], "steps": ["friends"], "cue": "both"}}
+{"form": "t-pair-003", "style": "plain", "q": "What is the relationship between Lynette Scavo and Frank?", "spans": {"people": ["Lynette Scavo", "Frank"]}}
+{"form": "t-pair-003", "style": "chatty", "q": "ok I totally blanked on this guy, how do Lynette Scavo and Frank even know each other?", "spans": {"people": ["Lynette Scavo", "Frank"]}}
+{"form": "t-pair-003", "style": "terse", "q": "lynette scavo frank connection", "spans": {"people": ["lynette scavo", "frank"]}}
+{"form": "t-pair-003", "style": "reworded", "q": "In what way is Frank linked to Lynette Scavo?", "spans": {"people": ["Lynette Scavo", "Frank"]}}
+{"form": "t-pair-003", "style": "casual-names", "q": "How are lynette and frank connected?", "spans": {"people": ["lynette", "frank"]}}
+{"form": "t-pair-003", "style": "free", "q": "Frank and Lynette Scavo. What are they to each other?", "spans": {"people": ["Lynette Scavo", "Frank"]}}
+{"form": "t-pair-005", "style": "plain", "q": "How do Bree Van de Kamp and Rex Van de Kamp relate to each other?", "spans": {"people": ["Bree Van de Kamp", "Rex Van de Kamp"]}}
+{"form": "t-pair-005", "style": "chatty", "q": "I know this sounds basic, but what exactly is every tie between Rex Van de Kamp and Bree Van de Kamp on the show?", "spans": {"people": ["Bree Van de Kamp", "Rex Van de Kamp"]}}
+{"form": "t-pair-005", "style": "terse", "q": "bree van de kamp rex van de kamp relationship", "spans": {"people": ["bree van de kamp", "rex van de kamp"]}}
+{"form": "t-pair-005", "style": "reworded", "q": "Which relationships exist between Bree Van de Kamp and Rex Van de Kamp?", "spans": {"people": ["Bree Van de Kamp", "Rex Van de Kamp"]}}
+{"form": "t-pair-005", "style": "casual-names", "q": "What's the connection between Bree and Rex?", "spans": {"people": ["Bree", "Rex"]}}
+{"form": "t-pair-005", "style": "free", "q": "Tell me everything that links Rex Van de Kamp to Bree Van de Kamp.", "spans": {"people": ["Bree Van de Kamp", "Rex Van de Kamp"]}}
+{"form": "t-pair-017", "style": "plain", "q": "What connects Angie Bolen and Gabrielle Solis?", "spans": {"people": ["Angie Bolen", "Gabrielle Solis"]}}
+{"form": "t-pair-017", "style": "chatty", "q": "can someone remind me, since I mix up the later storylines, what's going on between Gabrielle Solis and Angie Bolen relationship-wise?", "spans": {"people": ["Angie Bolen", "Gabrielle Solis"]}}
+{"form": "t-pair-017", "style": "terse", "q": "angie bolen gabrielle solis how connected", "spans": {"people": ["angie bolen", "gabrielle solis"]}}
+{"form": "t-pair-017", "style": "reworded", "q": "Angie Bolen is tied to Gabrielle Solis in what ways?", "spans": {"people": ["Angie Bolen", "Gabrielle Solis"]}}
+{"form": "t-pair-017", "style": "casual-names", "q": "How do Angie and Gaby know each other?", "spans": {"people": ["Angie", "Gaby"]}}
+{"form": "t-pair-017", "style": "free", "q": "look up angie bolen and gabriele solis, how are they connected to eachother", "spans": {"people": ["angie bolen", "gabriele solis"]}}
+{"form": "t-pair-028", "style": "plain", "q": "How is Orson Hodge connected to Danielle Van de Kamp?", "spans": {"people": ["Orson Hodge", "Danielle Van de Kamp"]}}
+{"form": "t-pair-028", "style": "chatty", "q": "I always forget how these two fit together, so what is Danielle Van de Kamp to Orson Hodge exactly?", "spans": {"people": ["Orson Hodge", "Danielle Van de Kamp"]}}
+{"form": "t-pair-028", "style": "terse", "q": "orson hodge danielle van de kamp link", "spans": {"people": ["orson hodge", "danielle van de kamp"]}}
+{"form": "t-pair-028", "style": "reworded", "q": "What sort of relationship is there linking Orson Hodge with Danielle Van de Kamp?", "spans": {"people": ["Orson Hodge", "Danielle Van de Kamp"]}}
+{"form": "t-pair-028", "style": "casual-names", "q": "How are Orson and Danielle Katz connected?", "spans": {"people": ["Orson", "Danielle Katz"]}}
+{"form": "t-pair-028", "style": "free", "q": "Danielle Van de Kamp, Orson Hodge. Connection?", "spans": {"people": ["Orson Hodge", "Danielle Van de Kamp"]}}
+{"form": "t-pair-041", "style": "plain", "q": "What do Claudia Sanchez and Gabrielle Solis have to do with each other?", "spans": {"people": ["Claudia Sanchez", "Gabrielle Solis"]}}
+{"form": "t-pair-041", "style": "chatty", "q": "I remember the name but not the storyline, so how does Claudia Sanchez tie in with Gabrielle Solis?", "spans": {"people": ["Claudia Sanchez", "Gabrielle Solis"]}}
+{"form": "t-pair-041", "style": "terse", "q": "claudia sanchez gabrielle solis relation", "spans": {"people": ["claudia sanchez", "gabrielle solis"]}}
+{"form": "t-pair-041", "style": "reworded", "q": "Through what relationship is Claudia Sanchez associated with Gabrielle Solis?", "spans": {"people": ["Claudia Sanchez", "Gabrielle Solis"]}}
+{"form": "t-pair-041", "style": "casual-names", "q": "How are Claudia and Gabby connected?", "spans": {"people": ["Claudia", "Gabby"]}}
+{"form": "t-pair-041", "style": "free", "q": "Show me the connection between Gabrielle Solis and Claudia Sanchez.", "spans": {"people": ["Claudia Sanchez", "Gabrielle Solis"]}}
+{"form": "t-pair-056", "style": "plain", "q": "What kind of relationship do Karen McCluskey and Gabrielle Solis have?", "spans": {"people": ["Karen McCluskey", "Gabrielle Solis"]}}
+{"form": "t-pair-056", "style": "chatty", "q": "love those two in a scene together, how would you describe the connection between Karen McCluskey and Gabrielle Solis?", "spans": {"people": ["Karen McCluskey", "Gabrielle Solis"]}}
+{"form": "t-pair-056", "style": "terse", "q": "karen mccluskey gabrielle solis ties", "spans": {"people": ["karen mccluskey", "gabrielle solis"]}}
+{"form": "t-pair-056", "style": "reworded", "q": "How does Gabrielle Solis stand in relation to Karen McCluskey?", "spans": {"people": ["Karen McCluskey", "Gabrielle Solis"]}}
+{"form": "t-pair-056", "style": "casual-names", "q": "What's the link between Mrs McCluskey and Gabi?", "spans": {"people": ["Mrs McCluskey", "Gabi"]}}
+{"form": "t-pair-056", "style": "free", "q": "Karen McCluskey. Gabrielle Solis. What's between those two?", "spans": {"people": ["Karen McCluskey", "Gabrielle Solis"]}}
+{"form": "t-pair-072", "style": "plain", "q": "What was the relationship between Carlos Solis and Alejandro Perez in season 2?", "spans": {"people": ["Carlos Solis", "Alejandro Perez"], "seasons": "season 2"}}
+{"form": "t-pair-072", "style": "chatty", "q": "I'm trying to line up the timeline here, how were Alejandro Perez and Carlos Solis connected back in season 2?", "spans": {"people": ["Carlos Solis", "Alejandro Perez"], "seasons": "season 2"}}
+{"form": "t-pair-072", "style": "terse", "q": "carlos solis alejandro perez connection season 2", "spans": {"people": ["carlos solis", "alejandro perez"], "seasons": "season 2"}}
+{"form": "t-pair-072", "style": "reworded", "q": "During the second season, in what ways was Alejandro Perez linked to Carlos Solis?", "spans": {"people": ["Carlos Solis", "Alejandro Perez"], "seasons": "the second season"}}
+{"form": "t-pair-072", "style": "casual-names", "q": "How are Carlos and Alejandro connected in s2?", "spans": {"people": ["Carlos", "Alejandro"], "seasons": "s2"}}
+{"form": "t-pair-072", "style": "free", "q": "Season two only. What ties Carlos Solis to Alejandro Perez?", "spans": {"people": ["Carlos Solis", "Alejandro Perez"], "seasons": "Season two"}}

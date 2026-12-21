@@ -1,0 +1,72 @@
+{"form": "t-grouplist-001", "style": "plain", "q": "Who were the villains killed by?", "spans": {"group": "villains", "steps": ["killed by"]}}
+{"form": "t-grouplist-001", "style": "chatty", "q": "a lot of the bad guys don't make it out alive, so who exactly bumped them off?", "spans": {"group": "bad guys", "steps": ["bumped them off"]}}
+{"form": "t-grouplist-001", "style": "terse", "q": "killers of the villains", "spans": {"group": "villains", "steps": ["killers"]}}
+{"form": "t-grouplist-001", "style": "reworded", "q": "The show's antagonists were slain by which characters?", "spans": {"group": "antagonists", "steps": ["slain by"]}}
+{"form": "t-grouplist-001", "style": "casual-names", "q": "Who took out the baddies?", "spans": {"group": "baddies", "steps": ["took out"]}}
+{"form": "t-grouplist-001", "style": "free", "q": "Whose victims were the villains?", "spans": {"group": "villains", "steps": ["victims"]}}
+{"form": "t-grouplist-003", "style": "plain", "q": "Who are the neighbors' children?", "spans": {"group": "neighbors", "steps": ["children"]}}
+{"form": "t-grouplist-003", "style": "chatty", "q": "I know the main families pretty well by now, but what about the neighbors, who are their kids?", "spans": {"group": "neighbors", "steps": ["kids"]}}
+{"form": "t-grouplist-003", "style": "terse", "q": "neighbors offspring list", "spans": {"group": "neighbors", "steps": ["offspring"]}}
+{"form": "t-grouplist-003", "style": "reworded", "q": "Which characters are sons or daughters of one of the neighbours?", "spans": {"group": "neighbours", "steps": ["sons or daughters"]}}
+{"form": "t-grouplist-003", "style": "casual-names", "q": "Who do the other residents of the street have as kids?", "spans": {"group": "other residents of the street", "steps": ["kids"]}}
+{"form": "t-grouplist-003", "style": "free", "q": "Show me every child a neighbor has, stepkids and adopted ones too.", "spans": {"group": "neighbor", "steps": ["child"]}}
+{"form": "t-grouplist-024", "style": "plain", "q": "Who did the housewives cheat with in seasons 1 and 3?", "spans": {"group": "housewives", "steps": ["cheat with"], "seasons": "seasons 1 and 3"}}
+{"form": "t-grouplist-024", "style": "chatty", "q": "ok so there was plenty of sneaking around, who were the housewives having affairs with in season 1 and season 3 specifically?", "spans": {"group": "housewives", "steps": ["having affairs with"], "seasons": "season 1 and season 3"}}
+{"form": "t-grouplist-024", "style": "terse", "q": "housewives affair partners s1 s3", "spans": {"group": "housewives", "steps": ["affair partners"], "seasons": "s1 s3"}}
+{"form": "t-grouplist-024", "style": "reworded", "q": "In the first and third seasons, with which characters were the main women of the show unfaithful?", "spans": {"group": "main women", "steps": ["unfaithful"], "seasons": "the first and third seasons"}}
+{"form": "t-grouplist-024", "style": "casual-names", "q": "Who were the ladies of Wisteria Lane's affairs with in seasons 1 & 3?", "spans": {"group": "ladies of Wisteria Lane", "steps": ["affairs with"], "seasons": "seasons 1 & 3"}}
+{"form": "t-grouplist-024", "style": "free", "q": "Seasons one and three only. List the people any housewife had an affair with.", "spans": {"group": "housewife", "steps": ["had an affair with"], "seasons": "Seasons one and three"}}
+{"form": "t-grouplist-028", "style": "plain", "q": "Who are the villains divorced from?", "spans": {"group": "villains", "steps": ["divorced from"]}}
+{"form": "t-grouplist-028", "style": "chatty", "q": "even the bad guys had marriages fall apart I guess, so who are their ex-husbands and ex-wives?", "spans": {"group": "bad guys", "steps": ["ex-husbands and ex-wives"]}}
+{"form": "t-grouplist-028", "style": "terse", "q": "villains ex spouses", "spans": {"group": "villains", "steps": ["ex spouses"]}}
+{"form": "t-grouplist-028", "style": "reworded", "q": "Which characters were once married to, and later divorced by, one of the antagonists?", "spans": {"group": "antagonists", "steps": ["divorced by"]}}
+{"form": "t-grouplist-028", "style": "casual-names", "q": "Who did the big bads split from in a divorce?", "spans": {"group": "big bads", "steps": ["split from in a divorce"]}}
+{"form": "t-grouplist-028", "style": "free", "q": "Show me the former spouses of every villain.", "spans": {"group": "villain", "steps": ["former spouses"]}}
+{"form": "t-grouplist-029", "style": "plain", "q": "Who was killed by one of the housewives?", "spans": {"group": "housewives", "steps": ["killed by"]}}
+{"form": "t-grouplist-029", "style": "chatty", "q": "for a show set on such a nice street there's a surprising body count lol, so who have the housewives themselves actually killed?", "spans": {"group": "housewives", "steps": ["killed"]}}
+{"form": "t-grouplist-029", "style": "terse", "q": "housewives victims", "spans": {"group": "housewives", "steps": ["victims"]}}
+{"form": "t-grouplist-029", "style": "reworded", "q": "Which characters died at the hands of the show's main women?", "spans": {"group": "main women", "steps": ["died at the hands of"]}}
+{"form": "t-grouplist-029", "style": "casual-names", "q": "who did the main ladies kill", "spans": {"group": "main ladies", "steps": ["kill"]}}
+{"form": "t-grouplist-029", "style": "free", "q": "List every person a housewife has done in.", "spans": {"group": "housewife", "steps": ["done in"]}}
+{"form": "t-characters-006", "style": "plain", "q": "Which villains appear in season 3?", "spans": {"group": "villains", "seasons": "season 3"}}
+{"form": "t-characters-006", "style": "chatty", "q": "I'm about to start a new one tonight, so who are the bad guys I should expect in season 3?", "spans": {"group": "bad guys", "seasons": "season 3"}}
+{"form": "t-characters-006", "style": "terse", "q": "s3 villains", "spans": {"group": "villains", "seasons": "s3"}}
+{"form": "t-characters-006", "style": "reworded", "q": "Who served as the antagonists during the third season?", "spans": {"group": "antagonists", "seasons": "the third season"}}
+{"form": "t-characters-006", "style": "casual-names", "q": "who are the baddies in season 3", "spans": {"group": "baddies", "seasons": "season 3"}}
+{"form": "t-characters-006", "style": "free", "q": "Give me the season three villain lineup.", "spans": {"group": "villain", "seasons": "season three"}}
+{"form": "t-characters-017", "style": "plain", "q": "Who were the villains in seasons 1 through 6?", "spans": {"group": "villains", "seasons": "seasons 1 through 6"}}
+{"form": "t-characters-017", "style": "chatty", "q": "ok I'm putting together a list for a quiz, who were all the antagonists that showed up before season 7?", "spans": {"group": "antagonists", "seasons": "before season 7"}}
+{"form": "t-characters-017", "style": "terse", "q": "villains list seasons 1-6", "spans": {"group": "villains", "seasons": "seasons 1-6"}}
+{"form": "t-characters-017", "style": "reworded", "q": "Which characters played the part of the bad guy at some point in the first six seasons?", "spans": {"group": "bad guy", "seasons": "the first six seasons"}}
+{"form": "t-characters-017", "style": "casual-names", "q": "who are all the evil characters in s1-s6", "spans": {"group": "evil characters", "seasons": "s1-s6"}}
+{"form": "t-characters-017", "style": "free", "q": "Seasons one to six. Every villain, please.", "spans": {"group": "villain", "seasons": "Seasons one to six"}}
+{"form": "t-characters-039", "style": "plain", "q": "Which characters are the villains of the first two seasons?", "spans": {"group": "villains", "seasons": "the first two seasons"}}
+{"form": "t-characters-039", "style": "chatty", "q": "we only just started watching, so who are the bad guys we'll run into in seasons 1 and 2?", "spans": {"group": "bad guys", "seasons": "seasons 1 and 2"}}
+{"form": "t-characters-039", "style": "terse", "q": "antagonists season 1 season 2", "spans": {"group": "antagonists", "seasons": "season 1 season 2"}}
+{"form": "t-characters-039", "style": "reworded", "q": "Before season 3, whom did the story set up as its villains?", "spans": {"group": "villains", "seasons": "Before season 3"}}
+{"form": "t-characters-039", "style": "casual-names", "q": "Who are the villians in seasons 1-2?", "spans": {"group": "villians", "seasons": "seasons 1-2"}}
+{"form": "t-characters-039", "style": "free", "q": "Villain roll call for season one and season two, please.", "spans": {"group": "Villain", "seasons": "season one and season two"}}
+{"form": "t-relationships-001", "style": "plain", "q": "Which couples on the show got divorced?", "spans": {"steps": ["divorced"]}}
+{"form": "t-relationships-001", "style": "chatty", "q": "it feels like nobody stays married on this street, so can you give me every divorce that's on record?", "spans": {"steps": ["divorce"]}}
+{"form": "t-relationships-001", "style": "terse", "q": "all ex-spouse pairs", "spans": {"steps": ["ex-spouse"]}}
+{"form": "t-relationships-001", "style": "reworded", "q": "Which pairs of characters are former spouses of one another?", "spans": {"steps": ["former spouses"]}}
+{"form": "t-relationships-001", "style": "casual-names", "q": "who's divorced from who?", "spans": {"steps": ["divorced from"]}}
+{"form": "t-relationships-001", "style": "free", "q": "Show me the divorces, all of them.", "spans": {"steps": ["divorces"]}}
+{"form": "t-relationships-022", "style": "plain", "q": "Which divorces are on record for seasons 6 and 7?", "spans": {"steps": ["divorces"], "seasons": "seasons 6 and 7"}}
+{"form": "t-relationships-022", "style": "chatty", "q": "I'm near the end of my rewatch, so who counts as divorced from each other in season 6 and season 7?", "spans": {"steps": ["divorced from"], "seasons": "season 6 and season 7"}}
+{"form": "t-relationships-022", "style": "terse", "q": "ex-spouses s6-7", "spans": {"steps": ["ex-spouses"], "seasons": "s6-7"}}
+{"form": "t-relationships-022", "style": "reworded", "q": "Which pairs were one another's former spouses during the sixth and seventh seasons?", "spans": {"steps": ["former spouses"], "seasons": "the sixth and seventh seasons"}}
+{"form": "t-relationships-022", "style": "casual-names", "q": "who's divorced in seasons 6-7", "spans": {"steps": ["divorced"], "seasons": "seasons 6-7"}}
+{"form": "t-relationships-022", "style": "free", "q": "Seasons 6 to 7. Every ex-husband and ex-wife pairing, go.", "spans": {"steps": ["ex-husband and ex-wife"], "seasons": "Seasons 6 to 7"}}
+{"form": "t-kin-012", "style": "plain", "q": "Who are the in-laws of Angie Bolen?", "spans": {"people": ["Angie Bolen"], "steps": ["in-laws"]}}
+{"form": "t-kin-012", "style": "chatty", "q": "ok family tree question, who does Angie Bolen have as relatives by marriage?", "spans": {"people": ["Angie Bolen"], "steps": ["relatives by marriage"]}}
+{"form": "t-kin-012", "style": "terse", "q": "angie bolen in laws", "spans": {"people": ["angie bolen"], "steps": ["in laws"]}}
+{"form": "t-kin-012", "style": "reworded", "q": "Which characters are family-by-marriage to Angie Bolen?", "spans": {"people": ["Angie Bolen"], "steps": ["family-by-marriage"]}}
+{"form": "t-kin-012", "style": "casual-names", "q": "who are angie's inlaws", "spans": {"people": ["angie"], "steps": ["inlaws"]}}
+{"form": "t-kin-012", "style": "free", "q": "Angie Bolen's in-law side of the family, who's in it?", "spans": {"people": ["Angie Bolen"], "steps": ["in-law"]}}
+{"form": "t-kin-018", "style": "plain", "q": "Who were Edie Britt's grandmother and grandfather?", "spans": {"people": ["Edie Britt"], "steps": ["grandmother and grandfather"]}}
+{"form": "t-kin-018", "style": "chatty", "q": "we hardly hear anything about her family, so I'm wondering who Edie Britt's grandparents are", "spans": {"people": ["Edie Britt"], "steps": ["grandparents"]}}
+{"form": "t-kin-018", "style": "terse", "q": "edie britt grandparents", "spans": {"people": ["edie britt"], "steps": ["grandparents"]}}
+{"form": "t-kin-018", "style": "reworded", "q": "Edie Britt is the granddaughter of which characters?", "spans": {"people": ["Edie Britt"], "steps": ["granddaughter of"]}}
+{"form": "t-kin-018", "style": "casual-names", "q": "who are edie's grandma and grandpa", "spans": {"people": ["edie"], "steps": ["grandma and grandpa"]}}
+{"form": "t-kin-018", "style": "free", "q": "Look up the grandparents of Edie Britt.", "spans": {"people": ["Edie Britt"], "steps": ["grandparents"]}}

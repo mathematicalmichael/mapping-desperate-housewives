@@ -1,0 +1,72 @@
+{"form": "v-hop-012", "style": "plain", "q": "Who were Rick Coletti's bosses?", "spans": {"people": ["Rick Coletti"], "steps": ["bosses"]}}
+{"form": "v-hop-012", "style": "chatty", "q": "he's the chef, right? I'm trying to recall who Rick Coletti was working for during his time on the show?", "spans": {"people": ["Rick Coletti"], "steps": ["working for"]}}
+{"form": "v-hop-012", "style": "terse", "q": "rick coletti employer", "spans": {"people": ["rick coletti"], "steps": ["employer"]}}
+{"form": "v-hop-012", "style": "reworded", "q": "Which people had Rick Coletti on their staff?", "spans": {"people": ["Rick Coletti"], "steps": ["on their staff"]}}
+{"form": "v-hop-012", "style": "casual-names", "q": "who did rick colleti work for", "spans": {"people": ["rick colleti"], "steps": ["work for"]}}
+{"form": "v-hop-012", "style": "free", "q": "Rick Coletti took orders from someone at work. Who?", "spans": {"people": ["Rick Coletti"], "steps": ["took orders from"]}}
+{"form": "v-hop-036", "style": "plain", "q": "Who did Danielle Van de Kamp have as enemies?", "spans": {"people": ["Danielle Van de Kamp"], "steps": ["enemies"]}}
+{"form": "v-hop-036", "style": "chatty", "q": "she's a handful, but I can't think who actually fought with her. who were Danielle Van de Kamp's enemies or rivals?", "spans": {"people": ["Danielle Van de Kamp"], "steps": ["enemies or rivals"]}}
+{"form": "v-hop-036", "style": "terse", "q": "danielle van de kamp enemies", "spans": {"people": ["danielle van de kamp"], "steps": ["enemies"]}}
+{"form": "v-hop-036", "style": "reworded", "q": "Which characters stood against Danielle Van de Kamp, as enemy, rival, killer or victim?", "spans": {"people": ["Danielle Van de Kamp"], "steps": ["stood against"]}}
+{"form": "v-hop-036", "style": "casual-names", "q": "who's danielle katz got a feud with", "spans": {"people": ["danielle katz"], "steps": ["a feud with"]}}
+{"form": "v-hop-036", "style": "free", "q": "Name everybody Danielle Van de Kamp clashed with.", "spans": {"people": ["Danielle Van de Kamp"], "steps": ["clashed with"]}}
+{"form": "v-hop-045", "style": "plain", "q": "Who was Katherine Mayfair in conflict with in seasons 5 and 6?", "spans": {"people": ["Katherine Mayfair"], "steps": ["in conflict with"], "seasons": "seasons 5 and 6"}}
+{"form": "v-hop-045", "style": "chatty", "q": "things turn sour for her around then, don't they. who were Katherine Mayfair's enemies during season 5 or season 6?", "spans": {"people": ["Katherine Mayfair"], "steps": ["enemies"], "seasons": "season 5 or season 6"}}
+{"form": "v-hop-045", "style": "terse", "q": "katherine mayfair enemies s5-6", "spans": {"people": ["katherine mayfair"], "steps": ["enemies"], "seasons": "s5-6"}}
+{"form": "v-hop-045", "style": "reworded", "q": "In the fifth and sixth seasons, which people were adversaries of Katherine Mayfair?", "spans": {"people": ["Katherine Mayfair"], "steps": ["adversaries"], "seasons": "the fifth and sixth seasons"}}
+{"form": "v-hop-045", "style": "casual-names", "q": "who were kathy's enemies in s5 and s6", "spans": {"people": ["kathy"], "steps": ["enemies"], "seasons": "s5 and s6"}}
+{"form": "v-hop-045", "style": "free", "q": "Seasons five and six only. Katherine Mayfair's rivals and enemies, please.", "spans": {"people": ["Katherine Mayfair"], "steps": ["rivals and enemies"], "seasons": "Seasons five and six"}}
+{"form": "v-hop-055", "style": "plain", "q": "Who employed Noah Taylor?", "spans": {"people": ["Noah Taylor"], "steps": ["employed"]}}
+{"form": "v-hop-055", "style": "chatty", "q": "he strikes me as a man who gives orders and doesn't take them, but did Noah Taylor ever have a boss, and who?", "spans": {"people": ["Noah Taylor"], "steps": ["boss"]}}
+{"form": "v-hop-055", "style": "terse", "q": "noah taylor bosses", "spans": {"people": ["noah taylor"], "steps": ["bosses"]}}
+{"form": "v-hop-055", "style": "reworded", "q": "Which people was Noah Taylor an employee of?", "spans": {"people": ["Noah Taylor"], "steps": ["an employee of"]}}
+{"form": "v-hop-055", "style": "casual-names", "q": "who did noah work for", "spans": {"people": ["noah"], "steps": ["work for"]}}
+{"form": "v-hop-055", "style": "free", "q": "Noah Taylor. Employers. List.", "spans": {"people": ["Noah Taylor"], "steps": ["Employers"]}}
+{"form": "v-hop-073", "style": "plain", "q": "Who did Patrick Logan date or have an affair with?", "spans": {"people": ["Patrick Logan"], "steps": ["date or have an affair with"]}}
+{"form": "v-hop-073", "style": "chatty", "q": "he's got a past that catches up with everyone, so who were Patrick Logan's lovers or girlfriends over the years?", "spans": {"people": ["Patrick Logan"], "steps": ["lovers or girlfriends"]}}
+{"form": "v-hop-073", "style": "terse", "q": "patrick logan romantic partners", "spans": {"people": ["patrick logan"], "steps": ["romantic partners"]}}
+{"form": "v-hop-073", "style": "reworded", "q": "With which people did Patrick Logan have a romance, whether dating or an affair?", "spans": {"people": ["Patrick Logan"], "steps": ["have a romance"]}}
+{"form": "v-hop-073", "style": "casual-names", "q": "who's patrick been with romantically", "spans": {"people": ["patrick"], "steps": ["been with romantically"]}}
+{"form": "v-hop-073", "style": "free", "q": "Whose love interest was Patrick Logan?", "spans": {"people": ["Patrick Logan"], "steps": ["love interest"]}}
+{"form": "v-hop-098", "style": "plain", "q": "Which character killed Lila Dash?", "spans": {"people": ["Lila Dash"], "steps": ["killed"]}}
+{"form": "v-hop-098", "style": "chatty", "q": "that backstory is so sad, and I've forgotten the key detail: who was it that killed Lila Dash?", "spans": {"people": ["Lila Dash"], "steps": ["killed"]}}
+{"form": "v-hop-098", "style": "terse", "q": "lila dash killed by", "spans": {"people": ["lila dash"], "steps": ["killed by"]}}
+{"form": "v-hop-098", "style": "reworded", "q": "Lila Dash lost her life because of whom?", "spans": {"people": ["Lila Dash"], "steps": ["lost her life because of"]}}
+{"form": "v-hop-098", "style": "casual-names", "q": "who killed lila", "spans": {"people": ["lila"], "steps": ["killed"]}}
+{"form": "v-hop-098", "style": "free", "q": "Name Lila Dash's killer.", "spans": {"people": ["Lila Dash"], "steps": ["killer"]}}
+{"form": "v-hop-112", "style": "plain", "q": "Who has employed Keith Watson?", "spans": {"people": ["Keith Watson"], "steps": ["employed"]}}
+{"form": "v-hop-112", "style": "chatty", "q": "he's a contractor, so presumably he had clients or bosses. who did Keith Watson work for on the show?", "spans": {"people": ["Keith Watson"], "steps": ["work for"]}}
+{"form": "v-hop-112", "style": "terse", "q": "keith watson worked for", "spans": {"people": ["keith watson"], "steps": ["worked for"]}}
+{"form": "v-hop-112", "style": "reworded", "q": "Whose employee has Keith Watson been?", "spans": {"people": ["Keith Watson"], "steps": ["employee"]}}
+{"form": "v-hop-112", "style": "casual-names", "q": "keith's bosses?", "spans": {"people": ["keith"], "steps": ["bosses"]}}
+{"form": "v-hop-112", "style": "free", "q": "Find out who Keith Watson's employer was, or employers.", "spans": {"people": ["Keith Watson"], "steps": ["employer"]}}
+{"form": "v-hop-114", "style": "plain", "q": "Which bosses has Lucy Lindquist had?", "spans": {"people": ["Lucy Lindquist"], "steps": ["bosses"]}}
+{"form": "v-hop-114", "style": "chatty", "q": "I don't think we ever see her at a job, but who, if anyone, is listed as an employer of Lucy Lindquist?", "spans": {"people": ["Lucy Lindquist"], "steps": ["an employer of"]}}
+{"form": "v-hop-114", "style": "terse", "q": "lucy lindquist employers", "spans": {"people": ["lucy lindquist"], "steps": ["employers"]}}
+{"form": "v-hop-114", "style": "reworded", "q": "Who has had Lucy Lindquist working for them?", "spans": {"people": ["Lucy Lindquist"], "steps": ["working for"]}}
+{"form": "v-hop-114", "style": "casual-names", "q": "who's lucy lindquist's boss", "spans": {"people": ["lucy lindquist"], "steps": ["boss"]}}
+{"form": "v-hop-114", "style": "free", "q": "Lucy Lindquist worked for somebody, or maybe nobody. Which is it, and who?", "spans": {"people": ["Lucy Lindquist"], "steps": ["worked for"]}}
+{"form": "v-hop-123", "style": "plain", "q": "Who counted as a parent of Gabrielle Solis in seasons 6 and 7?", "spans": {"people": ["Gabrielle Solis"], "steps": ["a parent of"], "seasons": "seasons 6 and 7"}}
+{"form": "v-hop-123", "style": "chatty", "q": "her childhood only really comes up late in the run, so who shows up as Gabrielle Solis's mother, father or step-parent in season 6 or 7?", "spans": {"people": ["Gabrielle Solis"], "steps": ["mother, father or step-parent"], "seasons": "season 6 or 7"}}
+{"form": "v-hop-123", "style": "terse", "q": "gabrielle solis parents s6-7", "spans": {"people": ["gabrielle solis"], "steps": ["parents"], "seasons": "s6-7"}}
+{"form": "v-hop-123", "style": "reworded", "q": "During the sixth and seventh seasons, which people stood as mother or father to Gabrielle Solis?", "spans": {"people": ["Gabrielle Solis"], "steps": ["mother or father to"], "seasons": "the sixth and seventh seasons"}}
+{"form": "v-hop-123", "style": "casual-names", "q": "gaby's parents in seasons 6-7?", "spans": {"people": ["gaby"], "steps": ["parents"], "seasons": "seasons 6-7"}}
+{"form": "v-hop-123", "style": "free", "q": "Seasons six and seven. Gabrielle Solis's folks, step ones included.", "spans": {"people": ["Gabrielle Solis"], "steps": ["folks"], "seasons": "Seasons six and seven"}}
+{"form": "v-hop-142", "style": "plain", "q": "Which person killed Deirdre Taylor?", "spans": {"people": ["Deirdre Taylor"], "steps": ["killed"]}}
+{"form": "v-hop-142", "style": "chatty", "q": "it's tied up with the mystery that kicks the whole show off and I've somehow forgotten the answer. who was Deirdre Taylor killed by?", "spans": {"people": ["Deirdre Taylor"], "steps": ["killed by"]}}
+{"form": "v-hop-142", "style": "terse", "q": "deirdre taylor killer", "spans": {"people": ["deirdre taylor"], "steps": ["killer"]}}
+{"form": "v-hop-142", "style": "reworded", "q": "Whose victim was Deirdre Taylor?", "spans": {"people": ["Deirdre Taylor"], "steps": ["victim"]}}
+{"form": "v-hop-142", "style": "casual-names", "q": "who killed dierdre", "spans": {"people": ["dierdre"], "steps": ["killed"]}}
+{"form": "v-hop-142", "style": "free", "q": "Deirdre Taylor died because somebody killed her. Who?", "spans": {"people": ["Deirdre Taylor"], "steps": ["killed"]}}
+{"form": "v-hop-150", "style": "plain", "q": "Which kids did Susan Mayer have in season 2?", "spans": {"people": ["Susan Mayer"], "steps": ["kids"], "seasons": "season 2"}}
+{"form": "v-hop-150", "style": "chatty", "q": "before all the later additions to the family, who was Susan Mayer a mother or stepmother to in season 2?", "spans": {"people": ["Susan Mayer"], "steps": ["a mother or stepmother to"], "seasons": "season 2"}}
+{"form": "v-hop-150", "style": "terse", "q": "susan mayer children season 2", "spans": {"people": ["susan mayer"], "steps": ["children"], "seasons": "season 2"}}
+{"form": "v-hop-150", "style": "reworded", "q": "In the second season, who were the sons and daughters of Susan Mayer?", "spans": {"people": ["Susan Mayer"], "steps": ["sons and daughters"], "seasons": "the second season"}}
+{"form": "v-hop-150", "style": "casual-names", "q": "susie's kids in s2?", "spans": {"people": ["susie"], "steps": ["kids"], "seasons": "s2"}}
+{"form": "v-hop-150", "style": "free", "q": "Season two. Susan Mayer's offspring, step and adopted too. Names.", "spans": {"people": ["Susan Mayer"], "steps": ["offspring"], "seasons": "Season two"}}
+{"form": "v-chain2-005", "style": "plain", "q": "Who are the people Bree Van de Kamp's enemies were divorced from in seasons 1 to 6?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["enemies", "divorced from"], "seasons": "seasons 1 to 6"}}
+{"form": "v-chain2-005", "style": "chatty", "q": "I'm digging into the people who crossed her. in the first six seasons, who were the ex-husbands and ex-wives of anyone Bree Van de Kamp was in conflict with?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["in conflict with", "ex-husbands and ex-wives"], "seasons": "the first six seasons"}}
+{"form": "v-chain2-005", "style": "terse", "q": "bree van de kamp enemies ex spouses s1-6", "spans": {"people": ["bree van de kamp"], "steps": ["enemies", "ex spouses"], "seasons": "s1-6"}}
+{"form": "v-chain2-005", "style": "reworded", "q": "Before season 7, from whom were the adversaries of Bree Van de Kamp divorced?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["adversaries", "divorced"], "seasons": "Before season 7"}}
+{"form": "v-chain2-005", "style": "casual-names", "q": "mrs. van de kamp's enemies, who did they divorce, seasons 1-6", "spans": {"people": ["mrs. van de kamp"], "steps": ["enemies", "divorce"], "seasons": "seasons 1-6"}}
+{"form": "v-chain2-005", "style": "free", "q": "Seasons one through six. Bree Van de Kamp had rivals and enemies. Give me their former spouses.", "spans": {"people": ["Bree Van de Kamp"], "steps": ["rivals and enemies", "former spouses"], "seasons": "Seasons one through six"}}

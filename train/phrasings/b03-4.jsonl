@@ -1,0 +1,72 @@
+{"form": "t-common-013", "style": "plain", "q": "Which people have a work relationship with both Sam Allen and Angie Bolen?", "spans": {"people": ["Sam Allen", "Angie Bolen"], "steps": ["work relationship"], "cue": "both"}}
+{"form": "t-common-013", "style": "chatty", "q": "hmm I'm curious which work contacts Sam Allen and Angie Bolen happen to share, like bosses, coworkers, that sort of thing", "spans": {"people": ["Sam Allen", "Angie Bolen"], "steps": ["work contacts"], "cue": "share"}}
+{"form": "t-common-013", "style": "terse", "q": "sam allen angie bolen mutual professional contacts", "spans": {"people": ["sam allen", "angie bolen"], "steps": ["professional contacts"], "cue": "mutual"}}
+{"form": "t-common-013", "style": "reworded", "q": "Who is tied through work to Sam Allen and to Angie Bolen alike?", "spans": {"people": ["Sam Allen", "Angie Bolen"], "steps": ["tied through work"], "cue": "alike"}}
+{"form": "t-common-013", "style": "casual-names", "q": "What work connections do Sam and Angie have in common?", "spans": {"people": ["Sam", "Angie"], "steps": ["work connections"], "cue": "in common"}}
+{"form": "t-common-013", "style": "free", "q": "Look at the work ties of Sam Allen. Now Angie Bolen's. Who appears on the two lists at once?", "spans": {"people": ["Sam Allen", "Angie Bolen"], "steps": ["work ties"], "cue": "on the two lists at once"}}
+{"form": "t-common-021", "style": "plain", "q": "Who was in conflict with both Dave Williams and Sam Allen?", "spans": {"people": ["Dave Williams", "Sam Allen"], "steps": ["in conflict with"], "cue": "both"}}
+{"form": "t-common-021", "style": "chatty", "q": "ok two of the creepier guys on the show lol, which enemies did Dave Williams and Sam Allen have in common?", "spans": {"people": ["Dave Williams", "Sam Allen"], "steps": ["enemies"], "cue": "in common"}}
+{"form": "t-common-021", "style": "terse", "q": "dave williams sam allen shared enemies", "spans": {"people": ["dave williams", "sam allen"], "steps": ["enemies"], "cue": "shared"}}
+{"form": "t-common-021", "style": "reworded", "q": "Which characters were foes of Dave Williams as well as of Sam Allen?", "spans": {"people": ["Dave Williams", "Sam Allen"], "steps": ["foes"], "cue": "as well as"}}
+{"form": "t-common-021", "style": "casual-names", "q": "Who are the mutual enemies of Dave and Sam?", "spans": {"people": ["Dave", "Sam"], "steps": ["enemies"], "cue": "mutual"}}
+{"form": "t-common-021", "style": "free", "q": "Dave Williams clashed with plenty of people. So did Sam Allen. Which ones are the same people?", "spans": {"people": ["Dave Williams", "Sam Allen"], "steps": ["clashed with"], "cue": "the same"}}
+{"form": "t-common-028", "style": "plain", "q": "Which characters have a connection to both Karl Mayer and Adam Mayfair?", "spans": {"people": ["Karl Mayer", "Adam Mayfair"], "cue": "both"}}
+{"form": "t-common-028", "style": "chatty", "q": "I feel like there's some overlap here, who's somebody that Karl Mayer and Adam Mayfair are each connected to in some way?", "spans": {"people": ["Karl Mayer", "Adam Mayfair"], "cue": "each"}}
+{"form": "t-common-028", "style": "terse", "q": "karl mayer adam mayfair mutual connections", "spans": {"people": ["karl mayer", "adam mayfair"], "cue": "mutual"}}
+{"form": "t-common-028", "style": "reworded", "q": "Which people are shared between Karl Mayer's circle and Adam Mayfair's?", "spans": {"people": ["Karl Mayer", "Adam Mayfair"], "cue": "shared"}}
+{"form": "t-common-028", "style": "casual-names", "q": "Who do Karl and Dr. Mayfair have in common?", "spans": {"people": ["Karl", "Dr. Mayfair"], "cue": "in common"}}
+{"form": "t-common-028", "style": "free", "q": "show me where everyone Karl Mayer knows and everyone Adam Mayfair knows intersect", "spans": {"people": ["Karl Mayer", "Adam Mayfair"], "cue": "intersect"}}
+{"form": "t-common-035", "style": "plain", "q": "What work contacts do Orson Hodge and Mike Delfino share?", "spans": {"people": ["Orson Hodge", "Mike Delfino"], "steps": ["work contacts"], "cue": "share"}}
+{"form": "t-common-035", "style": "chatty", "q": "random thought, between bosses, coworkers, doctors and lawyers and all that, who had professional dealings with both Orson Hodge and Mike Delfino?", "spans": {"people": ["Orson Hodge", "Mike Delfino"], "steps": ["professional dealings"], "cue": "both"}}
+{"form": "t-common-035", "style": "terse", "q": "orson hodge mike delfino work relationships in common", "spans": {"people": ["orson hodge", "mike delfino"], "steps": ["work relationships"], "cue": "in common"}}
+{"form": "t-common-035", "style": "reworded", "q": "Which characters are connected through work to Mike Delfino and Orson Hodge alike?", "spans": {"people": ["Orson Hodge", "Mike Delfino"], "steps": ["connected through work"], "cue": "alike"}}
+{"form": "t-common-035", "style": "casual-names", "q": "which people do orson and mike both know from work?", "spans": {"people": ["orson", "mike"], "steps": ["know from work"], "cue": "both"}}
+{"form": "t-common-035", "style": "free", "q": "Who's the common link between Orson Hodge's work life and Mike Delfino's?", "spans": {"people": ["Orson Hodge", "Mike Delfino"], "steps": ["work life"], "cue": "common"}}
+{"form": "t-common-073", "style": "plain", "q": "Which characters do Bob Hunter and Tom Scavo have in common?", "spans": {"people": ["Bob Hunter", "Tom Scavo"], "cue": "in common"}}
+{"form": "t-common-073", "style": "chatty", "q": "ok here's one I can't figure out, who has ties to both Bob Hunter and Tom Scavo?", "spans": {"people": ["Bob Hunter", "Tom Scavo"], "cue": "both"}}
+{"form": "t-common-073", "style": "terse", "q": "bob hunter tom scavo shared connections", "spans": {"people": ["bob hunter", "tom scavo"], "cue": "shared"}}
+{"form": "t-common-073", "style": "reworded", "q": "Which people have a relationship with each of the two men, Tom Scavo and Bob Hunter?", "spans": {"people": ["Bob Hunter", "Tom Scavo"], "cue": "each"}}
+{"form": "t-common-073", "style": "casual-names", "q": "who's connected to bob and also to tom?", "spans": {"people": ["bob", "tom"], "cue": "and also"}}
+{"form": "t-common-073", "style": "free", "q": "Bob Hunter has his people, Tom Scavo has his. Where do the two circles overlap?", "spans": {"people": ["Bob Hunter", "Tom Scavo"], "cue": "overlap"}}
+{"form": "t-pair-006", "style": "plain", "q": "What is the relationship between Bree Van de Kamp and Melina Cominis in season 7?", "spans": {"people": ["Bree Van de Kamp", "Melina Cominis"], "seasons": "season 7"}}
+{"form": "t-pair-006", "style": "chatty", "q": "I vaguely remember these two crossing paths, so how exactly are Bree Van de Kamp and Melina Cominis tied to each other during the seventh season?", "spans": {"people": ["Bree Van de Kamp", "Melina Cominis"], "seasons": "the seventh season"}}
+{"form": "t-pair-006", "style": "terse", "q": "bree van de kamp melina cominis connection s7", "spans": {"people": ["bree van de kamp", "melina cominis"], "seasons": "s7"}}
+{"form": "t-pair-006", "style": "reworded", "q": "In season 7, what links Melina Cominis to Bree Van de Kamp?", "spans": {"people": ["Bree Van de Kamp", "Melina Cominis"], "seasons": "season 7"}}
+{"form": "t-pair-006", "style": "casual-names", "q": "How do Bree and Melina know each other in season 7?", "spans": {"people": ["Bree", "Melina"], "seasons": "season 7"}}
+{"form": "t-pair-006", "style": "free", "q": "Season 7. Bree Van de Kamp and Melina Cominis. What are they to each other?", "spans": {"people": ["Bree Van de Kamp", "Melina Cominis"], "seasons": "Season 7"}}
+{"form": "t-pair-015", "style": "plain", "q": "What is the connection between Mary Wagner and Keith Watson?", "spans": {"people": ["Mary Wagner", "Keith Watson"]}}
+{"form": "t-pair-015", "style": "chatty", "q": "ok I blanked on this, how do Mary Wagner and Keith Watson know each other again?", "spans": {"people": ["Mary Wagner", "Keith Watson"]}}
+{"form": "t-pair-015", "style": "terse", "q": "mary wagner keith watson relationship", "spans": {"people": ["mary wagner", "keith watson"]}}
+{"form": "t-pair-015", "style": "reworded", "q": "In what way is Keith Watson tied to Mary Wagner?", "spans": {"people": ["Mary Wagner", "Keith Watson"]}}
+{"form": "t-pair-015", "style": "casual-names", "q": "How are Dr. Mary Wagner and Keith connected?", "spans": {"people": ["Dr. Mary Wagner", "Keith"]}}
+{"form": "t-pair-015", "style": "free", "q": "Tell me what Mary Wagner is to Keith Watson.", "spans": {"people": ["Mary Wagner", "Keith Watson"]}}
+{"form": "t-pair-022", "style": "plain", "q": "What relationship did Edie Britt and Oliver Weston have from season 3 on?", "spans": {"people": ["Edie Britt", "Oliver Weston"], "seasons": "season 3 on"}}
+{"form": "t-pair-022", "style": "chatty", "q": "hmm can't place this, after season 2 what's the deal between Edie Britt and Oliver Weston, like how are they linked?", "spans": {"people": ["Edie Britt", "Oliver Weston"], "seasons": "after season 2"}}
+{"form": "t-pair-022", "style": "terse", "q": "edie britt oliver weston connection s3-8", "spans": {"people": ["edie britt", "oliver weston"], "seasons": "s3-8"}}
+{"form": "t-pair-022", "style": "reworded", "q": "Counting seasons 3 through 8 only, by what ties is Oliver Weston bound to Edie Britt?", "spans": {"people": ["Edie Britt", "Oliver Weston"], "seasons": "seasons 3 through 8"}}
+{"form": "t-pair-022", "style": "casual-names", "q": "How are Edie and Weston connected from season 3 onward?", "spans": {"people": ["Edie", "Weston"], "seasons": "season 3 onward"}}
+{"form": "t-pair-022", "style": "free", "q": "what's edie britt to oliver weston, season 3 and later", "spans": {"people": ["edie britt", "oliver weston"], "seasons": "season 3 and later"}}
+{"form": "t-pair-023", "style": "plain", "q": "How did Karen McCluskey and Gabrielle Solis know each other in season 5?", "spans": {"people": ["Karen McCluskey", "Gabrielle Solis"], "seasons": "season 5"}}
+{"form": "t-pair-023", "style": "chatty", "q": "so I just got past the time jump and I'm wondering what sort of relationship Karen McCluskey and Gabrielle Solis have in season 5?", "spans": {"people": ["Karen McCluskey", "Gabrielle Solis"], "seasons": "season 5"}}
+{"form": "t-pair-023", "style": "terse", "q": "karen mccluskey gabrielle solis s5 relationship", "spans": {"people": ["karen mccluskey", "gabrielle solis"], "seasons": "s5"}}
+{"form": "t-pair-023", "style": "reworded", "q": "During the fifth season, through what connection is Gabrielle Solis linked with Karen McCluskey?", "spans": {"people": ["Karen McCluskey", "Gabrielle Solis"], "seasons": "the fifth season"}}
+{"form": "t-pair-023", "style": "casual-names", "q": "What's the connection between Mrs. McCluskey and Gaby in season 5?", "spans": {"people": ["Mrs. McCluskey", "Gaby"], "seasons": "season 5"}}
+{"form": "t-pair-023", "style": "free", "q": "Karen McCluskey and Gabrielle Solis, season five: describe how the two are connected.", "spans": {"people": ["Karen McCluskey", "Gabrielle Solis"], "seasons": "season five"}}
+{"form": "t-pair-031", "style": "plain", "q": "What ties Libby Collins and Lily together in season 6?", "spans": {"people": ["Libby Collins", "Lily"], "seasons": "season 6"}}
+{"form": "t-pair-031", "style": "chatty", "q": "ok this one's been bugging me, what's the relationship between Libby Collins and Lily in season 6?", "spans": {"people": ["Libby Collins", "Lily"], "seasons": "season 6"}}
+{"form": "t-pair-031", "style": "terse", "q": "libby collins lily link season 6", "spans": {"people": ["libby collins", "lily"], "seasons": "season 6"}}
+{"form": "t-pair-031", "style": "reworded", "q": "Within the sixth season, what is Lily to Libby Collins?", "spans": {"people": ["Libby Collins", "Lily"], "seasons": "the sixth season"}}
+{"form": "t-pair-031", "style": "casual-names", "q": "How are Libby and baby Lily connected in season 6?", "spans": {"people": ["Libby", "baby Lily"], "seasons": "season 6"}}
+{"form": "t-pair-031", "style": "free", "q": "hey, look up how libby collins and lily are connected, just s6", "spans": {"people": ["libby collins", "lily"], "seasons": "s6"}}
+{"form": "t-pair-046", "style": "plain", "q": "What is Helen Rowland to John Rowland?", "spans": {"people": ["John Rowland", "Helen Rowland"]}}
+{"form": "t-pair-046", "style": "chatty", "q": "same last name so I'm guessing there's something there, what's the actual relationship between John Rowland and Helen Rowland?", "spans": {"people": ["John Rowland", "Helen Rowland"]}}
+{"form": "t-pair-046", "style": "terse", "q": "john rowland helen rowland how connected", "spans": {"people": ["john rowland", "helen rowland"]}}
+{"form": "t-pair-046", "style": "reworded", "q": "By what relationship are Helen Rowland and John Rowland joined?", "spans": {"people": ["John Rowland", "Helen Rowland"]}}
+{"form": "t-pair-046", "style": "casual-names", "q": "What's the link between John and Helen Rowland?", "spans": {"people": ["John", "Helen Rowland"]}}
+{"form": "t-pair-046", "style": "free", "q": "John Rowland, Helen Rowland. Explain the connection.", "spans": {"people": ["John Rowland", "Helen Rowland"]}}
+{"form": "t-pair-062", "style": "plain", "q": "How were Hector Sanchez and Carmen Sanchez linked in season 2?", "spans": {"people": ["Hector Sanchez", "Carmen Sanchez"], "seasons": "season 2"}}
+{"form": "t-pair-062", "style": "chatty", "q": "not sure these two were even around yet, but how are Hector Sanchez and Carmen Sanchez tied together in season 2?", "spans": {"people": ["Hector Sanchez", "Carmen Sanchez"], "seasons": "season 2"}}
+{"form": "t-pair-062", "style": "terse", "q": "hector sanchez carmen sanchez s2 relationship", "spans": {"people": ["hector sanchez", "carmen sanchez"], "seasons": "s2"}}
+{"form": "t-pair-062", "style": "reworded", "q": "Which relationships joined Carmen Sanchez with Hector Sanchez during the second season?", "spans": {"people": ["Hector Sanchez", "Carmen Sanchez"], "seasons": "the second season"}}
+{"form": "t-pair-062", "style": "casual-names", "q": "How do Hector and Carmen know each other in season 2?", "spans": {"people": ["Hector", "Carmen"], "seasons": "season 2"}}
+{"form": "t-pair-062", "style": "free", "q": "whats the conection between Hector Sanchez and Carmen Sanchez in seson 2", "spans": {"people": ["Hector Sanchez", "Carmen Sanchez"], "seasons": "seson 2"}}

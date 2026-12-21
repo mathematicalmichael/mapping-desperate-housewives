@@ -1,0 +1,72 @@
+{"form": "u-hop-010", "style": "plain", "q": "Who was Tom Scavo killed by?", "spans": {"people": ["Tom Scavo"], "steps": ["killed by"]}}
+{"form": "u-hop-010", "style": "chatty", "q": "ok I haven't finished the show yet so I'm bracing myself, who ends up killing Tom Scavo?", "spans": {"people": ["Tom Scavo"], "steps": ["killing"]}}
+{"form": "u-hop-010", "style": "terse", "q": "tom scavo killer", "spans": {"people": ["tom scavo"], "steps": ["killer"]}}
+{"form": "u-hop-010", "style": "reworded", "q": "Which character is responsible for the death of Tom Scavo?", "spans": {"people": ["Tom Scavo"], "steps": ["responsible for the death of"]}}
+{"form": "u-hop-010", "style": "casual-names", "q": "who offed tommy", "spans": {"people": ["tommy"], "steps": ["offed"]}}
+{"form": "u-hop-010", "style": "free", "q": "Somebody killed Tom Scavo, or so I heard. Who?", "spans": {"people": ["Tom Scavo"], "steps": ["killed"]}}
+{"form": "u-hop-011", "style": "plain", "q": "Who were Monique Polier's work contacts?", "spans": {"people": ["Monique Polier"], "steps": ["work contacts"]}}
+{"form": "u-hop-011", "style": "chatty", "q": "she's barely in it, I know, but who did Monique Polier deal with professionally, like bosses, staff or hired help?", "spans": {"people": ["Monique Polier"], "steps": ["deal with professionally"]}}
+{"form": "u-hop-011", "style": "terse", "q": "monique polier work relationships", "spans": {"people": ["monique polier"], "steps": ["work relationships"]}}
+{"form": "u-hop-011", "style": "reworded", "q": "Which characters were tied to Monique Polier through a job or a professional service?", "spans": {"people": ["Monique Polier"], "steps": ["through a job or a professional service"]}}
+{"form": "u-hop-011", "style": "casual-names", "q": "who did monique know through work", "spans": {"people": ["monique"], "steps": ["know through work"]}}
+{"form": "u-hop-011", "style": "free", "q": "Monique Polier: bosses, employees, colleagues, hired professionals. Everyone in that bucket, please.", "spans": {"people": ["Monique Polier"], "steps": ["bosses, employees, colleagues, hired professionals"]}}
+{"form": "u-hop-030", "style": "plain", "q": "Who were Mary Alice Young's mother and father?", "spans": {"people": ["Mary Alice Young"], "steps": ["mother and father"]}}
+{"form": "u-hop-030", "style": "chatty", "q": "we know so much about her death and so little about where she came from, so who are Mary Alice Young's mum and dad?", "spans": {"people": ["Mary Alice Young"], "steps": ["mum and dad"]}}
+{"form": "u-hop-030", "style": "terse", "q": "mary alice young parents", "spans": {"people": ["mary alice young"], "steps": ["parents"]}}
+{"form": "u-hop-030", "style": "reworded", "q": "Of which characters is Mary Alice Young the daughter?", "spans": {"people": ["Mary Alice Young"], "steps": ["the daughter"]}}
+{"form": "u-hop-030", "style": "casual-names", "q": "who are Angela Forrest's folks", "spans": {"people": ["Angela Forrest"], "steps": ["folks"]}}
+{"form": "u-hop-030", "style": "free", "q": "Mary Alice Young had parents, presumably. Step or adoptive ones count. Who?", "spans": {"people": ["Mary Alice Young"], "steps": ["parents"]}}
+{"form": "u-hop-053", "style": "plain", "q": "Who were Bradley Scott's employees?", "spans": {"people": ["Bradley Scott"], "steps": ["employees"]}}
+{"form": "u-hop-053", "style": "chatty", "q": "he ran some kind of firm, didn't he, so who was working for Bradley Scott?", "spans": {"people": ["Bradley Scott"], "steps": ["working for"]}}
+{"form": "u-hop-053", "style": "terse", "q": "bradley scott staff", "spans": {"people": ["bradley scott"], "steps": ["staff"]}}
+{"form": "u-hop-053", "style": "reworded", "q": "Which people did Bradley Scott have on his payroll?", "spans": {"people": ["Bradley Scott"], "steps": ["on his payroll"]}}
+{"form": "u-hop-053", "style": "casual-names", "q": "who answered to bradley at work", "spans": {"people": ["bradley"], "steps": ["answered to"]}}
+{"form": "u-hop-053", "style": "free", "q": "Bradley Scott was the boss of somebody. Of whom?", "spans": {"people": ["Bradley Scott"], "steps": ["the boss of"]}}
+{"form": "u-hop-069", "style": "plain", "q": "Who is Katherine Mayfair's killer?", "spans": {"people": ["Katherine Mayfair"], "steps": ["killer"]}}
+{"form": "u-hop-069", "style": "chatty", "q": "I stopped watching around when she left, so I need to ask, who did Katherine Mayfair die at the hands of, if anyone?", "spans": {"people": ["Katherine Mayfair"], "steps": ["die at the hands of"]}}
+{"form": "u-hop-069", "style": "terse", "q": "katherine mayfair killed by whom", "spans": {"people": ["katherine mayfair"], "steps": ["killed by"]}}
+{"form": "u-hop-069", "style": "reworded", "q": "Katherine Mayfair was slain by which character?", "spans": {"people": ["Katherine Mayfair"], "steps": ["slain by"]}}
+{"form": "u-hop-069", "style": "casual-names", "q": "who bumped off Mrs. Mayfair", "spans": {"people": ["Mrs. Mayfair"], "steps": ["bumped off"]}}
+{"form": "u-hop-069", "style": "free", "q": "Name the person who took the life of Katherine Mayfair.", "spans": {"people": ["Katherine Mayfair"], "steps": ["took the life of"]}}
+{"form": "u-hop-108", "style": "plain", "q": "Who did Lynette Scavo work with in seasons 4 through 7?", "spans": {"people": ["Lynette Scavo"], "steps": ["work with"], "seasons": "seasons 4 through 7"}}
+{"form": "u-hop-108", "style": "chatty", "q": "she bounced between a few jobs, so who were Lynette Scavo's colleagues between season 4 and season 7?", "spans": {"people": ["Lynette Scavo"], "steps": ["colleagues"], "seasons": "between season 4 and season 7"}}
+{"form": "u-hop-108", "style": "terse", "q": "lynette scavo coworkers s4-7", "spans": {"people": ["lynette scavo"], "steps": ["coworkers"], "seasons": "s4-7"}}
+{"form": "u-hop-108", "style": "reworded", "q": "From the fourth season to the seventh, which people were business partners or workmates of Lynette Scavo?", "spans": {"people": ["Lynette Scavo"], "steps": ["business partners or workmates"], "seasons": "the fourth season to the seventh"}}
+{"form": "u-hop-108", "style": "casual-names", "q": "who were Mrs. Scavo's co-workers in seasons four to seven", "spans": {"people": ["Mrs. Scavo"], "steps": ["co-workers"], "seasons": "seasons four to seven"}}
+{"form": "u-hop-108", "style": "free", "q": "Seasons 4, 5, 6 and 7 only. Who shared an office or a business with Lynette Scavo?", "spans": {"people": ["Lynette Scavo"], "steps": ["shared an office or a business with"], "seasons": "Seasons 4, 5, 6 and 7"}}
+{"form": "u-hop-138", "style": "plain", "q": "Who has Bob Hunter had professional dealings with?", "spans": {"people": ["Bob Hunter"], "steps": ["professional dealings with"]}}
+{"form": "u-hop-138", "style": "chatty", "q": "he's a lawyer so there must be a few, who are all the people Bob Hunter is connected to through his work?", "spans": {"people": ["Bob Hunter"], "steps": ["through his work"]}}
+{"form": "u-hop-138", "style": "terse", "q": "bob hunter work contacts", "spans": {"people": ["bob hunter"], "steps": ["work contacts"]}}
+{"form": "u-hop-138", "style": "reworded", "q": "Which characters were clients, colleagues, bosses or staff of Bob Hunter?", "spans": {"people": ["Bob Hunter"], "steps": ["clients, colleagues, bosses or staff"]}}
+{"form": "u-hop-138", "style": "casual-names", "q": "who's bob got a working relationship with", "spans": {"people": ["bob"], "steps": ["working relationship with"]}}
+{"form": "u-hop-138", "style": "free", "q": "Give me Bob Hunter's work ties, every one.", "spans": {"people": ["Bob Hunter"], "steps": ["work ties"]}}
+{"form": "u-chain2-003", "style": "plain", "q": "Who have the people Mike Delfino dated been romantically involved with?", "spans": {"people": ["Mike Delfino"], "steps": ["dated", "romantically involved with"]}}
+{"form": "u-chain2-003", "style": "chatty", "q": "they obviously had other people in their lives too, so who did Mike Delfino's girlfriends date or have affairs with?", "spans": {"people": ["Mike Delfino"], "steps": ["girlfriends", "date or have affairs with"]}}
+{"form": "u-chain2-003", "style": "terse", "q": "mike delfino dates their love interests", "spans": {"people": ["mike delfino"], "steps": ["dates", "love interests"]}}
+{"form": "u-chain2-003", "style": "reworded", "q": "Which characters had a romance with someone who once went out with Mike Delfino?", "spans": {"people": ["Mike Delfino"], "steps": ["went out with", "had a romance with"]}}
+{"form": "u-chain2-003", "style": "casual-names", "q": "who did the people mike dated also have flings or affairs with", "spans": {"people": ["mike"], "steps": ["dated", "flings or affairs with"]}}
+{"form": "u-chain2-003", "style": "free", "q": "Mike Delfino went on dates with several people. List the lovers and boyfriends of those people.", "spans": {"people": ["Mike Delfino"], "steps": ["went on dates with", "lovers and boyfriends"]}}
+{"form": "u-chain2-013", "style": "plain", "q": "Who killed the people Susan Mayer dated or had affairs with?", "spans": {"people": ["Susan Mayer"], "steps": ["dated or had affairs with", "killed"]}}
+{"form": "u-chain2-013", "style": "chatty", "q": "this is morbid, sorry, but who were Susan Mayer's love interests killed by?", "spans": {"people": ["Susan Mayer"], "steps": ["love interests", "killed by"]}}
+{"form": "u-chain2-013", "style": "terse", "q": "susan mayer boyfriends lovers killers", "spans": {"people": ["susan mayer"], "steps": ["boyfriends lovers", "killers"]}}
+{"form": "u-chain2-013", "style": "reworded", "q": "Which characters took the life of someone Susan Mayer was romantically involved with?", "spans": {"people": ["Susan Mayer"], "steps": ["romantically involved with", "took the life of"]}}
+{"form": "u-chain2-013", "style": "casual-names", "q": "who bumped off the people susie had romances with", "spans": {"people": ["susie"], "steps": ["had romances with", "bumped off"]}}
+{"form": "u-chain2-013", "style": "free", "q": "Some of Susan Mayer's flames died violently. Who was responsible for those deaths?", "spans": {"people": ["Susan Mayer"], "steps": ["flames", "responsible for those deaths"]}}
+{"form": "u-chain2-015", "style": "plain", "q": "Who had affairs with Susan Mayer's enemies?", "spans": {"people": ["Susan Mayer"], "steps": ["enemies", "had affairs with"]}}
+{"form": "u-chain2-015", "style": "chatty", "q": "this is pure gossip, I admit, but who were the people Susan Mayer was at odds with cheating with?", "spans": {"people": ["Susan Mayer"], "steps": ["at odds with", "cheating with"]}}
+{"form": "u-chain2-015", "style": "terse", "q": "susan mayer rivals enemies affair partners", "spans": {"people": ["susan mayer"], "steps": ["rivals enemies", "affair partners"]}}
+{"form": "u-chain2-015", "style": "reworded", "q": "Which characters were extramarital lovers of anyone in conflict with Susan Mayer?", "spans": {"people": ["Susan Mayer"], "steps": ["in conflict with", "extramarital lovers"]}}
+{"form": "u-chain2-015", "style": "casual-names", "q": "who did susan delfino's foes sleep with on the side", "spans": {"people": ["susan delfino"], "steps": ["foes", "sleep with on the side"]}}
+{"form": "u-chain2-015", "style": "free", "q": "Susan Mayer's adversaries. Their affairs. Who were the other halves?", "spans": {"people": ["Susan Mayer"], "steps": ["adversaries", "affairs"]}}
+{"form": "u-chain2-036", "style": "plain", "q": "Who are the enemies of Preston Scavo's mother and father?", "spans": {"people": ["Preston Scavo"], "steps": ["mother and father", "enemies"]}}
+{"form": "u-chain2-036", "style": "chatty", "q": "they've ticked off half the town by now, so who exactly have Preston Scavo's parents been in conflict with?", "spans": {"people": ["Preston Scavo"], "steps": ["parents", "in conflict with"]}}
+{"form": "u-chain2-036", "style": "terse", "q": "preston scavo parents enemies rivals", "spans": {"people": ["preston scavo"], "steps": ["parents", "enemies rivals"]}}
+{"form": "u-chain2-036", "style": "reworded", "q": "Which people clashed with someone who is a parent or step-parent to Preston Scavo?", "spans": {"people": ["Preston Scavo"], "steps": ["a parent or step-parent to", "clashed with"]}}
+{"form": "u-chain2-036", "style": "casual-names", "q": "who had beef with preston's mom and dad", "spans": {"people": ["preston"], "steps": ["mom and dad", "had beef with"]}}
+{"form": "u-chain2-036", "style": "free", "q": "Take Preston Scavo's parents. Now give me everyone who was their foe.", "spans": {"people": ["Preston Scavo"], "steps": ["parents", "foe"]}}
+{"form": "u-chain2-069", "style": "plain", "q": "Who were the enemies of the people Orson Hodge killed?", "spans": {"people": ["Orson Hodge"], "steps": ["killed", "enemies"]}}
+{"form": "u-chain2-069", "style": "chatty", "q": "dark one, sorry: whoever Orson Hodge ended up killing, who had they been feuding with?", "spans": {"people": ["Orson Hodge"], "steps": ["killing", "feuding with"]}}
+{"form": "u-chain2-069", "style": "terse", "q": "orson hodge victims enemies", "spans": {"people": ["orson hodge"], "steps": ["victims", "enemies"]}}
+{"form": "u-chain2-069", "style": "reworded", "q": "Which characters were in conflict with any person whose killer was Orson Hodge?", "spans": {"people": ["Orson Hodge"], "steps": ["killer", "in conflict with"]}}
+{"form": "u-chain2-069", "style": "casual-names", "q": "who were the foes of the folks Dr. Orson killed", "spans": {"people": ["Dr. Orson"], "steps": ["killed", "foes"]}}
+{"form": "u-chain2-069", "style": "free", "q": "Orson Hodge took a life. Who were that person's adversaries?", "spans": {"people": ["Orson Hodge"], "steps": ["took a life", "adversaries"]}}

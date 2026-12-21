@@ -1,0 +1,72 @@
+{"form": "t-hop-012", "style": "plain", "q": "Which characters are the children of Mary Wagner?", "spans": {"people": ["Mary Wagner"], "steps": ["children"]}}
+{"form": "t-hop-012", "style": "chatty", "q": "so I just got to the episodes with Mary Wagner and I'm curious, who exactly are her sons and daughters?", "spans": {"people": ["Mary Wagner"], "steps": ["sons and daughters"]}}
+{"form": "t-hop-012", "style": "terse", "q": "mary wagner kids", "spans": {"people": ["mary wagner"], "steps": ["kids"]}}
+{"form": "t-hop-012", "style": "reworded", "q": "Which people are counted among the offspring of Mary Wagner?", "spans": {"people": ["Mary Wagner"], "steps": ["offspring"]}}
+{"form": "t-hop-012", "style": "casual-names", "q": "Who are Dr. Mary Wagner's kids?", "spans": {"people": ["Dr. Mary Wagner"], "steps": ["kids"]}}
+{"form": "t-hop-012", "style": "free", "q": "Show me every child Mary Wagner has.", "spans": {"people": ["Mary Wagner"], "steps": ["child"]}}
+{"form": "t-hop-030", "style": "plain", "q": "Who was Juanita \"Mama\" Solis in conflict with?", "spans": {"people": ["Juanita \"Mama\" Solis"], "steps": ["in conflict with"]}}
+{"form": "t-hop-030", "style": "chatty", "q": "ok so Mama Solis was kind of a piece of work, who all did she have as enemies on the show?", "spans": {"people": ["Mama Solis"], "steps": ["enemies"]}}
+{"form": "t-hop-030", "style": "terse", "q": "juanita mama solis enemies and rivals", "spans": {"people": ["juanita mama solis"], "steps": ["enemies and rivals"]}}
+{"form": "t-hop-030", "style": "reworded", "q": "Which people were at odds with Juanita Solis Sr.?", "spans": {"people": ["Juanita Solis Sr."], "steps": ["at odds with"]}}
+{"form": "t-hop-030", "style": "casual-names", "q": "who were mama solis's foes?", "spans": {"people": ["mama solis"], "steps": ["foes"]}}
+{"form": "t-hop-030", "style": "free", "q": "List the people Juanita \"Mama\" Solis clashed with.", "spans": {"people": ["Juanita \"Mama\" Solis"], "steps": ["clashed with"]}}
+{"form": "t-hop-042", "style": "plain", "q": "Who was Susan Mayer divorced from in season 6?", "spans": {"people": ["Susan Mayer"], "steps": ["divorced from"], "seasons": "season 6"}}
+{"form": "t-hop-042", "style": "chatty", "q": "hey I keep losing track of this, in season 6 who counts as an ex-spouse of Susan Mayer?", "spans": {"people": ["Susan Mayer"], "steps": ["ex-spouse"], "seasons": "season 6"}}
+{"form": "t-hop-042", "style": "terse", "q": "susan mayer ex spouses s6", "spans": {"people": ["susan mayer"], "steps": ["ex spouses"], "seasons": "s6"}}
+{"form": "t-hop-042", "style": "reworded", "q": "Which former spouses did Susan Mayer have during season six?", "spans": {"people": ["Susan Mayer"], "steps": ["former spouses"], "seasons": "season six"}}
+{"form": "t-hop-042", "style": "casual-names", "q": "In season 6, who has Susie gotten a divorce from?", "spans": {"people": ["Susie"], "steps": ["gotten a divorce from"], "seasons": "season 6"}}
+{"form": "t-hop-042", "style": "free", "q": "Give me Susan Mayer's ex-husbands and ex-wives for season 6.", "spans": {"people": ["Susan Mayer"], "steps": ["ex-husbands and ex-wives"], "seasons": "season 6"}}
+{"form": "t-hop-061", "style": "plain", "q": "Who has Chuck Vance gone out with?", "spans": {"people": ["Chuck Vance"], "steps": ["gone out with"]}}
+{"form": "t-hop-061", "style": "chatty", "q": "I mostly remember Chuck Vance as the cop, so remind me, who did he date over the course of the show?", "spans": {"people": ["Chuck Vance"], "steps": ["date"]}}
+{"form": "t-hop-061", "style": "terse", "q": "chuck vance dating history", "spans": {"people": ["chuck vance"], "steps": ["dating"]}}
+{"form": "t-hop-061", "style": "reworded", "q": "Which characters were dated by Chuck Vance?", "spans": {"people": ["Chuck Vance"], "steps": ["dated by"]}}
+{"form": "t-hop-061", "style": "casual-names", "q": "who has chuck dated?", "spans": {"people": ["chuck"], "steps": ["dated"]}}
+{"form": "t-hop-061", "style": "free", "q": "Chuck Vance's girlfriends and boyfriends, list them for me.", "spans": {"people": ["Chuck Vance"], "steps": ["girlfriends and boyfriends"]}}
+{"form": "t-hop-066", "style": "plain", "q": "Who was Martha Huber killed by?", "spans": {"people": ["Martha Huber"], "steps": ["killed by"]}}
+{"form": "t-hop-066", "style": "chatty", "q": "wait I totally forgot how this went down, who was it that bumped off Martha Huber?", "spans": {"people": ["Martha Huber"], "steps": ["bumped off"]}}
+{"form": "t-hop-066", "style": "terse", "q": "martha huber killer", "spans": {"people": ["martha huber"], "steps": ["killer"]}}
+{"form": "t-hop-066", "style": "reworded", "q": "Martha Huber was slain by which character?", "spans": {"people": ["Martha Huber"], "steps": ["slain by"]}}
+{"form": "t-hop-066", "style": "casual-names", "q": "who killed mrs huber?", "spans": {"people": ["mrs huber"], "steps": ["killed"]}}
+{"form": "t-hop-066", "style": "free", "q": "Martha Huber dies on the show. Who's the one that kills her?", "spans": {"people": ["Martha Huber"], "steps": ["kills"]}}
+{"form": "t-hop-077", "style": "plain", "q": "Who were Karen McCluskey's romantic partners?", "spans": {"people": ["Karen McCluskey"], "steps": ["romantic partners"]}}
+{"form": "t-hop-077", "style": "chatty", "q": "this might be a weird one, but I'd love to know, who was Karen McCluskey romantically linked to across the series?", "spans": {"people": ["Karen McCluskey"], "steps": ["romantically linked to"]}}
+{"form": "t-hop-077", "style": "terse", "q": "karen mccluskey love interests", "spans": {"people": ["karen mccluskey"], "steps": ["love interests"]}}
+{"form": "t-hop-077", "style": "reworded", "q": "With which people did Karen McCluskey have a romance?", "spans": {"people": ["Karen McCluskey"], "steps": ["romance"]}}
+{"form": "t-hop-077", "style": "casual-names", "q": "who did mrs mccluskey date or have an affair with?", "spans": {"people": ["mrs mccluskey"], "steps": ["date or have an affair with"]}}
+{"form": "t-hop-077", "style": "free", "q": "Show me everyone Karen McCluskey has been with romantically.", "spans": {"people": ["Karen McCluskey"], "steps": ["been with romantically"]}}
+{"form": "t-hop-082", "style": "plain", "q": "Who does Juanita Solis work with?", "spans": {"people": ["Juanita Solis"], "steps": ["work with"]}}
+{"form": "t-hop-082", "style": "chatty", "q": "random thought, but who would count as Juanita Solis's coworkers on the show, if there even are any?", "spans": {"people": ["Juanita Solis"], "steps": ["coworkers"]}}
+{"form": "t-hop-082", "style": "terse", "q": "juanita solis colleagues", "spans": {"people": ["juanita solis"], "steps": ["colleagues"]}}
+{"form": "t-hop-082", "style": "reworded", "q": "Juanita Solis has been a coworker or business partner to which characters?", "spans": {"people": ["Juanita Solis"], "steps": ["coworker or business partner"]}}
+{"form": "t-hop-082", "style": "casual-names", "q": "who are juanita solis's co-workers?", "spans": {"people": ["juanita solis"], "steps": ["co-workers"]}}
+{"form": "t-hop-082", "style": "free", "q": "List Juanita Solis's workmates for me.", "spans": {"people": ["Juanita Solis"], "steps": ["workmates"]}}
+{"form": "t-hop-085", "style": "plain", "q": "Who were Gabrielle Solis's children in seasons 1 and 2?", "spans": {"people": ["Gabrielle Solis"], "steps": ["children"], "seasons": "seasons 1 and 2"}}
+{"form": "t-hop-085", "style": "chatty", "q": "ok rewatching from the start and I can't remember, who did Gabrielle Solis have as kids before season 3?", "spans": {"people": ["Gabrielle Solis"], "steps": ["kids"], "seasons": "before season 3"}}
+{"form": "t-hop-085", "style": "terse", "q": "gabrielle solis kids s1-2", "spans": {"people": ["gabrielle solis"], "steps": ["kids"], "seasons": "s1-2"}}
+{"form": "t-hop-085", "style": "reworded", "q": "Which sons and daughters belonged to Gabrielle Solis across the first two seasons?", "spans": {"people": ["Gabrielle Solis"], "steps": ["sons and daughters"], "seasons": "the first two seasons"}}
+{"form": "t-hop-085", "style": "casual-names", "q": "who are gabby's kids in season 1 and season 2?", "spans": {"people": ["gabby"], "steps": ["kids"], "seasons": "season 1 and season 2"}}
+{"form": "t-hop-085", "style": "free", "q": "Seasons 1 to 2 only: name each child of Gabrielle Solis.", "spans": {"people": ["Gabrielle Solis"], "steps": ["child"], "seasons": "Seasons 1 to 2"}}
+{"form": "t-hop-113", "style": "plain", "q": "Who are Travers McLain's relatives from season 5 onward?", "spans": {"people": ["Travers McLain"], "steps": ["relatives"], "seasons": "season 5 onward"}}
+{"form": "t-hop-113", "style": "chatty", "q": "so Travers McLain shows up kind of late, who's actually in his family in seasons 5 through 8?", "spans": {"people": ["Travers McLain"], "steps": ["family"], "seasons": "seasons 5 through 8"}}
+{"form": "t-hop-113", "style": "terse", "q": "travers mclain family members s5-8", "spans": {"people": ["travers mclain"], "steps": ["family members"], "seasons": "s5-8"}}
+{"form": "t-hop-113", "style": "reworded", "q": "After season 4, which people is Travers McLain related to?", "spans": {"people": ["Travers McLain"], "steps": ["related to"], "seasons": "After season 4"}}
+{"form": "t-hop-113", "style": "casual-names", "q": "who's in travers' family from season 5 on?", "spans": {"people": ["travers"], "steps": ["family"], "seasons": "season 5 on"}}
+{"form": "t-hop-113", "style": "free", "q": "Travers McLain's kinfolk, season five and later, who are they?", "spans": {"people": ["Travers McLain"], "steps": ["kinfolk"], "seasons": "season five and later"}}
+{"form": "t-chain2-068", "style": "plain", "q": "Who was killed by Karen McCluskey's enemies?", "spans": {"people": ["Karen McCluskey"], "steps": ["enemies", "killed by"]}}
+{"form": "t-chain2-068", "style": "chatty", "q": "ok this is a bit morbid but I'm curious, the people Karen McCluskey feuded with, who did they end up killing?", "spans": {"people": ["Karen McCluskey"], "steps": ["feuded with", "killing"]}}
+{"form": "t-chain2-068", "style": "terse", "q": "karen mccluskey enemies victims", "spans": {"people": ["karen mccluskey"], "steps": ["enemies", "victims"]}}
+{"form": "t-chain2-068", "style": "reworded", "q": "Which people died at the hands of those who were at odds with Karen McCluskey?", "spans": {"people": ["Karen McCluskey"], "steps": ["at odds with", "died at the hands of"]}}
+{"form": "t-chain2-068", "style": "casual-names", "q": "Who did Mrs. McCluskey's foes kill?", "spans": {"people": ["Mrs. McCluskey"], "steps": ["foes", "kill"]}}
+{"form": "t-chain2-068", "style": "free", "q": "Karen McCluskey had rivals and enemies. Tell me who they did in.", "spans": {"people": ["Karen McCluskey"], "steps": ["rivals and enemies", "did in"]}}
+{"form": "t-chain2-069", "style": "plain", "q": "Which characters were killed by a spouse of Paul Young?", "spans": {"people": ["Paul Young"], "steps": ["spouse", "killed by"]}}
+{"form": "t-chain2-069", "style": "chatty", "q": "ok I'm deep in the Paul Young storyline now, so tell me, the people he's been married to, who did they end up killing?", "spans": {"people": ["Paul Young"], "steps": ["been married to", "killing"]}}
+{"form": "t-chain2-069", "style": "terse", "q": "paul young spouses victims", "spans": {"people": ["paul young"], "steps": ["spouses", "victims"]}}
+{"form": "t-chain2-069", "style": "reworded", "q": "Whose deaths were caused by a person Paul Young wed?", "spans": {"people": ["Paul Young"], "steps": ["wed", "deaths were caused by"]}}
+{"form": "t-chain2-069", "style": "casual-names", "q": "who did paul's wives kill?", "spans": {"people": ["paul"], "steps": ["wives", "kill"]}}
+{"form": "t-chain2-069", "style": "free", "q": "Look at everyone Paul Young ever married and tell me who they killed.", "spans": {"people": ["Paul Young"], "steps": ["married", "killed"]}}
+{"form": "t-chain2-070", "style": "plain", "q": "Who are the mothers and fathers of the people Amber James has dated?", "spans": {"people": ["Amber James"], "steps": ["dated", "mothers and fathers"]}}
+{"form": "t-chain2-070", "style": "chatty", "q": "ok so thinking about Amber James and whoever she went out with, who are their moms and dads?", "spans": {"people": ["Amber James"], "steps": ["went out with", "moms and dads"]}}
+{"form": "t-chain2-070", "style": "terse", "q": "parents of amber james dates", "spans": {"people": ["amber james"], "steps": ["dates", "parents"]}}
+{"form": "t-chain2-070", "style": "reworded", "q": "Which people are mother or father to someone Amber James has been in a dating relationship with?", "spans": {"people": ["Amber James"], "steps": ["in a dating relationship with", "mother or father to"]}}
+{"form": "t-chain2-070", "style": "casual-names", "q": "who are the folks of anyone amber dated?", "spans": {"people": ["amber"], "steps": ["dated", "folks"]}}
+{"form": "t-chain2-070", "style": "free", "q": "Amber James dated a few people. Give me their parents.", "spans": {"people": ["Amber James"], "steps": ["dated", "parents"]}}

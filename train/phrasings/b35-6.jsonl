@@ -1,0 +1,72 @@
+{"form": "v-kin-027", "style": "plain", "q": "Which characters are in-laws to Zach Young?", "spans": {"people": ["Zach Young"], "steps": ["in-laws"]}}
+{"form": "v-kin-027", "style": "chatty", "q": "I've never thought about this before, but who would be considered the in-laws of Zach Young?", "spans": {"people": ["Zach Young"], "steps": ["in-laws"]}}
+{"form": "v-kin-027", "style": "terse", "q": "zach young inlaws", "spans": {"people": ["zach young"], "steps": ["inlaws"]}}
+{"form": "v-kin-027", "style": "reworded", "q": "Who is connected to Zach Young through someone's marriage rather than by blood?", "spans": {"people": ["Zach Young"], "steps": ["through someone's marriage"]}}
+{"form": "v-kin-027", "style": "casual-names", "q": "zachary's in-laws?", "spans": {"people": ["zachary"], "steps": ["in-laws"]}}
+{"form": "v-kin-027", "style": "free", "q": "Hey, look up Zach Young's in-law relatives for me.", "spans": {"people": ["Zach Young"], "steps": ["in-law relatives"]}}
+{"form": "v-kin-041", "style": "plain", "q": "Who are the grandchildren of Bradley Scott?", "spans": {"people": ["Bradley Scott"], "steps": ["grandchildren"]}}
+{"form": "v-kin-041", "style": "chatty", "q": "he doesn't last long on the show, but I'm curious who Bradley Scott's grandkids are?", "spans": {"people": ["Bradley Scott"], "steps": ["grandkids"]}}
+{"form": "v-kin-041", "style": "terse", "q": "bradley scott grandchildren", "spans": {"people": ["bradley scott"], "steps": ["grandchildren"]}}
+{"form": "v-kin-041", "style": "reworded", "q": "Bradley Scott is grandfather to which characters?", "spans": {"people": ["Bradley Scott"], "steps": ["grandfather to"]}}
+{"form": "v-kin-041", "style": "casual-names", "q": "who are bradley's grandsons and granddaughters", "spans": {"people": ["bradley"], "steps": ["grandsons and granddaughters"]}}
+{"form": "v-kin-041", "style": "free", "q": "Bradley Scott's kids' kids, who are they?", "spans": {"people": ["Bradley Scott"], "steps": ["kids' kids"]}}
+{"form": "v-yesno-006", "style": "plain", "q": "Is Ana Solis friends with Alejandro Perez?", "spans": {"people": ["Ana Solis", "Alejandro Perez"], "steps": ["friends with"]}}
+{"form": "v-yesno-006", "style": "chatty", "q": "settle something for me, were Ana Solis and Alejandro Perez ever friends?", "spans": {"people": ["Ana Solis", "Alejandro Perez"], "steps": ["friends"]}}
+{"form": "v-yesno-006", "style": "terse", "q": "ana solis alejandro perez friends yes or no", "spans": {"people": ["ana solis", "alejandro perez"], "steps": ["friends"]}}
+{"form": "v-yesno-006", "style": "reworded", "q": "Would it be right to call Alejandro Perez a friend of Ana Solis?", "spans": {"people": ["Ana Solis", "Alejandro Perez"], "steps": ["a friend of"]}}
+{"form": "v-yesno-006", "style": "casual-names", "q": "are ana and Ramon Sanchez pals", "spans": {"people": ["ana", "Ramon Sanchez"], "steps": ["pals"]}}
+{"form": "v-yesno-006", "style": "free", "q": "Ana Solis and Alejandro Perez. Buddies? Yes or no.", "spans": {"people": ["Ana Solis", "Alejandro Perez"], "steps": ["Buddies"]}}
+{"form": "v-yesno-018", "style": "plain", "q": "Did Matthew Applewhite and Lynette Scavo have an affair?", "spans": {"people": ["Matthew Applewhite", "Lynette Scavo"], "steps": ["have an affair"]}}
+{"form": "v-yesno-018", "style": "chatty", "q": "my memory is fuzzy here, was there ever an affair between Matthew Applewhite and Lynette Scavo?", "spans": {"people": ["Matthew Applewhite", "Lynette Scavo"], "steps": ["an affair"]}}
+{"form": "v-yesno-018", "style": "terse", "q": "matthew applewhite lynette scavo affair true or false", "spans": {"people": ["matthew applewhite", "lynette scavo"], "steps": ["affair"]}}
+{"form": "v-yesno-018", "style": "reworded", "q": "Was Lynette Scavo ever unfaithful with Matthew Applewhite?", "spans": {"people": ["Matthew Applewhite", "Lynette Scavo"], "steps": ["unfaithful with"]}}
+{"form": "v-yesno-018", "style": "casual-names", "q": "did matthew and Mrs. Scavo ever sneak around together", "spans": {"people": ["matthew", "Mrs. Scavo"], "steps": ["sneak around together"]}}
+{"form": "v-yesno-018", "style": "free", "q": "Yes or no: Matthew Applewhite was Lynette Scavo's secret lover.", "spans": {"people": ["Matthew Applewhite", "Lynette Scavo"], "steps": ["secret lover"]}}
+{"form": "v-yesno-019", "style": "plain", "q": "Were Stella Wingfield and Frank Kaminsky husband and wife in season 1?", "spans": {"people": ["Stella Wingfield", "Frank Kaminsky"], "steps": ["husband and wife"], "seasons": "season 1"}}
+{"form": "v-yesno-019", "style": "chatty", "q": "trying to sort out the family history, was Stella Wingfield married to Frank Kaminsky in season 1?", "spans": {"people": ["Stella Wingfield", "Frank Kaminsky"], "steps": ["married to"], "seasons": "season 1"}}
+{"form": "v-yesno-019", "style": "terse", "q": "stella wingfield frank kaminsky married s1 yes no", "spans": {"people": ["stella wingfield", "frank kaminsky"], "steps": ["married"], "seasons": "s1"}}
+{"form": "v-yesno-019", "style": "reworded", "q": "During the first season, did a marriage exist between Frank Kaminsky and Stella Wingfield?", "spans": {"people": ["Stella Wingfield", "Frank Kaminsky"], "steps": ["a marriage"], "seasons": "the first season"}}
+{"form": "v-yesno-019", "style": "casual-names", "q": "stella and frank, hitched in season one or not", "spans": {"people": ["stella", "frank"], "steps": ["hitched"], "seasons": "season one"}}
+{"form": "v-yesno-019", "style": "free", "q": "Is it correct that in season 1 Stella Wingfield was Frank Kaminsky's wife?", "spans": {"people": ["Stella Wingfield", "Frank Kaminsky"], "steps": ["wife"], "seasons": "season 1"}}
+{"form": "v-yesno-046", "style": "plain", "q": "In season 6, were Danielle Van de Kamp and Betty Applewhite having an affair?", "spans": {"people": ["Danielle Van de Kamp", "Betty Applewhite"], "steps": ["having an affair"], "seasons": "season 6"}}
+{"form": "v-yesno-046", "style": "chatty", "q": "weird one that came up in a trivia game, did Danielle Van de Kamp cheat with Betty Applewhite during season 6?", "spans": {"people": ["Danielle Van de Kamp", "Betty Applewhite"], "steps": ["cheat with"], "seasons": "season 6"}}
+{"form": "v-yesno-046", "style": "terse", "q": "danielle van de kamp betty applewhite affair season 6 y/n", "spans": {"people": ["danielle van de kamp", "betty applewhite"], "steps": ["affair"], "seasons": "season 6"}}
+{"form": "v-yesno-046", "style": "reworded", "q": "Is there any truth to Betty Applewhite being Danielle Van de Kamp's lover on the side in the sixth season?", "spans": {"people": ["Danielle Van de Kamp", "Betty Applewhite"], "steps": ["lover on the side"], "seasons": "the sixth season"}}
+{"form": "v-yesno-046", "style": "casual-names", "q": "danielle katz and betty, were they secretly together in s6", "spans": {"people": ["danielle katz", "betty"], "steps": ["secretly together"], "seasons": "s6"}}
+{"form": "v-yesno-046", "style": "free", "q": "Season six. Danielle Van de Kamp, Betty Applewhite, an illicit fling. Did that happen?", "spans": {"people": ["Danielle Van de Kamp", "Betty Applewhite"], "steps": ["an illicit fling"], "seasons": "Season six"}}
+{"form": "v-yesno-047", "style": "plain", "q": "Was there an affair between Danielle Van de Kamp and Mr. Faladi?", "spans": {"people": ["Danielle Van de Kamp", "Mr. Faladi"], "steps": ["an affair"]}}
+{"form": "v-yesno-047", "style": "chatty", "q": "someone at work mentioned this and I wasn't sure, did Danielle Van de Kamp have a fling on the side with Mr. Faladi?", "spans": {"people": ["Danielle Van de Kamp", "Mr. Faladi"], "steps": ["have a fling on the side with"]}}
+{"form": "v-yesno-047", "style": "terse", "q": "danielle van de kamp mr. faladi affair yes/no", "spans": {"people": ["danielle van de kamp", "mr. faladi"], "steps": ["affair"]}}
+{"form": "v-yesno-047", "style": "reworded", "q": "Is it the case that Mr. Faladi was involved in an affair with Danielle Van de Kamp?", "spans": {"people": ["Danielle Van de Kamp", "Mr. Faladi"], "steps": ["involved in an affair with"]}}
+{"form": "v-yesno-047", "style": "casual-names", "q": "did danielle and Mr. Falati sneak around", "spans": {"people": ["danielle", "Mr. Falati"], "steps": ["sneak around"]}}
+{"form": "v-yesno-047", "style": "free", "q": "Danielle Van de Kamp cheating with Mr. Faladi: fact or fiction?", "spans": {"people": ["Danielle Van de Kamp", "Mr. Faladi"], "steps": ["cheating with"]}}
+{"form": "v-topic-027", "style": "plain", "q": "Who was the private investigator hired to hunt someone down?", "spans": {"topic": "private investigator hired to hunt someone down"}}
+{"form": "v-topic-027", "style": "chatty", "q": "I remember a family paying a private eye to track down the boy they blamed, who was involved in that?", "spans": {"topic": "paying a private eye to track down the boy they blamed"}}
+{"form": "v-topic-027", "style": "terse", "q": "private investigator manhunt who", "spans": {"topic": "private investigator manhunt"}}
+{"form": "v-topic-027", "style": "reworded", "q": "Which characters figure in the storyline where a family employs a PI to find a runaway suspect?", "spans": {"topic": "a family employs a PI to find a runaway suspect"}}
+{"form": "v-topic-027", "style": "casual-names", "q": "who's the gumshoe that got hired to chase a kid down", "spans": {"topic": "gumshoe that got hired to chase a kid down"}}
+{"form": "v-topic-027", "style": "free", "q": "Tell me about the hired investigator on somebody's trail.", "spans": {"topic": "hired investigator on somebody's trail"}}
+{"form": "v-topic-030", "style": "plain", "q": "Who got married while one of them was in prison?", "spans": {"topic": "married while one of them was in prison"}}
+{"form": "v-topic-030", "style": "chatty", "q": "there was a woman who married an inmate only so she could dig into his past for her mom, who were those two?", "spans": {"topic": "married an inmate only so she could dig into his past"}}
+{"form": "v-topic-030", "style": "terse", "q": "prison marriage undercover who", "spans": {"topic": "prison marriage undercover"}}
+{"form": "v-topic-030", "style": "reworded", "q": "Which couple's wedding happened during a jail sentence as part of a scheme to investigate the groom?", "spans": {"topic": "wedding happened during a jail sentence"}}
+{"form": "v-topic-030", "style": "casual-names", "q": "who was the jailhouse bride spying on her own husband", "spans": {"topic": "jailhouse bride spying on her own husband"}}
+{"form": "v-topic-030", "style": "free", "q": "A marriage that was really an investigation. Whose?", "spans": {"topic": "A marriage that was really an investigation"}}
+{"form": "v-topic-031", "style": "plain", "q": "Whose visiting father turned out to be cheating on his wife?", "spans": {"topic": "visiting father turned out to be cheating on his wife"}}
+{"form": "v-topic-031", "style": "chatty", "q": "there's an episode where a dad comes to stay and it comes out he's been unfaithful and his son knew all along, who's that about?", "spans": {"topic": "a dad comes to stay and it comes out he's been unfaithful"}}
+{"form": "v-topic-031", "style": "terse", "q": "father visits cheating secret son knew", "spans": {"topic": "father visits cheating secret son knew"}}
+{"form": "v-topic-031", "style": "reworded", "q": "Which characters were involved when a husband's father was found to be having an affair that the husband had kept quiet about?", "spans": {"topic": "a husband's father was found to be having an affair"}}
+{"form": "v-topic-031", "style": "casual-names", "q": "who's the grandpa that got caught stepping out on his wife during a visit", "spans": {"topic": "grandpa that got caught stepping out on his wife"}}
+{"form": "v-topic-031", "style": "free", "q": "Somebody's dad drops by and his infidelity comes out. What happened there?", "spans": {"topic": "his infidelity comes out"}}
+{"form": "v-topic-035", "style": "plain", "q": "Who asked a friend to spy on her husband and another woman?", "spans": {"topic": "spy on her husband and another woman"}}
+{"form": "v-topic-035", "style": "chatty", "q": "one of the wives got jealous of a woman who was getting close to her husband and had a friend keep an eye on them, who was in that plot?", "spans": {"topic": "jealous of a woman who was getting close to her husband"}}
+{"form": "v-topic-035", "style": "terse", "q": "jealous wife asks friend to spy", "spans": {"topic": "jealous wife asks friend to spy"}}
+{"form": "v-topic-035", "style": "reworded", "q": "Which characters were caught up in the spying that a wife arranged because she felt threatened by another woman's closeness to her husband?", "spans": {"topic": "the spying that a wife arranged"}}
+{"form": "v-topic-035", "style": "casual-names", "q": "who had her pal snoop on hubby and his lady friend", "spans": {"topic": "snoop on hubby and his lady friend"}}
+{"form": "v-topic-035", "style": "free", "q": "Spying on a spouse out of jealousy, with a friend doing the legwork. Who was that?", "spans": {"topic": "Spying on a spouse out of jealousy"}}
+{"form": "v-topic-047", "style": "plain", "q": "Who was a confidant to a friend during her separation?", "spans": {"topic": "confidant to a friend during her separation"}}
+{"form": "v-topic-047", "style": "chatty", "q": "one of the women was separated from her husband for a while and leaned on a neighbor to talk it through, who were those two?", "spans": {"topic": "separated from her husband for a while and leaned on a neighbor"}}
+{"form": "v-topic-047", "style": "terse", "q": "separation confidant neighbor who", "spans": {"topic": "separation confidant neighbor"}}
+{"form": "v-topic-047", "style": "reworded", "q": "Which neighbour served as a shoulder to cry on while a marriage was on a break?", "spans": {"topic": "a shoulder to cry on while a marriage was on a break"}}
+{"form": "v-topic-047", "style": "casual-names", "q": "who was the go-to listener when a couple was living apart", "spans": {"topic": "go-to listener when a couple was living apart"}}
+{"form": "v-topic-047", "style": "free", "q": "Someone's marriage is on pause and a friend next door hears all about it. Who's involved?", "spans": {"topic": "marriage is on pause and a friend next door hears all about it"}}

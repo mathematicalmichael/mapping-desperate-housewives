@@ -1,0 +1,72 @@
+{"form": "t-yesno-005", "style": "plain", "q": "Is Carmen Sanchez related to Preston Scavo?", "spans": {"people": ["Carmen Sanchez", "Preston Scavo"], "steps": ["related"]}}
+{"form": "t-yesno-005", "style": "chatty", "q": "ok this might be a dumb question, but are Carmen Sanchez and Preston Scavo family in any way?", "spans": {"people": ["Carmen Sanchez", "Preston Scavo"], "steps": ["family"]}}
+{"form": "t-yesno-005", "style": "terse", "q": "carmen sanchez preston scavo related", "spans": {"people": ["carmen sanchez", "preston scavo"], "steps": ["related"]}}
+{"form": "t-yesno-005", "style": "reworded", "q": "Does any family tie exist between Carmen Sanchez and Preston Scavo?", "spans": {"people": ["Carmen Sanchez", "Preston Scavo"], "steps": ["family tie"]}}
+{"form": "t-yesno-005", "style": "casual-names", "q": "Are carmen and preston related?", "spans": {"people": ["carmen", "preston"], "steps": ["related"]}}
+{"form": "t-yesno-005", "style": "free", "q": "Carmen Sanchez and Preston Scavo. Relatives, yes or no?", "spans": {"people": ["Carmen Sanchez", "Preston Scavo"], "steps": ["Relatives"]}}
+{"form": "t-yesno-009", "style": "plain", "q": "Was Mike Delfino killed by Victor Lang?", "spans": {"people": ["Victor Lang", "Mike Delfino"], "steps": ["killed by"]}}
+{"form": "t-yesno-009", "style": "chatty", "q": "I haven't finished the show so maybe don't spoil too much, but did Victor Lang end up killing Mike Delfino?", "spans": {"people": ["Victor Lang", "Mike Delfino"], "steps": ["killing"]}}
+{"form": "t-yesno-009", "style": "terse", "q": "victor lang kill mike delfino yes or no", "spans": {"people": ["victor lang", "mike delfino"], "steps": ["kill"]}}
+{"form": "t-yesno-009", "style": "reworded", "q": "Is Victor Lang the killer of Mike Delfino?", "spans": {"people": ["Victor Lang", "Mike Delfino"], "steps": ["killer of"]}}
+{"form": "t-yesno-009", "style": "casual-names", "q": "Did Mayor Lang kill mike?", "spans": {"people": ["Mayor Lang", "mike"], "steps": ["kill"]}}
+{"form": "t-yesno-009", "style": "free", "q": "True or false: Victor Lang killed Mike Delfino.", "spans": {"people": ["Victor Lang", "Mike Delfino"], "steps": ["killed"]}}
+{"form": "t-yesno-024", "style": "plain", "q": "Was Glen Wingfield ever married to Stella Wingfield?", "spans": {"people": ["Glen Wingfield", "Stella Wingfield"], "steps": ["married to"]}}
+{"form": "t-yesno-024", "style": "chatty", "q": "they have the same last name so I'm guessing, but were Glen Wingfield and Stella Wingfield actually husband and wife at some point?", "spans": {"people": ["Glen Wingfield", "Stella Wingfield"], "steps": ["husband and wife"]}}
+{"form": "t-yesno-024", "style": "terse", "q": "glen wingfield stella wingfield married", "spans": {"people": ["glen wingfield", "stella wingfield"], "steps": ["married"]}}
+{"form": "t-yesno-024", "style": "reworded", "q": "Did a marriage ever exist between Glen Wingfield and Stella Wingfield?", "spans": {"people": ["Glen Wingfield", "Stella Wingfield"], "steps": ["marriage"]}}
+{"form": "t-yesno-024", "style": "casual-names", "q": "Were glen and stella ever married?", "spans": {"people": ["glen", "stella"], "steps": ["married"]}}
+{"form": "t-yesno-024", "style": "free", "q": "Did Stella Wingfield ever tie the knot with Glen Wingfield?", "spans": {"people": ["Glen Wingfield", "Stella Wingfield"], "steps": ["tie the knot with"]}}
+{"form": "t-yesno-027", "style": "plain", "q": "Is Felicia Tilman friends with John Rowland?", "spans": {"people": ["Felicia Tilman", "John Rowland"], "steps": ["friends with"]}}
+{"form": "t-yesno-027", "style": "chatty", "q": "odd pairing I know, but would you say Felicia Tilman and John Rowland were ever friends on the show?", "spans": {"people": ["Felicia Tilman", "John Rowland"], "steps": ["friends"]}}
+{"form": "t-yesno-027", "style": "terse", "q": "felicia tilman john rowland friends", "spans": {"people": ["felicia tilman", "john rowland"], "steps": ["friends"]}}
+{"form": "t-yesno-027", "style": "reworded", "q": "Does a friendship exist between Felicia Tilman and John Rowland?", "spans": {"people": ["Felicia Tilman", "John Rowland"], "steps": ["friendship"]}}
+{"form": "t-yesno-027", "style": "casual-names", "q": "Are Felicia Tillman and john friends?", "spans": {"people": ["Felicia Tillman", "john"], "steps": ["friends"]}}
+{"form": "t-yesno-027", "style": "free", "q": "John Rowland and Felicia Tilman: pals or not?", "spans": {"people": ["Felicia Tilman", "John Rowland"], "steps": ["pals"]}}
+{"form": "t-yesno-028", "style": "plain", "q": "Was George Williams an enemy of Dr. Albert Goldfine?", "spans": {"people": ["George Williams", "Dr. Albert Goldfine"], "steps": ["enemy"]}}
+{"form": "t-yesno-028", "style": "chatty", "q": "quick check before I post this on the fan forum, were George Williams and Dr. Albert Goldfine ever actually enemies?", "spans": {"people": ["George Williams", "Dr. Albert Goldfine"], "steps": ["enemies"]}}
+{"form": "t-yesno-028", "style": "terse", "q": "george williams dr albert goldfine enemies", "spans": {"people": ["george williams", "dr albert goldfine"], "steps": ["enemies"]}}
+{"form": "t-yesno-028", "style": "reworded", "q": "Did George Williams and Dr. Albert Goldfine ever find themselves at odds with each other?", "spans": {"people": ["George Williams", "Dr. Albert Goldfine"], "steps": ["at odds with"]}}
+{"form": "t-yesno-028", "style": "casual-names", "q": "Were george and Dr. Goldfine ever enemies?", "spans": {"people": ["george", "Dr. Goldfine"], "steps": ["enemies"]}}
+{"form": "t-yesno-028", "style": "free", "q": "Was there ever bad blood between Dr. Albert Goldfine and George Williams?", "spans": {"people": ["George Williams", "Dr. Albert Goldfine"], "steps": ["bad blood"]}}
+{"form": "t-yesno-047", "style": "plain", "q": "Is George Williams the one who killed Rex Van de Kamp?", "spans": {"people": ["George Williams", "Rex Van de Kamp"], "steps": ["killed"]}}
+{"form": "t-yesno-047", "style": "chatty", "q": "ok don't judge me for not remembering, but was Rex Van de Kamp killed by George Williams or not?", "spans": {"people": ["George Williams", "Rex Van de Kamp"], "steps": ["killed by"]}}
+{"form": "t-yesno-047", "style": "terse", "q": "did george williams kill rex van de kamp", "spans": {"people": ["george williams", "rex van de kamp"], "steps": ["kill"]}}
+{"form": "t-yesno-047", "style": "reworded", "q": "Was Rex Van de Kamp's life taken by George Williams?", "spans": {"people": ["George Williams", "Rex Van de Kamp"], "steps": ["life taken by"]}}
+{"form": "t-yesno-047", "style": "casual-names", "q": "Did george kill rex?", "spans": {"people": ["george", "rex"], "steps": ["kill"]}}
+{"form": "t-yesno-047", "style": "free", "q": "George Williams, Rex Van de Kamp's killer. Yes or no?", "spans": {"people": ["George Williams", "Rex Van de Kamp"], "steps": ["killer"]}}
+{"form": "t-yesno-048", "style": "plain", "q": "Are Deirdre Taylor and Patrick Logan relatives?", "spans": {"people": ["Deirdre Taylor", "Patrick Logan"], "steps": ["relatives"]}}
+{"form": "t-yesno-048", "style": "chatty", "q": "trying to sort out the family trees here, is Deirdre Taylor related to Patrick Logan at all?", "spans": {"people": ["Deirdre Taylor", "Patrick Logan"], "steps": ["related"]}}
+{"form": "t-yesno-048", "style": "terse", "q": "deirdre taylor patrick logan family relation", "spans": {"people": ["deirdre taylor", "patrick logan"], "steps": ["family relation"]}}
+{"form": "t-yesno-048", "style": "reworded", "q": "Is there any kinship linking Deirdre Taylor with Patrick Logan?", "spans": {"people": ["Deirdre Taylor", "Patrick Logan"], "steps": ["kinship"]}}
+{"form": "t-yesno-048", "style": "casual-names", "q": "Are Dierdre and patrick related?", "spans": {"people": ["Dierdre", "patrick"], "steps": ["related"]}}
+{"form": "t-yesno-048", "style": "free", "q": "Deirdre Taylor and Patrick Logan, same family or no?", "spans": {"people": ["Deirdre Taylor", "Patrick Logan"], "steps": ["family"]}}
+{"form": "t-yesno-055", "style": "plain", "q": "Is Tom Scavo a relative of Preston Scavo?", "spans": {"people": ["Tom Scavo", "Preston Scavo"], "steps": ["relative"]}}
+{"form": "t-yesno-055", "style": "chatty", "q": "ok I just started watching and I can't keep everyone straight, are Tom Scavo and Preston Scavo related to each other?", "spans": {"people": ["Tom Scavo", "Preston Scavo"], "steps": ["related"]}}
+{"form": "t-yesno-055", "style": "terse", "q": "tom scavo preston scavo related", "spans": {"people": ["tom scavo", "preston scavo"], "steps": ["related"]}}
+{"form": "t-yesno-055", "style": "reworded", "q": "Do Tom Scavo and Preston Scavo belong to the same family?", "spans": {"people": ["Tom Scavo", "Preston Scavo"], "steps": ["family"]}}
+{"form": "t-yesno-055", "style": "casual-names", "q": "Are Tommy and preston related?", "spans": {"people": ["Tommy", "preston"], "steps": ["related"]}}
+{"form": "t-yesno-055", "style": "free", "q": "Preston Scavo and Tom Scavo: are they kin?", "spans": {"people": ["Tom Scavo", "Preston Scavo"], "steps": ["kin"]}}
+{"form": "t-yesno-056", "style": "plain", "q": "Was Ellie Leonard a friend of Gabrielle Solis?", "spans": {"people": ["Ellie Leonard", "Gabrielle Solis"], "steps": ["friend"]}}
+{"form": "t-yesno-056", "style": "chatty", "q": "I only half remember her storyline, did Ellie Leonard and Gabrielle Solis ever become friends?", "spans": {"people": ["Ellie Leonard", "Gabrielle Solis"], "steps": ["friends"]}}
+{"form": "t-yesno-056", "style": "terse", "q": "ellie leonard gabrielle solis friends yes no", "spans": {"people": ["ellie leonard", "gabrielle solis"], "steps": ["friends"]}}
+{"form": "t-yesno-056", "style": "reworded", "q": "Could Gabrielle Solis and Ellie Leonard be described as pals?", "spans": {"people": ["Ellie Leonard", "Gabrielle Solis"], "steps": ["pals"]}}
+{"form": "t-yesno-056", "style": "casual-names", "q": "Are ellie and Gaby friends?", "spans": {"people": ["ellie", "Gaby"], "steps": ["friends"]}}
+{"form": "t-yesno-056", "style": "free", "q": "Did Gabrielle Solis count Ellie Leonard among her buddies?", "spans": {"people": ["Ellie Leonard", "Gabrielle Solis"], "steps": ["buddies"]}}
+{"form": "t-topic-026", "style": "plain", "q": "Who ended up dating their physical therapist?", "spans": {"topic": "physical therapist"}}
+{"form": "t-topic-026", "style": "chatty", "q": "I remember somebody on the show getting together with a physical therapist, what was that storyline about?", "spans": {"topic": "physical therapist"}}
+{"form": "t-topic-026", "style": "terse", "q": "physical therapist girlfriend storyline", "spans": {"topic": "physical therapist"}}
+{"form": "t-topic-026", "style": "reworded", "q": "Which character's physical therapy led to a romance with the person treating them?", "spans": {"topic": "physical therapy"}}
+{"form": "t-topic-026", "style": "casual-names", "q": "Who started going out with their physio?", "spans": {"topic": "physio"}}
+{"form": "t-topic-026", "style": "free", "q": "Tell me about the physiotherapist who became a patient's girlfriend.", "spans": {"topic": "physiotherapist"}}
+{"form": "t-topic-029", "style": "plain", "q": "Who was offered a high-powered job by a former neighbor?", "spans": {"topic": "high-powered job"}}
+{"form": "t-topic-029", "style": "chatty", "q": "I remember someone coming back to the street with a big job offer for an old friend, who was involved in that?", "spans": {"topic": "job offer"}}
+{"form": "t-topic-029", "style": "terse", "q": "high-powered job offer who got it", "spans": {"topic": "job offer"}}
+{"form": "t-topic-029", "style": "reworded", "q": "Which character had a prestigious position proposed to her by a returning friend?", "spans": {"topic": "prestigious position"}}
+{"form": "t-topic-029", "style": "casual-names", "q": "Who got offered the fancy gig by an old neighbor?", "spans": {"topic": "gig"}}
+{"form": "t-topic-029", "style": "free", "q": "Somebody came back and offered a friend a big career opportunity. What happened there?", "spans": {"topic": "career opportunity"}}
+{"form": "t-topic-037", "style": "plain", "q": "Who was shot during the supermarket hostage situation?", "spans": {"topic": "supermarket hostage situation"}}
+{"form": "t-topic-037", "style": "chatty", "q": "that grocery store episode was so intense, who was involved in the hostage-taking there?", "spans": {"topic": "hostage-taking"}}
+{"form": "t-topic-037", "style": "terse", "q": "supermarket shooting who was shot", "spans": {"topic": "supermarket shooting"}}
+{"form": "t-topic-037", "style": "reworded", "q": "Which characters were involved when people were held hostage in the supermarket?", "spans": {"topic": "held hostage"}}
+{"form": "t-topic-037", "style": "casual-names", "q": "Who got shot in the grocery store standoff?", "spans": {"topic": "grocery store standoff"}}
+{"form": "t-topic-037", "style": "free", "q": "Tell me what went down at the supermarket when the gunwoman took hostages.", "spans": {"topic": "took hostages"}}

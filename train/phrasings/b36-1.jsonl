@@ -1,0 +1,72 @@
+{"form": "v-hop-011", "style": "plain", "q": "Who are Ellie Leonard's friends?", "spans": {"people": ["Ellie Leonard"], "steps": ["friends"]}}
+{"form": "v-hop-011", "style": "chatty", "q": "she wasn't around long, but I liked her, so who did Ellie Leonard make friends with on the show?", "spans": {"people": ["Ellie Leonard"], "steps": ["make friends with"]}}
+{"form": "v-hop-011", "style": "terse", "q": "ellie leonard friends list", "spans": {"people": ["ellie leonard"], "steps": ["friends"]}}
+{"form": "v-hop-011", "style": "reworded", "q": "Which characters counted Ellie Leonard as a friend?", "spans": {"people": ["Ellie Leonard"], "steps": ["a friend"]}}
+{"form": "v-hop-011", "style": "casual-names", "q": "who's ellie tight with", "spans": {"people": ["ellie"], "steps": ["tight with"]}}
+{"form": "v-hop-011", "style": "free", "q": "Read me the list of Ellie Leonard's friends.", "spans": {"people": ["Ellie Leonard"], "steps": ["friends"]}}
+{"form": "v-hop-022", "style": "plain", "q": "Who has Danielle Van de Kamp been married to?", "spans": {"people": ["Danielle Van de Kamp"], "steps": ["been married to"]}}
+{"form": "v-hop-022", "style": "chatty", "q": "I vaguely recall her turning up married at some point, so who is or was Danielle Van de Kamp's spouse?", "spans": {"people": ["Danielle Van de Kamp"], "steps": ["spouse"]}}
+{"form": "v-hop-022", "style": "terse", "q": "danielle van de kamp husband or wife", "spans": {"people": ["danielle van de kamp"], "steps": ["husband or wife"]}}
+{"form": "v-hop-022", "style": "reworded", "q": "To whom was Danielle Van de Kamp ever wed?", "spans": {"people": ["Danielle Van de Kamp"], "steps": ["wed"]}}
+{"form": "v-hop-022", "style": "casual-names", "q": "who did danielle marry", "spans": {"people": ["danielle"], "steps": ["marry"]}}
+{"form": "v-hop-022", "style": "free", "q": "Danielle Van de Kamp tied the knot with someone. With who?", "spans": {"people": ["Danielle Van de Kamp"], "steps": ["tied the knot with"]}}
+{"form": "v-hop-041", "style": "plain", "q": "Who did Carlos Solis date in season 7?", "spans": {"people": ["Carlos Solis"], "steps": ["date"], "seasons": "season 7"}}
+{"form": "v-hop-041", "style": "chatty", "q": "double-checking something for a fan wiki edit: who was Carlos Solis going out with in season 7?", "spans": {"people": ["Carlos Solis"], "steps": ["going out with"], "seasons": "season 7"}}
+{"form": "v-hop-041", "style": "terse", "q": "carlos solis dating s7", "spans": {"people": ["carlos solis"], "steps": ["dating"], "seasons": "s7"}}
+{"form": "v-hop-041", "style": "reworded", "q": "Which characters were dating partners of Carlos Solis during the seventh season?", "spans": {"people": ["Carlos Solis"], "steps": ["dating partners"], "seasons": "the seventh season"}}
+{"form": "v-hop-041", "style": "casual-names", "q": "who was mr. solis seeing in s7, just dating i mean", "spans": {"people": ["mr. solis"], "steps": ["seeing"], "seasons": "s7"}}
+{"form": "v-hop-041", "style": "free", "q": "Season seven only: Carlos Solis and anyone he took out on dates.", "spans": {"people": ["Carlos Solis"], "steps": ["took out on dates"], "seasons": "Season seven"}}
+{"form": "v-hop-053", "style": "plain", "q": "Who did Chuck Vance kill?", "spans": {"people": ["Chuck Vance"], "steps": ["kill"]}}
+{"form": "v-hop-053", "style": "chatty", "q": "he carries a badge and a gun, which makes me wonder who Chuck Vance killed over the course of the show?", "spans": {"people": ["Chuck Vance"], "steps": ["killed"]}}
+{"form": "v-hop-053", "style": "terse", "q": "chuck vance victims", "spans": {"people": ["chuck vance"], "steps": ["victims"]}}
+{"form": "v-hop-053", "style": "reworded", "q": "Which characters had their lives ended by Chuck Vance?", "spans": {"people": ["Chuck Vance"], "steps": ["had their lives ended by"]}}
+{"form": "v-hop-053", "style": "casual-names", "q": "who'd detective vance kill", "spans": {"people": ["detective vance"], "steps": ["kill"]}}
+{"form": "v-hop-053", "style": "free", "q": "People killed by Chuck Vance. Is there a list?", "spans": {"people": ["Chuck Vance"], "steps": ["killed by"]}}
+{"form": "v-hop-067", "style": "plain", "q": "Who are Lee McDermott's victims?", "spans": {"people": ["Lee McDermott"], "steps": ["victims"]}}
+{"form": "v-hop-067", "style": "chatty", "q": "bit of a dark one for a character who's mostly comic relief, but who has Lee McDermott killed?", "spans": {"people": ["Lee McDermott"], "steps": ["killed"]}}
+{"form": "v-hop-067", "style": "terse", "q": "lee mcdermott killed who", "spans": {"people": ["lee mcdermott"], "steps": ["killed"]}}
+{"form": "v-hop-067", "style": "reworded", "q": "Who lost their life to Lee McDermott?", "spans": {"people": ["Lee McDermott"], "steps": ["lost their life to"]}}
+{"form": "v-hop-067", "style": "casual-names", "q": "who did lee kill", "spans": {"people": ["lee"], "steps": ["kill"]}}
+{"form": "v-hop-067", "style": "free", "q": "Lee McDermott's kill list, if he's got one.", "spans": {"people": ["Lee McDermott"], "steps": ["kill list"]}}
+{"form": "v-hop-101", "style": "plain", "q": "Who has Maisy Gibbons been romantically involved with from season 6 on?", "spans": {"people": ["Maisy Gibbons"], "steps": ["romantically involved with"], "seasons": "season 6 on"}}
+{"form": "v-hop-101", "style": "chatty", "q": "I know what she got up to early on, but in seasons 6 through 8 who did Maisy Gibbons date or have an affair with?", "spans": {"people": ["Maisy Gibbons"], "steps": ["date or have an affair with"], "seasons": "seasons 6 through 8"}}
+{"form": "v-hop-101", "style": "terse", "q": "maisy gibbons romances s6-s8", "spans": {"people": ["maisy gibbons"], "steps": ["romances"], "seasons": "s6-s8"}}
+{"form": "v-hop-101", "style": "reworded", "q": "In the final three seasons, which characters were lovers of Maisy Gibbons?", "spans": {"people": ["Maisy Gibbons"], "steps": ["lovers"], "seasons": "the final three seasons"}}
+{"form": "v-hop-101", "style": "casual-names", "q": "who was maisy hooking up with or dating in season 6, 7 or 8", "spans": {"people": ["maisy"], "steps": ["hooking up with or dating"], "seasons": "season 6, 7 or 8"}}
+{"form": "v-hop-101", "style": "free", "q": "Maisy Gibbons after season 5. Boyfriends, girlfriends, affairs. Who?", "spans": {"people": ["Maisy Gibbons"], "steps": ["Boyfriends, girlfriends, affairs"], "seasons": "after season 5"}}
+{"form": "v-hop-140", "style": "plain", "q": "Who is in Susan Mayer's family in season 7?", "spans": {"people": ["Susan Mayer"], "steps": ["family"], "seasons": "season 7"}}
+{"form": "v-hop-140", "style": "chatty", "q": "her household keeps changing, so in season 7 who counts as a relative of Susan Mayer?", "spans": {"people": ["Susan Mayer"], "steps": ["a relative of"], "seasons": "season 7"}}
+{"form": "v-hop-140", "style": "terse", "q": "susan mayer relatives season 7", "spans": {"people": ["susan mayer"], "steps": ["relatives"], "seasons": "season 7"}}
+{"form": "v-hop-140", "style": "reworded", "q": "Which characters were kin to Susan Mayer during the seventh season?", "spans": {"people": ["Susan Mayer"], "steps": ["kin to"], "seasons": "the seventh season"}}
+{"form": "v-hop-140", "style": "casual-names", "q": "who's susie's family in s7", "spans": {"people": ["susie"], "steps": ["family"], "seasons": "s7"}}
+{"form": "v-hop-140", "style": "free", "q": "Season 7, Susan Delfino's family tree: spouse, parents, kids, in-laws, the whole lot.", "spans": {"people": ["Susan Delfino"], "steps": ["family"], "seasons": "Season 7"}}
+{"form": "v-chain2-027", "style": "plain", "q": "Who are the children of the people Bree Van de Kamp had affairs with?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["had affairs with", "children"]}}
+{"form": "v-chain2-027", "style": "chatty", "q": "this is nosy of me, but the people Bree Van de Kamp had affairs with, who are their kids?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["had affairs with", "kids"]}}
+{"form": "v-chain2-027", "style": "terse", "q": "bree van de kamp affair partners kids", "spans": {"people": ["bree van de kamp"], "steps": ["affair partners", "kids"]}}
+{"form": "v-chain2-027", "style": "reworded", "q": "Which sons and daughters belong to anyone who carried on an affair with Bree Van de Kamp?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["carried on an affair with", "sons and daughters"]}}
+{"form": "v-chain2-027", "style": "casual-names", "q": "bree's lovers on the side, who are their kids", "spans": {"people": ["bree"], "steps": ["lovers on the side", "kids"]}}
+{"form": "v-chain2-027", "style": "free", "q": "Bree Hodge cheated with someone. That someone has offspring. Name the offspring.", "spans": {"people": ["Bree Hodge"], "steps": ["cheated with", "offspring"]}}
+{"form": "v-chain2-031", "style": "plain", "q": "Who did Rex Van de Kamp's killer date?", "spans": {"people": ["Rex Van de Kamp"], "steps": ["killer", "date"]}}
+{"form": "v-chain2-031", "style": "chatty", "q": "still not over how he went, honestly, so tell me who the person that killed Rex Van de Kamp went out with?", "spans": {"people": ["Rex Van de Kamp"], "steps": ["killed", "went out with"]}}
+{"form": "v-chain2-031", "style": "terse", "q": "rex van de kamp killer dating history", "spans": {"people": ["rex van de kamp"], "steps": ["killer", "dating"]}}
+{"form": "v-chain2-031", "style": "reworded", "q": "Which characters were dating partners of the person responsible for killing Rex Van de Kamp?", "spans": {"people": ["Rex Van de Kamp"], "steps": ["killing", "dating partners"]}}
+{"form": "v-chain2-031", "style": "casual-names", "q": "whoever killed dr. van de kamp, who were they dating", "spans": {"people": ["dr. van de kamp"], "steps": ["killed", "dating"]}}
+{"form": "v-chain2-031", "style": "free", "q": "Somebody killed Rex Van de Kamp. I want that somebody's boyfriends or girlfriends.", "spans": {"people": ["Rex Van de Kamp"], "steps": ["killed", "boyfriends or girlfriends"]}}
+{"form": "v-chain2-042", "style": "plain", "q": "Who are the ex-spouses of the people Rex Van de Kamp was married to?", "spans": {"people": ["Rex Van de Kamp"], "steps": ["married to", "ex-spouses"]}}
+{"form": "v-chain2-042", "style": "chatty", "q": "I'm mapping out second marriages, so who is Rex Van de Kamp's husband or wife divorced from?", "spans": {"people": ["Rex Van de Kamp"], "steps": ["husband or wife", "divorced from"]}}
+{"form": "v-chain2-042", "style": "terse", "q": "rex van de kamp spouses ex-spouses", "spans": {"people": ["rex van de kamp"], "steps": ["spouses", "ex-spouses"]}}
+{"form": "v-chain2-042", "style": "reworded", "q": "From whom have those once married to Rex Van de Kamp been divorced?", "spans": {"people": ["Rex Van de Kamp"], "steps": ["married to", "divorced"]}}
+{"form": "v-chain2-042", "style": "casual-names", "q": "Dr. Rex Van de Kamp's spouses: who are their ex-husbands and ex-wives?", "spans": {"people": ["Dr. Rex Van de Kamp"], "steps": ["spouses", "ex-husbands and ex-wives"]}}
+{"form": "v-chain2-042", "style": "free", "q": "Take whoever Rex Van de Kamp married. Any divorces on their side? Give me the former spouses.", "spans": {"people": ["Rex Van de Kamp"], "steps": ["married", "former spouses"]}}
+{"form": "v-chain2-049", "style": "plain", "q": "In seasons 5 and 6, who did the people Mike Delfino dated work for?", "spans": {"people": ["Mike Delfino"], "steps": ["dated", "work for"], "seasons": "seasons 5 and 6"}}
+{"form": "v-chain2-049", "style": "chatty", "q": "for a fan chart I'm drawing: who were the bosses of Mike Delfino's dating partners in season 5 and season 6?", "spans": {"people": ["Mike Delfino"], "steps": ["dating partners", "bosses"], "seasons": "season 5 and season 6"}}
+{"form": "v-chain2-049", "style": "terse", "q": "mike delfino dates their bosses s5-6", "spans": {"people": ["mike delfino"], "steps": ["dates", "bosses"], "seasons": "s5-6"}}
+{"form": "v-chain2-049", "style": "reworded", "q": "During the fifth and sixth seasons, by whom were the people going out with Mike Delfino employed?", "spans": {"people": ["Mike Delfino"], "steps": ["going out with", "employed"], "seasons": "the fifth and sixth seasons"}}
+{"form": "v-chain2-049", "style": "casual-names", "q": "who were mr. delfino's girlfriends working for in seasons 5-6", "spans": {"people": ["mr. delfino"], "steps": ["girlfriends", "working for"], "seasons": "seasons 5-6"}}
+{"form": "v-chain2-049", "style": "free", "q": "Mike Delfino was seeing people in s5 and s6. Who signed those people's paychecks?", "spans": {"people": ["Mike Delfino"], "steps": ["seeing", "signed those people's paychecks"], "seasons": "s5 and s6"}}
+{"form": "v-chain2-090", "style": "plain", "q": "Who are the enemies of the people John Rowland dated?", "spans": {"people": ["John Rowland"], "steps": ["dated", "enemies"]}}
+{"form": "v-chain2-090", "style": "chatty", "q": "he was quite the catch among the teenagers on the lane, so who was in conflict with the people John Rowland dated?", "spans": {"people": ["John Rowland"], "steps": ["dated", "in conflict with"]}}
+{"form": "v-chain2-090", "style": "terse", "q": "john rowland dating partners enemies", "spans": {"people": ["john rowland"], "steps": ["dating partners", "enemies"]}}
+{"form": "v-chain2-090", "style": "reworded", "q": "Which characters were foes of anyone who went out with John Rowland?", "spans": {"people": ["John Rowland"], "steps": ["went out with", "foes"]}}
+{"form": "v-chain2-090", "style": "casual-names", "q": "who had beef with john's girlfriends", "spans": {"people": ["john"], "steps": ["girlfriends", "had beef with"]}}
+{"form": "v-chain2-090", "style": "free", "q": "John Rowland's dates had rivals and enemies of their own. Who were they?", "spans": {"people": ["John Rowland"], "steps": ["dates", "rivals and enemies"]}}

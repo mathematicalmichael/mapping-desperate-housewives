@@ -1,0 +1,72 @@
+{"form": "t-kin-031", "style": "plain", "q": "Which characters are Nora Huntington's grandchildren?", "spans": {"people": ["Nora Huntington"], "steps": ["grandchildren"]}}
+{"form": "t-kin-031", "style": "chatty", "q": "ok this might be a stretch given how her story goes, but who counts as a grandchild of Nora Huntington?", "spans": {"people": ["Nora Huntington"], "steps": ["grandchild"]}}
+{"form": "t-kin-031", "style": "terse", "q": "nora huntington grandkids", "spans": {"people": ["nora huntington"], "steps": ["grandkids"]}}
+{"form": "t-kin-031", "style": "reworded", "q": "Who has Nora Huntington for a grandmother?", "spans": {"people": ["Nora Huntington"], "steps": ["grandmother"]}}
+{"form": "t-kin-031", "style": "casual-names", "q": "who are nora's grandbabies?", "spans": {"people": ["nora"], "steps": ["grandbabies"]}}
+{"form": "t-kin-031", "style": "free", "q": "Nora Huntington, grandma to who?", "spans": {"people": ["Nora Huntington"], "steps": ["grandma to"]}}
+{"form": "t-kin-035", "style": "plain", "q": "Who are Karl Mayer's grandmothers and grandfathers?", "spans": {"people": ["Karl Mayer"], "steps": ["grandmothers and grandfathers"]}}
+{"form": "t-kin-035", "style": "chatty", "q": "we never hear much about where he comes from, so who are Karl Mayer's grandparents, does the show say?", "spans": {"people": ["Karl Mayer"], "steps": ["grandparents"]}}
+{"form": "t-kin-035", "style": "terse", "q": "karl mayer grandparents", "spans": {"people": ["karl mayer"], "steps": ["grandparents"]}}
+{"form": "t-kin-035", "style": "reworded", "q": "Karl Mayer is the grandson of which people?", "spans": {"people": ["Karl Mayer"], "steps": ["grandson of"]}}
+{"form": "t-kin-035", "style": "casual-names", "q": "who are karl's grandma and grandpa?", "spans": {"people": ["karl"], "steps": ["grandma and grandpa"]}}
+{"form": "t-kin-035", "style": "free", "q": "Whose grandchild is Karl Mayer?", "spans": {"people": ["Karl Mayer"], "steps": ["grandchild"]}}
+{"form": "t-yesno-007", "style": "plain", "q": "Are Tom Scavo and Penny Scavo relatives?", "spans": {"people": ["Tom Scavo", "Penny Scavo"], "steps": ["relatives"]}}
+{"form": "t-yesno-007", "style": "chatty", "q": "silly question probably, but are Tom Scavo and Penny Scavo actually family?", "spans": {"people": ["Tom Scavo", "Penny Scavo"], "steps": ["family"]}}
+{"form": "t-yesno-007", "style": "terse", "q": "tom scavo penny scavo related", "spans": {"people": ["tom scavo", "penny scavo"], "steps": ["related"]}}
+{"form": "t-yesno-007", "style": "reworded", "q": "Is there a family tie linking Penny Scavo with Tom Scavo?", "spans": {"people": ["Tom Scavo", "Penny Scavo"], "steps": ["family tie"]}}
+{"form": "t-yesno-007", "style": "casual-names", "q": "is tommy related to baby penny?", "spans": {"people": ["tommy", "baby penny"], "steps": ["related to"]}}
+{"form": "t-yesno-007", "style": "free", "q": "Tom Scavo and Penny Scavo: kin or not?", "spans": {"people": ["Tom Scavo", "Penny Scavo"], "steps": ["kin"]}}
+{"form": "t-yesno-013", "style": "plain", "q": "Was Rex Van de Kamp ever married to Betty Applewhite?", "spans": {"people": ["Rex Van de Kamp", "Betty Applewhite"], "steps": ["married to"]}}
+{"form": "t-yesno-013", "style": "chatty", "q": "I got confused reading a recap, were Rex Van de Kamp and Betty Applewhite husband and wife at any point?", "spans": {"people": ["Rex Van de Kamp", "Betty Applewhite"], "steps": ["husband and wife"]}}
+{"form": "t-yesno-013", "style": "terse", "q": "rex van de kamp betty applewhite married", "spans": {"people": ["rex van de kamp", "betty applewhite"], "steps": ["married"]}}
+{"form": "t-yesno-013", "style": "reworded", "q": "Did Betty Applewhite ever have Rex Van de Kamp as a spouse?", "spans": {"people": ["Rex Van de Kamp", "Betty Applewhite"], "steps": ["spouse"]}}
+{"form": "t-yesno-013", "style": "casual-names", "q": "did rex and betty ever tie the knot?", "spans": {"people": ["rex", "betty"], "steps": ["tie the knot"]}}
+{"form": "t-yesno-013", "style": "free", "q": "True or false: Rex Van de Kamp wed Betty Applewhite?", "spans": {"people": ["Rex Van de Kamp", "Betty Applewhite"], "steps": ["wed"]}}
+{"form": "t-yesno-020", "style": "plain", "q": "Is Wayne Davis friends with Keith Watson?", "spans": {"people": ["Wayne Davis", "Keith Watson"], "steps": ["friends with"]}}
+{"form": "t-yesno-020", "style": "chatty", "q": "weird pairing I know, but just checking, were Wayne Davis and Keith Watson ever buddies on the show?", "spans": {"people": ["Wayne Davis", "Keith Watson"], "steps": ["buddies"]}}
+{"form": "t-yesno-020", "style": "terse", "q": "are wayne davis keith watson friends", "spans": {"people": ["wayne davis", "keith watson"], "steps": ["friends"]}}
+{"form": "t-yesno-020", "style": "reworded", "q": "Does a friendship exist between Keith Watson and Wayne Davis?", "spans": {"people": ["Wayne Davis", "Keith Watson"], "steps": ["friendship"]}}
+{"form": "t-yesno-020", "style": "casual-names", "q": "is wayne pals with keith?", "spans": {"people": ["wayne", "keith"], "steps": ["pals with"]}}
+{"form": "t-yesno-020", "style": "free", "q": "Wayne Davis and Keith Watson. Friendly with each other, yes or no?", "spans": {"people": ["Wayne Davis", "Keith Watson"], "steps": ["Friendly with"]}}
+{"form": "t-yesno-029", "style": "plain", "q": "Did Gabrielle Solis and Gloria Hodge have an affair?", "spans": {"people": ["Gabrielle Solis", "Gloria Hodge"], "steps": ["have an affair"]}}
+{"form": "t-yesno-029", "style": "chatty", "q": "ok I read something odd in a forum and want to check, was Gabrielle Solis ever having an affair with Gloria Hodge?", "spans": {"people": ["Gabrielle Solis", "Gloria Hodge"], "steps": ["having an affair with"]}}
+{"form": "t-yesno-029", "style": "terse", "q": "gabrielle solis gloria hodge affair", "spans": {"people": ["gabrielle solis", "gloria hodge"], "steps": ["affair"]}}
+{"form": "t-yesno-029", "style": "reworded", "q": "Was there ever an extramarital fling involving Gloria Hodge and Gabrielle Solis?", "spans": {"people": ["Gabrielle Solis", "Gloria Hodge"], "steps": ["extramarital fling"]}}
+{"form": "t-yesno-029", "style": "casual-names", "q": "did gaby cheat with gloria?", "spans": {"people": ["gaby", "gloria"], "steps": ["cheat with"]}}
+{"form": "t-yesno-029", "style": "free", "q": "Yes or no: Gabrielle Solis and Gloria Hodge carried on an affair.", "spans": {"people": ["Gabrielle Solis", "Gloria Hodge"], "steps": ["carried on an affair"]}}
+{"form": "t-yesno-046", "style": "plain", "q": "Is Eli Scruggs an enemy of Lee McDermott?", "spans": {"people": ["Eli Scruggs", "Lee McDermott"], "steps": ["enemy of"]}}
+{"form": "t-yesno-046", "style": "chatty", "q": "my memory of that episode is fuzzy, so tell me, were Eli Scruggs and Lee McDermott ever at odds with each other?", "spans": {"people": ["Eli Scruggs", "Lee McDermott"], "steps": ["at odds with"]}}
+{"form": "t-yesno-046", "style": "terse", "q": "eli scruggs lee mcdermott enemies", "spans": {"people": ["eli scruggs", "lee mcdermott"], "steps": ["enemies"]}}
+{"form": "t-yesno-046", "style": "reworded", "q": "Did any hostility exist between Lee McDermott and Eli Scruggs?", "spans": {"people": ["Eli Scruggs", "Lee McDermott"], "steps": ["hostility"]}}
+{"form": "t-yesno-046", "style": "casual-names", "q": "did eli and lee ever have beef?", "spans": {"people": ["eli", "lee"], "steps": ["beef"]}}
+{"form": "t-yesno-046", "style": "free", "q": "Eli Scruggs and Lee McDermott. Foes at any point, yes or no?", "spans": {"people": ["Eli Scruggs", "Lee McDermott"], "steps": ["Foes"]}}
+{"form": "t-topic-023", "style": "plain", "q": "Who was involved in the police investigation?", "spans": {"topic": "police investigation"}}
+{"form": "t-topic-023", "style": "chatty", "q": "I'm hazy on how it all went down, so who was caught up in the murder investigation?", "spans": {"topic": "murder investigation"}}
+{"form": "t-topic-023", "style": "terse", "q": "murder investigation police suspect", "spans": {"topic": "murder investigation"}}
+{"form": "t-topic-023", "style": "reworded", "q": "Which characters were tied up in the homicide inquiry run by the police?", "spans": {"topic": "homicide inquiry"}}
+{"form": "t-topic-023", "style": "casual-names", "q": "who was mixed up in the murder probe?", "spans": {"topic": "murder probe"}}
+{"form": "t-topic-023", "style": "free", "q": "Someone was investigated by the police for murder. Who, and who ran the case?", "spans": {"topic": "investigated by the police"}}
+{"form": "t-topic-028", "style": "plain", "q": "Who worked as a personal shopper?", "spans": {"topic": "personal shopper"}}
+{"form": "t-topic-028", "style": "chatty", "q": "there was this funny side plot I only half remember, who was involved in the pageant coaching?", "spans": {"topic": "pageant coaching"}}
+{"form": "t-topic-028", "style": "terse", "q": "personal shopper character", "spans": {"topic": "personal shopper"}}
+{"form": "t-topic-028", "style": "reworded", "q": "Which characters trained girls for beauty pageants?", "spans": {"topic": "beauty pageants"}}
+{"form": "t-topic-028", "style": "casual-names", "q": "who's the shopping assistant on the show?", "spans": {"topic": "shopping assistant"}}
+{"form": "t-topic-028", "style": "free", "q": "Tell me about the pageant girls storyline. Who coached them?", "spans": {"topic": "pageant girls"}}
+{"form": "t-topic-036", "style": "plain", "q": "What happened with the broken doll?", "spans": {"topic": "broken doll"}}
+{"form": "t-topic-036", "style": "chatty", "q": "this one scene has stuck with me for years, what was going on at the doll shop and who was there?", "spans": {"topic": "doll shop"}}
+{"form": "t-topic-036", "style": "terse", "q": "doll repair shop scene", "spans": {"topic": "doll repair shop"}}
+{"form": "t-topic-036", "style": "reworded", "q": "Which characters were involved when a damaged doll was brought in to be fixed?", "spans": {"topic": "damaged doll"}}
+{"form": "t-topic-036", "style": "casual-names", "q": "who took a busted dolly to get mended?", "spans": {"topic": "busted dolly"}}
+{"form": "t-topic-036", "style": "free", "q": "Somebody had a doll that broke. Whose was it, and where did it end up?", "spans": {"topic": "doll"}}
+{"form": "t-topic-046", "style": "plain", "q": "Who was involved in the baby switch?", "spans": {"topic": "baby switch"}}
+{"form": "t-topic-046", "style": "chatty", "q": "that plot honestly wrecked me, so which families were caught up in the switched at birth storyline?", "spans": {"topic": "switched at birth"}}
+{"form": "t-topic-046", "style": "terse", "q": "babies switched at hospital who", "spans": {"topic": "babies switched"}}
+{"form": "t-topic-046", "style": "reworded", "q": "Which children were raised by the wrong parents after being swapped as newborns?", "spans": {"topic": "swapped as newborns"}}
+{"form": "t-topic-046", "style": "casual-names", "q": "who got mixed up in the baby swap?", "spans": {"topic": "baby swap"}}
+{"form": "t-topic-046", "style": "free", "q": "Two families found out their daughters had been exchanged at the hospital. Who are they?", "spans": {"topic": "exchanged at the hospital"}}
+{"form": "t-topic-051", "style": "plain", "q": "Who died of cancer on the show?", "spans": {"topic": "cancer"}}
+{"form": "t-topic-051", "style": "chatty", "q": "the ending always makes me cry, who was it that stayed by their wife's side while she was dying of cancer?", "spans": {"topic": "dying of cancer"}}
+{"form": "t-topic-051", "style": "terse", "q": "cancer death wisteria lane", "spans": {"topic": "cancer death"}}
+{"form": "t-topic-051", "style": "reworded", "q": "Which character's life was ended by a terminal illness, and who remained with them?", "spans": {"topic": "terminal illness"}}
+{"form": "t-topic-051", "style": "casual-names", "q": "who was the one that had the big C?", "spans": {"topic": "the big C"}}
+{"form": "t-topic-051", "style": "free", "q": "Somebody on the street lost a fight with cancer. Who was it, and who looked after them?", "spans": {"topic": "cancer"}}

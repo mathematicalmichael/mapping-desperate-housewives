@@ -3,7 +3,8 @@
 // picks badly from closed enums when the question uses a synonym, so the tools take
 // free text and normalise it here.
 
-import { DIRECTED_KINDS, PERIOD, SCHEMA, formerOf, pattern } from "./schema.ts";
+import { reads } from "./lexicon.ts";
+import { DIRECTED_KINDS, PERIOD, SCHEMA, formerOf, pattern, wordList } from "./schema.ts";
 import type { RelType } from "./types.ts";
 
 const STOP = new Set(
@@ -107,6 +108,13 @@ interface PeriodPhrase {
   every?: boolean;
 }
 
+/** The words the season phrases below are made of, for the speller: the period's name,
+ *  the numbers, and the words that make a range of a period or leave one out. */
+reads([PERIOD.name, `${PERIOD.name}s`, ...CARDINALS, ...ORDINALS]);
+reads(("final last first every each any all between through thru until till onward onwards forward forwards " +
+  "after later following beyond before prior earlier preceding since from starting beginning above below " +
+  "except excluding other than apart aside besides outside counting leaving ignoring end finale that this").split(" "));
+
 const NUM = `(?:\\d+|${CARDINALS.join("|")})`;
 const ORD = `(?:${ORDINALS.join("|")}|final|last)`;
 const NAME = `${PERIOD.name}s?`;
@@ -139,8 +147,22 @@ const BEFORE_A_PERIOD: [words: string, range: "from" | "after" | "before" | "upT
   ["after|later\\s+than|following|beyond", "after"],
   ["before|prior\\s+to|earlier\\s+than|preceding", "before"],
   ["since|from|starting(?:\\s+(?:in|with|from))?|beginning(?:\\s+(?:in|with|from))?", "from"],
-  ["until|till|through|thru|up\\s+to|by", "upTo"],
+  ["until|till|through|thru|up\\s+to(?:\\s+and\\s+including)?|by", "upTo"],
 ];
+
+/** The number of periods there are, in digits and in words. */
+const WHOLE_COUNT = [String(PERIOD.last - PERIOD.first + 1), ...CARDINALS.filter((w) => NUMBER_WORDS[w] === PERIOD.last - PERIOD.first + 1)].join("|");
+/** After a period and "and" or "or": from it on, or up to it. "Season 4 and everything
+ *  after it", "season 4 and later", "season 3 or earlier". */
+const AND_ON = `(?:and|or)\\s+(?:(?:everything|anything|all|whatever)\\s+(?:that\\s+(?:comes|came|follows|followed)\\s+)?)?(later|after|up|on|onward|onwards|beyond|above|earlier|before|below)\\b(?:\\s+(?:it|that)\\b)?`;
+
+/** Periods said as a list with the period's name: "seasons 2 and 3", "seasons 1, 2 and
+ *  5", "season 2 and season 3". After the singular a number in words is a period only
+ *  where the phrase ends ("season four or five?", "season one, two or three.": not
+ *  "season two and three people ..."). */
+const LISTED =
+  `${PERIOD.name}s\\s+${NUM}(?:${SEP}(?:${NAME}\\s+)?${NUM})+|${PERIOD.name}\\s+${NUM}(?:${SEP}${NUM})+${END}|` +
+  `${PERIOD.name}\\s+${NUM}(?:${SEP}(?:${PERIOD.name}\\s+${NUM}|\\d+|${NUM}${END}))+`;
 
 type PhraseRule = [RegExp, (m: RegExpExecArray) => number[], every?: boolean];
 
@@ -156,7 +178,8 @@ function phraseRules(named: boolean): PhraseRule[] {
   const ranged = (range: string, n: number) => (range === "after" ? from(n + 1) : range === "before" ? upTo(n - 1) : range === "from" ? from(n) : upTo(n));
   const rules: PhraseRule[] = [
     // "every season", "in any season", "all of the seasons": none in particular.
-    [rx(`\\b(?:every|each|any|all)(?:\\s+of)?(?:\\s+the)?\\s+${NAME}\\b`), () => [], true],
+    // Not before a number: "all the season 2 affairs" are those of season 2.
+    [rx(`\\b(?:every|each|any|all)(?:\\s+of)?(?:\\s+the)?\\s+${NAME}\\b(?!\\s+\\d)`), () => [], true],
     // "the first four seasons", "the last two seasons"; and said again as numbers, "the
     // last two seasons, 7 and 8"
     [rx(`\\b(first|last|final)\\s+(${NUM})${tail}(?:\\s*[,:]\\s*(?:so\\s+)?(${NUM}(?:${SEP}${NUM})+))?\\b`), (m) => {
@@ -164,6 +187,9 @@ function phraseRules(named: boolean): PhraseRule[] {
       const counted = !(k >= 1) ? [] : m[1] === "first" ? span(PERIOD.first, PERIOD.first + k - 1) : span(PERIOD.last - k + 1, PERIOD.last);
       return m[3] ? [...counted, ...numbersIn(m[3])] : counted;
     }],
+    // "the eight seasons", "all eight seasons": a count that is the number of periods
+    // there are names them all.
+    [rx(`\\b(?:all\\s+)?(?:of\\s+)?(?:the\\s+)?(?:${WHOLE_COUNT})\\s+${PERIOD.name}s\\b`), () => [], true],
     // "s1-4", "s2 to s5", "s2 and s5"
     [rx(`\\b${SHORT_LETTER}(\\d+)\\s*(?:-|–|—|to|through|thru)\\s*${SHORT_LETTER}?(\\d+)\\b`), (m) => span(Number(m[1]), Number(m[2]))],
     [rx(`\\b${SHORT_LETTER}\\d+(?:${SEP}${SHORT_LETTER}?\\d+)+\\b`), (m) => [...m[0].matchAll(/\d+/g)].map((d) => Number(d[0]))],
@@ -181,6 +207,10 @@ function phraseRules(named: boolean): PhraseRule[] {
     [rx(`\\bfrom\\s+${lead}(${NUM})\\s+${words_(0, 3)}to\\s+${words_(0, 6)}${PERIOD.name}\\s+(${NUM})\\b`), (m) => span(num(m[1]!), num(m[2]!))],
     // "season 6 through the end", "the sixth season until the finale"
     [rx(`\\b(?:from\\s+)?${one}\\s+(?:to|through|thru|until|till|up\\s+to)\\s+the\\s+(?:very\\s+)?(?:end|finale|last)\\b`), (m) => from(num(m[1] ?? m[2]!))],
+    // "from season 4 and after", "from season 3 or earlier": the range is said after it.
+    [rx(`\\bfrom\\s+${one}\\s+${AND_ON}`), (m) => (["earlier", "before", "below"].includes(m[3] ?? "") ? upTo(num(m[1] ?? m[2]!)) : from(num(m[1] ?? m[2]!)))],
+    // "from season 5, 6 or 7": "from" before a list is "in", and the list is read below.
+    ...(named ? [[rx(`\\bfrom\\s+(?:${LISTED})(?:\\b|${END})`), (m: RegExpExecArray) => numbersIn(m[0])] as PhraseRule] : []),
     // "after season 5", "before the third season", "from season 6 on", "through season 3",
     // "prior to season 5"; "from season 3" with nothing after it is that season
     [rx(`\\b(${BEFORE_A_PERIOD.map(([w]) => w).join("|")})\\s+${one}(\\s+${ON}\\b)?`), (m) => {
@@ -193,13 +223,15 @@ function phraseRules(named: boolean): PhraseRule[] {
     }],
     // "season 5 onwards", "season 5 and later", "season 3 or earlier", "the fourth season
     // onward", "season 3 on" where the sentence ends
-    [rx(`\\b${one}\\s+(?:(${ONWARD})\\b|(?:and|or)\\s+(later|after|up|on|onward|onwards|beyond|above|earlier|before|below)\\b|on${END})`), (m) =>
+    [rx(`\\b${one}\\s+(?:(${ONWARD})\\b|${AND_ON}|on${END})`), (m) =>
       ["earlier", "before", "below"].includes(m[4] ?? "") ? upTo(num(m[1] ?? m[2]!)) : from(num(m[1] ?? m[2]!))],
     // "two seasons, 3 and 7": a count of periods, and then which
     [rx(`\\b${NUM}\\s+${PERIOD.name}s(?:\\s+[a-z]+)?\\s*[,:]\\s*(?:so\\s+)?(${NUM}(?:${SEP}${NUM})+)\\b`), (m) => numbersIn(m[1]!)],
-    // "seasons 2 and 3", "seasons 1, 2 and 5", "season 2 and season 3"
+    // "seasons 2 and 3", "seasons 1, 2 and 5", "season 2 and season 3"; after the
+    // singular a number in words is a period only where the phrase ends ("season four or
+    // five?": not "season two and three people ...")
     named
-      ? [rx(`\\b(?:${PERIOD.name}s\\s+${NUM}(?:${SEP}(?:${NAME}\\s+)?${NUM})+|${PERIOD.name}\\s+${NUM}(?:${SEP}(?:${PERIOD.name}\\s+${NUM}|\\d+))+)\\b`), (m) => numbersIn(m[0])]
+      ? [rx(`\\b(?:${LISTED})(?:\\b|${END})`), (m) => numbersIn(m[0])]
       : [rx(`\\b${lead}${NUM}(?:${SEP}(?:${NAME}\\s+)?${NUM})+\\b`), (m) => numbersIn(m[0])],
     // "the third and sixth seasons", "the second or the fourth season", "the fifth, sixth
     // or seventh season"; "the second season or the sixth"
@@ -219,6 +251,14 @@ function phraseRules(named: boolean): PhraseRule[] {
   }
   return rules;
 }
+
+/** The short ways of writing a period, written out, so that every phrase a period can
+ *  stand in reads them: "s4" is "season 4" ("from s4 on", "after s2", "s4 and later"),
+ *  and "3rd" is "third" ("the 3rd season"). */
+const writtenOut = (text: string): string =>
+  text
+    .replace(new RegExp(`\\b${SHORT_LETTER}(\\d+)\\b`, "gi"), (_, n: string) => `${PERIOD.name} ${n}`)
+    .replace(/\b(\d+)(?:st|nd|rd|th)\b/gi, (all, n: string) => ORDINALS[Number(n) - PERIOD.first] ?? all);
 
 const NAMED_RULES = phraseRules(true);
 const BARE_RULES = phraseRules(false);
@@ -263,7 +303,8 @@ const without = (text: string, found: PeriodPhrase[]): string => {
   let at = 0;
   for (const f of found) {
     rest += text.slice(at, f.start) + " ";
-    at = f.end;
+    // "season 3's villains": the possessive goes with the phrase it is on.
+    at = f.end + (/^['’]s\b/.exec(text.slice(f.end))?.[0].length ?? 0);
   }
   return rest + text.slice(at);
 };
@@ -291,9 +332,16 @@ export function readSeasons(v: unknown): { seasons: number[] | undefined; unread
   if (typeof v === "number") return { seasons: Number.isInteger(v) ? [v] : undefined, unread: "" };
   if (Array.isArray(v)) return { seasons: v.length && v.every((n) => typeof n === "number" && Number.isInteger(n)) ? distinctSorted(v as number[]) : undefined, unread: "" };
   if (typeof v !== "string" || !v.trim()) return { seasons: undefined, unread: "" };
+  v = writtenOut(v);
+  if (typeof v !== "string") return { seasons: undefined, unread: "" };
   const found = periodPhrases(v, BARE_RULES);
   // "every season", "any season": all of them, which is no limit at all.
   if (found.length) return { seasons: periodsOf(found), unread: unreadSeasonWords(without(v, found)), ...(found.every((f) => f.every) ? { every: true } : {}) };
+  // A number straight before the period's name counts periods and names none: "three
+  // seasons" is not season 3, and nor is "three season". Where it does name some, a
+  // phrase above has read it ("the last three seasons").
+  const counted = new RegExp(`\\b${NUM}\\s+${NAME}\\b`, "i").exec(v);
+  if (counted) return { seasons: undefined, unread: counted[0] };
   const one = toSeason(v);
   return { seasons: one === undefined ? undefined : [one], unread: "" };
 }
@@ -304,7 +352,8 @@ export const toSeasons = (v: unknown): number[] | undefined => readSeasons(v).se
  *  undefined when the question names none; `said` is the wording of what was found
  *  together with anything beside it that looks like part of a season phrase and was not
  *  read, so that the lookup can say so. */
-export function seasonsInText(text: string): { seasons: number[] | undefined; said: string; unread: string; rest: string } {
+export function seasonsInText(typed: string): { seasons: number[] | undefined; said: string; unread: string; rest: string } {
+  const text = writtenOut(typed);
   const found = periodPhrases(text, NAMED_RULES);
   const rest = without(text, found);
   // Only what stands next to a phrase can be an unread part of it; a number elsewhere in
@@ -415,8 +464,14 @@ const KINDS: { words: string; filter: Omit<KindFilter, "label">; label: string }
   };
 });
 
+/** Words of the schema whose stem is a word the search passes over: "seeing" for dating,
+ *  where "see" is filler. Such a word is read in its own form only. */
+const OWN_FORM = new Set(KINDS.flatMap((k) => k.words.split(" ")).filter((w) => isStopword(stem(w)) && !isStopword(w)));
+/** What a word of a question is looked up by: its stem, or itself where only that form
+ *  is in the vocabulary. */
+const key = (w: string): string => (OWN_FORM.has(w) ? w : stem(w));
 const KIND_BY_WORD = new Map<string, KindFilter>();
-for (const k of KINDS) for (const w of k.words.split(" ")) KIND_BY_WORD.set(stem(w), { label: k.label, ...k.filter });
+for (const k of KINDS) for (const w of k.words.split(" ")) KIND_BY_WORD.set(key(w), { label: k.label, ...k.filter });
 const ROLE_BY_WORD = new Map<string, Role>();
 for (const [ws, role] of ROLES) for (const w of ws.split(" ")) ROLE_BY_WORD.set(stem(w), role);
 const ROLE_WORDS = new Set(ROLES.flatMap(([ws]) => ws.split(" ")));
@@ -442,7 +497,19 @@ const PHRASES: PhraseDef[] = [
   ...SCHEMA.terms.flatMap((t) => (t.phrases ?? []).map((p) => ({ stems: words(p).map(stem), word: firstWord(t.words) }))),
   ...SCHEMA.roles.flatMap((r, i) => (r.phrases ?? []).map((p) => ({ stems: words(p).map(stem), word: firstWord(r.words), role: ROLES[i]![1] }))),
 ].sort((a, b) => b.stems.length - a.stems.length);
+// The words of the phrases that are words of the vocabulary: not their small words, or
+// "wer" would be known as a form of "were" in "lives were taken by".
+const PHRASE_STEMS = new Set([...SCHEMA.terms, ...SCHEMA.roles].flatMap((t) => t.phrases ?? []).flatMap((p) => words(p)).filter((w) => !isStopword(w)).map(stem));
+// A phrase is read word by word, its small words too: "wen out with" is no phrase.
+reads([...SCHEMA.terms, ...SCHEMA.roles].flatMap((t) => t.phrases ?? []).flatMap((p) => words(p)));
 const phraseAt = (stems: string[], i: number): PhraseDef | undefined => PHRASES.find((p) => p.stems.every((s, k) => stems[i + k] === s));
+
+/** Is this a word the schema has only inside a phrase ("payroll" of "on the payroll of",
+ *  "terms" of "on friendly terms")? Alone it names nothing. */
+export const phraseWordOnly = (word: string): boolean => {
+  const s = stem(word.toLowerCase());
+  return PHRASE_STEMS.has(s) && !isStopword(word.toLowerCase()) && !KIND_BY_WORD.has(s) && !ROLE_BY_WORD.has(s) && !GROUP_BY_WORD.has(s) && !ANY_KIND.has(s) && !TAKES_KIND_BEFORE.has(s);
+};
 
 /** How many of the words from `i` on make a phrase of the schema: 0 when none do. */
 export function phraseLength(ws: string[], i: number): number {
@@ -467,6 +534,38 @@ export function otherEnd(text: string): string | undefined {
   return ROLES.map(([, r]) => r).find((r) => !!k.kinds?.includes(r.kind) && !!r.side && r.side !== k.side && !r.pattern)?.label;
 }
 
+// ---- the subject of a directed kind's verbs and phrases ----
+//
+// "Killed" and "took the life of" are said of the killer, "hired" of the employer. The
+// schema says which end that is (a term's `subject`), and each end is asked for by the
+// role that has it ("victims", "killed by").
+
+/** For each term that states its subject, what its verbs and phrases ask for when the
+ *  person they are said of is that subject, and when that person is the other end. */
+type Ends = [acting: string, actedOn: string];
+const ACTING: { term: (typeof SCHEMA.terms)[number]; ends: Ends }[] = SCHEMA.terms.flatMap((t) => {
+  if (!t.subject || t.kinds?.length !== 1) return [];
+  const end = (side: "source" | "target") => ROLES.map(([, r]) => r).find((r) => r.kind === t.kinds![0] && r.side === side && !r.pattern)?.label;
+  const [acting, actedOn] = [end(t.subject), end(t.subject === "source" ? "target" : "source")];
+  return acting && actedOn ? [{ term: t, ends: [acting, actedOn] as Ends }] : [];
+});
+/** Their verbs, by stem: the term's words that are not a role's ("employed", where
+ *  "employees" has the same stem and names an end). And their phrases. */
+const ACT_BY_STEM = new Map<string, Ends>(ACTING.flatMap(({ term, ends }) => term.words.split(" ").filter((w) => !ROLE_WORDS.has(w)).map((w): [string, Ends] => [stem(w), ends])));
+const ACT_PHRASES = ACTING.flatMap(({ term, ends }) => (term.phrases ?? []).map((p) => ({ stems: words(p).map(stem), ends })));
+
+/** The two ends a verb or phrase of a directed kind may ask for: of the person who
+ *  does it ("who did Ada kill": her victims) and of the person it is done to ("who
+ *  killed Ada": her killer). Undefined for words that name an end themselves ("victims",
+ *  "killed by") and for a term that states no subject. */
+export function actEnds(text: string): Ends | undefined {
+  const typed = words(text);
+  const stems = typed.map(stem);
+  if (typed.some((w) => ROLE_WORDS.has(w)) || stems.some((_, i) => phraseAt(stems, i)?.role)) return undefined;
+  const phrase = ACT_PHRASES.find((p) => stems.some((_, i) => p.stems.every((s, k) => stems[i + k] === s)));
+  return phrase?.ends ?? stems.map((s) => ACT_BY_STEM.get(s)).find((ends) => !!ends);
+}
+
 /** Words that take their kind from the kind word before them: "affair partner" is the
  *  affair, "business partner" the business. Alone, such a word means what its term says. */
 const TAKES_KIND_BEFORE = new Set((SCHEMA.questions.takes_kind_before ?? "").split(/\s+/).filter(Boolean).map(stem));
@@ -487,17 +586,167 @@ export function kindWordAlone(v: unknown): string | undefined {
   return `"${word}" on its own does not say which kind of relationship. It takes its kind from the word before it${own && before ? `: "${before} ${word}" is ${own.label}` : ""}; other readings are ${others.join(", ")}. Say which.`;
 }
 
+/** A word of the vocabulary written with a hyphen inside it is that word: "co-workers",
+ *  "boy-friend", "step-mother". The text with each such word joined up. Any other
+ *  hyphen parts two words as before ("killer-and-victim"), and the two spellings that
+ *  are read with their hyphen stay as typed: two words that are each of the vocabulary
+ *  ("ex-husband"), and "in-law". */
+export function unhyphened(text: string): string {
+  if (!text.includes("-")) return text;
+  const inLaw = new RegExp(`^(?:${IN_LAW.source})$`, "i");
+  return text.replace(/\b([a-z]+)-([a-z]+)\b/gi, (typed, a: string, b: string) =>
+    vocabularyForm(a + b) && !(vocabularyForm(a) && vocabularyForm(b)) && !inLaw.test(typed) ? a + b : typed);
+}
+
+/** The verb phrases of the schema that end in "the <noun> of" ("took the life of"), by
+ *  their noun, with the words that stand before "the": the phrases of a term that states
+ *  the subject of its verbs. English says such a phrase in other orders too, with the
+ *  verb's object as the owner of the noun. A role's phrase ("on the payroll of") is no
+ *  verb and is not turned. */
+const OF_A_NOUN = (() => {
+  const by = new Map<string, Set<string>>();
+  for (const p of SCHEMA.terms.filter((t) => t.subject).flatMap((t) => t.phrases ?? [])) {
+    const w = words(p);
+    if (w.length < 4 || w[w.length - 1] !== "of" || w[w.length - 3] !== "the") continue;
+    const noun = w[w.length - 2]!;
+    by.set(noun, (by.get(noun) ?? new Set()).add(w.slice(0, -3).join(" ")));
+  }
+  const plural = (n: string) => (n.endsWith("fe") ? n.slice(0, -2) + "ves" : n.endsWith("f") ? n.slice(0, -1) + "ves" : n.endsWith("y") ? n.slice(0, -1) + "ies" : n + "s");
+  const either = (xs: string[]) => xs.map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+")).join("|");
+  // The forms of a verb the schema lists, and the regular ones it leaves out ("taking",
+  // "caused": a phrase is listed once for a stem, so a regular past is not listed).
+  const forms = (v: string) => [v, `${v}s`, `${v}ing`, ...(v.endsWith("e") ? [`${v.slice(0, -1)}ing`, `${v}d`] : [`${v}ed`])];
+  return [...by].map(([noun, verbs]) => ({ noun, N: either([noun, plural(noun)]), plurals: either([plural(noun)]), V: either([...new Set([...verbs].flatMap(forms))].sort((a, b) => b.length - a.length)) }));
+})();
+/** An owner as the object of a verb, and as the subject of one. */
+const OWNER_AS_OBJECT: Record<string, string> = { their: "them", her: "her", his: "him", whose: "whom", its: "it" };
+const OWNER_AS_SUBJECT: Record<string, string> = { their: "they", her: "she", his: "he", whose: "who", its: "it" };
+/** A word that cannot stand inside the owner of the noun: with one between the verb and
+ *  the noun, the verb has another object ("took a look at her life"). */
+const NOT_IN_AN_OWNER = new Set(["at", "in", "on", "to", "with", "for", "from", "by", "about", "into", "over"]);
+
+/** A phrase that ends in "the <noun> of" written in the order the schema has it, where
+ *  the question says it another way:
+ *    the owner before the noun      "took Ada's life", "took any of their lives"  -> "took the life of Ada", "... of any of them"
+ *    the noun in the plural         "took the lives of her friends"               -> "took the life of her friends"
+ *    "whose" asked of the noun      "whose life did Fay take"                     -> "whom did Fay take the life of"
+ *    the passive, the noun subject  "whose life was taken by Fay"                 -> "who was taken the life of by Fay"
+ *    the passive after "have"       "had their lives taken by Fay"                -> "were taken the life of by Fay"
+ *  The last two are no English, but they are what the rules read a passive from: a form
+ *  of "be", the phrase, "by". */
+export function ownerPhrasesTurned(text: string): string {
+  let out = text;
+  const isOwner = (w: string) => w.toLowerCase() in OWNER_AS_OBJECT || /['’]s?$/.test(w);
+  const bare = (w: string, as: Record<string, string>) => as[w.toLowerCase()] ?? w.replace(/['’]s?$/, "");
+  for (const { noun, N, plurals, V } of OF_A_NOUN) {
+    const of = `the ${noun} of`;
+    out = out.replace(new RegExp(`\\b(?:had|has|have|having)\\s+(?:their|his|her|its)(?:\\s+own)?\\s+(?:${N})\\s+(${V})\\s+by\\b`, "gi"), (_, v: string) => `were ${v} ${of} by`);
+    out = out.replace(new RegExp(`(\\S+)\\s+(?:${N})\\s+((?:(?:had|has|have)\\s+)?(?:was|were|is|are|got|been|being))\\s+(${V})\\s+by\\b`, "gi"), (all, owner: string, be: string, v: string) =>
+      isOwner(owner) ? `${bare(owner, OWNER_AS_SUBJECT)} ${be} ${v} ${of} by` : all);
+    out = out.replace(new RegExp(`\\bwhose\\s+(?:${N})\\s+(did|does|do|has|have|had|will|would|could|can)\\s+([^,.;:?!]+?)\\s+(${V})\\b`, "gi"), (_, aux: string, who: string, v: string) => `whom ${aux} ${who} ${v} ${of}`);
+    out = out.replace(new RegExp(`\\b(${V})\\s+((?:[^\\s,.;:?!]+\\s+){0,4}?)([^\\s,.;:?!]+)\\s+(?:${N})\\b`, "gi"), (all, v: string, before: string, owner: string) =>
+      isOwner(owner) && !words(before).some((w) => NOT_IN_AN_OWNER.has(w)) ? `${v} ${of} ${before}${bare(owner, OWNER_AS_OBJECT)}` : all);
+    out = out.replace(new RegExp(`\\b(${V})\\s+the\\s+(?:${plurals})\\s+of\\b`, "gi"), (_, v: string) => `${v} ${of}`);
+  }
+  return out;
+}
+
+/** The particles of English verbs ("bump off", "do in"): for reading a verb of the
+ *  schema and its particle where the object stands between them. */
+const PARTICLES = new Set(["off", "out", "in", "up", "down", "away", "over"]);
+/** A pronoun as the object of a verb, alone or as some of several ("any of them"). */
+const OBJECT_PRONOUN = /^(?:(?:any|all|each|one|some|both|none|either|neither)\s+of\s+)?(?:them|him|her|it|us|me|you)$/i;
+/** The schema's verbs of two words, a verb and its particle, of a term that states the
+ *  subject of its verbs. */
+const PARTICLE_VERBS = SCHEMA.terms.filter((t) => t.subject).flatMap((t) => t.phrases ?? []).map((p) => words(p)).filter((w) => w.length === 2 && PARTICLES.has(w[1]!));
+
+/** A verb and its particle with the object between them, written in the schema's order:
+ *  "who bumped them off" -> "who bumped off them", "bumped Ben Vale off" -> "bumped off
+ *  Ben Vale". The object is a pronoun or a name (words with a capital), the two things
+ *  English puts there that are told by their form. */
+export function particlesJoined(text: string): string {
+  let out = text;
+  for (const [verb, particle] of PARTICLE_VERBS) {
+    const v = verb!;
+    const V = [v, `${v}s`, `${v}ing`, ...(v.endsWith("e") ? [`${v.slice(0, -1)}ing`, `${v}d`] : [`${v}ed`])].join("|");
+    out = out.replace(new RegExp(`\\b(${V})\\s+((?:[^\\s,.;:?!]+\\s+){0,2}?[^\\s,.;:?!]+)\\s+${particle}\\b`, "gi"), (all, verbForm: string, object: string) =>
+      OBJECT_PRONOUN.test(object) || object.split(/\s+/).every((w) => /^[A-Z]/.test(w)) ? `${verbForm} ${particle} ${object}` : all);
+  }
+  return out;
+}
+
 /** "mother-in-law", "brother in law", "in-laws": one kind, however it is hyphenated. */
 export const IN_LAW = /\b(?:(?:step)?(?:mother|father|sister|brother|son|daughter|parents?)[- ]in[- ]laws?|in-?laws?)\b/gi;
 
 /** Words that ask for relationships in general and so filter nothing. */
-const ANY_KIND = new Set(["relationship", "relationships", "connection", "connections", "connected", "tie", "ties", "link", "links", "everyone", "all", "any", "people"].map(stem));
+const ANY_WORDS = ["relationship", "relationships", "connection", "connections", "connected", "tie", "ties", "link", "links", "everyone", "all", "any", "people"];
+const ANY_KIND = new Set(ANY_WORDS.map(stem));
+/** The words that name a tie itself and never a person in it ("job", "work", "career"),
+ *  as the schema lists them on a term (`ties`), each with the type of its term. They are
+ *  matched as written: "worked" is not "work". */
+const TIE_WORDS = new Map(SCHEMA.terms.flatMap((t) => wordList(t.ties ?? "").map((w) => [w, t.type] as const)));
+/** The type of the tie the word names, where it names a tie and no person. */
+export const tieNamed = (word: string): string | undefined => TIE_WORDS.get(word.toLowerCase());
+
+/** Is the word one that names relationships as such ("relationship", "ties", "linked")? */
+export const namesAnyKind = (word: string): boolean => ANY_KIND.has(stem(word.toLowerCase()));
+
+/** The stem of a word of the schema's vocabulary: a word for a kind, a role or a group,
+ *  one that asks for any kind, or a word of a phrase ("went out with"). Undefined for
+ *  any other word. */
+export function vocabularyStem(word: string): string | undefined {
+  const s = key(word.toLowerCase());
+  return KIND_BY_WORD.has(s) || ROLE_BY_WORD.has(s) || GROUP_BY_WORD.has(s) || ANY_KIND.has(s) || TAKES_KIND_BEFORE.has(s) || ((PHRASE_STEMS.has(s) || GROUP_PHRASE_STEMS.has(s)) && !isStopword(word.toLowerCase())) ? s : undefined;
+}
+
+/** The forms a listed word is written in: itself, its plural, and for a verb (a word
+ *  the schema also lists in -ed or -ing) those endings, as far as the stemmer reads them
+ *  back as the same word: "marry" gives marries, married, marrying. */
+function formsOf(word: string): string[] {
+  const w = word.toLowerCase();
+  const cut = w.slice(0, -1);
+  const last = w.slice(-1);
+  // A filler word takes no ending: "all" is listed, and "alls" is no word.
+  if (isStopword(w)) return [w];
+  const verb = VERB_STEMS.has(stem(w));
+  const forms = [w];
+  // "employs" is listed and "employ" is not: the word an ending was put on is a form.
+  if (["s", "ed", "ing"].some((ending) => w === stem(w) + ending)) forms.push(stem(w));
+  if (/(?:s|x|z|ch|sh)$/.test(w)) forms.push(`${w}es`);
+  else if (last === "y" && !/[aeiou]y$/.test(w)) forms.push(`${cut}ies`);
+  else forms.push(`${w}s`);
+  if (w.endsWith("ic")) forms.push(`${w}ally`);
+  if (verb && last === "e") forms.push(`${w}d`, `${cut}ing`);
+  else if (verb && last === "y" && !/[aeiou]y$/.test(w)) forms.push(`${cut}ied`, `${w}ing`);
+  else if (verb) {
+    forms.push(`${w}ed`, `${w}ing`);
+    // "wed", "stab": one vowel and one consonant at the end double the consonant.
+    if (/[^aeiou][aeiou][^aeiouwxy]$/.test(w)) forms.push(`${w}${last}ed`, `${w}${last}ing`);
+  }
+  return forms.filter((f) => stem(f) === stem(w));
+}
+
+let forms: Set<string> | undefined;
+/** As vocabularyStem, for a word that is written as the vocabulary's words are: one the
+ *  schema lists, or a regular form of one. The stemmer alone reads more than that
+ *  ("tiees" as "tie"), which is no harm in a word that was typed and no good in a guess
+ *  at what was meant. */
+export function vocabularyForm(word: string): string | undefined {
+  forms ??= new Set(
+    [...KINDS.map((k) => k.words), ...ROLES.map(([ws]) => ws), ...GROUPS.map(([, ws]) => ws), SCHEMA.questions.whole_kind, SCHEMA.questions.takes_kind_before ?? "", ...ANY_WORDS,
+      ...[...SCHEMA.terms, ...SCHEMA.roles].flatMap((t) => t.phrases ?? []).flatMap((p) => words(p)).filter((w) => !isStopword(w)), ...GROUP_PHRASE_WORDS]
+      .flatMap((ws) => ws.split(/\s+/).filter(Boolean)).flatMap(formsOf),
+  );
+  const w = word.toLowerCase();
+  return forms.has(w) ? vocabularyStem(w) : undefined;
+}
 
 /** "affair" / "her enemies" / "married to" -> a filter. `null` = the words name no
  *  particular kind; `undefined` = there were words but none was recognised, or they name
  *  alternatives that no one filter covers ("friends or enemies"). */
-export function toKind(v: unknown): KindFilter | null | undefined {
-  if (typeof v !== "string") return null;
+export function toKind(said: unknown): KindFilter | null | undefined {
+  if (typeof said !== "string") return null;
+  const v = unhyphened(said);
   // A kind's own label reads back as that kind, whatever narrower words it contains
   // ("family (parent and child)" is not a request for parents only).
   const own = KINDS.find((k) => k.label === v.trim().toLowerCase());
@@ -559,10 +808,11 @@ function oneKind(v: string): KindFilter | null | undefined {
   const text = v.replace(IN_LAW, "inlaw").replace(/co-work/gi, "cowork");
   // "went out with", "killed by", "works for": a phrase stands for a word of its entry.
   const toks: string[] = [];
-  const stems = words(text).map(stem);
+  const typed = words(text);
+  const stems = typed.map(stem);
   for (let i = 0; i < stems.length; i++) {
     const p = phraseAt(stems, i);
-    toks.push(p ? p.word : stems[i]!);
+    toks.push(p ? p.word : key(typed[i]!));
     if (p) i += p.stems.length - 1;
   }
   // "affair partners", "romantic partner": the second word takes its kind from the first.
@@ -574,6 +824,11 @@ function oneKind(v: string): KindFilter | null | undefined {
   const found = content.map((t) => KIND_BY_WORD.get(t)).filter((k): k is KindFilter => !!k);
   let best = found.find((k) => k.kinds) ?? found[0];
   if (!best) return content.every((t) => ANY_KIND.has(t)) ? null : undefined;
+  // "seeing romantically", "involved professionally": an adverb that names a whole type
+  // says how the word beside it is meant, so the type is asked for and not the one
+  // kind of it ("a romantic affair" is still the affair: an adjective describes).
+  const how = typed.map((w) => (/.{4}ally$/.test(w) ? KIND_BY_WORD.get(key(w)) : undefined)).find((k) => k && !k.kinds);
+  if (how && found.every((k) => k.type === how.type)) return how;
   // Words for two different kinds have no one reading ("sister friends", "killer
   // husband"): better to say so than to pick one. A word for a whole type only describes
   // ("family friend", "romantic rival"), and a kind with the kind it records as ended is
@@ -608,6 +863,43 @@ const GROUPS: [group: string, words: string][] = Object.entries(SCHEMA.groups);
 const GROUP_BY_WORD = new Map<string, string>();
 for (const [g, ws] of GROUPS) for (const w of ws.split(" ")) GROUP_BY_WORD.set(stem(w), g);
 
+/** A group said in more than one word ("the bad guys"): no one word of it need say so,
+ *  and the words together are the group and no topic. The schema lists them. */
+const GROUP_PHRASES: { stems: string[]; group: string }[] = Object.entries(SCHEMA.group_phrases ?? {})
+  .flatMap(([group, phrases]) => phrases.map((p) => ({ stems: words(p).map(stem), group })))
+  .sort((a, b) => b.stems.length - a.stems.length);
+const GROUP_PHRASE_WORDS = Object.values(SCHEMA.group_phrases ?? {}).flat().flatMap((p) => words(p)).filter((w) => !isStopword(w));
+const GROUP_PHRASE_STEMS = new Set(GROUP_PHRASE_WORDS.map(stem));
+reads(GROUP_PHRASE_WORDS);
+const groupPhraseAt = (stems: string[], i: number) => GROUP_PHRASES.find((p) => p.stems.every((s, k) => stems[i + k] === s));
+
+/** The question with each group's phrase written as one word, its words joined by
+ *  hyphens ("the other-residents-of-the-street"), so that what reads a question word by
+ *  word meets the group once and not the words of its phrase ("other", "residents").
+ *  Only the last word of the phrase may end a clause or be a possessive. */
+export function groupPhrasesJoined(text: string): string {
+  const raw = text.split(/\s+/).filter(Boolean);
+  const one = raw.map((w) => words(w));
+  const stems = one.map((ws) => (ws.length === 1 ? stem(ws[0]!) : ""));
+  const out: string[] = [];
+  for (let i = 0; i < raw.length; i++) {
+    const n = groupPhraseAt(stems, i)?.stems.length ?? 0;
+    const inner = raw.slice(i, i + n - 1);
+    if (n < 2 || inner.some((w) => !/^[a-z]+$/i.test(w))) {
+      out.push(raw[i]!);
+      continue;
+    }
+    out.push(raw.slice(i, i + n).join("-"));
+    i += n - 1;
+  }
+  return out.join(" ");
+}
+
+/** How many of the words from `i` on make a group's phrase of the schema: 0 when none do. */
+export function groupPhraseLength(ws: string[], i: number): number {
+  return groupPhraseAt(ws.map(stem), i)?.stems.length ?? 0;
+}
+
 // ---- what sort of word a kind word is ----
 //
 // The schema lists the words; these two tell, from the lists and the word's ending, how a
@@ -640,8 +932,12 @@ export function inflected(v: string): boolean {
  *  itself uses; undefined when the words name no group. */
 export function toGroup(v: unknown, known: Iterable<string> = []): string | undefined {
   if (typeof v !== "string") return undefined;
-  const toks = words(v).map(stem);
+  const toks = words(unhyphened(v)).map(stem);
   const knownByStem = new Map([...known].map((g) => [stem(g.toLowerCase()), g]));
+  for (let i = 0; i < toks.length; i++) {
+    const phrase = groupPhraseAt(toks, i);
+    if (phrase) return phrase.group;
+  }
   for (const t of toks) {
     const hit = knownByStem.get(t) ?? GROUP_BY_WORD.get(t);
     if (hit) return hit;

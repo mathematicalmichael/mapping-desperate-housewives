@@ -1,0 +1,72 @@
+{"form": "t-characters-033", "style": "plain", "q": "Who appears in season 3?", "spans": {"seasons": "season 3"}}
+{"form": "t-characters-033", "style": "chatty", "q": "about to start season 3 and I'd love a cheat sheet, who are all the characters that show up in it?", "spans": {"seasons": "season 3"}}
+{"form": "t-characters-033", "style": "terse", "q": "s3 characters", "spans": {"seasons": "s3"}}
+{"form": "t-characters-033", "style": "reworded", "q": "Which people are featured during the third season?", "spans": {"seasons": "the third season"}}
+{"form": "t-characters-033", "style": "casual-names", "q": "Which folks are in season three?", "spans": {"seasons": "season three"}}
+{"form": "t-characters-033", "style": "free", "q": "Show me everyone who turns up in the 3rd season.", "spans": {"seasons": "the 3rd season"}}
+{"form": "t-characters-037", "style": "plain", "q": "Which kids appear in seasons 6 and 8?", "spans": {"group": "kids", "seasons": "seasons 6 and 8"}}
+{"form": "t-characters-037", "style": "chatty", "q": "they all grow up so fast lol, who are the kids on the show in season 6 or season 8?", "spans": {"group": "kids", "seasons": "season 6 or season 8"}}
+{"form": "t-characters-037", "style": "terse", "q": "kids characters s6 s8", "spans": {"group": "kids", "seasons": "s6 s8"}}
+{"form": "t-characters-037", "style": "reworded", "q": "Who are the children and teenagers featured in the sixth and eighth seasons?", "spans": {"group": "children and teenagers", "seasons": "the sixth and eighth seasons"}}
+{"form": "t-characters-037", "style": "casual-names", "q": "Who are the children in seasons 6 & 8?", "spans": {"group": "children", "seasons": "seasons 6 & 8"}}
+{"form": "t-characters-037", "style": "free", "q": "Seasons six and eight. List every kid who shows up.", "spans": {"group": "kid", "seasons": "Seasons six and eight"}}
+{"form": "t-relationships-002", "style": "plain", "q": "What rivalries are there in seasons 1 through 6?", "spans": {"steps": ["rivalries"], "seasons": "seasons 1 through 6"}}
+{"form": "t-relationships-002", "style": "chatty", "q": "I love the pettiness on this show, so can you tell me who was rivals with who across the first six seasons?", "spans": {"steps": ["rivals with"], "seasons": "the first six seasons"}}
+{"form": "t-relationships-002", "style": "terse", "q": "rival pairs s1-6", "spans": {"steps": ["rival"], "seasons": "s1-6"}}
+{"form": "t-relationships-002", "style": "reworded", "q": "Between which characters did a rivalry exist before season 7?", "spans": {"steps": ["rivalry"], "seasons": "before season 7"}}
+{"form": "t-relationships-002", "style": "casual-names", "q": "Who was in competition with who in seasons 1-6?", "spans": {"steps": ["in competition with"], "seasons": "seasons 1-6"}}
+{"form": "t-relationships-002", "style": "free", "q": "Seasons 1, 2, 3, 4, 5 and 6: show me everyone who was somebody's rival.", "spans": {"steps": ["rival"], "seasons": "Seasons 1, 2, 3, 4, 5 and 6"}}
+{"form": "t-relationships-007", "style": "plain", "q": "Which rivalries were there in season 5?", "spans": {"steps": ["rivalries"], "seasons": "season 5"}}
+{"form": "t-relationships-007", "style": "chatty", "q": "after the time jump everything's different, so who counted as rivals of one another in season 5?", "spans": {"steps": ["rivals"], "seasons": "season 5"}}
+{"form": "t-relationships-007", "style": "terse", "q": "s5 rivalry list", "spans": {"steps": ["rivalry"], "seasons": "s5"}}
+{"form": "t-relationships-007", "style": "reworded", "q": "Which characters were competing with one another during the fifth season?", "spans": {"steps": ["competing with one another"], "seasons": "the fifth season"}}
+{"form": "t-relationships-007", "style": "casual-names", "q": "Who had a rival in season five, and who was it?", "spans": {"steps": ["rival"], "seasons": "season five"}}
+{"form": "t-relationships-007", "style": "free", "q": "Season 5 only. Show me who was in a rivalry with whom.", "spans": {"steps": ["in a rivalry with"], "seasons": "Season 5"}}
+{"form": "t-relationships-010", "style": "plain", "q": "What killings took place from season 3 onward?", "spans": {"steps": ["killings"], "seasons": "season 3 onward"}}
+{"form": "t-relationships-010", "style": "chatty", "q": "the body count really climbs later, so who ends up killing who in seasons 3 through 8?", "spans": {"steps": ["killing"], "seasons": "seasons 3 through 8"}}
+{"form": "t-relationships-010", "style": "terse", "q": "who killed who s3-8", "spans": {"steps": ["killed"], "seasons": "s3-8"}}
+{"form": "t-relationships-010", "style": "reworded", "q": "Which characters took another character's life after season 2?", "spans": {"steps": ["took another character's life"], "seasons": "after season 2"}}
+{"form": "t-relationships-010", "style": "casual-names", "q": "Which characters got bumped off, and by who, season 3 on?", "spans": {"steps": ["bumped off"], "seasons": "season 3 on"}}
+{"form": "t-relationships-010", "style": "free", "q": "Show me every killer and their victim for season three and later.", "spans": {"steps": ["killer"], "seasons": "season three and later"}}
+{"form": "t-relationships-034", "style": "plain", "q": "Who were rivals in season 2?", "spans": {"steps": ["rivals"], "seasons": "season 2"}}
+{"form": "t-relationships-034", "style": "chatty", "q": "ok I'm partway through season 2 and can't keep it all straight, who's whose rival right now?", "spans": {"steps": ["rival"], "seasons": "season 2"}}
+{"form": "t-relationships-034", "style": "terse", "q": "season 2 rivalries list", "spans": {"steps": ["rivalries"], "seasons": "season 2"}}
+{"form": "t-relationships-034", "style": "reworded", "q": "Which characters were vying against one another in the second season?", "spans": {"steps": ["vying against one another"], "seasons": "the second season"}}
+{"form": "t-relationships-034", "style": "casual-names", "q": "Who's competing against who in s2?", "spans": {"steps": ["competing against"], "seasons": "s2"}}
+{"form": "t-relationships-034", "style": "free", "q": "Pull up everybody locked in a rivalry. Season two only.", "spans": {"steps": ["rivalry"], "seasons": "Season two"}}
+{"form": "t-kin-040", "style": "plain", "q": "Who are Danielle Van de Kamp's grandmothers and grandfathers?", "spans": {"people": ["Danielle Van de Kamp"], "steps": ["grandmothers and grandfathers"]}}
+{"form": "t-kin-040", "style": "chatty", "q": "we meet so few of the older generation, so who exactly are the grandparents of Danielle Van de Kamp?", "spans": {"people": ["Danielle Van de Kamp"], "steps": ["grandparents"]}}
+{"form": "t-kin-040", "style": "terse", "q": "danielle van de kamp grandma grandpa", "spans": {"people": ["danielle van de kamp"], "steps": ["grandma grandpa"]}}
+{"form": "t-kin-040", "style": "reworded", "q": "Danielle Van de Kamp is a grandchild of which characters?", "spans": {"people": ["Danielle Van de Kamp"], "steps": ["grandchild of"]}}
+{"form": "t-kin-040", "style": "casual-names", "q": "Who are Danielle's grandparents?", "spans": {"people": ["Danielle"], "steps": ["grandparents"]}}
+{"form": "t-kin-040", "style": "free", "q": "Danielle Van de Kamp must have a nana or a grandad somewhere. Name them all.", "spans": {"people": ["Danielle Van de Kamp"], "steps": ["nana or a grandad"]}}
+{"form": "t-kin-045", "style": "plain", "q": "Who are Tom Scavo's brothers and sisters?", "spans": {"people": ["Tom Scavo"], "steps": ["brothers and sisters"]}}
+{"form": "t-kin-045", "style": "chatty", "q": "we never hear much about his side, so who are Tom Scavo's siblings, half and step ones included?", "spans": {"people": ["Tom Scavo"], "steps": ["siblings"]}}
+{"form": "t-kin-045", "style": "terse", "q": "tom scavo brother sister", "spans": {"people": ["tom scavo"], "steps": ["brother sister"]}}
+{"form": "t-kin-045", "style": "reworded", "q": "Which characters share a parent or step-parent with Tom Scavo?", "spans": {"people": ["Tom Scavo"], "steps": ["share a parent or step-parent with"]}}
+{"form": "t-kin-045", "style": "casual-names", "q": "who are tommy's sibs?", "spans": {"people": ["tommy"], "steps": ["sibs"]}}
+{"form": "t-kin-045", "style": "free", "q": "Whose brother is Tom Scavo?", "spans": {"people": ["Tom Scavo"], "steps": ["brother"]}}
+{"form": "t-yesno-051", "style": "plain", "q": "Is Glen Wingfield related to Lynette Scavo?", "spans": {"people": ["Glen Wingfield", "Lynette Scavo"], "steps": ["related to"]}}
+{"form": "t-yesno-051", "style": "chatty", "q": "ok this is bugging me, are Glen Wingfield and Lynette Scavo actually family or am I mixing people up?", "spans": {"people": ["Glen Wingfield", "Lynette Scavo"], "steps": ["family"]}}
+{"form": "t-yesno-051", "style": "terse", "q": "glen wingfield lynette scavo related", "spans": {"people": ["glen wingfield", "lynette scavo"], "steps": ["related"]}}
+{"form": "t-yesno-051", "style": "reworded", "q": "Does a family tie exist between Lynette Scavo and Glen Wingfield?", "spans": {"people": ["Glen Wingfield", "Lynette Scavo"], "steps": ["family tie"]}}
+{"form": "t-yesno-051", "style": "casual-names", "q": "Is Glen a relative of Lynette's?", "spans": {"people": ["Glen", "Lynette"], "steps": ["relative of"]}}
+{"form": "t-yesno-051", "style": "free", "q": "Glen Wingfield and Lynette Scavo: kin, yes or no?", "spans": {"people": ["Glen Wingfield", "Lynette Scavo"], "steps": ["kin"]}}
+{"form": "t-topic-005", "style": "plain", "q": "Which couple went to marriage counselling?", "spans": {"topic": "marriage counselling"}}
+{"form": "t-topic-005", "style": "chatty", "q": "I remember an early storyline where a husband and wife keep going to a marriage counsellor, who was that about?", "spans": {"topic": "marriage counsellor"}}
+{"form": "t-topic-005", "style": "terse", "q": "marriage counseling storyline", "spans": {"topic": "marriage counseling"}}
+{"form": "t-topic-005", "style": "reworded", "q": "Whose marriage was put through counselling sessions?", "spans": {"topic": "counselling sessions"}}
+{"form": "t-topic-005", "style": "casual-names", "q": "Which pair was in couples therapy?", "spans": {"topic": "couples therapy"}}
+{"form": "t-topic-005", "style": "free", "q": "Somebody had heart trouble at some point. Who, and what came of it?", "spans": {"topic": "heart trouble"}}
+{"form": "t-topic-030", "style": "plain", "q": "Who was trying to uncover a neighbour's secret?", "spans": {"topic": "secret"}}
+{"form": "t-topic-030", "style": "chatty", "q": "there's this nosy next-door neighbour early on who goes digging into what the woman beside her is hiding, what was that all about?", "spans": {"topic": "hiding"}}
+{"form": "t-topic-030", "style": "terse", "q": "next-door neighbor uncovers secret", "spans": {"topic": "secret"}}
+{"form": "t-topic-030", "style": "reworded", "q": "Which character was concealing something that the woman next door set out to expose?", "spans": {"topic": "concealing something"}}
+{"form": "t-topic-030", "style": "casual-names", "q": "Who was poking around trying to dig up dirt on the lady next door?", "spans": {"topic": "dig up dirt"}}
+{"form": "t-topic-030", "style": "free", "q": "A hidden secret, and a nosy neighbour next door determined to find it out. Who's involved?", "spans": {"topic": "hidden secret"}}
+{"form": "t-topic-045", "style": "plain", "q": "Which boy was a newcomer's helper and closest friend when she first moved to the lane?", "spans": {"topic": "helper and closest friend"}}
+{"form": "t-topic-045", "style": "chatty", "q": "there was a flashback about one of the women being new on the street and a local kid becoming her little helper, who was that?", "spans": {"topic": "helper"}}
+{"form": "t-topic-045", "style": "terse", "q": "newcomer closest friend young helper", "spans": {"topic": "young helper"}}
+{"form": "t-topic-045", "style": "reworded", "q": "Who was let down by the woman he had befriended and assisted when she was new to the neighbourhood?", "spans": {"topic": "let down"}}
+{"form": "t-topic-045", "style": "casual-names", "q": "Who was the kid that became a new arrival's sidekick and best buddy?", "spans": {"topic": "sidekick and best buddy"}}
+{"form": "t-topic-045", "style": "free", "q": "A friendship between a boy and a woman who'd just moved in, and it ended with her letting him down. Whose story is that?", "spans": {"topic": "letting him down"}}

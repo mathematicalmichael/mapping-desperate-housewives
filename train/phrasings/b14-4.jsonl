@@ -1,0 +1,72 @@
+{"form": "t-common-062", "style": "plain", "q": "Which people are Ana Solis and Zach Young each connected to?", "spans": {"people": ["Ana Solis", "Zach Young"], "cue": "each"}}
+{"form": "t-common-062", "style": "chatty", "q": "ok this is random but is there anybody who links Ana Solis and Zach Young, someone they've both got some kind of relationship with?", "spans": {"people": ["Ana Solis", "Zach Young"], "cue": "both"}}
+{"form": "t-common-062", "style": "terse", "q": "ana solis zach young shared links", "spans": {"people": ["ana solis", "zach young"], "cue": "shared"}}
+{"form": "t-common-062", "style": "reworded", "q": "Who figures in the relationships of Ana Solis and Zach Young alike?", "spans": {"people": ["Ana Solis", "Zach Young"], "cue": "alike"}}
+{"form": "t-common-062", "style": "casual-names", "q": "Who do Ana and Zachary have in common?", "spans": {"people": ["Ana", "Zachary"], "cue": "in common"}}
+{"form": "t-common-062", "style": "free", "q": "Zach Young knows people. Ana Solis knows people. Who's on both lists?", "spans": {"people": ["Ana Solis", "Zach Young"], "cue": "both"}}
+{"form": "t-common-076", "style": "plain", "q": "Who has ties to both Danny Bolen and Gabrielle Solis?", "spans": {"people": ["Danny Bolen", "Gabrielle Solis"], "cue": "both"}}
+{"form": "t-common-076", "style": "chatty", "q": "so I got curious about Danny Bolen and Gabrielle Solis, who exactly are the people connected to the two of them?", "spans": {"people": ["Danny Bolen", "Gabrielle Solis"], "cue": "the two of them"}}
+{"form": "t-common-076", "style": "terse", "q": "danny bolen gabrielle solis common connections", "spans": {"people": ["danny bolen", "gabrielle solis"], "cue": "common"}}
+{"form": "t-common-076", "style": "reworded", "q": "Which characters does Danny Bolen's circle have in common with Gabrielle Solis's?", "spans": {"people": ["Danny Bolen", "Gabrielle Solis"], "cue": "in common"}}
+{"form": "t-common-076", "style": "casual-names", "q": "who are danny and gabby both connected to", "spans": {"people": ["danny", "gabby"], "cue": "both"}}
+{"form": "t-common-076", "style": "free", "q": "Show me anyone who's connected somehow to Gabrielle Solis and to Danny Bolen as well.", "spans": {"people": ["Danny Bolen", "Gabrielle Solis"], "cue": "as well"}}
+{"form": "t-pair-001", "style": "plain", "q": "What is the relationship between Danny Bolen and Ana Solis in season 2?", "spans": {"people": ["Danny Bolen", "Ana Solis"], "seasons": "season 2"}}
+{"form": "t-pair-001", "style": "chatty", "q": "wait, going back to season 2, what was actually going on between Danny Bolen and Ana Solis?", "spans": {"people": ["Danny Bolen", "Ana Solis"], "seasons": "season 2"}}
+{"form": "t-pair-001", "style": "terse", "q": "danny bolen ana solis relationship s2", "spans": {"people": ["danny bolen", "ana solis"], "seasons": "s2"}}
+{"form": "t-pair-001", "style": "reworded", "q": "In what ways were Danny Bolen and Ana Solis tied to one another during the second season?", "spans": {"people": ["Danny Bolen", "Ana Solis"], "seasons": "the second season"}}
+{"form": "t-pair-001", "style": "casual-names", "q": "How do Danny and Ana know each other in season two?", "spans": {"people": ["Danny", "Ana"], "seasons": "season two"}}
+{"form": "t-pair-001", "style": "free", "q": "Season 2 only: Ana Solis and Danny Bolen. What are they to each other?", "spans": {"people": ["Danny Bolen", "Ana Solis"], "seasons": "Season 2"}}
+{"form": "t-pair-007", "style": "plain", "q": "What is Mary Wagner's relationship to Bree Van de Kamp?", "spans": {"people": ["Mary Wagner", "Bree Van de Kamp"]}}
+{"form": "t-pair-007", "style": "chatty", "q": "ok I blanked on this, who is Mary Wagner to Bree Van de Kamp exactly, like how do they know each other?", "spans": {"people": ["Mary Wagner", "Bree Van de Kamp"]}}
+{"form": "t-pair-007", "style": "terse", "q": "mary wagner bree van de kamp connection", "spans": {"people": ["mary wagner", "bree van de kamp"]}}
+{"form": "t-pair-007", "style": "reworded", "q": "By what relationships are Mary Wagner and Bree Van de Kamp linked?", "spans": {"people": ["Mary Wagner", "Bree Van de Kamp"]}}
+{"form": "t-pair-007", "style": "casual-names", "q": "How does Dr. Mary Wagner know Bree?", "spans": {"people": ["Dr. Mary Wagner", "Bree"]}}
+{"form": "t-pair-007", "style": "free", "q": "Bree Van de Kamp and Mary Wagner. What's the link?", "spans": {"people": ["Mary Wagner", "Bree Van de Kamp"]}}
+{"form": "t-pair-008", "style": "plain", "q": "How do Allison Scavo and Lynette Scavo know each other?", "spans": {"people": ["Allison Scavo", "Lynette Scavo"]}}
+{"form": "t-pair-008", "style": "chatty", "q": "they share a last name so I assume there's something there, what's the connection between Allison Scavo and Lynette Scavo?", "spans": {"people": ["Allison Scavo", "Lynette Scavo"]}}
+{"form": "t-pair-008", "style": "terse", "q": "allison scavo and lynette scavo relationship", "spans": {"people": ["allison scavo", "lynette scavo"]}}
+{"form": "t-pair-008", "style": "reworded", "q": "What ties exist between Allison Scavo and Lynette Scavo?", "spans": {"people": ["Allison Scavo", "Lynette Scavo"]}}
+{"form": "t-pair-008", "style": "casual-names", "q": "What's Allison to Mrs. Scavo?", "spans": {"people": ["Allison", "Mrs. Scavo"]}}
+{"form": "t-pair-008", "style": "free", "q": "Tell me everything that links Lynette Scavo with Allison Scavo.", "spans": {"people": ["Allison Scavo", "Lynette Scavo"]}}
+{"form": "t-pair-020", "style": "plain", "q": "What connects Principal Hobson and Susan Mayer?", "spans": {"people": ["Principal Hobson", "Susan Mayer"]}}
+{"form": "t-pair-020", "style": "chatty", "q": "hey so I vaguely remember a Principal Hobson, what did that character have to do with Susan Mayer?", "spans": {"people": ["Principal Hobson", "Susan Mayer"]}}
+{"form": "t-pair-020", "style": "terse", "q": "principal hobson susan mayer relationship", "spans": {"people": ["principal hobson", "susan mayer"]}}
+{"form": "t-pair-020", "style": "reworded", "q": "In what capacity were Principal Hobson and Susan Mayer associated with each other?", "spans": {"people": ["Principal Hobson", "Susan Mayer"]}}
+{"form": "t-pair-020", "style": "casual-names", "q": "How does Hobson know Susan?", "spans": {"people": ["Hobson", "Susan"]}}
+{"form": "t-pair-020", "style": "free", "q": "Susan Mayer, Principal Hobson... how do those two fit together?", "spans": {"people": ["Principal Hobson", "Susan Mayer"]}}
+{"form": "t-pair-024", "style": "plain", "q": "What is Celia Solis to Gabrielle Solis?", "spans": {"people": ["Celia Solis", "Gabrielle Solis"]}}
+{"form": "t-pair-024", "style": "chatty", "q": "silly question probably, but what exactly is the relationship between Celia Solis and Gabrielle Solis on the show?", "spans": {"people": ["Celia Solis", "Gabrielle Solis"]}}
+{"form": "t-pair-024", "style": "terse", "q": "celia solis gabrielle solis link", "spans": {"people": ["celia solis", "gabrielle solis"]}}
+{"form": "t-pair-024", "style": "reworded", "q": "Through which relationships are Celia Solis and Gabrielle Solis bound together?", "spans": {"people": ["Celia Solis", "Gabrielle Solis"]}}
+{"form": "t-pair-024", "style": "casual-names", "q": "how do celia and gaby know each other", "spans": {"people": ["celia", "gaby"]}}
+{"form": "t-pair-024", "style": "free", "q": "Gabrielle Solis and Celia Solis: spell out every connection between them.", "spans": {"people": ["Celia Solis", "Gabrielle Solis"]}}
+{"form": "t-pair-040", "style": "plain", "q": "What relationships are there between Melanie Foster and Matthew Applewhite?", "spans": {"people": ["Melanie Foster", "Matthew Applewhite"]}}
+{"form": "t-pair-040", "style": "chatty", "q": "I only half remember this storyline, so how exactly were Melanie Foster and Matthew Applewhite connected?", "spans": {"people": ["Melanie Foster", "Matthew Applewhite"]}}
+{"form": "t-pair-040", "style": "terse", "q": "how melanie foster knew matthew applewhite", "spans": {"people": ["melanie foster", "matthew applewhite"]}}
+{"form": "t-pair-040", "style": "reworded", "q": "What was the nature of the association between Melanie Foster and Matthew Applewhite?", "spans": {"people": ["Melanie Foster", "Matthew Applewhite"]}}
+{"form": "t-pair-040", "style": "casual-names", "q": "What's the deal with Melanie and Matthew?", "spans": {"people": ["Melanie", "Matthew"]}}
+{"form": "t-pair-040", "style": "free", "q": "Matthew Applewhite and Melanie Foster, what were they to one another?", "spans": {"people": ["Melanie Foster", "Matthew Applewhite"]}}
+{"form": "t-pair-061", "style": "plain", "q": "How does Adam Mayfair know Dylan Mayfair?", "spans": {"people": ["Adam Mayfair", "Dylan Mayfair"]}}
+{"form": "t-pair-061", "style": "chatty", "q": "ok so both are Mayfairs, but what's the actual relationship between Adam Mayfair and Dylan Mayfair?", "spans": {"people": ["Adam Mayfair", "Dylan Mayfair"]}}
+{"form": "t-pair-061", "style": "terse", "q": "adam mayfair dylan mayfair connection", "spans": {"people": ["adam mayfair", "dylan mayfair"]}}
+{"form": "t-pair-061", "style": "reworded", "q": "Which relationships link Adam Mayfair with Dylan Mayfair?", "spans": {"people": ["Adam Mayfair", "Dylan Mayfair"]}}
+{"form": "t-pair-061", "style": "casual-names", "q": "What is Dr. Mayfair to Dylan?", "spans": {"people": ["Dr. Mayfair", "Dylan"]}}
+{"form": "t-pair-061", "style": "free", "q": "Dylan Mayfair and Adam Mayfair. Connected how?", "spans": {"people": ["Adam Mayfair", "Dylan Mayfair"]}}
+{"form": "t-pair-074", "style": "plain", "q": "What is the connection between Paul Young and Noah Taylor?", "spans": {"people": ["Paul Young", "Noah Taylor"]}}
+{"form": "t-pair-074", "style": "chatty", "q": "trying to piece the old mystery back together, how did Paul Young and Noah Taylor relate to each other?", "spans": {"people": ["Paul Young", "Noah Taylor"]}}
+{"form": "t-pair-074", "style": "terse", "q": "paul young noah taylor how connected", "spans": {"people": ["paul young", "noah taylor"]}}
+{"form": "t-pair-074", "style": "reworded", "q": "What sort of relationship did Paul Young have with Noah Taylor?", "spans": {"people": ["Paul Young", "Noah Taylor"]}}
+{"form": "t-pair-074", "style": "casual-names", "q": "How do Paul and Noah know each other?", "spans": {"people": ["Paul", "Noah"]}}
+{"form": "t-pair-074", "style": "free", "q": "Noah Taylor. Paul Young. Tell me what's between them.", "spans": {"people": ["Paul Young", "Noah Taylor"]}}
+{"form": "t-rank-005", "style": "plain", "q": "Which of the kids has had the most affairs?", "spans": {"group": "kids", "steps": ["affairs"], "cue": "the most"}}
+{"form": "t-rank-005", "style": "chatty", "q": "this feels wrong to ask, but among the kids on the show, who's been involved in more affairs than anyone else?", "spans": {"group": "kids", "steps": ["affairs"], "cue": "more"}}
+{"form": "t-rank-005", "style": "terse", "q": "kids most affair partners", "spans": {"group": "kids", "steps": ["affair partners"], "cue": "most"}}
+{"form": "t-rank-005", "style": "reworded", "q": "Among the children and teenagers, who had an affair with the largest number of people?", "spans": {"group": "children and teenagers", "steps": ["had an affair with"], "cue": "the largest number of"}}
+{"form": "t-rank-005", "style": "casual-names", "q": "Which of the kids and teens has the most affair partners?", "spans": {"group": "kids and teens", "steps": ["affair partners"], "cue": "the most"}}
+{"form": "t-rank-005", "style": "free", "q": "Out of all the kids, name the one with the highest affair count.", "spans": {"group": "kids", "steps": ["affair"], "cue": "the highest"}}
+{"form": "t-rank-025", "style": "plain", "q": "Which housewife has worked for the most people?", "spans": {"group": "housewife", "steps": ["worked for"], "cue": "the most"}}
+{"form": "t-rank-025", "style": "chatty", "q": "ok so a few of the housewives have had jobs, which one of them has had more bosses than any of the others?", "spans": {"group": "housewives", "steps": ["bosses"], "cue": "more"}}
+{"form": "t-rank-025", "style": "terse", "q": "housewives most bosses", "spans": {"group": "housewives", "steps": ["bosses"], "cue": "most"}}
+{"form": "t-rank-025", "style": "reworded", "q": "Among the housewives, who has been employed by the greatest number of people?", "spans": {"group": "housewives", "steps": ["employed by"], "cue": "the greatest number of"}}
+{"form": "t-rank-025", "style": "casual-names", "q": "Which of the main women of the show has had the most bosses?", "spans": {"group": "main women", "steps": ["bosses"], "cue": "the most"}}
+{"form": "t-rank-025", "style": "free", "q": "Rank the housewives by number of employers and give me whoever comes out on top.", "spans": {"group": "housewives", "steps": ["employers"], "cue": "comes out on top"}}

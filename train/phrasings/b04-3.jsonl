@@ -1,0 +1,72 @@
+{"form": "t-count-010", "style": "plain", "q": "How many people has Gabrielle Solis dealt with professionally?", "spans": {"people": ["Gabrielle Solis"], "steps": ["dealt with professionally"], "cue": "How many"}}
+{"form": "t-count-010", "style": "chatty", "q": "between the modeling and all her odd jobs, how many people has Gabrielle Solis had some kind of work relationship with, do you know?", "spans": {"people": ["Gabrielle Solis"], "steps": ["work relationship"], "cue": "how many"}}
+{"form": "t-count-010", "style": "terse", "q": "gabrielle solis work contacts total", "spans": {"people": ["gabrielle solis"], "steps": ["work contacts"], "cue": "total"}}
+{"form": "t-count-010", "style": "reworded", "q": "What is the number of bosses, staff, colleagues and hired professionals tied to Gabrielle Solis?", "spans": {"people": ["Gabrielle Solis"], "steps": ["bosses, staff, colleagues and hired professionals"], "cue": "number of"}}
+{"form": "t-count-010", "style": "casual-names", "q": "how many people does gabby know through work?", "spans": {"people": ["gabby"], "steps": ["know through work"], "cue": "how many"}}
+{"form": "t-count-010", "style": "free", "q": "Everybody Gabrielle Solis has a job-related tie with, add them up for me.", "spans": {"people": ["Gabrielle Solis"], "steps": ["job-related tie with"], "cue": "add them up"}}
+{"form": "t-count-029", "style": "plain", "q": "How many people has Justin been in conflict with?", "spans": {"people": ["Justin"], "steps": ["in conflict with"], "cue": "How many"}}
+{"form": "t-count-029", "style": "chatty", "q": "he seems like such a sweet kid, so I'm curious, how many enemies or rivals does Justin actually make over the series?", "spans": {"people": ["Justin"], "steps": ["enemies or rivals"], "cue": "how many"}}
+{"form": "t-count-029", "style": "terse", "q": "justin enemies count", "spans": {"people": ["justin"], "steps": ["enemies"], "cue": "count"}}
+{"form": "t-count-029", "style": "reworded", "q": "What is the total of foes Justin has made?", "spans": {"people": ["Justin"], "steps": ["foes"], "cue": "total"}}
+{"form": "t-count-029", "style": "casual-names", "q": "how many ppl is justin at odds with", "spans": {"people": ["justin"], "steps": ["at odds with"], "cue": "how many"}}
+{"form": "t-count-029", "style": "free", "q": "Tally up everyone Justin has clashed with.", "spans": {"people": ["Justin"], "steps": ["clashed with"], "cue": "Tally up"}}
+{"form": "t-count-057", "style": "plain", "q": "How many employees does Katherine Mayfair have in season 6?", "spans": {"people": ["Katherine Mayfair"], "steps": ["employees"], "seasons": "season 6", "cue": "How many"}}
+{"form": "t-count-057", "style": "chatty", "q": "I don't remember her running anything by then, but how many people were working for Katherine Mayfair during season 6?", "spans": {"people": ["Katherine Mayfair"], "steps": ["working for"], "seasons": "season 6", "cue": "how many"}}
+{"form": "t-count-057", "style": "terse", "q": "katherine mayfair staff count season 6", "spans": {"people": ["katherine mayfair"], "steps": ["staff"], "seasons": "season 6", "cue": "count"}}
+{"form": "t-count-057", "style": "reworded", "q": "In the sixth season, what number of people were employed by Katherine Mayfair?", "spans": {"people": ["Katherine Mayfair"], "steps": ["employed by"], "seasons": "the sixth season", "cue": "number of"}}
+{"form": "t-count-057", "style": "casual-names", "q": "how many people worked for kathy in s6?", "spans": {"people": ["kathy"], "steps": ["worked for"], "seasons": "s6", "cue": "how many"}}
+{"form": "t-count-057", "style": "free", "q": "Season 6. Katherine Mayfair is the boss of how many people?", "spans": {"people": ["Katherine Mayfair"], "steps": ["boss of"], "seasons": "Season 6", "cue": "how many"}}
+{"form": "t-count-078", "style": "plain", "q": "How many people has Angie Bolen employed?", "spans": {"people": ["Angie Bolen"], "steps": ["employed"], "cue": "How many"}}
+{"form": "t-count-078", "style": "chatty", "q": "ok random one, I'm trying to figure out how many people ever worked for Angie Bolen across the whole show", "spans": {"people": ["Angie Bolen"], "steps": ["worked for"], "cue": "how many"}}
+{"form": "t-count-078", "style": "terse", "q": "angie bolen number of employees", "spans": {"people": ["angie bolen"], "steps": ["employees"], "cue": "number of"}}
+{"form": "t-count-078", "style": "reworded", "q": "What's the count of people hired by Angie Bolen?", "spans": {"people": ["Angie Bolen"], "steps": ["hired by"], "cue": "count"}}
+{"form": "t-count-078", "style": "casual-names", "q": "How many workers did Angela DeLuca have under her?", "spans": {"people": ["Angela DeLuca"], "steps": ["workers"], "cue": "How many"}}
+{"form": "t-count-078", "style": "free", "q": "Add up everyone who's ever been on Angie Bolen's payroll.", "spans": {"people": ["Angie Bolen"], "steps": ["payroll"], "cue": "Add up"}}
+{"form": "t-compare-032", "style": "plain", "q": "Does Paul Young or Karl Mayer have more kids in season 7?", "spans": {"people": ["Paul Young", "Karl Mayer"], "steps": ["kids"], "seasons": "season 7", "cue": "more"}}
+{"form": "t-compare-032", "style": "chatty", "q": "settle this for me, in season 7 who's got the bigger number of children, Karl Mayer or Paul Young?", "spans": {"people": ["Paul Young", "Karl Mayer"], "steps": ["children"], "seasons": "season 7", "cue": "the bigger"}}
+{"form": "t-compare-032", "style": "terse", "q": "paul young vs karl mayer more children season 7", "spans": {"people": ["paul young", "karl mayer"], "steps": ["children"], "seasons": "season 7", "cue": "more"}}
+{"form": "t-compare-032", "style": "reworded", "q": "Between Paul Young and Karl Mayer, whose count of sons and daughters is higher during the seventh season?", "spans": {"people": ["Paul Young", "Karl Mayer"], "steps": ["sons and daughters"], "seasons": "the seventh season", "cue": "higher"}}
+{"form": "t-compare-032", "style": "casual-names", "q": "who has more kids in s7, paul or karl?", "spans": {"people": ["paul", "karl"], "steps": ["kids"], "seasons": "s7", "cue": "more"}}
+{"form": "t-compare-032", "style": "free", "q": "Season 7: is Karl Mayer a parent to more people than Paul Young is, or is it the other way round?", "spans": {"people": ["Paul Young", "Karl Mayer"], "steps": ["parent to"], "seasons": "Season 7", "cue": "more"}}
+{"form": "t-common-019", "style": "plain", "q": "Who do Edie Britt and Martha Huber have in common?", "spans": {"people": ["Edie Britt", "Martha Huber"], "cue": "in common"}}
+{"form": "t-common-019", "style": "chatty", "q": "those two were thick as thieves early on, so who on the show is tied to both Edie Britt and Martha Huber in some way?", "spans": {"people": ["Edie Britt", "Martha Huber"], "cue": "both"}}
+{"form": "t-common-019", "style": "terse", "q": "edie britt martha huber shared connections", "spans": {"people": ["edie britt", "martha huber"], "cue": "shared"}}
+{"form": "t-common-019", "style": "reworded", "q": "Which people are linked to Martha Huber and to Edie Britt alike?", "spans": {"people": ["Edie Britt", "Martha Huber"], "cue": "alike"}}
+{"form": "t-common-019", "style": "casual-names", "q": "who do edie and mrs. huber both know?", "spans": {"people": ["edie", "mrs. huber"], "cue": "both"}}
+{"form": "t-common-019", "style": "free", "q": "Find the overlap between the people around Edie Britt and the people around Martha Huber.", "spans": {"people": ["Edie Britt", "Martha Huber"], "cue": "overlap"}}
+{"form": "t-common-025", "style": "plain", "q": "In seasons 5 through 7, which characters had ties to both Renee Perry and Karen McCluskey?", "spans": {"people": ["Renee Perry", "Karen McCluskey"], "seasons": "seasons 5 through 7", "cue": "both"}}
+{"form": "t-common-025", "style": "chatty", "q": "kind of an odd pairing I know, but from season 5 to season 7 who do Renee Perry and Karen McCluskey have in common, connection-wise?", "spans": {"people": ["Renee Perry", "Karen McCluskey"], "seasons": "season 5 to season 7", "cue": "in common"}}
+{"form": "t-common-025", "style": "terse", "q": "renee perry karen mccluskey mutual connections s5-7", "spans": {"people": ["renee perry", "karen mccluskey"], "seasons": "s5-7", "cue": "mutual"}}
+{"form": "t-common-025", "style": "reworded", "q": "Which people are shared between Karen McCluskey's circle and Renee Perry's, restricted to seasons five, six and seven?", "spans": {"people": ["Renee Perry", "Karen McCluskey"], "seasons": "seasons five, six and seven", "cue": "shared"}}
+{"form": "t-common-025", "style": "casual-names", "q": "who do renee and mrs mccluskey both have a connection to in seasons 5-7?", "spans": {"people": ["renee", "mrs mccluskey"], "seasons": "seasons 5-7", "cue": "both"}}
+{"form": "t-common-025", "style": "free", "q": "Seasons 5 to 7 only. List the people linked to Renee Perry who are also linked to Karen McCluskey.", "spans": {"people": ["Renee Perry", "Karen McCluskey"], "seasons": "Seasons 5 to 7", "cue": "also"}}
+{"form": "t-common-080", "style": "plain", "q": "Which people have a relationship with both Mike Delfino and Zach Young?", "spans": {"people": ["Mike Delfino", "Zach Young"], "cue": "both"}}
+{"form": "t-common-080", "style": "chatty", "q": "given their whole history I'd guess it's a long list, so who's connected to Mike Delfino and also to Zach Young?", "spans": {"people": ["Mike Delfino", "Zach Young"], "cue": "also"}}
+{"form": "t-common-080", "style": "terse", "q": "mike delfino zach young connections in common", "spans": {"people": ["mike delfino", "zach young"], "cue": "in common"}}
+{"form": "t-common-080", "style": "reworded", "q": "Who turns up in the circle of Zach Young and in that of Mike Delfino as well?", "spans": {"people": ["Mike Delfino", "Zach Young"], "cue": "as well"}}
+{"form": "t-common-080", "style": "casual-names", "q": "Which characters are mutual connections of Mike and Zachary?", "spans": {"people": ["Mike", "Zachary"], "cue": "mutual"}}
+{"form": "t-common-080", "style": "free", "q": "Mike Delfino knows a lot of people. So does Zach Young. Which ones are the same people?", "spans": {"people": ["Mike Delfino", "Zach Young"], "cue": "same"}}
+{"form": "t-common-088", "style": "plain", "q": "Who have both Andrew Van de Kamp and Sam Allen worked for?", "spans": {"people": ["Andrew Van de Kamp", "Sam Allen"], "steps": ["worked for"], "cue": "both"}}
+{"form": "t-common-088", "style": "chatty", "q": "ok so Andrew Van de Kamp and Sam Allen never exactly got along, but which employer did they have in common?", "spans": {"people": ["Andrew Van de Kamp", "Sam Allen"], "steps": ["employer"], "cue": "in common"}}
+{"form": "t-common-088", "style": "terse", "q": "andrew van de kamp sam allen same boss", "spans": {"people": ["andrew van de kamp", "sam allen"], "steps": ["boss"], "cue": "same"}}
+{"form": "t-common-088", "style": "reworded", "q": "By which people were Sam Allen and Andrew Van de Kamp each employed?", "spans": {"people": ["Andrew Van de Kamp", "Sam Allen"], "steps": ["employed"], "cue": "each"}}
+{"form": "t-common-088", "style": "casual-names", "q": "which bosses did andrew and sam share?", "spans": {"people": ["andrew", "sam"], "steps": ["bosses"], "cue": "share"}}
+{"form": "t-common-088", "style": "free", "q": "Show me anyone who was the boss of Andrew Van de Kamp and of Sam Allen too.", "spans": {"people": ["Andrew Van de Kamp", "Sam Allen"], "steps": ["boss of"], "cue": "too"}}
+{"form": "t-pair-002", "style": "plain", "q": "What is the relationship between Lynette Scavo and Irina Korsakov?", "spans": {"people": ["Lynette Scavo", "Irina Korsakov"]}}
+{"form": "t-pair-002", "style": "chatty", "q": "I only half remember this storyline, so remind me, what do Lynette Scavo and Irina Korsakov have to do with each other?", "spans": {"people": ["Lynette Scavo", "Irina Korsakov"]}}
+{"form": "t-pair-002", "style": "terse", "q": "lynette scavo irina korsakov relationship", "spans": {"people": ["lynette scavo", "irina korsakov"]}}
+{"form": "t-pair-002", "style": "reworded", "q": "In what ways is Irina Korsakov tied to Lynette Scavo?", "spans": {"people": ["Lynette Scavo", "Irina Korsakov"]}}
+{"form": "t-pair-002", "style": "casual-names", "q": "how does mrs. scavo know irina?", "spans": {"people": ["mrs. scavo", "irina"]}}
+{"form": "t-pair-002", "style": "free", "q": "Lynette Scavo and Irina Korsakov. What's the link?", "spans": {"people": ["Lynette Scavo", "Irina Korsakov"]}}
+{"form": "t-pair-010", "style": "plain", "q": "How do Eddie Orlofsky and Danny Bolen know each other?", "spans": {"people": ["Eddie Orlofsky", "Danny Bolen"]}}
+{"form": "t-pair-010", "style": "chatty", "q": "been a while since I watched that season, what exactly is the deal between Eddie Orlofsky and Danny Bolen?", "spans": {"people": ["Eddie Orlofsky", "Danny Bolen"]}}
+{"form": "t-pair-010", "style": "terse", "q": "eddie orlofsky danny bolen connection", "spans": {"people": ["eddie orlofsky", "danny bolen"]}}
+{"form": "t-pair-010", "style": "reworded", "q": "What ties exist linking Danny Bolen with Eddie Orlofsky?", "spans": {"people": ["Eddie Orlofsky", "Danny Bolen"]}}
+{"form": "t-pair-010", "style": "casual-names", "q": "what's eddie to danny?", "spans": {"people": ["eddie", "danny"]}}
+{"form": "t-pair-010", "style": "free", "q": "Pull up whatever there is between Eddie Orlofsky and Danny Bolen.", "spans": {"people": ["Eddie Orlofsky", "Danny Bolen"]}}
+{"form": "t-pair-012", "style": "plain", "q": "What connects Paul Young and Mike Delfino?", "spans": {"people": ["Paul Young", "Mike Delfino"]}}
+{"form": "t-pair-012", "style": "chatty", "q": "so there's obviously history there, but what's the actual relationship between Paul Young and Mike Delfino on the show?", "spans": {"people": ["Paul Young", "Mike Delfino"]}}
+{"form": "t-pair-012", "style": "terse", "q": "paul young mike delfino how connected", "spans": {"people": ["paul young", "mike delfino"]}}
+{"form": "t-pair-012", "style": "reworded", "q": "Mike Delfino is linked to Paul Young in which ways?", "spans": {"people": ["Paul Young", "Mike Delfino"]}}
+{"form": "t-pair-012", "style": "casual-names", "q": "whats the connection between paul and mike", "spans": {"people": ["paul", "mike"]}}
+{"form": "t-pair-012", "style": "free", "q": "Paul Young, Mike Delfino: explain their relationship to me.", "spans": {"people": ["Paul Young", "Mike Delfino"]}}

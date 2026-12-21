@@ -1,0 +1,72 @@
+{"form": "v-hop-006", "style": "plain", "q": "Which people has Zach Young killed?", "spans": {"people": ["Zach Young"], "steps": ["killed"]}}
+{"form": "v-hop-006", "style": "chatty", "q": "my jaw is on the floor after tonight's episode, so tell me, who does Zach Young end up killing over the whole show?", "spans": {"people": ["Zach Young"], "steps": ["killing"]}}
+{"form": "v-hop-006", "style": "terse", "q": "zach young kills", "spans": {"people": ["zach young"], "steps": ["kills"]}}
+{"form": "v-hop-006", "style": "reworded", "q": "Whose death was the work of Zach Young?", "spans": {"people": ["Zach Young"], "steps": ["death was the work of"]}}
+{"form": "v-hop-006", "style": "casual-names", "q": "who did zachary kill", "spans": {"people": ["zachary"], "steps": ["kill"]}}
+{"form": "v-hop-006", "style": "free", "q": "Trivia for my watch party: Zach Young is a killer. Of whom?", "spans": {"people": ["Zach Young"], "steps": ["killer"]}}
+{"form": "v-hop-050", "style": "plain", "q": "Who are the sons and daughters of Dave Williams?", "spans": {"people": ["Dave Williams"], "steps": ["sons and daughters"]}}
+{"form": "v-hop-050", "style": "chatty", "q": "he never talks about his past at first, which makes me wonder, does Dave Williams have any children and what are their names?", "spans": {"people": ["Dave Williams"], "steps": ["children"]}}
+{"form": "v-hop-050", "style": "terse", "q": "dave williams offspring", "spans": {"people": ["dave williams"], "steps": ["offspring"]}}
+{"form": "v-hop-050", "style": "reworded", "q": "To which characters is Dave Williams a father or stepfather?", "spans": {"people": ["Dave Williams"], "steps": ["a father or stepfather"]}}
+{"form": "v-hop-050", "style": "casual-names", "q": "who are david dash's kids", "spans": {"people": ["david dash"], "steps": ["kids"]}}
+{"form": "v-hop-050", "style": "free", "q": "I'd like the names of anyone Dave Williams is a parent to, step or adopted included.", "spans": {"people": ["Dave Williams"], "steps": ["a parent to"]}}
+{"form": "v-hop-059", "style": "plain", "q": "Who are Renee Perry's mother and father?", "spans": {"people": ["Renee Perry"], "steps": ["mother and father"]}}
+{"form": "v-hop-059", "style": "chatty", "q": "she talks about her childhood once or twice, I think. what are the names of Renee Perry's parents, if the show ever gives them?", "spans": {"people": ["Renee Perry"], "steps": ["parents"]}}
+{"form": "v-hop-059", "style": "terse", "q": "renee perry mom dad", "spans": {"people": ["renee perry"], "steps": ["mom dad"]}}
+{"form": "v-hop-059", "style": "reworded", "q": "Which characters does Renee Perry call mother or father, counting step-parents?", "spans": {"people": ["Renee Perry"], "steps": ["mother or father"]}}
+{"form": "v-hop-059", "style": "casual-names", "q": "renee's parents?", "spans": {"people": ["renee"], "steps": ["parents"]}}
+{"form": "v-hop-059", "style": "free", "q": "Renee Perry is somebody's daughter. Whose?", "spans": {"people": ["Renee Perry"], "steps": ["somebody's daughter"]}}
+{"form": "v-hop-086", "style": "plain", "q": "Which characters are Gloria Hodge's kids?", "spans": {"people": ["Gloria Hodge"], "steps": ["kids"]}}
+{"form": "v-hop-086", "style": "chatty", "q": "that woman is terrifying, honestly. who has the bad luck of being Gloria Hodge's child?", "spans": {"people": ["Gloria Hodge"], "steps": ["child"]}}
+{"form": "v-hop-086", "style": "terse", "q": "gloria hodge son daughter", "spans": {"people": ["gloria hodge"], "steps": ["son daughter"]}}
+{"form": "v-hop-086", "style": "reworded", "q": "Who calls Gloria Hodge mother or stepmother?", "spans": {"people": ["Gloria Hodge"], "steps": ["mother or stepmother"]}}
+{"form": "v-hop-086", "style": "casual-names", "q": "gloria's children, who are they", "spans": {"people": ["gloria"], "steps": ["children"]}}
+{"form": "v-hop-086", "style": "free", "q": "Hey, quick lookup: the offspring of Gloria Hodge.", "spans": {"people": ["Gloria Hodge"], "steps": ["offspring"]}}
+{"form": "v-hop-091", "style": "plain", "q": "Who was Adam Mayfair married to in seasons 7 and 8?", "spans": {"people": ["Adam Mayfair"], "steps": ["married to"], "seasons": "seasons 7 and 8"}}
+{"form": "v-hop-091", "style": "chatty", "q": "he's long gone by then as far as I remember, but whose husband is Adam Mayfair on record as being from season 7 on, if anybody's?", "spans": {"people": ["Adam Mayfair"], "steps": ["husband"], "seasons": "season 7 on"}}
+{"form": "v-hop-091", "style": "terse", "q": "adam mayfair spouse s7-8", "spans": {"people": ["adam mayfair"], "steps": ["spouse"], "seasons": "s7-8"}}
+{"form": "v-hop-091", "style": "reworded", "q": "After season 6, with whom did Adam Mayfair share a marriage?", "spans": {"people": ["Adam Mayfair"], "steps": ["share a marriage"], "seasons": "After season 6"}}
+{"form": "v-hop-091", "style": "casual-names", "q": "who's dr. mayfair's wife in the last two seasons", "spans": {"people": ["dr. mayfair"], "steps": ["wife"], "seasons": "the last two seasons"}}
+{"form": "v-hop-091", "style": "free", "q": "Seasons seven and eight only. Adam Mayfair's husbands or wives. Got any?", "spans": {"people": ["Adam Mayfair"], "steps": ["husbands or wives"], "seasons": "Seasons seven and eight"}}
+{"form": "v-hop-102", "style": "plain", "q": "Who is Alma Hodge divorced from?", "spans": {"people": ["Alma Hodge"], "steps": ["divorced from"]}}
+{"form": "v-hop-102", "style": "chatty", "q": "I only caught the tail end of her storyline, so fill me in, who are Alma Hodge's ex-husbands?", "spans": {"people": ["Alma Hodge"], "steps": ["ex-husbands"]}}
+{"form": "v-hop-102", "style": "terse", "q": "alma hodge ex spouse", "spans": {"people": ["alma hodge"], "steps": ["ex spouse"]}}
+{"form": "v-hop-102", "style": "reworded", "q": "Which people did Alma Hodge legally split from?", "spans": {"people": ["Alma Hodge"], "steps": ["legally split from"]}}
+{"form": "v-hop-102", "style": "casual-names", "q": "who did alma divorce", "spans": {"people": ["alma"], "steps": ["divorce"]}}
+{"form": "v-hop-102", "style": "free", "q": "Alma Hodge has a former husband or wife somewhere. Who?", "spans": {"people": ["Alma Hodge"], "steps": ["former husband or wife"]}}
+{"form": "v-hop-105", "style": "plain", "q": "Which people were employed by Justin?", "spans": {"people": ["Justin"], "steps": ["employed by"]}}
+{"form": "v-hop-105", "style": "chatty", "q": "probably nobody, since he's just a teenager, but who, if anyone, did work for Justin at some point?", "spans": {"people": ["Justin"], "steps": ["work for"]}}
+{"form": "v-hop-105", "style": "terse", "q": "justin employees", "spans": {"people": ["justin"], "steps": ["employees"]}}
+{"form": "v-hop-105", "style": "reworded", "q": "Who has ever had Justin as a boss?", "spans": {"people": ["Justin"], "steps": ["as a boss"]}}
+{"form": "v-hop-105", "style": "casual-names", "q": "who did justin have working under him", "spans": {"people": ["justin"], "steps": ["working under"]}}
+{"form": "v-hop-105", "style": "free", "q": "Show me Justin's staff, if he ever had any.", "spans": {"people": ["Justin"], "steps": ["staff"]}}
+{"form": "v-hop-110", "style": "plain", "q": "Who has Nina Fletcher dated or had an affair with?", "spans": {"people": ["Nina Fletcher"], "steps": ["dated or had an affair with"]}}
+{"form": "v-hop-110", "style": "chatty", "q": "she's all business in the office scenes, but there's that one storyline... who was Nina Fletcher romantically mixed up with?", "spans": {"people": ["Nina Fletcher"], "steps": ["romantically mixed up with"]}}
+{"form": "v-hop-110", "style": "terse", "q": "nina fletcher love interests", "spans": {"people": ["nina fletcher"], "steps": ["love interests"]}}
+{"form": "v-hop-110", "style": "reworded", "q": "Which people shared a romance, open or secret, with Nina Fletcher?", "spans": {"people": ["Nina Fletcher"], "steps": ["shared a romance"]}}
+{"form": "v-hop-110", "style": "casual-names", "q": "who's nina been hooking up with or seeing", "spans": {"people": ["nina"], "steps": ["hooking up with or seeing"]}}
+{"form": "v-hop-110", "style": "free", "q": "Nina Fletcher's romantic history, please. Just the names.", "spans": {"people": ["Nina Fletcher"], "steps": ["romantic history"]}}
+{"form": "v-hop-146", "style": "plain", "q": "Who were Nina Fletcher's employees?", "spans": {"people": ["Nina Fletcher"], "steps": ["employees"]}}
+{"form": "v-hop-146", "style": "chatty", "q": "she's the boss from hell in those episodes, lol. who actually had to work under Nina Fletcher?", "spans": {"people": ["Nina Fletcher"], "steps": ["work under"]}}
+{"form": "v-hop-146", "style": "terse", "q": "nina fletcher staff", "spans": {"people": ["nina fletcher"], "steps": ["staff"]}}
+{"form": "v-hop-146", "style": "reworded", "q": "Which characters reported to Nina Fletcher on the job?", "spans": {"people": ["Nina Fletcher"], "steps": ["reported to"]}}
+{"form": "v-hop-146", "style": "casual-names", "q": "who worked for nina?", "spans": {"people": ["nina"], "steps": ["worked for"]}}
+{"form": "v-hop-146", "style": "free", "q": "Nina Fletcher was in charge of people at work. Which people?", "spans": {"people": ["Nina Fletcher"], "steps": ["in charge of"]}}
+{"form": "v-hop-148", "style": "plain", "q": "Who did Eddie Orlofsky work with?", "spans": {"people": ["Eddie Orlofsky"], "steps": ["work with"]}}
+{"form": "v-hop-148", "style": "chatty", "q": "I know he has a job at some point, so I'm wondering who's listed as Eddie Orlofsky's coworkers, if anybody?", "spans": {"people": ["Eddie Orlofsky"], "steps": ["coworkers"]}}
+{"form": "v-hop-148", "style": "terse", "q": "eddie orlofsky colleagues", "spans": {"people": ["eddie orlofsky"], "steps": ["colleagues"]}}
+{"form": "v-hop-148", "style": "reworded", "q": "Which characters shared a job or a business with Eddie Orlofsky?", "spans": {"people": ["Eddie Orlofsky"], "steps": ["shared a job or a business with"]}}
+{"form": "v-hop-148", "style": "casual-names", "q": "eddie's workmates, anyone?", "spans": {"people": ["eddie"], "steps": ["workmates"]}}
+{"form": "v-hop-148", "style": "free", "q": "Look up business partners and co-workers for Eddie Orlofsky.", "spans": {"people": ["Eddie Orlofsky"], "steps": ["business partners and co-workers"]}}
+{"form": "v-chain2-015", "style": "plain", "q": "Who did Lucy Lindquist's mother and father marry?", "spans": {"people": ["Lucy Lindquist"], "steps": ["mother and father", "marry"]}}
+{"form": "v-chain2-015", "style": "chatty", "q": "I'm trying to untangle that side of the family tree: who are all the husbands and wives Lucy Lindquist's parents have had?", "spans": {"people": ["Lucy Lindquist"], "steps": ["parents", "husbands and wives"]}}
+{"form": "v-chain2-015", "style": "terse", "q": "lucy lindquist parents spouses", "spans": {"people": ["lucy lindquist"], "steps": ["parents", "spouses"]}}
+{"form": "v-chain2-015", "style": "reworded", "q": "Which people were wed at some time to a parent or step-parent of Lucy Lindquist?", "spans": {"people": ["Lucy Lindquist"], "steps": ["a parent or step-parent", "wed"]}}
+{"form": "v-chain2-015", "style": "casual-names", "q": "who were lucy lindquist's folks married to", "spans": {"people": ["lucy lindquist"], "steps": ["folks", "married to"]}}
+{"form": "v-chain2-015", "style": "free", "q": "Lucy Lindquist has a mom and a dad. Each of them has been married. I want the spouses.", "spans": {"people": ["Lucy Lindquist"], "steps": ["mom and a dad", "spouses"]}}
+{"form": "v-chain2-023", "style": "plain", "q": "In the first six seasons, who did Katherine Mayfair's friends date or have affairs with?", "spans": {"people": ["Katherine Mayfair"], "steps": ["friends", "date or have affairs with"], "seasons": "the first six seasons"}}
+{"form": "v-chain2-023", "style": "chatty", "q": "her friends get around, don't they. from season 1 through season 6, who were the love interests of Katherine Mayfair's pals?", "spans": {"people": ["Katherine Mayfair"], "steps": ["pals", "love interests"], "seasons": "season 1 through season 6"}}
+{"form": "v-chain2-023", "style": "terse", "q": "katherine mayfair friends romantic partners s1-6", "spans": {"people": ["katherine mayfair"], "steps": ["friends", "romantic partners"], "seasons": "s1-6"}}
+{"form": "v-chain2-023", "style": "reworded", "q": "Before season 7, which people were romantically attached to someone Katherine Mayfair counted as a friend?", "spans": {"people": ["Katherine Mayfair"], "steps": ["a friend", "romantically attached to"], "seasons": "Before season 7"}}
+{"form": "v-chain2-023", "style": "casual-names", "q": "who were kathy's friends involved with romantically in seasons 1 to 6", "spans": {"people": ["kathy"], "steps": ["friends", "involved with romantically"], "seasons": "seasons 1 to 6"}}
+{"form": "v-chain2-023", "style": "free", "q": "Seasons one to six. Take the people Katherine Mayfair is friendly with and list their flames and flings.", "spans": {"people": ["Katherine Mayfair"], "steps": ["friendly with", "flames and flings"], "seasons": "Seasons one to six"}}

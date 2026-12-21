@@ -1,0 +1,72 @@
+{"form": "v-hop-004", "style": "plain", "q": "Who was Angie Bolen friends with in season 5?", "spans": {"people": ["Angie Bolen"], "steps": ["friends with"], "seasons": "season 5"}}
+{"form": "v-hop-004", "style": "chatty", "q": "I can't remember exactly when she moves in, but humour me: who were Angie Bolen's friends during season five?", "spans": {"people": ["Angie Bolen"], "steps": ["friends"], "seasons": "season five"}}
+{"form": "v-hop-004", "style": "terse", "q": "angie bolen friends s5", "spans": {"people": ["angie bolen"], "steps": ["friends"], "seasons": "s5"}}
+{"form": "v-hop-004", "style": "reworded", "q": "In the fifth season, which characters did Angie Bolen count as friends?", "spans": {"people": ["Angie Bolen"], "steps": ["count as friends"], "seasons": "the fifth season"}}
+{"form": "v-hop-004", "style": "casual-names", "q": "who were angela deluca's pals in season 5", "spans": {"people": ["angela deluca"], "steps": ["pals"], "seasons": "season 5"}}
+{"form": "v-hop-004", "style": "free", "q": "Season 5 only, please. Angie Bolen's friendships: who's listed?", "spans": {"people": ["Angie Bolen"], "steps": ["friendships"], "seasons": "Season 5"}}
+{"form": "v-hop-009", "style": "plain", "q": "Who did Wayne Davis go out with?", "spans": {"people": ["Wayne Davis"], "steps": ["go out with"]}}
+{"form": "v-hop-009", "style": "chatty", "q": "all I know about him is the awful marriage, so who has Wayne Davis ever dated?", "spans": {"people": ["Wayne Davis"], "steps": ["dated"]}}
+{"form": "v-hop-009", "style": "terse", "q": "wayne davis dating history", "spans": {"people": ["wayne davis"], "steps": ["dating"]}}
+{"form": "v-hop-009", "style": "reworded", "q": "Who were the girlfriends or boyfriends of Wayne Davis?", "spans": {"people": ["Wayne Davis"], "steps": ["girlfriends or boyfriends"]}}
+{"form": "v-hop-009", "style": "casual-names", "q": "who's wayne dated", "spans": {"people": ["wayne"], "steps": ["dated"]}}
+{"form": "v-hop-009", "style": "free", "q": "Not his marriage, just dating: any names on file for Wayne Davis?", "spans": {"people": ["Wayne Davis"], "steps": ["dating"]}}
+{"form": "v-hop-042", "style": "plain", "q": "Who did Harvey Bigsby have affairs with in seasons 6 and 7?", "spans": {"people": ["Harvey Bigsby"], "steps": ["have affairs with"], "seasons": "seasons 6 and 7"}}
+{"form": "v-hop-042", "style": "chatty", "q": "I lost track of him after his big episode, but for the record who was Harvey Bigsby cheating with in season 6 and season 7?", "spans": {"people": ["Harvey Bigsby"], "steps": ["cheating with"], "seasons": "season 6 and season 7"}}
+{"form": "v-hop-042", "style": "terse", "q": "harvey bigsby affair partners s6-7", "spans": {"people": ["harvey bigsby"], "steps": ["affair partners"], "seasons": "s6-7"}}
+{"form": "v-hop-042", "style": "reworded", "q": "Across the sixth and seventh seasons, with whom was Harvey Bigsby unfaithful?", "spans": {"people": ["Harvey Bigsby"], "steps": ["unfaithful"], "seasons": "the sixth and seventh seasons"}}
+{"form": "v-hop-042", "style": "casual-names", "q": "who was harvey fooling around with in seasons 6 & 7", "spans": {"people": ["harvey"], "steps": ["fooling around with"], "seasons": "seasons 6 & 7"}}
+{"form": "v-hop-042", "style": "free", "q": "Seasons six and seven. Harvey Bigsby. Extramarital partners, if there were any.", "spans": {"people": ["Harvey Bigsby"], "steps": ["Extramarital partners"], "seasons": "Seasons six and seven"}}
+{"form": "v-hop-052", "style": "plain", "q": "Who, if anyone, killed Justin?", "spans": {"people": ["Justin"], "steps": ["killed"]}}
+{"form": "v-hop-052", "style": "chatty", "q": "he just sort of drops out of the show, which made me wonder, was Justin killed by someone and who?", "spans": {"people": ["Justin"], "steps": ["killed by"]}}
+{"form": "v-hop-052", "style": "terse", "q": "justin killed by", "spans": {"people": ["justin"], "steps": ["killed by"]}}
+{"form": "v-hop-052", "style": "reworded", "q": "Is anyone recorded as the killer of Justin, and who?", "spans": {"people": ["Justin"], "steps": ["the killer of"]}}
+{"form": "v-hop-052", "style": "casual-names", "q": "who offed justin, anybody?", "spans": {"people": ["justin"], "steps": ["offed"]}}
+{"form": "v-hop-052", "style": "free", "q": "Justin: murdered or not? If so, name whoever did it.", "spans": {"people": ["Justin"], "steps": ["murdered"]}}
+{"form": "v-hop-063", "style": "plain", "q": "Who are the sons and daughters of Orson Hodge?", "spans": {"people": ["Orson Hodge"], "steps": ["sons and daughters"]}}
+{"form": "v-hop-063", "style": "chatty", "q": "I want to get the family tree right, so who counts as Orson Hodge's kids, stepkids included?", "spans": {"people": ["Orson Hodge"], "steps": ["kids"]}}
+{"form": "v-hop-063", "style": "terse", "q": "orson hodge children", "spans": {"people": ["orson hodge"], "steps": ["children"]}}
+{"form": "v-hop-063", "style": "reworded", "q": "To which characters is Orson Hodge a father or stepfather?", "spans": {"people": ["Orson Hodge"], "steps": ["a father or stepfather"]}}
+{"form": "v-hop-063", "style": "casual-names", "q": "who are dr orson's kids", "spans": {"people": ["dr orson"], "steps": ["kids"]}}
+{"form": "v-hop-063", "style": "free", "q": "One generation down from Orson Hodge, adopted and step included. Who?", "spans": {"people": ["Orson Hodge"], "steps": ["One generation down"]}}
+{"form": "v-hop-096", "style": "plain", "q": "Who has Mike Delfino been connected to through work?", "spans": {"people": ["Mike Delfino"], "steps": ["connected to through work"]}}
+{"form": "v-hop-096", "style": "chatty", "q": "plumbers meet everybody, so who did Mike Delfino have a working relationship with over the years?", "spans": {"people": ["Mike Delfino"], "steps": ["working relationship"]}}
+{"form": "v-hop-096", "style": "terse", "q": "mike delfino work contacts", "spans": {"people": ["mike delfino"], "steps": ["work contacts"]}}
+{"form": "v-hop-096", "style": "reworded", "q": "Which characters were employers, employees, colleagues or professional contacts of Mike Delfino?", "spans": {"people": ["Mike Delfino"], "steps": ["employers, employees, colleagues or professional contacts"]}}
+{"form": "v-hop-096", "style": "casual-names", "q": "who does mr delfino know thru work", "spans": {"people": ["mr delfino"], "steps": ["know thru work"]}}
+{"form": "v-hop-096", "style": "free", "q": "Mike Delfino on the job: bosses, hired hands, coworkers, the professionals he dealt with. Everyone, please.", "spans": {"people": ["Mike Delfino"], "steps": ["bosses, hired hands, coworkers, the professionals he dealt with"]}}
+{"form": "v-hop-103", "style": "plain", "q": "Who, if anyone, killed Addison Prudy?", "spans": {"people": ["Addison Prudy"], "steps": ["killed"]}}
+{"form": "v-hop-103", "style": "chatty", "q": "I honestly can't remember what became of him, so who would the killer of Addison Prudy be, if there is one?", "spans": {"people": ["Addison Prudy"], "steps": ["killer"]}}
+{"form": "v-hop-103", "style": "terse", "q": "addison prudy killer", "spans": {"people": ["addison prudy"], "steps": ["killer"]}}
+{"form": "v-hop-103", "style": "reworded", "q": "By which character, if any, was Addison Prudy slain?", "spans": {"people": ["Addison Prudy"], "steps": ["slain"]}}
+{"form": "v-hop-103", "style": "casual-names", "q": "who killed addison, anyone?", "spans": {"people": ["addison"], "steps": ["killed"]}}
+{"form": "v-hop-103", "style": "free", "q": "Look up Addison Prudy under 'killed by'. What's there?", "spans": {"people": ["Addison Prudy"], "steps": ["killed by"]}}
+{"form": "v-hop-141", "style": "plain", "q": "Who were Ben Faulkner's friends in seasons 1 through 7?", "spans": {"people": ["Ben Faulkner"], "steps": ["friends"], "seasons": "seasons 1 through 7"}}
+{"form": "v-hop-141", "style": "chatty", "q": "I only really picture him in the last stretch, but who was Ben Faulkner friends with before season 8?", "spans": {"people": ["Ben Faulkner"], "steps": ["friends with"], "seasons": "before season 8"}}
+{"form": "v-hop-141", "style": "terse", "q": "ben faulkner friends s1-7", "spans": {"people": ["ben faulkner"], "steps": ["friends"], "seasons": "s1-7"}}
+{"form": "v-hop-141", "style": "reworded", "q": "Across the first seven seasons, which characters were friends to Ben Faulkner?", "spans": {"people": ["Ben Faulkner"], "steps": ["friends to"], "seasons": "the first seven seasons"}}
+{"form": "v-hop-141", "style": "casual-names", "q": "who were ben's mates in seasons 1-7", "spans": {"people": ["ben"], "steps": ["mates"], "seasons": "seasons 1-7"}}
+{"form": "v-hop-141", "style": "free", "q": "Seasons one to seven only. Who did Ben Faulkner have as a friend?", "spans": {"people": ["Ben Faulkner"], "steps": ["a friend"], "seasons": "Seasons one to seven"}}
+{"form": "v-chain2-003", "style": "plain", "q": "Who else is a parent of Richard Watson's children?", "spans": {"people": ["Richard Watson"], "steps": ["children", "a parent of"]}}
+{"form": "v-chain2-003", "style": "chatty", "q": "I'm piecing that family together, so who are the moms and dads of the kids Richard Watson has?", "spans": {"people": ["Richard Watson"], "steps": ["kids", "moms and dads"]}}
+{"form": "v-chain2-003", "style": "terse", "q": "richard watson kids parents", "spans": {"people": ["richard watson"], "steps": ["kids", "parents"]}}
+{"form": "v-chain2-003", "style": "reworded", "q": "Which characters share parenthood of a son or daughter of Richard Watson?", "spans": {"people": ["Richard Watson"], "steps": ["son or daughter", "parenthood"]}}
+{"form": "v-chain2-003", "style": "casual-names", "q": "who's the other parent of richard watson's kids", "spans": {"people": ["richard watson"], "steps": ["kids", "parent"]}}
+{"form": "v-chain2-003", "style": "free", "q": "Richard Watson has offspring. Each of them has parents on record. Leaving him aside, who are they?", "spans": {"people": ["Richard Watson"], "steps": ["offspring", "parents"]}}
+{"form": "v-chain2-021", "style": "plain", "q": "Who are the parents of the people Mike Delfino dated or had an affair with?", "spans": {"people": ["Mike Delfino"], "steps": ["dated or had an affair with", "parents"]}}
+{"form": "v-chain2-021", "style": "chatty", "q": "meeting the family can't always have been fun, so who are the mothers and fathers of Mike Delfino's romantic partners?", "spans": {"people": ["Mike Delfino"], "steps": ["romantic partners", "mothers and fathers"]}}
+{"form": "v-chain2-021", "style": "terse", "q": "mike delfino romantic partners parents", "spans": {"people": ["mike delfino"], "steps": ["romantic partners", "parents"]}}
+{"form": "v-chain2-021", "style": "reworded", "q": "Which characters parented someone romantically involved with Mike Delfino?", "spans": {"people": ["Mike Delfino"], "steps": ["romantically involved with", "parented"]}}
+{"form": "v-chain2-021", "style": "casual-names", "q": "who are the folks of the people mike dated or had flings with", "spans": {"people": ["mike"], "steps": ["dated or had flings with", "folks"]}}
+{"form": "v-chain2-021", "style": "free", "q": "Everyone Mike Delfino had a romance with: I'm after their moms, dads, step-parents.", "spans": {"people": ["Mike Delfino"], "steps": ["had a romance with", "moms, dads, step-parents"]}}
+{"form": "v-chain2-047", "style": "plain", "q": "Who was killed by the parents of Lily?", "spans": {"people": ["Lily"], "steps": ["parents", "killed by"]}}
+{"form": "v-chain2-047", "style": "chatty", "q": "she's such a small part of the story, and yet I wonder who the mother or father of Lily killed?", "spans": {"people": ["Lily"], "steps": ["mother or father", "killed"]}}
+{"form": "v-chain2-047", "style": "terse", "q": "lily parents victims", "spans": {"people": ["lily"], "steps": ["parents", "victims"]}}
+{"form": "v-chain2-047", "style": "reworded", "q": "Which characters were slain by someone who was a parent, adoptive or otherwise, to Lily?", "spans": {"people": ["Lily"], "steps": ["a parent, adoptive or otherwise, to", "slain by"]}}
+{"form": "v-chain2-047", "style": "casual-names", "q": "who did baby lily's mom and dad kill", "spans": {"people": ["baby lily"], "steps": ["mom and dad", "kill"]}}
+{"form": "v-chain2-047", "style": "free", "q": "Lily's parents of any kind. Any killing by them. The victims' names.", "spans": {"people": ["Lily"], "steps": ["parents", "killing"]}}
+{"form": "v-chain2-081", "style": "plain", "q": "Who have the parents of Lynette Scavo been married to?", "spans": {"people": ["Lynette Scavo"], "steps": ["parents", "married to"]}}
+{"form": "v-chain2-081", "style": "chatty", "q": "I can never keep her family straight, so who were Lynette Scavo's parents married to over the years?", "spans": {"people": ["Lynette Scavo"], "steps": ["parents", "married to"]}}
+{"form": "v-chain2-081", "style": "terse", "q": "lynette scavo parents spouses", "spans": {"people": ["lynette scavo"], "steps": ["parents", "spouses"]}}
+{"form": "v-chain2-081", "style": "reworded", "q": "Which characters were husband or wife to a mother or father of Lynette Scavo?", "spans": {"people": ["Lynette Scavo"], "steps": ["a mother or father", "husband or wife to"]}}
+{"form": "v-chain2-081", "style": "casual-names", "q": "who did mrs scavo's mom and dad marry", "spans": {"people": ["mrs scavo"], "steps": ["mom and dad", "marry"]}}
+{"form": "v-chain2-081", "style": "free", "q": "Take Lynette Scavo's parents, step-parents too. Now list every spouse any of them ever had.", "spans": {"people": ["Lynette Scavo"], "steps": ["parents", "spouse"]}}

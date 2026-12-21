@@ -1,0 +1,72 @@
+{"form": "t-common-057", "style": "plain", "q": "Which people did Karl Mayer and Carolyn Bigsby both have as enemies?", "spans": {"people": ["Karl Mayer", "Carolyn Bigsby"], "steps": ["enemies"], "cue": "both"}}
+{"form": "t-common-057", "style": "chatty", "q": "funny pairing I know, but I'm wondering who managed to get on the bad side of both Karl Mayer and Carolyn Bigsby?", "spans": {"people": ["Karl Mayer", "Carolyn Bigsby"], "steps": ["on the bad side of"], "cue": "both"}}
+{"form": "t-common-057", "style": "terse", "q": "karl mayer carolyn bigsby common enemies", "spans": {"people": ["karl mayer", "carolyn bigsby"], "steps": ["enemies"], "cue": "common"}}
+{"form": "t-common-057", "style": "reworded", "q": "Who was a mutual adversary of Karl Mayer and Carolyn Bigsby?", "spans": {"people": ["Karl Mayer", "Carolyn Bigsby"], "steps": ["adversary"], "cue": "mutual"}}
+{"form": "t-common-057", "style": "casual-names", "q": "who did karl and mrs. bigsby both feud with?", "spans": {"people": ["karl", "mrs. bigsby"], "steps": ["feud with"], "cue": "both"}}
+{"form": "t-common-057", "style": "free", "q": "Find me the foes Karl Mayer shares with Carolyn Bigsby.", "spans": {"people": ["Karl Mayer", "Carolyn Bigsby"], "steps": ["foes"], "cue": "shares"}}
+{"form": "t-common-065", "style": "plain", "q": "Who is related to both Julie Mayer and Lynette Scavo?", "spans": {"people": ["Julie Mayer", "Lynette Scavo"], "steps": ["related to"], "cue": "both"}}
+{"form": "t-common-065", "style": "chatty", "q": "ok so I think those two households end up tied together somehow, so who's a relative that Julie Mayer and Lynette Scavo have in common?", "spans": {"people": ["Julie Mayer", "Lynette Scavo"], "steps": ["relative"], "cue": "in common"}}
+{"form": "t-common-065", "style": "terse", "q": "julie mayer lynette scavo shared relatives", "spans": {"people": ["julie mayer", "lynette scavo"], "steps": ["relatives"], "cue": "shared"}}
+{"form": "t-common-065", "style": "reworded", "q": "Which family members are common to Julie Mayer and Lynette Scavo?", "spans": {"people": ["Julie Mayer", "Lynette Scavo"], "steps": ["family members"], "cue": "common to"}}
+{"form": "t-common-065", "style": "casual-names", "q": "which relatives do julie and lynette both have?", "spans": {"people": ["julie", "lynette"], "steps": ["relatives"], "cue": "both"}}
+{"form": "t-common-065", "style": "free", "q": "Julie Mayer's kin and Lynette Scavo's kin: who shows up on both sides?", "spans": {"people": ["Julie Mayer", "Lynette Scavo"], "steps": ["kin"], "cue": "both"}}
+{"form": "t-pair-019", "style": "plain", "q": "What is the relationship between Maisy Gibbons and Bree Van de Kamp?", "spans": {"people": ["Maisy Gibbons", "Bree Van de Kamp"]}}
+{"form": "t-pair-019", "style": "chatty", "q": "I only half remember her, so remind me, what did Maisy Gibbons and Bree Van de Kamp have to do with each other?", "spans": {"people": ["Maisy Gibbons", "Bree Van de Kamp"]}}
+{"form": "t-pair-019", "style": "terse", "q": "maisy gibbons bree van de kamp connection", "spans": {"people": ["maisy gibbons", "bree van de kamp"]}}
+{"form": "t-pair-019", "style": "reworded", "q": "In what ways are Maisy Gibbons and Bree Van de Kamp linked to one another?", "spans": {"people": ["Maisy Gibbons", "Bree Van de Kamp"]}}
+{"form": "t-pair-019", "style": "casual-names", "q": "how do maisy and bree know each other?", "spans": {"people": ["maisy", "bree"]}}
+{"form": "t-pair-019", "style": "free", "q": "Maisy Gibbons. Bree Van de Kamp. What's the story between those two?", "spans": {"people": ["Maisy Gibbons", "Bree Van de Kamp"]}}
+{"form": "t-pair-029", "style": "plain", "q": "What connection is there between Lynette Scavo and Eli Scruggs in season 6?", "spans": {"people": ["Lynette Scavo", "Eli Scruggs"], "seasons": "season 6"}}
+{"form": "t-pair-029", "style": "chatty", "q": "so just talking about season 6 here, what's the deal between Lynette Scavo and Eli Scruggs?", "spans": {"people": ["Lynette Scavo", "Eli Scruggs"], "seasons": "season 6"}}
+{"form": "t-pair-029", "style": "terse", "q": "lynette scavo eli scruggs relationship s6", "spans": {"people": ["lynette scavo", "eli scruggs"], "seasons": "s6"}}
+{"form": "t-pair-029", "style": "reworded", "q": "During the sixth season, how were Eli Scruggs and Lynette Scavo tied to each other?", "spans": {"people": ["Lynette Scavo", "Eli Scruggs"], "seasons": "the sixth season"}}
+{"form": "t-pair-029", "style": "casual-names", "q": "How does Mrs. Scavo know Eli in season six?", "spans": {"people": ["Mrs. Scavo", "Eli"], "seasons": "season six"}}
+{"form": "t-pair-029", "style": "free", "q": "Show me every link between Lynette Scavo and Eli Scruggs, season 6 only.", "spans": {"people": ["Lynette Scavo", "Eli Scruggs"], "seasons": "season 6"}}
+{"form": "t-pair-036", "style": "plain", "q": "How do Bradley Scott and Carlos Solis know each other?", "spans": {"people": ["Bradley Scott", "Carlos Solis"]}}
+{"form": "t-pair-036", "style": "chatty", "q": "the name rings a bell but I can't place him, what was Bradley Scott to Carlos Solis exactly?", "spans": {"people": ["Bradley Scott", "Carlos Solis"]}}
+{"form": "t-pair-036", "style": "terse", "q": "bradley scott and carlos solis link", "spans": {"people": ["bradley scott", "carlos solis"]}}
+{"form": "t-pair-036", "style": "reworded", "q": "By what relationships are Bradley Scott and Carlos Solis joined?", "spans": {"people": ["Bradley Scott", "Carlos Solis"]}}
+{"form": "t-pair-036", "style": "casual-names", "q": "what's the connection between bradley and mr. solis?", "spans": {"people": ["bradley", "mr. solis"]}}
+{"form": "t-pair-036", "style": "free", "q": "Tell me everything that ties Bradley Scott to Carlos Solis.", "spans": {"people": ["Bradley Scott", "Carlos Solis"]}}
+{"form": "t-pair-043", "style": "plain", "q": "What links Detective Denise Lapera and Susan Mayer in seasons 5 and 8?", "spans": {"people": ["Detective Denise Lapera", "Susan Mayer"], "seasons": "seasons 5 and 8"}}
+{"form": "t-pair-043", "style": "chatty", "q": "ok so I'm only asking about season 5 and season 8 here, what do Susan Mayer and Detective Denise Lapera have going on between them?", "spans": {"people": ["Detective Denise Lapera", "Susan Mayer"], "seasons": "season 5 and season 8"}}
+{"form": "t-pair-043", "style": "terse", "q": "detective denise lapera susan mayer connection s5 s8", "spans": {"people": ["detective denise lapera", "susan mayer"], "seasons": "s5 s8"}}
+{"form": "t-pair-043", "style": "reworded", "q": "Considering just seasons five and eight, which relationships exist between Detective Denise Lapera and Susan Mayer?", "spans": {"people": ["Detective Denise Lapera", "Susan Mayer"], "seasons": "seasons five and eight"}}
+{"form": "t-pair-043", "style": "casual-names", "q": "what's the link between denise and susie in seasons 5 & 8?", "spans": {"people": ["denise", "susie"], "seasons": "seasons 5 & 8"}}
+{"form": "t-pair-043", "style": "free", "q": "Detective Denise Lapera and Susan Mayer: what ties them together in season 5 or season 8?", "spans": {"people": ["Detective Denise Lapera", "Susan Mayer"], "seasons": "season 5 or season 8"}}
+{"form": "t-pair-068", "style": "plain", "q": "What is Alejandro Perez's relationship to Carlos Solis in season 2?", "spans": {"people": ["Alejandro Perez", "Carlos Solis"], "seasons": "season 2"}}
+{"form": "t-pair-068", "style": "chatty", "q": "going back to season 2 for a sec, in what way were Alejandro Perez and Carlos Solis connected back then?", "spans": {"people": ["Alejandro Perez", "Carlos Solis"], "seasons": "season 2"}}
+{"form": "t-pair-068", "style": "terse", "q": "alejandro perez carlos solis season 2 relationship", "spans": {"people": ["alejandro perez", "carlos solis"], "seasons": "season 2"}}
+{"form": "t-pair-068", "style": "reworded", "q": "Which ties bound Carlos Solis and Alejandro Perez together during the second season?", "spans": {"people": ["Alejandro Perez", "Carlos Solis"], "seasons": "the second season"}}
+{"form": "t-pair-068", "style": "casual-names", "q": "How are Ramon Sanchez and Carlos linked in s2?", "spans": {"people": ["Ramon Sanchez", "Carlos"], "seasons": "s2"}}
+{"form": "t-pair-068", "style": "free", "q": "Look only at season 2 and tell me what connects Alejandro Perez with Carlos Solis.", "spans": {"people": ["Alejandro Perez", "Carlos Solis"], "seasons": "season 2"}}
+{"form": "t-rank-016", "style": "plain", "q": "In season 2, which character was in conflict with the most people?", "spans": {"steps": ["in conflict with"], "seasons": "season 2", "cue": "the most"}}
+{"form": "t-rank-016", "style": "chatty", "q": "there was so much drama in season 2, who would you say racked up the largest number of enemies that year?", "spans": {"steps": ["enemies"], "seasons": "season 2", "cue": "the largest number of"}}
+{"form": "t-rank-016", "style": "terse", "q": "most enemies season 2", "spans": {"steps": ["enemies"], "seasons": "season 2", "cue": "most"}}
+{"form": "t-rank-016", "style": "reworded", "q": "During the second season, who had more foes than anyone else?", "spans": {"steps": ["foes"], "seasons": "the second season", "cue": "more"}}
+{"form": "t-rank-016", "style": "casual-names", "q": "who's feuding with the most people in s2?", "spans": {"steps": ["feuding with"], "seasons": "s2", "cue": "the most"}}
+{"form": "t-rank-016", "style": "free", "q": "Show me the top character by number of adversaries for season 2.", "spans": {"steps": ["adversaries"], "seasons": "season 2", "cue": "top"}}
+{"form": "t-rank-047", "style": "plain", "q": "Who has been divorced from the most people in season 5?", "spans": {"steps": ["divorced from"], "seasons": "season 5", "cue": "the most"}}
+{"form": "t-rank-047", "style": "chatty", "q": "I swear half this cast has an ex lol, so in season 5 who's sitting on the highest number of ex-husbands or ex-wives?", "spans": {"steps": ["ex-husbands or ex-wives"], "seasons": "season 5", "cue": "the highest number of"}}
+{"form": "t-rank-047", "style": "terse", "q": "most ex-spouses s5", "spans": {"steps": ["ex-spouses"], "seasons": "s5", "cue": "most"}}
+{"form": "t-rank-047", "style": "reworded", "q": "Which character had more former spouses than any other during the fifth season?", "spans": {"steps": ["former spouses"], "seasons": "the fifth season", "cue": "more"}}
+{"form": "t-rank-047", "style": "casual-names", "q": "who's got the most divorces in season five?", "spans": {"steps": ["divorces"], "seasons": "season five", "cue": "the most"}}
+{"form": "t-rank-047", "style": "free", "q": "Season 5 leaderboard: who divorced the greatest number of people?", "spans": {"steps": ["divorced"], "seasons": "Season 5", "cue": "the greatest number of"}}
+{"form": "t-rank-048", "style": "plain", "q": "Who had affairs with the most people in seasons 4 and 7?", "spans": {"steps": ["had affairs with"], "seasons": "seasons 4 and 7", "cue": "the most"}}
+{"form": "t-rank-048", "style": "chatty", "q": "ok so if we only look at season 4 and season 7, which character was cheating with the largest number of people?", "spans": {"steps": ["cheating with"], "seasons": "season 4 and season 7", "cue": "the largest number of"}}
+{"form": "t-rank-048", "style": "terse", "q": "most affair partners seasons 4 and 7", "spans": {"steps": ["affair partners"], "seasons": "seasons 4 and 7", "cue": "most"}}
+{"form": "t-rank-048", "style": "reworded", "q": "Taking seasons four and seven together, whose tally of affair partners was the highest?", "spans": {"steps": ["affair partners"], "seasons": "seasons four and seven", "cue": "the highest"}}
+{"form": "t-rank-048", "style": "casual-names", "q": "who's the biggest cheater in s4 and s7?", "spans": {"steps": ["cheater"], "seasons": "s4 and s7", "cue": "the biggest"}}
+{"form": "t-rank-048", "style": "free", "q": "Nobody had more affairs in seasons 4 and 7 than this person. Who is it?", "spans": {"steps": ["affairs"], "seasons": "seasons 4 and 7", "cue": "more"}}
+{"form": "t-none-007", "style": "plain", "q": "Which of the villains had no husband or wife in season 3?", "spans": {"group": "villains", "steps": ["husband or wife"], "seasons": "season 3", "cue": "no"}}
+{"form": "t-none-007", "style": "chatty", "q": "ok so thinking about the bad guys of season 3, which ones weren't married to anybody?", "spans": {"group": "bad guys", "steps": ["married to"], "seasons": "season 3", "cue": "weren't"}}
+{"form": "t-none-007", "style": "terse", "q": "villains without spouses season 3", "spans": {"group": "villains", "steps": ["spouses"], "seasons": "season 3", "cue": "without"}}
+{"form": "t-none-007", "style": "reworded", "q": "In the third season, which antagonists were wed to no one?", "spans": {"group": "antagonists", "steps": ["wed to"], "seasons": "the third season", "cue": "no one"}}
+{"form": "t-none-007", "style": "casual-names", "q": "which baddies don't have a spouse in s3?", "spans": {"group": "baddies", "steps": ["spouse"], "seasons": "s3", "cue": "don't"}}
+{"form": "t-none-007", "style": "free", "q": "Season 3's villains: show me the ones who lack a marriage partner.", "spans": {"group": "villains", "steps": ["marriage partner"], "seasons": "Season 3", "cue": "lack"}}
+{"form": "t-none-012", "style": "plain", "q": "In season 6, which neighbors didn't have any friends?", "spans": {"group": "neighbors", "steps": ["friends"], "seasons": "season 6", "cue": "didn't"}}
+{"form": "t-none-012", "style": "chatty", "q": "aw this is kind of a sad question, but who among the neighbors had zero friends during season 6?", "spans": {"group": "neighbors", "steps": ["friends"], "seasons": "season 6", "cue": "zero"}}
+{"form": "t-none-012", "style": "terse", "q": "neighbors no friends s6", "spans": {"group": "neighbors", "steps": ["friends"], "seasons": "s6", "cue": "no"}}
+{"form": "t-none-012", "style": "reworded", "q": "Among the other residents of the street, who was without a single pal in the sixth season?", "spans": {"group": "other residents of the street", "steps": ["pal"], "seasons": "the sixth season", "cue": "without"}}
+{"form": "t-none-012", "style": "casual-names", "q": "which of the neighbours has nobody as a friend in season six?", "spans": {"group": "neighbours", "steps": ["friend"], "seasons": "season six", "cue": "nobody"}}
+{"form": "t-none-012", "style": "free", "q": "Some neighbors had buddies in season 6 and some had none. Who are the ones with none?", "spans": {"group": "neighbors", "steps": ["buddies"], "seasons": "season 6", "cue": "none"}}

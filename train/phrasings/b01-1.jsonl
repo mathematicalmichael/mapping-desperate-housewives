@@ -1,0 +1,72 @@
+{"form": "t-hop-011", "style": "plain", "q": "Who are Bree Van de Kamp's husbands, past and present?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["husbands"]}}
+{"form": "t-hop-011", "style": "chatty", "q": "I keep losing track of this, so who all did Bree Van de Kamp end up marrying over the years?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["marrying"]}}
+{"form": "t-hop-011", "style": "terse", "q": "bree van de kamp spouses list", "spans": {"people": ["bree van de kamp"], "steps": ["spouses"]}}
+{"form": "t-hop-011", "style": "reworded", "q": "Name everyone who was ever wed to Bree Van de Kamp.", "spans": {"people": ["Bree Van de Kamp"], "steps": ["wed to"]}}
+{"form": "t-hop-011", "style": "casual-names", "q": "Who all has Bree been married to?", "spans": {"people": ["Bree"], "steps": ["been married to"]}}
+{"form": "t-hop-011", "style": "free", "q": "Show me every husband Bree Van de Kamp has had.", "spans": {"people": ["Bree Van de Kamp"], "steps": ["husband"]}}
+{"form": "t-hop-033", "style": "plain", "q": "Who did Gabrielle Solis marry?", "spans": {"people": ["Gabrielle Solis"], "steps": ["marry"]}}
+{"form": "t-hop-033", "style": "chatty", "q": "quick question because my sister and I are arguing about it: who has Gabrielle Solis actually been married to?", "spans": {"people": ["Gabrielle Solis"], "steps": ["been married to"]}}
+{"form": "t-hop-033", "style": "terse", "q": "gabrielle solis husbands", "spans": {"people": ["gabrielle solis"], "steps": ["husbands"]}}
+{"form": "t-hop-033", "style": "reworded", "q": "Which people have been Gabrielle Solis's spouse at one time or another?", "spans": {"people": ["Gabrielle Solis"], "steps": ["spouse"]}}
+{"form": "t-hop-033", "style": "casual-names", "q": "Who was Gabby married to?", "spans": {"people": ["Gabby"], "steps": ["married to"]}}
+{"form": "t-hop-033", "style": "free", "q": "Whose wife has Gabrielle Solis been?", "spans": {"people": ["Gabrielle Solis"], "steps": ["wife"]}}
+{"form": "t-hop-045", "style": "plain", "q": "Who are the people Orson Hodge killed?", "spans": {"people": ["Orson Hodge"], "steps": ["killed"]}}
+{"form": "t-hop-045", "style": "chatty", "q": "so I know he's got a dark side, but who did Orson Hodge actually kill on the show?", "spans": {"people": ["Orson Hodge"], "steps": ["kill"]}}
+{"form": "t-hop-045", "style": "terse", "q": "orson hodge victims", "spans": {"people": ["orson hodge"], "steps": ["victims"]}}
+{"form": "t-hop-045", "style": "reworded", "q": "Which characters were killed by Orson Hodge?", "spans": {"people": ["Orson Hodge"], "steps": ["killed by"]}}
+{"form": "t-hop-045", "style": "casual-names", "q": "Who has Orson killed?", "spans": {"people": ["Orson"], "steps": ["killed"]}}
+{"form": "t-hop-045", "style": "free", "q": "Orson Hodge has blood on his hands. Who exactly did he kill?", "spans": {"people": ["Orson Hodge"], "steps": ["kill"]}}
+{"form": "t-hop-049", "style": "plain", "q": "Who is Juanita Solis divorced from?", "spans": {"people": ["Juanita Solis"], "steps": ["divorced from"]}}
+{"form": "t-hop-049", "style": "chatty", "q": "random thought while watching: who are Juanita Solis's ex-spouses, if she even has any?", "spans": {"people": ["Juanita Solis"], "steps": ["ex-spouses"]}}
+{"form": "t-hop-049", "style": "terse", "q": "juanita solis ex spouses", "spans": {"people": ["juanita solis"], "steps": ["ex spouses"]}}
+{"form": "t-hop-049", "style": "reworded", "q": "Which former husbands or wives does Juanita Solis have?", "spans": {"people": ["Juanita Solis"], "steps": ["former husbands or wives"]}}
+{"form": "t-hop-049", "style": "casual-names", "q": "Who are Juanita's ex-husbands or ex-wives?", "spans": {"people": ["Juanita"], "steps": ["ex-husbands or ex-wives"]}}
+{"form": "t-hop-049", "style": "free", "q": "List anyone Juanita Solis got divorced from.", "spans": {"people": ["Juanita Solis"], "steps": ["divorced from"]}}
+{"form": "t-hop-055", "style": "plain", "q": "Who were Bree Van de Kamp's kids in seasons 3 and 4?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["kids"], "seasons": "seasons 3 and 4"}}
+{"form": "t-hop-055", "style": "chatty", "q": "I'm doing a rewatch with my mom, so remind me, who counts as one of Bree Van de Kamp's children during seasons 3 to 4?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["children"], "seasons": "seasons 3 to 4"}}
+{"form": "t-hop-055", "style": "terse", "q": "bree van de kamp children s3-4", "spans": {"people": ["bree van de kamp"], "steps": ["children"], "seasons": "s3-4"}}
+{"form": "t-hop-055", "style": "reworded", "q": "Counting only the third and fourth seasons, which characters is Bree Van de Kamp a mother to?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["mother to"], "seasons": "the third and fourth seasons"}}
+{"form": "t-hop-055", "style": "casual-names", "q": "Who are Bree's kids in season 3 and season 4?", "spans": {"people": ["Bree"], "steps": ["kids"], "seasons": "season 3 and season 4"}}
+{"form": "t-hop-055", "style": "free", "q": "Show me Bree Van de Kamp's sons and daughters for seasons 3-4.", "spans": {"people": ["Bree Van de Kamp"], "steps": ["sons and daughters"], "seasons": "seasons 3-4"}}
+{"form": "t-hop-071", "style": "plain", "q": "Which people did Lynette Scavo date or have an affair with in seasons 1 through 6?", "spans": {"people": ["Lynette Scavo"], "steps": ["date or have an affair with"], "seasons": "seasons 1 through 6"}}
+{"form": "t-hop-071", "style": "chatty", "q": "hey, I'm trying to remember, who did Lynette Scavo get romantically involved with in the first six seasons?", "spans": {"people": ["Lynette Scavo"], "steps": ["romantically involved with"], "seasons": "the first six seasons"}}
+{"form": "t-hop-071", "style": "terse", "q": "lynette scavo romances s1-6", "spans": {"people": ["lynette scavo"], "steps": ["romances"], "seasons": "s1-6"}}
+{"form": "t-hop-071", "style": "reworded", "q": "Before season 7, with whom did Lynette Scavo have a romantic entanglement?", "spans": {"people": ["Lynette Scavo"], "steps": ["romantic entanglement"], "seasons": "Before season 7"}}
+{"form": "t-hop-071", "style": "casual-names", "q": "Who was lynette romantically linked to in seasons 1 to 6?", "spans": {"people": ["lynette"], "steps": ["romantically linked to"], "seasons": "seasons 1 to 6"}}
+{"form": "t-hop-071", "style": "free", "q": "Lynette Scavo, seasons one through six: who were the love interests?", "spans": {"people": ["Lynette Scavo"], "steps": ["love interests"], "seasons": "seasons one through six"}}
+{"form": "t-hop-074", "style": "plain", "q": "Who is or was Ian Hainsworth's spouse?", "spans": {"people": ["Ian Hainsworth"], "steps": ["spouse"]}}
+{"form": "t-hop-074", "style": "chatty", "q": "so I never caught this the first time around, who has Ian Hainsworth been married to?", "spans": {"people": ["Ian Hainsworth"], "steps": ["been married to"]}}
+{"form": "t-hop-074", "style": "terse", "q": "ian hainsworth married to", "spans": {"people": ["ian hainsworth"], "steps": ["married to"]}}
+{"form": "t-hop-074", "style": "reworded", "q": "Ian Hainsworth exchanged vows with which characters?", "spans": {"people": ["Ian Hainsworth"], "steps": ["exchanged vows with"]}}
+{"form": "t-hop-074", "style": "casual-names", "q": "Who did Ian marry?", "spans": {"people": ["Ian"], "steps": ["marry"]}}
+{"form": "t-hop-074", "style": "free", "q": "Tell me everybody Ian Hainsworth ever married.", "spans": {"people": ["Ian Hainsworth"], "steps": ["married"]}}
+{"form": "t-hop-115", "style": "plain", "q": "Which sons or daughters does Carmen Sanchez have?", "spans": {"people": ["Carmen Sanchez"], "steps": ["sons or daughters"]}}
+{"form": "t-hop-115", "style": "chatty", "q": "sorry if this is obvious, but who exactly are Carmen Sanchez's children?", "spans": {"people": ["Carmen Sanchez"], "steps": ["children"]}}
+{"form": "t-hop-115", "style": "terse", "q": "carmen sanchez kids", "spans": {"people": ["carmen sanchez"], "steps": ["kids"]}}
+{"form": "t-hop-115", "style": "reworded", "q": "Which characters is Carmen Sanchez the mother of?", "spans": {"people": ["Carmen Sanchez"], "steps": ["mother of"]}}
+{"form": "t-hop-115", "style": "casual-names", "q": "Who are Carmen's kids?", "spans": {"people": ["Carmen"], "steps": ["kids"]}}
+{"form": "t-hop-115", "style": "free", "q": "Pull up Carmen Sanchez's offspring.", "spans": {"people": ["Carmen Sanchez"], "steps": ["offspring"]}}
+{"form": "t-hop-118", "style": "plain", "q": "In season 5, who died at the hands of Orson Hodge?", "spans": {"people": ["Orson Hodge"], "steps": ["died at the hands of"], "seasons": "season 5"}}
+{"form": "t-hop-118", "style": "chatty", "q": "I've got a bad feeling about him lately, so tell me, who does Orson Hodge end up killing in season five?", "spans": {"people": ["Orson Hodge"], "steps": ["killing"], "seasons": "season five"}}
+{"form": "t-hop-118", "style": "terse", "q": "orson hodge kills season 5", "spans": {"people": ["orson hodge"], "steps": ["kills"], "seasons": "season 5"}}
+{"form": "t-hop-118", "style": "reworded", "q": "Whose life was taken by Orson Hodge within the fifth season?", "spans": {"people": ["Orson Hodge"], "steps": ["life was taken by"], "seasons": "the fifth season"}}
+{"form": "t-hop-118", "style": "casual-names", "q": "who did orson kill in season 5?", "spans": {"people": ["orson"], "steps": ["kill"], "seasons": "season 5"}}
+{"form": "t-hop-118", "style": "free", "q": "Season 5 only: who did Orson Hodge kill?", "spans": {"people": ["Orson Hodge"], "steps": ["kill"], "seasons": "Season 5"}}
+{"form": "t-hop-148", "style": "plain", "q": "Who did Noah Taylor employ in seasons 1 and 7?", "spans": {"people": ["Noah Taylor"], "steps": ["employ"], "seasons": "seasons 1 and 7"}}
+{"form": "t-hop-148", "style": "chatty", "q": "bit of a deep cut here, but who was working for Noah Taylor in season 1 or season 7?", "spans": {"people": ["Noah Taylor"], "steps": ["working for"], "seasons": "season 1 or season 7"}}
+{"form": "t-hop-148", "style": "terse", "q": "noah taylor employees s1 s7", "spans": {"people": ["noah taylor"], "steps": ["employees"], "seasons": "s1 s7"}}
+{"form": "t-hop-148", "style": "reworded", "q": "Which people were employed by Noah Taylor, looking only at the first and seventh seasons?", "spans": {"people": ["Noah Taylor"], "steps": ["employed by"], "seasons": "the first and seventh seasons"}}
+{"form": "t-hop-148", "style": "casual-names", "q": "Who worked for Noah in seasons 1 and 7?", "spans": {"people": ["Noah"], "steps": ["worked for"], "seasons": "seasons 1 and 7"}}
+{"form": "t-hop-148", "style": "free", "q": "Whose boss was Noah Taylor in season one and season seven?", "spans": {"people": ["Noah Taylor"], "steps": ["boss"], "seasons": "season one and season seven"}}
+{"form": "t-chain2-011", "style": "plain", "q": "Who was killed by someone Tom Scavo worked for?", "spans": {"people": ["Tom Scavo"], "steps": ["worked for", "killed by"]}}
+{"form": "t-chain2-011", "style": "chatty", "q": "this is a weird one I know, but who did any of Tom Scavo's bosses end up killing?", "spans": {"people": ["Tom Scavo"], "steps": ["bosses", "killing"]}}
+{"form": "t-chain2-011", "style": "terse", "q": "tom scavo bosses victims", "spans": {"people": ["tom scavo"], "steps": ["bosses", "victims"]}}
+{"form": "t-chain2-011", "style": "reworded", "q": "Which characters died at the hands of an employer of Tom Scavo?", "spans": {"people": ["Tom Scavo"], "steps": ["employer", "died at the hands of"]}}
+{"form": "t-chain2-011", "style": "casual-names", "q": "Who got killed by one of Tommy's bosses?", "spans": {"people": ["Tommy"], "steps": ["bosses", "killed by"]}}
+{"form": "t-chain2-011", "style": "free", "q": "Think of everyone Tom Scavo has worked for. Who did those people kill?", "spans": {"people": ["Tom Scavo"], "steps": ["worked for", "kill"]}}
+{"form": "t-chain2-042", "style": "plain", "q": "Who were friends with the people who worked for Lucy Blackburn in seasons 5 and 7?", "spans": {"people": ["Lucy Blackburn"], "steps": ["worked for", "friends with"], "seasons": "seasons 5 and 7"}}
+{"form": "t-chain2-042", "style": "chatty", "q": "trying to map this out for a fan wiki, who were the friends of Lucy Blackburn's employees in season 5 or season 7?", "spans": {"people": ["Lucy Blackburn"], "steps": ["employees", "friends"], "seasons": "season 5 or season 7"}}
+{"form": "t-chain2-042", "style": "terse", "q": "lucy blackburn staff friends s5 s7", "spans": {"people": ["lucy blackburn"], "steps": ["staff", "friends"], "seasons": "s5 s7"}}
+{"form": "t-chain2-042", "style": "reworded", "q": "Limiting it to the fifth and seventh seasons, which characters were pals of anyone employed by Lucy Blackburn?", "spans": {"people": ["Lucy Blackburn"], "steps": ["employed by", "pals"], "seasons": "the fifth and seventh seasons"}}
+{"form": "t-chain2-042", "style": "casual-names", "q": "Who are the friends of Lucy's employees in seasons 5 and 7?", "spans": {"people": ["Lucy"], "steps": ["employees", "friends"], "seasons": "seasons 5 and 7"}}
+{"form": "t-chain2-042", "style": "free", "q": "Show me who the people working for Lucy Blackburn were friends with, seasons 5 and 7 only.", "spans": {"people": ["Lucy Blackburn"], "steps": ["working for", "friends with"], "seasons": "seasons 5 and 7"}}

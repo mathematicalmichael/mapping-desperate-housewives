@@ -1,0 +1,72 @@
+{"form": "t-hop-004", "style": "plain", "q": "Which characters count as Mike Delfino's enemies?", "spans": {"people": ["Mike Delfino"], "steps": ["enemies"]}}
+{"form": "t-hop-004", "style": "chatty", "q": "so Mike Delfino comes across as a pretty decent guy, but he must have made some enemies along the way, who are they?", "spans": {"people": ["Mike Delfino"], "steps": ["enemies"]}}
+{"form": "t-hop-004", "style": "terse", "q": "mike delfino enemies list", "spans": {"people": ["mike delfino"], "steps": ["enemies"]}}
+{"form": "t-hop-004", "style": "reworded", "q": "With whom was Mike Delfino at odds at any point in the series?", "spans": {"people": ["Mike Delfino"], "steps": ["at odds"]}}
+{"form": "t-hop-004", "style": "casual-names", "q": "who are mr. delfino's foes?", "spans": {"people": ["mr. delfino"], "steps": ["foes"]}}
+{"form": "t-hop-004", "style": "free", "q": "Mike Delfino didn't get along with everyone. Who did he clash with?", "spans": {"people": ["Mike Delfino"], "steps": ["clash with"]}}
+{"form": "t-hop-028", "style": "plain", "q": "Which characters are Orson Hodge's mother and father?", "spans": {"people": ["Orson Hodge"], "steps": ["mother and father"]}}
+{"form": "t-hop-028", "style": "chatty", "q": "I keep wondering where Orson Hodge came from, like who are his parents exactly?", "spans": {"people": ["Orson Hodge"], "steps": ["parents"]}}
+{"form": "t-hop-028", "style": "terse", "q": "orson hodge parents", "spans": {"people": ["orson hodge"], "steps": ["parents"]}}
+{"form": "t-hop-028", "style": "reworded", "q": "Orson Hodge is the son of which characters?", "spans": {"people": ["Orson Hodge"], "steps": ["son of"]}}
+{"form": "t-hop-028", "style": "casual-names", "q": "Who are Dr. Orson's folks?", "spans": {"people": ["Dr. Orson"], "steps": ["folks"]}}
+{"form": "t-hop-028", "style": "free", "q": "List the people who are a parent to Orson Hodge.", "spans": {"people": ["Orson Hodge"], "steps": ["parent to"]}}
+{"form": "t-hop-084", "style": "plain", "q": "In season 8, who were Mike Delfino's love interests?", "spans": {"people": ["Mike Delfino"], "steps": ["love interests"], "seasons": "season 8"}}
+{"form": "t-hop-084", "style": "chatty", "q": "ok so in season 8 specifically, who is Mike Delfino romantically involved with? asking because I skipped a bunch of episodes", "spans": {"people": ["Mike Delfino"], "steps": ["romantically involved with"], "seasons": "season 8"}}
+{"form": "t-hop-084", "style": "terse", "q": "mike delfino romantic partners s8", "spans": {"people": ["mike delfino"], "steps": ["romantic partners"], "seasons": "s8"}}
+{"form": "t-hop-084", "style": "reworded", "q": "During the eighth season, which people had a romance going with Mike Delfino?", "spans": {"people": ["Mike Delfino"], "steps": ["had a romance going with"], "seasons": "the eighth season"}}
+{"form": "t-hop-084", "style": "casual-names", "q": "Who was Mike romantically linked to in season 8?", "spans": {"people": ["Mike"], "steps": ["romantically linked to"], "seasons": "season 8"}}
+{"form": "t-hop-084", "style": "free", "q": "Season 8 only: Mike Delfino's romances, who were they with?", "spans": {"people": ["Mike Delfino"], "steps": ["romances"], "seasons": "Season 8"}}
+{"form": "t-hop-087", "style": "plain", "q": "Who is Grace Sanchez divorced from?", "spans": {"people": ["Grace Sanchez"], "steps": ["divorced from"]}}
+{"form": "t-hop-087", "style": "chatty", "q": "ok weird question maybe, but who has Grace Sanchez gotten divorced from on the show, if anybody?", "spans": {"people": ["Grace Sanchez"], "steps": ["divorced from"]}}
+{"form": "t-hop-087", "style": "terse", "q": "grace sanchez divorces", "spans": {"people": ["grace sanchez"], "steps": ["divorces"]}}
+{"form": "t-hop-087", "style": "reworded", "q": "Which former husbands or wives does Grace Sanchez have?", "spans": {"people": ["Grace Sanchez"], "steps": ["former husbands or wives"]}}
+{"form": "t-hop-087", "style": "casual-names", "q": "who are grace's ex-spouses?", "spans": {"people": ["grace"], "steps": ["ex-spouses"]}}
+{"form": "t-hop-087", "style": "free", "q": "Show me Grace Sanchez's ex-husbands and ex-wives.", "spans": {"people": ["Grace Sanchez"], "steps": ["ex-husbands and ex-wives"]}}
+{"form": "t-hop-090", "style": "plain", "q": "Who were Rex Van de Kamp's relatives in seasons 3 through 6?", "spans": {"people": ["Rex Van de Kamp"], "steps": ["relatives"], "seasons": "seasons 3 through 6"}}
+{"form": "t-hop-090", "style": "chatty", "q": "so I know he's not around much by then, but from season 3 to season 6 who counts as family of Rex Van de Kamp?", "spans": {"people": ["Rex Van de Kamp"], "steps": ["family"], "seasons": "season 3 to season 6"}}
+{"form": "t-hop-090", "style": "terse", "q": "rex van de kamp family members s3-6", "spans": {"people": ["rex van de kamp"], "steps": ["family members"], "seasons": "s3-6"}}
+{"form": "t-hop-090", "style": "reworded", "q": "Which characters are kin to Rex Van de Kamp, looking only at seasons three to six?", "spans": {"people": ["Rex Van de Kamp"], "steps": ["kin to"], "seasons": "seasons three to six"}}
+{"form": "t-hop-090", "style": "casual-names", "q": "Who's related to Rex in seasons 3 to 6?", "spans": {"people": ["Rex"], "steps": ["related to"], "seasons": "seasons 3 to 6"}}
+{"form": "t-hop-090", "style": "free", "q": "Seasons 3, 4, 5 and 6. Who are Rex Van de Kamp's relations in those?", "spans": {"people": ["Rex Van de Kamp"], "steps": ["relations"], "seasons": "Seasons 3, 4, 5 and 6"}}
+{"form": "t-hop-095", "style": "plain", "q": "Who were Edie Britt's ex-husbands in seasons 1 to 3?", "spans": {"people": ["Edie Britt"], "steps": ["ex-husbands"], "seasons": "seasons 1 to 3"}}
+{"form": "t-hop-095", "style": "chatty", "q": "I'm on a rewatch and only up to the end of season 3, so within the first three seasons, who has Edie Britt been divorced from?", "spans": {"people": ["Edie Britt"], "steps": ["divorced from"], "seasons": "the first three seasons"}}
+{"form": "t-hop-095", "style": "terse", "q": "edie britt ex-spouses s1-s3", "spans": {"people": ["edie britt"], "steps": ["ex-spouses"], "seasons": "s1-s3"}}
+{"form": "t-hop-095", "style": "reworded", "q": "From which spouses was Edie Britt divorced, counting only seasons one through three?", "spans": {"people": ["Edie Britt"], "steps": ["divorced"], "seasons": "seasons one through three"}}
+{"form": "t-hop-095", "style": "casual-names", "q": "who are edie's ex husbands before season 4?", "spans": {"people": ["edie"], "steps": ["ex husbands"], "seasons": "before season 4"}}
+{"form": "t-hop-095", "style": "free", "q": "Give me the list of people Edie Britt had split from by divorce, seasons 1, 2 and 3 only.", "spans": {"people": ["Edie Britt"], "steps": ["split from by divorce"], "seasons": "seasons 1, 2 and 3"}}
+{"form": "t-hop-101", "style": "plain", "q": "Who has Carlos Solis dated or had an affair with?", "spans": {"people": ["Carlos Solis"], "steps": ["dated or had an affair with"]}}
+{"form": "t-hop-101", "style": "chatty", "q": "trying to settle a debate with my sister here: who all has Carlos Solis had a romance with over the whole show?", "spans": {"people": ["Carlos Solis"], "steps": ["had a romance with"]}}
+{"form": "t-hop-101", "style": "terse", "q": "carlos solis love interests", "spans": {"people": ["carlos solis"], "steps": ["love interests"]}}
+{"form": "t-hop-101", "style": "reworded", "q": "Which characters were romantic partners of Carlos Solis at some point?", "spans": {"people": ["Carlos Solis"], "steps": ["romantic partners"]}}
+{"form": "t-hop-101", "style": "casual-names", "q": "who has carlos hooked up with or gone out with?", "spans": {"people": ["carlos"], "steps": ["hooked up with or gone out with"]}}
+{"form": "t-hop-101", "style": "free", "q": "Carlos Solis, romantic history. Who's on it?", "spans": {"people": ["Carlos Solis"], "steps": ["romantic history"]}}
+{"form": "t-hop-122", "style": "plain", "q": "Who was Gabrielle Solis friends with during seasons 1 through 4?", "spans": {"people": ["Gabrielle Solis"], "steps": ["friends with"], "seasons": "seasons 1 through 4"}}
+{"form": "t-hop-122", "style": "chatty", "q": "ok so before everything jumps ahead, like in the first four seasons, who would you say are Gabrielle Solis's friends?", "spans": {"people": ["Gabrielle Solis"], "steps": ["friends"], "seasons": "the first four seasons"}}
+{"form": "t-hop-122", "style": "terse", "q": "gabrielle solis friends s1-4", "spans": {"people": ["gabrielle solis"], "steps": ["friends"], "seasons": "s1-4"}}
+{"form": "t-hop-122", "style": "reworded", "q": "Which people did Gabrielle Solis count as pals prior to season 5?", "spans": {"people": ["Gabrielle Solis"], "steps": ["pals"], "seasons": "prior to season 5"}}
+{"form": "t-hop-122", "style": "casual-names", "q": "who are gaby's buddies in seasons 1-4", "spans": {"people": ["gaby"], "steps": ["buddies"], "seasons": "seasons 1-4"}}
+{"form": "t-hop-122", "style": "free", "q": "Seasons one to four, whose friend was Gabrielle Solis?", "spans": {"people": ["Gabrielle Solis"], "steps": ["friend"], "seasons": "Seasons one to four"}}
+{"form": "t-hop-128", "style": "plain", "q": "Which characters are friends of Susan Mayer in season 5?", "spans": {"people": ["Susan Mayer"], "steps": ["friends"], "seasons": "season 5"}}
+{"form": "t-hop-128", "style": "chatty", "q": "I just started season 5 after the time jump and I'm a bit lost, who is Susan Mayer friends with at that point?", "spans": {"people": ["Susan Mayer"], "steps": ["friends with"], "seasons": "season 5"}}
+{"form": "t-hop-128", "style": "terse", "q": "susan mayer friendships season 5", "spans": {"people": ["susan mayer"], "steps": ["friendships"], "seasons": "season 5"}}
+{"form": "t-hop-128", "style": "reworded", "q": "In the fifth season, who is on friendly terms with Susan Mayer?", "spans": {"people": ["Susan Mayer"], "steps": ["on friendly terms with"], "seasons": "the fifth season"}}
+{"form": "t-hop-128", "style": "casual-names", "q": "who are susie's pals in s5?", "spans": {"people": ["susie"], "steps": ["pals"], "seasons": "s5"}}
+{"form": "t-hop-128", "style": "free", "q": "Susan Mayer in season 5. Who does she call a friend?", "spans": {"people": ["Susan Mayer"], "steps": ["friend"], "seasons": "season 5"}}
+{"form": "t-chain2-007", "style": "plain", "q": "Who had affairs with Orson Hodge's ex-wives or ex-husbands?", "spans": {"people": ["Orson Hodge"], "steps": ["ex-wives or ex-husbands", "had affairs with"]}}
+{"form": "t-chain2-007", "style": "chatty", "q": "so Orson Hodge has a divorce in his past, and what I really want to know is who the people he's divorced from were having affairs with", "spans": {"people": ["Orson Hodge"], "steps": ["divorced from", "having affairs with"]}}
+{"form": "t-chain2-007", "style": "terse", "q": "orson hodge ex-spouses affair partners", "spans": {"people": ["orson hodge"], "steps": ["ex-spouses", "affair partners"]}}
+{"form": "t-chain2-007", "style": "reworded", "q": "The people Orson Hodge divorced carried on affairs with whom?", "spans": {"people": ["Orson Hodge"], "steps": ["divorced", "carried on affairs with"]}}
+{"form": "t-chain2-007", "style": "casual-names", "q": "Who did Orson's ex wives have an affair with?", "spans": {"people": ["Orson"], "steps": ["ex wives", "have an affair with"]}}
+{"form": "t-chain2-007", "style": "free", "q": "Orson Hodge has been through divorce. Whoever he split from that way, who were they having an affair with?", "spans": {"people": ["Orson Hodge"], "steps": ["divorce", "having an affair with"]}}
+{"form": "t-chain2-016", "style": "plain", "q": "Who were the other victims of whoever killed Irina Korsakov?", "spans": {"people": ["Irina Korsakov"], "steps": ["killed", "victims"]}}
+{"form": "t-chain2-016", "style": "chatty", "q": "that storyline where Irina Korsakov dies really got to me, so who else did her killer end up killing?", "spans": {"people": ["Irina Korsakov"], "steps": ["killer", "killing"]}}
+{"form": "t-chain2-016", "style": "terse", "q": "irina korsakov killer other victims", "spans": {"people": ["irina korsakov"], "steps": ["killer", "victims"]}}
+{"form": "t-chain2-016", "style": "reworded", "q": "Which people were slain by the same hand that took the life of Irina Korsakov?", "spans": {"people": ["Irina Korsakov"], "steps": ["took the life of", "slain by"]}}
+{"form": "t-chain2-016", "style": "casual-names", "q": "who else got killed by irina's killer?", "spans": {"people": ["irina"], "steps": ["killer", "killed by"]}}
+{"form": "t-chain2-016", "style": "free", "q": "Irina Korsakov was killed by someone. Who are that someone's other victims?", "spans": {"people": ["Irina Korsakov"], "steps": ["killed by", "victims"]}}
+{"form": "t-chain2-019", "style": "plain", "q": "Who else have the people who worked for Paul Young been employed by?", "spans": {"people": ["Paul Young"], "steps": ["worked for", "employed by"]}}
+{"form": "t-chain2-019", "style": "chatty", "q": "so Paul Young has had people working for him at various points, and I got curious, who were those folks' other bosses?", "spans": {"people": ["Paul Young"], "steps": ["working for", "bosses"]}}
+{"form": "t-chain2-019", "style": "terse", "q": "paul young employees other employers", "spans": {"people": ["paul young"], "steps": ["employees", "employers"]}}
+{"form": "t-chain2-019", "style": "reworded", "q": "Which bosses have Paul Young's staff also answered to?", "spans": {"people": ["Paul Young"], "steps": ["staff", "answered to"]}}
+{"form": "t-chain2-019", "style": "casual-names", "q": "Who did Paul's workers work for besides him?", "spans": {"people": ["Paul"], "steps": ["workers", "work for"]}}
+{"form": "t-chain2-019", "style": "free", "q": "The folks employed by Paul Young, show me everyone else they've had as a boss.", "spans": {"people": ["Paul Young"], "steps": ["employed by", "boss"]}}

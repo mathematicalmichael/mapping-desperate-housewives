@@ -1,0 +1,72 @@
+{"form": "u-hop-015", "style": "plain", "q": "Which people has Mike Delfino gone out with over the course of the show?", "spans": {"people": ["Mike Delfino"], "steps": ["gone out with"]}}
+{"form": "u-hop-015", "style": "chatty", "q": "ok help me out, I lost track somewhere around the middle of the show: who has Mike Delfino actually been dating over the years?", "spans": {"people": ["Mike Delfino"], "steps": ["been dating"]}}
+{"form": "u-hop-015", "style": "terse", "q": "mike delfino dating history", "spans": {"people": ["mike delfino"], "steps": ["dating"]}}
+{"form": "u-hop-015", "style": "reworded", "q": "Who are the people that Mike Delfino has been in a dating relationship with?", "spans": {"people": ["Mike Delfino"], "steps": ["in a dating relationship with"]}}
+{"form": "u-hop-015", "style": "casual-names", "q": "who were mike's girlfriends on the show", "spans": {"people": ["mike"], "steps": ["girlfriends"]}}
+{"form": "u-hop-015", "style": "free", "q": "Show me everyone Mike Delfino ever dated.", "spans": {"people": ["Mike Delfino"], "steps": ["dated"]}}
+{"form": "u-hop-024", "style": "plain", "q": "Which people does Edie Britt have work ties to?", "spans": {"people": ["Edie Britt"], "steps": ["work ties to"]}}
+{"form": "u-hop-024", "style": "chatty", "q": "I know Edie Britt sells houses, but who on the show is she actually connected to through work, like bosses, colleagues, anyone like that?", "spans": {"people": ["Edie Britt"], "steps": ["connected to through work"]}}
+{"form": "u-hop-024", "style": "terse", "q": "edie britt work relationships", "spans": {"people": ["edie britt"], "steps": ["work relationships"]}}
+{"form": "u-hop-024", "style": "reworded", "q": "With which people was Edie Britt linked on a professional basis?", "spans": {"people": ["Edie Britt"], "steps": ["linked on a professional basis"]}}
+{"form": "u-hop-024", "style": "casual-names", "q": "Who's Edie had a working relationship with?", "spans": {"people": ["Edie"], "steps": ["a working relationship with"]}}
+{"form": "u-hop-024", "style": "free", "q": "Edie Britt and her work life. Who's in it?", "spans": {"people": ["Edie Britt"], "steps": ["work life"]}}
+{"form": "u-hop-032", "style": "plain", "q": "Which people has Carlos Solis been in conflict with?", "spans": {"people": ["Carlos Solis"], "steps": ["in conflict with"]}}
+{"form": "u-hop-032", "style": "chatty", "q": "Carlos Solis has a temper, we all know that. So who exactly has he made an enemy of across the whole series?", "spans": {"people": ["Carlos Solis"], "steps": ["made an enemy of"]}}
+{"form": "u-hop-032", "style": "terse", "q": "carlos solis foes list", "spans": {"people": ["carlos solis"], "steps": ["foes"]}}
+{"form": "u-hop-032", "style": "reworded", "q": "Who has been at odds with Carlos Solis?", "spans": {"people": ["Carlos Solis"], "steps": ["at odds with"]}}
+{"form": "u-hop-032", "style": "casual-names", "q": "Who does Carlos count as an enemy?", "spans": {"people": ["Carlos"], "steps": ["enemy"]}}
+{"form": "u-hop-032", "style": "free", "q": "List everybody Carlos Solis has feuded with.", "spans": {"people": ["Carlos Solis"], "steps": ["feuded with"]}}
+{"form": "u-hop-036", "style": "plain", "q": "Who has Gabrielle Solis carried on an affair with?", "spans": {"people": ["Gabrielle Solis"], "steps": ["carried on an affair with"]}}
+{"form": "u-hop-036", "style": "chatty", "q": "ok so Gabrielle Solis isn't exactly faithful, is she. who are all the people she's had affairs with?", "spans": {"people": ["Gabrielle Solis"], "steps": ["had affairs with"]}}
+{"form": "u-hop-036", "style": "terse", "q": "gabrielle solis affairs who with", "spans": {"people": ["gabrielle solis"], "steps": ["affairs"]}}
+{"form": "u-hop-036", "style": "reworded", "q": "Who was involved in an extramarital affair with Gabrielle Solis?", "spans": {"people": ["Gabrielle Solis"], "steps": ["an extramarital affair with"]}}
+{"form": "u-hop-036", "style": "casual-names", "q": "Who did Gaby cheat with?", "spans": {"people": ["Gaby"], "steps": ["cheat with"]}}
+{"form": "u-hop-036", "style": "free", "q": "Gabrielle Solis strayed more than once, I think. Who was she having an affair with each time?", "spans": {"people": ["Gabrielle Solis"], "steps": ["having an affair with"]}}
+{"form": "u-hop-043", "style": "plain", "q": "In season 2, who is Tom Scavo a parent of?", "spans": {"people": ["Tom Scavo"], "steps": ["a parent of"], "seasons": "season 2"}}
+{"form": "u-hop-043", "style": "chatty", "q": "I can't keep the little ones straight, so tell me: who are Tom Scavo's sons and daughters as of the second season?", "spans": {"people": ["Tom Scavo"], "steps": ["sons and daughters"], "seasons": "the second season"}}
+{"form": "u-hop-043", "style": "terse", "q": "tom scavo kids s2", "spans": {"people": ["tom scavo"], "steps": ["kids"], "seasons": "s2"}}
+{"form": "u-hop-043", "style": "reworded", "q": "Tom Scavo is the father of whom during season two?", "spans": {"people": ["Tom Scavo"], "steps": ["the father of"], "seasons": "season two"}}
+{"form": "u-hop-043", "style": "casual-names", "q": "who's tommy a dad to in season 2", "spans": {"people": ["tommy"], "steps": ["a dad to"], "seasons": "season 2"}}
+{"form": "u-hop-043", "style": "free", "q": "Show me Tom Scavo's children, season 2 only.", "spans": {"people": ["Tom Scavo"], "steps": ["children"], "seasons": "season 2"}}
+{"form": "u-hop-060", "style": "plain", "q": "Who are Tom Scavo's relatives from season 6 onward?", "spans": {"people": ["Tom Scavo"], "steps": ["relatives"], "seasons": "season 6 onward"}}
+{"form": "u-hop-060", "style": "chatty", "q": "for the back end of the show, I mean seasons 6 to 8, who are all the people Tom Scavo is family with?", "spans": {"people": ["Tom Scavo"], "steps": ["family with"], "seasons": "seasons 6 to 8"}}
+{"form": "u-hop-060", "style": "terse", "q": "tom scavo family members s6-8", "spans": {"people": ["tom scavo"], "steps": ["family members"], "seasons": "s6-8"}}
+{"form": "u-hop-060", "style": "reworded", "q": "Which people was Tom Scavo related to, by blood or marriage, in the last three seasons?", "spans": {"people": ["Tom Scavo"], "steps": ["related to"], "seasons": "the last three seasons"}}
+{"form": "u-hop-060", "style": "casual-names", "q": "Who's part of Tommy's family after season 5?", "spans": {"people": ["Tommy"], "steps": ["family"], "seasons": "after season 5"}}
+{"form": "u-hop-060", "style": "free", "q": "Give me Tom Scavo's family tree for seasons 6, 7 and 8.", "spans": {"people": ["Tom Scavo"], "steps": ["family tree"], "seasons": "seasons 6, 7 and 8"}}
+{"form": "u-hop-071", "style": "plain", "q": "Which people did Juanita \"Mama\" Solis go out with?", "spans": {"people": ["Juanita \"Mama\" Solis"], "steps": ["go out with"]}}
+{"form": "u-hop-071", "style": "chatty", "q": "this might be a silly one but I'm curious who Mama Solis has dated, going by what's on record", "spans": {"people": ["Mama Solis"], "steps": ["dated"]}}
+{"form": "u-hop-071", "style": "terse", "q": "juanita mama solis dating partners", "spans": {"people": ["juanita mama solis"], "steps": ["dating partners"]}}
+{"form": "u-hop-071", "style": "reworded", "q": "Who was Juanita Solis Sr. ever a girlfriend to?", "spans": {"people": ["Juanita Solis Sr."], "steps": ["a girlfriend to"]}}
+{"form": "u-hop-071", "style": "casual-names", "q": "who did mama solis date", "spans": {"people": ["mama solis"], "steps": ["date"]}}
+{"form": "u-hop-071", "style": "free", "q": "Hey, look up who Mama Solis was dating, please.", "spans": {"people": ["Mama Solis"], "steps": ["was dating"]}}
+{"form": "u-hop-086", "style": "plain", "q": "Who is Alejandro Perez's killer?", "spans": {"people": ["Alejandro Perez"], "steps": ["killer"]}}
+{"form": "u-hop-086", "style": "chatty", "q": "wait, remind me, I've forgotten how it went down: who actually bumped off Alejandro Perez?", "spans": {"people": ["Alejandro Perez"], "steps": ["bumped off"]}}
+{"form": "u-hop-086", "style": "terse", "q": "alejandro perez killed by", "spans": {"people": ["alejandro perez"], "steps": ["killed by"]}}
+{"form": "u-hop-086", "style": "reworded", "q": "Alejandro Perez met his end at the hands of which person?", "spans": {"people": ["Alejandro Perez"], "steps": ["met his end at the hands of"]}}
+{"form": "u-hop-086", "style": "casual-names", "q": "who offed ramon sanchez", "spans": {"people": ["ramon sanchez"], "steps": ["offed"]}}
+{"form": "u-hop-086", "style": "free", "q": "Somebody killed Alejandro Perez. Who?", "spans": {"people": ["Alejandro Perez"], "steps": ["killed"]}}
+{"form": "u-hop-091", "style": "plain", "q": "Who was Orson Hodge in a marriage with in season 5?", "spans": {"people": ["Orson Hodge"], "steps": ["in a marriage with"], "seasons": "season 5"}}
+{"form": "u-hop-091", "style": "chatty", "q": "I'm blanking here, who's Orson Hodge married to in the fifth season?", "spans": {"people": ["Orson Hodge"], "steps": ["married to"], "seasons": "the fifth season"}}
+{"form": "u-hop-091", "style": "terse", "q": "orson hodge marriages season 5", "spans": {"people": ["orson hodge"], "steps": ["marriages"], "seasons": "season 5"}}
+{"form": "u-hop-091", "style": "reworded", "q": "Which person was wedded to Orson Hodge during season five?", "spans": {"people": ["Orson Hodge"], "steps": ["wedded to"], "seasons": "season five"}}
+{"form": "u-hop-091", "style": "casual-names", "q": "who's orson's spouse in s5", "spans": {"people": ["orson"], "steps": ["spouse"], "seasons": "s5"}}
+{"form": "u-hop-091", "style": "free", "q": "Whose husband is Orson Hodge in season 5?", "spans": {"people": ["Orson Hodge"], "steps": ["husband"], "seasons": "season 5"}}
+{"form": "u-hop-102", "style": "plain", "q": "Who makes up Edie Britt's family in seasons 3 and 7?", "spans": {"people": ["Edie Britt"], "steps": ["family"], "seasons": "seasons 3 and 7"}}
+{"form": "u-hop-102", "style": "chatty", "q": "bit of an odd pairing, but looking only at season 3 and season 7, who is Edie Britt related to?", "spans": {"people": ["Edie Britt"], "steps": ["related to"], "seasons": "season 3 and season 7"}}
+{"form": "u-hop-102", "style": "terse", "q": "edie britt relatives s3 s7", "spans": {"people": ["edie britt"], "steps": ["relatives"], "seasons": "s3 s7"}}
+{"form": "u-hop-102", "style": "reworded", "q": "Who belonged to Edie Britt's kin in the third and seventh seasons?", "spans": {"people": ["Edie Britt"], "steps": ["kin"], "seasons": "the third and seventh seasons"}}
+{"form": "u-hop-102", "style": "casual-names", "q": "who are edie williams's family members in season 3 or 7", "spans": {"people": ["edie williams"], "steps": ["family members"], "seasons": "season 3 or 7"}}
+{"form": "u-hop-102", "style": "free", "q": "Just seasons 3 and 7 please. Who does Edie Britt call family?", "spans": {"people": ["Edie Britt"], "steps": ["family"], "seasons": "seasons 3 and 7"}}
+{"form": "u-hop-112", "style": "plain", "q": "Who is or was Alex Cominis married to?", "spans": {"people": ["Alex Cominis"], "steps": ["married to"]}}
+{"form": "u-hop-112", "style": "chatty", "q": "quick one, I always forget this guy's story. who did Alex Cominis end up marrying?", "spans": {"people": ["Alex Cominis"], "steps": ["marrying"]}}
+{"form": "u-hop-112", "style": "terse", "q": "alex cominis spouse", "spans": {"people": ["alex cominis"], "steps": ["spouse"]}}
+{"form": "u-hop-112", "style": "reworded", "q": "Which person became the husband or wife of Alex Cominis?", "spans": {"people": ["Alex Cominis"], "steps": ["the husband or wife of"]}}
+{"form": "u-hop-112", "style": "casual-names", "q": "who did alex tie the knot with", "spans": {"people": ["alex"], "steps": ["tie the knot with"]}}
+{"form": "u-hop-112", "style": "free", "q": "Alex Cominis wears a ring. Who's on the other end of that marriage?", "spans": {"people": ["Alex Cominis"], "steps": ["marriage"]}}
+{"form": "u-hop-121", "style": "plain", "q": "Which people has Victor Lang been wed to?", "spans": {"people": ["Victor Lang"], "steps": ["been wed to"]}}
+{"form": "u-hop-121", "style": "chatty", "q": "ok the mayor guy, Victor Lang. I want to know every spouse he's had, who are they?", "spans": {"people": ["Victor Lang"], "steps": ["spouse"]}}
+{"form": "u-hop-121", "style": "terse", "q": "victor lang married to", "spans": {"people": ["victor lang"], "steps": ["married to"]}}
+{"form": "u-hop-121", "style": "reworded", "q": "Victor Lang exchanged vows with whom?", "spans": {"people": ["Victor Lang"], "steps": ["exchanged vows with"]}}
+{"form": "u-hop-121", "style": "casual-names", "q": "who did mayor lang marry", "spans": {"people": ["mayor lang"], "steps": ["marry"]}}
+{"form": "u-hop-121", "style": "free", "q": "List the marriages of Victor Lang: who was the partner in each?", "spans": {"people": ["Victor Lang"], "steps": ["marriages"]}}

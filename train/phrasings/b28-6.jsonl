@@ -1,0 +1,72 @@
+{"form": "u-yesno-004", "style": "plain", "q": "Is Tom Scavo related to Lynette Scavo?", "spans": {"people": ["Tom Scavo", "Lynette Scavo"], "steps": ["related to"]}}
+{"form": "u-yesno-004", "style": "chatty", "q": "this probably sounds like a dumb question, but do Tom Scavo and Lynette Scavo count as family?", "spans": {"people": ["Tom Scavo", "Lynette Scavo"], "steps": ["family"]}}
+{"form": "u-yesno-004", "style": "terse", "q": "tom scavo lynette scavo related yes or no", "spans": {"people": ["tom scavo", "lynette scavo"], "steps": ["related"]}}
+{"form": "u-yesno-004", "style": "reworded", "q": "Is there a family tie between Lynette Scavo and Tom Scavo?", "spans": {"people": ["Tom Scavo", "Lynette Scavo"], "steps": ["family tie"]}}
+{"form": "u-yesno-004", "style": "casual-names", "q": "Are Tom and Lynette relatives?", "spans": {"people": ["Tom", "Lynette"], "steps": ["relatives"]}}
+{"form": "u-yesno-004", "style": "free", "q": "Tom Scavo and Lynette Scavo. Kin or not?", "spans": {"people": ["Tom Scavo", "Lynette Scavo"], "steps": ["Kin"]}}
+{"form": "u-yesno-007", "style": "plain", "q": "Was Carlos Solis friends with Mike Delfino during season 6?", "spans": {"people": ["Carlos Solis", "Mike Delfino"], "steps": ["friends with"], "seasons": "season 6"}}
+{"form": "u-yesno-007", "style": "chatty", "q": "I know they got on at some point, but in season six specifically, were Carlos Solis and Mike Delfino friends?", "spans": {"people": ["Carlos Solis", "Mike Delfino"], "steps": ["friends"], "seasons": "season six"}}
+{"form": "u-yesno-007", "style": "terse", "q": "carlos solis mike delfino friends s6 yes/no", "spans": {"people": ["carlos solis", "mike delfino"], "steps": ["friends"], "seasons": "s6"}}
+{"form": "u-yesno-007", "style": "reworded", "q": "Did a friendship exist between Mike Delfino and Carlos Solis in the sixth season?", "spans": {"people": ["Carlos Solis", "Mike Delfino"], "steps": ["friendship"], "seasons": "the sixth season"}}
+{"form": "u-yesno-007", "style": "casual-names", "q": "Were Carlos and Mike buddies in season 6?", "spans": {"people": ["Carlos", "Mike"], "steps": ["buddies"], "seasons": "season 6"}}
+{"form": "u-yesno-007", "style": "free", "q": "Season 6. Carlos Solis and Mike Delfino: pals, yes or no?", "spans": {"people": ["Carlos Solis", "Mike Delfino"], "steps": ["pals"], "seasons": "Season 6"}}
+{"form": "u-yesno-031", "style": "plain", "q": "Was Patrick Logan killed by Angie Bolen in season 4?", "spans": {"people": ["Angie Bolen", "Patrick Logan"], "steps": ["killed by"], "seasons": "season 4"}}
+{"form": "u-yesno-031", "style": "chatty", "q": "I can't remember when that whole thing went down, so is it in season four that Angie Bolen kills Patrick Logan?", "spans": {"people": ["Angie Bolen", "Patrick Logan"], "steps": ["kills"], "seasons": "season four"}}
+{"form": "u-yesno-031", "style": "terse", "q": "angie bolen killed patrick logan season 4 true or false", "spans": {"people": ["angie bolen", "patrick logan"], "steps": ["killed"], "seasons": "season 4"}}
+{"form": "u-yesno-031", "style": "reworded", "q": "During the fourth season, did Angie Bolen end the life of Patrick Logan?", "spans": {"people": ["Angie Bolen", "Patrick Logan"], "steps": ["end the life of"], "seasons": "the fourth season"}}
+{"form": "u-yesno-031", "style": "casual-names", "q": "Did Angela DeLuca kill Patrick in s4?", "spans": {"people": ["Angela DeLuca", "Patrick"], "steps": ["kill"], "seasons": "s4"}}
+{"form": "u-yesno-031", "style": "free", "q": "Angie Bolen as the killer of Patrick Logan, with season 4 as the timing. Does that check out?", "spans": {"people": ["Angie Bolen", "Patrick Logan"], "steps": ["killer of"], "seasons": "season 4"}}
+{"form": "u-yesno-037", "style": "plain", "q": "Did Zach Young ever go out with Edie Britt?", "spans": {"people": ["Zach Young", "Edie Britt"], "steps": ["go out with"]}}
+{"form": "u-yesno-037", "style": "chatty", "q": "my brain is telling me something happened there, so were Zach Young and Edie Britt ever dating?", "spans": {"people": ["Zach Young", "Edie Britt"], "steps": ["dating"]}}
+{"form": "u-yesno-037", "style": "terse", "q": "zach young edie britt dated yes or no", "spans": {"people": ["zach young", "edie britt"], "steps": ["dated"]}}
+{"form": "u-yesno-037", "style": "reworded", "q": "Was Edie Britt at any time the girlfriend of Zach Young?", "spans": {"people": ["Zach Young", "Edie Britt"], "steps": ["girlfriend"]}}
+{"form": "u-yesno-037", "style": "casual-names", "q": "did zach ever date edie", "spans": {"people": ["zach", "edie"], "steps": ["date"]}}
+{"form": "u-yesno-037", "style": "free", "q": "Zach Young and Edie Britt, boyfriend and girlfriend at some point? True or false.", "spans": {"people": ["Zach Young", "Edie Britt"], "steps": ["boyfriend and girlfriend"]}}
+{"form": "u-yesno-046", "style": "plain", "q": "Are Warren Schilling and Anne Schilling a married couple, now or in the past?", "spans": {"people": ["Warren Schilling", "Anne Schilling"], "steps": ["married"]}}
+{"form": "u-yesno-046", "style": "chatty", "q": "the shared surname has me wondering, did Warren Schilling and Anne Schilling ever get married to each other?", "spans": {"people": ["Warren Schilling", "Anne Schilling"], "steps": ["married to"]}}
+{"form": "u-yesno-046", "style": "terse", "q": "warren schilling anne schilling spouses yes no", "spans": {"people": ["warren schilling", "anne schilling"], "steps": ["spouses"]}}
+{"form": "u-yesno-046", "style": "reworded", "q": "Has Anne Schilling ever been the wife of Warren Schilling?", "spans": {"people": ["Warren Schilling", "Anne Schilling"], "steps": ["wife of"]}}
+{"form": "u-yesno-046", "style": "casual-names", "q": "Were Mr. Schilling and Mrs. Schilling ever married?", "spans": {"people": ["Mr. Schilling", "Mrs. Schilling"], "steps": ["married"]}}
+{"form": "u-yesno-046", "style": "free", "q": "Warren Schilling wed Anne Schilling. True or false?", "spans": {"people": ["Warren Schilling", "Anne Schilling"], "steps": ["wed"]}}
+{"form": "u-topic-002", "style": "plain", "q": "Which two people met at a hospital while their partners were in comas?", "spans": {"topic": "comas"}}
+{"form": "u-topic-002", "style": "chatty", "q": "there's a couple who got together at the hospital, each of them visiting someone in a coma, who were they?", "spans": {"topic": "coma"}}
+{"form": "u-topic-002", "style": "terse", "q": "brief engagement who was involved", "spans": {"topic": "brief engagement"}}
+{"form": "u-topic-002", "style": "reworded", "q": "Who became engaged for a short while after meeting at the hospital?", "spans": {"topic": "engaged"}}
+{"form": "u-topic-002", "style": "casual-names", "q": "Who got together while their other halves were unconscious in hospital?", "spans": {"topic": "unconscious in hospital"}}
+{"form": "u-topic-002", "style": "free", "q": "Two people. Both visiting someone comatose. They fall for each other. Names?", "spans": {"topic": "comatose"}}
+{"form": "u-topic-012", "style": "plain", "q": "Which characters were college roommates?", "spans": {"topic": "college roommates"}}
+{"form": "u-topic-012", "style": "chatty", "q": "I remember somebody's best friend from way back turning up on the street, so who were the two that roomed together at college?", "spans": {"topic": "roomed together at college"}}
+{"form": "u-topic-012", "style": "terse", "q": "best friends of 25 years who", "spans": {"topic": "best friends of 25 years"}}
+{"form": "u-topic-012", "style": "reworded", "q": "Whose friendship went back a quarter of a century to shared student lodgings?", "spans": {"topic": "shared student lodgings"}}
+{"form": "u-topic-012", "style": "casual-names", "q": "Who were the old uni roomies?", "spans": {"topic": "uni roomies"}}
+{"form": "u-topic-012", "style": "free", "q": "A long-standing best friend moves to the lane. Who is she, and whose friend?", "spans": {"topic": "moves to the lane"}}
+{"form": "u-topic-014", "style": "plain", "q": "Who was supported through rehab by a friend?", "spans": {"topic": "rehab"}}
+{"form": "u-topic-014", "style": "chatty", "q": "I remember one of the husbands crashing at a friend's place after his divorce, who moved in with who?", "spans": {"topic": "crashing at a friend's place"}}
+{"form": "u-topic-014", "style": "terse", "q": "lodged with a friend after divorce who", "spans": {"topic": "lodged with a friend"}}
+{"form": "u-topic-014", "style": "reworded", "q": "Which man was taken in as a lodger by a neighbour once his marriage had ended?", "spans": {"topic": "taken in as a lodger"}}
+{"form": "u-topic-014", "style": "casual-names", "q": "Who helped a buddy get sober?", "spans": {"topic": "get sober"}}
+{"form": "u-topic-014", "style": "free", "q": "Rehab storyline. Who was in it, and who stood by him?", "spans": {"topic": "Rehab"}}
+{"form": "u-topic-015", "style": "plain", "q": "Who was nearly sent to India for work?", "spans": {"topic": "sent to India"}}
+{"form": "u-topic-015", "style": "chatty", "q": "there's a bit near the end where someone starts seeing her ex's boss just to stir things up, who was it that dated the boss?", "spans": {"topic": "dated the boss"}}
+{"form": "u-topic-015", "style": "terse", "q": "india transfer who", "spans": {"topic": "india transfer"}}
+{"form": "u-topic-015", "style": "reworded", "q": "Which boss tried to post an employee to India?", "spans": {"topic": "post an employee to India"}}
+{"form": "u-topic-015", "style": "casual-names", "q": "Who went out with the boss to mess with a new couple?", "spans": {"topic": "went out with the boss"}}
+{"form": "u-topic-015", "style": "free", "q": "Someone gets dumped the moment he tries shipping a man off to India. Who's the dumped one?", "spans": {"topic": "shipping a man off to India"}}
+{"form": "u-topic-040", "style": "plain", "q": "Who fought over the hidden money?", "spans": {"topic": "hidden money"}}
+{"form": "u-topic-040", "style": "chatty", "q": "I remember two women going at each other because one of them told the other's husband about an affair, who exposed the affair?", "spans": {"topic": "exposed the affair"}}
+{"form": "u-topic-040", "style": "terse", "q": "affair exposed to husband by who", "spans": {"topic": "affair exposed"}}
+{"form": "u-topic-040", "style": "reworded", "q": "Between which two characters did a struggle break out over a concealed fortune?", "spans": {"topic": "concealed fortune"}}
+{"form": "u-topic-040", "style": "casual-names", "q": "Who was scrapping over the secret stash of cash?", "spans": {"topic": "secret stash of cash"}}
+{"form": "u-topic-040", "style": "free", "q": "Somebody ratted out a cheating wife to her husband. Who did the ratting?", "spans": {"topic": "ratted out a cheating wife"}}
+{"form": "u-topic-046", "style": "plain", "q": "Which friendship ended over the nightclub fire?", "spans": {"topic": "nightclub fire"}}
+{"form": "u-topic-046", "style": "chatty", "q": "there was that band a few of the dads played in, so who were the bandmates?", "spans": {"topic": "bandmates"}}
+{"form": "u-topic-046", "style": "terse", "q": "club blaze who got blamed", "spans": {"topic": "club blaze"}}
+{"form": "u-topic-046", "style": "reworded", "q": "Which two men made music together until an accusation against one's son ended it?", "spans": {"topic": "made music together"}}
+{"form": "u-topic-046", "style": "casual-names", "q": "Who got the blame for the fire at the club?", "spans": {"topic": "fire at the club"}}
+{"form": "u-topic-046", "style": "free", "q": "The band broke up. Why, and who was in it?", "spans": {"topic": "band"}}
+{"form": "u-topic-060", "style": "plain", "q": "Who was attacked by hired men?", "spans": {"topic": "hired men"}}
+{"form": "u-topic-060", "style": "chatty", "q": "there's a father who blames someone for his daughter's death and sends thugs after him, who was the father?", "spans": {"topic": "daughter's death"}}
+{"form": "u-topic-060", "style": "terse", "q": "hired thugs attack who ordered", "spans": {"topic": "hired thugs"}}
+{"form": "u-topic-060", "style": "reworded", "q": "Which character was held responsible for the death of another man's daughter?", "spans": {"topic": "death of another man's daughter"}}
+{"form": "u-topic-060", "style": "casual-names", "q": "Who got roughed up by paid goons?", "spans": {"topic": "paid goons"}}
+{"form": "u-topic-060", "style": "free", "q": "A beating, ordered by a grieving father. Who took it and who ordered it?", "spans": {"topic": "beating"}}

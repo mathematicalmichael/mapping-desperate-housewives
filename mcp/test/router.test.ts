@@ -39,7 +39,8 @@ describe("routeByRules", () => {
     ["affairs in the garden", [{ name: "search_story", arguments: { text: "affairs garden" } }]],
     ["who was poisoned?", [{ name: "search_story", arguments: { text: "poisoned" } }]],
     ["block party in season 1", [{ name: "search_story", arguments: { text: "block party", season: 1 } }]],
-    ["eli stnoe", [{ name: "relationships_of", arguments: { character: "Dr. Eli Stone" } }]], // a misspelt name on its own
+    // a misspelt name on its own: the call says how the word was read
+    ["eli stnoe", [{ name: "relationships_of", arguments: { character: "Dr. Eli Stone" }, respelt: [{ typed: "stnoe", read: "stone" }] }]],
     ["what is it?", []],
   ])("%s", (question, expected) => {
     expect(routeByRules(kg, question)).toEqual(expected);

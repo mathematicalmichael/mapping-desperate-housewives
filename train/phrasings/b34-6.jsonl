@@ -1,0 +1,72 @@
+{"form": "v-yesno-024", "style": "plain", "q": "Were Claudia Sanchez and Alejandro Perez ever married?", "spans": {"people": ["Claudia Sanchez", "Alejandro Perez"], "steps": ["married"]}}
+{"form": "v-yesno-024", "style": "chatty", "q": "the backstory there confused me, so was Claudia Sanchez at any point married to Alejandro Perez?", "spans": {"people": ["Claudia Sanchez", "Alejandro Perez"], "steps": ["married to"]}}
+{"form": "v-yesno-024", "style": "terse", "q": "claudia sanchez alejandro perez married ever", "spans": {"people": ["claudia sanchez", "alejandro perez"], "steps": ["married"]}}
+{"form": "v-yesno-024", "style": "reworded", "q": "Has Claudia Sanchez ever been the wife of Alejandro Perez?", "spans": {"people": ["Claudia Sanchez", "Alejandro Perez"], "steps": ["the wife of"]}}
+{"form": "v-yesno-024", "style": "casual-names", "q": "were claudia and ramon sanchez husband and wife", "spans": {"people": ["claudia", "ramon sanchez"], "steps": ["husband and wife"]}}
+{"form": "v-yesno-024", "style": "free", "q": "Alejandro Perez. Claudia Sanchez. A marriage between them, ever?", "spans": {"people": ["Claudia Sanchez", "Alejandro Perez"], "steps": ["marriage"]}}
+{"form": "v-yesno-026", "style": "plain", "q": "Are Julie Mayer and Zach Young related?", "spans": {"people": ["Julie Mayer", "Zach Young"], "steps": ["related"]}}
+{"form": "v-yesno-026", "style": "chatty", "q": "they grew up across the street from each other, but is Julie Mayer related to Zach Young?", "spans": {"people": ["Julie Mayer", "Zach Young"], "steps": ["related to"]}}
+{"form": "v-yesno-026", "style": "terse", "q": "julie mayer zach young related", "spans": {"people": ["julie mayer", "zach young"], "steps": ["related"]}}
+{"form": "v-yesno-026", "style": "reworded", "q": "Do Julie Mayer and Zach Young belong to the same family?", "spans": {"people": ["Julie Mayer", "Zach Young"], "steps": ["the same family"]}}
+{"form": "v-yesno-026", "style": "casual-names", "q": "is julie any relation to zachary", "spans": {"people": ["julie", "zachary"], "steps": ["relation"]}}
+{"form": "v-yesno-026", "style": "free", "q": "Zach Young and Julie Mayer, relatives? I can't remember.", "spans": {"people": ["Julie Mayer", "Zach Young"], "steps": ["relatives"]}}
+{"form": "v-yesno-031", "style": "plain", "q": "Did Nora Huntington and Eli Scruggs ever date?", "spans": {"people": ["Nora Huntington", "Eli Scruggs"], "steps": ["date"]}}
+{"form": "v-yesno-031", "style": "chatty", "q": "this popped into my head while rewatching: did Nora Huntington ever go out with Eli Scruggs?", "spans": {"people": ["Nora Huntington", "Eli Scruggs"], "steps": ["go out with"]}}
+{"form": "v-yesno-031", "style": "terse", "q": "nora huntington eli scruggs dated", "spans": {"people": ["nora huntington", "eli scruggs"], "steps": ["dated"]}}
+{"form": "v-yesno-031", "style": "reworded", "q": "Was Eli Scruggs at any time Nora Huntington's boyfriend?", "spans": {"people": ["Nora Huntington", "Eli Scruggs"], "steps": ["boyfriend"]}}
+{"form": "v-yesno-031", "style": "casual-names", "q": "did nora and eli ever date", "spans": {"people": ["nora", "eli"], "steps": ["date"]}}
+{"form": "v-yesno-031", "style": "free", "q": "Hey, check whether Nora Huntington and Eli Scruggs were ever dating.", "spans": {"people": ["Nora Huntington", "Eli Scruggs"], "steps": ["dating"]}}
+{"form": "v-yesno-038", "style": "plain", "q": "Are Carmen Sanchez and Keith Watson related?", "spans": {"people": ["Carmen Sanchez", "Keith Watson"], "steps": ["related"]}}
+{"form": "v-yesno-038", "style": "chatty", "q": "I've lost track of who belongs to which family, so is Carmen Sanchez related to Keith Watson?", "spans": {"people": ["Carmen Sanchez", "Keith Watson"], "steps": ["related to"]}}
+{"form": "v-yesno-038", "style": "terse", "q": "carmen sanchez keith watson related", "spans": {"people": ["carmen sanchez", "keith watson"], "steps": ["related"]}}
+{"form": "v-yesno-038", "style": "reworded", "q": "Is Keith Watson a relative of Carmen Sanchez?", "spans": {"people": ["Carmen Sanchez", "Keith Watson"], "steps": ["a relative of"]}}
+{"form": "v-yesno-038", "style": "casual-names", "q": "are carmen and keith kin", "spans": {"people": ["carmen", "keith"], "steps": ["kin"]}}
+{"form": "v-yesno-038", "style": "free", "q": "Any blood or marriage tie between Carmen Sanchez and Keith Watson?", "spans": {"people": ["Carmen Sanchez", "Keith Watson"], "steps": ["blood or marriage tie"]}}
+{"form": "v-yesno-042", "style": "plain", "q": "Are Martha Huber and Carlos Solis related?", "spans": {"people": ["Martha Huber", "Carlos Solis"], "steps": ["related"]}}
+{"form": "v-yesno-042", "style": "chatty", "q": "she knew everyone's business, but was Martha Huber family to Carlos Solis?", "spans": {"people": ["Martha Huber", "Carlos Solis"], "steps": ["family to"]}}
+{"form": "v-yesno-042", "style": "terse", "q": "martha huber carlos solis related", "spans": {"people": ["martha huber", "carlos solis"], "steps": ["related"]}}
+{"form": "v-yesno-042", "style": "reworded", "q": "Are Martha Huber and Carlos Solis members of one family?", "spans": {"people": ["Martha Huber", "Carlos Solis"], "steps": ["members of one family"]}}
+{"form": "v-yesno-042", "style": "casual-names", "q": "is mrs. huber related to carlos", "spans": {"people": ["mrs. huber", "carlos"], "steps": ["related to"]}}
+{"form": "v-yesno-042", "style": "free", "q": "Question for you: does Mr. Solis have Mrs. Martha Huber as a relative?", "spans": {"people": ["Mrs. Martha Huber", "Mr. Solis"], "steps": ["a relative"]}}
+{"form": "v-yesno-051", "style": "plain", "q": "Are Danielle Van de Kamp and Bob Hunter related?", "spans": {"people": ["Danielle Van de Kamp", "Bob Hunter"], "steps": ["related"]}}
+{"form": "v-yesno-051", "style": "chatty", "q": "the families on that street all blur together for me, so is Danielle Van de Kamp related to Bob Hunter?", "spans": {"people": ["Danielle Van de Kamp", "Bob Hunter"], "steps": ["related to"]}}
+{"form": "v-yesno-051", "style": "terse", "q": "danielle van de kamp bob hunter related", "spans": {"people": ["danielle van de kamp", "bob hunter"], "steps": ["related"]}}
+{"form": "v-yesno-051", "style": "reworded", "q": "Does a family relationship exist between Danielle Van de Kamp and Bob Hunter?", "spans": {"people": ["Danielle Van de Kamp", "Bob Hunter"], "steps": ["family relationship"]}}
+{"form": "v-yesno-051", "style": "casual-names", "q": "danielle katz and bob, are they relatives", "spans": {"people": ["danielle katz", "bob"], "steps": ["relatives"]}}
+{"form": "v-yesno-051", "style": "free", "q": "Is Bob Hunter kin to Danielle Van de Kamp, by blood or by marriage?", "spans": {"people": ["Danielle Van de Kamp", "Bob Hunter"], "steps": ["kin to"]}}
+{"form": "v-yesno-055", "style": "plain", "q": "Were Chuck Vance and Bree Van de Kamp ever enemies?", "spans": {"people": ["Chuck Vance", "Bree Van de Kamp"], "steps": ["enemies"]}}
+{"form": "v-yesno-055", "style": "chatty", "q": "I've only seen bits of the last season, so were Chuck Vance and Bree Van de Kamp ever in conflict with each other?", "spans": {"people": ["Chuck Vance", "Bree Van de Kamp"], "steps": ["in conflict with"]}}
+{"form": "v-yesno-055", "style": "terse", "q": "chuck vance bree van de kamp enemies", "spans": {"people": ["chuck vance", "bree van de kamp"], "steps": ["enemies"]}}
+{"form": "v-yesno-055", "style": "reworded", "q": "Did Chuck Vance and Bree Van de Kamp at any time stand against each other as enemies or rivals?", "spans": {"people": ["Chuck Vance", "Bree Van de Kamp"], "steps": ["enemies or rivals"]}}
+{"form": "v-yesno-055", "style": "casual-names", "q": "were detective vance and bree ever enemies", "spans": {"people": ["detective vance", "bree"], "steps": ["enemies"]}}
+{"form": "v-yesno-055", "style": "free", "q": "Chuck Vance versus Miss Van de Kamp. Was that ever a thing, the two of them as foes?", "spans": {"people": ["Chuck Vance", "Miss Van de Kamp"], "steps": ["foes"]}}
+{"form": "v-topic-010", "style": "plain", "q": "Who became the legal guardian of a niece by marriage?", "spans": {"topic": "the legal guardian of a niece by marriage"}}
+{"form": "v-topic-010", "style": "chatty", "q": "there was a whole storyline about an aunt taking in her niece and the two of them fighting, so who was involved in that?", "spans": {"topic": "an aunt taking in her niece"}}
+{"form": "v-topic-010", "style": "terse", "q": "aunt legal guardian niece clashes over boyfriends", "spans": {"topic": "aunt legal guardian niece clashes over boyfriends"}}
+{"form": "v-topic-010", "style": "reworded", "q": "Which aunt and niece clashed over the niece's behaviour and boyfriends?", "spans": {"topic": "clashed over the niece's behaviour and boyfriends"}}
+{"form": "v-topic-010", "style": "casual-names", "q": "who ended up as guardian to her husband's niece", "spans": {"topic": "guardian to her husband's niece"}}
+{"form": "v-topic-010", "style": "free", "q": "An aunt-by-marriage becomes a girl's legal guardian and they butt heads about boys. Who's the aunt and who's the girl?", "spans": {"topic": "becomes a girl's legal guardian"}}
+{"form": "v-topic-032", "style": "plain", "q": "Which art dealer exhibited and sold a character's paintings, and whose were they?", "spans": {"topic": "art dealer exhibited and sold a character's paintings"}}
+{"form": "v-topic-032", "style": "chatty", "q": "I remember a gallery owner dangling a New York art career in front of someone, so who was involved in that offer?", "spans": {"topic": "a gallery owner dangling a New York art career"}}
+{"form": "v-topic-032", "style": "terse", "q": "gallery owner sells paintings offers new york career", "spans": {"topic": "gallery owner sells paintings offers new york career"}}
+{"form": "v-topic-032", "style": "reworded", "q": "Whose paintings were shown and sold by a gallery owner?", "spans": {"topic": "paintings were shown and sold by a gallery owner"}}
+{"form": "v-topic-032", "style": "casual-names", "q": "who got offered a career as a painter in new york, and by who", "spans": {"topic": "offered a career as a painter in new york"}}
+{"form": "v-topic-032", "style": "free", "q": "Somebody's paintings ended up in a gallery show. Who painted them and who ran the gallery?", "spans": {"topic": "paintings ended up in a gallery show"}}
+{"form": "v-topic-038", "style": "plain", "q": "Which lawyer represented a client first in legal trouble with her son and later in her divorce?", "spans": {"topic": "legal trouble with her son and later in her divorce"}}
+{"form": "v-topic-038", "style": "chatty", "q": "there was a divorce lawyer who'd already helped the same client in a legal fight with her son, so who were the lawyer and the client?", "spans": {"topic": "a legal fight with her son"}}
+{"form": "v-topic-038", "style": "terse", "q": "lawyer for divorce and legal trouble with son", "spans": {"topic": "lawyer for divorce and legal trouble with son"}}
+{"form": "v-topic-038", "style": "reworded", "q": "Who hired whom as an attorney for a divorce?", "spans": {"topic": "an attorney for a divorce"}}
+{"form": "v-topic-038", "style": "casual-names", "q": "who was the divorce lawyer and who was the client", "spans": {"topic": "divorce lawyer"}}
+{"form": "v-topic-038", "style": "free", "q": "A mother in legal trouble with her own son needs a lawyer. Who takes the case, and for whom?", "spans": {"topic": "legal trouble with her own son"}}
+{"form": "v-topic-057", "style": "plain", "q": "Who was thrown off a bridge?", "spans": {"topic": "thrown off a bridge"}}
+{"form": "v-topic-057", "style": "chatty", "q": "I have a vivid memory of a therapist getting tossed off a bridge, so who did it and who was the therapist?", "spans": {"topic": "a therapist getting tossed off a bridge"}}
+{"form": "v-topic-057", "style": "terse", "q": "therapist thrown off bridge who", "spans": {"topic": "therapist thrown off bridge"}}
+{"form": "v-topic-057", "style": "reworded", "q": "Which characters were involved in the attack on a therapist after a turned-down marriage proposal?", "spans": {"topic": "the attack on a therapist"}}
+{"form": "v-topic-057", "style": "casual-names", "q": "who chucked the shrink off a bridge", "spans": {"topic": "chucked the shrink off a bridge"}}
+{"form": "v-topic-057", "style": "free", "q": "Bridge attack. A therapist goes over the side. Who's the attacker and who's the victim?", "spans": {"topic": "Bridge attack"}}
+{"form": "v-topic-059", "style": "plain", "q": "Who went to couples therapy?", "spans": {"topic": "couples therapy"}}
+{"form": "v-topic-059", "style": "chatty", "q": "one of the husbands started seeing a therapist on his own before his wife joined in, so who were the therapist and the patients?", "spans": {"topic": "seeing a therapist on his own"}}
+{"form": "v-topic-059", "style": "terse", "q": "couples therapy sessions who", "spans": {"topic": "couples therapy sessions"}}
+{"form": "v-topic-059", "style": "reworded", "q": "Which therapist ran couples sessions, and for which pair?", "spans": {"topic": "couples sessions"}}
+{"form": "v-topic-059", "style": "casual-names", "q": "who was the marriage counselor and who was seeing them", "spans": {"topic": "marriage counselor"}}
+{"form": "v-topic-059", "style": "free", "q": "Someone goes to therapy solo, then the spouse comes along too. Who's the therapist in that story?", "spans": {"topic": "goes to therapy solo"}}

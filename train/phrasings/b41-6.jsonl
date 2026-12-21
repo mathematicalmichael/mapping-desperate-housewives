@@ -1,0 +1,72 @@
+{"form": "v-characters-007", "style": "plain", "q": "Who are the housewives from season 4 on?", "spans": {"group": "the housewives", "seasons": "season 4 on"}}
+{"form": "v-characters-007", "style": "chatty", "q": "new women keep moving in, so who counted as the housewives in seasons 4 through 8?", "spans": {"group": "the housewives", "seasons": "seasons 4 through 8"}}
+{"form": "v-characters-007", "style": "terse", "q": "housewives seasons 4-8", "spans": {"group": "housewives", "seasons": "seasons 4-8"}}
+{"form": "v-characters-007", "style": "reworded", "q": "Which main women feature at some point from the fourth season to the last?", "spans": {"group": "main women", "seasons": "the fourth season to the last"}}
+{"form": "v-characters-007", "style": "casual-names", "q": "who are the leading housewives after season 3", "spans": {"group": "the leading housewives", "seasons": "after season 3"}}
+{"form": "v-characters-007", "style": "free", "q": "Housewives, s4 onward. Names only.", "spans": {"group": "Housewives", "seasons": "s4 onward"}}
+{"form": "v-relationships-023", "style": "plain", "q": "Which coworker relationships are there in seasons 2 and 3?", "spans": {"steps": ["coworker relationships"], "seasons": "seasons 2 and 3"}}
+{"form": "v-relationships-023", "style": "chatty", "q": "the office plots were underrated, so who were coworkers in season 2 and season 3?", "spans": {"steps": ["coworkers"], "seasons": "season 2 and season 3"}}
+{"form": "v-relationships-023", "style": "terse", "q": "coworker relationships s2-3", "spans": {"steps": ["coworker relationships"], "seasons": "s2-3"}}
+{"form": "v-relationships-023", "style": "reworded", "q": "Who was a colleague or business partner of whom during the second and third seasons?", "spans": {"steps": ["a colleague or business partner"], "seasons": "the second and third seasons"}}
+{"form": "v-relationships-023", "style": "casual-names", "q": "who shared an office or a business in seasons 2-3", "spans": {"steps": ["shared an office or a business"], "seasons": "seasons 2-3"}}
+{"form": "v-relationships-023", "style": "free", "q": "Workmates, seasons two to three. Pairs, please.", "spans": {"steps": ["Workmates"], "seasons": "seasons two to three"}}
+{"form": "v-relationships-038", "style": "plain", "q": "List all the marriages in season 4.", "spans": {"steps": ["marriages"], "seasons": "season 4"}}
+{"form": "v-relationships-038", "style": "chatty", "q": "I'm settling who was whose spouse that year, so which characters were married to each other in season 4?", "spans": {"steps": ["married to"], "seasons": "season 4"}}
+{"form": "v-relationships-038", "style": "terse", "q": "spouses season 4 all", "spans": {"steps": ["spouses"], "seasons": "season 4"}}
+{"form": "v-relationships-038", "style": "reworded", "q": "Which marital pairings held in the fourth season?", "spans": {"steps": ["marital pairings"], "seasons": "the fourth season"}}
+{"form": "v-relationships-038", "style": "casual-names", "q": "who's married to who in s4", "spans": {"steps": ["married to"], "seasons": "s4"}}
+{"form": "v-relationships-038", "style": "free", "q": "Fourth season: every married couple on record.", "spans": {"steps": ["married couple"], "seasons": "Fourth season"}}
+{"form": "v-kin-003", "style": "plain", "q": "Who are Betty Applewhite's siblings?", "spans": {"people": ["Betty Applewhite"], "steps": ["siblings"]}}
+{"form": "v-kin-003", "style": "chatty", "q": "we hear a lot about her sons but nothing about her own generation, so who are Betty Applewhite's brothers and sisters?", "spans": {"people": ["Betty Applewhite"], "steps": ["brothers and sisters"]}}
+{"form": "v-kin-003", "style": "terse", "q": "betty applewhite siblings", "spans": {"people": ["betty applewhite"], "steps": ["siblings"]}}
+{"form": "v-kin-003", "style": "reworded", "q": "Which characters are a sister or brother of Betty Applewhite?", "spans": {"people": ["Betty Applewhite"], "steps": ["a sister or brother of"]}}
+{"form": "v-kin-003", "style": "casual-names", "q": "has betty got any brothers or sisters, and who", "spans": {"people": ["betty"], "steps": ["brothers or sisters"]}}
+{"form": "v-kin-003", "style": "free", "q": "Siblings of Betty Applewhite, half and step included. Who?", "spans": {"people": ["Betty Applewhite"], "steps": ["Siblings"]}}
+{"form": "v-kin-022", "style": "plain", "q": "Who are Bob Hunter's siblings?", "spans": {"people": ["Bob Hunter"], "steps": ["siblings"]}}
+{"form": "v-kin-022", "style": "chatty", "q": "we never see much of his side of the family, so who are the siblings of Bob Hunter?", "spans": {"people": ["Bob Hunter"], "steps": ["siblings"]}}
+{"form": "v-kin-022", "style": "terse", "q": "bob hunter brothers sisters", "spans": {"people": ["bob hunter"], "steps": ["brothers sisters"]}}
+{"form": "v-kin-022", "style": "reworded", "q": "Which characters are brother or sister to Bob Hunter?", "spans": {"people": ["Bob Hunter"], "steps": ["brother or sister to"]}}
+{"form": "v-kin-022", "style": "casual-names", "q": "does bob have a brother or sister? who", "spans": {"people": ["bob"], "steps": ["a brother or sister"]}}
+{"form": "v-kin-022", "style": "free", "q": "Bob Hunter: siblings on record?", "spans": {"people": ["Bob Hunter"], "steps": ["siblings"]}}
+{"form": "v-kin-046", "style": "plain", "q": "Who are Carmen Sanchez's in-laws?", "spans": {"people": ["Carmen Sanchez"], "steps": ["in-laws"]}}
+{"form": "v-kin-046", "style": "chatty", "q": "I'm sketching out that family, so who are the in-laws of Carmen Sanchez?", "spans": {"people": ["Carmen Sanchez"], "steps": ["in-laws"]}}
+{"form": "v-kin-046", "style": "terse", "q": "carmen sanchez in-laws", "spans": {"people": ["carmen sanchez"], "steps": ["in-laws"]}}
+{"form": "v-kin-046", "style": "reworded", "q": "Which characters are Carmen Sanchez's family by marriage?", "spans": {"people": ["Carmen Sanchez"], "steps": ["family by marriage"]}}
+{"form": "v-kin-046", "style": "casual-names", "q": "who are carmen's in-laws", "spans": {"people": ["carmen"], "steps": ["in-laws"]}}
+{"form": "v-kin-046", "style": "free", "q": "Carmen Sanchez's in-laws, both her spouse's family and whoever married into hers.", "spans": {"people": ["Carmen Sanchez"], "steps": ["in-laws"]}}
+{"form": "v-yesno-010", "style": "plain", "q": "Did Alex Cominis kill Dave Williams?", "spans": {"people": ["Alex Cominis", "Dave Williams"], "steps": ["kill"]}}
+{"form": "v-yesno-010", "style": "chatty", "q": "I've got the end of that season muddled, so did Alex Cominis kill Dave Williams, yes or no?", "spans": {"people": ["Alex Cominis", "Dave Williams"], "steps": ["kill"]}}
+{"form": "v-yesno-010", "style": "terse", "q": "alex cominis killed dave williams yes or no", "spans": {"people": ["alex cominis", "dave williams"], "steps": ["killed"]}}
+{"form": "v-yesno-010", "style": "reworded", "q": "Is Alex Cominis on record as the killer of Dave Williams?", "spans": {"people": ["Alex Cominis", "Dave Williams"], "steps": ["the killer of"]}}
+{"form": "v-yesno-010", "style": "casual-names", "q": "did alex kill mr. williams?", "spans": {"people": ["alex", "mr. williams"], "steps": ["kill"]}}
+{"form": "v-yesno-010", "style": "free", "q": "Alex Cominis took the life of David Dash. Correct or not?", "spans": {"people": ["Alex Cominis", "David Dash"], "steps": ["took the life of"]}}
+{"form": "v-yesno-043", "style": "plain", "q": "Were Orson Hodge and Bree Van de Kamp married in season 2?", "spans": {"people": ["Orson Hodge", "Bree Van de Kamp"], "steps": ["married"], "seasons": "season 2"}}
+{"form": "v-yesno-043", "style": "chatty", "q": "I can't remember when the wedding was, so were Orson Hodge and Bree Van de Kamp already married in season 2?", "spans": {"people": ["Orson Hodge", "Bree Van de Kamp"], "steps": ["married"], "seasons": "season 2"}}
+{"form": "v-yesno-043", "style": "terse", "q": "orson hodge bree van de kamp married season 2 y/n", "spans": {"people": ["orson hodge", "bree van de kamp"], "steps": ["married"], "seasons": "season 2"}}
+{"form": "v-yesno-043", "style": "reworded", "q": "During the second season, were Orson Hodge and Bree Van de Kamp husband and wife?", "spans": {"people": ["Orson Hodge", "Bree Van de Kamp"], "steps": ["husband and wife"], "seasons": "the second season"}}
+{"form": "v-yesno-043", "style": "casual-names", "q": "were orson and bree hitched in s2?", "spans": {"people": ["orson", "bree"], "steps": ["hitched"], "seasons": "s2"}}
+{"form": "v-yesno-043", "style": "free", "q": "Season two: Dr. Orson and Bree Van de Kamp, a married couple, yes or no?", "spans": {"people": ["Dr. Orson", "Bree Van de Kamp"], "steps": ["a married couple"], "seasons": "Season two"}}
+{"form": "v-topic-007", "style": "plain", "q": "Who was involved in the shooting that was ruled self-defense?", "spans": {"topic": "the shooting that was ruled self-defense"}}
+{"form": "v-topic-007", "style": "chatty", "q": "there's a cop who brushes off a woman's report and later calls her shooting someone self-defense, so who are the people in that?", "spans": {"topic": "a cop who brushes off a woman's report"}}
+{"form": "v-topic-007", "style": "terse", "q": "shooting ruled self-defense detective", "spans": {"topic": "shooting ruled self-defense"}}
+{"form": "v-topic-007", "style": "reworded", "q": "Which characters are connected with a police report that was not taken seriously?", "spans": {"topic": "a police report that was not taken seriously"}}
+{"form": "v-topic-007", "style": "casual-names", "q": "who's in the self defense ruling storyline", "spans": {"topic": "self defense ruling"}}
+{"form": "v-topic-007", "style": "free", "q": "A report to the police gets ignored. Later there's a shooting, ruled self-defense. Who's involved?", "spans": {"topic": "a shooting, ruled self-defense"}}
+{"form": "v-topic-015", "style": "plain", "q": "Who was involved in the campaign against a man suspected of murdering his first wife?", "spans": {"topic": "the campaign against a man suspected of murdering his first wife"}}
+{"form": "v-topic-015", "style": "chatty", "q": "there was a former neighbour who went around telling everyone a man had murdered his first wife, so who were those two?", "spans": {"topic": "telling everyone a man had murdered his first wife"}}
+{"form": "v-topic-015", "style": "terse", "q": "former neighbour campaign first wife murder suspicion", "spans": {"topic": "former neighbour campaign first wife murder suspicion"}}
+{"form": "v-topic-015", "style": "reworded", "q": "Which characters are tied to the accusation that a husband did away with his first wife?", "spans": {"topic": "the accusation that a husband did away with his first wife"}}
+{"form": "v-topic-015", "style": "casual-names", "q": "who's the one convinced some guy killed his first wife, and who's the guy", "spans": {"topic": "convinced some guy killed his first wife"}}
+{"form": "v-topic-015", "style": "free", "q": "Somebody ran a smear campaign over a first wife's supposed murder. Who against whom?", "spans": {"topic": "a smear campaign over a first wife's supposed murder"}}
+{"form": "v-topic-023", "style": "plain", "q": "Who was involved in the poisoning?", "spans": {"topic": "the poisoning"}}
+{"form": "v-topic-023", "style": "chatty", "q": "I remember someone's home cooking being used to poison a man and the cook getting blamed for it, so who was mixed up in that?", "spans": {"topic": "home cooking being used to poison a man"}}
+{"form": "v-topic-023", "style": "terse", "q": "poisoned food blame who", "spans": {"topic": "poisoned food blame"}}
+{"form": "v-topic-023", "style": "reworded", "q": "Which characters are linked to the plot in which a meal was laced with poison and another person was framed?", "spans": {"topic": "a meal was laced with poison"}}
+{"form": "v-topic-023", "style": "casual-names", "q": "who got framed for poisoning someone with their own cooking", "spans": {"topic": "framed for poisoning"}}
+{"form": "v-topic-023", "style": "free", "q": "Poison in the food, an innocent cook left holding the bag. Who did what to whom?", "spans": {"topic": "Poison in the food"}}
+{"form": "v-topic-056", "style": "plain", "q": "Who is the stepdaughter who moved in with a family after her mother's death?", "spans": {"topic": "the stepdaughter who moved in with a family after her mother's death"}}
+{"form": "v-topic-056", "style": "chatty", "q": "there's a girl who ends up living with her stepmother's household once her own mother dies, so who are the stepmother and stepdaughter?", "spans": {"topic": "living with her stepmother's household once her own mother dies"}}
+{"form": "v-topic-056", "style": "terse", "q": "stepdaughter moves in after mother dies", "spans": {"topic": "stepdaughter moves in after mother dies"}}
+{"form": "v-topic-056", "style": "reworded", "q": "Which stepmother and stepdaughter came to share a home following the death of the girl's mother?", "spans": {"topic": "share a home following the death of the girl's mother"}}
+{"form": "v-topic-056", "style": "casual-names", "q": "who took in a stepkid after the kid's mom died", "spans": {"topic": "took in a stepkid"}}
+{"form": "v-topic-056", "style": "free", "q": "A stepdaughter, a stepmother, and a move after a mother's death. Who are we talking about?", "spans": {"topic": "a move after a mother's death"}}

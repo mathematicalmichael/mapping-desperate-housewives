@@ -1,0 +1,72 @@
+{"form": "t-hop-006", "style": "plain", "q": "Who was Nina Fletcher having an affair with?", "spans": {"people": ["Nina Fletcher"], "steps": ["having an affair with"]}}
+{"form": "t-hop-006", "style": "chatty", "q": "hey quick one, I remember Nina Fletcher got caught up in an affair at some point, who was that with?", "spans": {"people": ["Nina Fletcher"], "steps": ["affair"]}}
+{"form": "t-hop-006", "style": "terse", "q": "nina fletcher affair partners", "spans": {"people": ["nina fletcher"], "steps": ["affair partners"]}}
+{"form": "t-hop-006", "style": "reworded", "q": "Which people were the secret lovers of Nina Fletcher?", "spans": {"people": ["Nina Fletcher"], "steps": ["secret lovers"]}}
+{"form": "t-hop-006", "style": "casual-names", "q": "who did nina have an affair with", "spans": {"people": ["nina"], "steps": ["have an affair with"]}}
+{"form": "t-hop-006", "style": "free", "q": "Nina Fletcher had an affair, didn't she? Who with?", "spans": {"people": ["Nina Fletcher"], "steps": ["had an affair"]}}
+{"form": "t-hop-019", "style": "plain", "q": "Who has Mike Delfino been romantically linked to over the course of the show?", "spans": {"people": ["Mike Delfino"], "steps": ["romantically linked to"]}}
+{"form": "t-hop-019", "style": "chatty", "q": "honestly I lose count every rewatch, who all has Mike Delfino had a romance with?", "spans": {"people": ["Mike Delfino"], "steps": ["had a romance with"]}}
+{"form": "t-hop-019", "style": "terse", "q": "mike delfino romantic partners", "spans": {"people": ["mike delfino"], "steps": ["romantic partners"]}}
+{"form": "t-hop-019", "style": "reworded", "q": "Which characters count among the romances Mike Delfino has had?", "spans": {"people": ["Mike Delfino"], "steps": ["romances"]}}
+{"form": "t-hop-019", "style": "casual-names", "q": "Who has Mr. Delfino been romantically involved with?", "spans": {"people": ["Mr. Delfino"], "steps": ["romantically involved with"]}}
+{"form": "t-hop-019", "style": "free", "q": "Show me Mike Delfino's love interests.", "spans": {"people": ["Mike Delfino"], "steps": ["love interests"]}}
+{"form": "t-hop-029", "style": "plain", "q": "Who was Susan Mayer married to in seasons 5 through 8?", "spans": {"people": ["Susan Mayer"], "steps": ["married to"], "seasons": "seasons 5 through 8"}}
+{"form": "t-hop-029", "style": "chatty", "q": "I only picked the show up late, so who are Susan Mayer's husbands from season 5 onwards?", "spans": {"people": ["Susan Mayer"], "steps": ["husbands"], "seasons": "season 5 onwards"}}
+{"form": "t-hop-029", "style": "terse", "q": "susan mayer spouses s5-8", "spans": {"people": ["susan mayer"], "steps": ["spouses"], "seasons": "s5-8"}}
+{"form": "t-hop-029", "style": "reworded", "q": "To whom was Susan Mayer wed in season five or later?", "spans": {"people": ["Susan Mayer"], "steps": ["wed"], "seasons": "season five or later"}}
+{"form": "t-hop-029", "style": "casual-names", "q": "Who was Susie married to in seasons 5-8?", "spans": {"people": ["Susie"], "steps": ["married to"], "seasons": "seasons 5-8"}}
+{"form": "t-hop-029", "style": "free", "q": "Susan Mayer's marriages, seasons 5 to 8 only. Who were they with?", "spans": {"people": ["Susan Mayer"], "steps": ["marriages"], "seasons": "seasons 5 to 8"}}
+{"form": "t-hop-034", "style": "plain", "q": "Who has Keith Watson gone out with?", "spans": {"people": ["Keith Watson"], "steps": ["gone out with"]}}
+{"form": "t-hop-034", "style": "chatty", "q": "so Keith Watson, the contractor guy, who did he actually date on the show? I feel like I'm forgetting someone", "spans": {"people": ["Keith Watson"], "steps": ["date"]}}
+{"form": "t-hop-034", "style": "terse", "q": "keith watson dating history", "spans": {"people": ["keith watson"], "steps": ["dating"]}}
+{"form": "t-hop-034", "style": "reworded", "q": "Which people were at some point the girlfriend or boyfriend of Keith Watson?", "spans": {"people": ["Keith Watson"], "steps": ["girlfriend or boyfriend"]}}
+{"form": "t-hop-034", "style": "casual-names", "q": "Who did keith date?", "spans": {"people": ["keith"], "steps": ["date"]}}
+{"form": "t-hop-034", "style": "free", "q": "Whose boyfriend was Keith Watson?", "spans": {"people": ["Keith Watson"], "steps": ["boyfriend"]}}
+{"form": "t-hop-059", "style": "plain", "q": "Which children does Carmen Sanchez have in season 6?", "spans": {"people": ["Carmen Sanchez"], "steps": ["children"], "seasons": "season 6"}}
+{"form": "t-hop-059", "style": "chatty", "q": "random thing I was wondering during season 6: who are Carmen Sanchez's kids, exactly?", "spans": {"people": ["Carmen Sanchez"], "steps": ["kids"], "seasons": "season 6"}}
+{"form": "t-hop-059", "style": "terse", "q": "carmen sanchez children season 6", "spans": {"people": ["carmen sanchez"], "steps": ["children"], "seasons": "season 6"}}
+{"form": "t-hop-059", "style": "reworded", "q": "Which sons and daughters is Carmen Sanchez a parent to within season six?", "spans": {"people": ["Carmen Sanchez"], "steps": ["sons and daughters"], "seasons": "season six"}}
+{"form": "t-hop-059", "style": "casual-names", "q": "Who are Carmen's kids in s6?", "spans": {"people": ["Carmen"], "steps": ["kids"], "seasons": "s6"}}
+{"form": "t-hop-059", "style": "free", "q": "List Carmen Sanchez's offspring for season 6.", "spans": {"people": ["Carmen Sanchez"], "steps": ["offspring"], "seasons": "season 6"}}
+{"form": "t-hop-062", "style": "plain", "q": "Which love interests did Lynette Scavo have in season 4?", "spans": {"people": ["Lynette Scavo"], "steps": ["love interests"], "seasons": "season 4"}}
+{"form": "t-hop-062", "style": "chatty", "q": "I'm in the middle of season 4 right now, so who is Lynette Scavo having a romance with this season?", "spans": {"people": ["Lynette Scavo"], "steps": ["having a romance with"], "seasons": "season 4"}}
+{"form": "t-hop-062", "style": "terse", "q": "lynette scavo romances season 4", "spans": {"people": ["lynette scavo"], "steps": ["romances"], "seasons": "season 4"}}
+{"form": "t-hop-062", "style": "reworded", "q": "In season four, with which people was Lynette Scavo romantically entangled?", "spans": {"people": ["Lynette Scavo"], "steps": ["romantically entangled"], "seasons": "season four"}}
+{"form": "t-hop-062", "style": "casual-names", "q": "Who was Mrs. Scavo romantically involved with in season 4?", "spans": {"people": ["Mrs. Scavo"], "steps": ["romantically involved with"], "seasons": "season 4"}}
+{"form": "t-hop-062", "style": "free", "q": "Season 4. Lynette Scavo. Who were her romantic partners?", "spans": {"people": ["Lynette Scavo"], "steps": ["romantic partners"], "seasons": "Season 4"}}
+{"form": "t-hop-063", "style": "plain", "q": "Who were the people Paul Young killed?", "spans": {"people": ["Paul Young"], "steps": ["killed"]}}
+{"form": "t-hop-063", "style": "chatty", "q": "ok so everyone treats Paul Young like a monster, but who has he actually killed over the years?", "spans": {"people": ["Paul Young"], "steps": ["killed"]}}
+{"form": "t-hop-063", "style": "terse", "q": "paul young victims", "spans": {"people": ["paul young"], "steps": ["victims"]}}
+{"form": "t-hop-063", "style": "reworded", "q": "Which characters were slain by Paul Young?", "spans": {"people": ["Paul Young"], "steps": ["slain by"]}}
+{"form": "t-hop-063", "style": "casual-names", "q": "who did paul kill", "spans": {"people": ["paul"], "steps": ["kill"]}}
+{"form": "t-hop-063", "style": "free", "q": "Give me the list of people Paul Young has taken the life of.", "spans": {"people": ["Paul Young"], "steps": ["taken the life of"]}}
+{"form": "t-hop-073", "style": "plain", "q": "With whom did Rick Coletti have an affair?", "spans": {"people": ["Rick Coletti"], "steps": ["have an affair"]}}
+{"form": "t-hop-073", "style": "chatty", "q": "so that chef Rick Coletti, I know he got mixed up in an affair, who was it with again?", "spans": {"people": ["Rick Coletti"], "steps": ["affair"]}}
+{"form": "t-hop-073", "style": "terse", "q": "rick coletti affairs", "spans": {"people": ["rick coletti"], "steps": ["affairs"]}}
+{"form": "t-hop-073", "style": "reworded", "q": "Which people were involved in an illicit liaison with Rick Coletti?", "spans": {"people": ["Rick Coletti"], "steps": ["illicit liaison with"]}}
+{"form": "t-hop-073", "style": "casual-names", "q": "Who did Rick Colleti have an affair with?", "spans": {"people": ["Rick Colleti"], "steps": ["have an affair with"]}}
+{"form": "t-hop-073", "style": "free", "q": "Whose bit on the side was Rick Coletti?", "spans": {"people": ["Rick Coletti"], "steps": ["bit on the side"]}}
+{"form": "t-hop-102", "style": "plain", "q": "Who has Katherine Mayfair worked alongside?", "spans": {"people": ["Katherine Mayfair"], "steps": ["worked alongside"]}}
+{"form": "t-hop-102", "style": "chatty", "q": "hmm, Katherine Mayfair had a job at some point, didn't she, so who were her coworkers?", "spans": {"people": ["Katherine Mayfair"], "steps": ["coworkers"]}}
+{"form": "t-hop-102", "style": "terse", "q": "katherine mayfair colleagues", "spans": {"people": ["katherine mayfair"], "steps": ["colleagues"]}}
+{"form": "t-hop-102", "style": "reworded", "q": "Which people shared a workplace or a business with Katherine Mayfair?", "spans": {"people": ["Katherine Mayfair"], "steps": ["shared a workplace or a business with"]}}
+{"form": "t-hop-102", "style": "casual-names", "q": "who are katherine's co-workers", "spans": {"people": ["katherine"], "steps": ["co-workers"]}}
+{"form": "t-hop-102", "style": "free", "q": "Show me the people Katherine Mayfair worked with or ran a business with.", "spans": {"people": ["Katherine Mayfair"], "steps": ["worked with or ran a business with"]}}
+{"form": "t-hop-124", "style": "plain", "q": "Who were Lynette Scavo's employees?", "spans": {"people": ["Lynette Scavo"], "steps": ["employees"]}}
+{"form": "t-hop-124", "style": "chatty", "q": "I know Lynette Scavo ended up being the boss a few times, so who all was on her payroll?", "spans": {"people": ["Lynette Scavo"], "steps": ["on her payroll"]}}
+{"form": "t-hop-124", "style": "terse", "q": "people who worked for lynette scavo", "spans": {"people": ["lynette scavo"], "steps": ["worked for"]}}
+{"form": "t-hop-124", "style": "reworded", "q": "Which people has Lynette Scavo employed?", "spans": {"people": ["Lynette Scavo"], "steps": ["employed"]}}
+{"form": "t-hop-124", "style": "casual-names", "q": "Who has worked for Lynette?", "spans": {"people": ["Lynette"], "steps": ["worked for"]}}
+{"form": "t-hop-124", "style": "free", "q": "Whose boss has Lynette Scavo been?", "spans": {"people": ["Lynette Scavo"], "steps": ["Whose boss"]}}
+{"form": "t-hop-141", "style": "plain", "q": "Who is Tom Scavo friends with in season 8?", "spans": {"people": ["Tom Scavo"], "steps": ["friends with"], "seasons": "season 8"}}
+{"form": "t-hop-141", "style": "chatty", "q": "ok so Tom Scavo moves out and all that, who are his buddies in season 8?", "spans": {"people": ["Tom Scavo"], "steps": ["buddies"], "seasons": "season 8"}}
+{"form": "t-hop-141", "style": "terse", "q": "tom scavo friends s8", "spans": {"people": ["tom scavo"], "steps": ["friends"], "seasons": "s8"}}
+{"form": "t-hop-141", "style": "reworded", "q": "During season eight, which people does Tom Scavo count as his pals?", "spans": {"people": ["Tom Scavo"], "steps": ["pals"], "seasons": "season eight"}}
+{"form": "t-hop-141", "style": "casual-names", "q": "who are tommy's friends in season 8", "spans": {"people": ["tommy"], "steps": ["friends"], "seasons": "season 8"}}
+{"form": "t-hop-141", "style": "free", "q": "Give me Tom Scavo's circle of friends for season 8.", "spans": {"people": ["Tom Scavo"], "steps": ["friends"], "seasons": "season 8"}}
+{"form": "t-chain2-029", "style": "plain", "q": "Who have the people Lynette Scavo worked for had affairs with?", "spans": {"people": ["Lynette Scavo"], "steps": ["worked for", "had affairs with"]}}
+{"form": "t-chain2-029", "style": "chatty", "q": "this is a weird one, but the bosses Lynette Scavo has had, who were they having affairs with?", "spans": {"people": ["Lynette Scavo"], "steps": ["bosses", "having affairs with"]}}
+{"form": "t-chain2-029", "style": "terse", "q": "lynette scavo bosses affair partners", "spans": {"people": ["lynette scavo"], "steps": ["bosses", "affair partners"]}}
+{"form": "t-chain2-029", "style": "reworded", "q": "Which people carried on affairs with those who employed Lynette Scavo?", "spans": {"people": ["Lynette Scavo"], "steps": ["employed", "carried on affairs with"]}}
+{"form": "t-chain2-029", "style": "casual-names", "q": "who did lynette's bosses have affairs with", "spans": {"people": ["lynette"], "steps": ["bosses", "have affairs with"]}}
+{"form": "t-chain2-029", "style": "free", "q": "Lynette Scavo has answered to a few employers. Who were those employers sleeping with on the side?", "spans": {"people": ["Lynette Scavo"], "steps": ["employers", "sleeping with on the side"]}}

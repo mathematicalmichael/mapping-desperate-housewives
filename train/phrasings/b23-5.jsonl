@@ -1,0 +1,72 @@
+{"form": "u-none-002", "style": "plain", "q": "Which neighbors lacked a husband or wife in season 5?", "spans": {"group": "neighbors", "steps": ["husband or wife"], "seasons": "season 5", "cue": "lacked"}}
+{"form": "u-none-002", "style": "chatty", "q": "so in season 5, which of the neighbors were going it alone, as in zero spouses to their name?", "spans": {"group": "neighbors", "steps": ["spouses"], "seasons": "season 5", "cue": "zero"}}
+{"form": "u-none-002", "style": "terse", "q": "neighbors without spouse season 5", "spans": {"group": "neighbors", "steps": ["spouse"], "seasons": "season 5", "cue": "without"}}
+{"form": "u-none-002", "style": "reworded", "q": "Among the other residents of the street, who had nobody as a marriage partner during the fifth season?", "spans": {"group": "other residents of the street", "steps": ["marriage partner"], "seasons": "the fifth season", "cue": "nobody"}}
+{"form": "u-none-002", "style": "casual-names", "q": "which of the people next door weren't married to anybody in s5?", "spans": {"group": "people next door", "steps": ["married to"], "seasons": "s5", "cue": "weren't"}}
+{"form": "u-none-002", "style": "free", "q": "Season 5: list the neighbors with no one they are or were married to.", "spans": {"group": "neighbors", "steps": ["married to"], "seasons": "Season 5", "cue": "no one"}}
+{"form": "u-none-013", "style": "plain", "q": "Which villains were not romantically involved with anyone in season 4?", "spans": {"group": "villains", "steps": ["romantically involved with"], "seasons": "season 4", "cue": "not"}}
+{"form": "u-none-013", "style": "chatty", "q": "I'm going through season 4 character by character: which of the villains didn't date or have an affair with a single person that season?", "spans": {"group": "villains", "steps": ["date or have an affair with"], "seasons": "season 4", "cue": "didn't"}}
+{"form": "u-none-013", "style": "terse", "q": "villains without love interest s4", "spans": {"group": "villains", "steps": ["love interest"], "seasons": "s4", "cue": "without"}}
+{"form": "u-none-013", "style": "reworded", "q": "For which of the show's antagonists is there no romance on record in the fourth season?", "spans": {"group": "antagonists", "steps": ["romance"], "seasons": "the fourth season", "cue": "no"}}
+{"form": "u-none-013", "style": "casual-names", "q": "which of the bad guys had nobody they were dating or having an affair with in season four?", "spans": {"group": "bad guys", "steps": ["dating or having an affair with"], "seasons": "season four", "cue": "nobody"}}
+{"form": "u-none-013", "style": "free", "q": "Show me the villains who went all of season 4 with zero romantic partners.", "spans": {"group": "villains", "steps": ["romantic partners"], "seasons": "season 4", "cue": "zero"}}
+{"form": "u-none-032", "style": "plain", "q": "Which villains had no husband or wife from season 6 on?", "spans": {"group": "villains", "steps": ["husband or wife"], "seasons": "season 6 on", "cue": "no"}}
+{"form": "u-none-032", "style": "chatty", "q": "ok for the last three seasons, I'd like to know which of the villains were never married to anyone during that stretch?", "spans": {"group": "villains", "steps": ["married to"], "seasons": "the last three seasons", "cue": "never"}}
+{"form": "u-none-032", "style": "terse", "q": "villains without spouses s6-8", "spans": {"group": "villains", "steps": ["spouses"], "seasons": "s6-8", "cue": "without"}}
+{"form": "u-none-032", "style": "reworded", "q": "After season 5, which antagonists are on record with nobody as a marriage partner?", "spans": {"group": "antagonists", "steps": ["marriage partner"], "seasons": "After season 5", "cue": "nobody"}}
+{"form": "u-none-032", "style": "casual-names", "q": "which of the baddies weren't married to anyone in seasons 6, 7 and 8?", "spans": {"group": "baddies", "steps": ["married to"], "seasons": "seasons 6, 7 and 8", "cue": "weren't"}}
+{"form": "u-none-032", "style": "free", "q": "Antagonists lacking any spouse, seasons 6 through 8. Who are they?", "spans": {"group": "Antagonists", "steps": ["spouse"], "seasons": "seasons 6 through 8", "cue": "lacking"}}
+{"form": "u-grouplist-004", "style": "plain", "q": "Which characters were the offspring of the neighbors in season 2?", "spans": {"group": "neighbors", "steps": ["offspring"], "seasons": "season 2"}}
+{"form": "u-grouplist-004", "style": "chatty", "q": "ok second season question: the neighbors on the street, who did they have as children, step or adopted ones too?", "spans": {"group": "neighbors", "steps": ["children"], "seasons": "second season"}}
+{"form": "u-grouplist-004", "style": "terse", "q": "children of the neighbors s2", "spans": {"group": "neighbors", "steps": ["children"], "seasons": "s2"}}
+{"form": "u-grouplist-004", "style": "reworded", "q": "In season two, which characters were sons or daughters of one of the other residents of the street?", "spans": {"group": "other residents of the street", "steps": ["sons or daughters"], "seasons": "season two"}}
+{"form": "u-grouplist-004", "style": "casual-names", "q": "who were the neighbours' kids in season 2?", "spans": {"group": "neighbours", "steps": ["kids"], "seasons": "season 2"}}
+{"form": "u-grouplist-004", "style": "free", "q": "List every child belonging to a neighbor, season 2 only.", "spans": {"group": "neighbor", "steps": ["child"], "seasons": "season 2"}}
+{"form": "u-grouplist-027", "style": "plain", "q": "Which people were spouses of the neighbors during seasons 2 through 6?", "spans": {"group": "neighbors", "steps": ["spouses"], "seasons": "seasons 2 through 6"}}
+{"form": "u-grouplist-027", "style": "chatty", "q": "so thinking about seasons two through six, who are all the husbands and wives of the neighbors? just want the one big list", "spans": {"group": "neighbors", "steps": ["husbands and wives"], "seasons": "seasons two through six"}}
+{"form": "u-grouplist-027", "style": "terse", "q": "neighbors married to s2-6", "spans": {"group": "neighbors", "steps": ["married to"], "seasons": "s2-6"}}
+{"form": "u-grouplist-027", "style": "reworded", "q": "From season 2 up to and including season 6, to whom were the other residents of the street wed?", "spans": {"group": "other residents of the street", "steps": ["wed"], "seasons": "season 2 up to and including season 6"}}
+{"form": "u-grouplist-027", "style": "casual-names", "q": "who did the neighbours have as a husband or wife in seasons 2-6?", "spans": {"group": "neighbours", "steps": ["husband or wife"], "seasons": "seasons 2-6"}}
+{"form": "u-grouplist-027", "style": "free", "q": "Give me one combined list: everybody a neighbor was married to, s2 through s6.", "spans": {"group": "neighbor", "steps": ["married to"], "seasons": "s2 through s6"}}
+{"form": "u-characters-001", "style": "plain", "q": "Which housewives appear in season 1?", "spans": {"group": "housewives", "seasons": "season 1"}}
+{"form": "u-characters-001", "style": "chatty", "q": "I'm just starting the show, so who are the housewives I should expect to see in the first season?", "spans": {"group": "housewives", "seasons": "the first season"}}
+{"form": "u-characters-001", "style": "terse", "q": "season 1 housewives list", "spans": {"group": "housewives", "seasons": "season 1"}}
+{"form": "u-characters-001", "style": "reworded", "q": "Name the housewives featured during season one.", "spans": {"group": "housewives", "seasons": "season one"}}
+{"form": "u-characters-001", "style": "casual-names", "q": "who are the main ladies in s1?", "spans": {"group": "main ladies", "seasons": "s1"}}
+{"form": "u-characters-001", "style": "free", "q": "Season 1 lineup, housewives only please.", "spans": {"group": "housewives", "seasons": "Season 1"}}
+{"form": "u-characters-017", "style": "plain", "q": "Which kids show up in seasons 2 to 4?", "spans": {"group": "kids", "seasons": "seasons 2 to 4"}}
+{"form": "u-characters-017", "style": "chatty", "q": "ok there are so many of them running around, can you tell me which kids are in the show for seasons two, three and four?", "spans": {"group": "kids", "seasons": "seasons two, three and four"}}
+{"form": "u-characters-017", "style": "terse", "q": "kids characters s2-s4", "spans": {"group": "kids", "seasons": "s2-s4"}}
+{"form": "u-characters-017", "style": "reworded", "q": "Which of the show's children and teenagers are present at some point in seasons 2 through 4?", "spans": {"group": "children and teenagers", "seasons": "seasons 2 through 4"}}
+{"form": "u-characters-017", "style": "casual-names", "q": "who are the youngsters in seasons 2-4?", "spans": {"group": "youngsters", "seasons": "seasons 2-4"}}
+{"form": "u-characters-017", "style": "free", "q": "Seasons 2, 3 and 4. Which kids are around?", "spans": {"group": "kids", "seasons": "Seasons 2, 3 and 4"}}
+{"form": "u-characters-024", "style": "plain", "q": "Who are all the characters in season 1?", "spans": {"seasons": "season 1"}}
+{"form": "u-characters-024", "style": "chatty", "q": "I'm putting together a cheat sheet for a friend, so can you give me everyone who turns up in the first season?", "spans": {"seasons": "the first season"}}
+{"form": "u-characters-024", "style": "terse", "q": "everyone in season 1", "spans": {"seasons": "season 1"}}
+{"form": "u-characters-024", "style": "reworded", "q": "List every person featured at any point during season one.", "spans": {"seasons": "season one"}}
+{"form": "u-characters-024", "style": "casual-names", "q": "who's everybody in s1?", "spans": {"seasons": "s1"}}
+{"form": "u-characters-024", "style": "free", "q": "Full roster for Season 1, please.", "spans": {"seasons": "Season 1"}}
+{"form": "u-characters-027", "style": "plain", "q": "Which kids appear in season 2 or season 7?", "spans": {"group": "kids", "seasons": "season 2 or season 7"}}
+{"form": "u-characters-027", "style": "chatty", "q": "weird combo I know, but I'm comparing an early year with a late one: who are the kids in seasons 2 and 7?", "spans": {"group": "kids", "seasons": "seasons 2 and 7"}}
+{"form": "u-characters-027", "style": "terse", "q": "children characters s2 s7", "spans": {"group": "children", "seasons": "s2 s7"}}
+{"form": "u-characters-027", "style": "reworded", "q": "Which children and teens are to be found in the second and seventh seasons?", "spans": {"group": "children and teens", "seasons": "the second and seventh seasons"}}
+{"form": "u-characters-027", "style": "casual-names", "q": "which kiddos are in s2 and s7?", "spans": {"group": "kiddos", "seasons": "s2 and s7"}}
+{"form": "u-characters-027", "style": "free", "q": "For seasons 2 & 7, list the kids.", "spans": {"group": "kids", "seasons": "seasons 2 & 7"}}
+{"form": "u-characters-028", "style": "plain", "q": "Who counts among the housewives during season 2?", "spans": {"group": "housewives", "seasons": "season 2"}}
+{"form": "u-characters-028", "style": "chatty", "q": "we just rolled into the second season and I want to know, which housewives are part of it?", "spans": {"group": "housewives", "seasons": "the second season"}}
+{"form": "u-characters-028", "style": "terse", "q": "s2 housewives", "spans": {"group": "housewives", "seasons": "s2"}}
+{"form": "u-characters-028", "style": "reworded", "q": "Season two features which of the main women?", "spans": {"group": "main women", "seasons": "Season two"}}
+{"form": "u-characters-028", "style": "casual-names", "q": "who are the leading ladies in season 2?", "spans": {"group": "leading ladies", "seasons": "season 2"}}
+{"form": "u-characters-028", "style": "free", "q": "List the housewives. Season 2 only.", "spans": {"group": "housewives", "seasons": "Season 2"}}
+{"form": "u-characters-037", "style": "plain", "q": "Which neighbors appear from season 6 on?", "spans": {"group": "neighbors", "seasons": "season 6 on"}}
+{"form": "u-characters-037", "style": "chatty", "q": "for the tail end of the show, I mean the last three seasons, who are the neighbors living on the street?", "spans": {"group": "neighbors", "seasons": "the last three seasons"}}
+{"form": "u-characters-037", "style": "terse", "q": "neighbors characters s6-8", "spans": {"group": "neighbors", "seasons": "s6-8"}}
+{"form": "u-characters-037", "style": "reworded", "q": "After season 5, which other residents of the street are part of the show?", "spans": {"group": "other residents of the street", "seasons": "After season 5"}}
+{"form": "u-characters-037", "style": "casual-names", "q": "who are the neighbours in seasons 6, 7 and 8?", "spans": {"group": "neighbours", "seasons": "seasons 6, 7 and 8"}}
+{"form": "u-characters-037", "style": "free", "q": "Neighbors, seasons six through eight: who's there?", "spans": {"group": "Neighbors", "seasons": "seasons six through eight"}}
+{"form": "u-relationships-010", "style": "plain", "q": "Which pairs of characters were coworkers in season 1?", "spans": {"steps": ["coworkers"], "seasons": "season 1"}}
+{"form": "u-relationships-010", "style": "chatty", "q": "I'm curious about the workplace side of the first season, so what coworker relationships were there?", "spans": {"steps": ["coworker"], "seasons": "the first season"}}
+{"form": "u-relationships-010", "style": "terse", "q": "all coworker pairs s1", "spans": {"steps": ["coworker"], "seasons": "s1"}}
+{"form": "u-relationships-010", "style": "reworded", "q": "List each case of two people being colleagues during season one.", "spans": {"steps": ["colleagues"], "seasons": "season one"}}
+{"form": "u-relationships-010", "style": "casual-names", "q": "which co-workers were there in season 1?", "spans": {"steps": ["co-workers"], "seasons": "season 1"}}
+{"form": "u-relationships-010", "style": "free", "q": "Show every coworker tie on record for Season 1.", "spans": {"steps": ["coworker"], "seasons": "Season 1"}}

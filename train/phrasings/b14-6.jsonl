@@ -1,0 +1,72 @@
+{"form": "t-kin-005", "style": "plain", "q": "Which characters are grandchildren of Porter Scavo?", "spans": {"people": ["Porter Scavo"], "steps": ["grandchildren"]}}
+{"form": "t-kin-005", "style": "chatty", "q": "this might be a stretch, but does Porter Scavo have grandchildren by the end, and who are they?", "spans": {"people": ["Porter Scavo"], "steps": ["grandchildren"]}}
+{"form": "t-kin-005", "style": "terse", "q": "porter scavo grandchildren", "spans": {"people": ["porter scavo"], "steps": ["grandchildren"]}}
+{"form": "t-kin-005", "style": "reworded", "q": "Which people are grandsons or granddaughters of Porter Scavo?", "spans": {"people": ["Porter Scavo"], "steps": ["grandsons or granddaughters"]}}
+{"form": "t-kin-005", "style": "casual-names", "q": "who are porter's grandkids?", "spans": {"people": ["porter"], "steps": ["grandkids"]}}
+{"form": "t-kin-005", "style": "free", "q": "List any grandchild Porter Scavo has.", "spans": {"people": ["Porter Scavo"], "steps": ["grandchild"]}}
+{"form": "t-kin-025", "style": "plain", "q": "Which characters are the grandparents of Eli Scruggs?", "spans": {"people": ["Eli Scruggs"], "steps": ["grandparents"]}}
+{"form": "t-kin-025", "style": "chatty", "q": "we barely learn anything about his family, but do we know who Eli Scruggs's grandparents are?", "spans": {"people": ["Eli Scruggs"], "steps": ["grandparents"]}}
+{"form": "t-kin-025", "style": "terse", "q": "eli scruggs grandparents", "spans": {"people": ["eli scruggs"], "steps": ["grandparents"]}}
+{"form": "t-kin-025", "style": "reworded", "q": "Who is grandmother or grandfather to Eli Scruggs?", "spans": {"people": ["Eli Scruggs"], "steps": ["grandmother or grandfather"]}}
+{"form": "t-kin-025", "style": "casual-names", "q": "Who are Eli's grandma and grandpa?", "spans": {"people": ["Eli"], "steps": ["grandma and grandpa"]}}
+{"form": "t-kin-025", "style": "free", "q": "Go two generations up from Eli Scruggs. Who are his grandparents?", "spans": {"people": ["Eli Scruggs"], "steps": ["grandparents"]}}
+{"form": "t-kin-041", "style": "plain", "q": "Who were Bree Van de Kamp's grandmothers and grandfathers?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["grandmothers and grandfathers"]}}
+{"form": "t-kin-041", "style": "chatty", "q": "ok family history time, I'd love to know who Bree Van de Kamp's grandparents were", "spans": {"people": ["Bree Van de Kamp"], "steps": ["grandparents"]}}
+{"form": "t-kin-041", "style": "terse", "q": "bree van de kamp grandparents names", "spans": {"people": ["bree van de kamp"], "steps": ["grandparents"]}}
+{"form": "t-kin-041", "style": "reworded", "q": "Bree Van de Kamp is the granddaughter of which characters?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["granddaughter of"]}}
+{"form": "t-kin-041", "style": "casual-names", "q": "Who are Mrs. Van de Kamp's grandparents?", "spans": {"people": ["Mrs. Van de Kamp"], "steps": ["grandparents"]}}
+{"form": "t-kin-041", "style": "free", "q": "Hey, look up the grandparents of Bree Van de Kamp for me.", "spans": {"people": ["Bree Van de Kamp"], "steps": ["grandparents"]}}
+{"form": "t-kin-046", "style": "plain", "q": "Who is Preston Scavo related to by marriage?", "spans": {"people": ["Preston Scavo"], "steps": ["related to by marriage"]}}
+{"form": "t-kin-046", "style": "chatty", "q": "ok so Preston Scavo, between his own marriage and his family's, who would count as his in-laws?", "spans": {"people": ["Preston Scavo"], "steps": ["in-laws"]}}
+{"form": "t-kin-046", "style": "terse", "q": "preston scavo in-laws", "spans": {"people": ["preston scavo"], "steps": ["in-laws"]}}
+{"form": "t-kin-046", "style": "reworded", "q": "Which characters are relatives by marriage of Preston Scavo?", "spans": {"people": ["Preston Scavo"], "steps": ["relatives by marriage"]}}
+{"form": "t-kin-046", "style": "casual-names", "q": "who are preston's inlaws", "spans": {"people": ["preston"], "steps": ["inlaws"]}}
+{"form": "t-kin-046", "style": "free", "q": "Preston Scavo has in-laws, right? Give me the full list.", "spans": {"people": ["Preston Scavo"], "steps": ["in-laws"]}}
+{"form": "t-yesno-015", "style": "plain", "q": "Was Danny Bolen killed by Libby Collins?", "spans": {"people": ["Libby Collins", "Danny Bolen"], "steps": ["killed by"]}}
+{"form": "t-yesno-015", "style": "chatty", "q": "wait, I'm confused about how that storyline ended, did Libby Collins actually kill Danny Bolen?", "spans": {"people": ["Libby Collins", "Danny Bolen"], "steps": ["kill"]}}
+{"form": "t-yesno-015", "style": "terse", "q": "libby collins killed danny bolen yes or no", "spans": {"people": ["libby collins", "danny bolen"], "steps": ["killed"]}}
+{"form": "t-yesno-015", "style": "reworded", "q": "Did Danny Bolen die at the hands of Libby Collins?", "spans": {"people": ["Libby Collins", "Danny Bolen"], "steps": ["die at the hands of"]}}
+{"form": "t-yesno-015", "style": "casual-names", "q": "Did Libby kill Danny?", "spans": {"people": ["Libby", "Danny"], "steps": ["kill"]}}
+{"form": "t-yesno-015", "style": "free", "q": "Libby Collins. Danny Bolen. Is she his killer?", "spans": {"people": ["Libby Collins", "Danny Bolen"], "steps": ["killer"]}}
+{"form": "t-yesno-016", "style": "plain", "q": "Was Rex Van de Kamp friends with Victor Lang?", "spans": {"people": ["Rex Van de Kamp", "Victor Lang"], "steps": ["friends with"]}}
+{"form": "t-yesno-016", "style": "chatty", "q": "random question, but were Rex Van de Kamp and Victor Lang ever friends on the show?", "spans": {"people": ["Rex Van de Kamp", "Victor Lang"], "steps": ["friends"]}}
+{"form": "t-yesno-016", "style": "terse", "q": "rex van de kamp victor lang friends or not", "spans": {"people": ["rex van de kamp", "victor lang"], "steps": ["friends"]}}
+{"form": "t-yesno-016", "style": "reworded", "q": "Did a friendship exist between Rex Van de Kamp and Victor Lang?", "spans": {"people": ["Rex Van de Kamp", "Victor Lang"], "steps": ["friendship"]}}
+{"form": "t-yesno-016", "style": "casual-names", "q": "Were Rex and Mayor Lang buddies?", "spans": {"people": ["Rex", "Mayor Lang"], "steps": ["buddies"]}}
+{"form": "t-yesno-016", "style": "free", "q": "Would you call Victor Lang a friend of Rex Van de Kamp?", "spans": {"people": ["Rex Van de Kamp", "Victor Lang"], "steps": ["friend of"]}}
+{"form": "t-yesno-017", "style": "plain", "q": "Is Alejandro Perez related to Gloria Hodge?", "spans": {"people": ["Alejandro Perez", "Gloria Hodge"], "steps": ["related to"]}}
+{"form": "t-yesno-017", "style": "chatty", "q": "ok this is out of left field, but are Alejandro Perez and Gloria Hodge family in any way?", "spans": {"people": ["Alejandro Perez", "Gloria Hodge"], "steps": ["family"]}}
+{"form": "t-yesno-017", "style": "terse", "q": "alejandro perez gloria hodge related", "spans": {"people": ["alejandro perez", "gloria hodge"], "steps": ["related"]}}
+{"form": "t-yesno-017", "style": "reworded", "q": "Is there a family tie between Alejandro Perez and Gloria Hodge?", "spans": {"people": ["Alejandro Perez", "Gloria Hodge"], "steps": ["family tie"]}}
+{"form": "t-yesno-017", "style": "casual-names", "q": "Are Alejandro and Gloria relatives?", "spans": {"people": ["Alejandro", "Gloria"], "steps": ["relatives"]}}
+{"form": "t-yesno-017", "style": "free", "q": "Tell me, yes or no: is Gloria Hodge a relative of Alejandro Perez?", "spans": {"people": ["Alejandro Perez", "Gloria Hodge"], "steps": ["relative of"]}}
+{"form": "t-yesno-035", "style": "plain", "q": "Has Bree Van de Kamp ever dated Betty Applewhite?", "spans": {"people": ["Bree Van de Kamp", "Betty Applewhite"], "steps": ["dated"]}}
+{"form": "t-yesno-035", "style": "chatty", "q": "ok don't laugh, but were Bree Van de Kamp and Betty Applewhite ever dating at any point in the show?", "spans": {"people": ["Bree Van de Kamp", "Betty Applewhite"], "steps": ["dating"]}}
+{"form": "t-yesno-035", "style": "terse", "q": "bree van de kamp betty applewhite dated", "spans": {"people": ["bree van de kamp", "betty applewhite"], "steps": ["dated"]}}
+{"form": "t-yesno-035", "style": "reworded", "q": "Were Bree Van de Kamp and Betty Applewhite at any time a couple who went out together?", "spans": {"people": ["Bree Van de Kamp", "Betty Applewhite"], "steps": ["went out together"]}}
+{"form": "t-yesno-035", "style": "casual-names", "q": "Did Bree and Betty ever go out?", "spans": {"people": ["Bree", "Betty"], "steps": ["go out"]}}
+{"form": "t-yesno-035", "style": "free", "q": "Betty Applewhite as Bree Van de Kamp's girlfriend: did that ever happen?", "spans": {"people": ["Bree Van de Kamp", "Betty Applewhite"], "steps": ["girlfriend"]}}
+{"form": "t-topic-002", "style": "plain", "q": "Who was paid to leave town?", "spans": {"topic": "paid to leave town"}}
+{"form": "t-topic-002", "style": "chatty", "q": "there was this storyline where a mom tried to break up her teenage son's affair, who was involved in that?", "spans": {"topic": "teenage son's affair"}}
+{"form": "t-topic-002", "style": "terse", "q": "bribe to leave town who", "spans": {"topic": "bribe to leave town"}}
+{"form": "t-topic-002", "style": "reworded", "q": "Whose affair with a teenager was ended by his mother?", "spans": {"topic": "affair with a teenager"}}
+{"form": "t-topic-002", "style": "casual-names", "q": "who got bought off to skip town?", "spans": {"topic": "bought off"}}
+{"form": "t-topic-002", "style": "free", "q": "Someone's mom put a stop to an affair by paying the woman off. What happened there?", "spans": {"topic": "paying the woman off"}}
+{"form": "t-topic-014", "style": "plain", "q": "Who had an affair with the gardener?", "spans": {"topic": "affair with the gardener"}}
+{"form": "t-topic-014", "style": "chatty", "q": "ok I remember a married woman sleeping with her teenage gardener early on, what was that whole storyline about?", "spans": {"topic": "sleeping with her teenage gardener"}}
+{"form": "t-topic-014", "style": "terse", "q": "gardener affair storyline", "spans": {"topic": "gardener affair"}}
+{"form": "t-topic-014", "style": "reworded", "q": "What became of the secret romance with the teenage gardener?", "spans": {"topic": "romance with the teenage gardener"}}
+{"form": "t-topic-014", "style": "casual-names", "q": "who was hooking up with the lawn boy?", "spans": {"topic": "hooking up with the lawn boy"}}
+{"form": "t-topic-014", "style": "free", "q": "A gardener comes back years later and kisses his old flame. What's the story there?", "spans": {"topic": "gardener"}}
+{"form": "t-topic-020", "style": "plain", "q": "Which couple went through divorce proceedings?", "spans": {"topic": "divorce proceedings"}}
+{"form": "t-topic-020", "style": "chatty", "q": "I remember a marriage falling apart where the wife wanted payback for her husband cheating, who was that about?", "spans": {"topic": "payback for her husband cheating"}}
+{"form": "t-topic-020", "style": "terse", "q": "revenge for infidelity storyline", "spans": {"topic": "revenge for infidelity"}}
+{"form": "t-topic-020", "style": "reworded", "q": "Which troubled marriage wound up heading for divorce?", "spans": {"topic": "troubled marriage"}}
+{"form": "t-topic-020", "style": "casual-names", "q": "Which pair were splitting up, with him blaming her for it?", "spans": {"topic": "splitting up"}}
+{"form": "t-topic-020", "style": "free", "q": "Somebody got cheated on and wanted to get even. What happened?", "spans": {"topic": "cheated on"}}
+{"form": "t-topic-042", "style": "plain", "q": "Who fled a violent husband?", "spans": {"topic": "fled a violent husband"}}
+{"form": "t-topic-042", "style": "chatty", "q": "there's a backstory where a woman ran off with her daughter to get away from her abusive ex, who was that?", "spans": {"topic": "ran off with her daughter"}}
+{"form": "t-topic-042", "style": "terse", "q": "domestic violence storyline who", "spans": {"topic": "domestic violence"}}
+{"form": "t-topic-042", "style": "reworded", "q": "Which mother escaped an abusive marriage, taking her child along?", "spans": {"topic": "abusive marriage"}}
+{"form": "t-topic-042", "style": "casual-names", "q": "who had to run from a husband who hit her?", "spans": {"topic": "husband who hit her"}}
+{"form": "t-topic-042", "style": "free", "q": "A woman grabbed her daughter and got away from a violent ex. Tell me about that.", "spans": {"topic": "violent ex"}}

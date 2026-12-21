@@ -1,0 +1,72 @@
+{"form": "t-common-007", "style": "plain", "q": "Which friends do Porter Scavo and Danny Bolen share?", "spans": {"people": ["Porter Scavo", "Danny Bolen"], "steps": ["friends"], "cue": "share"}}
+{"form": "t-common-007", "style": "chatty", "q": "ok I know they're around the same age, so who's friends with both Porter Scavo and Danny Bolen?", "spans": {"people": ["Porter Scavo", "Danny Bolen"], "steps": ["friends with"], "cue": "both"}}
+{"form": "t-common-007", "style": "terse", "q": "porter scavo danny bolen mutual friends", "spans": {"people": ["porter scavo", "danny bolen"], "steps": ["friends"], "cue": "mutual"}}
+{"form": "t-common-007", "style": "reworded", "q": "Who is counted as a pal by Danny Bolen and by Porter Scavo alike?", "spans": {"people": ["Porter Scavo", "Danny Bolen"], "steps": ["pal"], "cue": "alike"}}
+{"form": "t-common-007", "style": "casual-names", "q": "who are porter and danny's friends in common?", "spans": {"people": ["porter", "danny"], "steps": ["friends"], "cue": "in common"}}
+{"form": "t-common-007", "style": "free", "q": "Porter Scavo's buddies, Danny Bolen's buddies. Where do the two lists overlap?", "spans": {"people": ["Porter Scavo", "Danny Bolen"], "steps": ["buddies"], "cue": "overlap"}}
+{"form": "t-common-011", "style": "plain", "q": "Who is connected to both Mary Alice Young and Martha Huber?", "spans": {"people": ["Mary Alice Young", "Martha Huber"], "cue": "both"}}
+{"form": "t-common-011", "style": "chatty", "q": "I'm trying to map out the early mystery, so which characters do Mary Alice Young and Martha Huber have in common?", "spans": {"people": ["Mary Alice Young", "Martha Huber"], "cue": "in common"}}
+{"form": "t-common-011", "style": "terse", "q": "mary alice young martha huber shared connections", "spans": {"people": ["mary alice young", "martha huber"], "cue": "shared"}}
+{"form": "t-common-011", "style": "reworded", "q": "Which people have a relationship of any kind with each of Martha Huber and Mary Alice Young?", "spans": {"people": ["Mary Alice Young", "Martha Huber"], "cue": "each of"}}
+{"form": "t-common-011", "style": "casual-names", "q": "Who do Mary Alice and Mrs. Huber both know?", "spans": {"people": ["Mary Alice", "Mrs. Huber"], "cue": "both"}}
+{"form": "t-common-011", "style": "free", "q": "Show me the overlap between Mary Alice Young's connections and Martha Huber's.", "spans": {"people": ["Mary Alice Young", "Martha Huber"], "cue": "overlap"}}
+{"form": "t-common-022", "style": "plain", "q": "Which characters are linked to both Paul Young and Tom Scavo?", "spans": {"people": ["Paul Young", "Tom Scavo"], "cue": "both"}}
+{"form": "t-common-022", "style": "chatty", "q": "they don't strike me as close at all, so who on the show do Paul Young and Tom Scavo each have some kind of tie to?", "spans": {"people": ["Paul Young", "Tom Scavo"], "cue": "each"}}
+{"form": "t-common-022", "style": "terse", "q": "paul young tom scavo mutual connections", "spans": {"people": ["paul young", "tom scavo"], "cue": "mutual"}}
+{"form": "t-common-022", "style": "reworded", "q": "Who has a relationship with Tom Scavo as well as with Paul Young?", "spans": {"people": ["Paul Young", "Tom Scavo"], "cue": "as well as"}}
+{"form": "t-common-022", "style": "casual-names", "q": "Who do paul and tommy have in common?", "spans": {"people": ["paul", "tommy"], "cue": "in common"}}
+{"form": "t-common-022", "style": "free", "q": "Paul Young knows people. Tom Scavo knows people. Which names turn up on both lists?", "spans": {"people": ["Paul Young", "Tom Scavo"], "cue": "both"}}
+{"form": "t-common-047", "style": "plain", "q": "Which relatives do Felicia Tilman and Paul Young share?", "spans": {"people": ["Felicia Tilman", "Paul Young"], "steps": ["relatives"], "cue": "share"}}
+{"form": "t-common-047", "style": "chatty", "q": "weird thought, given how much they hate each other: who counts as kin to both Felicia Tilman and Paul Young?", "spans": {"people": ["Felicia Tilman", "Paul Young"], "steps": ["kin"], "cue": "both"}}
+{"form": "t-common-047", "style": "terse", "q": "felicia tilman paul young common family members", "spans": {"people": ["felicia tilman", "paul young"], "steps": ["family members"], "cue": "common"}}
+{"form": "t-common-047", "style": "reworded", "q": "Who is related to Paul Young and to Felicia Tilman alike?", "spans": {"people": ["Felicia Tilman", "Paul Young"], "steps": ["related to"], "cue": "alike"}}
+{"form": "t-common-047", "style": "casual-names", "q": "Which family do Felicia Tillman and Paul have in common?", "spans": {"people": ["Felicia Tillman", "Paul"], "steps": ["family"], "cue": "in common"}}
+{"form": "t-common-047", "style": "free", "q": "Felicia Tilman's family tree and Paul Young's family tree: where do they intersect?", "spans": {"people": ["Felicia Tilman", "Paul Young"], "steps": ["family tree"], "cue": "intersect"}}
+{"form": "t-common-051", "style": "plain", "q": "Which children do Felicia Tilman and Bob Hunter both have?", "spans": {"people": ["Felicia Tilman", "Bob Hunter"], "steps": ["children"], "cue": "both"}}
+{"form": "t-common-051", "style": "chatty", "q": "this is probably nobody, but are there any kids that Felicia Tilman and Bob Hunter have in common, and who?", "spans": {"people": ["Felicia Tilman", "Bob Hunter"], "steps": ["kids"], "cue": "in common"}}
+{"form": "t-common-051", "style": "terse", "q": "felicia tilman bob hunter shared children", "spans": {"people": ["felicia tilman", "bob hunter"], "steps": ["children"], "cue": "shared"}}
+{"form": "t-common-051", "style": "reworded", "q": "Who is a son or daughter of Bob Hunter and of Felicia Tilman alike?", "spans": {"people": ["Felicia Tilman", "Bob Hunter"], "steps": ["son or daughter"], "cue": "alike"}}
+{"form": "t-common-051", "style": "casual-names", "q": "Who are the kids felicia and bob share?", "spans": {"people": ["felicia", "bob"], "steps": ["kids"], "cue": "share"}}
+{"form": "t-common-051", "style": "free", "q": "Take Felicia Tilman's offspring and Bob Hunter's offspring. Anyone on both lists?", "spans": {"people": ["Felicia Tilman", "Bob Hunter"], "steps": ["offspring"], "cue": "both"}}
+{"form": "t-common-060", "style": "plain", "q": "Who are the mutual friends of Eli Scruggs and Carlos Solis?", "spans": {"people": ["Eli Scruggs", "Carlos Solis"], "steps": ["friends"], "cue": "mutual"}}
+{"form": "t-common-060", "style": "chatty", "q": "that handyman episode got me thinking, who was a friend to both Eli Scruggs and Carlos Solis?", "spans": {"people": ["Eli Scruggs", "Carlos Solis"], "steps": ["friend"], "cue": "both"}}
+{"form": "t-common-060", "style": "terse", "q": "eli scruggs carlos solis friends in common", "spans": {"people": ["eli scruggs", "carlos solis"], "steps": ["friends"], "cue": "in common"}}
+{"form": "t-common-060", "style": "reworded", "q": "Which people does Carlos Solis count as a pal that Eli Scruggs counts as one as well?", "spans": {"people": ["Eli Scruggs", "Carlos Solis"], "steps": ["pal"], "cue": "as well"}}
+{"form": "t-common-060", "style": "casual-names", "q": "Which buddies do Eli and Carlos share?", "spans": {"people": ["Eli", "Carlos"], "steps": ["buddies"], "cue": "share"}}
+{"form": "t-common-060", "style": "free", "q": "Friends of Eli Scruggs, friends of Carlos Solis: show me the overlap.", "spans": {"people": ["Eli Scruggs", "Carlos Solis"], "steps": ["Friends"], "cue": "overlap"}}
+{"form": "t-common-078", "style": "plain", "q": "Which characters do Andrew Van de Kamp and John Rowland have in common?", "spans": {"people": ["Andrew Van de Kamp", "John Rowland"], "cue": "in common"}}
+{"form": "t-common-078", "style": "chatty", "q": "I feel like these two overlapped more than I remember, so who's got a link to each of them, Andrew Van de Kamp and John Rowland?", "spans": {"people": ["Andrew Van de Kamp", "John Rowland"], "cue": "each"}}
+{"form": "t-common-078", "style": "terse", "q": "andrew van de kamp john rowland shared connections", "spans": {"people": ["andrew van de kamp", "john rowland"], "cue": "shared"}}
+{"form": "t-common-078", "style": "reworded", "q": "Which people are tied in some way to John Rowland and likewise to Andrew Van de Kamp?", "spans": {"people": ["Andrew Van de Kamp", "John Rowland"], "cue": "likewise"}}
+{"form": "t-common-078", "style": "casual-names", "q": "who do andrew and john both have a connection to?", "spans": {"people": ["andrew", "john"], "cue": "both"}}
+{"form": "t-common-078", "style": "free", "q": "Line up everyone Andrew Van de Kamp has any relationship with against everyone John Rowland does. Who's the common ground?", "spans": {"people": ["Andrew Van de Kamp", "John Rowland"], "cue": "common"}}
+{"form": "t-pair-025", "style": "plain", "q": "What is the relationship between Katherine Mayfair and Lillian Simms?", "spans": {"people": ["Katherine Mayfair", "Lillian Simms"]}}
+{"form": "t-pair-025", "style": "chatty", "q": "ok I got lost somewhere in the flashbacks, how exactly do Katherine Mayfair and Lillian Simms know each other?", "spans": {"people": ["Katherine Mayfair", "Lillian Simms"]}}
+{"form": "t-pair-025", "style": "terse", "q": "katherine mayfair lillian simms connection", "spans": {"people": ["katherine mayfair", "lillian simms"]}}
+{"form": "t-pair-025", "style": "reworded", "q": "In what ways is Lillian Simms tied to Katherine Mayfair?", "spans": {"people": ["Katherine Mayfair", "Lillian Simms"]}}
+{"form": "t-pair-025", "style": "casual-names", "q": "How's Kathy connected to Aunt Lillian?", "spans": {"people": ["Kathy", "Aunt Lillian"]}}
+{"form": "t-pair-025", "style": "free", "q": "Katherine Mayfair and Lillian Simms. What are they to each other?", "spans": {"people": ["Katherine Mayfair", "Lillian Simms"]}}
+{"form": "t-pair-037", "style": "plain", "q": "How do Bree Van de Kamp and Bob Hunter know each other?", "spans": {"people": ["Bree Van de Kamp", "Bob Hunter"]}}
+{"form": "t-pair-037", "style": "chatty", "q": "quick sanity check because I can't place it, what's the deal between Bree Van de Kamp and Bob Hunter, like what's their connection on the show?", "spans": {"people": ["Bree Van de Kamp", "Bob Hunter"]}}
+{"form": "t-pair-037", "style": "terse", "q": "bree van de kamp bob hunter relationship", "spans": {"people": ["bree van de kamp", "bob hunter"]}}
+{"form": "t-pair-037", "style": "reworded", "q": "By what ties is Bob Hunter linked to Bree Van de Kamp?", "spans": {"people": ["Bree Van de Kamp", "Bob Hunter"]}}
+{"form": "t-pair-037", "style": "casual-names", "q": "what's bree to bob?", "spans": {"people": ["bree", "bob"]}}
+{"form": "t-pair-037", "style": "free", "q": "Show me every link on record between Bree Van de Kamp and Bob Hunter.", "spans": {"people": ["Bree Van de Kamp", "Bob Hunter"]}}
+{"form": "t-pair-058", "style": "plain", "q": "What connects Lynette Scavo and Gabrielle Solis?", "spans": {"people": ["Lynette Scavo", "Gabrielle Solis"]}}
+{"form": "t-pair-058", "style": "chatty", "q": "I know they're in the main group and all, but how would you actually describe the relationship between Lynette Scavo and Gabrielle Solis?", "spans": {"people": ["Lynette Scavo", "Gabrielle Solis"]}}
+{"form": "t-pair-058", "style": "terse", "q": "lynette scavo gabrielle solis how connected", "spans": {"people": ["lynette scavo", "gabrielle solis"]}}
+{"form": "t-pair-058", "style": "reworded", "q": "Gabrielle Solis is related or otherwise linked to Lynette Scavo in which ways?", "spans": {"people": ["Lynette Scavo", "Gabrielle Solis"]}}
+{"form": "t-pair-058", "style": "casual-names", "q": "How are Lynette and Gabby connected?", "spans": {"people": ["Lynette", "Gabby"]}}
+{"form": "t-pair-058", "style": "free", "q": "Lynette Scavo, Gabrielle Solis: list whatever relationships exist between the two.", "spans": {"people": ["Lynette Scavo", "Gabrielle Solis"]}}
+{"form": "t-pair-073", "style": "plain", "q": "What relationships are there between Peter McMillan and Bree Van de Kamp?", "spans": {"people": ["Peter McMillan", "Bree Van de Kamp"]}}
+{"form": "t-pair-073", "style": "chatty", "q": "wait, remind me, who was Peter McMillan to Bree Van de Kamp again? I've completely blanked on how they're linked", "spans": {"people": ["Peter McMillan", "Bree Van de Kamp"]}}
+{"form": "t-pair-073", "style": "terse", "q": "peter mcmillan bree van de kamp ties", "spans": {"people": ["peter mcmillan", "bree van de kamp"]}}
+{"form": "t-pair-073", "style": "reworded", "q": "Through what kinds of relationship was Bree Van de Kamp associated with Peter McMillan?", "spans": {"people": ["Peter McMillan", "Bree Van de Kamp"]}}
+{"form": "t-pair-073", "style": "casual-names", "q": "How does Peter know Mrs. Van de Kamp?", "spans": {"people": ["Peter", "Mrs. Van de Kamp"]}}
+{"form": "t-pair-073", "style": "free", "q": "Tell me how Peter McMillan fits into Bree Van de Kamp's life.", "spans": {"people": ["Peter McMillan", "Bree Van de Kamp"]}}
+{"form": "t-pair-077", "style": "plain", "q": "How were Renee Perry and Lynette Scavo connected in seasons 1 through 4?", "spans": {"people": ["Renee Perry", "Lynette Scavo"], "seasons": "seasons 1 through 4"}}
+{"form": "t-pair-077", "style": "chatty", "q": "so I thought she only showed up later, but were Renee Perry and Lynette Scavo linked in any way during the first four seasons, and how?", "spans": {"people": ["Renee Perry", "Lynette Scavo"], "seasons": "the first four seasons"}}
+{"form": "t-pair-077", "style": "terse", "q": "renee perry lynette scavo relationship s1-4", "spans": {"people": ["renee perry", "lynette scavo"], "seasons": "s1-4"}}
+{"form": "t-pair-077", "style": "reworded", "q": "Before season 5, what ties existed between Lynette Scavo and Renee Perry?", "spans": {"people": ["Renee Perry", "Lynette Scavo"], "seasons": "Before season 5"}}
+{"form": "t-pair-077", "style": "casual-names", "q": "What's the connection between renee and lynette in seasons 1-4?", "spans": {"people": ["renee", "lynette"], "seasons": "seasons 1-4"}}
+{"form": "t-pair-077", "style": "free", "q": "Seasons one to four only. Renee Perry and Lynette Scavo: what were they to each other?", "spans": {"people": ["Renee Perry", "Lynette Scavo"], "seasons": "Seasons one to four"}}

@@ -1,0 +1,72 @@
+{"form": "v-none-007", "style": "plain", "q": "Which of the neighbors were parents to nobody in seasons 5 to 7?", "spans": {"group": "neighbors", "steps": ["parents to"], "seasons": "seasons 5 to 7", "cue": "nobody"}}
+{"form": "v-none-007", "style": "chatty", "q": "kids were everywhere on that street, yet I wonder which of the neighbors had no sons or daughters between season 5 and season 7?", "spans": {"group": "neighbors", "steps": ["sons or daughters"], "seasons": "between season 5 and season 7", "cue": "no"}}
+{"form": "v-none-007", "style": "terse", "q": "neighbors without kids s5-7", "spans": {"group": "neighbors", "steps": ["kids"], "seasons": "s5-7", "cue": "without"}}
+{"form": "v-none-007", "style": "reworded", "q": "In seasons five through seven, who among the neighbours had not a single child, step or adopted included?", "spans": {"group": "neighbours", "steps": ["child"], "seasons": "seasons five through seven", "cue": "not a single"}}
+{"form": "v-none-007", "style": "casual-names", "q": "which of the neighbor folks had zero kids in seasons 5-7", "spans": {"group": "neighbor folks", "steps": ["kids"], "seasons": "seasons 5-7", "cue": "zero"}}
+{"form": "v-none-007", "style": "free", "q": "Seasons 5, 6, 7. Go through the neighbors and keep only the ones with an empty list of children.", "spans": {"group": "neighbors", "steps": ["children"], "seasons": "Seasons 5, 6, 7", "cue": "empty list"}}
+{"form": "v-grouplist-005", "style": "plain", "q": "Who did the villains work for from season 3 onward?", "spans": {"group": "villains", "steps": ["work for"], "seasons": "season 3 onward"}}
+{"form": "v-grouplist-005", "style": "chatty", "q": "even the bad apples need a paycheck, so in seasons 3 through 8 who were the bosses of the villains?", "spans": {"group": "villains", "steps": ["bosses"], "seasons": "seasons 3 through 8"}}
+{"form": "v-grouplist-005", "style": "terse", "q": "villains employers s3-8", "spans": {"group": "villains", "steps": ["employers"], "seasons": "s3-8"}}
+{"form": "v-grouplist-005", "style": "reworded", "q": "After season 2, by whom were the antagonists employed?", "spans": {"group": "antagonists", "steps": ["employed"], "seasons": "After season 2"}}
+{"form": "v-grouplist-005", "style": "casual-names", "q": "who were the evildoers working for, season 3 onward", "spans": {"group": "evildoers", "steps": ["working for"], "seasons": "season 3 onward"}}
+{"form": "v-grouplist-005", "style": "free", "q": "Any antagonist with a boss, counting the third season to the last: list the bosses.", "spans": {"group": "antagonist", "steps": ["boss"], "seasons": "the third season to the last"}}
+{"form": "v-grouplist-010", "style": "plain", "q": "Who were the housewives married to in seasons 6 and 7?", "spans": {"group": "housewives", "steps": ["married to"], "seasons": "seasons 6 and 7"}}
+{"form": "v-grouplist-010", "style": "chatty", "q": "I lost track of who was with whom around then, so who were the spouses of the housewives in season 6 and season 7?", "spans": {"group": "housewives", "steps": ["spouses"], "seasons": "season 6 and season 7"}}
+{"form": "v-grouplist-010", "style": "terse", "q": "housewives spouses s6-7", "spans": {"group": "housewives", "steps": ["spouses"], "seasons": "s6-7"}}
+{"form": "v-grouplist-010", "style": "reworded", "q": "Across the sixth and seventh seasons, which characters were wed to one of the main women?", "spans": {"group": "main women", "steps": ["wed to"], "seasons": "the sixth and seventh seasons"}}
+{"form": "v-grouplist-010", "style": "casual-names", "q": "who were the leading women married to in seasons 6 & 7", "spans": {"group": "leading women", "steps": ["married to"], "seasons": "seasons 6 & 7"}}
+{"form": "v-grouplist-010", "style": "free", "q": "Seasons six and seven. Anyone who was husband or wife to a housewife goes on the list. Who's on it?", "spans": {"group": "housewife", "steps": ["husband or wife to"], "seasons": "Seasons six and seven"}}
+{"form": "v-grouplist-026", "style": "plain", "q": "Who was killed by the housewives in seasons 3 and 5?", "spans": {"group": "housewives", "steps": ["killed by"], "seasons": "seasons 3 and 5"}}
+{"form": "v-grouplist-026", "style": "chatty", "q": "I can never remember who has blood on her hands, so in season 3 and season 5 who were the victims of the housewives?", "spans": {"group": "housewives", "steps": ["victims"], "seasons": "season 3 and season 5"}}
+{"form": "v-grouplist-026", "style": "terse", "q": "housewives victims s3 s5", "spans": {"group": "housewives", "steps": ["victims"], "seasons": "s3 s5"}}
+{"form": "v-grouplist-026", "style": "reworded", "q": "Counting the third and fifth seasons, which characters were slain by one of the main women?", "spans": {"group": "main women", "steps": ["slain by"], "seasons": "the third and fifth seasons"}}
+{"form": "v-grouplist-026", "style": "casual-names", "q": "who did the main ladies kill in seasons 3 & 5", "spans": {"group": "main ladies", "steps": ["kill"], "seasons": "seasons 3 & 5"}}
+{"form": "v-grouplist-026", "style": "free", "q": "Seasons 3 and 5 only: if a housewife did someone in, tell me who.", "spans": {"group": "housewife", "steps": ["did someone in"], "seasons": "Seasons 3 and 5"}}
+{"form": "v-grouplist-027", "style": "plain", "q": "Who were the housewives divorced from in the first four seasons?", "spans": {"group": "housewives", "steps": ["divorced from"], "seasons": "the first four seasons"}}
+{"form": "v-grouplist-027", "style": "chatty", "q": "before all the remarriages got going, who were the ex-husbands of the housewives in seasons 1 through 4?", "spans": {"group": "housewives", "steps": ["ex-husbands"], "seasons": "seasons 1 through 4"}}
+{"form": "v-grouplist-027", "style": "terse", "q": "housewives ex-spouses s1-4", "spans": {"group": "housewives", "steps": ["ex-spouses"], "seasons": "s1-4"}}
+{"form": "v-grouplist-027", "style": "reworded", "q": "Before season 5, which characters were former spouses, through divorce, of the main women?", "spans": {"group": "main women", "steps": ["former spouses, through divorce"], "seasons": "Before season 5"}}
+{"form": "v-grouplist-027", "style": "casual-names", "q": "who had the leading ladies of the lane divorced, seasons 1-4", "spans": {"group": "leading ladies of the lane", "steps": ["divorced"], "seasons": "seasons 1-4"}}
+{"form": "v-grouplist-027", "style": "free", "q": "Seasons one to four. Collect everyone a housewife was divorced from and give me the names.", "spans": {"group": "housewife", "steps": ["divorced from"], "seasons": "Seasons one to four"}}
+{"form": "v-characters-004", "style": "plain", "q": "Which neighbors appear in season 8?", "spans": {"group": "neighbors", "seasons": "season 8"}}
+{"form": "v-characters-004", "style": "chatty", "q": "I'm about to start the final year, so who are the neighbors around in season eight?", "spans": {"group": "neighbors", "seasons": "season eight"}}
+{"form": "v-characters-004", "style": "terse", "q": "neighbors s8", "spans": {"group": "neighbors", "seasons": "s8"}}
+{"form": "v-characters-004", "style": "reworded", "q": "Who is counted among the neighbours in the eighth season?", "spans": {"group": "neighbours", "seasons": "the eighth season"}}
+{"form": "v-characters-004", "style": "casual-names", "q": "who are the neighbor folks in season 8", "spans": {"group": "neighbor folks", "seasons": "season 8"}}
+{"form": "v-characters-004", "style": "free", "q": "Cast check: which neighbors are in season 8? All of them, please.", "spans": {"group": "neighbors", "seasons": "season 8"}}
+{"form": "v-characters-025", "style": "plain", "q": "Which villains appear in seasons 2 and 5?", "spans": {"group": "villains", "seasons": "seasons 2 and 5"}}
+{"form": "v-characters-025", "style": "chatty", "q": "each year has its own big bad, so who are the villains of season 2 and season 5?", "spans": {"group": "villains", "seasons": "season 2 and season 5"}}
+{"form": "v-characters-025", "style": "terse", "q": "villains s2 s5 names", "spans": {"group": "villains", "seasons": "s2 s5"}}
+{"form": "v-characters-025", "style": "reworded", "q": "Who are classed as antagonists in the second and fifth seasons?", "spans": {"group": "antagonists", "seasons": "the second and fifth seasons"}}
+{"form": "v-characters-025", "style": "casual-names", "q": "who are the evildoers in seasons 2 & 5", "spans": {"group": "evildoers", "seasons": "seasons 2 & 5"}}
+{"form": "v-characters-025", "style": "free", "q": "Seasons two and five: I want the antagonist list for both, merged.", "spans": {"group": "antagonist", "seasons": "Seasons two and five"}}
+{"form": "v-relationships-002", "style": "plain", "q": "Which affairs took place in season 3?", "spans": {"steps": ["affairs"], "seasons": "season 3"}}
+{"form": "v-relationships-002", "style": "chatty", "q": "that year was a soap opera inside a soap opera, so who was having an affair with whom in season three?", "spans": {"steps": ["having an affair with"], "seasons": "season three"}}
+{"form": "v-relationships-002", "style": "terse", "q": "affairs s3 all", "spans": {"steps": ["affairs"], "seasons": "s3"}}
+{"form": "v-relationships-002", "style": "reworded", "q": "Which pairs of characters were conducting an affair during the third season?", "spans": {"steps": ["conducting an affair"], "seasons": "the third season"}}
+{"form": "v-relationships-002", "style": "casual-names", "q": "who was cheating with who in season 3", "spans": {"steps": ["cheating with"], "seasons": "season 3"}}
+{"form": "v-relationships-002", "style": "free", "q": "Season 3. Every affair. Both names for each.", "spans": {"steps": ["affair"], "seasons": "Season 3"}}
+{"form": "v-relationships-029", "style": "plain", "q": "What affairs are on record for seasons 3 and 5?", "spans": {"steps": ["affairs"], "seasons": "seasons 3 and 5"}}
+{"form": "v-relationships-029", "style": "chatty", "q": "I'm comparing before and after the time jump, so which affairs were going on in season 3 and season 5?", "spans": {"steps": ["affairs"], "seasons": "season 3 and season 5"}}
+{"form": "v-relationships-029", "style": "terse", "q": "list affairs s3 s5", "spans": {"steps": ["affairs"], "seasons": "s3 s5"}}
+{"form": "v-relationships-029", "style": "reworded", "q": "Counting the third and fifth seasons, which characters were paired in affairs?", "spans": {"steps": ["affairs"], "seasons": "the third and fifth seasons"}}
+{"form": "v-relationships-029", "style": "casual-names", "q": "who was fooling around with who in seasons 3 & 5", "spans": {"steps": ["fooling around with"], "seasons": "seasons 3 & 5"}}
+{"form": "v-relationships-029", "style": "free", "q": "Pull the extramarital file for seasons three and five and read out every couple in it.", "spans": {"steps": ["extramarital"], "seasons": "seasons three and five"}}
+{"form": "v-relationships-033", "style": "plain", "q": "Which affairs are there in seasons 3 and 8?", "spans": {"steps": ["affairs"], "seasons": "seasons 3 and 8"}}
+{"form": "v-relationships-033", "style": "chatty", "q": "curious how an early year and the finale year compare for sneaking around, so who had affairs with each other in season 3 and season 8?", "spans": {"steps": ["had affairs with each other"], "seasons": "season 3 and season 8"}}
+{"form": "v-relationships-033", "style": "terse", "q": "s3 s8 affairs who with who", "spans": {"steps": ["affairs"], "seasons": "s3 s8"}}
+{"form": "v-relationships-033", "style": "reworded", "q": "In the third and eighth seasons, between which characters was there an affair?", "spans": {"steps": ["an affair"], "seasons": "the third and eighth seasons"}}
+{"form": "v-relationships-033", "style": "casual-names", "q": "who was two-timing with who in seasons 3 & 8", "spans": {"steps": ["two-timing with"], "seasons": "seasons 3 & 8"}}
+{"form": "v-relationships-033", "style": "free", "q": "Seasons 3 and 8 only. I'm cataloguing infidelity: give me each pair involved.", "spans": {"steps": ["infidelity"], "seasons": "Seasons 3 and 8"}}
+{"form": "v-kin-010", "style": "plain", "q": "Who are the grandparents of Beth Young?", "spans": {"people": ["Beth Young"], "steps": ["grandparents"]}}
+{"form": "v-kin-010", "style": "chatty", "q": "her family background is a whole saga, so who are Beth Young's grandmothers and grandfathers?", "spans": {"people": ["Beth Young"], "steps": ["grandmothers and grandfathers"]}}
+{"form": "v-kin-010", "style": "terse", "q": "beth young grandparents", "spans": {"people": ["beth young"], "steps": ["grandparents"]}}
+{"form": "v-kin-010", "style": "reworded", "q": "Beth Young is a granddaughter of which characters?", "spans": {"people": ["Beth Young"], "steps": ["a granddaughter of"]}}
+{"form": "v-kin-010", "style": "casual-names", "q": "who's beth's grandma or grandpa", "spans": {"people": ["beth"], "steps": ["grandma or grandpa"]}}
+{"form": "v-kin-010", "style": "free", "q": "Parents of the parents of Beth Young: who are they?", "spans": {"people": ["Beth Young"], "steps": ["Parents of the parents"]}}
+{"form": "v-kin-016", "style": "plain", "q": "Who were Ed Ferrara's grandparents?", "spans": {"people": ["Ed Ferrara"], "steps": ["grandparents"]}}
+{"form": "v-kin-016", "style": "chatty", "q": "we only ever see him at the office, but out of curiosity who are the grandparents of Ed Ferrara?", "spans": {"people": ["Ed Ferrara"], "steps": ["grandparents"]}}
+{"form": "v-kin-016", "style": "terse", "q": "ed ferrara grandparents who", "spans": {"people": ["ed ferrara"], "steps": ["grandparents"]}}
+{"form": "v-kin-016", "style": "reworded", "q": "Which characters have Ed Ferrara as a grandchild?", "spans": {"people": ["Ed Ferrara"], "steps": ["as a grandchild"]}}
+{"form": "v-kin-016", "style": "casual-names", "q": "who are ed's grandfolks", "spans": {"people": ["ed"], "steps": ["grandfolks"]}}
+{"form": "v-kin-016", "style": "free", "q": "Climb two rungs up the family ladder from Ed Ferrara. Anyone there?", "spans": {"people": ["Ed Ferrara"], "steps": ["two rungs up the family ladder"]}}

@@ -1,0 +1,72 @@
+{"form": "u-relationships-037", "style": "plain", "q": "Which dating relationships were going on in seasons 4 and 6?", "spans": {"steps": ["dating"], "seasons": "seasons 4 and 6"}}
+{"form": "u-relationships-037", "style": "chatty", "q": "ok two specific years this time: season 4 and season 6. who was going out with whom in those?", "spans": {"steps": ["going out with"], "seasons": "season 4 and season 6"}}
+{"form": "u-relationships-037", "style": "terse", "q": "who dated who s4 s6", "spans": {"steps": ["dated"], "seasons": "s4 s6"}}
+{"form": "u-relationships-037", "style": "reworded", "q": "Which characters were one another's dating partners in either the fourth or the sixth season?", "spans": {"steps": ["dating partners"], "seasons": "the fourth or the sixth season"}}
+{"form": "u-relationships-037", "style": "casual-names", "q": "list the couples who were just dating in season four or six", "spans": {"steps": ["dating"], "seasons": "season four or six"}}
+{"form": "u-relationships-037", "style": "free", "q": "Seasons 4 and 6: show me who had a boyfriend or girlfriend, and who it was.", "spans": {"steps": ["boyfriend or girlfriend"], "seasons": "Seasons 4 and 6"}}
+{"form": "u-relationships-039", "style": "plain", "q": "Which characters worked together in season 5?", "spans": {"steps": ["worked together"], "seasons": "season 5"}}
+{"form": "u-relationships-039", "style": "chatty", "q": "I just started season 5 and everyone seems to have a new gig, so who are the coworkers this season?", "spans": {"steps": ["coworkers"], "seasons": "season 5"}}
+{"form": "u-relationships-039", "style": "terse", "q": "colleagues season 5", "spans": {"steps": ["colleagues"], "seasons": "season 5"}}
+{"form": "u-relationships-039", "style": "reworded", "q": "During the fifth season, who was in business or on the job with whom?", "spans": {"steps": ["in business or on the job with"], "seasons": "the fifth season"}}
+{"form": "u-relationships-039", "style": "casual-names", "q": "who's got a work partner in s5", "spans": {"steps": ["work partner"], "seasons": "s5"}}
+{"form": "u-relationships-039", "style": "free", "q": "Season five, workmates only. Who and who?", "spans": {"steps": ["workmates"], "seasons": "Season five"}}
+{"form": "u-kin-015", "style": "plain", "q": "Who are the grandmother and grandfather of Grace Sanchez?", "spans": {"people": ["Grace Sanchez"], "steps": ["grandmother and grandfather"]}}
+{"form": "u-kin-015", "style": "chatty", "q": "given how complicated that little girl's family situation is, I'm wondering who would count as Grace Sanchez's grandparents?", "spans": {"people": ["Grace Sanchez"], "steps": ["grandparents"]}}
+{"form": "u-kin-015", "style": "terse", "q": "grace sanchez grandparents", "spans": {"people": ["grace sanchez"], "steps": ["grandparents"]}}
+{"form": "u-kin-015", "style": "reworded", "q": "Who has Grace Sanchez for a grandchild?", "spans": {"people": ["Grace Sanchez"], "steps": ["grandchild"]}}
+{"form": "u-kin-015", "style": "casual-names", "q": "who are grace's grandmas and grandpas", "spans": {"people": ["grace"], "steps": ["grandmas and grandpas"]}}
+{"form": "u-kin-015", "style": "free", "q": "Grace Sanchez's nana and granddad, whoever they are. Tell me.", "spans": {"people": ["Grace Sanchez"], "steps": ["nana and granddad"]}}
+{"form": "u-kin-027", "style": "plain", "q": "Does Noah Taylor have brothers or sisters, and who are they?", "spans": {"people": ["Noah Taylor"], "steps": ["brothers or sisters"]}}
+{"form": "u-kin-027", "style": "chatty", "q": "he's such a lonely old tyrant that I've never thought about it, but who are Noah Taylor's siblings, half or step ones too?", "spans": {"people": ["Noah Taylor"], "steps": ["siblings"]}}
+{"form": "u-kin-027", "style": "terse", "q": "noah taylor siblings", "spans": {"people": ["noah taylor"], "steps": ["siblings"]}}
+{"form": "u-kin-027", "style": "reworded", "q": "Which characters are brother or sister to Noah Taylor?", "spans": {"people": ["Noah Taylor"], "steps": ["brother or sister to"]}}
+{"form": "u-kin-027", "style": "casual-names", "q": "who are noah's sibs", "spans": {"people": ["noah"], "steps": ["sibs"]}}
+{"form": "u-kin-027", "style": "free", "q": "Find anyone who shares a mother or father with Noah Taylor.", "spans": {"people": ["Noah Taylor"], "steps": ["shares a mother or father with"]}}
+{"form": "u-kin-043", "style": "plain", "q": "Which characters are grandparents to Roy Bender?", "spans": {"people": ["Roy Bender"], "steps": ["grandparents to"]}}
+{"form": "u-kin-043", "style": "chatty", "q": "ha, he's a grandpa-aged guy himself, but humor me: do we know who Roy Bender's own grandma and grandpa were?", "spans": {"people": ["Roy Bender"], "steps": ["grandma and grandpa"]}}
+{"form": "u-kin-043", "style": "terse", "q": "roy bender grandparents", "spans": {"people": ["roy bender"], "steps": ["grandparents"]}}
+{"form": "u-kin-043", "style": "reworded", "q": "Whose grandson is Roy Bender?", "spans": {"people": ["Roy Bender"], "steps": ["Whose grandson"]}}
+{"form": "u-kin-043", "style": "casual-names", "q": "who are roy's grandparents", "spans": {"people": ["roy"], "steps": ["grandparents"]}}
+{"form": "u-kin-043", "style": "free", "q": "Two generations above Roy Bender. Who sits there?", "spans": {"people": ["Roy Bender"], "steps": ["Two generations above"]}}
+{"form": "u-yesno-001", "style": "plain", "q": "Was Mary Alice Young friends with Carmen Sanchez in season 3?", "spans": {"people": ["Mary Alice Young", "Carmen Sanchez"], "steps": ["friends with"], "seasons": "season 3"}}
+{"form": "u-yesno-001", "style": "chatty", "q": "this probably makes no sense timeline-wise, but in season 3 are Mary Alice Young and Carmen Sanchez on record as friends?", "spans": {"people": ["Mary Alice Young", "Carmen Sanchez"], "steps": ["friends"], "seasons": "season 3"}}
+{"form": "u-yesno-001", "style": "terse", "q": "mary alice young carmen sanchez friends s3", "spans": {"people": ["mary alice young", "carmen sanchez"], "steps": ["friends"], "seasons": "s3"}}
+{"form": "u-yesno-001", "style": "reworded", "q": "Did a friendship exist between Carmen Sanchez and Mary Alice Young during the third season?", "spans": {"people": ["Mary Alice Young", "Carmen Sanchez"], "steps": ["friendship"], "seasons": "the third season"}}
+{"form": "u-yesno-001", "style": "casual-names", "q": "were mary alice and carmen pals in season three", "spans": {"people": ["mary alice", "carmen"], "steps": ["pals"], "seasons": "season three"}}
+{"form": "u-yesno-001", "style": "free", "q": "Season 3: Mary Alice Young and Carmen Sanchez, buddies or not?", "spans": {"people": ["Mary Alice Young", "Carmen Sanchez"], "steps": ["buddies"], "seasons": "Season 3"}}
+{"form": "u-yesno-003", "style": "plain", "q": "Was Porter Scavo ever married to Dave Williams?", "spans": {"people": ["Porter Scavo", "Dave Williams"], "steps": ["married to"]}}
+{"form": "u-yesno-003", "style": "chatty", "q": "I know this sounds absurd, but I'm testing something: did Porter Scavo and Dave Williams ever tie the knot?", "spans": {"people": ["Porter Scavo", "Dave Williams"], "steps": ["tie the knot"]}}
+{"form": "u-yesno-003", "style": "terse", "q": "porter scavo dave williams married", "spans": {"people": ["porter scavo", "dave williams"], "steps": ["married"]}}
+{"form": "u-yesno-003", "style": "reworded", "q": "Have Dave Williams and Porter Scavo at any time been each other's spouses?", "spans": {"people": ["Porter Scavo", "Dave Williams"], "steps": ["spouses"]}}
+{"form": "u-yesno-003", "style": "casual-names", "q": "did porter marry david dash", "spans": {"people": ["porter", "david dash"], "steps": ["marry"]}}
+{"form": "u-yesno-003", "style": "free", "q": "Porter Scavo wed Dave Williams. True or false?", "spans": {"people": ["Porter Scavo", "Dave Williams"], "steps": ["wed"]}}
+{"form": "u-yesno-057", "style": "plain", "q": "Was there an affair between Rick Coletti and Lynette Scavo?", "spans": {"people": ["Rick Coletti", "Lynette Scavo"], "steps": ["affair"]}}
+{"form": "u-yesno-057", "style": "chatty", "q": "the pizzeria chef storyline had me yelling at the TV. did Rick Coletti and Lynette Scavo actually end up sleeping together on the sly?", "spans": {"people": ["Rick Coletti", "Lynette Scavo"], "steps": ["sleeping together on the sly"]}}
+{"form": "u-yesno-057", "style": "terse", "q": "rick coletti lynette scavo cheating", "spans": {"people": ["rick coletti", "lynette scavo"], "steps": ["cheating"]}}
+{"form": "u-yesno-057", "style": "reworded", "q": "Was Lynette Scavo ever unfaithful with Rick Coletti?", "spans": {"people": ["Rick Coletti", "Lynette Scavo"], "steps": ["unfaithful with"]}}
+{"form": "u-yesno-057", "style": "casual-names", "q": "did rick colleti and lynette have an affair", "spans": {"people": ["rick colleti", "lynette"], "steps": ["have an affair"]}}
+{"form": "u-yesno-057", "style": "free", "q": "Yes or no: Rick Coletti and Lynette Scavo were having an affair.", "spans": {"people": ["Rick Coletti", "Lynette Scavo"], "steps": ["having an affair"]}}
+{"form": "u-topic-027", "style": "plain", "q": "Which mother-in-law criticized her daughter-in-law's homemaking during a visit?", "spans": {"topic": "mother-in-law"}}
+{"form": "u-topic-027", "style": "chatty", "q": "there's a visit where an older woman keeps finding fault with how her son's wife keeps house, right? who are those two?", "spans": {"topic": "finding fault"}}
+{"form": "u-topic-027", "style": "terse", "q": "mother in law visit criticism homemaker", "spans": {"topic": "mother in law"}}
+{"form": "u-topic-027", "style": "reworded", "q": "Whose skills as a homemaker were picked apart by a visiting in-law?", "spans": {"topic": "homemaker"}}
+{"form": "u-topic-027", "style": "casual-names", "q": "who had the nitpicky mom-in-law staying over", "spans": {"topic": "mom-in-law"}}
+{"form": "u-topic-027", "style": "free", "q": "A daughter-in-law who can't do anything right in her husband's mother's eyes. Who is she?", "spans": {"topic": "daughter-in-law"}}
+{"form": "u-topic-035", "style": "plain", "q": "What secret was behind the suicide?", "spans": {"topic": "suicide"}}
+{"form": "u-topic-035", "style": "chatty", "q": "the whole show kicks off with a woman taking her own life, and I know it's tied to something she and her husband were hiding. what was it?", "spans": {"topic": "taking her own life"}}
+{"form": "u-topic-035", "style": "terse", "q": "couple's secret that led to a death", "spans": {"topic": "secret"}}
+{"form": "u-topic-035", "style": "reworded", "q": "Which married couple shared a hidden truth that drove the wife to end her life?", "spans": {"topic": "hidden truth"}}
+{"form": "u-topic-035", "style": "casual-names", "q": "who killed herself over something she and her husband were covering up", "spans": {"topic": "killed herself"}}
+{"form": "u-topic-035", "style": "free", "q": "A wife dies by her own hand. The reason is something she and her husband kept quiet. Who are they?", "spans": {"topic": "dies by her own hand"}}
+{"form": "u-topic-042", "style": "plain", "q": "Who was deeply affected by the death of a friend?", "spans": {"topic": "death of a friend"}}
+{"form": "u-topic-042", "style": "chatty", "q": "one of the women loses a close friend right at the start and never really gets over it, which one am I thinking of?", "spans": {"topic": "loses a close friend"}}
+{"form": "u-topic-042", "style": "terse", "q": "grieving a dead friend who", "spans": {"topic": "grieving"}}
+{"form": "u-topic-042", "style": "reworded", "q": "For whom did a late friend remain a guiding presence?", "spans": {"topic": "guiding presence"}}
+{"form": "u-topic-042", "style": "casual-names", "q": "who was mourning a pal who passed away", "spans": {"topic": "mourning"}}
+{"form": "u-topic-042", "style": "free", "q": "A friend dies. The other one carries the loss for years. Who are the two?", "spans": {"topic": "loss"}}
+{"form": "u-topic-052", "style": "plain", "q": "Who was taught as a child to hide her feelings?", "spans": {"topic": "hide her feelings"}}
+{"form": "u-topic-052", "style": "chatty", "q": "there's a flashback where a mother tells her little girl to keep everything bottled up, whose childhood is that?", "spans": {"topic": "bottled up"}}
+{"form": "u-topic-052", "style": "terse", "q": "mother taught daughter to hide emotions", "spans": {"topic": "hide emotions"}}
+{"form": "u-topic-052", "style": "reworded", "q": "Which character learned from her mother to conceal what she felt?", "spans": {"topic": "conceal what she felt"}}
+{"form": "u-topic-052", "style": "casual-names", "q": "who grew up being told to put on a brave face and never show it", "spans": {"topic": "put on a brave face"}}
+{"form": "u-topic-052", "style": "free", "q": "A mom, a daughter, and a lesson about never letting your feelings show. Which pair?", "spans": {"topic": "never letting your feelings show"}}

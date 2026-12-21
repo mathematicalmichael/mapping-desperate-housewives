@@ -1,0 +1,72 @@
+{"form": "v-hop-014", "style": "plain", "q": "Who was Alejandro Perez's wife or husband?", "spans": {"people": ["Alejandro Perez"], "steps": ["wife or husband"]}}
+{"form": "v-hop-014", "style": "chatty", "q": "horrible man, but apparently somebody married him. who's been married to Alejandro Perez?", "spans": {"people": ["Alejandro Perez"], "steps": ["been married to"]}}
+{"form": "v-hop-014", "style": "terse", "q": "alejandro perez married to", "spans": {"people": ["alejandro perez"], "steps": ["married to"]}}
+{"form": "v-hop-014", "style": "reworded", "q": "With whom has Alejandro Perez been joined in marriage?", "spans": {"people": ["Alejandro Perez"], "steps": ["joined in marriage"]}}
+{"form": "v-hop-014", "style": "casual-names", "q": "who did ramon sanchez marry", "spans": {"people": ["ramon sanchez"], "steps": ["marry"]}}
+{"form": "v-hop-014", "style": "free", "q": "I need the spouse, or spouses, of Alejandro Perez.", "spans": {"people": ["Alejandro Perez"], "steps": ["spouse"]}}
+{"form": "v-hop-016", "style": "plain", "q": "Which people is Carlos Solis related to?", "spans": {"people": ["Carlos Solis"], "steps": ["related to"]}}
+{"form": "v-hop-016", "style": "chatty", "q": "it's a big clan once you count everybody. who makes up Carlos Solis's family, in-laws and exes included?", "spans": {"people": ["Carlos Solis"], "steps": ["family"]}}
+{"form": "v-hop-016", "style": "terse", "q": "carlos solis family list", "spans": {"people": ["carlos solis"], "steps": ["family"]}}
+{"form": "v-hop-016", "style": "reworded", "q": "Carlos Solis counts which people among his relations?", "spans": {"people": ["Carlos Solis"], "steps": ["relations"]}}
+{"form": "v-hop-016", "style": "casual-names", "q": "who are mr. solis's relatives", "spans": {"people": ["mr. solis"], "steps": ["relatives"]}}
+{"form": "v-hop-016", "style": "free", "q": "Spouses, exes, parents, kids, siblings, in-laws: give me all of that for Carlos Solis.", "spans": {"people": ["Carlos Solis"], "steps": ["Spouses, exes, parents, kids, siblings, in-laws"]}}
+{"form": "v-hop-026", "style": "plain", "q": "Who was Karl Mayer dating in seasons 2 and 8?", "spans": {"people": ["Karl Mayer"], "steps": ["dating"], "seasons": "seasons 2 and 8"}}
+{"form": "v-hop-026", "style": "chatty", "q": "he's quite the ladies' man early on, but I'm not sure about later. who did Karl Mayer go out with in season 2 or season 8?", "spans": {"people": ["Karl Mayer"], "steps": ["go out with"], "seasons": "season 2 or season 8"}}
+{"form": "v-hop-026", "style": "terse", "q": "karl mayer dated s2 s8", "spans": {"people": ["karl mayer"], "steps": ["dated"], "seasons": "s2 s8"}}
+{"form": "v-hop-026", "style": "reworded", "q": "In the second and eighth seasons, who were the girlfriends or boyfriends of Karl Mayer?", "spans": {"people": ["Karl Mayer"], "steps": ["girlfriends or boyfriends"], "seasons": "the second and eighth seasons"}}
+{"form": "v-hop-026", "style": "casual-names", "q": "karl's dates in seasons 2 and 8?", "spans": {"people": ["karl"], "steps": ["dates"], "seasons": "seasons 2 and 8"}}
+{"form": "v-hop-026", "style": "free", "q": "Seasons two and eight only. Karl Mayer was seeing someone. Who?", "spans": {"people": ["Karl Mayer"], "steps": ["seeing"], "seasons": "Seasons two and eight"}}
+{"form": "v-hop-028", "style": "plain", "q": "Which people are parents to Mary Wagner?", "spans": {"people": ["Mary Wagner"], "steps": ["parents to"]}}
+{"form": "v-hop-028", "style": "chatty", "q": "we meet her as somebody's mum, so I wonder about the generation above. who are Mary Wagner's own mother, father or step-parents?", "spans": {"people": ["Mary Wagner"], "steps": ["mother, father or step-parents"]}}
+{"form": "v-hop-028", "style": "terse", "q": "mary wagner parents", "spans": {"people": ["mary wagner"], "steps": ["parents"]}}
+{"form": "v-hop-028", "style": "reworded", "q": "Which people does Mary Wagner have as parents, counting step-parents and adoptive ones?", "spans": {"people": ["Mary Wagner"], "steps": ["parents"]}}
+{"form": "v-hop-028", "style": "casual-names", "q": "dr. mary wagner's mom and dad?", "spans": {"people": ["dr. mary wagner"], "steps": ["mom and dad"]}}
+{"form": "v-hop-028", "style": "free", "q": "Mary Wagner. Parents. Who's on file?", "spans": {"people": ["Mary Wagner"], "steps": ["Parents"]}}
+{"form": "v-hop-034", "style": "plain", "q": "Who has Lee McDermott dealt with through work?", "spans": {"people": ["Lee McDermott"], "steps": ["dealt with through work"]}}
+{"form": "v-hop-034", "style": "chatty", "q": "he's in real estate, isn't he, so there must be clients and colleagues. who are Lee McDermott's work contacts?", "spans": {"people": ["Lee McDermott"], "steps": ["work contacts"]}}
+{"form": "v-hop-034", "style": "terse", "q": "lee mcdermott work relationships", "spans": {"people": ["lee mcdermott"], "steps": ["work relationships"]}}
+{"form": "v-hop-034", "style": "reworded", "q": "Which people does Lee McDermott know in a professional capacity, as boss, employee, colleague or the like?", "spans": {"people": ["Lee McDermott"], "steps": ["know in a professional capacity"]}}
+{"form": "v-hop-034", "style": "casual-names", "q": "lee's work connections, who are they", "spans": {"people": ["lee"], "steps": ["work connections"]}}
+{"form": "v-hop-034", "style": "free", "q": "Open Lee McDermott's work life for me: every boss, employee, coworker and professional.", "spans": {"people": ["Lee McDermott"], "steps": ["boss, employee, coworker and professional"]}}
+{"form": "v-hop-040", "style": "plain", "q": "Which ex-husbands or ex-wives does Rose de Luca have?", "spans": {"people": ["Rose de Luca"], "steps": ["ex-husbands or ex-wives"]}}
+{"form": "v-hop-040", "style": "chatty", "q": "she's only around briefly so I doubt there's much, but who are Rose de Luca's former spouses, if she has any?", "spans": {"people": ["Rose de Luca"], "steps": ["former spouses"]}}
+{"form": "v-hop-040", "style": "terse", "q": "rose de luca ex spouses", "spans": {"people": ["rose de luca"], "steps": ["ex spouses"]}}
+{"form": "v-hop-040", "style": "reworded", "q": "From whom did Rose de Luca obtain a divorce?", "spans": {"people": ["Rose de Luca"], "steps": ["obtain a divorce"]}}
+{"form": "v-hop-040", "style": "casual-names", "q": "who did rose de luca divorce", "spans": {"people": ["rose de luca"], "steps": ["divorce"]}}
+{"form": "v-hop-040", "style": "free", "q": "Rose de Luca was divorced from somebody, or maybe not. Who would that be?", "spans": {"people": ["Rose de Luca"], "steps": ["divorced from"]}}
+{"form": "v-hop-068", "style": "plain", "q": "Who were Felicia Tilman's colleagues?", "spans": {"people": ["Felicia Tilman"], "steps": ["colleagues"]}}
+{"form": "v-hop-068", "style": "chatty", "q": "there's a workplace link in her past that drives a lot of the plot, if I remember. who were Felicia Tilman's coworkers?", "spans": {"people": ["Felicia Tilman"], "steps": ["coworkers"]}}
+{"form": "v-hop-068", "style": "terse", "q": "felicia tilman coworkers business partners", "spans": {"people": ["felicia tilman"], "steps": ["coworkers business partners"]}}
+{"form": "v-hop-068", "style": "reworded", "q": "Which people had Felicia Tilman as a fellow worker or business partner?", "spans": {"people": ["Felicia Tilman"], "steps": ["as a fellow worker or business partner"]}}
+{"form": "v-hop-068", "style": "casual-names", "q": "who did felicia tillman work with", "spans": {"people": ["felicia tillman"], "steps": ["work with"]}}
+{"form": "v-hop-068", "style": "free", "q": "Tell me who was on the job with Felicia Tilman.", "spans": {"people": ["Felicia Tilman"], "steps": ["on the job with"]}}
+{"form": "v-hop-072", "style": "plain", "q": "Who did Trip Weston marry?", "spans": {"people": ["Trip Weston"], "steps": ["marry"]}}
+{"form": "v-hop-072", "style": "chatty", "q": "I gave up before the finale, so spoil me: who does Trip Weston end up married to, one person or several?", "spans": {"people": ["Trip Weston"], "steps": ["married to"]}}
+{"form": "v-hop-072", "style": "terse", "q": "trip weston spouse", "spans": {"people": ["trip weston"], "steps": ["spouse"]}}
+{"form": "v-hop-072", "style": "reworded", "q": "Which people has Trip Weston taken as a wife or husband?", "spans": {"people": ["Trip Weston"], "steps": ["taken as a wife or husband"]}}
+{"form": "v-hop-072", "style": "casual-names", "q": "trip's wife?", "spans": {"people": ["trip"], "steps": ["wife"]}}
+{"form": "v-hop-072", "style": "free", "q": "Trip Weston walked down the aisle with someone. Who?", "spans": {"people": ["Trip Weston"], "steps": ["walked down the aisle with"]}}
+{"form": "v-hop-127", "style": "plain", "q": "Which people counted as enemies of George Williams?", "spans": {"people": ["George Williams"], "steps": ["enemies of"]}}
+{"form": "v-hop-127", "style": "chatty", "q": "the creepy pharmacist made plenty of people's lives hell. who was George Williams up against, counting rivals and anyone he killed?", "spans": {"people": ["George Williams"], "steps": ["up against"]}}
+{"form": "v-hop-127", "style": "terse", "q": "george williams enemies", "spans": {"people": ["george williams"], "steps": ["enemies"]}}
+{"form": "v-hop-127", "style": "reworded", "q": "With whom was George Williams at loggerheads, including rivals and killings?", "spans": {"people": ["George Williams"], "steps": ["at loggerheads"]}}
+{"form": "v-hop-127", "style": "casual-names", "q": "who were george's enemies and rivals", "spans": {"people": ["george"], "steps": ["enemies and rivals"]}}
+{"form": "v-hop-127", "style": "free", "q": "George Williams: show the conflict list. Enemies, rivals, killings.", "spans": {"people": ["George Williams"], "steps": ["Enemies, rivals, killings"]}}
+{"form": "v-hop-130", "style": "plain", "q": "Who were Rex Van de Kamp's mom and dad?", "spans": {"people": ["Rex Van de Kamp"], "steps": ["mom and dad"]}}
+{"form": "v-hop-130", "style": "chatty", "q": "one of them shows up after he's gone, I believe. who are Rex Van de Kamp's parents?", "spans": {"people": ["Rex Van de Kamp"], "steps": ["parents"]}}
+{"form": "v-hop-130", "style": "terse", "q": "rex van de kamp parents names", "spans": {"people": ["rex van de kamp"], "steps": ["parents"]}}
+{"form": "v-hop-130", "style": "reworded", "q": "Which people is Rex Van de Kamp the son or stepson of?", "spans": {"people": ["Rex Van de Kamp"], "steps": ["the son or stepson of"]}}
+{"form": "v-hop-130", "style": "casual-names", "q": "dr. van de kamp's parents?", "spans": {"people": ["dr. van de kamp"], "steps": ["parents"]}}
+{"form": "v-hop-130", "style": "free", "q": "Rex Van de Kamp had a mother and a father, presumably. Which names are on record?", "spans": {"people": ["Rex Van de Kamp"], "steps": ["a mother and a father"]}}
+{"form": "v-chain2-001", "style": "plain", "q": "Who did Beth Young's parents work with?", "spans": {"people": ["Beth Young"], "steps": ["parents", "work with"]}}
+{"form": "v-chain2-001", "style": "chatty", "q": "there's a twisty connection here that I can't keep straight. who were the coworkers of Beth Young's mother or father?", "spans": {"people": ["Beth Young"], "steps": ["mother or father", "coworkers"]}}
+{"form": "v-chain2-001", "style": "terse", "q": "beth young parents coworkers", "spans": {"people": ["beth young"], "steps": ["parents", "coworkers"]}}
+{"form": "v-chain2-001", "style": "reworded", "q": "Which people were colleagues or business partners of a parent of Beth Young?", "spans": {"people": ["Beth Young"], "steps": ["parent", "colleagues or business partners"]}}
+{"form": "v-chain2-001", "style": "casual-names", "q": "beth's mom and dad, who did they work alongside", "spans": {"people": ["beth"], "steps": ["mom and dad", "work alongside"]}}
+{"form": "v-chain2-001", "style": "free", "q": "Beth Young's folks had workmates. Who were the workmates?", "spans": {"people": ["Beth Young"], "steps": ["folks", "workmates"]}}
+{"form": "v-chain2-013", "style": "plain", "q": "Who was killed by someone Julie Mayer dated?", "spans": {"people": ["Julie Mayer"], "steps": ["dated", "killed by"]}}
+{"form": "v-chain2-013", "style": "chatty", "q": "she had some questionable boyfriends, let's be honest. who did the people Julie Mayer went out with kill?", "spans": {"people": ["Julie Mayer"], "steps": ["went out with", "kill"]}}
+{"form": "v-chain2-013", "style": "terse", "q": "julie mayer boyfriends victims", "spans": {"people": ["julie mayer"], "steps": ["boyfriends", "victims"]}}
+{"form": "v-chain2-013", "style": "reworded", "q": "Whose deaths were caused by a boyfriend or girlfriend of Julie Mayer?", "spans": {"people": ["Julie Mayer"], "steps": ["boyfriend or girlfriend", "deaths were caused by"]}}
+{"form": "v-chain2-013", "style": "casual-names", "q": "julie's dates, who did they kill", "spans": {"people": ["julie"], "steps": ["dates", "kill"]}}
+{"form": "v-chain2-013", "style": "free", "q": "Julie Mayer's dating partners include a killer, I hear. Killer of whom?", "spans": {"people": ["Julie Mayer"], "steps": ["dating partners", "Killer of"]}}

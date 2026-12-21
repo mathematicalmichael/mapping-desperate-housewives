@@ -3,7 +3,7 @@
 
 import { expect, test } from "bun:test";
 import { DIRECTED_KINDS, KIND_DEFS, PERIOD, SCHEMA, TYPES, formerOf, pattern, wordList } from "../src/core/schema.ts";
-import { KIN, PERIOD_PHRASE, kindWordAlone, stem, takesKindBefore, toGroup, toKind, toSeasons } from "../src/core/vocab.ts";
+import { KIN, PERIOD_PHRASE, actEnds, kindWordAlone, stem, takesKindBefore, tieNamed, toGroup, toKind, toSeasons } from "../src/core/vocab.ts";
 
 test("every kind belongs to a declared type, and a directed kind reads both ways", () => {
   for (const [kind, def] of Object.entries(KIND_DEFS)) {
@@ -54,6 +54,24 @@ test("every group can be asked for by its own name and by its words", () => {
   for (const [group, words] of Object.entries(SCHEMA.groups)) {
     expect(toGroup(group, Object.keys(SCHEMA.groups))).toBe(group);
     expect(wordList(words).length).toBeGreaterThan(0);
+  }
+});
+
+test("a group's phrase is two or more words, belongs to one group, term or role, and reads as the group", () => {
+  const others = new Set([...SCHEMA.terms, ...SCHEMA.roles].flatMap((t) => t.phrases ?? []).map((p) => p.split(" ").map(stem).join(" ")));
+  const owner = new Map<string, string>();
+  for (const [group, phrases] of Object.entries(SCHEMA.group_phrases ?? {})) {
+    expect([group, group in SCHEMA.groups]).toEqual([group, true]);
+    for (const p of phrases) {
+      expect([p, /^[a-z]+( [a-z]+)+$/.test(p)]).toEqual([p, true]);
+      const key = p.split(" ").map(stem).join(" ");
+      expect([p, owner.get(key), others.has(key)]).toEqual([p, undefined, false]);
+      owner.set(key, group);
+      expect([p, toGroup(p)]).toEqual([p, group]);
+      // In a sentence, and in the singular.
+      expect([p, toGroup(`who are the ${p} of the show`)]).toEqual([p, group]);
+      expect([p, toGroup(p.replace(/s$/, ""))]).toEqual([p, group]);
+    }
   }
 });
 
@@ -122,6 +140,40 @@ test("a phrase is two or more words, belongs to one term or role, and reads as i
   // Not the words apart, or in another order.
   expect(toKind("out with")?.label).toBeUndefined();
   expect(toKind("for work")?.label).toBe(toKind("work")?.label);
+});
+
+test("the words a term lists as naming the tie itself are its own words, and are read as written", () => {
+  const listed = SCHEMA.terms.filter((t) => t.ties);
+  expect(listed.length).toBeGreaterThan(0);
+  for (const t of listed) {
+    const own = new Set(wordList(t.words));
+    for (const w of wordList(t.ties!)) expect([t.label, w, own.has(w), tieNamed(w)]).toEqual([t.label, w, true, t.type]);
+    // Its other words name no tie: a verb form or a word for people is not one.
+    for (const w of [...own].filter((w) => !wordList(t.ties!).includes(w))) expect([w, tieNamed(w)]).toEqual([w, undefined]);
+  }
+  expect(tieNamed("Jobs")).toBe(tieNamed("jobs"));
+  expect(tieNamed("bosses")).toBeUndefined();
+});
+
+test("a term that states its subject names one directed kind, and both ends of it can be asked for", () => {
+  const stated = SCHEMA.terms.filter((t) => t.subject);
+  expect(stated.length).toBeGreaterThan(0);
+  for (const t of stated) {
+    expect([t.label, t.kinds?.length, KIND_DEFS[t.kinds![0]!]?.directed]).toEqual([t.label, 1, true]);
+    // Each end is a role of that kind that no pattern narrows.
+    for (const side of ["source", "target"]) expect([t.label, side, SCHEMA.roles.some((r) => r.kind === t.kinds![0] && r.side === side && !r.pattern)]).toEqual([t.label, side, true]);
+    // The term's phrases give the two ends; so do its words that are not a role's.
+    for (const p of t.phrases ?? []) expect([p, actEnds(p)?.length]).toEqual([p, 2]);
+    const roleWords = new Set(SCHEMA.roles.flatMap((r) => wordList(r.words)));
+    for (const w of wordList(t.words).filter((w) => !roleWords.has(w))) expect([w, actEnds(w)?.length]).toEqual([w, 2]);
+  }
+  // The person a verb is said of is asked about as the subject's end, or as the other.
+  const killed = actEnds("killed")!;
+  expect(killed.map((end) => toKind(end)?.side)).toEqual(["source", "target"]);
+  expect(actEnds("took the life of")).toEqual(killed);
+  // A word that names an end itself gives none, and neither does a kind with no direction.
+  for (const end of killed) expect([end, actEnds(end)]).toEqual([end, undefined]);
+  expect(actEnds("married")).toBeUndefined();
 });
 
 test("a word that takes its kind from the word before it is also a word of a term", () => {

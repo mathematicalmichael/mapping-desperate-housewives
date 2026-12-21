@@ -1,0 +1,72 @@
+{"form": "u-relationships-022", "style": "plain", "q": "Who was killed, and by whom, in season 7?", "spans": {"steps": ["killed"], "seasons": "season 7"}}
+{"form": "u-relationships-022", "style": "chatty", "q": "season 7 gets pretty dark from what I've heard, so what killings happen in it and who's involved?", "spans": {"steps": ["killings"], "seasons": "season 7"}}
+{"form": "u-relationships-022", "style": "terse", "q": "s7 who killed who", "spans": {"steps": ["killed"], "seasons": "s7"}}
+{"form": "u-relationships-022", "style": "reworded", "q": "List each instance of one character killing another during the seventh season.", "spans": {"steps": ["killing"], "seasons": "the seventh season"}}
+{"form": "u-relationships-022", "style": "casual-names", "q": "all the kills in season seven, who did them and to who", "spans": {"steps": ["kills"], "seasons": "season seven"}}
+{"form": "u-relationships-022", "style": "free", "q": "Season 7. Somebody takes a life. Tell me every case.", "spans": {"steps": ["takes a life"], "seasons": "Season 7"}}
+{"form": "u-relationships-024", "style": "plain", "q": "Who was married to whom from season 5 on?", "spans": {"steps": ["married to"], "seasons": "season 5 on"}}
+{"form": "u-relationships-024", "style": "chatty", "q": "I completely lost the thread in the later years, so what marriages are there in seasons 5 through 8?", "spans": {"steps": ["marriages"], "seasons": "seasons 5 through 8"}}
+{"form": "u-relationships-024", "style": "terse", "q": "married couples season 5-8", "spans": {"steps": ["married couples"], "seasons": "season 5-8"}}
+{"form": "u-relationships-024", "style": "reworded", "q": "After season 4, which pairs of characters were spouses?", "spans": {"steps": ["spouses"], "seasons": "After season 4"}}
+{"form": "u-relationships-024", "style": "casual-names", "q": "all the hitched couples in the last four seasons", "spans": {"steps": ["hitched"], "seasons": "the last four seasons"}}
+{"form": "u-relationships-024", "style": "free", "q": "Every husband-and-wife pairing, season five onwards. Full list please.", "spans": {"steps": ["husband-and-wife"], "seasons": "season five onwards"}}
+{"form": "u-kin-006", "style": "plain", "q": "Who are the brothers and sisters of Paul Young?", "spans": {"people": ["Paul Young"], "steps": ["brothers and sisters"]}}
+{"form": "u-kin-006", "style": "chatty", "q": "we never hear much about his family, so who are Paul Young's siblings, if he's got any?", "spans": {"people": ["Paul Young"], "steps": ["siblings"]}}
+{"form": "u-kin-006", "style": "terse", "q": "paul young brother sister", "spans": {"people": ["paul young"], "steps": ["brother sister"]}}
+{"form": "u-kin-006", "style": "reworded", "q": "Which characters is Paul Young a brother to?", "spans": {"people": ["Paul Young"], "steps": ["a brother to"]}}
+{"form": "u-kin-006", "style": "casual-names", "q": "who are Paul's brothers or sisters, half and step ones too", "spans": {"people": ["Paul"], "steps": ["brothers or sisters"]}}
+{"form": "u-kin-006", "style": "free", "q": "Paul Young: any sibling on the show counts. Names please.", "spans": {"people": ["Paul Young"], "steps": ["sibling"]}}
+{"form": "u-kin-046", "style": "plain", "q": "Which characters are the grandchildren of Lee McDermott?", "spans": {"people": ["Lee McDermott"], "steps": ["grandchildren"]}}
+{"form": "u-kin-046", "style": "chatty", "q": "I honestly have no idea if there are any, but who are Lee McDermott's grandsons and granddaughters?", "spans": {"people": ["Lee McDermott"], "steps": ["grandsons and granddaughters"]}}
+{"form": "u-kin-046", "style": "terse", "q": "lee mcdermott grandchildren", "spans": {"people": ["lee mcdermott"], "steps": ["grandchildren"]}}
+{"form": "u-kin-046", "style": "reworded", "q": "To which characters is Lee McDermott a grandfather?", "spans": {"people": ["Lee McDermott"], "steps": ["grandfather"]}}
+{"form": "u-kin-046", "style": "casual-names", "q": "who are lee's grandkids", "spans": {"people": ["lee"], "steps": ["grandkids"]}}
+{"form": "u-kin-046", "style": "free", "q": "Lee McDermott's children's children. Who are they?", "spans": {"people": ["Lee McDermott"], "steps": ["children's children"]}}
+{"form": "u-yesno-012", "style": "plain", "q": "Was Dylan Mayfair killed by Preston Scavo?", "spans": {"people": ["Preston Scavo", "Dylan Mayfair"], "steps": ["killed by"]}}
+{"form": "u-yesno-012", "style": "chatty", "q": "ok I might be mixing up storylines here, but did Preston Scavo actually kill Dylan Mayfair at some point?", "spans": {"people": ["Preston Scavo", "Dylan Mayfair"], "steps": ["kill"]}}
+{"form": "u-yesno-012", "style": "terse", "q": "preston scavo killed dylan mayfair yes or no", "spans": {"people": ["preston scavo", "dylan mayfair"], "steps": ["killed"]}}
+{"form": "u-yesno-012", "style": "reworded", "q": "Is Preston Scavo the killer of Dylan Mayfair?", "spans": {"people": ["Preston Scavo", "Dylan Mayfair"], "steps": ["killer of"]}}
+{"form": "u-yesno-012", "style": "casual-names", "q": "did preston kill dylan?", "spans": {"people": ["preston", "dylan"], "steps": ["kill"]}}
+{"form": "u-yesno-012", "style": "free", "q": "True or false: Preston Scavo is the one who took the life of Dylan Mayfair.", "spans": {"people": ["Preston Scavo", "Dylan Mayfair"], "steps": ["took the life of"]}}
+{"form": "u-yesno-020", "style": "plain", "q": "Is Danielle Van de Kamp related to Deirdre Taylor?", "spans": {"people": ["Danielle Van de Kamp", "Deirdre Taylor"], "steps": ["related to"]}}
+{"form": "u-yesno-020", "style": "chatty", "q": "this is probably a dumb question, but are Danielle Van de Kamp and Deirdre Taylor family in any way?", "spans": {"people": ["Danielle Van de Kamp", "Deirdre Taylor"], "steps": ["family"]}}
+{"form": "u-yesno-020", "style": "terse", "q": "danielle van de kamp deirdre taylor related or not", "spans": {"people": ["danielle van de kamp", "deirdre taylor"], "steps": ["related"]}}
+{"form": "u-yesno-020", "style": "reworded", "q": "Does any family tie exist between Deirdre Taylor and Danielle Van de Kamp?", "spans": {"people": ["Danielle Van de Kamp", "Deirdre Taylor"], "steps": ["family tie"]}}
+{"form": "u-yesno-020", "style": "casual-names", "q": "are danielle and dierdre kin?", "spans": {"people": ["danielle", "dierdre"], "steps": ["kin"]}}
+{"form": "u-yesno-020", "style": "free", "q": "Danielle Van de Kamp and Deirdre Taylor: relatives, yes or no?", "spans": {"people": ["Danielle Van de Kamp", "Deirdre Taylor"], "steps": ["relatives"]}}
+{"form": "u-yesno-026", "style": "plain", "q": "In season 3, was Lynette Scavo an enemy of Deirdre Taylor?", "spans": {"people": ["Lynette Scavo", "Deirdre Taylor"], "steps": ["enemy of"], "seasons": "season 3"}}
+{"form": "u-yesno-026", "style": "chatty", "q": "I don't even remember them meeting, but was there bad blood between Lynette Scavo and Deirdre Taylor in season 3?", "spans": {"people": ["Lynette Scavo", "Deirdre Taylor"], "steps": ["bad blood between"], "seasons": "season 3"}}
+{"form": "u-yesno-026", "style": "terse", "q": "lynette scavo deirdre taylor enemies season 3 y/n", "spans": {"people": ["lynette scavo", "deirdre taylor"], "steps": ["enemies"], "seasons": "season 3"}}
+{"form": "u-yesno-026", "style": "reworded", "q": "During the third season, did Deirdre Taylor and Lynette Scavo count as foes?", "spans": {"people": ["Lynette Scavo", "Deirdre Taylor"], "steps": ["foes"], "seasons": "the third season"}}
+{"form": "u-yesno-026", "style": "casual-names", "q": "were lynette and deirdre at each other's throats in s3", "spans": {"people": ["lynette", "deirdre"], "steps": ["at each other's throats"], "seasons": "s3"}}
+{"form": "u-yesno-026", "style": "free", "q": "Season three. Lynette Scavo and Deirdre Taylor. Were they actually adversaries?", "spans": {"people": ["Lynette Scavo", "Deirdre Taylor"], "steps": ["adversaries"], "seasons": "Season three"}}
+{"form": "u-yesno-045", "style": "plain", "q": "Was there an affair between Porter Scavo and John Rowland?", "spans": {"people": ["Porter Scavo", "John Rowland"], "steps": ["affair"]}}
+{"form": "u-yesno-045", "style": "chatty", "q": "ok this sounds unlikely even as I type it, but did Porter Scavo ever have an affair with John Rowland?", "spans": {"people": ["Porter Scavo", "John Rowland"], "steps": ["have an affair with"]}}
+{"form": "u-yesno-045", "style": "terse", "q": "porter scavo john rowland affair true or false", "spans": {"people": ["porter scavo", "john rowland"], "steps": ["affair"]}}
+{"form": "u-yesno-045", "style": "reworded", "q": "Were John Rowland and Porter Scavo ever involved in an extramarital relationship with each other?", "spans": {"people": ["Porter Scavo", "John Rowland"], "steps": ["extramarital relationship"]}}
+{"form": "u-yesno-045", "style": "casual-names", "q": "did porter cheat with john?", "spans": {"people": ["porter", "john"], "steps": ["cheat with"]}}
+{"form": "u-yesno-045", "style": "free", "q": "Yes or no: Porter Scavo and John Rowland, affair partners?", "spans": {"people": ["Porter Scavo", "John Rowland"], "steps": ["affair partners"]}}
+{"form": "u-topic-010", "style": "plain", "q": "Which baseball player left his wife for another woman?", "spans": {"topic": "baseball player"}}
+{"form": "u-topic-010", "style": "chatty", "q": "I vaguely remember a storyline about a pro athlete dumping his wife, so who was the baseball player and who did he walk out on?", "spans": {"topic": "baseball player"}}
+{"form": "u-topic-010", "style": "terse", "q": "husband left for another woman divorce who", "spans": {"topic": "left for another woman"}}
+{"form": "u-topic-010", "style": "reworded", "q": "Whose marriage ended when the husband, a ballplayer, ran off with someone else?", "spans": {"topic": "ballplayer"}}
+{"form": "u-topic-010", "style": "casual-names", "q": "who got dumped by her baseball star hubby", "spans": {"topic": "baseball star"}}
+{"form": "u-topic-010", "style": "free", "q": "Somebody's husband plays pro baseball and walks out on her. Who is she?", "spans": {"topic": "plays pro baseball"}}
+{"form": "u-topic-019", "style": "plain", "q": "Who was tricked into selling his house?", "spans": {"topic": "tricked into selling his house"}}
+{"form": "u-topic-019", "style": "chatty", "q": "there was this whole thing where someone got conned out of their home and the street turned on them, what happened with that house sale?", "spans": {"topic": "house sale"}}
+{"form": "u-topic-019", "style": "terse", "q": "house sale trick who was involved", "spans": {"topic": "house sale trick"}}
+{"form": "u-topic-019", "style": "reworded", "q": "Which resident became a pariah after being duped into a sale of his home?", "spans": {"topic": "pariah"}}
+{"form": "u-topic-019", "style": "casual-names", "q": "who got scammed into selling up", "spans": {"topic": "scammed into selling"}}
+{"form": "u-topic-019", "style": "free", "q": "Somebody sold a house and became an outcast for it. What's the story?", "spans": {"topic": "sold a house"}}
+{"form": "u-topic-021", "style": "plain", "q": "Which couple divorced after the car accident?", "spans": {"topic": "car accident"}}
+{"form": "u-topic-021", "style": "chatty", "q": "I remember a crash that killed a mother and her little girl and wrecked a marriage, so who was involved in that car accident?", "spans": {"topic": "car accident"}}
+{"form": "u-topic-021", "style": "terse", "q": "car crash divorce who", "spans": {"topic": "car crash"}}
+{"form": "u-topic-021", "style": "reworded", "q": "Whose marriage fell apart in the wake of a fatal collision on the road?", "spans": {"topic": "fatal collision"}}
+{"form": "u-topic-021", "style": "casual-names", "q": "what happened with the car wreck that split a couple up", "spans": {"topic": "car wreck"}}
+{"form": "u-topic-021", "style": "free", "q": "Tell me about the shared custody arrangement that came out of a divorce. Who are the parents?", "spans": {"topic": "shared custody"}}
+{"form": "u-topic-028", "style": "plain", "q": "Who had a job at the catering company?", "spans": {"topic": "catering company"}}
+{"form": "u-topic-028", "style": "chatty", "q": "I half remember a family business storyline where a son gets hired by his mom, so who was working at the catering company?", "spans": {"topic": "catering company"}}
+{"form": "u-topic-028", "style": "terse", "q": "catering business staff", "spans": {"topic": "catering business"}}
+{"form": "u-topic-028", "style": "reworded", "q": "Which character served as assistant and business manager at a parent's firm?", "spans": {"topic": "business manager"}}
+{"form": "u-topic-028", "style": "casual-names", "q": "who helped run the catering biz", "spans": {"topic": "catering biz"}}
+{"form": "u-topic-028", "style": "free", "q": "Someone got a job as their mother's assistant. Who was it?", "spans": {"topic": "mother's assistant"}}

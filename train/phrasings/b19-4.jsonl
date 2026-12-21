@@ -1,0 +1,72 @@
+{"form": "u-common-021", "style": "plain", "q": "Who is connected to both Carolyn Bigsby and Katherine Mayfair?", "spans": {"people": ["Carolyn Bigsby", "Katherine Mayfair"], "cue": "both"}}
+{"form": "u-common-021", "style": "chatty", "q": "odd pairing I know, but which characters have some kind of tie to Carolyn Bigsby and also to Katherine Mayfair?", "spans": {"people": ["Carolyn Bigsby", "Katherine Mayfair"], "cue": "also"}}
+{"form": "u-common-021", "style": "terse", "q": "carolyn bigsby katherine mayfair mutual connections", "spans": {"people": ["carolyn bigsby", "katherine mayfair"], "cue": "mutual"}}
+{"form": "u-common-021", "style": "reworded", "q": "Which people have a relationship of any sort with each of Carolyn Bigsby and Katherine Mayfair?", "spans": {"people": ["Carolyn Bigsby", "Katherine Mayfair"], "cue": "each of"}}
+{"form": "u-common-021", "style": "casual-names", "q": "who do mrs. bigsby and kathy both know", "spans": {"people": ["mrs. bigsby", "kathy"], "cue": "both"}}
+{"form": "u-common-021", "style": "free", "q": "Carolyn Bigsby and Katherine Mayfair. Any relationship at all. Who do the two of them have in common?", "spans": {"people": ["Carolyn Bigsby", "Katherine Mayfair"], "cue": "in common"}}
+{"form": "u-common-028", "style": "plain", "q": "Who was romantically involved with both Mike Delfino and Karl Mayer?", "spans": {"people": ["Mike Delfino", "Karl Mayer"], "steps": ["romantically involved with"], "cue": "both"}}
+{"form": "u-common-028", "style": "chatty", "q": "small town I guess, so which people ended up as a love interest of Mike Delfino and of Karl Mayer as well?", "spans": {"people": ["Mike Delfino", "Karl Mayer"], "steps": ["love interest"], "cue": "as well"}}
+{"form": "u-common-028", "style": "terse", "q": "mike delfino karl mayer romantic partners in common", "spans": {"people": ["mike delfino", "karl mayer"], "steps": ["romantic partners"], "cue": "in common"}}
+{"form": "u-common-028", "style": "reworded", "q": "Which characters were romantically attached to Mike Delfino and Karl Mayer each?", "spans": {"people": ["Mike Delfino", "Karl Mayer"], "steps": ["romantically attached to"], "cue": "each"}}
+{"form": "u-common-028", "style": "casual-names", "q": "who had romances with mike and with karl too", "spans": {"people": ["mike", "karl"], "steps": ["romances"], "cue": "too"}}
+{"form": "u-common-028", "style": "free", "q": "Mike Delfino and Karl Mayer seem to have overlapping taste. Who's dated or had an affair with the pair of them?", "spans": {"people": ["Mike Delfino", "Karl Mayer"], "steps": ["dated or had an affair with"], "cue": "the pair of them"}}
+{"form": "u-common-059", "style": "plain", "q": "Which characters had ties to both Orson Hodge and Renee Perry in seasons 5 through 7?", "spans": {"people": ["Orson Hodge", "Renee Perry"], "seasons": "seasons 5 through 7", "cue": "both"}}
+{"form": "u-common-059", "style": "chatty", "q": "they barely overlapped on the show, but during seasons five to seven who had some relationship with Orson Hodge and with Renee Perry as well?", "spans": {"people": ["Orson Hodge", "Renee Perry"], "seasons": "seasons five to seven", "cue": "as well"}}
+{"form": "u-common-059", "style": "terse", "q": "orson hodge renee perry common connections s5-7", "spans": {"people": ["orson hodge", "renee perry"], "seasons": "s5-7", "cue": "common"}}
+{"form": "u-common-059", "style": "reworded", "q": "From season 5 to season 7, which people were linked to Orson Hodge and Renee Perry alike?", "spans": {"people": ["Orson Hodge", "Renee Perry"], "seasons": "season 5 to season 7", "cue": "alike"}}
+{"form": "u-common-059", "style": "casual-names", "q": "who's connected to orson and to renee at the same time in seasons 5-7", "spans": {"people": ["orson", "renee"], "seasons": "seasons 5-7", "cue": "at the same time"}}
+{"form": "u-common-059", "style": "free", "q": "Orson Hodge. Renee Perry. Seasons 5, 6 and 7. Who do they share?", "spans": {"people": ["Orson Hodge", "Renee Perry"], "seasons": "Seasons 5, 6 and 7", "cue": "share"}}
+{"form": "u-common-071", "style": "plain", "q": "Who do Zach Young and Ben Faulkner have in common?", "spans": {"people": ["Zach Young", "Ben Faulkner"], "cue": "in common"}}
+{"form": "u-common-071", "style": "chatty", "q": "these two are from totally different eras of the show, so I'm wondering who has a connection to both Zach Young and Ben Faulkner?", "spans": {"people": ["Zach Young", "Ben Faulkner"], "cue": "both"}}
+{"form": "u-common-071", "style": "terse", "q": "zach young ben faulkner shared connections", "spans": {"people": ["zach young", "ben faulkner"], "cue": "shared"}}
+{"form": "u-common-071", "style": "reworded", "q": "Which characters are tied, in whatever way, to Zach Young as well as Ben Faulkner?", "spans": {"people": ["Zach Young", "Ben Faulkner"], "cue": "as well as"}}
+{"form": "u-common-071", "style": "casual-names", "q": "Who are Zachary and Ben mutually connected to?", "spans": {"people": ["Zachary", "Ben"], "cue": "mutually"}}
+{"form": "u-common-071", "style": "free", "q": "Find the overlap between Zach Young's relationships and Ben Faulkner's.", "spans": {"people": ["Zach Young", "Ben Faulkner"], "cue": "overlap"}}
+{"form": "u-common-074", "style": "plain", "q": "Who is friends with both Eli Scruggs and Mike Delfino?", "spans": {"people": ["Eli Scruggs", "Mike Delfino"], "steps": ["friends"], "cue": "both"}}
+{"form": "u-common-074", "style": "chatty", "q": "two handy guys on the same street, so who did Eli Scruggs and Mike Delfino share as a friend?", "spans": {"people": ["Eli Scruggs", "Mike Delfino"], "steps": ["friend"], "cue": "share"}}
+{"form": "u-common-074", "style": "terse", "q": "eli scruggs mike delfino friends in common", "spans": {"people": ["eli scruggs", "mike delfino"], "steps": ["friends"], "cue": "in common"}}
+{"form": "u-common-074", "style": "reworded", "q": "Which characters count Eli Scruggs and Mike Delfino alike among their friends?", "spans": {"people": ["Eli Scruggs", "Mike Delfino"], "steps": ["friends"], "cue": "alike"}}
+{"form": "u-common-074", "style": "casual-names", "q": "what mutual friends do eli and mr. delfino have", "spans": {"people": ["eli", "mr. delfino"], "steps": ["friends"], "cue": "mutual"}}
+{"form": "u-common-074", "style": "free", "q": "Name the pals Eli Scruggs has that Mike Delfino has too.", "spans": {"people": ["Eli Scruggs", "Mike Delfino"], "steps": ["pals"], "cue": "too"}}
+{"form": "u-common-089", "style": "plain", "q": "Which work contacts are shared by Keith Watson and John Rowland?", "spans": {"people": ["Keith Watson", "John Rowland"], "steps": ["work contacts"], "cue": "shared"}}
+{"form": "u-common-089", "style": "chatty", "q": "they each did manual jobs around the neighborhood, so who was professionally linked to both Keith Watson and John Rowland?", "spans": {"people": ["Keith Watson", "John Rowland"], "steps": ["professionally linked to"], "cue": "both"}}
+{"form": "u-common-089", "style": "terse", "q": "keith watson john rowland common work relationships", "spans": {"people": ["keith watson", "john rowland"], "steps": ["work relationships"], "cue": "common"}}
+{"form": "u-common-089", "style": "reworded", "q": "Which people dealt with Keith Watson through work and with John Rowland likewise?", "spans": {"people": ["Keith Watson", "John Rowland"], "steps": ["through work"], "cue": "likewise"}}
+{"form": "u-common-089", "style": "casual-names", "q": "who do keith and john each have a work relationship with, the same person I mean", "spans": {"people": ["keith", "john"], "steps": ["work relationship"], "cue": "the same person"}}
+{"form": "u-common-089", "style": "free", "q": "Bosses, employees, coworkers, professionals: which ones do Keith Watson and John Rowland have in common?", "spans": {"people": ["Keith Watson", "John Rowland"], "steps": ["Bosses, employees, coworkers, professionals"], "cue": "in common"}}
+{"form": "u-pair-010", "style": "plain", "q": "What is the relationship between Eli Scruggs and Susan Mayer?", "spans": {"people": ["Eli Scruggs", "Susan Mayer"]}}
+{"form": "u-pair-010", "style": "chatty", "q": "I only half remember his episode, so what exactly did Eli Scruggs and Susan Mayer have to do with each other?", "spans": {"people": ["Eli Scruggs", "Susan Mayer"]}}
+{"form": "u-pair-010", "style": "terse", "q": "eli scruggs susan mayer connection", "spans": {"people": ["eli scruggs", "susan mayer"]}}
+{"form": "u-pair-010", "style": "reworded", "q": "In what way is Eli Scruggs linked to Susan Mayer?", "spans": {"people": ["Eli Scruggs", "Susan Mayer"]}}
+{"form": "u-pair-010", "style": "casual-names", "q": "how do eli and susie know each other", "spans": {"people": ["eli", "susie"]}}
+{"form": "u-pair-010", "style": "free", "q": "Eli Scruggs. Susan Mayer. What ties them together?", "spans": {"people": ["Eli Scruggs", "Susan Mayer"]}}
+{"form": "u-pair-014", "style": "plain", "q": "How do Eddie Orlofsky and Preston Scavo know each other?", "spans": {"people": ["Eddie Orlofsky", "Preston Scavo"]}}
+{"form": "u-pair-014", "style": "chatty", "q": "ok so Eddie Orlofsky was always around that house, what's his actual connection with Preston Scavo?", "spans": {"people": ["Eddie Orlofsky", "Preston Scavo"]}}
+{"form": "u-pair-014", "style": "terse", "q": "eddie orlofsky preston scavo relationship", "spans": {"people": ["eddie orlofsky", "preston scavo"]}}
+{"form": "u-pair-014", "style": "reworded", "q": "What links exist directly between Eddie Orlofsky and Preston Scavo?", "spans": {"people": ["Eddie Orlofsky", "Preston Scavo"]}}
+{"form": "u-pair-014", "style": "casual-names", "q": "what's the deal with eddie and preston", "spans": {"people": ["eddie", "preston"]}}
+{"form": "u-pair-014", "style": "free", "q": "Tell me every way Preston Scavo is tied to Eddie Orlofsky.", "spans": {"people": ["Eddie Orlofsky", "Preston Scavo"]}}
+{"form": "u-pair-020", "style": "plain", "q": "What connects Frank Kaminsky and Stella Wingfield?", "spans": {"people": ["Frank Kaminsky", "Stella Wingfield"]}}
+{"form": "u-pair-020", "style": "chatty", "q": "he shows up pretty late in the series, so remind me what Frank Kaminsky is to Stella Wingfield?", "spans": {"people": ["Frank Kaminsky", "Stella Wingfield"]}}
+{"form": "u-pair-020", "style": "terse", "q": "frank kaminsky stella wingfield how connected", "spans": {"people": ["frank kaminsky", "stella wingfield"]}}
+{"form": "u-pair-020", "style": "reworded", "q": "Of what kind is the tie between Frank Kaminsky and Stella Wingfield?", "spans": {"people": ["Frank Kaminsky", "Stella Wingfield"]}}
+{"form": "u-pair-020", "style": "casual-names", "q": "how are frank and stella connected", "spans": {"people": ["frank", "stella"]}}
+{"form": "u-pair-020", "style": "free", "q": "Stella Wingfield and Frank Kaminsky, what's the story there?", "spans": {"people": ["Frank Kaminsky", "Stella Wingfield"]}}
+{"form": "u-pair-076", "style": "plain", "q": "What was the relationship between Carlos Solis and Juanita \"Mama\" Solis in season 4?", "spans": {"people": ["Carlos Solis", "Juanita \"Mama\" Solis"], "seasons": "season 4"}}
+{"form": "u-pair-076", "style": "chatty", "q": "I thought she was long gone by then, so what link, if any, is on record for season 4 between Carlos Solis and Juanita Solis Sr.?", "spans": {"people": ["Carlos Solis", "Juanita Solis Sr."], "seasons": "season 4"}}
+{"form": "u-pair-076", "style": "terse", "q": "carlos solis mama solis relationship season 4", "spans": {"people": ["carlos solis", "mama solis"], "seasons": "season 4"}}
+{"form": "u-pair-076", "style": "reworded", "q": "During the fourth season, in what ways were Carlos Solis and Juanita \"Mama\" Solis tied to one another?", "spans": {"people": ["Carlos Solis", "Juanita \"Mama\" Solis"], "seasons": "the fourth season"}}
+{"form": "u-pair-076", "style": "casual-names", "q": "how are carlos and mama solis connected in s4", "spans": {"people": ["carlos", "mama solis"], "seasons": "s4"}}
+{"form": "u-pair-076", "style": "free", "q": "Season 4 only. Carlos Solis and Juanita Solis, how do they relate?", "spans": {"people": ["Carlos Solis", "Juanita Solis"], "seasons": "Season 4"}}
+{"form": "u-pair-077", "style": "plain", "q": "How does Susan Mayer know Detective Copeland?", "spans": {"people": ["Susan Mayer", "Detective Copeland"]}}
+{"form": "u-pair-077", "style": "chatty", "q": "there are so many cops on this show I lose track, what's the connection between Susan Mayer and Detective Copeland again?", "spans": {"people": ["Susan Mayer", "Detective Copeland"]}}
+{"form": "u-pair-077", "style": "terse", "q": "susan mayer detective copeland link", "spans": {"people": ["susan mayer", "detective copeland"]}}
+{"form": "u-pair-077", "style": "reworded", "q": "What relationship, if any, is recorded between Susan Mayer and Detective Copeland?", "spans": {"people": ["Susan Mayer", "Detective Copeland"]}}
+{"form": "u-pair-077", "style": "casual-names", "q": "how are susan and copeland connected", "spans": {"people": ["susan", "copeland"]}}
+{"form": "u-pair-077", "style": "free", "q": "Detective Copeland and Susan Mayer crossed paths. In what capacity?", "spans": {"people": ["Susan Mayer", "Detective Copeland"]}}
+{"form": "u-rank-016", "style": "plain", "q": "Which housewife had the most friends in season 7?", "spans": {"group": "housewife", "steps": ["friends"], "seasons": "season 7", "cue": "the most"}}
+{"form": "u-rank-016", "style": "chatty", "q": "ok for season 7 specifically, out of the housewives, who would you say had the largest number of friends?", "spans": {"group": "housewives", "steps": ["friends"], "seasons": "season 7", "cue": "the largest number of"}}
+{"form": "u-rank-016", "style": "terse", "q": "housewives most friends season 7", "spans": {"group": "housewives", "steps": ["friends"], "seasons": "season 7", "cue": "most"}}
+{"form": "u-rank-016", "style": "reworded", "q": "Among the main women of the show, whose circle of friends was the biggest during the seventh season?", "spans": {"group": "main women", "steps": ["friends"], "seasons": "the seventh season", "cue": "the biggest"}}
+{"form": "u-rank-016", "style": "casual-names", "q": "which of the leading ladies had the most pals in s7", "spans": {"group": "leading ladies", "steps": ["pals"], "seasons": "s7", "cue": "the most"}}
+{"form": "u-rank-016", "style": "free", "q": "Top housewife by number of friends, season 7?", "spans": {"group": "housewife", "steps": ["friends"], "seasons": "season 7", "cue": "Top"}}

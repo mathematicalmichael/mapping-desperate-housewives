@@ -1,0 +1,72 @@
+{"form": "u-rank-002", "style": "plain", "q": "Who had the most friends in seasons 1 and 2?", "spans": {"steps": ["friends"], "seasons": "seasons 1 and 2", "cue": "the most"}}
+{"form": "u-rank-002", "style": "chatty", "q": "going by just the first two seasons, which character would you say had more friends than anybody else?", "spans": {"steps": ["friends"], "seasons": "the first two seasons", "cue": "more"}}
+{"form": "u-rank-002", "style": "terse", "q": "most friends s1-2", "spans": {"steps": ["friends"], "seasons": "s1-2", "cue": "most"}}
+{"form": "u-rank-002", "style": "reworded", "q": "Before season 3, which character was befriended by the largest number of people?", "spans": {"steps": ["befriended by"], "seasons": "Before season 3", "cue": "the largest number of"}}
+{"form": "u-rank-002", "style": "casual-names", "q": "who had the biggest friend group in seasons 1-2", "spans": {"steps": ["friend"], "seasons": "seasons 1-2", "cue": "biggest"}}
+{"form": "u-rank-002", "style": "free", "q": "Seasons one and two. Friend count. Who's on top?", "spans": {"steps": ["Friend"], "seasons": "Seasons one and two", "cue": "on top"}}
+{"form": "u-rank-026", "style": "plain", "q": "Which character had the most spouses in seasons 6 and 7?", "spans": {"steps": ["spouses"], "seasons": "seasons 6 and 7", "cue": "the most"}}
+{"form": "u-rank-026", "style": "chatty", "q": "there were a few weddings around then, so across season 6 and season 7 who was married to the greatest number of people?", "spans": {"steps": ["married to"], "seasons": "season 6 and season 7", "cue": "the greatest number of"}}
+{"form": "u-rank-026", "style": "terse", "q": "most husbands or wives s6-7", "spans": {"steps": ["husbands or wives"], "seasons": "s6-7", "cue": "most"}}
+{"form": "u-rank-026", "style": "reworded", "q": "Across seasons six to seven, who had wed more people than any other character?", "spans": {"steps": ["wed"], "seasons": "seasons six to seven", "cue": "more"}}
+{"form": "u-rank-026", "style": "casual-names", "q": "who's got the most marriages in seasons 6-7", "spans": {"steps": ["marriages"], "seasons": "seasons 6-7", "cue": "the most"}}
+{"form": "u-rank-026", "style": "free", "q": "Seasons 6 to 7: rank everyone by spouses and tell me the winner.", "spans": {"steps": ["spouses"], "seasons": "Seasons 6 to 7", "cue": "winner"}}
+{"form": "u-rank-028", "style": "plain", "q": "Which character had the most friends in the first season?", "spans": {"steps": ["friends"], "seasons": "the first season", "cue": "the most"}}
+{"form": "u-rank-028", "style": "chatty", "q": "right at the start of the show, in season 1, who was friends with more people than anyone else?", "spans": {"steps": ["friends"], "seasons": "season 1", "cue": "more"}}
+{"form": "u-rank-028", "style": "terse", "q": "season 1 most friends who", "spans": {"steps": ["friends"], "seasons": "season 1", "cue": "most"}}
+{"form": "u-rank-028", "style": "reworded", "q": "In season one, whose circle of friends was the largest of all?", "spans": {"steps": ["friends"], "seasons": "season one", "cue": "the largest"}}
+{"form": "u-rank-028", "style": "casual-names", "q": "who's got the most buddies in s1", "spans": {"steps": ["buddies"], "seasons": "s1", "cue": "the most"}}
+{"form": "u-rank-028", "style": "free", "q": "Show me the character who tops the friends table for season 1.", "spans": {"steps": ["friends"], "seasons": "season 1", "cue": "tops"}}
+{"form": "u-none-016", "style": "plain", "q": "Which kids did not have a single friend in season 3?", "spans": {"group": "kids", "steps": ["friend"], "seasons": "season 3", "cue": "not"}}
+{"form": "u-none-016", "style": "chatty", "q": "kind of sad to ask, but in season 3 which of the kids had nobody they could call a friend?", "spans": {"group": "kids", "steps": ["friend"], "seasons": "season 3", "cue": "nobody"}}
+{"form": "u-none-016", "style": "terse", "q": "kids without friends season 3", "spans": {"group": "kids", "steps": ["friends"], "seasons": "season 3", "cue": "without"}}
+{"form": "u-none-016", "style": "reworded", "q": "During the third season, which children and teenagers were befriended by no one?", "spans": {"group": "children and teenagers", "steps": ["befriended by"], "seasons": "the third season", "cue": "no one"}}
+{"form": "u-none-016", "style": "casual-names", "q": "which of the youngsters have zero pals in s3", "spans": {"group": "youngsters", "steps": ["pals"], "seasons": "s3", "cue": "zero"}}
+{"form": "u-none-016", "style": "free", "q": "Season 3. Kids. Friends: none on record. Who?", "spans": {"group": "Kids", "steps": ["Friends"], "seasons": "Season 3", "cue": "none"}}
+{"form": "u-none-019", "style": "plain", "q": "Which of the kids had no children of their own in season 4?", "spans": {"group": "kids", "steps": ["children"], "seasons": "season 4", "cue": "no"}}
+{"form": "u-none-019", "style": "chatty", "q": "one of them does become a parent young, so in season 4 which kids didn't have a son or daughter of their own?", "spans": {"group": "kids", "steps": ["son or daughter"], "seasons": "season 4", "cue": "didn't"}}
+{"form": "u-none-019", "style": "terse", "q": "kids without children s4", "spans": {"group": "kids", "steps": ["children"], "seasons": "s4", "cue": "without"}}
+{"form": "u-none-019", "style": "reworded", "q": "In the fourth season, which of the children and teenagers had neither sons nor daughters?", "spans": {"group": "children and teenagers", "steps": ["sons nor daughters"], "seasons": "the fourth season", "cue": "neither"}}
+{"form": "u-none-019", "style": "casual-names", "q": "which of the teens and little ones haven't got any babies or stepkids of their own in season 4", "spans": {"group": "teens and little ones", "steps": ["babies or stepkids"], "seasons": "season 4", "cue": "haven't"}}
+{"form": "u-none-019", "style": "free", "q": "Season 4: list the kids with zero offspring.", "spans": {"group": "kids", "steps": ["offspring"], "seasons": "Season 4", "cue": "zero"}}
+{"form": "u-none-040", "style": "plain", "q": "Which neighbors had no friends in seasons 6 and 8?", "spans": {"group": "neighbors", "steps": ["friends"], "seasons": "seasons 6 and 8", "cue": "no"}}
+{"form": "u-none-040", "style": "chatty", "q": "ok looking only at season 6 and season 8, which of the neighbors weren't friends with anybody?", "spans": {"group": "neighbors", "steps": ["friends"], "seasons": "season 6 and season 8", "cue": "weren't"}}
+{"form": "u-none-040", "style": "terse", "q": "neighbors zero friends s6 s8", "spans": {"group": "neighbors", "steps": ["friends"], "seasons": "s6 s8", "cue": "zero"}}
+{"form": "u-none-040", "style": "reworded", "q": "In season six or season eight, which of the other residents of the street were without a friend?", "spans": {"group": "other residents of the street", "steps": ["friend"], "seasons": "season six or season eight", "cue": "without"}}
+{"form": "u-none-040", "style": "casual-names", "q": "which of the neighbours never had a pal in seasons 6 and 8", "spans": {"group": "neighbours", "steps": ["pal"], "seasons": "seasons 6 and 8", "cue": "never"}}
+{"form": "u-none-040", "style": "free", "q": "Seasons 6 and 8. Neighbors who had nobody for a friend: name them.", "spans": {"group": "Neighbors", "steps": ["friend"], "seasons": "Seasons 6 and 8", "cue": "nobody"}}
+{"form": "u-grouplist-005", "style": "plain", "q": "Who were the villains' husbands and wives?", "spans": {"group": "villains", "steps": ["husbands and wives"]}}
+{"form": "u-grouplist-005", "style": "chatty", "q": "it always amazes me that the bad ones find partners, so who did the villains of the show marry?", "spans": {"group": "villains", "steps": ["marry"]}}
+{"form": "u-grouplist-005", "style": "terse", "q": "villains spouses", "spans": {"group": "villains", "steps": ["spouses"]}}
+{"form": "u-grouplist-005", "style": "reworded", "q": "Which characters have been wed to one of the antagonists?", "spans": {"group": "antagonists", "steps": ["wed to"]}}
+{"form": "u-grouplist-005", "style": "casual-names", "q": "who's been married to the bad guys", "spans": {"group": "bad guys", "steps": ["married to"]}}
+{"form": "u-grouplist-005", "style": "free", "q": "Every spouse a villain ever had: list them all together.", "spans": {"group": "villain", "steps": ["spouse"]}}
+{"form": "u-grouplist-018", "style": "plain", "q": "Who worked alongside the villains?", "spans": {"group": "villains", "steps": ["worked alongside"]}}
+{"form": "u-grouplist-018", "style": "chatty", "q": "they must have had day jobs like everyone else, so who were the villains' colleagues or business partners?", "spans": {"group": "villains", "steps": ["colleagues or business partners"]}}
+{"form": "u-grouplist-018", "style": "terse", "q": "villains coworkers", "spans": {"group": "villains", "steps": ["coworkers"]}}
+{"form": "u-grouplist-018", "style": "reworded", "q": "Which characters shared a job or a business with any of the antagonists?", "spans": {"group": "antagonists", "steps": ["shared a job or a business with"]}}
+{"form": "u-grouplist-018", "style": "casual-names", "q": "who are the baddies' workmates", "spans": {"group": "baddies", "steps": ["workmates"]}}
+{"form": "u-grouplist-018", "style": "free", "q": "Give me one list: everybody who's been a co-worker or business partner of a villain.", "spans": {"group": "villain", "steps": ["co-worker or business partner"]}}
+{"form": "u-grouplist-020", "style": "plain", "q": "Who were the villains' boyfriends and girlfriends in seasons 6 to 8?", "spans": {"group": "villains", "steps": ["boyfriends and girlfriends"], "seasons": "seasons 6 to 8"}}
+{"form": "u-grouplist-020", "style": "chatty", "q": "for the final three seasons, I'm wondering who was going out with any of the villains?", "spans": {"group": "villains", "steps": ["going out with"], "seasons": "the final three seasons"}}
+{"form": "u-grouplist-020", "style": "terse", "q": "villains dating partners s6-8", "spans": {"group": "villains", "steps": ["dating partners"], "seasons": "s6-8"}}
+{"form": "u-grouplist-020", "style": "reworded", "q": "Which characters were dated by an antagonist after season 5?", "spans": {"group": "antagonist", "steps": ["dated by"], "seasons": "after season 5"}}
+{"form": "u-grouplist-020", "style": "casual-names", "q": "who were the bad guys seeing from season 6 on", "spans": {"group": "bad guys", "steps": ["seeing"], "seasons": "season 6 on"}}
+{"form": "u-grouplist-020", "style": "free", "q": "Season 6 onward. The villains had dates. Who?", "spans": {"group": "villains", "steps": ["dates"], "seasons": "Season 6 onward"}}
+{"form": "u-grouplist-030", "style": "plain", "q": "Who did the villains work for in seasons 5 and 6?", "spans": {"group": "villains", "steps": ["work for"], "seasons": "seasons 5 and 6"}}
+{"form": "u-grouplist-030", "style": "chatty", "q": "at least one of them held down a normal job, so in seasons 5 to 6 who were the villains' bosses?", "spans": {"group": "villains", "steps": ["bosses"], "seasons": "seasons 5 to 6"}}
+{"form": "u-grouplist-030", "style": "terse", "q": "villains employers s5-6", "spans": {"group": "villains", "steps": ["employers"], "seasons": "s5-6"}}
+{"form": "u-grouplist-030", "style": "reworded", "q": "The antagonists were employed by which characters during season five and season six?", "spans": {"group": "antagonists", "steps": ["employed by"], "seasons": "season five and season six"}}
+{"form": "u-grouplist-030", "style": "casual-names", "q": "who did the baddies answer to at work in s5 and s6", "spans": {"group": "baddies", "steps": ["answer to at work"], "seasons": "s5 and s6"}}
+{"form": "u-grouplist-030", "style": "free", "q": "Seasons 5-6. Any villain with a job: whose payroll were they on?", "spans": {"group": "villain", "steps": ["whose payroll"], "seasons": "Seasons 5-6"}}
+{"form": "u-characters-034", "style": "plain", "q": "Which housewives appear in seasons 7 and 8?", "spans": {"group": "housewives", "seasons": "seasons 7 and 8"}}
+{"form": "u-characters-034", "style": "chatty", "q": "by the end the lineup has changed a bit, so who counts as the housewives in the last two seasons?", "spans": {"group": "housewives", "seasons": "the last two seasons"}}
+{"form": "u-characters-034", "style": "terse", "q": "housewives s7-8", "spans": {"group": "housewives", "seasons": "s7-8"}}
+{"form": "u-characters-034", "style": "reworded", "q": "Who are the show's main women after season 6?", "spans": {"group": "main women", "seasons": "after season 6"}}
+{"form": "u-characters-034", "style": "casual-names", "q": "who are the leading ladies in seasons 7-8", "spans": {"group": "leading ladies", "seasons": "seasons 7-8"}}
+{"form": "u-characters-034", "style": "free", "q": "Season 7 onward: the housewife lineup, please.", "spans": {"group": "housewife", "seasons": "Season 7 onward"}}
+{"form": "u-characters-035", "style": "plain", "q": "Who were the housewives in seasons 1 to 5?", "spans": {"group": "housewives", "seasons": "seasons 1 to 5"}}
+{"form": "u-characters-035", "style": "chatty", "q": "before the cast shake-ups later on, who were the housewives we followed in the first five seasons?", "spans": {"group": "housewives", "seasons": "the first five seasons"}}
+{"form": "u-characters-035", "style": "terse", "q": "housewives list s1-5", "spans": {"group": "housewives", "seasons": "s1-5"}}
+{"form": "u-characters-035", "style": "reworded", "q": "Which of the women at the centre of the show appear before season 6?", "spans": {"group": "women at the centre of the show", "seasons": "before season 6"}}
+{"form": "u-characters-035", "style": "casual-names", "q": "who are the main ladies in seasons 1 through 5", "spans": {"group": "main ladies", "seasons": "seasons 1 through 5"}}
+{"form": "u-characters-035", "style": "free", "q": "Seasons one through five. Housewives. All of them.", "spans": {"group": "Housewives", "seasons": "Seasons one through five"}}

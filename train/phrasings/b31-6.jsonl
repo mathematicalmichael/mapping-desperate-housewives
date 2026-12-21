@@ -1,0 +1,72 @@
+{"form": "v-relationships-034", "style": "plain", "q": "Which characters were married in seasons 1 to 3?", "spans": {"steps": ["married"], "seasons": "seasons 1 to 3"}}
+{"form": "v-relationships-034", "style": "chatty", "q": "going back to where it all started, who was married to who in season 1, season 2 and season 3?", "spans": {"steps": ["married to"], "seasons": "season 1, season 2 and season 3"}}
+{"form": "v-relationships-034", "style": "terse", "q": "marriages seasons 1-3", "spans": {"steps": ["marriages"], "seasons": "seasons 1-3"}}
+{"form": "v-relationships-034", "style": "reworded", "q": "Which spousal relationships existed through the first three seasons?", "spans": {"steps": ["spousal relationships"], "seasons": "the first three seasons"}}
+{"form": "v-relationships-034", "style": "casual-names", "q": "who was whose husband or wife in s1-s3", "spans": {"steps": ["husband or wife"], "seasons": "s1-s3"}}
+{"form": "v-relationships-034", "style": "free", "q": "Wedded pairs before season 4, the lot.", "spans": {"steps": ["Wedded pairs"], "seasons": "before season 4"}}
+{"form": "v-relationships-036", "style": "plain", "q": "Which killings take place in seasons 2 and 3?", "spans": {"steps": ["killings"], "seasons": "seasons 2 and 3"}}
+{"form": "v-relationships-036", "style": "chatty", "q": "I'm writing up a recap and need the grim bits too, so who killed who in season 2 and season 3?", "spans": {"steps": ["killed"], "seasons": "season 2 and season 3"}}
+{"form": "v-relationships-036", "style": "terse", "q": "who killed who s2 s3", "spans": {"steps": ["killed"], "seasons": "s2 s3"}}
+{"form": "v-relationships-036", "style": "reworded", "q": "Who died at whose hands during the second and third seasons?", "spans": {"steps": ["died at whose hands"], "seasons": "the second and third seasons"}}
+{"form": "v-relationships-036", "style": "casual-names", "q": "who got bumped off by who in s2-3", "spans": {"steps": ["bumped off by"], "seasons": "s2-3"}}
+{"form": "v-relationships-036", "style": "free", "q": "Seasons 2 to 3, deaths caused by another character: victim and killer for each.", "spans": {"steps": ["deaths caused by another character"], "seasons": "Seasons 2 to 3"}}
+{"form": "v-kin-004", "style": "plain", "q": "Who are Libby Collins's siblings?", "spans": {"people": ["Libby Collins"], "steps": ["siblings"]}}
+{"form": "v-kin-004", "style": "chatty", "q": "she's only in a handful of episodes, but does anyone know who Libby Collins's brothers and sisters are?", "spans": {"people": ["Libby Collins"], "steps": ["brothers and sisters"]}}
+{"form": "v-kin-004", "style": "terse", "q": "libby collins siblings", "spans": {"people": ["libby collins"], "steps": ["siblings"]}}
+{"form": "v-kin-004", "style": "reworded", "q": "Who is a brother or sister to Libby Collins?", "spans": {"people": ["Libby Collins"], "steps": ["a brother or sister"]}}
+{"form": "v-kin-004", "style": "casual-names", "q": "does libby have any sibs, and who", "spans": {"people": ["libby"], "steps": ["sibs"]}}
+{"form": "v-kin-004", "style": "free", "q": "Looking for the siblings of one Libby Collins.", "spans": {"people": ["Libby Collins"], "steps": ["siblings"]}}
+{"form": "v-kin-031", "style": "plain", "q": "Who are Tom Scavo's in-laws?", "spans": {"people": ["Tom Scavo"], "steps": ["in-laws"]}}
+{"form": "v-kin-031", "style": "chatty", "q": "holiday dinners at that house must be something, so who exactly counts as an in-law of Tom Scavo?", "spans": {"people": ["Tom Scavo"], "steps": ["in-law"]}}
+{"form": "v-kin-031", "style": "terse", "q": "tom scavo in-laws", "spans": {"people": ["tom scavo"], "steps": ["in-laws"]}}
+{"form": "v-kin-031", "style": "reworded", "q": "Which characters are Tom Scavo's relatives by marriage?", "spans": {"people": ["Tom Scavo"], "steps": ["relatives by marriage"]}}
+{"form": "v-kin-031", "style": "casual-names", "q": "who are tommy's inlaws", "spans": {"people": ["tommy"], "steps": ["inlaws"]}}
+{"form": "v-kin-031", "style": "free", "q": "Thomas Scavo married into a family. Who are the in-laws he got out of it?", "spans": {"people": ["Thomas Scavo"], "steps": ["in-laws"]}}
+{"form": "v-yesno-013", "style": "plain", "q": "Did Carlos Solis and Katherine Mayfair have an affair in season 4?", "spans": {"people": ["Carlos Solis", "Katherine Mayfair"], "steps": ["have an affair"], "seasons": "season 4"}}
+{"form": "v-yesno-013", "style": "chatty", "q": "my friend swears something happened between them, so was there an affair between Carlos Solis and Katherine Mayfair in season 4, yes or no?", "spans": {"people": ["Carlos Solis", "Katherine Mayfair"], "steps": ["an affair"], "seasons": "season 4"}}
+{"form": "v-yesno-013", "style": "terse", "q": "carlos solis katherine mayfair affair s4 yes or no", "spans": {"people": ["carlos solis", "katherine mayfair"], "steps": ["affair"], "seasons": "s4"}}
+{"form": "v-yesno-013", "style": "reworded", "q": "Is it the case that Carlos Solis was Katherine Mayfair's affair partner during the fourth season?", "spans": {"people": ["Carlos Solis", "Katherine Mayfair"], "steps": ["affair partner"], "seasons": "the fourth season"}}
+{"form": "v-yesno-013", "style": "casual-names", "q": "were carlos and katherine having an affair in s4", "spans": {"people": ["carlos", "katherine"], "steps": ["having an affair"], "seasons": "s4"}}
+{"form": "v-yesno-013", "style": "free", "q": "Season four, Carlos Solis and Katherine Mayfair, an affair. Real or not?", "spans": {"people": ["Carlos Solis", "Katherine Mayfair"], "steps": ["an affair"], "seasons": "Season four"}}
+{"form": "v-yesno-027", "style": "plain", "q": "Are Edie Britt and Julie Mayer related?", "spans": {"people": ["Edie Britt", "Julie Mayer"], "steps": ["related"]}}
+{"form": "v-yesno-027", "style": "chatty", "q": "the family trees on that street overlap so much that I have to ask, is Edie Britt a relative of Julie Mayer?", "spans": {"people": ["Edie Britt", "Julie Mayer"], "steps": ["a relative of"]}}
+{"form": "v-yesno-027", "style": "terse", "q": "edie britt julie mayer family yes no", "spans": {"people": ["edie britt", "julie mayer"], "steps": ["family"]}}
+{"form": "v-yesno-027", "style": "reworded", "q": "Does any family tie exist between Edie Britt and Julie Mayer?", "spans": {"people": ["Edie Britt", "Julie Mayer"], "steps": ["family tie"]}}
+{"form": "v-yesno-027", "style": "casual-names", "q": "is edie kin to julie", "spans": {"people": ["edie", "julie"], "steps": ["kin to"]}}
+{"form": "v-yesno-027", "style": "free", "q": "Edie Britt and Julie Mayer, same family? Yes or no will do.", "spans": {"people": ["Edie Britt", "Julie Mayer"], "steps": ["same family"]}}
+{"form": "v-yesno-030", "style": "plain", "q": "Did Gabrielle Solis have an affair with Carlos Solis?", "spans": {"people": ["Gabrielle Solis", "Carlos Solis"], "steps": ["have an affair with"]}}
+{"form": "v-yesno-030", "style": "chatty", "q": "they were married for most of the show, I know, but did Gabrielle Solis and Carlos Solis ever actually have an affair with each other?", "spans": {"people": ["Gabrielle Solis", "Carlos Solis"], "steps": ["have an affair with"]}}
+{"form": "v-yesno-030", "style": "terse", "q": "gabrielle solis carlos solis had affair y/n", "spans": {"people": ["gabrielle solis", "carlos solis"], "steps": ["had affair"]}}
+{"form": "v-yesno-030", "style": "reworded", "q": "Was Carlos Solis at any time the other party in an affair of Gabrielle Solis's?", "spans": {"people": ["Gabrielle Solis", "Carlos Solis"], "steps": ["the other party in an affair of"]}}
+{"form": "v-yesno-030", "style": "casual-names", "q": "did gaby ever have an affair with carlos", "spans": {"people": ["gaby", "carlos"], "steps": ["have an affair with"]}}
+{"form": "v-yesno-030", "style": "free", "q": "Yes or no: an affair, Gabby and Carlos Solis, at any point.", "spans": {"people": ["Gabby", "Carlos Solis"], "steps": ["an affair"]}}
+{"form": "v-yesno-040", "style": "plain", "q": "Were Eli Scruggs and Susan Mayer friends?", "spans": {"people": ["Eli Scruggs", "Susan Mayer"], "steps": ["friends"]}}
+{"form": "v-yesno-040", "style": "chatty", "q": "he fixed things for everyone on the street, but would you say Eli Scruggs was actually a friend of Susan Mayer?", "spans": {"people": ["Eli Scruggs", "Susan Mayer"], "steps": ["a friend of"]}}
+{"form": "v-yesno-040", "style": "terse", "q": "eli scruggs susan mayer friends yes or no", "spans": {"people": ["eli scruggs", "susan mayer"], "steps": ["friends"]}}
+{"form": "v-yesno-040", "style": "reworded", "q": "Is there a friendship on record between Eli Scruggs and Susan Mayer?", "spans": {"people": ["Eli Scruggs", "Susan Mayer"], "steps": ["a friendship"]}}
+{"form": "v-yesno-040", "style": "casual-names", "q": "was eli pals with susie?", "spans": {"people": ["eli", "susie"], "steps": ["pals with"]}}
+{"form": "v-yesno-040", "style": "free", "q": "Eli Scruggs and Susan Delfino. Buddies, or not really?", "spans": {"people": ["Eli Scruggs", "Susan Delfino"], "steps": ["Buddies"]}}
+{"form": "v-yesno-052", "style": "plain", "q": "Is Susan Mayer friends with Orson Hodge?", "spans": {"people": ["Susan Mayer", "Orson Hodge"], "steps": ["friends with"]}}
+{"form": "v-yesno-052", "style": "chatty", "q": "I can never tell where those two stand with each other, so did Susan Mayer and Orson Hodge ever count as friends?", "spans": {"people": ["Susan Mayer", "Orson Hodge"], "steps": ["friends"]}}
+{"form": "v-yesno-052", "style": "terse", "q": "susan mayer orson hodge friendship y/n", "spans": {"people": ["susan mayer", "orson hodge"], "steps": ["friendship"]}}
+{"form": "v-yesno-052", "style": "reworded", "q": "Can Orson Hodge be called a friend of Susan Mayer?", "spans": {"people": ["Susan Mayer", "Orson Hodge"], "steps": ["a friend of"]}}
+{"form": "v-yesno-052", "style": "casual-names", "q": "Would Susie call Orson a friend?", "spans": {"people": ["Susie", "Orson"], "steps": ["a friend"]}}
+{"form": "v-yesno-052", "style": "free", "q": "Checking one thing. Susan Mayer, Orson Hodge, a friendship there, yes or no?", "spans": {"people": ["Susan Mayer", "Orson Hodge"], "steps": ["a friendship"]}}
+{"form": "v-yesno-060", "style": "plain", "q": "Were Lynette Scavo and Annabel Foster enemies?", "spans": {"people": ["Lynette Scavo", "Annabel Foster"], "steps": ["enemies"]}}
+{"form": "v-yesno-060", "style": "chatty", "q": "I can never keep the office storylines straight, so were Lynette Scavo and Annabel Foster rivals or enemies of each other?", "spans": {"people": ["Lynette Scavo", "Annabel Foster"], "steps": ["rivals or enemies"]}}
+{"form": "v-yesno-060", "style": "terse", "q": "lynette scavo annabel foster enemies yes/no", "spans": {"people": ["lynette scavo", "annabel foster"], "steps": ["enemies"]}}
+{"form": "v-yesno-060", "style": "reworded", "q": "Did a feud or rivalry exist between Lynette Scavo and Annabel Foster?", "spans": {"people": ["Lynette Scavo", "Annabel Foster"], "steps": ["a feud or rivalry"]}}
+{"form": "v-yesno-060", "style": "casual-names", "q": "was lynette at odds with annabel?", "spans": {"people": ["lynette", "annabel"], "steps": ["at odds with"]}}
+{"form": "v-yesno-060", "style": "free", "q": "Mrs. Scavo versus Annabel Foster: was there bad blood, yes or no?", "spans": {"people": ["Mrs. Scavo", "Annabel Foster"], "steps": ["bad blood"]}}
+{"form": "v-topic-009", "style": "plain", "q": "Which relationship involves a girl who cannot remember her past?", "spans": {"topic": "a girl who cannot remember her past"}}
+{"form": "v-topic-009", "style": "chatty", "q": "there was this storyline that really stuck with me, about a friend helping someone dig into a childhood she had no memory of; who was that about?", "spans": {"topic": "a childhood she had no memory of"}}
+{"form": "v-topic-009", "style": "terse", "q": "girl who replaced another child friendship", "spans": {"topic": "girl who replaced another child"}}
+{"form": "v-topic-009", "style": "reworded", "q": "Who is tied to the story of a girl brought in to take the place of another child?", "spans": {"topic": "a girl brought in to take the place of another child"}}
+{"form": "v-topic-009", "style": "casual-names", "q": "who had a pal help investigate a past she couldn't recall", "spans": {"topic": "a past she couldn't recall"}}
+{"form": "v-topic-009", "style": "free", "q": "Lost memories of growing up, and a friend playing detective about it. Which characters?", "spans": {"topic": "Lost memories of growing up"}}
+{"form": "v-topic-048", "style": "plain", "q": "Which characters were named godparents?", "spans": {"topic": "godparents"}}
+{"form": "v-topic-048", "style": "chatty", "q": "there's a bit I half remember where a boss's wife picks a couple to be godparents to her baby, so who was involved in that?", "spans": {"topic": "godparents"}}
+{"form": "v-topic-048", "style": "terse", "q": "godparents unborn child", "spans": {"topic": "godparents unborn child"}}
+{"form": "v-topic-048", "style": "reworded", "q": "Who is connected with the choosing of a godmother and godfather for a baby not yet born?", "spans": {"topic": "a godmother and godfather for a baby not yet born"}}
+{"form": "v-topic-048", "style": "casual-names", "q": "who got asked to be godparents of somebody's unborn kid", "spans": {"topic": "godparents of somebody's unborn kid"}}
+{"form": "v-topic-048", "style": "free", "q": "Find me the godparent storyline, the one with the boss's wife.", "spans": {"topic": "godparent"}}

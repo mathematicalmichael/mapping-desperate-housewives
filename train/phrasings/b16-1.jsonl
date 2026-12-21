@@ -1,0 +1,72 @@
+{"form": "u-hop-012", "style": "plain", "q": "Who has Julie Mayer had an affair with?", "spans": {"people": ["Julie Mayer"], "steps": ["had an affair with"]}}
+{"form": "u-hop-012", "style": "chatty", "q": "ok I know Julie Mayer wasn't always the good girl, so who was she having an affair with at any point?", "spans": {"people": ["Julie Mayer"], "steps": ["having an affair with"]}}
+{"form": "u-hop-012", "style": "terse", "q": "julie mayer affair partners", "spans": {"people": ["julie mayer"], "steps": ["affair partners"]}}
+{"form": "u-hop-012", "style": "reworded", "q": "With whom was Julie Mayer carrying on an affair?", "spans": {"people": ["Julie Mayer"], "steps": ["carrying on an affair"]}}
+{"form": "u-hop-012", "style": "casual-names", "q": "Who did Julie have an affair with?", "spans": {"people": ["Julie"], "steps": ["have an affair with"]}}
+{"form": "u-hop-012", "style": "free", "q": "Name the people Julie Mayer had affairs with.", "spans": {"people": ["Julie Mayer"], "steps": ["had affairs with"]}}
+{"form": "u-hop-017", "style": "plain", "q": "Which people did Bree Van de Kamp have affairs with?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["have affairs with"]}}
+{"form": "u-hop-017", "style": "chatty", "q": "Bree Van de Kamp always seemed so prim to me, so remind me, who was it she ended up having an affair with?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["having an affair with"]}}
+{"form": "u-hop-017", "style": "terse", "q": "bree van de kamp affairs who with", "spans": {"people": ["bree van de kamp"], "steps": ["affairs"]}}
+{"form": "u-hop-017", "style": "reworded", "q": "Bree Van de Kamp was involved in an affair with whom?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["involved in an affair with"]}}
+{"form": "u-hop-017", "style": "casual-names", "q": "who were bree hodge's affair partners", "spans": {"people": ["bree hodge"], "steps": ["affair partners"]}}
+{"form": "u-hop-017", "style": "free", "q": "Show me everyone Bree Van de Kamp has been in an affair with.", "spans": {"people": ["Bree Van de Kamp"], "steps": ["been in an affair with"]}}
+{"form": "u-hop-061", "style": "plain", "q": "Who has Lydia Lindquist dated on the show?", "spans": {"people": ["Lydia Lindquist"], "steps": ["dated"]}}
+{"form": "u-hop-061", "style": "chatty", "q": "hey, quick one because I can never keep it straight: who was Lydia Lindquist dating over the course of the show?", "spans": {"people": ["Lydia Lindquist"], "steps": ["dating"]}}
+{"form": "u-hop-061", "style": "terse", "q": "lydia lindquist dating history", "spans": {"people": ["lydia lindquist"], "steps": ["dating"]}}
+{"form": "u-hop-061", "style": "reworded", "q": "Which characters went out with Lydia Lindquist?", "spans": {"people": ["Lydia Lindquist"], "steps": ["went out with"]}}
+{"form": "u-hop-061", "style": "casual-names", "q": "Who did Lydia go out with?", "spans": {"people": ["Lydia"], "steps": ["go out with"]}}
+{"form": "u-hop-061", "style": "free", "q": "Lydia Lindquist's boyfriends. Who were they?", "spans": {"people": ["Lydia Lindquist"], "steps": ["boyfriends"]}}
+{"form": "u-hop-075", "style": "plain", "q": "Who was Phyllis Van de Kamp in conflict with?", "spans": {"people": ["Phyllis Van de Kamp"], "steps": ["in conflict with"]}}
+{"form": "u-hop-075", "style": "chatty", "q": "okay so Phyllis Van de Kamp is a piece of work, who on the show counts as an enemy of hers?", "spans": {"people": ["Phyllis Van de Kamp"], "steps": ["enemy"]}}
+{"form": "u-hop-075", "style": "terse", "q": "phyllis van de kamp enemies", "spans": {"people": ["phyllis van de kamp"], "steps": ["enemies"]}}
+{"form": "u-hop-075", "style": "reworded", "q": "Which characters were at odds with Phyllis Van de Kamp?", "spans": {"people": ["Phyllis Van de Kamp"], "steps": ["at odds with"]}}
+{"form": "u-hop-075", "style": "casual-names", "q": "Who are Phyllis's enemies?", "spans": {"people": ["Phyllis"], "steps": ["enemies"]}}
+{"form": "u-hop-075", "style": "free", "q": "Tell me who Phyllis Van de Kamp feuded with.", "spans": {"people": ["Phyllis Van de Kamp"], "steps": ["feuded with"]}}
+{"form": "u-hop-084", "style": "plain", "q": "Who was Roy Bender romantically involved with in season 8?", "spans": {"people": ["Roy Bender"], "steps": ["romantically involved with"], "seasons": "season 8"}}
+{"form": "u-hop-084", "style": "chatty", "q": "I'm on the last stretch of my rewatch and wondering, who were Roy Bender's love interests during season 8?", "spans": {"people": ["Roy Bender"], "steps": ["love interests"], "seasons": "season 8"}}
+{"form": "u-hop-084", "style": "terse", "q": "roy bender romantic partners s8", "spans": {"people": ["roy bender"], "steps": ["romantic partners"], "seasons": "s8"}}
+{"form": "u-hop-084", "style": "reworded", "q": "In the eighth season, with which people did Roy Bender have a romance?", "spans": {"people": ["Roy Bender"], "steps": ["have a romance"], "seasons": "the eighth season"}}
+{"form": "u-hop-084", "style": "casual-names", "q": "Who did Roy get romantic with in season 8?", "spans": {"people": ["Roy"], "steps": ["get romantic with"], "seasons": "season 8"}}
+{"form": "u-hop-084", "style": "free", "q": "Season 8 only: list Roy Bender's romances.", "spans": {"people": ["Roy Bender"], "steps": ["romances"], "seasons": "Season 8"}}
+{"form": "u-hop-093", "style": "plain", "q": "Who did Patrick Logan work alongside?", "spans": {"people": ["Patrick Logan"], "steps": ["work alongside"]}}
+{"form": "u-hop-093", "style": "chatty", "q": "random question, but who did Patrick Logan actually work with as a colleague or business partner on the show?", "spans": {"people": ["Patrick Logan"], "steps": ["work with"]}}
+{"form": "u-hop-093", "style": "terse", "q": "patrick logan coworkers", "spans": {"people": ["patrick logan"], "steps": ["coworkers"]}}
+{"form": "u-hop-093", "style": "reworded", "q": "Patrick Logan was a workmate of which characters?", "spans": {"people": ["Patrick Logan"], "steps": ["workmate"]}}
+{"form": "u-hop-093", "style": "casual-names", "q": "Who are Patrick's co-workers?", "spans": {"people": ["Patrick"], "steps": ["co-workers"]}}
+{"form": "u-hop-093", "style": "free", "q": "List Patrick Logan's colleagues and business partners.", "spans": {"people": ["Patrick Logan"], "steps": ["colleagues and business partners"]}}
+{"form": "u-hop-129", "style": "plain", "q": "Who did Eddie Orlofsky have as enemies in seasons 2 and 5?", "spans": {"people": ["Eddie Orlofsky"], "steps": ["enemies"], "seasons": "seasons 2 and 5"}}
+{"form": "u-hop-129", "style": "chatty", "q": "this might be a weird one, but looking only at season 2 and season 5, who was Eddie Orlofsky on bad terms with?", "spans": {"people": ["Eddie Orlofsky"], "steps": ["on bad terms with"], "seasons": "season 2 and season 5"}}
+{"form": "u-hop-129", "style": "terse", "q": "eddie orlofsky foes s2 and s5", "spans": {"people": ["eddie orlofsky"], "steps": ["foes"], "seasons": "s2 and s5"}}
+{"form": "u-hop-129", "style": "reworded", "q": "During seasons two and five, which characters was Eddie Orlofsky in conflict with?", "spans": {"people": ["Eddie Orlofsky"], "steps": ["in conflict with"], "seasons": "seasons two and five"}}
+{"form": "u-hop-129", "style": "casual-names", "q": "Who did Eddie clash with in season 2 and in season 5?", "spans": {"people": ["Eddie"], "steps": ["clash with"], "seasons": "season 2 and in season 5"}}
+{"form": "u-hop-129", "style": "free", "q": "Seasons 2 and 5 only. Who had a feud with Eddie Orlofsky?", "spans": {"people": ["Eddie Orlofsky"], "steps": ["had a feud with"], "seasons": "Seasons 2 and 5"}}
+{"form": "u-hop-144", "style": "plain", "q": "Who are the enemies of Wayne Davis?", "spans": {"people": ["Wayne Davis"], "steps": ["enemies"]}}
+{"form": "u-hop-144", "style": "chatty", "q": "ugh, Wayne Davis gives me the creeps every time, so who all did he end up in conflict with?", "spans": {"people": ["Wayne Davis"], "steps": ["in conflict with"]}}
+{"form": "u-hop-144", "style": "terse", "q": "wayne davis enemies list", "spans": {"people": ["wayne davis"], "steps": ["enemies"]}}
+{"form": "u-hop-144", "style": "reworded", "q": "Which characters had Wayne Davis as an adversary?", "spans": {"people": ["Wayne Davis"], "steps": ["adversary"]}}
+{"form": "u-hop-144", "style": "casual-names", "q": "Who had beef with Wayne?", "spans": {"people": ["Wayne"], "steps": ["had beef with"]}}
+{"form": "u-hop-144", "style": "free", "q": "Wayne Davis: who were his foes, every one of them?", "spans": {"people": ["Wayne Davis"], "steps": ["foes"]}}
+{"form": "u-chain2-001", "style": "plain", "q": "Which characters are the children of whoever killed Deirdre Taylor?", "spans": {"people": ["Deirdre Taylor"], "steps": ["killed", "children"]}}
+{"form": "u-chain2-001", "style": "chatty", "q": "ok this is a bit morbid, but who are the kids of Deirdre Taylor's killer?", "spans": {"people": ["Deirdre Taylor"], "steps": ["killer", "kids"]}}
+{"form": "u-chain2-001", "style": "terse", "q": "deirdre taylor killer children", "spans": {"people": ["deirdre taylor"], "steps": ["killer", "children"]}}
+{"form": "u-chain2-001", "style": "reworded", "q": "Deirdre Taylor was killed by someone; which characters are that person's sons and daughters?", "spans": {"people": ["Deirdre Taylor"], "steps": ["killed by", "sons and daughters"]}}
+{"form": "u-chain2-001", "style": "casual-names", "q": "Whoever killed Dierdre, who are their kids?", "spans": {"people": ["Dierdre"], "steps": ["killed", "kids"]}}
+{"form": "u-chain2-001", "style": "free", "q": "Somebody killed Deirdre Taylor. Who does that somebody have as children?", "spans": {"people": ["Deirdre Taylor"], "steps": ["killed", "children"]}}
+{"form": "u-chain2-004", "style": "plain", "q": "Who have the people Susan Mayer had an affair with been married to?", "spans": {"people": ["Susan Mayer"], "steps": ["had an affair with", "been married to"]}}
+{"form": "u-chain2-004", "style": "chatty", "q": "bit of a tangled one: take everybody Susan Mayer had an affair with, who were their husbands or wives over the years?", "spans": {"people": ["Susan Mayer"], "steps": ["had an affair with", "husbands or wives"]}}
+{"form": "u-chain2-004", "style": "terse", "q": "susan mayer affair partners spouses", "spans": {"people": ["susan mayer"], "steps": ["affair partners", "spouses"]}}
+{"form": "u-chain2-004", "style": "reworded", "q": "Which people were at some time wed to someone Susan Mayer carried on an affair with?", "spans": {"people": ["Susan Mayer"], "steps": ["carried on an affair with", "wed to"]}}
+{"form": "u-chain2-004", "style": "casual-names", "q": "Who did Susie's affair partners marry?", "spans": {"people": ["Susie"], "steps": ["affair partners", "marry"]}}
+{"form": "u-chain2-004", "style": "free", "q": "Susan Mayer had affairs. Who were those people married to, now or in the past?", "spans": {"people": ["Susan Mayer"], "steps": ["affairs", "married to"]}}
+{"form": "u-chain2-005", "style": "plain", "q": "Who else did the people Bree Van de Kamp had affairs with have affairs with?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["had affairs with", "have affairs with"]}}
+{"form": "u-chain2-005", "style": "chatty", "q": "ok follow me here, whoever Bree Van de Kamp had an affair with, who did THEY have an affair with besides her?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["had an affair with", "have an affair with"]}}
+{"form": "u-chain2-005", "style": "terse", "q": "bree van de kamp affair partners other affairs", "spans": {"people": ["bree van de kamp"], "steps": ["affair partners", "affairs"]}}
+{"form": "u-chain2-005", "style": "reworded", "q": "Which characters were affair partners of anyone who was in an affair with Bree Van de Kamp?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["in an affair with", "affair partners"]}}
+{"form": "u-chain2-005", "style": "casual-names", "q": "Who did Bree's affair partners also have affairs with?", "spans": {"people": ["Bree"], "steps": ["affair partners", "have affairs with"]}}
+{"form": "u-chain2-005", "style": "free", "q": "Start with everyone Bree Van de Kamp had an affair with. Now list the affairs those people had with anybody else.", "spans": {"people": ["Bree Van de Kamp"], "steps": ["had an affair with", "affairs"]}}
+{"form": "u-chain2-008", "style": "plain", "q": "Who were the enemies of the people Felicia Tilman worked for?", "spans": {"people": ["Felicia Tilman"], "steps": ["worked for", "enemies"]}}
+{"form": "u-chain2-008", "style": "chatty", "q": "I know Felicia Tilman had a job back in the day, so who were the enemies of whoever she was working for?", "spans": {"people": ["Felicia Tilman"], "steps": ["working for", "enemies"]}}
+{"form": "u-chain2-008", "style": "terse", "q": "felicia tilman bosses enemies", "spans": {"people": ["felicia tilman"], "steps": ["bosses", "enemies"]}}
+{"form": "u-chain2-008", "style": "reworded", "q": "Which characters were in conflict with anyone who employed Felicia Tilman?", "spans": {"people": ["Felicia Tilman"], "steps": ["employed", "in conflict with"]}}
+{"form": "u-chain2-008", "style": "casual-names", "q": "Who were Felicia Tillman's employers at odds with?", "spans": {"people": ["Felicia Tillman"], "steps": ["employers", "at odds with"]}}
+{"form": "u-chain2-008", "style": "free", "q": "List the foes of every boss Felicia Tilman ever had.", "spans": {"people": ["Felicia Tilman"], "steps": ["boss", "foes"]}}

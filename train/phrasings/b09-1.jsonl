@@ -1,0 +1,72 @@
+{"form": "t-hop-009", "style": "plain", "q": "Who is Julie Mayer friends with?", "spans": {"people": ["Julie Mayer"], "steps": ["friends"]}}
+{"form": "t-hop-009", "style": "chatty", "q": "hey quick question, I can never keep track of it, who all counts as a friend of Julie Mayer on the show?", "spans": {"people": ["Julie Mayer"], "steps": ["friend"]}}
+{"form": "t-hop-009", "style": "terse", "q": "julie mayer friends list", "spans": {"people": ["julie mayer"], "steps": ["friends"]}}
+{"form": "t-hop-009", "style": "reworded", "q": "With which characters is Julie Mayer on friendly terms?", "spans": {"people": ["Julie Mayer"], "steps": ["on friendly terms"]}}
+{"form": "t-hop-009", "style": "casual-names", "q": "who are julie's friends?", "spans": {"people": ["julie"], "steps": ["friends"]}}
+{"form": "t-hop-009", "style": "free", "q": "Show me everybody Julie Mayer pals around with.", "spans": {"people": ["Julie Mayer"], "steps": ["pals around with"]}}
+{"form": "t-hop-044", "style": "plain", "q": "In seasons 7 and 8, who are the parents of Susan Mayer?", "spans": {"people": ["Susan Mayer"], "steps": ["parents"], "seasons": "seasons 7 and 8"}}
+{"form": "t-hop-044", "style": "chatty", "q": "so I just got to the later part of the show and I'm curious, who do we know as Susan Mayer's mom or dad from season 7 on?", "spans": {"people": ["Susan Mayer"], "steps": ["mom or dad"], "seasons": "season 7 on"}}
+{"form": "t-hop-044", "style": "terse", "q": "susan mayer parents s7-8", "spans": {"people": ["susan mayer"], "steps": ["parents"], "seasons": "s7-8"}}
+{"form": "t-hop-044", "style": "reworded", "q": "Which characters are mother or father to Susan Mayer after season 6?", "spans": {"people": ["Susan Mayer"], "steps": ["mother or father to"], "seasons": "after season 6"}}
+{"form": "t-hop-044", "style": "casual-names", "q": "who were susan delfino's parents in seasons 7-8?", "spans": {"people": ["susan delfino"], "steps": ["parents"], "seasons": "seasons 7-8"}}
+{"form": "t-hop-044", "style": "free", "q": "Season 7 onward: Susan Mayer's parents are who?", "spans": {"people": ["Susan Mayer"], "steps": ["parents"], "seasons": "Season 7 onward"}}
+{"form": "t-hop-054", "style": "plain", "q": "In season 2, who was responsible for killing Nora Huntington?", "spans": {"people": ["Nora Huntington"], "steps": ["killing"], "seasons": "season 2"}}
+{"form": "t-hop-054", "style": "chatty", "q": "ok I'm fuzzy on this one, who was it that killed Nora Huntington back in season 2?", "spans": {"people": ["Nora Huntington"], "steps": ["killed"], "seasons": "season 2"}}
+{"form": "t-hop-054", "style": "terse", "q": "nora huntington killer season 2", "spans": {"people": ["nora huntington"], "steps": ["killer"], "seasons": "season 2"}}
+{"form": "t-hop-054", "style": "reworded", "q": "Whose victim did Nora Huntington become during season two?", "spans": {"people": ["Nora Huntington"], "steps": ["Whose victim"], "seasons": "season two"}}
+{"form": "t-hop-054", "style": "casual-names", "q": "who killed nora in s2?", "spans": {"people": ["nora"], "steps": ["killed"], "seasons": "s2"}}
+{"form": "t-hop-054", "style": "free", "q": "hey siri who was Nora Huntington killed by in season 2", "spans": {"people": ["Nora Huntington"], "steps": ["killed by"], "seasons": "season 2"}}
+{"form": "t-hop-058", "style": "plain", "q": "Who were Marisa Sanchez's parents during seasons 1 through 5?", "spans": {"people": ["Marisa Sanchez"], "steps": ["parents"], "seasons": "seasons 1 through 5"}}
+{"form": "t-hop-058", "style": "chatty", "q": "no spoilers for the later stuff please, but honestly who are Marisa Sanchez's parents supposed to be, going by everything before season 6?", "spans": {"people": ["Marisa Sanchez"], "steps": ["parents"], "seasons": "before season 6"}}
+{"form": "t-hop-058", "style": "terse", "q": "marisa sanchez parents seasons 1-5", "spans": {"people": ["marisa sanchez"], "steps": ["parents"], "seasons": "seasons 1-5"}}
+{"form": "t-hop-058", "style": "reworded", "q": "Which people are listed as mother or father of Marisa Sanchez in seasons one to five?", "spans": {"people": ["Marisa Sanchez"], "steps": ["mother or father"], "seasons": "seasons one to five"}}
+{"form": "t-hop-058", "style": "casual-names", "q": "who are marisa's mom and dad in s1-5?", "spans": {"people": ["marisa"], "steps": ["mom and dad"], "seasons": "s1-5"}}
+{"form": "t-hop-058", "style": "free", "q": "Marisa Sanchez has to have parents somewhere. Who are they, sticking to the first five seasons?", "spans": {"people": ["Marisa Sanchez"], "steps": ["parents"], "seasons": "the first five seasons"}}
+{"form": "t-hop-121", "style": "plain", "q": "Who are Hector Sanchez's relatives?", "spans": {"people": ["Hector Sanchez"], "steps": ["relatives"]}}
+{"form": "t-hop-121", "style": "chatty", "q": "so there's this guy Hector Sanchez and I'm trying to place him, who's he related to exactly?", "spans": {"people": ["Hector Sanchez"], "steps": ["related to"]}}
+{"form": "t-hop-121", "style": "terse", "q": "hector sanchez family members", "spans": {"people": ["hector sanchez"], "steps": ["family members"]}}
+{"form": "t-hop-121", "style": "reworded", "q": "Which characters belong to the family of Hector Sanchez?", "spans": {"people": ["Hector Sanchez"], "steps": ["family"]}}
+{"form": "t-hop-121", "style": "casual-names", "q": "who's in hector's family?", "spans": {"people": ["hector"], "steps": ["family"]}}
+{"form": "t-hop-121", "style": "free", "q": "List everyone who counts as kin to Hector Sanchez.", "spans": {"people": ["Hector Sanchez"], "steps": ["kin"]}}
+{"form": "t-hop-136", "style": "plain", "q": "Who was Jane Carlson dating in season 7?", "spans": {"people": ["Jane Carlson"], "steps": ["dating"], "seasons": "season 7"}}
+{"form": "t-hop-136", "style": "chatty", "q": "ok random thing I was wondering, who exactly did Jane Carlson go out with over the course of season 7?", "spans": {"people": ["Jane Carlson"], "steps": ["go out with"], "seasons": "season 7"}}
+{"form": "t-hop-136", "style": "terse", "q": "jane carlson dated season 7", "spans": {"people": ["jane carlson"], "steps": ["dated"], "seasons": "season 7"}}
+{"form": "t-hop-136", "style": "reworded", "q": "Which characters were boyfriends or girlfriends of Jane Carlson during the seventh season?", "spans": {"people": ["Jane Carlson"], "steps": ["boyfriends or girlfriends"], "seasons": "the seventh season"}}
+{"form": "t-hop-136", "style": "casual-names", "q": "who did jane date in s7?", "spans": {"people": ["jane"], "steps": ["date"], "seasons": "s7"}}
+{"form": "t-hop-136", "style": "free", "q": "Season 7. Jane Carlson's dates, who were they?", "spans": {"people": ["Jane Carlson"], "steps": ["dates"], "seasons": "Season 7"}}
+{"form": "t-hop-137", "style": "plain", "q": "Who was Rex Van de Kamp's killer?", "spans": {"people": ["Rex Van de Kamp"], "steps": ["killer"]}}
+{"form": "t-hop-137", "style": "chatty", "q": "I know he dies, but remind me, who was it that actually killed Rex Van de Kamp?", "spans": {"people": ["Rex Van de Kamp"], "steps": ["killed"]}}
+{"form": "t-hop-137", "style": "terse", "q": "rex van de kamp killed by", "spans": {"people": ["rex van de kamp"], "steps": ["killed by"]}}
+{"form": "t-hop-137", "style": "reworded", "q": "Which character is responsible for the death of Rex Van de Kamp?", "spans": {"people": ["Rex Van de Kamp"], "steps": ["responsible for the death of"]}}
+{"form": "t-hop-137", "style": "casual-names", "q": "who killed dr. van de kamp?", "spans": {"people": ["dr. van de kamp"], "steps": ["killed"]}}
+{"form": "t-hop-137", "style": "free", "q": "Rex Van de Kamp didn't just die on his own. Who did him in?", "spans": {"people": ["Rex Van de Kamp"], "steps": ["did him in"]}}
+{"form": "t-hop-142", "style": "plain", "q": "Which people did Orson Hodge kill during season 6?", "spans": {"people": ["Orson Hodge"], "steps": ["kill"], "seasons": "season 6"}}
+{"form": "t-hop-142", "style": "chatty", "q": "I keep hearing Orson Hodge has a dark side, so who ended up being his victims in season 6?", "spans": {"people": ["Orson Hodge"], "steps": ["victims"], "seasons": "season 6"}}
+{"form": "t-hop-142", "style": "terse", "q": "orson hodge kills season 6", "spans": {"people": ["orson hodge"], "steps": ["kills"], "seasons": "season 6"}}
+{"form": "t-hop-142", "style": "reworded", "q": "Who was killed by Orson Hodge in the sixth season?", "spans": {"people": ["Orson Hodge"], "steps": ["killed by"], "seasons": "the sixth season"}}
+{"form": "t-hop-142", "style": "casual-names", "q": "who did orson kill in s6?", "spans": {"people": ["orson"], "steps": ["kill"], "seasons": "s6"}}
+{"form": "t-hop-142", "style": "free", "q": "Whose killer was Orson Hodge, as far as season 6 goes?", "spans": {"people": ["Orson Hodge"], "steps": ["Whose killer"], "seasons": "season 6"}}
+{"form": "t-hop-143", "style": "plain", "q": "Who has Karen McCluskey dated on the show?", "spans": {"people": ["Karen McCluskey"], "steps": ["dated"]}}
+{"form": "t-hop-143", "style": "chatty", "q": "aw I love her and I hope she got some romance, so who did Karen McCluskey ever go on dates with?", "spans": {"people": ["Karen McCluskey"], "steps": ["go on dates with"]}}
+{"form": "t-hop-143", "style": "terse", "q": "karen mccluskey dating history", "spans": {"people": ["karen mccluskey"], "steps": ["dating"]}}
+{"form": "t-hop-143", "style": "reworded", "q": "With whom has Karen McCluskey been going out at one time or another?", "spans": {"people": ["Karen McCluskey"], "steps": ["going out"]}}
+{"form": "t-hop-143", "style": "casual-names", "q": "who did mrs mccluskey date?", "spans": {"people": ["mrs mccluskey"], "steps": ["date"]}}
+{"form": "t-hop-143", "style": "free", "q": "Karen McCluskey's dates. Give me the names.", "spans": {"people": ["Karen McCluskey"], "steps": ["dates"]}}
+{"form": "t-chain2-004", "style": "plain", "q": "Who are the enemies of the people who worked for Lynette Scavo?", "spans": {"people": ["Lynette Scavo"], "steps": ["worked for", "enemies"]}}
+{"form": "t-chain2-004", "style": "chatty", "q": "ok so Lynette Scavo has been the boss a few times, right, and I'm wondering who her employees had beef with?", "spans": {"people": ["Lynette Scavo"], "steps": ["employees", "had beef with"]}}
+{"form": "t-chain2-004", "style": "terse", "q": "lynette scavo employees enemies", "spans": {"people": ["lynette scavo"], "steps": ["employees", "enemies"]}}
+{"form": "t-chain2-004", "style": "reworded", "q": "With whom were Lynette Scavo's staff members at odds?", "spans": {"people": ["Lynette Scavo"], "steps": ["staff members", "at odds"]}}
+{"form": "t-chain2-004", "style": "casual-names", "q": "lynette's employees, who were their enemies?", "spans": {"people": ["lynette"], "steps": ["employees", "enemies"]}}
+{"form": "t-chain2-004", "style": "free", "q": "Show me everyone who clashed with somebody Lynette Scavo employed.", "spans": {"people": ["Lynette Scavo"], "steps": ["employed", "clashed with"]}}
+{"form": "t-chain2-025", "style": "plain", "q": "In seasons 4 and 8, who were the enemies of the people Susan Mayer was romantically involved with?", "spans": {"people": ["Susan Mayer"], "steps": ["romantically involved with", "enemies"], "seasons": "seasons 4 and 8"}}
+{"form": "t-chain2-025", "style": "chatty", "q": "I only rewatched seasons 4 and 8, so sticking to those two, who were Susan Mayer's love interests feuding with?", "spans": {"people": ["Susan Mayer"], "steps": ["love interests", "feuding with"], "seasons": "seasons 4 and 8"}}
+{"form": "t-chain2-025", "style": "terse", "q": "susan mayer romantic partners enemies s4 and s8", "spans": {"people": ["susan mayer"], "steps": ["romantic partners", "enemies"], "seasons": "s4 and s8"}}
+{"form": "t-chain2-025", "style": "reworded", "q": "Counting only season 4 and season 8, which characters were foes of anyone Susan Mayer dated or had an affair with?", "spans": {"people": ["Susan Mayer"], "steps": ["dated or had an affair with", "foes"], "seasons": "season 4 and season 8"}}
+{"form": "t-chain2-025", "style": "casual-names", "q": "who were the enemies of susie's boyfriends and flings in seasons 4 and 8?", "spans": {"people": ["susie"], "steps": ["boyfriends and flings", "enemies"], "seasons": "seasons 4 and 8"}}
+{"form": "t-chain2-025", "style": "free", "q": "Susan Mayer's romantic partners made enemies. Which ones in seasons four and eight?", "spans": {"people": ["Susan Mayer"], "steps": ["romantic partners", "enemies"], "seasons": "seasons four and eight"}}
+{"form": "t-chain2-043", "style": "plain", "q": "Who were Eli Scruggs' friends having affairs with in seasons 5 through 7?", "spans": {"people": ["Eli Scruggs"], "steps": ["friends", "having affairs with"], "seasons": "seasons 5 through 7"}}
+{"form": "t-chain2-043", "style": "chatty", "q": "so Eli Scruggs seemed to know half the street, and I'm curious which people his friends cheated with in seasons 5, 6 and 7?", "spans": {"people": ["Eli Scruggs"], "steps": ["friends", "cheated with"], "seasons": "seasons 5, 6 and 7"}}
+{"form": "t-chain2-043", "style": "terse", "q": "eli scruggs friends affairs s5-7", "spans": {"people": ["eli scruggs"], "steps": ["friends", "affairs"], "seasons": "s5-7"}}
+{"form": "t-chain2-043", "style": "reworded", "q": "Which characters were affair partners of anyone Eli Scruggs was friends with, limited to seasons five to seven?", "spans": {"people": ["Eli Scruggs"], "steps": ["friends with", "affair partners"], "seasons": "seasons five to seven"}}
+{"form": "t-chain2-043", "style": "casual-names", "q": "who did eli's friends have affairs with in seasons 5-7?", "spans": {"people": ["eli"], "steps": ["friends", "have affairs with"], "seasons": "seasons 5-7"}}
+{"form": "t-chain2-043", "style": "free", "q": "Eli Scruggs had friends, and some of them strayed. With whom did they have an affair, seasons 5 to 7 only?", "spans": {"people": ["Eli Scruggs"], "steps": ["friends", "have an affair"], "seasons": "seasons 5 to 7"}}

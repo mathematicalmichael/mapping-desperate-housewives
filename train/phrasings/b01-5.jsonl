@@ -1,0 +1,72 @@
+{"form": "t-rank-023", "style": "plain", "q": "Which character has the most friends in season 2?", "spans": {"steps": ["friends"], "seasons": "season 2", "cue": "the most"}}
+{"form": "t-rank-023", "style": "chatty", "q": "ok popularity contest time, who had more friends than anybody else during season 2?", "spans": {"steps": ["friends"], "seasons": "season 2", "cue": "more"}}
+{"form": "t-rank-023", "style": "terse", "q": "most friends season 2", "spans": {"steps": ["friends"], "seasons": "season 2", "cue": "most"}}
+{"form": "t-rank-023", "style": "reworded", "q": "Who was friends with the largest number of people over the second season?", "spans": {"steps": ["friends with"], "seasons": "the second season", "cue": "the largest number of"}}
+{"form": "t-rank-023", "style": "casual-names", "q": "Who's got the most buddies in season 2?", "spans": {"steps": ["buddies"], "seasons": "season 2", "cue": "the most"}}
+{"form": "t-rank-023", "style": "free", "q": "Season 2 friend count. Who tops it?", "spans": {"steps": ["friend"], "seasons": "Season 2", "cue": "tops"}}
+{"form": "t-rank-032", "style": "plain", "q": "Who worked for the most people from season 6 on?", "spans": {"steps": ["worked for"], "seasons": "season 6 on", "cue": "the most"}}
+{"form": "t-rank-032", "style": "chatty", "q": "feels like everyone kept switching jobs near the end, so who had the most bosses in seasons 6 through 8?", "spans": {"steps": ["bosses"], "seasons": "seasons 6 through 8", "cue": "the most"}}
+{"form": "t-rank-032", "style": "terse", "q": "most employers s6-8", "spans": {"steps": ["employers"], "seasons": "s6-8", "cue": "most"}}
+{"form": "t-rank-032", "style": "reworded", "q": "After season 5, which character was employed by more people than any other?", "spans": {"steps": ["employed by"], "seasons": "After season 5", "cue": "more"}}
+{"form": "t-rank-032", "style": "casual-names", "q": "Which person on the show had the most bosses in seasons 6 to 8?", "spans": {"steps": ["bosses"], "seasons": "seasons 6 to 8", "cue": "the most"}}
+{"form": "t-rank-032", "style": "free", "q": "Seasons six, seven and eight: name whoever had the highest number of bosses.", "spans": {"steps": ["bosses"], "seasons": "Seasons six, seven and eight", "cue": "the highest number of"}}
+{"form": "t-rank-034", "style": "plain", "q": "Which character had the most coworkers in seasons 1 through 7?", "spans": {"steps": ["coworkers"], "seasons": "seasons 1 through 7", "cue": "the most"}}
+{"form": "t-rank-034", "style": "chatty", "q": "office storylines are underrated on this show imo, who had more coworkers than anyone in the first seven seasons?", "spans": {"steps": ["coworkers"], "seasons": "the first seven seasons", "cue": "more"}}
+{"form": "t-rank-034", "style": "terse", "q": "most colleagues s1-7", "spans": {"steps": ["colleagues"], "seasons": "s1-7", "cue": "most"}}
+{"form": "t-rank-034", "style": "reworded", "q": "Before season 8, who worked alongside the greatest number of people?", "spans": {"steps": ["worked alongside"], "seasons": "Before season 8", "cue": "the greatest number of"}}
+{"form": "t-rank-034", "style": "casual-names", "q": "Which person racked up the most workmates in seasons 1-7?", "spans": {"steps": ["workmates"], "seasons": "seasons 1-7", "cue": "the most"}}
+{"form": "t-rank-034", "style": "free", "q": "show me who has the biggest number of co-workers and business partners, seasons 1 to 7", "spans": {"steps": ["co-workers and business partners"], "seasons": "seasons 1 to 7", "cue": "the biggest number of"}}
+{"form": "t-rank-041", "style": "plain", "q": "Which of the kids was romantically involved with the most people in season 3?", "spans": {"group": "kids", "steps": ["romantically involved with"], "seasons": "season 3", "cue": "the most"}}
+{"form": "t-rank-041", "style": "chatty", "q": "teen drama was peak that year lol, so among the kids, who had the most love interests in season 3?", "spans": {"group": "kids", "steps": ["love interests"], "seasons": "season 3", "cue": "the most"}}
+{"form": "t-rank-041", "style": "terse", "q": "kids most romantic partners season 3", "spans": {"group": "kids", "steps": ["romantic partners"], "seasons": "season 3", "cue": "most"}}
+{"form": "t-rank-041", "style": "reworded", "q": "During the third season, which of the children dated or had an affair with more people than the rest?", "spans": {"group": "children", "steps": ["dated or had an affair with"], "seasons": "the third season", "cue": "more"}}
+{"form": "t-rank-041", "style": "casual-names", "q": "Which of the youngsters got romantically linked to the most people in season 3?", "spans": {"group": "youngsters", "steps": ["romantically linked to"], "seasons": "season 3", "cue": "the most"}}
+{"form": "t-rank-041", "style": "free", "q": "Season 3, kids only. Who had the highest number of romances?", "spans": {"group": "kids", "steps": ["romances"], "seasons": "Season 3", "cue": "the highest number of"}}
+{"form": "t-none-010", "style": "plain", "q": "Which of the villains were not divorced from anyone in seasons 1 through 6?", "spans": {"group": "villains", "steps": ["divorced from"], "seasons": "seasons 1 through 6", "cue": "not"}}
+{"form": "t-none-010", "style": "chatty", "q": "I'm making a spreadsheet of the baddies, don't judge, so which villains have no ex-husbands or ex-wives in the first six seasons?", "spans": {"group": "villains", "steps": ["ex-husbands or ex-wives"], "seasons": "the first six seasons", "cue": "no"}}
+{"form": "t-none-010", "style": "terse", "q": "villains without ex-spouses s1-6", "spans": {"group": "villains", "steps": ["ex-spouses"], "seasons": "s1-6", "cue": "without"}}
+{"form": "t-none-010", "style": "reworded", "q": "Before season 7, which antagonists never had a former spouse?", "spans": {"group": "antagonists", "steps": ["former spouse"], "seasons": "Before season 7", "cue": "never"}}
+{"form": "t-none-010", "style": "casual-names", "q": "Which of the bad guys have no ex-spouses in seasons 1-6?", "spans": {"group": "bad guys", "steps": ["ex-spouses"], "seasons": "seasons 1-6", "cue": "no"}}
+{"form": "t-none-010", "style": "free", "q": "List the baddies who haven't got a single ex-wife or ex-husband, seasons one to six.", "spans": {"group": "baddies", "steps": ["ex-wife or ex-husband"], "seasons": "seasons one to six", "cue": "haven't"}}
+{"form": "t-none-028", "style": "plain", "q": "Which housewives had nobody working for them in seasons 5 and 6?", "spans": {"group": "housewives", "steps": ["working for"], "seasons": "seasons 5 and 6", "cue": "nobody"}}
+{"form": "t-none-028", "style": "chatty", "q": "some of them ran businesses by then, so which of the housewives had no employees at all in seasons 5 to 6?", "spans": {"group": "housewives", "steps": ["employees"], "seasons": "seasons 5 to 6", "cue": "no"}}
+{"form": "t-none-028", "style": "terse", "q": "housewives without employees s5-6", "spans": {"group": "housewives", "steps": ["employees"], "seasons": "s5-6", "cue": "without"}}
+{"form": "t-none-028", "style": "reworded", "q": "In the fifth and sixth seasons, which of the leading ladies never employed anyone?", "spans": {"group": "leading ladies", "steps": ["employed"], "seasons": "the fifth and sixth seasons", "cue": "never"}}
+{"form": "t-none-028", "style": "casual-names", "q": "Which of the main women have no staff in season 5 or 6?", "spans": {"group": "main women", "steps": ["staff"], "seasons": "season 5 or 6", "cue": "no"}}
+{"form": "t-none-028", "style": "free", "q": "Seasons 5-6: show me the housewives that no one worked for.", "spans": {"group": "housewives", "steps": ["worked for"], "seasons": "Seasons 5-6", "cue": "no one"}}
+{"form": "t-none-040", "style": "plain", "q": "Which of the neighbors don't have any friends?", "spans": {"group": "neighbors", "steps": ["friends"], "cue": "don't"}}
+{"form": "t-none-040", "style": "chatty", "q": "kind of a sad question lol, but which neighbors never made a single friend on the show?", "spans": {"group": "neighbors", "steps": ["friend"], "cue": "never"}}
+{"form": "t-none-040", "style": "terse", "q": "neighbors with no friends", "spans": {"group": "neighbors", "steps": ["friends"], "cue": "no"}}
+{"form": "t-none-040", "style": "reworded", "q": "Among the other residents of the street, who is without anyone to call a friend?", "spans": {"group": "other residents of the street", "steps": ["friend"], "cue": "without"}}
+{"form": "t-none-040", "style": "casual-names", "q": "Which of the neighbours haven't got any friends?", "spans": {"group": "neighbours", "steps": ["friends"], "cue": "haven't"}}
+{"form": "t-none-040", "style": "free", "q": "Neighbors nobody is friends with. List them.", "spans": {"group": "Neighbors", "steps": ["friends with"], "cue": "nobody"}}
+{"form": "t-grouplist-033", "style": "plain", "q": "Who did the housewives work alongside in season 6?", "spans": {"group": "housewives", "steps": ["work alongside"], "seasons": "season 6"}}
+{"form": "t-grouplist-033", "style": "chatty", "q": "trying to remember who had a job in season 6, so who were the housewives' coworkers that year?", "spans": {"group": "housewives", "steps": ["coworkers"], "seasons": "season 6"}}
+{"form": "t-grouplist-033", "style": "terse", "q": "housewives colleagues season 6", "spans": {"group": "housewives", "steps": ["colleagues"], "seasons": "season 6"}}
+{"form": "t-grouplist-033", "style": "reworded", "q": "Which characters were a coworker or business partner of any of the leading ladies during the sixth season?", "spans": {"group": "leading ladies", "steps": ["coworker or business partner"], "seasons": "the sixth season"}}
+{"form": "t-grouplist-033", "style": "casual-names", "q": "Who are the leading women's coworkers in season 6?", "spans": {"group": "leading women", "steps": ["coworkers"], "seasons": "season 6"}}
+{"form": "t-grouplist-033", "style": "free", "q": "Season 6. Give me everybody who worked with one of the housewives.", "spans": {"group": "housewives", "steps": ["worked with"], "seasons": "Season 6"}}
+{"form": "t-grouplist-040", "style": "plain", "q": "Who were the housewives dating in season 4?", "spans": {"group": "housewives", "steps": ["dating"], "seasons": "season 4"}}
+{"form": "t-grouplist-040", "style": "chatty", "q": "season 4 had so much going on, who did any of the housewives go out with that season?", "spans": {"group": "housewives", "steps": ["go out with"], "seasons": "season 4"}}
+{"form": "t-grouplist-040", "style": "terse", "q": "housewives dated who season 4", "spans": {"group": "housewives", "steps": ["dated"], "seasons": "season 4"}}
+{"form": "t-grouplist-040", "style": "reworded", "q": "Which people were dated by one or more of the show's main women over the fourth season?", "spans": {"group": "main women", "steps": ["dated by"], "seasons": "the fourth season"}}
+{"form": "t-grouplist-040", "style": "casual-names", "q": "Who did the leading ladies date in s4?", "spans": {"group": "leading ladies", "steps": ["date"], "seasons": "s4"}}
+{"form": "t-grouplist-040", "style": "free", "q": "List every boyfriend or girlfriend the housewives had in season four.", "spans": {"group": "housewives", "steps": ["boyfriend or girlfriend"], "seasons": "season four"}}
+{"form": "t-characters-018", "style": "plain", "q": "Which kids appear from season 4 on?", "spans": {"group": "kids", "seasons": "season 4 on"}}
+{"form": "t-characters-018", "style": "chatty", "q": "I can never keep the younger cast straight, so who are all the kids in seasons 4 through 8?", "spans": {"group": "kids", "seasons": "seasons 4 through 8"}}
+{"form": "t-characters-018", "style": "terse", "q": "kids list s4-8", "spans": {"group": "kids", "seasons": "s4-8"}}
+{"form": "t-characters-018", "style": "reworded", "q": "Name the children who are part of the show at any point after season 3.", "spans": {"group": "children", "seasons": "after season 3"}}
+{"form": "t-characters-018", "style": "casual-names", "q": "Who are the kiddos from season 4 onwards?", "spans": {"group": "kiddos", "seasons": "season 4 onwards"}}
+{"form": "t-characters-018", "style": "free", "q": "Seasons 4, 5, 6, 7 and 8. Which children and teenagers show up?", "spans": {"group": "children and teenagers", "seasons": "Seasons 4, 5, 6, 7 and 8"}}
+{"form": "t-characters-025", "style": "plain", "q": "Who are the children in season 6?", "spans": {"group": "children", "seasons": "season 6"}}
+{"form": "t-characters-025", "style": "chatty", "q": "just started season 6 and there are a lot of young faces, who are all the kids in it?", "spans": {"group": "kids", "seasons": "season 6"}}
+{"form": "t-characters-025", "style": "terse", "q": "season 6 kids", "spans": {"group": "kids", "seasons": "season 6"}}
+{"form": "t-characters-025", "style": "reworded", "q": "Which children and teens are featured during the sixth season?", "spans": {"group": "children and teens", "seasons": "the sixth season"}}
+{"form": "t-characters-025", "style": "casual-names", "q": "Who are the young ones in s6?", "spans": {"group": "young ones", "seasons": "s6"}}
+{"form": "t-characters-025", "style": "free", "q": "Give me the full list of kids for season six.", "spans": {"group": "kids", "seasons": "season six"}}
+{"form": "t-characters-027", "style": "plain", "q": "Who are the kids during seasons 1 to 3?", "spans": {"group": "kids", "seasons": "seasons 1 to 3"}}
+{"form": "t-characters-027", "style": "chatty", "q": "going way back to the beginning here, which kids were on the show in the first three seasons?", "spans": {"group": "kids", "seasons": "the first three seasons"}}
+{"form": "t-characters-027", "style": "terse", "q": "children characters s1-3", "spans": {"group": "children", "seasons": "s1-3"}}
+{"form": "t-characters-027", "style": "reworded", "q": "Before season 4, which characters belonged to the younger generation?", "spans": {"group": "younger generation", "seasons": "Before season 4"}}
+{"form": "t-characters-027", "style": "casual-names", "q": "Who are the kids and teenagers in seasons 1-3?", "spans": {"group": "kids and teenagers", "seasons": "seasons 1-3"}}
+{"form": "t-characters-027", "style": "free", "q": "List the children that show up in season one, two or three.", "spans": {"group": "children", "seasons": "season one, two or three"}}

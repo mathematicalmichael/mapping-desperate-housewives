@@ -1,0 +1,72 @@
+{"form": "t-kin-034", "style": "plain", "q": "Who is Noah Taylor related to by marriage?", "spans": {"people": ["Noah Taylor"], "steps": ["related to by marriage"]}}
+{"form": "t-kin-034", "style": "chatty", "q": "he's such a lone wolf type that I never thought about it, but who are Noah Taylor's in-laws?", "spans": {"people": ["Noah Taylor"], "steps": ["in-laws"]}}
+{"form": "t-kin-034", "style": "terse", "q": "noah taylor relatives by marriage", "spans": {"people": ["noah taylor"], "steps": ["relatives by marriage"]}}
+{"form": "t-kin-034", "style": "reworded", "q": "Which people count as in-law family for Noah Taylor?", "spans": {"people": ["Noah Taylor"], "steps": ["in-law family"]}}
+{"form": "t-kin-034", "style": "casual-names", "q": "who are noah's in laws", "spans": {"people": ["noah"], "steps": ["in laws"]}}
+{"form": "t-kin-034", "style": "free", "q": "Show me everyone who is an in-law to Noah Taylor.", "spans": {"people": ["Noah Taylor"], "steps": ["in-law"]}}
+{"form": "t-kin-050", "style": "plain", "q": "Who are the grandparents of Tom Scavo?", "spans": {"people": ["Tom Scavo"], "steps": ["grandparents"]}}
+{"form": "t-kin-050", "style": "chatty", "q": "we meet his mom and dad at some point, but going one more generation back, who were Tom Scavo's grandma and grandpa?", "spans": {"people": ["Tom Scavo"], "steps": ["grandma and grandpa"]}}
+{"form": "t-kin-050", "style": "terse", "q": "tom scavo grandfather grandmother", "spans": {"people": ["tom scavo"], "steps": ["grandfather grandmother"]}}
+{"form": "t-kin-050", "style": "reworded", "q": "Tom Scavo is a grandson to which characters?", "spans": {"people": ["Tom Scavo"], "steps": ["grandson to"]}}
+{"form": "t-kin-050", "style": "casual-names", "q": "who are tom's grandparents", "spans": {"people": ["tom"], "steps": ["grandparents"]}}
+{"form": "t-kin-050", "style": "free", "q": "Tom Scavo's nana and granddad, who are they?", "spans": {"people": ["Tom Scavo"], "steps": ["nana and granddad"]}}
+{"form": "t-yesno-040", "style": "plain", "q": "Is Caleb Applewhite friends with Eli Scruggs?", "spans": {"people": ["Caleb Applewhite", "Eli Scruggs"], "steps": ["friends with"]}}
+{"form": "t-yesno-040", "style": "chatty", "q": "random question that popped into my head, were Caleb Applewhite and Eli Scruggs ever actually friends on the show?", "spans": {"people": ["Caleb Applewhite", "Eli Scruggs"], "steps": ["friends"]}}
+{"form": "t-yesno-040", "style": "terse", "q": "caleb applewhite eli scruggs friends yes or no", "spans": {"people": ["caleb applewhite", "eli scruggs"], "steps": ["friends"]}}
+{"form": "t-yesno-040", "style": "reworded", "q": "Does a friendship exist between Caleb Applewhite and Eli Scruggs?", "spans": {"people": ["Caleb Applewhite", "Eli Scruggs"], "steps": ["friendship"]}}
+{"form": "t-yesno-040", "style": "casual-names", "q": "are caleb and eli buddies?", "spans": {"people": ["caleb", "eli"], "steps": ["buddies"]}}
+{"form": "t-yesno-040", "style": "free", "q": "Would Eli Scruggs call Caleb Applewhite a pal?", "spans": {"people": ["Caleb Applewhite", "Eli Scruggs"], "steps": ["pal"]}}
+{"form": "t-yesno-054", "style": "plain", "q": "Was Caleb Applewhite ever married to Wayne Davis?", "spans": {"people": ["Caleb Applewhite", "Wayne Davis"], "steps": ["married to"]}}
+{"form": "t-yesno-054", "style": "chatty", "q": "ok I'm checking something for a bet with my roommate, did Caleb Applewhite and Wayne Davis get married at any point?", "spans": {"people": ["Caleb Applewhite", "Wayne Davis"], "steps": ["get married"]}}
+{"form": "t-yesno-054", "style": "terse", "q": "caleb applewhite wayne davis spouses yes/no", "spans": {"people": ["caleb applewhite", "wayne davis"], "steps": ["spouses"]}}
+{"form": "t-yesno-054", "style": "reworded", "q": "Were Caleb Applewhite and Wayne Davis ever wed to each other?", "spans": {"people": ["Caleb Applewhite", "Wayne Davis"], "steps": ["wed"]}}
+{"form": "t-yesno-054", "style": "casual-names", "q": "did caleb and wayne ever tie the knot", "spans": {"people": ["caleb", "wayne"], "steps": ["tie the knot"]}}
+{"form": "t-yesno-054", "style": "free", "q": "Caleb Applewhite and Wayne Davis: a married couple at any time, true or false?", "spans": {"people": ["Caleb Applewhite", "Wayne Davis"], "steps": ["married couple"]}}
+{"form": "t-topic-006", "style": "plain", "q": "Which characters were part of the storyline about a house being sold?", "spans": {"topic": "house being sold"}}
+{"form": "t-topic-006", "style": "chatty", "q": "I remember a storyline where a widow has a friend put her home on the market, who was involved in selling the house?", "spans": {"topic": "selling the house"}}
+{"form": "t-topic-006", "style": "terse", "q": "house sale who was involved", "spans": {"topic": "house sale"}}
+{"form": "t-topic-006", "style": "reworded", "q": "By whom was a neighbour's home put up for sale?", "spans": {"topic": "home put up for sale"}}
+{"form": "t-topic-006", "style": "casual-names", "q": "who was mixed up in the home-selling thing", "spans": {"topic": "home-selling"}}
+{"form": "t-topic-006", "style": "free", "q": "Somebody sold the family home after a death. Tell me who that was about.", "spans": {"topic": "sold the family home"}}
+{"form": "t-topic-009", "style": "plain", "q": "Who was in the love triangle on the show?", "spans": {"topic": "love triangle"}}
+{"form": "t-topic-009", "style": "chatty", "q": "ok there was that whole thing early on with two women and one guy, who were the people in that rivalry over a man?", "spans": {"topic": "rivalry over a man"}}
+{"form": "t-topic-009", "style": "terse", "q": "romantic rivalry who was involved", "spans": {"topic": "romantic rivalry"}}
+{"form": "t-topic-009", "style": "reworded", "q": "Between which characters did a contest for one man's affection play out?", "spans": {"topic": "contest for one man's affection"}}
+{"form": "t-topic-009", "style": "casual-names", "q": "who were the two gals fighting over a guy", "spans": {"topic": "fighting over a guy"}}
+{"form": "t-topic-009", "style": "free", "q": "Two neighbours chased the same man. Who are we talking about?", "spans": {"topic": "chased the same man"}}
+{"form": "t-topic-013", "style": "plain", "q": "Which characters are linked through modelling?", "spans": {"topic": "modelling"}}
+{"form": "t-topic-013", "style": "chatty", "q": "I know one of the women used to be on the runway before the show starts, so who was involved in that modeling career, like who represented her?", "spans": {"topic": "modeling career"}}
+{"form": "t-topic-013", "style": "terse", "q": "model and agent who", "spans": {"topic": "model and agent"}}
+{"form": "t-topic-013", "style": "reworded", "q": "Which characters were tied together by a former career in fashion modelling?", "spans": {"topic": "fashion modelling"}}
+{"form": "t-topic-013", "style": "casual-names", "q": "who was the agent back in the catwalk days", "spans": {"topic": "catwalk days"}}
+{"form": "t-topic-013", "style": "free", "q": "Somebody's old modelling agent still does favours. Who's that about?", "spans": {"topic": "modelling agent"}}
+{"form": "t-topic-017", "style": "plain", "q": "Which couple had an on-off romance?", "spans": {"topic": "on-off romance"}}
+{"form": "t-topic-017", "style": "chatty", "q": "ok so there's that pair who just kept breaking up and getting back together for years, who were they again?", "spans": {"topic": "breaking up and getting back together"}}
+{"form": "t-topic-017", "style": "terse", "q": "on again off again couple", "spans": {"topic": "on again off again"}}
+{"form": "t-topic-017", "style": "reworded", "q": "Between which two characters was there a stop-start courtship?", "spans": {"topic": "stop-start courtship"}}
+{"form": "t-topic-017", "style": "casual-names", "q": "who had the will-they-won't-they thing going", "spans": {"topic": "will-they-won't-they"}}
+{"form": "t-topic-017", "style": "free", "q": "Show me the couple with the rocky, off-and-on relationship.", "spans": {"topic": "off-and-on relationship"}}
+{"form": "t-topic-025", "style": "plain", "q": "Who got hired as a personal shopper at a department store?", "spans": {"topic": "personal shopper"}}
+{"form": "t-topic-025", "style": "chatty", "q": "there was a storyline about a job at a fancy department store, so who was involved in that?", "spans": {"topic": "department store"}}
+{"form": "t-topic-025", "style": "terse", "q": "cumberly's store job who was hired", "spans": {"topic": "cumberly's store job"}}
+{"form": "t-topic-025", "style": "reworded", "q": "Which characters were connected through employment at a retail store?", "spans": {"topic": "employment at a retail store"}}
+{"form": "t-topic-025", "style": "casual-names", "q": "who had the personal shopping gig", "spans": {"topic": "personal shopping gig"}}
+{"form": "t-topic-025", "style": "free", "q": "Someone was taken on to pick out clothes for customers. Who hired who?", "spans": {"topic": "pick out clothes for customers"}}
+{"form": "t-topic-027", "style": "plain", "q": "Who is serving a life sentence for murder?", "spans": {"topic": "life sentence"}}
+{"form": "t-topic-027", "style": "chatty", "q": "I remember someone's dad turning out to be alive and locked up when everyone had been told otherwise, who was that whole prison thing about?", "spans": {"topic": "prison"}}
+{"form": "t-topic-027", "style": "terse", "q": "father in prison for murder", "spans": {"topic": "in prison for murder"}}
+{"form": "t-topic-027", "style": "reworded", "q": "Which characters are tied to the lie about a parent being dead?", "spans": {"topic": "lie about a parent being dead"}}
+{"form": "t-topic-027", "style": "casual-names", "q": "who's the dad doing life behind bars", "spans": {"topic": "doing life behind bars"}}
+{"form": "t-topic-027", "style": "free", "q": "Somebody's father is in jail for good. Who are the two of them?", "spans": {"topic": "in jail for good"}}
+{"form": "t-topic-033", "style": "plain", "q": "Who fought over the school play?", "spans": {"topic": "school play"}}
+{"form": "t-topic-033", "style": "chatty", "q": "there was that episode where two moms got into it over whether a kids' production was too politically correct, who was that about?", "spans": {"topic": "kids' production"}}
+{"form": "t-topic-033", "style": "terse", "q": "barcliff academy play clash", "spans": {"topic": "barcliff academy play"}}
+{"form": "t-topic-033", "style": "reworded", "q": "Between which characters did a quarrel about a politically correct stage show arise?", "spans": {"topic": "politically correct stage show"}}
+{"form": "t-topic-033", "style": "casual-names", "q": "who had the fight about the class play", "spans": {"topic": "class play"}}
+{"form": "t-topic-033", "style": "free", "q": "A school put on a play and two parents butted heads over it. Who?", "spans": {"topic": "school put on a play"}}
+{"form": "t-topic-057", "style": "plain", "q": "Who refused to let her mother move back in?", "spans": {"topic": "mother move back in"}}
+{"form": "t-topic-057", "style": "chatty", "q": "there's that bit where a daughter flat out says her mom can't come live with her anymore, who was that between?", "spans": {"topic": "can't come live with her"}}
+{"form": "t-topic-057", "style": "terse", "q": "daughter won't take mother in", "spans": {"topic": "won't take mother in"}}
+{"form": "t-topic-057", "style": "reworded", "q": "Which characters were involved when a mother was denied a place in her daughter's home?", "spans": {"topic": "denied a place in her daughter's home"}}
+{"form": "t-topic-057", "style": "casual-names", "q": "who said no to having her mum as a roommate again", "spans": {"topic": "having her mum as a roommate"}}
+{"form": "t-topic-057", "style": "free", "q": "A mother needs a place to stay. One daughter won't have her back. Who are they?", "spans": {"topic": "won't have her back"}}

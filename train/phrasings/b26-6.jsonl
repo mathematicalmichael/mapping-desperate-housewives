@@ -1,0 +1,72 @@
+{"form": "u-kin-021", "style": "plain", "q": "Who are the siblings of Mike Delfino?", "spans": {"people": ["Mike Delfino"], "steps": ["siblings"]}}
+{"form": "u-kin-021", "style": "chatty", "q": "he's such a loner that I never thought about it, but who are Mike Delfino's brothers and sisters, if any?", "spans": {"people": ["Mike Delfino"], "steps": ["brothers and sisters"]}}
+{"form": "u-kin-021", "style": "terse", "q": "mike delfino brothers sisters", "spans": {"people": ["mike delfino"], "steps": ["brothers sisters"]}}
+{"form": "u-kin-021", "style": "reworded", "q": "Which characters is Mike Delfino a brother, half-brother or stepbrother to?", "spans": {"people": ["Mike Delfino"], "steps": ["a brother, half-brother or stepbrother to"]}}
+{"form": "u-kin-021", "style": "casual-names", "q": "who are mike's sibs", "spans": {"people": ["mike"], "steps": ["sibs"]}}
+{"form": "u-kin-021", "style": "free", "q": "Siblings of Mike Delfino. Any kind. Names, please.", "spans": {"people": ["Mike Delfino"], "steps": ["Siblings"]}}
+{"form": "u-kin-045", "style": "plain", "q": "Who are Katherine Mayfair's grandkids?", "spans": {"people": ["Katherine Mayfair"], "steps": ["grandkids"]}}
+{"form": "u-kin-045", "style": "chatty", "q": "her daughter's storyline got complicated, so I'm asking, who are the grandchildren of Katherine Mayfair?", "spans": {"people": ["Katherine Mayfair"], "steps": ["grandchildren"]}}
+{"form": "u-kin-045", "style": "terse", "q": "katherine mayfair grandchildren names", "spans": {"people": ["katherine mayfair"], "steps": ["grandchildren"]}}
+{"form": "u-kin-045", "style": "reworded", "q": "To whom is Katherine Mayfair a grandmother?", "spans": {"people": ["Katherine Mayfair"], "steps": ["grandmother"]}}
+{"form": "u-kin-045", "style": "casual-names", "q": "kathy's grandsons or granddaughters, who are they", "spans": {"people": ["kathy"], "steps": ["grandsons or granddaughters"]}}
+{"form": "u-kin-045", "style": "free", "q": "Katherine Mayfair's kids' kids. Who are they?", "spans": {"people": ["Katherine Mayfair"], "steps": ["kids' kids"]}}
+{"form": "u-kin-048", "style": "plain", "q": "Who are Anne Schilling's brothers and sisters?", "spans": {"people": ["Anne Schilling"], "steps": ["brothers and sisters"]}}
+{"form": "u-kin-048", "style": "chatty", "q": "she's only in a handful of episodes, but for completeness, who are Anne Schilling's siblings?", "spans": {"people": ["Anne Schilling"], "steps": ["siblings"]}}
+{"form": "u-kin-048", "style": "terse", "q": "anne schilling sibling list", "spans": {"people": ["anne schilling"], "steps": ["sibling"]}}
+{"form": "u-kin-048", "style": "reworded", "q": "Which people on the show are a brother or a sister to Anne Schilling?", "spans": {"people": ["Anne Schilling"], "steps": ["a brother or a sister to"]}}
+{"form": "u-kin-048", "style": "casual-names", "q": "who are Mrs. Schilling's sisters or brothers", "spans": {"people": ["Mrs. Schilling"], "steps": ["sisters or brothers"]}}
+{"form": "u-kin-048", "style": "free", "q": "Anne Schilling: anyone she grew up with as a sibling, half and step included. Name whoever there is.", "spans": {"people": ["Anne Schilling"], "steps": ["sibling"]}}
+{"form": "u-yesno-013", "style": "plain", "q": "Did Keith Watson and Mary Alice Young ever become enemies?", "spans": {"people": ["Keith Watson", "Mary Alice Young"], "steps": ["enemies"]}}
+{"form": "u-yesno-013", "style": "chatty", "q": "I honestly can't picture them in a scene together, but were Keith Watson and Mary Alice Young ever at odds with each other?", "spans": {"people": ["Keith Watson", "Mary Alice Young"], "steps": ["at odds with"]}}
+{"form": "u-yesno-013", "style": "terse", "q": "keith watson mary alice young enemies yes no", "spans": {"people": ["keith watson", "mary alice young"], "steps": ["enemies"]}}
+{"form": "u-yesno-013", "style": "reworded", "q": "Is there any record of hostility between Mary Alice Young and Keith Watson?", "spans": {"people": ["Keith Watson", "Mary Alice Young"], "steps": ["hostility"]}}
+{"form": "u-yesno-013", "style": "casual-names", "q": "did keith and Mary Alice have beef?", "spans": {"people": ["keith", "Mary Alice"], "steps": ["have beef"]}}
+{"form": "u-yesno-013", "style": "free", "q": "Keith Watson and Mary Alice Young. Were those two ever foes?", "spans": {"people": ["Keith Watson", "Mary Alice Young"], "steps": ["foes"]}}
+{"form": "u-yesno-036", "style": "plain", "q": "Is Sam Allen related to Rex Van de Kamp?", "spans": {"people": ["Rex Van de Kamp", "Sam Allen"], "steps": ["related to"]}}
+{"form": "u-yesno-036", "style": "chatty", "q": "I've heard rumors about this one, so tell me, are Rex Van de Kamp and Sam Allen actually family?", "spans": {"people": ["Rex Van de Kamp", "Sam Allen"], "steps": ["family"]}}
+{"form": "u-yesno-036", "style": "terse", "q": "rex van de kamp sam allen relatives y/n", "spans": {"people": ["rex van de kamp", "sam allen"], "steps": ["relatives"]}}
+{"form": "u-yesno-036", "style": "reworded", "q": "Does a family connection exist between Rex Van de Kamp and Sam Allen?", "spans": {"people": ["Rex Van de Kamp", "Sam Allen"], "steps": ["family connection"]}}
+{"form": "u-yesno-036", "style": "casual-names", "q": "are Dr. Rex Van de Kamp and sam kin or not", "spans": {"people": ["Dr. Rex Van de Kamp", "sam"], "steps": ["kin"]}}
+{"form": "u-yesno-036", "style": "free", "q": "Rex Van de Kamp, Sam Allen. Any relation at all, by blood or marriage? Yes or no.", "spans": {"people": ["Rex Van de Kamp", "Sam Allen"], "steps": ["relation"]}}
+{"form": "u-yesno-041", "style": "plain", "q": "Was Dave Williams ever married to Betty Applewhite?", "spans": {"people": ["Dave Williams", "Betty Applewhite"], "steps": ["married to"]}}
+{"form": "u-yesno-041", "style": "chatty", "q": "this would be a wild crossover, but did Dave Williams and Betty Applewhite ever tie the knot?", "spans": {"people": ["Dave Williams", "Betty Applewhite"], "steps": ["tie the knot"]}}
+{"form": "u-yesno-041", "style": "terse", "q": "dave williams betty applewhite married yes or no", "spans": {"people": ["dave williams", "betty applewhite"], "steps": ["married"]}}
+{"form": "u-yesno-041", "style": "reworded", "q": "Were Betty Applewhite and Dave Williams at any time husband and wife?", "spans": {"people": ["Dave Williams", "Betty Applewhite"], "steps": ["husband and wife"]}}
+{"form": "u-yesno-041", "style": "casual-names", "q": "did David Dash ever marry betty?", "spans": {"people": ["David Dash", "betty"], "steps": ["marry"]}}
+{"form": "u-yesno-041", "style": "free", "q": "Dave Williams and Betty Applewhite: spouses, true or false?", "spans": {"people": ["Dave Williams", "Betty Applewhite"], "steps": ["spouses"]}}
+{"form": "u-yesno-042", "style": "plain", "q": "In season 4, is Tom Scavo related to Nora Huntington?", "spans": {"people": ["Tom Scavo", "Nora Huntington"], "steps": ["related to"], "seasons": "season 4"}}
+{"form": "u-yesno-042", "style": "chatty", "q": "given they share a kid I'm never sure how this gets counted, but are Tom Scavo and Nora Huntington considered family in season 4?", "spans": {"people": ["Tom Scavo", "Nora Huntington"], "steps": ["family"], "seasons": "season 4"}}
+{"form": "u-yesno-042", "style": "terse", "q": "tom scavo nora huntington related season 4 yes/no", "spans": {"people": ["tom scavo", "nora huntington"], "steps": ["related"], "seasons": "season 4"}}
+{"form": "u-yesno-042", "style": "reworded", "q": "During the fourth season, was there a family tie joining Nora Huntington and Tom Scavo?", "spans": {"people": ["Tom Scavo", "Nora Huntington"], "steps": ["family tie"], "seasons": "the fourth season"}}
+{"form": "u-yesno-042", "style": "casual-names", "q": "are tommy and nora relatives in s4", "spans": {"people": ["tommy", "nora"], "steps": ["relatives"], "seasons": "s4"}}
+{"form": "u-yesno-042", "style": "free", "q": "Season four. Tom Scavo and Nora Huntington. Kin or not kin?", "spans": {"people": ["Tom Scavo", "Nora Huntington"], "steps": ["Kin"], "seasons": "Season four"}}
+{"form": "u-topic-001", "style": "plain", "q": "Who found out that her father-in-law was cheating?", "spans": {"topic": "father-in-law was cheating"}}
+{"form": "u-topic-001", "style": "chatty", "q": "there was a family visit that went sideways, I think somebody's dad had been unfaithful for years, so who was the cheating father-in-law?", "spans": {"topic": "cheating father-in-law"}}
+{"form": "u-topic-001", "style": "terse", "q": "father in law affair discovered", "spans": {"topic": "father in law affair"}}
+{"form": "u-topic-001", "style": "reworded", "q": "Which husband kept quiet about his own father's infidelity?", "spans": {"topic": "father's infidelity"}}
+{"form": "u-topic-001", "style": "casual-names", "q": "who caught their husband's dad sleeping around", "spans": {"topic": "husband's dad sleeping around"}}
+{"form": "u-topic-001", "style": "free", "q": "A wife learns her husband's father has been unfaithful, and that her husband knew. Who are they?", "spans": {"topic": "husband's father has been unfaithful"}}
+{"form": "u-topic-004", "style": "plain", "q": "Who was the lawyer hired to get a husband out of jail?", "spans": {"topic": "lawyer"}}
+{"form": "u-topic-004", "style": "chatty", "q": "I remember a really slimy attorney who fell for his own client, so who was the sleazy lawyer and who hired him?", "spans": {"topic": "sleazy lawyer"}}
+{"form": "u-topic-004", "style": "terse", "q": "lawyer in love with client", "spans": {"topic": "lawyer in love with client"}}
+{"form": "u-topic-004", "style": "reworded", "q": "Which legal counsel threatened to go after a client's wife unless he was retained?", "spans": {"topic": "legal counsel"}}
+{"form": "u-topic-004", "style": "casual-names", "q": "who was the dodgy attorney brought in to spring someone from jail", "spans": {"topic": "dodgy attorney"}}
+{"form": "u-topic-004", "style": "free", "q": "Somebody needed getting out of jail and a man of the law was hired. What happened with him?", "spans": {"topic": "getting out of jail"}}
+{"form": "u-topic-017", "style": "plain", "q": "Who did the pastor ask to reach out to a neighbor?", "spans": {"topic": "pastor"}}
+{"form": "u-topic-017", "style": "chatty", "q": "there's a bit where one of the women gets nudged into being nice to someone she'd been freezing out, so who did the minister lean on, and who was she supposed to befriend?", "spans": {"topic": "minister"}}
+{"form": "u-topic-017", "style": "terse", "q": "shunned neighbor church request", "spans": {"topic": "shunned neighbor"}}
+{"form": "u-topic-017", "style": "reworded", "q": "Which woman was shunned at first by someone living nearby who was later urged by clergy to make contact?", "spans": {"topic": "shunned"}}
+{"form": "u-topic-017", "style": "casual-names", "q": "who got the cold shoulder till the reverend stepped in", "spans": {"topic": "reverend"}}
+{"form": "u-topic-017", "style": "free", "q": "A churchgoer is told to be kind to the new wife next door. Who is the churchgoer, who is the wife?", "spans": {"topic": "new wife next door"}}
+{"form": "u-topic-034", "style": "plain", "q": "Who killed the birth mother who came to take her son back?", "spans": {"topic": "birth mother"}}
+{"form": "u-topic-034", "style": "chatty", "q": "the big secret, as I remember it, was about a woman who showed up wanting her child returned and ended up dead, so what happened to the biological mother?", "spans": {"topic": "biological mother"}}
+{"form": "u-topic-034", "style": "terse", "q": "birth mother killed taking baby back", "spans": {"topic": "birth mother killed"}}
+{"form": "u-topic-034", "style": "reworded", "q": "Which character died while trying to reclaim the boy she had given birth to?", "spans": {"topic": "reclaim the boy"}}
+{"form": "u-topic-034", "style": "casual-names", "q": "who got killed trying to get her kid back", "spans": {"topic": "trying to get her kid back"}}
+{"form": "u-topic-034", "style": "free", "q": "A mother comes back for her child and never leaves alive. Who was she, and who did it?", "spans": {"topic": "comes back for her child"}}
+{"form": "u-topic-056", "style": "plain", "q": "Who asked the family to take in a young relative?", "spans": {"topic": "take in a young relative"}}
+{"form": "u-topic-056", "style": "chatty", "q": "I remember a woman without long to live turning up and asking a couple to look after a teenager, so who was the dying relative and who was the girl?", "spans": {"topic": "dying relative"}}
+{"form": "u-topic-056", "style": "terse", "q": "terminally ill relative asks favor", "spans": {"topic": "terminally ill relative"}}
+{"form": "u-topic-056", "style": "reworded", "q": "Which young relative was handed over to the family by a woman who was close to death?", "spans": {"topic": "young relative"}}
+{"form": "u-topic-056", "style": "casual-names", "q": "who was the sick lady that asked them to give a girl a home", "spans": {"topic": "sick lady"}}
+{"form": "u-topic-056", "style": "free", "q": "Someone is dying and wants a young family member looked after. Who takes the kid in?", "spans": {"topic": "dying"}}

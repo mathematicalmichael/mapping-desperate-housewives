@@ -1,0 +1,72 @@
+{"form": "t-hop-040", "style": "plain", "q": "Who are the relatives of Dave Williams?", "spans": {"people": ["Dave Williams"], "steps": ["relatives"]}}
+{"form": "t-hop-040", "style": "chatty", "q": "so I just got to the Dave Williams storyline and I'm curious, who all is he related to on the show?", "spans": {"people": ["Dave Williams"], "steps": ["related to"]}}
+{"form": "t-hop-040", "style": "terse", "q": "dave williams family members", "spans": {"people": ["dave williams"], "steps": ["family members"]}}
+{"form": "t-hop-040", "style": "reworded", "q": "Which characters count as kin of Dave Williams, whether by blood or by marriage?", "spans": {"people": ["Dave Williams"], "steps": ["kin"]}}
+{"form": "t-hop-040", "style": "casual-names", "q": "who's in dave's family?", "spans": {"people": ["dave"], "steps": ["family"]}}
+{"form": "t-hop-040", "style": "free", "q": "Show me everybody Mr. Williams has family ties to.", "spans": {"people": ["Mr. Williams"], "steps": ["family ties to"]}}
+{"form": "t-hop-046", "style": "plain", "q": "Who has Beth Young had as a boss?", "spans": {"people": ["Beth Young"], "steps": ["boss"]}}
+{"form": "t-hop-046", "style": "chatty", "q": "hey, I honestly can't remember, who did Beth Young ever work for on the show?", "spans": {"people": ["Beth Young"], "steps": ["work for"]}}
+{"form": "t-hop-046", "style": "terse", "q": "beth young employers list", "spans": {"people": ["beth young"], "steps": ["employers"]}}
+{"form": "t-hop-046", "style": "reworded", "q": "Which people was Beth Young employed by over the course of the series?", "spans": {"people": ["Beth Young"], "steps": ["employed by"]}}
+{"form": "t-hop-046", "style": "casual-names", "q": "who has beth worked for?", "spans": {"people": ["beth"], "steps": ["worked for"]}}
+{"form": "t-hop-046", "style": "free", "q": "Give me everyone who ever had Beth Young working for them.", "spans": {"people": ["Beth Young"], "steps": ["working for"]}}
+{"form": "t-hop-056", "style": "plain", "q": "Who were Irina Korsakov's love interests?", "spans": {"people": ["Irina Korsakov"], "steps": ["love interests"]}}
+{"form": "t-hop-056", "style": "chatty", "q": "I'm at the part with Irina Korsakov now and wondering, who has she actually dated or had an affair with?", "spans": {"people": ["Irina Korsakov"], "steps": ["dated or had an affair with"]}}
+{"form": "t-hop-056", "style": "terse", "q": "irina korsakov romances", "spans": {"people": ["irina korsakov"], "steps": ["romances"]}}
+{"form": "t-hop-056", "style": "reworded", "q": "Which characters has Irina Korsakov been romantically linked to?", "spans": {"people": ["Irina Korsakov"], "steps": ["romantically linked to"]}}
+{"form": "t-hop-056", "style": "casual-names", "q": "who has irina been involved with romantically?", "spans": {"people": ["irina"], "steps": ["involved with romantically"]}}
+{"form": "t-hop-056", "style": "free", "q": "Irina Korsakov's love life: who's been part of it?", "spans": {"people": ["Irina Korsakov"], "steps": ["love life"]}}
+{"form": "t-hop-091", "style": "plain", "q": "Who has Gabrielle Solis worked alongside?", "spans": {"people": ["Gabrielle Solis"], "steps": ["worked alongside"]}}
+{"form": "t-hop-091", "style": "chatty", "q": "ok random thought, Gabrielle Solis had a few jobs over the years, so who were her colleagues?", "spans": {"people": ["Gabrielle Solis"], "steps": ["colleagues"]}}
+{"form": "t-hop-091", "style": "terse", "q": "gabrielle solis coworkers", "spans": {"people": ["gabrielle solis"], "steps": ["coworkers"]}}
+{"form": "t-hop-091", "style": "reworded", "q": "Which characters have been colleagues or business partners of Gabrielle Solis?", "spans": {"people": ["Gabrielle Solis"], "steps": ["colleagues or business partners"]}}
+{"form": "t-hop-091", "style": "casual-names", "q": "who are gaby's co-workers?", "spans": {"people": ["gaby"], "steps": ["co-workers"]}}
+{"form": "t-hop-091", "style": "free", "q": "List everybody who's shared a workplace with Gabrielle Solis.", "spans": {"people": ["Gabrielle Solis"], "steps": ["shared a workplace with"]}}
+{"form": "t-hop-127", "style": "plain", "q": "Who belonged to Felicia Tilman's family in season 2?", "spans": {"people": ["Felicia Tilman"], "steps": ["family"], "seasons": "season 2"}}
+{"form": "t-hop-127", "style": "chatty", "q": "so in season 2 Felicia Tilman is all over the place, remind me who she's related to at that point?", "spans": {"people": ["Felicia Tilman"], "steps": ["related to"], "seasons": "season 2"}}
+{"form": "t-hop-127", "style": "terse", "q": "felicia tilman relatives s2", "spans": {"people": ["felicia tilman"], "steps": ["relatives"], "seasons": "s2"}}
+{"form": "t-hop-127", "style": "reworded", "q": "Which characters had a family tie to Felicia Tilman while the second season was running?", "spans": {"people": ["Felicia Tilman"], "steps": ["family tie to"], "seasons": "the second season"}}
+{"form": "t-hop-127", "style": "casual-names", "q": "who are felicia tillman's family members in season 2?", "spans": {"people": ["felicia tillman"], "steps": ["family members"], "seasons": "season 2"}}
+{"form": "t-hop-127", "style": "free", "q": "Season two only: name the kin of Felicia Tilman.", "spans": {"people": ["Felicia Tilman"], "steps": ["kin"], "seasons": "Season two"}}
+{"form": "t-chain2-008", "style": "plain", "q": "Who are the spouses of the people Maisy Gibbons had an affair with?", "spans": {"people": ["Maisy Gibbons"], "steps": ["had an affair with", "spouses"]}}
+{"form": "t-chain2-008", "style": "chatty", "q": "this might be a weird one, but the people Maisy Gibbons had affairs with, who were they married to at any point?", "spans": {"people": ["Maisy Gibbons"], "steps": ["had affairs with", "married to"]}}
+{"form": "t-chain2-008", "style": "terse", "q": "maisy gibbons affair partners married to", "spans": {"people": ["maisy gibbons"], "steps": ["affair partners", "married to"]}}
+{"form": "t-chain2-008", "style": "reworded", "q": "To whom have the people that carried on an affair with Maisy Gibbons been wed?", "spans": {"people": ["Maisy Gibbons"], "steps": ["carried on an affair with", "wed"]}}
+{"form": "t-chain2-008", "style": "casual-names", "q": "who are the husbands or wives of maisy's affair partners?", "spans": {"people": ["maisy"], "steps": ["affair partners", "husbands or wives"]}}
+{"form": "t-chain2-008", "style": "free", "q": "Maisy Gibbons had affairs. Who have those partners been married to, past or present?", "spans": {"people": ["Maisy Gibbons"], "steps": ["affairs", "married to"]}}
+{"form": "t-chain2-009", "style": "plain", "q": "Who did John Rowland's love interests have affairs with?", "spans": {"people": ["John Rowland"], "steps": ["love interests", "have affairs with"]}}
+{"form": "t-chain2-009", "style": "chatty", "q": "ok so thinking about everyone John Rowland dated or had an affair with, who did those people have affairs with themselves?", "spans": {"people": ["John Rowland"], "steps": ["dated or had an affair with", "have affairs with"]}}
+{"form": "t-chain2-009", "style": "terse", "q": "john rowland romantic partners affairs with", "spans": {"people": ["john rowland"], "steps": ["romantic partners", "affairs with"]}}
+{"form": "t-chain2-009", "style": "reworded", "q": "Which characters were the affair partners of anyone John Rowland was romantically involved with?", "spans": {"people": ["John Rowland"], "steps": ["romantically involved with", "affair partners"]}}
+{"form": "t-chain2-009", "style": "casual-names", "q": "who have john's romantic partners cheated with?", "spans": {"people": ["john"], "steps": ["romantic partners", "cheated with"]}}
+{"form": "t-chain2-009", "style": "free", "q": "John Rowland had his share of romances. Who did those partners carry on affairs with?", "spans": {"people": ["John Rowland"], "steps": ["romances", "carry on affairs with"]}}
+{"form": "t-chain2-024", "style": "plain", "q": "Who worked alongside Tom Scavo's spouses from season 3 onward?", "spans": {"people": ["Tom Scavo"], "steps": ["spouses", "worked alongside"], "seasons": "season 3 onward"}}
+{"form": "t-chain2-024", "style": "chatty", "q": "hey, just curious, anyone Tom Scavo's been married to, who were their coworkers in seasons 3 through 8?", "spans": {"people": ["Tom Scavo"], "steps": ["married to", "coworkers"], "seasons": "seasons 3 through 8"}}
+{"form": "t-chain2-024", "style": "terse", "q": "tom scavo spouses coworkers season 3-8", "spans": {"people": ["tom scavo"], "steps": ["spouses", "coworkers"], "seasons": "season 3-8"}}
+{"form": "t-chain2-024", "style": "reworded", "q": "After season 2, which people were colleagues or business partners of anyone Tom Scavo wed?", "spans": {"people": ["Tom Scavo"], "steps": ["wed", "colleagues or business partners"], "seasons": "After season 2"}}
+{"form": "t-chain2-024", "style": "casual-names", "q": "who are the co-workers of tommy's wives or husbands from season 3 on?", "spans": {"people": ["tommy"], "steps": ["wives or husbands", "co-workers"], "seasons": "season 3 on"}}
+{"form": "t-chain2-024", "style": "free", "q": "Counting season 3 and later, list the colleagues of the people Tom Scavo has been married to.", "spans": {"people": ["Tom Scavo"], "steps": ["been married to", "colleagues"], "seasons": "season 3 and later"}}
+{"form": "t-chain2-055", "style": "plain", "q": "Who were Parker Scavo's friends' friends in seasons 3 and 5?", "spans": {"people": ["Parker Scavo"], "steps": ["friends", "friends"], "seasons": "seasons 3 and 5"}}
+{"form": "t-chain2-055", "style": "chatty", "q": "ok I know this is a bit roundabout, but in season 3 or season 5, who were the pals of the people Parker Scavo was friends with?", "spans": {"people": ["Parker Scavo"], "steps": ["friends with", "pals"], "seasons": "season 3 or season 5"}}
+{"form": "t-chain2-055", "style": "terse", "q": "parker scavo friends of friends s3 s5", "spans": {"people": ["parker scavo"], "steps": ["friends", "friends"], "seasons": "s3 s5"}}
+{"form": "t-chain2-055", "style": "reworded", "q": "Which characters were close to a friend of Parker Scavo as that friend's own companions, looking only at the third and fifth seasons?", "spans": {"people": ["Parker Scavo"], "steps": ["friend", "companions"], "seasons": "the third and fifth seasons"}}
+{"form": "t-chain2-055", "style": "casual-names", "q": "who are the buddies of parker's friends in seasons 3 and 5?", "spans": {"people": ["parker"], "steps": ["friends", "buddies"], "seasons": "seasons 3 and 5"}}
+{"form": "t-chain2-055", "style": "free", "q": "Take Parker Scavo's friends in seasons 3 and 5. Who are they friends with?", "spans": {"people": ["Parker Scavo"], "steps": ["friends", "friends with"], "seasons": "seasons 3 and 5"}}
+{"form": "t-chain2-075", "style": "plain", "q": "Who are Adam Mayfair's children friends with?", "spans": {"people": ["Adam Mayfair"], "steps": ["children", "friends with"]}}
+{"form": "t-chain2-075", "style": "chatty", "q": "honestly curious here, who are the friends of Adam Mayfair's kids, step-kids included?", "spans": {"people": ["Adam Mayfair"], "steps": ["kids", "friends"]}}
+{"form": "t-chain2-075", "style": "terse", "q": "adam mayfair children friends", "spans": {"people": ["adam mayfair"], "steps": ["children", "friends"]}}
+{"form": "t-chain2-075", "style": "reworded", "q": "Which characters have been befriended by a son or daughter of Adam Mayfair?", "spans": {"people": ["Adam Mayfair"], "steps": ["son or daughter", "befriended by"]}}
+{"form": "t-chain2-075", "style": "casual-names", "q": "who are the pals of dr. mayfair's kids?", "spans": {"people": ["dr. mayfair"], "steps": ["kids", "pals"]}}
+{"form": "t-chain2-075", "style": "free", "q": "Show me the friends that Adam Mayfair's sons and daughters have.", "spans": {"people": ["Adam Mayfair"], "steps": ["sons and daughters", "friends"]}}
+{"form": "t-chain2-082", "style": "plain", "q": "Who are the parents of the person who killed Patrick Logan?", "spans": {"people": ["Patrick Logan"], "steps": ["killed", "parents"]}}
+{"form": "t-chain2-082", "style": "chatty", "q": "so Patrick Logan doesn't make it out alive, and what I want to know is who the mom and dad of his killer are?", "spans": {"people": ["Patrick Logan"], "steps": ["killer", "mom and dad"]}}
+{"form": "t-chain2-082", "style": "terse", "q": "patrick logan killer parents", "spans": {"people": ["patrick logan"], "steps": ["killer", "parents"]}}
+{"form": "t-chain2-082", "style": "reworded", "q": "Patrick Logan was killed by someone; which people are that someone's mother or father?", "spans": {"people": ["Patrick Logan"], "steps": ["killed by", "mother or father"]}}
+{"form": "t-chain2-082", "style": "casual-names", "q": "who are the parents of patrick's killer?", "spans": {"people": ["patrick"], "steps": ["killer", "parents"]}}
+{"form": "t-chain2-082", "style": "free", "q": "Find whoever killed Patrick Logan and tell me who their folks are.", "spans": {"people": ["Patrick Logan"], "steps": ["killed", "folks"]}}
+{"form": "t-chain2-090", "style": "plain", "q": "Who else is a parent of Katherine Mayfair's children?", "spans": {"people": ["Katherine Mayfair"], "steps": ["children", "parent"]}}
+{"form": "t-chain2-090", "style": "chatty", "q": "ok so besides Katherine Mayfair herself, who are the parents of her kids, counting step and adoptive parents too?", "spans": {"people": ["Katherine Mayfair"], "steps": ["kids", "parents"]}}
+{"form": "t-chain2-090", "style": "terse", "q": "katherine mayfair children other parents", "spans": {"people": ["katherine mayfair"], "steps": ["children", "parents"]}}
+{"form": "t-chain2-090", "style": "reworded", "q": "Which people, apart from Katherine Mayfair, are mother or father to a child of hers?", "spans": {"people": ["Katherine Mayfair"], "steps": ["child", "mother or father to"]}}
+{"form": "t-chain2-090", "style": "casual-names", "q": "who are the parents of kathy's kids?", "spans": {"people": ["kathy"], "steps": ["kids", "parents"]}}
+{"form": "t-chain2-090", "style": "free", "q": "Katherine Mayfair has kids. Who are those kids' moms and dads, other than her?", "spans": {"people": ["Katherine Mayfair"], "steps": ["kids", "moms and dads"]}}
