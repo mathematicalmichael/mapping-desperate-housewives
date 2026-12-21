@@ -1171,7 +1171,10 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
         const starts = Math.min(...c.used);
         // A kind word between the two is a step of its own: before the clause of the
         // reference when that is a later clause, else before the reference.
-        const hi = clauseStart(starts) > span.end ? clauseStart(starts) : starts;
+        // "her dates, who killed them": a verb after the word that asks has the
+        // reference for its object, and is read with it.
+        const asks = toks.findIndex((t, k) => k >= span.end && k < starts && !t.kind && !t.inMention && QUESTION_WORDS.has(t.word));
+        const hi = clauseStart(starts) > span.end ? clauseStart(starts) : asks >= 0 ? asks : starts;
         const before = looseAt(new Set([...used, ...c.used]), span, Math.max(lo, span.end), hi);
         const last = steps[steps.length - 1];
         if (ref.kind === undefined) {

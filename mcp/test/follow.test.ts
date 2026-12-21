@@ -551,6 +551,12 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["name the housewives who lacked a marriage", form({ start: "housewife", steps: "marriage", show: "none" })],
     ["which villains steered clear of marriage in season 2", form({ start: "antagonist", steps: "marriage", show: "none", seasons: 2 })],
     ["which housewives avoided affairs", form({ start: "housewife", steps: "affairs", show: "none" })],
+    // a verb after the word that asks has "them" after it for its object
+    ["Ada Vale's dates, who killed them", form({ start: "Ada Vale", steps: "dates, killed by" })],
+    ["Ada Vale's dates, who did they kill", form({ start: "Ada Vale", steps: "dates, victims" })],
+    ["Ada Vale's kids, who hired them", form({ start: "Ada Vale", steps: "kids, boss" })],
+    ["Ada Vale's dates, who was killed by them", form({ start: "Ada Vale", steps: "dates, victims" })],
+    ["of the people Ada Vale went out with, who ended up murdering any of them", form({ start: "Ada Vale", steps: "went out with, killed by" })],
     // a clause with two auxiliaries is a step as one with one is
     ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
     ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],

@@ -3664,7 +3664,8 @@
         for (const ref of references(span.end)) {
           const c = chainAt(toks, ref.thing);
           const starts = Math.min(...c.used);
-          const hi = clauseStart(starts) > span.end ? clauseStart(starts) : starts;
+          const asks = toks.findIndex((t, k) => k >= span.end && k < starts && !t.kind && !t.inMention && QUESTION_WORDS.has(t.word));
+          const hi = clauseStart(starts) > span.end ? clauseStart(starts) : asks >= 0 ? asks : starts;
           const before = looseAt(new Set([...used, ...c.used]), span, Math.max(lo, span.end), hi);
           const last = steps[steps.length - 1];
           if (ref.kind === undefined) {
