@@ -11,8 +11,8 @@
     groups: {
       child: "child children kid kids teen teens teenager teenagers son sons daughter daughters",
       antagonist: "antagonist antagonists villain villains baddie baddies bad enemy enemies criminal criminals killer killers",
-      spouse: "spouse spouses husband husbands wife wives partner partners",
-      housewife: "housewife housewives main lead leads protagonist protagonists",
+      spouse: "spouse spouses husband husbands partner partners",
+      housewife: "housewife housewives wife wives main lead leads protagonist protagonists",
       neighbor: "neighbor neighbors neighbour neighbours resident residents",
       romance: "romance romances lover lovers boyfriend boyfriends girlfriend girlfriends",
       family: "family families relative relatives parent parents",
