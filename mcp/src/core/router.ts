@@ -1469,6 +1469,14 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
     if (s >= 2 && toks[s - 1]!.word === "of" && QUANTIFIERS.has(toks[s - 2]!.word) && toks[s - 3]?.word !== "which") s -= 2;
     thing = { start: s, end: at + 1, possessive: toks[at]!.possessive };
   }
+  // "the kids and the villains", "housewives or neighbors": a word for another group joined
+  // to the group names two groups, and no form here asks about two.
+  if (thing && ["and", "or"].includes(toks[thing.end]?.word ?? "")) {
+    let j = thing.end + 1;
+    while (ARTICLES.has(toks[j]?.word ?? "")) j++;
+    const other = toks[j] && !toks[j]!.inMention && !toks[j]!.less && !pronoun(j) ? toGroup(toks[j]!.core, groups) : undefined;
+    if (other && other !== group) return undefined;
+  }
   const chain = thing ? chainAt(toks, thing) : { steps: [] as string[], used: new Set<number>() };
   const used = new Set(chain.used);
   if (gi >= 0) used.add(phrases.find((p) => p.start <= gi && gi < p.end)?.start ?? gi);

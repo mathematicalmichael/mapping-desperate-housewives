@@ -333,7 +333,7 @@ Such a word is the group when it is a possessive, follows "which", is what "of" 
 "The show's villains", "the series' leading women": whose they are in that sense narrows nothing, and the words are passed over as an article is.
 A group word that leads the question is what is asked for ("villains who never married") unless the word that asks comes after the kind said of it: "the villains were killed by which characters", "neighbors dated who".
 "Any housewife" and "some villain" are the group, as "a housewife" is.
-Two group words joined by "and" or "or" are two groups, neither said of the other, whichever comes first: "the villains or the kids" is handed back.
+Two group words joined by "and" or "or" are two groups, neither said of the other, whichever comes first: "the villains or the kids" is handed back, and so is a kind asked of the two ("who did the kids and the villains kill", "which kids or villains never married").
 After one kind of a type, the word for the whole type adds nothing: "everyone the housewives answered to at a job" asks for their bosses.
 "A villain" is the group where it is the subject of a verb: "everybody a villain killed", "whoever a villain has worked for".
 It is the group too where a role is said of it: "who had a villain as a former spouse", "who has a villain for a mother or father", "whose husband or wife was a villain"; the question then asks for the other end of that role from the group.

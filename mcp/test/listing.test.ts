@@ -50,6 +50,10 @@ describe("words about the list itself name no topic", () => {
     // Two groups joined by "and" or "or" are neither said of the other.
     ["which characters were the villains or the kids", search("villains kids")],
     ["who are the kids and the villains", search("kids villains")],
+    // and so they are when a kind is asked of them: no form asks about two groups
+    ["who did the kids and the villains kill", search("kids villains kill")],
+    ["which kids or villains never married", search("kids villains never married")],
+    ["how many friends do the housewives and the neighbors have", search("many friends housewives neighbors")],
     // "by whom" after what was asked asks for the second person too.
     ["which characters were slain, and by whom", relationships({ kind: "slain" })],
     ["which characters got bumped off, and by who", relationships({ kind: "bumped off" })],

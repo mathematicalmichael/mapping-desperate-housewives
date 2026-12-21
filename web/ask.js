@@ -3985,6 +3985,14 @@
         s -= 2;
       thing = { start: s, end: at + 1, possessive: toks[at].possessive };
     }
+    if (thing && ["and", "or"].includes(toks[thing.end]?.word ?? "")) {
+      let j = thing.end + 1;
+      while (ARTICLES.has(toks[j]?.word ?? ""))
+        j++;
+      const other = toks[j] && !toks[j].inMention && !toks[j].less && !pronoun(j) ? toGroup(toks[j].core, groups) : undefined;
+      if (other && other !== group)
+        return;
+    }
     const chain = thing ? chainAt(toks, thing) : { steps: [], used: new Set };
     const used = new Set(chain.used);
     if (gi >= 0)
