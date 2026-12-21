@@ -111,6 +111,9 @@ Which words count is decided on the question itself, not on what was said before
   "The neighbors in season 2, who are they?" lists the neighbors, and there every word counts as before.
   What a question can name is a group, a kind of relationship, or people at large ("which characters", "everyone").
 
+A group may be said in more than one word, and then the words together are the group and none of them a topic: "who are the bad guys".
+Those phrases are the dataset's, so the schema lists them (`group_phrases`), as it lists the phrases for a kind.
+
 Some phrases name no topic either, and a question made of them and of a group or a kind still asks for a list.
 They are four short lists in `router.ts`, matched as whole phrases, so "which weddings took place" is a list and "who took the kids" is a search.
 

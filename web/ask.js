@@ -20,6 +20,10 @@
       outsider: "outsider outsiders other others",
       narrator: "narrator narrators"
     },
+    group_phrases: {
+      antagonist: ["bad guys"],
+      housewife: ["desperate housewives"]
+    },
     types: [
       "family",
       "romantic",
@@ -1246,7 +1250,7 @@
   var ANY_KIND = new Set(ANY_WORDS.map(stem));
   function vocabularyStem(word) {
     const s = stem(word.toLowerCase());
-    return KIND_BY_WORD.has(s) || ROLE_BY_WORD.has(s) || GROUP_BY_WORD.has(s) || ANY_KIND.has(s) || TAKES_KIND_BEFORE.has(s) || PHRASE_STEMS.has(s) && !isStopword(word.toLowerCase()) ? s : undefined;
+    return KIND_BY_WORD.has(s) || ROLE_BY_WORD.has(s) || GROUP_BY_WORD.has(s) || ANY_KIND.has(s) || TAKES_KIND_BEFORE.has(s) || (PHRASE_STEMS.has(s) || GROUP_PHRASE_STEMS.has(s)) && !isStopword(word.toLowerCase()) ? s : undefined;
   }
   function formsOf(word) {
     const w = word.toLowerCase();
@@ -1286,7 +1290,8 @@
       SCHEMA.questions.whole_kind,
       SCHEMA.questions.takes_kind_before ?? "",
       ...ANY_WORDS,
-      ...[...SCHEMA.terms, ...SCHEMA.roles].flatMap((t) => t.phrases ?? []).flatMap((p) => words(p)).filter((w) => !isStopword(w))
+      ...[...SCHEMA.terms, ...SCHEMA.roles].flatMap((t) => t.phrases ?? []).flatMap((p) => words(p)).filter((w) => !isStopword(w)),
+      ...GROUP_PHRASE_WORDS
     ].flatMap((ws) => ws.split(/\s+/).filter(Boolean)).flatMap(formsOf));
     const w = word.toLowerCase();
     return forms.has(w) ? vocabularyStem(w) : undefined;
@@ -1387,6 +1392,14 @@
   for (const [g, ws] of GROUPS)
     for (const w of ws.split(" "))
       GROUP_BY_WORD.set(stem(w), g);
+  var GROUP_PHRASES = Object.entries(SCHEMA.group_phrases ?? {}).flatMap(([group, phrases]) => phrases.map((p) => ({ stems: words(p).map(stem), group }))).sort((a, b) => b.stems.length - a.stems.length);
+  var GROUP_PHRASE_WORDS = Object.values(SCHEMA.group_phrases ?? {}).flat().flatMap((p) => words(p)).filter((w) => !isStopword(w));
+  var GROUP_PHRASE_STEMS = new Set(GROUP_PHRASE_WORDS.map(stem));
+  reads(GROUP_PHRASE_WORDS);
+  var groupPhraseAt = (stems, i) => GROUP_PHRASES.find((p) => p.stems.every((s, k) => stems[i + k] === s));
+  function groupPhraseLength(ws, i) {
+    return groupPhraseAt(ws.map(stem), i)?.stems.length ?? 0;
+  }
   var KIND_WORDS = KINDS.flatMap((k) => k.words.split(" "));
   var PLAIN_FORMS = new Set(KIND_WORDS.filter((w) => !/(ed|ings?)$/.test(w)).map(stem));
   var VERB_STEMS = new Set(KIND_WORDS.filter((w) => /(ed|ing)$/.test(w)).map(stem).filter((w) => PLAIN_FORMS.has(w)));
@@ -1403,6 +1416,11 @@
       return;
     const toks = words(v).map(stem);
     const knownByStem = new Map([...known].map((g) => [stem(g.toLowerCase()), g]));
+    for (let i = 0;i < toks.length; i++) {
+      const phrase = groupPhraseAt(toks, i);
+      if (phrase)
+        return phrase.group;
+    }
     for (const t of toks) {
       const hit = knownByStem.get(t) ?? GROUP_BY_WORD.get(t);
       if (hit)
@@ -3391,6 +3409,13 @@
         if (what === "pairs")
           pairs = true;
         i += n;
+        continue;
+      }
+      const together = groupPhraseLength(ws, i);
+      if (together) {
+        const text = ws.slice(i, i + together).join(" ");
+        named.push({ text, group: toGroup(text, groups), kind: undefined, whole: false, bare: false });
+        i += together;
         continue;
       }
       const run = phraseLength(ws, i);

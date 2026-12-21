@@ -126,3 +126,23 @@ describe("a word that names a group and a kind both", () => {
     expect(routeByRules(kg, "kids and teens in season 2")).toEqual(characters({ group: "kids", season: 2 }));
   });
 });
+
+describe("a group said in more than one word", () => {
+  // The schema lists the phrases (group_phrases); these two are the show's own.
+  test.each([
+    ["Who are the bad guys?", characters({ group: "bad guys" })],
+    ["who is the bad guy in season 3", characters({ group: "bad guy", season: 3 })],
+    ["which of the desperate housewives turn up in season 2?", characters({ group: "desperate housewives", season: 2 })],
+  ])("%s", (question, expected) => {
+    expect(routeByRules(kg, question)).toEqual(expected);
+  });
+
+  test("the phrase, not its words", () => {
+    expect(routeByRules(kg, "who are the good guys")).toEqual(search("good guys"));
+    expect(routeByRules(kg, "who is desperate in season 2")).toEqual(search("desperate", 2));
+  });
+
+  test("a mistyped word of the phrase is read as that word", () => {
+    expect(routeByRules(kg, "who are the bad guyys")).toEqual([{ name: "list_characters", arguments: { group: "bad guys" }, respelt: [{ typed: "guyys", read: "guys" }] }]);
+  });
+});

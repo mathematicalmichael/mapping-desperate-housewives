@@ -16,7 +16,7 @@ import { respell, type Spelt } from "./spelling.ts";
 import { callTool, trustworthy } from "./tools.ts";
 import type { Character, KnowledgeGraph, ToolCall } from "./types.ts";
 import { SCHEMA, formerOf, wordList } from "./schema.ts";
-import { IN_LAW, inPeriod, inflected, isStopword, looseSeasonWord, namesPeople, otherEnd, phraseLength, rolePhrase, roleWord, seasonsInText, seasonsText, stem, takesKindBefore, toGroup, toKind, words } from "./vocab.ts";
+import { IN_LAW, groupPhraseLength, inPeriod, inflected, isStopword, looseSeasonWord, namesPeople, otherEnd, phraseLength, rolePhrase, roleWord, seasonsInText, seasonsText, stem, takesKindBefore, toGroup, toKind, words } from "./vocab.ts";
 
 /** Words that mean "list them" rather than naming a topic to search for. */
 const LISTING_WORDS = ["cast", "everyone", "everybody", "people", "new", "appear", "appears", "appeared", "introduced", "name", "names"];
@@ -1022,6 +1022,14 @@ function listCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
       if (what === "so") so = true;
       if (what === "pairs") pairs = true;
       i += n;
+      continue;
+    }
+    // "the bad guys": a group said in more than one word, which the schema lists too.
+    const together = groupPhraseLength(ws, i);
+    if (together) {
+      const text = ws.slice(i, i + together).join(" ");
+      named.push({ text, group: toGroup(text, groups), kind: undefined, whole: false, bare: false });
+      i += together;
       continue;
     }
     // "went out with", "works for": the schema's phrases, which name a kind together.

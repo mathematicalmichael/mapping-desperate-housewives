@@ -17,6 +17,10 @@
     "outsider": "outsider outsiders other others",
     "narrator": "narrator narrators"
   },
+  "group_phrases": {
+    "antagonist": ["bad guys"],
+    "housewife": ["desperate housewives"]
+  },
   "types": [
     "family",
     "romantic",

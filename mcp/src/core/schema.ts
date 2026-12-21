@@ -59,6 +59,8 @@ export interface RoleDef {
 interface Schema {
   period: { name: string; first: number; last: number };
   groups: Record<string, string>;
+  /** A group said in more than one word, under the group's name: "bad guys". */
+  group_phrases?: Record<string, string[]>;
   types: string[];
   kinds: Record<string, KindDef>;
   terms: TermDef[];

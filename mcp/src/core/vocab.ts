@@ -510,7 +510,7 @@ const ANY_KIND = new Set(ANY_WORDS.map(stem));
  *  any other word. */
 export function vocabularyStem(word: string): string | undefined {
   const s = stem(word.toLowerCase());
-  return KIND_BY_WORD.has(s) || ROLE_BY_WORD.has(s) || GROUP_BY_WORD.has(s) || ANY_KIND.has(s) || TAKES_KIND_BEFORE.has(s) || (PHRASE_STEMS.has(s) && !isStopword(word.toLowerCase())) ? s : undefined;
+  return KIND_BY_WORD.has(s) || ROLE_BY_WORD.has(s) || GROUP_BY_WORD.has(s) || ANY_KIND.has(s) || TAKES_KIND_BEFORE.has(s) || ((PHRASE_STEMS.has(s) || GROUP_PHRASE_STEMS.has(s)) && !isStopword(word.toLowerCase())) ? s : undefined;
 }
 
 /** The forms a listed word is written in: itself, its plural, and for a verb (a word
@@ -548,7 +548,7 @@ let forms: Set<string> | undefined;
 export function vocabularyForm(word: string): string | undefined {
   forms ??= new Set(
     [...KINDS.map((k) => k.words), ...ROLES.map(([ws]) => ws), ...GROUPS.map(([, ws]) => ws), SCHEMA.questions.whole_kind, SCHEMA.questions.takes_kind_before ?? "", ...ANY_WORDS,
-      ...[...SCHEMA.terms, ...SCHEMA.roles].flatMap((t) => t.phrases ?? []).flatMap((p) => words(p)).filter((w) => !isStopword(w))]
+      ...[...SCHEMA.terms, ...SCHEMA.roles].flatMap((t) => t.phrases ?? []).flatMap((p) => words(p)).filter((w) => !isStopword(w)), ...GROUP_PHRASE_WORDS]
       .flatMap((ws) => ws.split(/\s+/).filter(Boolean)).flatMap(formsOf),
   );
   const w = word.toLowerCase();
@@ -670,6 +670,21 @@ const GROUPS: [group: string, words: string][] = Object.entries(SCHEMA.groups);
 const GROUP_BY_WORD = new Map<string, string>();
 for (const [g, ws] of GROUPS) for (const w of ws.split(" ")) GROUP_BY_WORD.set(stem(w), g);
 
+/** A group said in more than one word ("the bad guys"): no one word of it need say so,
+ *  and the words together are the group and no topic. The schema lists them. */
+const GROUP_PHRASES: { stems: string[]; group: string }[] = Object.entries(SCHEMA.group_phrases ?? {})
+  .flatMap(([group, phrases]) => phrases.map((p) => ({ stems: words(p).map(stem), group })))
+  .sort((a, b) => b.stems.length - a.stems.length);
+const GROUP_PHRASE_WORDS = Object.values(SCHEMA.group_phrases ?? {}).flat().flatMap((p) => words(p)).filter((w) => !isStopword(w));
+const GROUP_PHRASE_STEMS = new Set(GROUP_PHRASE_WORDS.map(stem));
+reads(GROUP_PHRASE_WORDS);
+const groupPhraseAt = (stems: string[], i: number) => GROUP_PHRASES.find((p) => p.stems.every((s, k) => stems[i + k] === s));
+
+/** How many of the words from `i` on make a group's phrase of the schema: 0 when none do. */
+export function groupPhraseLength(ws: string[], i: number): number {
+  return groupPhraseAt(ws.map(stem), i)?.stems.length ?? 0;
+}
+
 // ---- what sort of word a kind word is ----
 //
 // The schema lists the words; these two tell, from the lists and the word's ending, how a
@@ -704,6 +719,10 @@ export function toGroup(v: unknown, known: Iterable<string> = []): string | unde
   if (typeof v !== "string") return undefined;
   const toks = words(v).map(stem);
   const knownByStem = new Map([...known].map((g) => [stem(g.toLowerCase()), g]));
+  for (let i = 0; i < toks.length; i++) {
+    const phrase = groupPhraseAt(toks, i);
+    if (phrase) return phrase.group;
+  }
   for (const t of toks) {
     const hit = knownByStem.get(t) ?? GROUP_BY_WORD.get(t);
     if (hit) return hit;
