@@ -11,7 +11,7 @@
 # in train/out/cache/. No GPU is needed; on a machine with many cores, as a job:
 #   lightning job run --machine CPU_X_16 --reuse-snapshot=false score-1 \
 #     "cd mapping-desperate-housewives && ./train/score.sh closed-e12 closed-e12-r64"
-# The test split is never scored here.
+# ONLY=swap runs just the fit on the name-swapped copies. The test split is never scored here.
 set -e
 cd "$(dirname "$0")/.."
 export PATH="$HOME/.bun/bin:$PATH"
@@ -26,6 +26,12 @@ for name in "$@"; do
     train/cactus.sh build --lora "$out/$name.safetensors" --out "$out/$name.cact" 2>&1 | grep -E "wrote|rror" || true
   fi
   echo "== $name ($variant labelling, $jobs processes) $(date -u +%H:%M:%S)"
+  # The same questions with invented names in place of the show's (train/swap.py), if written.
+  if [ -f "$out/$variant-swap.meta.jsonl" ]; then
+    bun train/fit.ts --weights "$out/$name.cact" --variant "$variant-swap" --jobs "$jobs" > "$out/fit.$name.swap.txt" 2>&1 || echo "fit on swapped names failed for $name"
+    echo "-- names swapped"; grep -E "^== |exactly" "$out/fit.$name.swap.txt" || true
+  fi
+  [ "$ONLY" = swap ] && continue
   bun train/fit.ts --weights "$out/$name.cact" --variant "$variant" --jobs "$jobs" > "$out/fit.$name.txt" 2>&1 || echo "fit failed for $name"
   grep -E "^== |exactly" "$out/fit.$name.txt" || true
   bun train/bench.ts --weights "$out/$name.cact" --tools "$out/$variant.tools.json" --split dev --jobs "$jobs" > "$out/bench.$name.dev.txt" 2>&1 || echo "bench failed for $name"
