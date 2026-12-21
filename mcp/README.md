@@ -183,7 +183,7 @@ The rules read a question into the form by a closed set of signs (`formCall` in 
 | "how many" | `count` | "how many kids does Lynette have" |
 | "most", "fewest"; a word of size said of a number; a comparative between two names or against everyone | `rank` | "who had the most affairs", "who has the largest number of friends", "who has more enemies, Bree or Susan", "who dated more people than anyone else" |
 | with two or more names: "both", "in common", "share", "the same", "each", "all three"; or the same word before each name | `common` | "who do Susan and Edie both know", "who is connected to Susan and to Edie" |
-| "never", "no", "without", of a group or of everyone | `none` | "which housewives never had an affair" |
+| of a group or of everyone: "never", "no", "without", "nobody", "zero"; "not" or "n't" before the kind word; "-less" on it | `none` | "which housewives never had an affair", "which villains didn't kill anyone", "childless villains" |
 | a group word, or no name at all | the start set | "the housewives' husbands" |
 | a group and one kind said of it, in a question that asks who and not which of the group | the group's people at the other end | "who did the villains kill", "who works for any of the housewives" |
 | a group word and then a word that names people, with nothing else | the same | "villains victims" |
@@ -193,6 +193,8 @@ Such a word is the group when it is a possessive, follows "which", is what "of" 
 "One of the kids" and "any of the kids" are the kids.
 With no one named, "them" and "they" stand for the group word said last before them ("the show had scary villains, so which of them killed the most people").
 The group is looked for after the word that opens the question first, and the kind asked about is the first one said after that word.
+The question opens at the first question word that begins a clause ("romance isn't what they are known for, but which of them ..." opens at "which").
+"Not" and "n't" ask for none only there, before any kind word that is a verb: "who did the housewives date, just dating, not affairs" is a list.
 A question whose answer would be members of the group, with no "most", "never" or "how many" to say how, is left to the search ("which villains killed someone"), and so is one where "most" or "never" is asked of someone other than the group ("who never worked for the housewives").
 
 Which end of a directed kind is asked for comes from where the words stand:

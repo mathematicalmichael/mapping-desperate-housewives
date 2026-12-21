@@ -374,6 +374,28 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     // who has none
     ["which kids never had an affair", form({ start: "child", steps: "affair", show: "none" })],
     ["who has no enemies in season 1", form({ steps: "enemies", show: "none", seasons: 1 })],
+    // other words for none: "nobody", "zero", and "-less" on a kind word
+    ["villains who dated nobody", form({ start: "antagonist", steps: "dated", show: "none" })],
+    ["villains with zero kills", form({ start: "antagonist", steps: "victims", show: "none" })],
+    ["which housewives are childless", form({ start: "housewife", steps: "child", show: "none" })],
+    ["friendless villains", form({ start: "antagonist", steps: "friend", show: "none" })],
+    ["neighbors nobody worked for", form({ start: "neighbor", steps: "employees", show: "none" })],
+    ["among the villains, who is nobody's parent", form({ start: "antagonist", steps: "children", show: "none" })],
+    // "not" and "n't" before the kind word, where the question is asked
+    ["which villains didn't kill anyone", form({ start: "antagonist", steps: "victims", show: "none" })],
+    ["which of the housewives don't have any kids", form({ start: "housewife", steps: "kids", show: "none" })],
+    ["who among the kids is not married to anyone", form({ start: "child", steps: "married", show: "none" })],
+    ["which kids isnt married", form({ start: "child", steps: "married", show: "none" })],
+    ["who doesn't have any enemies", form({ steps: "enemies", show: "none" })],
+    // "having killed" is not a passive
+    ["which of the neighbors are not on record as having killed anybody", form({ start: "neighbor", steps: "victims", show: "none" })],
+    // a "not" before the question opens, or after its kind word, is not said of it
+    ["not every villain is a killer, so which of the villains didn't kill anybody", form({ start: "antagonist", steps: "victims", show: "none" })],
+    ["not counting affairs, who has the most enemies", form({ steps: "enemies", show: "rank" })],
+    ["who has the most enemies, not counting family", form({ steps: "enemies", show: "rank" })],
+    ["who did the housewives date in season 2, just dating, not affairs", form({ start: "housewife", steps: "date", seasons: 2 })],
+    // the question opens at the question word that begins a clause
+    ["romance isn't what the villains are known for, but which of them never married", form({ start: "antagonist", steps: "married", show: "none" })],
     // a group to start from
     ["the kids' parents", form({ start: "child", steps: "parents" })],
     ["the parents of the villains", form({ start: "antagonist", steps: "parents" })],
@@ -464,6 +486,8 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     // Under "most" or "never", the group is not the one asked about.
     ["who never worked for the housewives", "search_story"],
     ["who did the housewives date the most", "search_story"],
+    // "not" after a kind word that is a verb is said of something else.
+    ["which villains killed but didn't marry", "search_story"],
     // Not a question about who.
     ["what do the housewives think about marriage", "search_story"],
     // A kind word from before the question opened is not said of the group.
