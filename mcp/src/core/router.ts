@@ -246,6 +246,10 @@ const LIVED = new Set(["went", "go", "goes", "going", "gone", "been", "got", "ge
  *      spouse, by divorce, of ...", "friends through work".
  *    - The same kind again after "as", when a verb has said it: "who did Gus work for as
  *      an employee" says Gus's end of what "work for" asked for.
+ *    - Examples: every kind word after "including", once a kind has been said. "The
+ *      kids of the housewives, including step-kids and adopted ones" asks for the kids,
+ *      and the tool's kind already holds the examples or it does not; either way they
+ *      are no further step.
  *    - A verb that names only the type, with a noun for one kind of that type said
  *      with it: "worked alongside as colleagues", "worked with the most coworkers". The
  *      noun is the kind and the verb adds nothing. Not where the noun is someone's
@@ -273,6 +277,9 @@ function describing(toks: Tok[]): Tok[] {
     // "one of the kids as a parent" is not this: there "as" follows the people themselves.
     if (before && !namesPeople(before.text) && a?.kinds && b?.kinds && String(a.kinds) === String(b.kinds)) clear(said);
   }
+  // Examples of what has been said: every kind word after "including", to the end.
+  const from = toks.findIndex((t, i) => plain(t) && t.word === "including" && toks.slice(0, i).some((x) => x.kind && !x.inMention));
+  if (from >= 0) phrasesOf(toks).filter((p) => p.start > from).forEach(clear);
   const phrases = phrasesOf(toks);
   phrases.forEach((verb, n) => {
     const noun = phrases[n + 1];
@@ -1195,7 +1202,7 @@ reads([
   ...LISTING_WORDS, ...PASSIVE, ...PERFECT, ...OPENING_VERBS, ...ONE_TIE, ...BIGGEST, ...SMALLEST, ...BIGGER, ...SMALLER, ...NUMBER, ...EVERYONE, ...NONE,
   ...BEFORE_A_NAME, ...SEVERAL, ...ARTICLES, ...AUXILIARY, ...LIGHT, ...PERSON_WORDS, ...SOMEONE, ...QUANTIFIERS, ...RELATIVE, ...PREPOSITIONS,
   ...PRONOUNS.keys(), ...THEY.keys(), ...DEMONSTRATIVES, ...QUESTION_WORDS, ...OPENERS, ...SPOKEN_OF, ...FURTHER,
-  ..."most fewest least many than both common mutual same share shares shared each other single among with without whose out not children people men women during".split(" "),
+  ..."most fewest least many than both common mutual same share shares shared each other single among with without whose out not children people men women during including".split(" "),
   // Of the phrases that name no topic, the words that are not filler anywhere else:
   // "snow" is not "show" mistyped because "show up" is listed.
   ...AT_LARGE, ...Object.values(NO_TOPIC).flat(2).filter((w) => !isStopword(w)),

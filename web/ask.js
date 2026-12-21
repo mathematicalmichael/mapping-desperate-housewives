@@ -2815,6 +2815,9 @@
       if (before && !namesPeople(before.text) && a?.kinds && b?.kinds && String(a.kinds) === String(b.kinds))
         clear(said);
     }
+    const from = toks.findIndex((t, i) => plain(t) && t.word === "including" && toks.slice(0, i).some((x) => x.kind && !x.inMention));
+    if (from >= 0)
+      phrasesOf(toks).filter((p) => p.start > from).forEach(clear);
     const phrases = phrasesOf(toks);
     phrases.forEach((verb, n) => {
       const noun = phrases[n + 1];
@@ -3591,7 +3594,7 @@
     ...OPENERS,
     ...SPOKEN_OF,
     ...FURTHER,
-    ..."most fewest least many than both common mutual same share shares shared each other single among with without whose out not children people men women during".split(" "),
+    ..."most fewest least many than both common mutual same share shares shared each other single among with without whose out not children people men women during including".split(" "),
     ...AT_LARGE,
     ...Object.values(NO_TOPIC).flat(2).filter((w) => !isStopword(w))
   ]);

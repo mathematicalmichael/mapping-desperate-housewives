@@ -71,3 +71,18 @@ describe("an in-law word counts where the question says it", () => {
     expect(routeByRules(kg, "counting in-laws and all the rest, how many relatives does Ada Vale have?")).toEqual(follow({ start: "Ada Vale", steps: "relatives", show: "count" }));
   });
 });
+
+describe("kind words after \"including\" are examples of the step already said", () => {
+  test.each([
+    ["who are the kids of the housewives, including step-kids and adopted ones?", follow({ start: "housewife", steps: "kids" })],
+    ["How many people are family to Ada Vale, including spouses and in-laws?", follow({ start: "Ada Vale", steps: "family", show: "count" })],
+    ["who are Ada Vale's relatives including in-laws", of("Ada Vale", "relatives")],
+    ["who are the friends of Ada Vale's kids, including neighbors", follow({ start: "Ada Vale", steps: "kids, friends" })],
+  ])("%s", (question, expected) => {
+    expect(routeByRules(kg, question)).toEqual(expected);
+  });
+
+  test("with no kind said before it, what follows is the kind", () => {
+    expect(routeByRules(kg, "who is close to Ada Vale, including friends")).toEqual(of("Ada Vale", "friends"));
+  });
+});
