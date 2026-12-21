@@ -2,7 +2,7 @@
 
     train/cactus.sh --python train/finetune.py FILE.jsonl --out ADAPTER.safetensors
         [--epochs 3] [--lr 1e-4] [--lora-rank 16] [--lora-alpha 32] [--batch-size 16]
-        [--max-len 1024] [--val-split 0.05] [--seed 0] [--save-epochs 4,8] [--score]
+        [--max-len 1024] [--val-split 0.05] [--seed 0] [--variation 0] [--save-epochs 4,8] [--score]
 
 `cactus finetune` builds its training step with the learning-rate schedule written into
 it, so the program JAX compiles for the GPU (about twenty minutes) differs for every
@@ -18,6 +18,9 @@ decay, gradients clipped at 1, warm-up then cosine decay), the order of the rand
 and the adapter file. With the same seed it holds back the same examples and visits the
 rest in the same order as `cactus finetune`, so the two can be compared run for run.
 
+--variation N trains the same recipe another time: the same examples are held back (the
+seed decides those), and the adapter's start and the order of the examples are drawn
+afresh. Two such models are what "do two trainings agree" is asked of.
 --save-epochs also writes the adapter as it stood after those epochs (ADAPTER.e4.safetensors).
 --program-id prints a hash of the step's program and stops, without compiling it: two
 runs that print the same hash on the same kind of machine share one compiled copy.
@@ -44,6 +47,7 @@ def main():
     ap.add_argument("--max-len", type=int, default=1024)
     ap.add_argument("--val-split", type=float, default=0.05)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--variation", type=int, default=0)
     ap.add_argument("--save-epochs", default="")
     ap.add_argument("--score", action="store_true")
     ap.add_argument("--program-id", action="store_true")
@@ -81,7 +85,7 @@ def main():
     paths = ft.lora_target_paths(params)
     scale = args.lora_alpha / args.lora_rank
     rng = np.random.default_rng(args.seed)
-    lora = ft.init_lora(params, paths, args.lora_rank, jax.random.PRNGKey(args.seed))
+    lora = ft.init_lora(params, paths, args.lora_rank, jax.random.PRNGKey(args.seed + 1000 * args.variation))
     emit("lora", f"rank {args.lora_rank}  alpha {args.lora_alpha:g}  {len(paths)} weight groups")
 
     n_val = min(int(len(seqs) * args.val_split), len(seqs) - 1)
@@ -94,6 +98,8 @@ def main():
         seqs, masks = seqs[n_val:], masks[n_val:]
         emit("holdout", f"{n_val} examples for validation")
 
+    if args.variation:
+        rng = np.random.default_rng(args.seed + 1000 * args.variation)
     batch, count = args.batch_size, len(seqs)
     steps_per_epoch = -(-count // batch)
     total_steps = args.epochs * steps_per_epoch
