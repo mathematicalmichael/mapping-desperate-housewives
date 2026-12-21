@@ -3725,6 +3725,12 @@
         const further = toks[the?.end ?? 0];
         if (the && (namesPeople(the.text) || owners(the)) && !(further && (further.inMention || !further.kind && (DEMONSTRATIVES.has(further.word) || THEY.has(further.word) || PRONOUNS.has(further.word)))))
           out.push({ thing: { start: i, end: the.end, possessive: the.possessive }, kind: the.text, definite: true });
+        if ((t.word === "the" || DEMONSTRATIVES.has(t.word)) && next && !next.kind && !next.inMention && HEADS.has(next.word)) {
+          const k = RELATIVE.has(toks[i + 2]?.word ?? "") && !toks[i + 2].kind ? i + 3 : i + 2;
+          const did = toks[k]?.word === "they" && !toks[k].kind ? phrases.find((p) => p.start === k + 1) : undefined;
+          if (did)
+            out.push({ thing: { start: i, end: did.end, possessive: false }, kind: did.text, definite: true });
+        }
         const [some, part] = [toks[i - 2], toks[i - 1]];
         const someOf = !!some && !!part && !some.kind && !some.inMention && (QUANTIFIERS.has(some.word) || PERSON_WORDS.has(some.word)) && SOME_OF.has(part.word);
         if (DEMONSTRATIVES.has(t.word) && someOf) {

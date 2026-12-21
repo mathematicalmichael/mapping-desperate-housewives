@@ -1197,6 +1197,13 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
       const further = toks[the?.end ?? 0];
       if (the && (namesPeople(the.text) || owners(the)) && !(further && (further.inMention || (!further.kind && (DEMONSTRATIVES.has(further.word) || THEY.has(further.word) || PRONOUNS.has(further.word))))))
         out.push({ thing: { start: i, end: the.end, possessive: the.possessive }, kind: the.text, definite: true });
+      // "the people they married", "the ones they work for": a word for people and what
+      // "they" did, where that is the step just taken, are the people it reached.
+      if ((t.word === "the" || DEMONSTRATIVES.has(t.word)) && next && !next.kind && !next.inMention && HEADS.has(next.word)) {
+        const k = RELATIVE.has(toks[i + 2]?.word ?? "") && !toks[i + 2]!.kind ? i + 3 : i + 2;
+        const did = toks[k]?.word === "they" && !toks[k]!.kind ? phrases.find((p) => p.start === k + 1) : undefined;
+        if (did) out.push({ thing: { start: i, end: did.end, possessive: false }, kind: did.text, definite: true });
+      }
       // "anyone in that lot", "any of those", "somebody on that list": after a word for
       // some of a group and its preposition, a demonstrative points back at the people
       // so far, whatever noun it has.

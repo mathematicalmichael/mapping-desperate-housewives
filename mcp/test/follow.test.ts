@@ -638,6 +638,12 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["Ada Vale's friends, then their dates, then the dates' parents.", form({ start: "Ada Vale", steps: "friends, dates, parents" })],
     ["Ada Vale's dates. Who are the dates' parents?", form({ start: "Ada Vale", steps: "dates, parents" })],
     ["Find Ben Vale's killer, then that killer's dates, then tell me those dates' parents.", form({ start: "Ben Vale", steps: "killer, dates, parents" })],
+    // a word for people and what "they" did, where that is the step just taken, are the people it reached
+    ["Ada Vale has children, they got married, so who did the people they married date?", form({ start: "Ada Vale", steps: "children, married, date" })],
+    ["Ada Vale has friends, and they work for some people. Who are the kids of the people they work for?", form({ start: "Ada Vale", steps: "friends, boss, kids" })],
+    ["Ada Vale has friends. They dated people. Who did those people they dated marry?", form({ start: "Ada Vale", steps: "friends, dated, marry" })],
+    // and where it is no step yet, it is one
+    ["Ada Vale has friends. Who did the people they dated marry?", form({ start: "Ada Vale", steps: "friends, dated, marry" })],
     // a demonstrative with a noun for several people taken together points back at the people so far
     ["Ada Vale has friends. What children does that group have?", form({ start: "Ada Vale", steps: "friends, children" })],
     ["Ada Vale has friends. Who are that bunch's bosses?", form({ start: "Ada Vale", steps: "friends, bosses" })],
