@@ -34,15 +34,15 @@ describe("how a relationship came about is not another step", () => {
 
 describe("a verb that names only the type takes its kind from the noun said with it", () => {
   test.each([
-    ["How many people has Ada Vale worked alongside as colleagues?", follow({ start: "Ada Vale", steps: "colleagues", show: "count" })],
-    ["Which of the housewives worked with the most coworkers?", follow({ start: "housewife", steps: "coworkers", show: "rank" })],
-    ["who has Gus worked with as a coworker", of("Gus", "coworker")],
+    ["How many people has Ada Vale worked among as colleagues?", follow({ start: "Ada Vale", steps: "colleagues", show: "count" })],
+    ["Which of the housewives worked among the most coworkers?", follow({ start: "housewife", steps: "coworkers", show: "rank" })],
+    ["who has Gus worked among as a coworker", of("Gus", "coworker")],
   ])("%s", (question, expected) => {
     expect(routeByRules(kg, question)).toEqual(expected);
   });
 
   test("not where the noun is someone's, which is a step from them", () => {
-    expect(routeByRules(kg, "who worked with Ada Vale's coworkers")).toEqual(follow({ start: "Ada Vale", steps: "coworkers, worked" }));
+    expect(routeByRules(kg, "who worked with Ada Vale's coworkers")).toEqual(follow({ start: "Ada Vale", steps: "coworkers, worked with" }));
   });
 });
 

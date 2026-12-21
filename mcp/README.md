@@ -36,13 +36,14 @@ bun src/cli.ts --tool follow_relationships start=Bree steps=husband,enemies seas
 | Tool | Arguments | Answers |
 | --- | --- | --- |
 | `relationships_of` | `character`, `kind`?, `season`? | Who one character is connected to: "Lynette's family", "who killed Martha Huber" |
-| `connection_between` | `first`, `second`, `season`? | How two characters are connected, directly or through others; with a season, only what holds between them in it |
+| `connection_between` | `first`, `second`, `kind`?, `season`? | How two characters are connected, directly or through others; with a season, only what holds between them in it; with a kind, a yes-or-no answer: what of that kind holds between them, or that nothing does |
 | `list_characters` | `group`?, `season`? | "the kids in season 2", "villains", "everyone in season 4" |
 | `list_relationships` | `kind`?, `season`? | Every relationship of a kind, with no character named: "all the affairs", "who got married in season 3" |
 | `search_story` | `text`, `season`?, `limit`? | Events and topics: "poisoned", "plane crash", "blackmail" |
 | `follow_relationships` | `start`?, `steps`?, `show`?, `seasons`?, `limit`? | What one lookup cannot: "who killed Bree's husband", "who had the most affairs", "who do Susan and Edie both know", "which housewives never had an affair" |
 
 Every argument is free text.
+The season is taken under either name, `season` or `seasons`, by every tool: a caller that learnt one name from one tool can use it on the next.
 Names can be nicknames, partial or misspelt (`Gaby`, `Mrs. McCluskey`, `orsen`); `kind` and `group` take ordinary words (`affair`, `married`, `dad`, `worked for`, `villains`) that `src/core/vocab.ts` maps onto the graph's vocabulary.
 The word tables themselves are data: `../data/schema.json`, which also tells the validator which kinds exist and which have a direction (see "Adapting this to another show" in the main README).
 That file is bound into the browser bundle when it is built, so run `make build` after editing it; the server and the CLI read it when they start.
@@ -188,6 +189,11 @@ Whatever is not understood in a season phrase is said and never dropped: "season
 The same goes for a word that makes a range or leaves a season out, when it stands beside a phrase that was read without it: "season 4 through the middle of the show" and "every season except the last" are said back as not understood.
 A count of seasons that names none is not a season either: "two seasons", or the slip "two season", is said back as not understood and is not read as season 2, while "season two", "two" alone and "the last two seasons" are read as before.
 A caller that guessed the argument sees it in `misread`.
+
+With a `kind`, `connection_between` answers a yes-or-no question about the two: "were Susan and Mike married" (`kind: married`) lists the marriages recorded between them, and "did Bree have an affair with Karl" lists the affair or says that none is recorded.
+The kind is read from either end, so `kind: mother` finds the record whichever of the two is named first, and the answer never falls back to a path through other people.
+What else is recorded between the two is counted in a note and not shown.
+The rules do not send a kind yet, and Needle is not offered the argument: it is there for a caller that reads the tool list, and for a tuned model's own tool definitions.
 
 `connection_between` takes a season too: "were Susan and Mike married in season 8" lists what holds between the two in season 8 and notes how many relationships in other seasons it left out.
 If nothing holds between them in the season but something does in others, it says which seasons and does not fall back to a path through other people.
@@ -370,22 +376,23 @@ A hyphen between two words that are each of the vocabulary stays ("ex-husband"),
 ### A kind that was not read
 
 A question that names someone and says no kind the rules read is answered with every kind of relationship: "tell me about Bree", "who is Susan connected to".
-That is right when no kind was said, and wrong when one was said in words the vocabulary lacks: "who did Bree befriend" would list her husbands and enemies too.
-So where such an answer is given and the question, from where it opens on, has words that nothing was read by, those words are said back: `Not understood, and left out of this answer: "befriend"`.
+That is right when no kind was said, and wrong when one was said in words the vocabulary lacks: "who did Bree mentor" would list her husbands and enemies too.
+So where such an answer is given and the question, from where it opens on, has words that nothing was read by, those words are said back: `Not understood, and left out of this answer: "mentor"`.
 A caller sees them in `unread`, and the benchmark counts the answer as abstained.
 
 | The question | The answer |
 | --- | --- |
-| names a kind the vocabulary lacks: "who are Bree's pals", "who is on friendly terms with Bree and with Susan alike" | every kind, with "pals" or "friendly", "terms" said back |
+| names a kind the vocabulary lacks: "who are Bree's bandmates", "who is on speaking terms with Bree and with Susan alike" | every kind, with "bandmates" or "speaking", "terms" said back |
 | is about something else: "who plays Susan Mayer", "what colour is Bree's hair" | every kind, with "plays" or "colour", "hair" said back |
 | asks for every kind: "who is connected to Bree in any way", "a relationship of some kind with both" | every kind, nothing said back |
 | has a kind that was read: "who are Bree's friends at the club" | that kind, nothing said back |
 
 Three classes of words are passed over here as they were before: the words that say "of any kind" ("kind", "sort", "type", "way", "manner", "whatever", "whatsoever", "somehow"), the words that say it holds of each one named ("alike", "equally", "likewise"), and what the speaker says of themselves ("I mean", "I'm wondering").
 Words before the question opens set the scene and are not counted.
+A word the schema has only inside a phrase is not read where the phrase is not said: "payroll" is read in "on the payroll of Bree" and said back in "on Bree's payroll".
 
-On the 7,476 training questions (`train/questions.jsonl`) 601 are answered with every kind, and 366 of those now say words back.
-Of the 366, 143 are labelled with a kind the rules did not read ("pals", "buddies", "offspring", "kin", "befriended") and 202 are not about relationships at all ("who plays Gabrielle Solis"); 21 did ask for every kind, in words such as "circle" and "contacts", and are the cost.
+When this was added, 601 of the 7,476 training questions then in `train/questions.jsonl` were answered with every kind, and 366 of those had words said back: 143 were labelled with a kind the rules did not read ("pals", "buddies", "offspring", "kin", "befriended"), 202 were not about relationships at all ("who plays Gabrielle Solis"), and 21 did ask for every kind, in words such as "circle" and "contacts", and were the cost.
+The kind words in the first group that a dictionary gives as synonyms of a term are in `../data/schema.json` since.
 
 ### Size
 
