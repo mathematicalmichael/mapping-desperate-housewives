@@ -186,6 +186,7 @@ The phrases are built from the `period` entry of `../data/schema.json` (its name
 
 Whatever is not understood in a season phrase is said and never dropped: "seasons 1 to 4 and 12" answers for seasons 1-4 with the note `"12" was not understood`, and "the early seasons" answers for every season and says the phrase was not read.
 The same goes for a word that makes a range or leaves a season out, when it stands beside a phrase that was read without it: "season 4 through the middle of the show" and "every season except the last" are said back as not understood.
+A count of seasons that names none is not a season either: "two seasons", or the slip "two season", is said back as not understood and is not read as season 2, while "season two", "two" alone and "the last two seasons" are read as before.
 A caller that guessed the argument sees it in `misread`.
 
 `connection_between` takes a season too: "were Susan and Mike married in season 8" lists what holds between the two in season 8 and notes how many relationships in other seasons it left out.

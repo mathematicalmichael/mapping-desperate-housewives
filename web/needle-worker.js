@@ -938,6 +938,9 @@
     const found = periodPhrases(v, BARE_RULES);
     if (found.length)
       return { seasons: periodsOf(found), unread: unreadSeasonWords(without(v, found)), ...found.every((f) => f.every) ? { every: true } : {} };
+    const counted = new RegExp(`\\b${NUM}\\s+${NAME}\\b`, "i").exec(v);
+    if (counted)
+      return { seasons: undefined, unread: counted[0] };
     const one = toSeason(v);
     return { seasons: one === undefined ? undefined : [one], unread: "" };
   }
