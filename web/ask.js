@@ -3230,8 +3230,8 @@
     const head = (i, far) => {
       let j = i - 1;
       let [skipped, verb] = [0, false];
-      for (;far && skipped < 3 && j >= 0 && plain(toks[j]) && LIGHT.has(toks[j].word) && !toks[j].comma; skipped++)
-        verb ||= AUXILIARY.has(toks[j--].word);
+      for (;far && skipped < 3 && j >= 0 && plain(toks[j]) && LIGHT.has(toks[j].word) && !toks[j].comma; skipped++, j--)
+        verb ||= AUXILIARY.has(toks[j].word);
       if (j >= 0 && plain(toks[j]) && RELATIVE.has(toks[j].word))
         j--;
       else if (verb)

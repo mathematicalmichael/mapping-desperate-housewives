@@ -352,6 +352,10 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["Ada's husband's enemies in seasons 1 to 2", form({ start: "Ada Vale", steps: "husband, enemies", seasons: "1-2" })],
     // where a step ends: at a word that names people, and before an -ed or -ing form,
     // even when the next word is of the same type of relationship
+    // a clause with two auxiliaries is a step as one with one is
+    ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
+    ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
+    ["the kids of anyone who has been married to Ben Vale", form({ start: "Ben Vale", steps: "married, kids" })],
     ["who did Ada's enemies kill", form({ start: "Ada Vale", steps: "enemies, victims" })],
     ["who have Gus's bosses worked for", form({ start: "Gus", steps: "bosses, boss" })],
     ["who did Cal's parents marry", form({ start: "Cal Vale", steps: "parents, marry" })],

@@ -643,7 +643,7 @@ function chainAt(toks: Tok[], at: Thing): { steps: string[]; used: Set<number> }
   const head = (i: number, far: boolean): number => {
     let j = i - 1;
     let [skipped, verb] = [0, false];
-    for (; far && skipped < 3 && j >= 0 && plain(toks[j]) && LIGHT.has(toks[j]!.word) && !toks[j]!.comma; skipped++) verb ||= AUXILIARY.has(toks[j--]!.word);
+    for (; far && skipped < 3 && j >= 0 && plain(toks[j]) && LIGHT.has(toks[j]!.word) && !toks[j]!.comma; skipped++, j--) verb ||= AUXILIARY.has(toks[j]!.word);
     // "those who were foes", "someone in conflict with": a verb needs its "who".
     if (j >= 0 && plain(toks[j]) && RELATIVE.has(toks[j]!.word)) j--;
     else if (verb) return -1;
