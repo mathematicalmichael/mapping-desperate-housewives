@@ -86,7 +86,7 @@ const ENDINGS: [ending: string, after: RegExp][] = [
  *  read by the vocabulary as it stands ("relate", "tied": the stemmer knows more forms
  *  than are listed, though a bare stem of some length such as "peopl" is no form), or a
  *  listed word of four letters or more with a regular ending. */
-function known(kg: KnowledgeGraph, word: string): boolean {
+export function known(kg: KnowledgeGraph, word: string): boolean {
   if (listed(kg, word) || (vocabularyStem(word) && (stem(word) !== word || word.length <= SHORTEST))) return true;
   return ENDINGS.some(([ending, after]) => {
     const base = word.slice(0, -ending.length);
@@ -144,6 +144,14 @@ export function nearWords(kg: KnowledgeGraph, typed: string): string[] {
   return [...byMeaning.values()].sort((a, b) => a.rank - b.rank).map((c) => c.word);
 }
 
+/** Is the word none the system knows and no typing error from one, a filler word
+ *  included ("kono", "viii"; not "knoow", which is "know")? Such a word is not a slip of
+ *  the hand: it is a word from outside what the system reads. */
+export function strange(kg: KnowledgeGraph, typed: string): boolean {
+  const word = typed.toLowerCase();
+  return /^[a-z]+$/.test(word) && !known(kg, word) && ![...oneSlipFrom(word).keys()].some((c) => known(kg, c));
+}
+
 export interface Spelt {
   /** The question with each mistyped word that has one reading written as that word. */
   text: string;
@@ -154,7 +162,7 @@ export interface Spelt {
 }
 
 /** The words that join two names: "Ada and Fay", "Ada or Fay", "Ada vs Fay". */
-const JOINS_NAMES = new Set(["and", "or", "vs", "versus", "&"]);
+export const JOINS_NAMES = new Set(["and", "or", "vs", "versus", "&"]);
 
 /** Read the mistyped words of a question: outside the names found as typed, each word
  *  that is one typing error from a word the rules read or from a word of a name.

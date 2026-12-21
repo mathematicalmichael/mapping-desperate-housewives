@@ -845,6 +845,11 @@
     const f = norm(family).split(" ");
     return namesOf(c).some((n) => n.length > f.length && n.slice(-f.length).join(" ") === f.join(" "));
   }
+  function familyNameNear(c, word) {
+    if (word.length < 5)
+      return;
+    return namesOf(c).filter((n) => n.length > 1).map((n) => n[n.length - 1]).find((f) => editDistance(f, word, 1) <= 1);
+  }
   function familyNameAlone(m) {
     const words = norm(m.text).split(" ").filter(Boolean);
     const said = words.join(" ");
@@ -2650,6 +2655,10 @@
       return [];
     return [...byMeaning.values()].sort((a, b) => a.rank - b.rank).map((c) => c.word);
   }
+  function strange(kg, typed) {
+    const word = typed.toLowerCase();
+    return /^[a-z]+$/.test(word) && !known(kg, word) && ![...oneSlipFrom(word).keys()].some((c) => known(kg, c));
+  }
   var JOINS_NAMES = new Set(["and", "or", "vs", "versus", "&"]);
   function respell(kg, question) {
     const first = respellOnce(kg, question);
@@ -2877,7 +2886,17 @@
       const family = familyNameAlone(m);
       const before = mentions[mentions.length - 1];
       const word = m.start > 0 ? raw[m.start - 1] : "";
-      if (!family || ends.test(word))
+      const after = !family && m.end - m.start === 1 && !m.possessive && !ends.test(raw[m.end - 1]) ? raw[m.end] ?? "" : "";
+      const next = norm(after.replace(/['’]s?(?=\W*$)/, ""));
+      const capital = /^\W*[A-Z][a-z]/.test(after);
+      const rest = /^[a-z]{3,}$/.test(next) && !JOINS_NAMES.has(next) && !unread.some((u) => u.typed === next) && (capital ? !known(kg, next) && !nearWords(kg, next).length : strange(kg, next));
+      const theirs = rest ? [m.character, ...m.alternatives].map((c) => ({ c, f: familyNameNear(c, next) })).find((x) => x.f) : undefined;
+      if (theirs) {
+        mentions.push({ ...m, character: theirs.c, alternatives: [], end: m.end + 1, text: `${m.text} ${after}`, possessive: /['’]s?\W*$/.test(after) });
+        respelt.push({ typed: next, read: theirs.f });
+      } else if (rest)
+        unknown.push(norm(`${m.text} ${next}`));
+      else if (!family || ends.test(word))
         mentions.push(m);
       else if (before && before.end === m.start && !before.possessive && !familyNameAlone(before)) {
         const whole = { ...before, alternatives: [], end: m.end, text: `${before.text} ${m.text}`, possessive: m.possessive };

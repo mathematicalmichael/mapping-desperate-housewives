@@ -245,6 +245,13 @@ export function bears(c: Character, family: string): boolean {
   return namesOf(c).some((n) => n.length > f.length && n.slice(-f.length).join(" ") === f.join(" "));
 }
 
+/** The family name this person bears that the word is at most one letter from, where
+ *  the word is long enough to have few neighbours ("orlofski" of Eddie Orlofsky). */
+export function familyNameNear(c: Character, word: string): string | undefined {
+  if (word.length < 5) return undefined;
+  return namesOf(c).filter((n) => n.length > 1).map((n) => n[n.length - 1]!).find((f) => editDistance(f, word, 1) <= 1);
+}
+
 /** The family name a mention is, where it is one standing alone: the end of the person's
  *  name and not the start of any of their names ("Scavo", "Van de Kamp"). Undefined for a
  *  first name, a nickname, a full name, and a family name after a title. */

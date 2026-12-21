@@ -106,6 +106,39 @@ describe("a family name straight after a first name is the end of one full name"
   });
 });
 
+describe("a word nothing knows straight after a first name is the rest of the name", () => {
+  const route = (q: string) => routeByRules(kg, q);
+
+  test("a name no one known bears is said back, whatever else the question says", () => {
+    for (const [q, typed] of [
+      ["who killed Hal Kozlow", "hal kozlow"],
+      ["who killed hal kozlow", "hal kozlow"],
+      ["is Gus Whitford's mother still alive", "gus whitford"],
+      ["name ben xiv's wives in order", "ben xiv"],
+      // With a capital, a word that is a typing error from a filler word is a name too.
+      ["who is Ada Snow's mother", "ada snow"],
+    ] as const) {
+      const [call] = route(q);
+      expect(call!.unread).toEqual([{ typed, may: [] }]);
+      expect(call!.arguments.character).not.toBe("Hal Lone");
+    }
+    // The other person named is not answered about on their own.
+    expect(route("is Fay really Hal Kozlow's sister")[0]!.unread).toEqual([{ typed: "hal kozlow", may: [] }]);
+  });
+
+  test("a family name one letter from the person's own is theirs", () => {
+    expect(route("who did Hal Lohe marry")).toEqual([{ name: "relationships_of", arguments: { character: "Hal Lone", kind: "marry" }, respelt: [{ typed: "lohe", read: "lone" }] }]);
+    expect(route("Fay Brock's enemies")).toEqual([{ name: "relationships_of", arguments: { character: "Fay Brook", kind: "enemies" }, respelt: [{ typed: "brock", read: "brook" }] }]);
+  });
+
+  test("a word that joins two names, a mistyped filler word and a word after a comma are no family names", () => {
+    expect(route("Ada vs Fay, who has more friends")[0]!.unread).toBeUndefined();
+    expect(route("how do Ada and Fay knoow each other")).toEqual([{ name: "connection_between", arguments: { first: "Ada Vale", second: "Fay Brook" } }]);
+    expect(route("Ada, zzyzx aside, who is her husband")[0]!.arguments.character).toBe("Ada Vale");
+    expect(route("Ada's zzyzx")[0]!.arguments.character).toBe("Ada Vale");
+  });
+});
+
 describe("a name between \"the\" and a noun describes the noun and names no one", () => {
   const route = (q: string) => routeByRules(kg, q);
 

@@ -10,9 +10,9 @@
 // question is about, and which misspelt word inside a sentence is meant as a name.
 
 import { isRead, reads } from "./lexicon.ts";
-import { bears, familyMembersNear, familyNameAlone, findMentions, isNameWord, norm, resolveName, type Mention } from "./names.ts";
+import { bears, familyMembersNear, familyNameAlone, familyNameNear, findMentions, isNameWord, norm, resolveName, type Mention } from "./names.ts";
 import { inStory } from "./search.ts";
-import { respell, type Spelt } from "./spelling.ts";
+import { JOINS_NAMES, known, nearWords, respell, strange, type Spelt } from "./spelling.ts";
 import { callTool, trustworthy } from "./tools.ts";
 import type { Character, KnowledgeGraph, ToolCall } from "./types.ts";
 import { SCHEMA, formerOf, wordList } from "./schema.ts";
@@ -70,7 +70,13 @@ export const RULES = { leadingPossessiveSlip: true };
  *  where there is none, is a name no one known bears. The same goes for a family name
  *  after a word that was taken for a first name and not read ("Rxe Scavo"). A name no one
  *  bears is said back (`unknown`), and its family name is not read alone, as the
- *  best-known of the family. */
+ *  best-known of the family.
+ *
+ *  A word nothing knows straight after a first name alone is the rest of that name too:
+ *  "Hal Kozlow" is not the Hal the graph has, whose family name is another. With a small
+ *  letter the word must also be no typing error from a known one ("Ada knoow" is "know");
+ *  with a capital it is a name unless it is a known word or near one the rules read. One
+ *  letter from the person's own family name, it is that name mistyped. */
 function fullNames(kg: KnowledgeGraph, found: Mention[], raw: string[], unread: { typed: string }[]) {
   const ends = /[,;:.?!]\W*$/;
   const mentions: Mention[] = [];
@@ -80,7 +86,17 @@ function fullNames(kg: KnowledgeGraph, found: Mention[], raw: string[], unread: 
     const family = familyNameAlone(m);
     const before = mentions[mentions.length - 1];
     const word = m.start > 0 ? raw[m.start - 1]! : "";
-    if (!family || ends.test(word)) mentions.push(m);
+    // A word nothing knows straight after a first name is the rest of the name.
+    const after = !family && m.end - m.start === 1 && !m.possessive && !ends.test(raw[m.end - 1]!) ? (raw[m.end] ?? "") : "";
+    const next = norm(after.replace(/['’]s?(?=\W*$)/, ""));
+    const capital = /^\W*[A-Z][a-z]/.test(after);
+    const rest = /^[a-z]{3,}$/.test(next) && !JOINS_NAMES.has(next) && !unread.some((u) => u.typed === next) && (capital ? !known(kg, next) && !nearWords(kg, next).length : strange(kg, next));
+    const theirs = rest ? [m.character, ...m.alternatives].map((c) => ({ c, f: familyNameNear(c, next) })).find((x) => x.f) : undefined;
+    if (theirs) {
+      mentions.push({ ...m, character: theirs.c, alternatives: [], end: m.end + 1, text: `${m.text} ${after}`, possessive: /['’]s?\W*$/.test(after) });
+      respelt.push({ typed: next, read: theirs.f! });
+    } else if (rest) unknown.push(norm(`${m.text} ${next}`));
+    else if (!family || ends.test(word)) mentions.push(m);
     else if (before && before.end === m.start && !before.possessive && !familyNameAlone(before)) {
       const whole = { ...before, alternatives: [], end: m.end, text: `${before.text} ${m.text}`, possessive: m.possessive };
       const who = [before.character, ...before.alternatives].find((c) => bears(c, family));
