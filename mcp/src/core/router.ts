@@ -1165,7 +1165,7 @@ const WAS_SO = [
 /** The whole show, which limits nothing: "across the whole series", "over its entire
  *  run", "from beginning to end", "overall", "at any point". */
 const WHOLE_SHOW = [
-  "across|over|throughout|through|during the|its|this whole|entire|full series|show|run", "whole|entire|full series|show|run", "run of", "series", "throughout",
+  "across|over|throughout|through|during the|its|this whole|entire|full series|show|run", "whole|entire|full series|show|run", "run of", "course of", "series", "throughout",
   "from beginning to end", "overall", "altogether", "in total", "at any|some point|time",
 ];
 /** How the seasons named are taken together, which is how they are read already: any
@@ -1178,10 +1178,35 @@ const SEASONS_TOGETHER = ["at least one", "either one", "either", "any one", "on
 const IN_PAIRS = ["pair|pairs|pairing|pairings", "couple|couples", "each other", "one another"];
 /** The forms of "be" that say what people are or were: "who were coworkers". */
 const BE = new Set(["is", "are", "was", "were", "been"]);
+/** The list itself, or one entry of it: "the roster of kids", "a rundown of the affairs",
+ *  "roll call of the villains", "every case of a killing". */
+const THE_LIST = [
+  "roster|rosters", "lineup|lineups", "rundown|rundowns", "roll call", "tally|tallies", "inventory", "catalog|catalogue", "overview", "breakdown", "summary", "chart|charts",
+  "case|cases", "instance|instances", "example|examples", "occurrence|occurrences",
+];
+/** How much of the list is wanted, which is all of it either way, and that nothing
+ *  else is: "the full list", "the complete roster", "one combined list", "season 2
+ *  only". */
+const IN_FULL = ["full", "complete", "whole", "entire", "comprehensive", "exhaustive", "combined", "single", "only", "solely", "purely", "strictly", "specifically", "simply"];
+/** A verb that only carries the noun after it: "having an affair", "carrying on an
+ *  affair", "locked in a rivalry", "engaged in a feud". */
+const CARRIES = ["having", "carry|carries|carried|carrying on", "conduct|conducts|conducted|conducting", "engage|engages|engaged|engaging in", "locked in", "caught up in"];
+/** Prepositions and conjunctions that the search leaves in a topic and that name none
+ *  alone: "as rivals", "across the seasons", "through divorce". Not those that set a
+ *  time ("after", "before", "since"), which a season not read would hide behind, nor
+ *  "against" and "over", which can say how things stand ("which marriages are over"). */
+const NO_TOPIC_ALONE = new Set(["as", "across", "through", "among", "amongst", "into", "within", "if", "than"]);
+/** What may stand between the verb of a request and what it asks for: "pull up every",
+ *  "run through all", "fetch me the". */
+const AFTER_A_REQUEST = new Set(["up", "out", "off", "through", "over", "me"]);
+const BEFORE_WHAT_IS_ASKED = new Set(["every", "all", "each", "the", "a", "an", "any"]);
 
 /** A list written with alternatives, spelt out: one array of words for each phrase. */
 const spelt = (list: string[]): string[][] => list.flatMap((p) => p.split(" ").reduce<string[][]>((all, alts) => all.flatMap((a) => alts.split("|").map((w) => [...a, w])), [[]]));
-const NO_TOPIC = { there: spelt(IS_THERE), so: spelt(WAS_SO), whole: spelt(WHOLE_SHOW), together: spelt(SEASONS_TOGETHER), pairs: spelt(IN_PAIRS) };
+const NO_TOPIC = {
+  there: spelt(IS_THERE), so: spelt(WAS_SO), whole: spelt(WHOLE_SHOW), together: spelt(SEASONS_TOGETHER), pairs: spelt(IN_PAIRS),
+  list: spelt(THE_LIST), full: spelt(IN_FULL), carries: spelt(CARRIES),
+};
 /** How many words the longest of these phrases takes up at `i`; 0 when none begins there. */
 const phraseOf = (phrases: string[][], ws: string[], i: number): number =>
   Math.max(0, ...phrases.filter((p) => p.every((w, k) => ws[i + k] === w)).map((p) => p.length));
@@ -1196,9 +1221,13 @@ const phraseOf = (phrases: string[][], ws: string[], i: number): number =>
  *  relative: "I wonder which kids ..." against "the kids who ...". */
 function askedWords(r: Reading, groups: Set<string>): string[] {
   const toks = tokens(r);
-  const lists = (t: Tok) => AT_LARGE.has(t.word) || (!isStopword(t.word) && (!!toGroup(t.word, groups) || toKind(t.word) !== undefined));
+  const ws = toks.map((t) => t.word);
+  // In one word, or in a phrase: "the bad guys", "went out with", "each other".
+  const lists = (t: Tok, i: number) =>
+    AT_LARGE.has(t.word) || (!isStopword(t.word) && (!!toGroup(t.word, groups) || toKind(t.word) !== undefined)) ||
+    groupPhraseLength(ws, i) > 0 || phraseLength(ws, i) > 1 || phraseOf(NO_TOPIC.pairs, ws, i) > 0;
   const { at, sure } = opening(toks);
-  const opens = at > 0 && (sure || !toks.slice(0, at).some(lists)) && toks.slice(at).some(lists);
+  const opens = at > 0 && (sure || !toks.slice(0, at).some(lists)) && toks.some((t, i) => i >= at && lists(t, i));
   return r.raw.slice(opens ? at : 0).flatMap((w) => words(w));
 }
 
@@ -1229,9 +1258,15 @@ function listCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   for (let i = 0; i < ws.length; ) {
     const [what, n] = Object.entries(NO_TOPIC).map(([k, ps]) => [k, phraseOf(ps, ws, i)] as const).reduce((a, b) => (b[1] > a[1] ? b : a));
     if (n) {
+      // "who only shows up in season 3" is in no other season: more than a list says.
+      if (what === "full" && phraseOf(NO_TOPIC.there, ws, i + n)) return undefined;
       if (what === "so") so = true;
       if (what === "pairs") pairs = true;
       i += n;
+      continue;
+    }
+    if (NO_TOPIC_ALONE.has(ws[i]!)) {
+      i++;
       continue;
     }
     // "the bad guys": a group said in more than one word, which the schema lists too.
@@ -1253,6 +1288,17 @@ function listCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
     }
     const group = run < 2 ? toGroup(text, groups) : undefined;
     const kind = toKind(text);
+    // The verb of a request, which stands first, with no question word before it, and
+    // straight before what is asked for: "pull up every affair", "rattle off the kids",
+    // "fetch me all the villains". Not "who took out the villains".
+    if (!group && kind === undefined && ws.slice(0, i - 1).every((w) => isStopword(w) && !QUESTION_WORDS.has(w))) {
+      let k = i;
+      while (AFTER_A_REQUEST.has(ws[k] ?? "")) k++;
+      if (BEFORE_WHAT_IS_ASKED.has(ws[k] ?? "")) {
+        i = k;
+        continue;
+      }
+    }
     if (!group && kind === undefined) return undefined;
     // "killed by" names the whole kind as "killed" does: by its word that names one.
     const whole = kind ? text.split(" ").find((w) => WHOLE_KIND.has(stem(w))) : undefined;
@@ -1289,7 +1335,7 @@ declare([
   ..."most fewest least many than both common mutual same share shares shared each other single among with without whose out not children people men women during including".split(" "),
   // Of the phrases that name no topic, the words that are not filler anywhere else:
   // "snow" is not "show" mistyped because "show up" is listed.
-  ...AT_LARGE, ...Object.values(NO_TOPIC).flat(2).filter((w) => !isStopword(w)),
+  ...AT_LARGE, ...Object.values(NO_TOPIC).flat(2).filter((w) => !isStopword(w)), ...NO_TOPIC_ALONE, ...AFTER_A_REQUEST, ...BEFORE_WHAT_IS_ASKED,
 ]);
 
 /** The calls as the reader of a question hands them on: with the mistyped words it read

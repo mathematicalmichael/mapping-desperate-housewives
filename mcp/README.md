@@ -131,7 +131,7 @@ Those phrases are the dataset's, so the schema lists them (`group_phrases`), as 
 
 Some phrases name no topic either, and a question made of them and of a group or a kind still asks for a list.
 Nothing about where they stand tells them from a topic: "which kids turn up in season 3" and "which kids moved away in season 3" are built alike.
-So they are four classes of phrases, listed in `router.ts` and matched as whole phrases: "which weddings took place" is a list and "who took the kids" is a search.
+So they are classes of phrases, listed in `router.ts` and matched as whole phrases: "which weddings took place" is a list and "who took the kids" is a search.
 
 | The class | Examples | So |
 |---|---|---|
@@ -139,6 +139,16 @@ So they are four classes of phrases, listed in `router.ts` and matched as whole 
 | only that a relationship was so | "took place", "occurred", "on record", "are recorded", "ended up", "as in", "namely" | "which divorces are on record" lists the divorces |
 | the whole show | "across the whole series", "over its entire run", "from beginning to end", "overall", "at any point" | no season is meant |
 | how the seasons named go together | "in either", "in at least one of them", "in one or the other", "inclusive" | several seasons are read as any one of them already |
+| the list itself, or one entry of it | "roster", "lineup", "rundown", "roll call", "tally"; "case", "instance" | "the roster of teens for season 2" lists the teens |
+| how much of the list is wanted | "full", "complete", "entire", "combined", "only" | "season 3 only: the teens" lists the teens of season 3 |
+| a verb that only carries the noun after it | "having", "carrying on", "engaged in", "locked in" | "who was having a fling in season 2" lists the flings |
+
+"Only" straight before a verb of appearing says more than a list does, so "which teens only show up in season 2" stays a search.
+A preposition or conjunction that the search keeps in a topic names none alone: "as", "across", "through", "among", "into", "within", "if".
+Not those that set a time ("after", "before", "since"), nor "against" and "over", which can say how things stand ("which marriages are over").
+The verb of a request names no topic where it stands first, with no question word before it, and straight before what is asked for: "rattle off the villains", "dig up every feud", "fetch me all the marriages".
+That is read from the position, so the verb need not be listed; "who rattled the villains" and "blackmail in season 3" stay searches.
+What a question asks to have listed may be said by a phrase ("who went out with who"), and what stands before such a question is still the scene.
 
 A question that says something was so and names no kind is not a list of characters: "what took place in season 3" stays a search.
 

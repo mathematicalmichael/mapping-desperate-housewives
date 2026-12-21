@@ -3662,6 +3662,7 @@
     "across|over|throughout|through|during the|its|this whole|entire|full series|show|run",
     "whole|entire|full series|show|run",
     "run of",
+    "course of",
     "series",
     "throughout",
     "from beginning to end",
@@ -3673,14 +3674,46 @@
   var SEASONS_TOGETHER = ["at least one", "either one", "either", "any one", "one or the other", "one or both", "inclusive", "inclusively"];
   var IN_PAIRS = ["pair|pairs|pairing|pairings", "couple|couples", "each other", "one another"];
   var BE = new Set(["is", "are", "was", "were", "been"]);
+  var THE_LIST = [
+    "roster|rosters",
+    "lineup|lineups",
+    "rundown|rundowns",
+    "roll call",
+    "tally|tallies",
+    "inventory",
+    "catalog|catalogue",
+    "overview",
+    "breakdown",
+    "summary",
+    "chart|charts",
+    "case|cases",
+    "instance|instances",
+    "example|examples",
+    "occurrence|occurrences"
+  ];
+  var IN_FULL = ["full", "complete", "whole", "entire", "comprehensive", "exhaustive", "combined", "single", "only", "solely", "purely", "strictly", "specifically", "simply"];
+  var CARRIES = ["having", "carry|carries|carried|carrying on", "conduct|conducts|conducted|conducting", "engage|engages|engaged|engaging in", "locked in", "caught up in"];
+  var NO_TOPIC_ALONE = new Set(["as", "across", "through", "among", "amongst", "into", "within", "if", "than"]);
+  var AFTER_A_REQUEST = new Set(["up", "out", "off", "through", "over", "me"]);
+  var BEFORE_WHAT_IS_ASKED = new Set(["every", "all", "each", "the", "a", "an", "any"]);
   var spelt = (list) => list.flatMap((p) => p.split(" ").reduce((all, alts) => all.flatMap((a) => alts.split("|").map((w) => [...a, w])), [[]]));
-  var NO_TOPIC = { there: spelt(IS_THERE), so: spelt(WAS_SO), whole: spelt(WHOLE_SHOW), together: spelt(SEASONS_TOGETHER), pairs: spelt(IN_PAIRS) };
+  var NO_TOPIC = {
+    there: spelt(IS_THERE),
+    so: spelt(WAS_SO),
+    whole: spelt(WHOLE_SHOW),
+    together: spelt(SEASONS_TOGETHER),
+    pairs: spelt(IN_PAIRS),
+    list: spelt(THE_LIST),
+    full: spelt(IN_FULL),
+    carries: spelt(CARRIES)
+  };
   var phraseOf = (phrases, ws, i) => Math.max(0, ...phrases.filter((p) => p.every((w, k) => ws[i + k] === w)).map((p) => p.length));
   function askedWords(r, groups) {
     const toks = tokens(r);
-    const lists = (t) => AT_LARGE.has(t.word) || !isStopword(t.word) && (!!toGroup(t.word, groups) || toKind(t.word) !== undefined);
+    const ws = toks.map((t) => t.word);
+    const lists = (t, i) => AT_LARGE.has(t.word) || !isStopword(t.word) && (!!toGroup(t.word, groups) || toKind(t.word) !== undefined) || groupPhraseLength(ws, i) > 0 || phraseLength(ws, i) > 1 || phraseOf(NO_TOPIC.pairs, ws, i) > 0;
     const { at, sure } = opening(toks);
-    const opens = at > 0 && (sure || !toks.slice(0, at).some(lists)) && toks.slice(at).some(lists);
+    const opens = at > 0 && (sure || !toks.slice(0, at).some(lists)) && toks.some((t, i) => i >= at && lists(t, i));
     return r.raw.slice(opens ? at : 0).flatMap((w) => words(w));
   }
   function listCall(kg, r) {
@@ -3694,11 +3727,17 @@
     for (let i = 0;i < ws.length; ) {
       const [what, n] = Object.entries(NO_TOPIC).map(([k, ps]) => [k, phraseOf(ps, ws, i)]).reduce((a, b) => b[1] > a[1] ? b : a);
       if (n) {
+        if (what === "full" && phraseOf(NO_TOPIC.there, ws, i + n))
+          return;
         if (what === "so")
           so = true;
         if (what === "pairs")
           pairs = true;
         i += n;
+        continue;
+      }
+      if (NO_TOPIC_ALONE.has(ws[i])) {
+        i++;
         continue;
       }
       const together = groupPhraseLength(ws, i);
@@ -3720,6 +3759,15 @@
       }
       const group = run < 2 ? toGroup(text, groups) : undefined;
       const kind = toKind(text);
+      if (!group && kind === undefined && ws.slice(0, i - 1).every((w) => isStopword(w) && !QUESTION_WORDS.has(w))) {
+        let k = i;
+        while (AFTER_A_REQUEST.has(ws[k] ?? ""))
+          k++;
+        if (BEFORE_WHAT_IS_ASKED.has(ws[k] ?? "")) {
+          i = k;
+          continue;
+        }
+      }
       if (!group && kind === undefined)
         return;
       const whole = kind ? text.split(" ").find((w) => WHOLE_KIND.has(stem(w))) : undefined;
@@ -3772,7 +3820,10 @@
     ...FURTHER,
     ..."most fewest least many than both common mutual same share shares shared each other single among with without whose out not children people men women during including".split(" "),
     ...AT_LARGE,
-    ...Object.values(NO_TOPIC).flat(2).filter((w) => !isStopword(w))
+    ...Object.values(NO_TOPIC).flat(2).filter((w) => !isStopword(w)),
+    ...NO_TOPIC_ALONE,
+    ...AFTER_A_REQUEST,
+    ...BEFORE_WHAT_IS_ASKED
   ]);
   var handOn = (r, calls) => {
     const { respelt, unread } = r.spelt;
