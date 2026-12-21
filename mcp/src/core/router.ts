@@ -1009,12 +1009,18 @@ function ownRole(toks: Tok[], p: Phrase, of?: { start: number; end: number }): b
 
 /** What a question about one named person asks for when it says a role of that person:
  *  the other end of the role. "Bree is the mother of whom" asks for her children, and
- *  so does "who has Bree as their mother". `kind` is undefined where the role has no
- *  other end on record ("the wife of whom"); the whole is undefined where the question
+ *  so does "who has Bree as their mother". Where the kind has no sides ("the wife of
+ *  whom") it is the kind itself, her spouses; the whole is undefined where the question
  *  says no role of the person, or more than one kind. */
 function otherEndAsked(toks: Tok[], m: { start: number; end: number }): { kind: string | undefined } | undefined {
   const said = asked(toks, phrasesOf(toks));
-  if (said.length === 1) return ownRole(toks, said[0]!, m) ? { kind: otherEnd(said[0]!.text) } : undefined;
+  // "whose wife has Bree been": a role of a kind that has no sides, said of the person
+  // named, needs no telling apart. Whoever has that kind with her is at its other end.
+  const sideless = (text: string): string | undefined => {
+    const k = toKind(text);
+    return k?.role && !k.side && k.kinds?.length === 1 ? k.kinds[0] : undefined;
+  };
+  if (said.length === 1) return ownRole(toks, said[0]!, m) ? { kind: otherEnd(said[0]!.text) ?? sideless(said[0]!.text) } : undefined;
   // "how many kids is Bree a mother to": the role, and the people at its other end said
   // as well. They are what is asked for, in the words the question has for them.
   if (said.length !== 2) return undefined;
@@ -1925,8 +1931,8 @@ function byRules(kg: KnowledgeGraph, r: Reading): ToolCall[] {
       }
     }
     // "Bree is the mother of whom", "who has Bree as their boss": the role is said of
-    // the person named, and what is asked for is the other end of it. A role with no
-    // other end on record ("the wife of whom") is not answered as if it were asked of her.
+    // the person named, and what is asked for is the other end of it. A role of a kind
+    // with no sides ("the wife of whom") asks for whoever has that kind with her.
     const own = otherEndAsked(tokens(r), only);
     if (own && !own.kind) return [{ name: "search_story", arguments: withSeason({ text: r.content.join(" ") }) }];
     if (own) return [{ name: "relationships_of", arguments: withSeason({ character: only.character.name, kind: own.kind }) }];

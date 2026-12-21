@@ -3586,8 +3586,12 @@
   }
   function otherEndAsked(toks, m) {
     const said = asked(toks, phrasesOf(toks));
+    const sideless = (text) => {
+      const k = toKind(text);
+      return k?.role && !k.side && k.kinds?.length === 1 ? k.kinds[0] : undefined;
+    };
     if (said.length === 1)
-      return ownRole(toks, said[0], m) ? { kind: otherEnd2(said[0].text) } : undefined;
+      return ownRole(toks, said[0], m) ? { kind: otherEnd2(said[0].text) ?? sideless(said[0].text) } : undefined;
     if (said.length !== 2)
       return;
     for (const [role, others] of [[said[1], said[0]], [said[0], said[1]]]) {
