@@ -512,6 +512,38 @@ export function otherEnd(text: string): string | undefined {
   return ROLES.map(([, r]) => r).find((r) => !!k.kinds?.includes(r.kind) && !!r.side && r.side !== k.side && !r.pattern)?.label;
 }
 
+// ---- the subject of a directed kind's verbs and phrases ----
+//
+// "Killed" and "took the life of" are said of the killer, "hired" of the employer. The
+// schema says which end that is (a term's `subject`), and each end is asked for by the
+// role that has it ("victims", "killed by").
+
+/** For each term that states its subject, what its verbs and phrases ask for when the
+ *  person they are said of is that subject, and when that person is the other end. */
+type Ends = [acting: string, actedOn: string];
+const ACTING: { term: (typeof SCHEMA.terms)[number]; ends: Ends }[] = SCHEMA.terms.flatMap((t) => {
+  if (!t.subject || t.kinds?.length !== 1) return [];
+  const end = (side: "source" | "target") => ROLES.map(([, r]) => r).find((r) => r.kind === t.kinds![0] && r.side === side && !r.pattern)?.label;
+  const [acting, actedOn] = [end(t.subject), end(t.subject === "source" ? "target" : "source")];
+  return acting && actedOn ? [{ term: t, ends: [acting, actedOn] as Ends }] : [];
+});
+/** Their verbs, by stem: the term's words that are not a role's ("employed", where
+ *  "employees" has the same stem and names an end). And their phrases. */
+const ACT_BY_STEM = new Map<string, Ends>(ACTING.flatMap(({ term, ends }) => term.words.split(" ").filter((w) => !ROLE_WORDS.has(w)).map((w): [string, Ends] => [stem(w), ends])));
+const ACT_PHRASES = ACTING.flatMap(({ term, ends }) => (term.phrases ?? []).map((p) => ({ stems: words(p).map(stem), ends })));
+
+/** The two ends a verb or phrase of a directed kind may ask for: of the person who
+ *  does it ("who did Ada kill": her victims) and of the person it is done to ("who
+ *  killed Ada": her killer). Undefined for words that name an end themselves ("victims",
+ *  "killed by") and for a term that states no subject. */
+export function actEnds(text: string): Ends | undefined {
+  const typed = words(text);
+  const stems = typed.map(stem);
+  if (typed.some((w) => ROLE_WORDS.has(w)) || stems.some((_, i) => phraseAt(stems, i)?.role)) return undefined;
+  const phrase = ACT_PHRASES.find((p) => stems.some((_, i) => p.stems.every((s, k) => stems[i + k] === s)));
+  return phrase?.ends ?? stems.map((s) => ACT_BY_STEM.get(s)).find((ends) => !!ends);
+}
+
 /** Words that take their kind from the kind word before them: "affair partner" is the
  *  affair, "business partner" the business. Alone, such a word means what its term says. */
 const TAKES_KIND_BEFORE = new Set((SCHEMA.questions.takes_kind_before ?? "").split(/\s+/).filter(Boolean).map(stem));

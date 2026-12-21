@@ -262,6 +262,7 @@
         kinds: [
           "killer"
         ],
+        subject: "source",
         pattern: "kill|murder|strangl|shot|shoot|poison|stab|\\bdeath\\b|\\bdies\\b",
         mention: "\\bkill|\\bmurder|strangl|\\bshot\\b|\\bshoots?\\b|poison|\\bstab(s|bed)?\\b|\\bdeath\\b|\\bdies\\b|\\bdied\\b|suicide"
       },
@@ -303,6 +304,7 @@
         kinds: [
           "employer"
         ],
+        subject: "source",
         pattern: "employ|boss|hire|work(s|ed|ing)? for|nanny|maid|gardener|assistant"
       },
       {
@@ -1330,6 +1332,15 @@
       return k.role ? undefined : text;
     return ROLES.map(([, r]) => r).find((r) => !!k.kinds?.includes(r.kind) && !!r.side && r.side !== k.side && !r.pattern)?.label;
   }
+  var ACTING = SCHEMA.terms.flatMap((t) => {
+    if (!t.subject || t.kinds?.length !== 1)
+      return [];
+    const end = (side) => ROLES.map(([, r]) => r).find((r) => r.kind === t.kinds[0] && r.side === side && !r.pattern)?.label;
+    const [acting, actedOn] = [end(t.subject), end(t.subject === "source" ? "target" : "source")];
+    return acting && actedOn ? [{ term: t, ends: [acting, actedOn] }] : [];
+  });
+  var ACT_BY_STEM = new Map(ACTING.flatMap(({ term, ends }) => term.words.split(" ").filter((w) => !ROLE_WORDS.has(w)).map((w) => [stem(w), ends])));
+  var ACT_PHRASES = ACTING.flatMap(({ term, ends }) => (term.phrases ?? []).map((p) => ({ stems: words(p).map(stem), ends })));
   var TAKES_KIND_BEFORE = new Set((SCHEMA.questions.takes_kind_before ?? "").split(/\s+/).filter(Boolean).map(stem));
   var takesKindBefore = (v) => TAKES_KIND_BEFORE.has(stem(words(v).pop() ?? ""));
   function kindWordAlone(v) {
