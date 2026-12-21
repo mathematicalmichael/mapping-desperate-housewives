@@ -1640,6 +1640,19 @@ function listCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
       if (ws.slice(i + 1).some((w) => !isStopword(w) && (toKind(w) !== undefined || !!toGroup(w, groups)))) return undefined;
       break;
     }
+    // "took another's life", "took whose life": a phrase of the schema that ends in "the
+    // ... of" with the one it is said of put before its noun, as "took the life of
+    // another". The second person makes pairs of it.
+    const some = ws[i + 1] === "one" && ws[i + 2] === "another" ? 2 : A_SECOND.has(ws[i + 1] ?? "") || ws[i + 1] === "whose" ? 1 : 0;
+    // "another character's life", "someone else's life".
+    const owner = some && (SPOKEN_OF.has(ws[i + some + 1] ?? "") || ws[i + some + 1] === "else") ? some + 1 : some;
+    const turned = owner && ws[i + owner + 1] !== undefined ? [ws[i]!, "the", ws[i + owner + 1]!, "of"] : undefined;
+    if (turned && phraseLength(turned, 0) === turned.length && toKind(turned.join(" "))) {
+      named.push({ text: turned.join(" "), group: undefined, kind: toKind(turned.join(" ")), whole: false, bare: false, next: false });
+      pairs = true;
+      i += owner + 2;
+      continue;
+    }
     // "the bad guys": a group said in more than one word, which the schema lists too.
     const together = groupPhraseLength(ws, i);
     if (together) {

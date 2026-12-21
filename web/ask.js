@@ -4063,6 +4063,15 @@
           return;
         break;
       }
+      const some = ws[i + 1] === "one" && ws[i + 2] === "another" ? 2 : A_SECOND.has(ws[i + 1] ?? "") || ws[i + 1] === "whose" ? 1 : 0;
+      const owner = some && (SPOKEN_OF.has(ws[i + some + 1] ?? "") || ws[i + some + 1] === "else") ? some + 1 : some;
+      const turned = owner && ws[i + owner + 1] !== undefined ? [ws[i], "the", ws[i + owner + 1], "of"] : undefined;
+      if (turned && phraseLength(turned, 0) === turned.length && toKind(turned.join(" "))) {
+        named.push({ text: turned.join(" "), group: undefined, kind: toKind(turned.join(" ")), whole: false, bare: false, next: false });
+        pairs = true;
+        i += owner + 2;
+        continue;
+      }
       const together = groupPhraseLength(ws, i);
       if (together) {
         const text = ws.slice(i, i + together).join(" ");

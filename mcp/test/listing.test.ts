@@ -54,6 +54,12 @@ describe("words about the list itself name no topic", () => {
     ["which characters were slain, and by whom", relationships({ kind: "slain" })],
     ["which characters got bumped off, and by who", relationships({ kind: "bumped off" })],
     ["who was hired, and by whom, in season 2", relationships({ kind: "hired", season: 2 })],
+    // A phrase that ends in "the ... of", with the one it is said of before its noun.
+    ["who took whose life in season 2", relationships({ kind: "took the life of", season: 2 })],
+    ["which characters took another's life", relationships({ kind: "took the life of" })],
+    ["show me every case of one character taking another's life", relationships({ kind: "taking the life of" })],
+    ["who took someone else's life", relationships({ kind: "took the life of" })],
+    ["who took another's car", search("took another car")],
     // A preposition or conjunction alone.
     ["who is listed as a villain", characters({ group: "villain" })],
     ["the marriages across seasons 1 to 2", relationships({ kind: "marriages", season: "1-2" })],
