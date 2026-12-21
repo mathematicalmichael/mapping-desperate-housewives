@@ -46,7 +46,7 @@
   // src/web/worker.ts
   var ctx = self;
   var CACHE_PREFIX = "kg-needle3-";
-  var CACHE = `${CACHE_PREFIX}housewives-r64-cactus-4.2.2`;
+  var CACHE = `${CACHE_PREFIX}housewives-r64-2bit-cactus-4.2.2`;
   var WEIGHTS = "needle3-housewives.cact";
   var TOOLS = "tools.json";
   async function dropOldCaches() {

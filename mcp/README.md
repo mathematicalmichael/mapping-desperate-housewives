@@ -558,7 +558,7 @@ An answer that came from the model is marked: "The lookup rules had no answer fo
 The model is given `web/model/tools.json` exactly, no system prompt, and may write up to 384 tokens.
 
 `train/bench.ts` scores this same function as "rules>tuned", so what is measured is what the panel does.
-On the 732 written questions kept out of every training file (correct / abstained / wrong): the rules alone 95.2 / 2.0 / 2.7, the model alone 94.7 / 0.1 / 5.2, the rules with the model behind them 97.0 / 0.0 / 3.0.
+On the 732 written questions kept out of every training file (correct / abstained / wrong): the rules alone 95.2 / 2.0 / 2.7, the model alone 95.6 / 0.0 / 4.4, the rules with the model behind them 96.9 / 0.0 / 3.1.
 [`web/model/README.md`](../web/model/README.md) has the model's origin, and `train/README.md` the study behind the figures.
 
 `web/ask.js` and `web/needle-worker.js` are build output and are committed, because the site has no build step.

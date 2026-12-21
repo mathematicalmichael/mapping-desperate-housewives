@@ -21,7 +21,7 @@ const ctx = self as unknown as { postMessage(m: FromWorker): void; onmessage: ((
 // old copy. Every cache of ours has this prefix; the ones that are not this one are
 // deleted when the model is loaded.
 const CACHE_PREFIX = "kg-needle3-";
-const CACHE = `${CACHE_PREFIX}housewives-r64-cactus-4.2.2`;
+const CACHE = `${CACHE_PREFIX}housewives-r64-2bit-cactus-4.2.2`;
 
 /** The weights and the tool definitions the model was trained with (web/model/). */
 const WEIGHTS = "needle3-housewives.cact";

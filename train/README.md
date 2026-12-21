@@ -72,4 +72,25 @@ On the 732 written questions kept out of every training file (correct / abstaine
 | the published widths | 35.3 MB | 88.3 / 1.4 / 10.4 | 91.5 / 0.5 / 7.9 |
 
 A file with those matrices at 3 bits (49.4 MB) loads, but the engine had not finished the 732 questions after 35 minutes, against 14 for the others, so it was not scored.
-Training with the weights rounded to the published widths has not been tried.
+### Training through the rounding the file will have
+
+`--weight-bits published` (`WEIGHT_BITS=published` for `train/run.sh` and `train/job.sh`) rounds each matrix on every step as the published file stores it, 2 bits for most and 4 for the rest, where the default rounds all of them to 4 bits.
+The run then packs its model with `train/pack.py`, at 35.3 MB.
+The recipe is the same in both columns: `closed-p40-typos`, rank 64, alpha 128, peak rate 3e-3, 2 epochs.
+"Late" is 1,068 written questions finished after that training file was built; "test" is the held-out split of the evaluation set.
+
+| Questions | Rounded to 4 bits in training, packed at 63.4 MB | Rounded to 4 bits in training, packed at 35.3 MB | Rounded to the published widths in training, packed at 35.3 MB |
+| --- | --- | --- | --- |
+| Kept-back, 732, after one epoch | 93.2 / 0.3 / 6.6 | 87.3 / 1.4 / 11.3 | 92.8 / 0.3 / 7.0 |
+| Kept-back, 732 | 96.4 / 0.0 / 3.6 | 94.7 / 0.1 / 5.2 | 95.6 / 0.0 / 4.4 |
+| Late, 1,068 | 96.3 / 0.4 / 3.3 | 93.2 / 0.6 / 6.3 | 96.4 / 0.4 / 3.2 |
+| Test, 640 | 93.6 / 0.9 / 5.5 | 91.6 / 0.9 / 7.5 | 92.3 / 1.4 / 6.3 |
+| Test, typing errors in words, 639 | 84.5 / 3.4 / 12.1 | 79.8 / 5.2 / 15.0 | 82.8 / 4.7 / 12.5 |
+| Test, typing errors in names, 455 | 90.1 / 2.2 / 7.7 | 88.8 / 2.2 / 9.0 | 89.9 / 2.4 / 7.7 |
+
+Question by question on the kept-back, late and test sets together, the model trained at the published widths is right where the other 35.3 MB file is wrong on 76 questions, and the reverse on 29.
+Against the 63.4 MB file on the kept-back and late sets it is 16 and 21, which is no difference.
+So an adapter trained through the rounding the file will have gets back most of what packing a 4-bit-trained adapter at 2 bits loses, at the published model's size.
+Behind the rules the three files are within a few questions of each other on every set (kept-back 97.0, 97.0 and 96.9 correct), because the model is asked only what the rules cannot read.
+The run took 409 s to set up, 1,260 s to compile its first step and 128.4 minutes for the 7,090 steps on one L40S, the same as the 4-bit run.
+The file in `web/model/` is this one.
