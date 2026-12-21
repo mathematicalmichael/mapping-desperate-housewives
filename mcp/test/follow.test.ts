@@ -642,6 +642,10 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["Ada Vale has children, they got married, so who did the people they married date?", form({ start: "Ada Vale", steps: "children, married, date" })],
     ["Ada Vale has friends, and they work for some people. Who are the kids of the people they work for?", form({ start: "Ada Vale", steps: "friends, boss, kids" })],
     ["Ada Vale has friends. They dated people. Who did those people they dated marry?", form({ start: "Ada Vale", steps: "friends, dated, marry" })],
+    // not when a kind was said since, of the people just reached: that is a step, and the words stand for the people it reaches
+    ["Ada Vale dated someone, and that someone dated other people too. Who employed the people they dated?", form({ start: "Ada Vale", steps: "dated, dated, boss" })],
+    ["Ada Vale dated a few people. Those people dated others in turn. Who did the people they dated marry?", form({ start: "Ada Vale", steps: "dated, dated, marry" })],
+    ["Ada Vale worked for some people, and those people worked for others themselves. Who are the kids of the ones they worked for?", form({ start: "Ada Vale", steps: "boss, boss, kids" })],
     // and where it is no step yet, it is one
     ["Ada Vale has friends. Who did the people they dated marry?", form({ start: "Ada Vale", steps: "friends, dated, marry" })],
     // a demonstrative with a noun for several people taken together points back at the people so far

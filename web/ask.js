@@ -3739,7 +3739,7 @@
           const k = RELATIVE.has(toks[i + 2]?.word ?? "") && !toks[i + 2].kind ? i + 3 : i + 2;
           const did = toks[k]?.word === "they" && !toks[k].kind ? phrases.find((p) => p.start === k + 1) : undefined;
           if (did)
-            out.push({ thing: { start: i, end: did.end, possessive: false }, kind: did.text, definite: true });
+            out.push({ thing: { start: i, end: did.end, possessive: false }, kind: did.text, definite: true, did: true });
         }
         const [some, part] = [toks[i - 2], toks[i - 1]];
         const someOf = !!some && !!part && !some.kind && !some.inMention && (QUANTIFIERS.has(some.word) || PERSON_WORDS.has(some.word)) && SOME_OF.has(part.word);
@@ -3833,7 +3833,7 @@
             next = { chain: c, before };
             break;
           }
-          const same = last !== undefined && samePeople(last, ref.kind);
+          const same = last !== undefined && samePeople(last, ref.kind) && !(ref.did && before);
           const between = !!before && (ref.definite ? samePeople(before.step, ref.kind) : refersTo(before.step, ref.kind));
           if (!same && !between && !(!ref.definite && last !== undefined && refersTo(last, ref.kind)))
             continue;

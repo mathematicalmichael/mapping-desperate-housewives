@@ -1198,8 +1198,8 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   /** "the dates' parents", "those dates' bosses": a plural in the possessive names people
    *  even where the word could be a verb. */
   const owners = (p: Phrase): boolean => p.possessive && /[^s]s$/.test(words(p.text).pop() ?? "");
-  const references = (from: number): { thing: Thing; kind?: string; definite?: boolean }[] => {
-    const out: { thing: Thing; kind?: string; definite?: boolean }[] = [];
+  const references = (from: number): { thing: Thing; kind?: string; definite?: boolean; did?: boolean }[] => {
+    const out: { thing: Thing; kind?: string; definite?: boolean; did?: boolean }[] = [];
     for (let i = from; i < toks.length; i++) {
       const [t, next] = [toks[i]!, toks[i + 1]];
       if (t.kind || t.inMention) continue;
@@ -1217,7 +1217,7 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
       if ((t.word === "the" || DEMONSTRATIVES.has(t.word)) && next && !next.kind && !next.inMention && HEADS.has(next.word)) {
         const k = RELATIVE.has(toks[i + 2]?.word ?? "") && !toks[i + 2]!.kind ? i + 3 : i + 2;
         const did = toks[k]?.word === "they" && !toks[k]!.kind ? phrases.find((p) => p.start === k + 1) : undefined;
-        if (did) out.push({ thing: { start: i, end: did.end, possessive: false }, kind: did.text, definite: true });
+        if (did) out.push({ thing: { start: i, end: did.end, possessive: false }, kind: did.text, definite: true, did: true });
       }
       // "anyone in that lot", "any of those", "somebody on that list": after a word for
       // some of a group and its preposition, a demonstrative points back at the people
@@ -1328,7 +1328,11 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
         }
         // The kind word said again stands for the step just taken, or for one said
         // between the two; with "the" only for the step just taken, said the same way.
-        const same = last !== undefined && samePeople(last, ref.kind);
+        // "the people they dated" is the step just taken only when no kind was said
+        // since: "... and that someone dated other people too. Who employed the people
+        // they dated?" has a step between, said of the people just reached, and the
+        // words stand for the people that one reaches.
+        const same = last !== undefined && samePeople(last, ref.kind) && !(ref.did && before);
         const between = !!before && (ref.definite ? samePeople(before.step, ref.kind) : refersTo(before.step, ref.kind));
         if (!same && !between && !(!ref.definite && last !== undefined && refersTo(last, ref.kind))) continue;
         next = { chain: c, before: same ? undefined : between ? before : undefined };
