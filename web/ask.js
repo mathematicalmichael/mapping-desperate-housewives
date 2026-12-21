@@ -2485,17 +2485,31 @@
     }
     return toks;
   }
-  function opensAt(toks) {
-    const asks = (t) => !t.kind && !t.inMention && QUESTION_WORDS.has(t.word);
+  function opening(toks) {
+    const plain = (t) => !t.kind && !t.inMention;
+    const asks = (t) => plain(t) && QUESTION_WORDS.has(t.word);
     const begins = (i) => {
       let j = i;
       while (j > 0 && !toks[j - 1].breaks && OPENERS.has(toks[j - 1].word))
         j--;
       return j === 0 || toks[j - 1].breaks;
     };
-    const at = toks.findIndex((t, i) => asks(t) && begins(i));
-    return at >= 0 ? at : toks.findIndex(asks);
+    for (const found of [
+      toks.findIndex((t, i) => asks(t) && begins(i)),
+      toks.findIndex((t, i) => plain(t) && AUXILIARY.has(t.word) && begins(i)),
+      toks.findIndex((t) => plain(t) && t.word === "how")
+    ])
+      if (found >= 0)
+        return { at: found, sure: true };
+    return { at: toks.findIndex(asks), sure: false };
   }
+  var opensAt = (toks) => opening(toks).at;
+  function asked(toks, phrases) {
+    const { at, sure } = opening(toks);
+    const after = sure ? phrases.filter((p) => p.start > at) : [];
+    return after.length ? after : phrases;
+  }
+  var ONE_TIE = new Set(["relationship", "connection", "tie", "link", "bond"]);
   var BIGGEST = new Set(["greatest", "largest", "biggest", "highest"]);
   var SMALLEST = new Set(["smallest", "lowest"]);
   var BIGGER = new Set(["more", "greater", "larger", "bigger", "higher", "longer"]);
@@ -2549,7 +2563,9 @@
       return { show: "count" };
     if (people < 2)
       return;
-    if (has("both", "common", "share", "shares", "shared", "mutual", "same"))
+    if (has("both", "common", "mutual", "same"))
+      return { show: "common" };
+    if (has("share", "shares", "shared") && !w.some((x) => ONE_TIE.has(x)))
       return { show: "common" };
     if (w.some((x, i) => x === "each" && w[i + 1] !== "other" || x === "all" && SEVERAL.has(w[i + 1] ?? "")))
       return { show: "common" };
@@ -2625,6 +2641,7 @@
   var RELATIVE = new Set(["who", "whom", "that", "which"]);
   var PREPOSITIONS = new Set(["for", "to", "with", "from", "by", "under"]);
   var PRONOUNS = new Map([["he", "person"], ["she", "person"], ["him", "person"], ["his", "owner"], ["her", "either"]]);
+  var several = (text) => /[^s]s$/.test(words(text).pop() ?? "") || ["children", "people", "men", "women"].includes(words(text).pop() ?? "");
   var THEY = new Map([["they", false], ["them", false], ["their", true]]);
   var DEMONSTRATIVES = new Set(["those", "these", "that"]);
   var QUESTION_WORDS = new Set(["who", "whom", "whose", "which", "what", "how"]);
@@ -2777,7 +2794,8 @@
     if (r.kind === "in-law")
       return r.kind;
     const toks = tokens(r);
-    const phrases = phrasesOf(toks);
+    const all = phrasesOf(toks);
+    const phrases = asked(toks, all);
     const first = phrases[0];
     const read = phrases.map((p) => ({ text: p.text, kind: toKind(p.text) }));
     const distinct = read.filter((x, i) => read.findIndex((o) => o.kind?.label === x.kind?.label) === i);
@@ -2807,7 +2825,7 @@
     }
     if (first && (first.listed || toks[first.start].joins))
       return first.text;
-    return r.kind;
+    return first && phrases.length < all.length ? first.text : r.kind;
   }
   function formCall(kg, r) {
     const toks = tokens(r);
@@ -2874,16 +2892,20 @@
       });
       things.sort((a, b) => a.start - b.start);
       let chain = chainAt(toks, things[0]);
+      let from = things[0];
+      const meant = (last) => last !== undefined && !!toKind(last)?.kinds && namesPeople(last) && !several(last);
       for (const thing of things.slice(1)) {
         const c = chainAt(toks, thing);
-        const last = chain.steps[chain.steps.length - 1];
-        const meant = last !== undefined && !!toKind(last)?.kinds && namesPeople(last);
-        if (c.steps.length && (thing.name || !meant))
-          chain = c;
+        if (c.steps.length && (thing.name || !meant(chain.steps[chain.steps.length - 1])))
+          [chain, from] = [c, thing];
       }
+      const open = opening(toks);
+      const again = things.find((t) => !t.name && t.start > open.at);
+      if (open.sure && again && from.name && from.possessive && chain.steps.length && Math.max(...chain.used) < open.at && !meant(chain.steps[chain.steps.length - 1]))
+        chain = chainAt(toks, again);
       const steps = [...chain.steps];
       const used = new Set(chain.used);
-      const opens = opensAt(toks);
+      const opens = open.at;
       let lo = opens >= 0 && opens < Math.min(...chain.used) ? opens : 0;
       for (;; ) {
         const span = { start: Math.min(...chain.used), end: Math.max(...chain.used) + 1 };
@@ -2923,7 +2945,8 @@
           used.add(k);
       });
       const together = { start: Math.min(...r.mentions.map((m) => m.start)), end: Math.max(...r.mentions.map((m) => m.end)) };
-      const step = loose(used, cue.show === "common" ? together : undefined);
+      const lo = asked(toks, phrases.filter((p) => !used.has(p.start)))[0]?.start ?? 0;
+      const step = looseAt(used, cue.show === "common" ? together : undefined, lo)?.step;
       if (cue.show !== "common" && !step)
         return;
       return call(names, step ? [step] : [], cue.show);
@@ -3040,7 +3063,7 @@
       return s === 1 || toks[s - 2].breaks || ["which", "who", "whom", "out"].includes(w1);
     };
     const head = !!thing && ["with", "without", "who", "that", "whose"].includes(toks[thing.end]?.word ?? "");
-    if (thing && (cue?.show === "rank" || cue?.show === "none") && opens >= 0 && at > opens && !asksFor(thing.start) && !head)
+    if (thing && (cue?.show === "rank" || cue?.show === "none") && opens >= 0 && QUESTION_WORDS.has(toks[opens].word) && at > opens && !asksFor(thing.start) && !head)
       return;
     if (cue?.show === "rank" && (steps.length || anyWord))
       return call(group, steps, "rank");

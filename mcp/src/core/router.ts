@@ -222,20 +222,41 @@ function tokens(r: Reading): Tok[] {
   return toks;
 }
 
-/** Where the question opens: at the first question word that begins a clause, after
- *  nothing but a word that joins it on or a preposition ("..., but which of them", "by
- *  whom"). "Romance isn't what they are known for, but which of them ..." opens at
- *  "which". With none placed so, at the first question word there is; -1 with none. */
-function opensAt(toks: Tok[]): number {
-  const asks = (t: Tok) => !t.kind && !t.inMention && QUESTION_WORDS.has(t.word);
+/** Where the question opens. In order: the first question word that begins a clause,
+ *  after nothing but a word that joins it on or a preposition ("..., but which of them",
+ *  "by whom"); with none, a verb that begins a clause as a question does ("..., does Karl
+ *  or Tom have more relatives"); then "how", which is never a relative. These are `sure`.
+ *  Failing them it is the first question word there is, which may be a relative ("the
+ *  friend who works there"); -1 with none. */
+function opening(toks: Tok[]): { at: number; sure: boolean } {
+  const plain = (t: Tok) => !t.kind && !t.inMention;
+  const asks = (t: Tok) => plain(t) && QUESTION_WORDS.has(t.word);
   const begins = (i: number): boolean => {
     let j = i;
     while (j > 0 && !toks[j - 1]!.breaks && OPENERS.has(toks[j - 1]!.word)) j--;
     return j === 0 || toks[j - 1]!.breaks;
   };
-  const at = toks.findIndex((t, i) => asks(t) && begins(i));
-  return at >= 0 ? at : toks.findIndex(asks);
+  for (const found of [
+    toks.findIndex((t, i) => asks(t) && begins(i)),
+    toks.findIndex((t, i) => plain(t) && AUXILIARY.has(t.word) && begins(i)),
+    toks.findIndex((t) => plain(t) && t.word === "how"),
+  ]) if (found >= 0) return { at: found, sure: true };
+  return { at: toks.findIndex(asks), sure: false };
 }
+const opensAt = (toks: Tok[]): number => opening(toks).at;
+
+/** The kind phrases that are part of the question. What is said before the question
+ *  opens sets the scene ("she went through a few jobs, so how many coworkers did she
+ *  have"), unless nothing is said after it ("Bree's husband, who is he"). */
+function asked(toks: Tok[], phrases: Phrase[]): Phrase[] {
+  const { at, sure } = opening(toks);
+  const after = sure ? phrases.filter((p) => p.start > at) : [];
+  return after.length ? after : phrases;
+}
+
+/** One tie, in the singular: what "what relationship do Bree and Susan share" asks for
+ *  is the one between the two, not the people each has ties to. */
+const ONE_TIE = new Set(["relationship", "connection", "tie", "link", "bond"]);
 
 type Cue = "count" | "rank" | "common" | "none";
 
@@ -298,7 +319,8 @@ function cueOf(toks: Tok[], named: Mention[]): { show: Cue; fewest?: true } | un
   if (w.some((x, i) => x === "most" && w[i - 1] !== "at") || ranks(BIGGEST, BIGGER)) return { show: "rank" };
   if (pair("how", "many") || pair("number", "of")) return { show: "count" };
   if (people < 2) return undefined;
-  if (has("both", "common", "share", "shares", "shared", "mutual", "same")) return { show: "common" };
+  if (has("both", "common", "mutual", "same")) return { show: "common" };
+  if (has("share", "shares", "shared") && !w.some((x) => ONE_TIE.has(x))) return { show: "common" };
   // "each" of them, where "each other" is the pair; "all three".
   if (w.some((x, i) => (x === "each" && w[i + 1] !== "other") || (x === "all" && SEVERAL.has(w[i + 1] ?? "")))) return { show: "common" };
   // "connected to Bree and to Susan": the same word before each name asks the question
@@ -411,6 +433,9 @@ interface Thing {
 /** Words that stand for the one person a question names: the person ("he", "him"), what
  *  is theirs ("his"), or either ("her"). */
 const PRONOUNS = new Map<string, "person" | "owner" | "either">([["he", "person"], ["she", "person"], ["him", "person"], ["his", "owner"], ["her", "either"]]);
+/** Does the kind word name several people? A plural in -s, or one of the few that are
+ *  plural without it. */
+const several = (text: string): boolean => /[^s]s$/.test(words(text).pop() ?? "") || ["children", "people", "men", "women"].includes(words(text).pop() ?? "");
 /** Words that stand for the people the steps so far have reached; true for the possessive. */
 const THEY = new Map<string, boolean>([["they", false], ["them", false], ["their", true]]);
 /** "those bosses", "that killer", "these people": people already spoken of, said again. */
@@ -588,7 +613,8 @@ function bareRun(toks: Tok[], m: Thing): string[] {
 function kindSaid(r: Reading): string | undefined {
   if (r.kind === "in-law") return r.kind;
   const toks = tokens(r);
-  const phrases = phrasesOf(toks);
+  const all = phrasesOf(toks);
+  const phrases = asked(toks, all);
   const first = phrases[0];
   const read = phrases.map((p) => ({ text: p.text, kind: toKind(p.text) }));
   const distinct = read.filter((x, i) => read.findIndex((o) => o.kind?.label === x.kind?.label) === i);
@@ -615,7 +641,8 @@ function kindSaid(r: Reading): string | undefined {
   }
   // A list, or a phrase of the schema ("went out with"), is passed whole.
   if (first && (first.listed || toks[first.start]!.joins)) return first.text;
-  return r.kind;
+  // With the scene left out, the kind is the first one the question itself says.
+  return first && phrases.length < all.length ? first.text : r.kind;
 }
 
 function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
@@ -697,17 +724,24 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
     });
     things.sort((a, b) => a.start - b.start);
     let chain = chainAt(toks, things[0]!);
+    let from = things[0]!;
+    // "Bree's husband ... his mother": after a step that names a kind of person, a
+    // pronoun may mean that person, so the reading stays with the name. A pronoun for
+    // one person does not mean several ("Bree's kids ... her husband").
+    const meant = (last: string | undefined) => last !== undefined && !!toKind(last)?.kinds && namesPeople(last) && !several(last);
     for (const thing of things.slice(1)) {
       const c = chainAt(toks, thing);
-      const last = chain.steps[chain.steps.length - 1];
-      // "Bree's husband ... his mother": after a step that names a kind of person, a
-      // pronoun may mean that person, so the reading stays with the name.
-      const meant = last !== undefined && !!toKind(last)?.kinds && namesPeople(last);
-      if (c.steps.length && (thing.name || !meant)) chain = c;
+      if (c.steps.length && (thing.name || !meant(chain.steps[chain.steps.length - 1]))) [chain, from] = [c, thing];
     }
+    // "I can never keep Bree's weddings straight, so how many people has she married": a
+    // possessive on the name before the question opens sets the scene when a pronoun
+    // picks the person up again after it, and the question is asked of the pronoun.
+    const open = opening(toks);
+    const again = things.find((t) => !t.name && t.start > open.at);
+    if (open.sure && again && from.name && from.possessive && chain.steps.length && Math.max(...chain.used) < open.at && !meant(chain.steps[chain.steps.length - 1])) chain = chainAt(toks, again);
     const steps = [...chain.steps];
     const used = new Set(chain.used);
-    const opens = opensAt(toks);
+    const opens = open.at;
     let lo = opens >= 0 && opens < Math.min(...chain.used) ? opens : 0;
     for (;;) {
       const span = { start: Math.min(...chain.used), end: Math.max(...chain.used) + 1 };
@@ -747,7 +781,9 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
     // In what they share, a verb is said of the names together ("who works for both
     // Bree and Susan"), so its side is read from where they stand.
     const together = { start: Math.min(...r.mentions.map((m) => m.start)), end: Math.max(...r.mentions.map((m) => m.end)) };
-    const step = loose(used, cue.show === "common" ? together : undefined);
+    // The kind is the one the question says, not one from the scene before it opens.
+    const lo = asked(toks, phrases.filter((p) => !used.has(p.start)))[0]?.start ?? 0;
+    const step = looseAt(used, cue.show === "common" ? together : undefined, lo)?.step;
     if (cue.show !== "common" && !step) return undefined;
     return call(names, step ? [step] : [], cue.show);
   }
@@ -867,7 +903,7 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   // is not the one asked about, and no form here asks about the others. The head of a
   // phrase is ("who is the villain with the most kills").
   const head = !!thing && ["with", "without", "who", "that", "whose"].includes(toks[thing.end]?.word ?? "");
-  if (thing && (cue?.show === "rank" || cue?.show === "none") && opens >= 0 && at > opens && !asksFor(thing.start) && !head) return undefined;
+  if (thing && (cue?.show === "rank" || cue?.show === "none") && opens >= 0 && QUESTION_WORDS.has(toks[opens]!.word) && at > opens && !asksFor(thing.start) && !head) return undefined;
 
   if (cue?.show === "rank" && (steps.length || anyWord)) return call(group, steps, "rank");
   if (cue?.show === "none" && steps.length) return call(group, steps, "none");
