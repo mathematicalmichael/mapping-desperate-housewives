@@ -1224,7 +1224,7 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   // whatever group the word "other" names.
   const pronoun = (i: number): boolean => {
     let j = i - 1;
-    if (toks[j]?.word === "each") return true;
+    if (toks[j]?.word === "each") return ["other", "others"].includes(toks[i]!.word);
     while (j >= 0 && (EVERYONE.has(toks[j]!.word) || toks[j]!.word === "of")) j--;
     return toks[j]?.word === "than";
   };
@@ -1251,7 +1251,7 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   // when it follows "which", or when it is what "of" or "among" points at. It may be (1)
   // when "the" stands before it ("who did the villains kill") or when it leads the
   // question ("villains with no spouse").
-  const lead = toks.findIndex((t) => !ARTICLES.has(t.word) && !t.less);
+  const lead = toks.findIndex((t) => !ARTICLES.has(t.word) && !["some", "any"].includes(t.word) && !t.less);
   /** "more coworkers", "the most enemies", "the boss of more people": a word that is
    *  measured, or a role said of the people measured, is the kind and not the group. */
   const measures = (j: number): boolean => {

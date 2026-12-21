@@ -538,6 +538,11 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     // "family members", "a family member of": the people of the kind
     ["how many people did a family member of Ada Vale work for", form({ start: "Ada Vale", steps: "family, boss", show: "count" })],
     ["how many enemies do Ada Vale's family members have", form({ start: "Ada Vale", steps: "family, enemies", show: "count" })],
+    // a group word is not lost to "each" (which is a pronoun only with "other"), to "some"
+    // before it at the head of the question, or to a season's possessive before it
+    ["show me each housewife without a single person employed by her", form({ start: "housewife", steps: "employees", show: "none" })],
+    ["some villains had friends in season 2 and some had none. who are the ones with none?", form({ start: "antagonist", steps: "friends", show: "none", seasons: 2 })],
+    ["season 2's villains: which of them never married", form({ start: "antagonist", steps: "married", show: "none", seasons: 2 })],
     // a clause with two auxiliaries is a step as one with one is
     ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
     ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],

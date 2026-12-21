@@ -1205,7 +1205,7 @@
     let at = 0;
     for (const f of found) {
       rest += text.slice(at, f.start) + " ";
-      at = f.end;
+      at = f.end + (/^['’]s\b/.exec(text.slice(f.end))?.[0].length ?? 0);
     }
     return rest + text.slice(at);
   };
@@ -3719,7 +3719,7 @@
     const pronoun = (i) => {
       let j = i - 1;
       if (toks[j]?.word === "each")
-        return true;
+        return ["other", "others"].includes(toks[i].word);
       while (j >= 0 && (EVERYONE2.has(toks[j].word) || toks[j].word === "of"))
         j--;
       return toks[j]?.word === "than";
@@ -3742,7 +3742,7 @@
         return false;
       return j >= 0 && ws.includes(toks[j].word);
     };
-    const lead = toks.findIndex((t) => !ARTICLES.has(t.word) && !t.less);
+    const lead = toks.findIndex((t) => !ARTICLES.has(t.word) && !["some", "any"].includes(t.word) && !t.less);
     const measures = (j) => {
       while (ARTICLES.has(toks[j]?.word ?? ""))
         j++;

@@ -978,7 +978,7 @@
     let at = 0;
     for (const f of found) {
       rest += text.slice(at, f.start) + " ";
-      at = f.end;
+      at = f.end + (/^['’]s\b/.exec(text.slice(f.end))?.[0].length ?? 0);
     }
     return rest + text.slice(at);
   };

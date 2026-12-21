@@ -313,6 +313,7 @@ The rules read a question into the form by a closed set of signs (`formCall` in 
 Many words name both a group and a kind ("kids", "husbands", "enemies").
 Such a word is the group when it is a possessive, follows "which", is what "of" or "among" points at, has "the" before it ("who did the kids marry") or leads the question ("kids who never married"); after an article and straight before a word that names people it only describes them ("the family feuds").
 "One of the kids" and "any of the kids" are the kids.
+"Each housewife" is the housewives ("each" makes a pronoun only of "other"), and so is "some neighbors" at the head of the question; a possessive on a season phrase goes with the phrase ("season 3's villains").
 "Who employed the housewives" is a question about the housewives too: a verb form before the group is said of it, and only the word straight after the group can make a describing word of it ("who have the villains dated or had affairs with").
 "Whose" with the kind word asks who as "who" does, and the kind is then said of the one asked about: "whose employees have the villains been" asks for their bosses, "everyone whose boss was a housewife" for the housewives' employees.
 "The show's villains", "the series' leading women": whose they are in that sense narrows nothing, and the words are passed over as an article is.

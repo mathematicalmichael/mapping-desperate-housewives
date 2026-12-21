@@ -281,7 +281,8 @@ const without = (text: string, found: PeriodPhrase[]): string => {
   let at = 0;
   for (const f of found) {
     rest += text.slice(at, f.start) + " ";
-    at = f.end;
+    // "season 3's villains": the possessive goes with the phrase it is on.
+    at = f.end + (/^['’]s\b/.exec(text.slice(f.end))?.[0].length ?? 0);
   }
   return rest + text.slice(at);
 };
