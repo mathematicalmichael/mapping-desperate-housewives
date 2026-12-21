@@ -1,0 +1,58 @@
+// A kind word that only says more of the step beside it is not a step of its own. The
+// wordings here are made up for these tests.
+
+import { describe, expect, test } from "bun:test";
+import { routeByRules } from "../src/core/index.ts";
+import { fixture } from "./fixture.ts";
+
+const kg = fixture();
+const of = (character: string, kind: string) => [{ name: "relationships_of", arguments: { character, kind } }];
+const follow = (args: Record<string, unknown>) => [{ name: "follow_relationships", arguments: args }];
+
+describe("how a relationship came about is not another step", () => {
+  test.each([
+    ["Which people are ex-wives of Ben Vale through divorce?", of("Ben Vale", "ex")],
+    ["who are Ada Vale's friends through work", of("Ada Vale", "friends")],
+    ["who are Ada Vale's friends via work", of("Ada Vale", "friends")],
+    ["who is the sibling, by marriage, of someone employed by Fay?", follow({ start: "Fay Brook", steps: "employees, sibling" })],
+  ])("%s", (question, expected) => {
+    expect(routeByRules(kg, question)).toEqual(expected);
+  });
+
+  test("a person named after the word is a step", () => {
+    expect(routeByRules(kg, "who did Ada Vale's husband meet through his boss")).toEqual(follow({ start: "Ada Vale", steps: "husband, boss" }));
+  });
+
+  test("what someone went through is a step", () => {
+    expect(routeByRules(kg, "who did Ada Vale's husband go through a divorce with")).toEqual(follow({ start: "Ada Vale", steps: "husband, divorce" }));
+  });
+
+  test("\"killed by\" is one phrase, and what follows it a step", () => {
+    expect(routeByRules(kg, "who was killed by Ada Vale's husband")).toEqual(follow({ start: "Ada Vale", steps: "husband, victims" }));
+  });
+});
+
+describe("a verb that names only the type takes its kind from the noun said with it", () => {
+  test.each([
+    ["How many people has Ada Vale worked alongside as colleagues?", follow({ start: "Ada Vale", steps: "colleagues", show: "count" })],
+    ["Which of the housewives worked with the most coworkers?", follow({ start: "housewife", steps: "coworkers", show: "rank" })],
+    ["who has Gus worked with as a coworker", of("Gus", "coworker")],
+  ])("%s", (question, expected) => {
+    expect(routeByRules(kg, question)).toEqual(expected);
+  });
+
+  test("not where the noun is someone's, which is a step from them", () => {
+    expect(routeByRules(kg, "who worked with Ada Vale's coworkers")).toEqual(follow({ start: "Ada Vale", steps: "coworkers, worked" }));
+  });
+});
+
+describe("the same kind said again after \"as\"", () => {
+  test("says the named person's end of what the verb asked for", () => {
+    expect(routeByRules(kg, "who did Gus work for as an employee")).toEqual(of("Gus", "boss"));
+    expect(routeByRules(kg, "who worked for Fay as an employee")).toEqual(of("Fay Brook", "employees"));
+  });
+
+  test("not after the people themselves, where it says their role", () => {
+    expect(routeByRules(kg, "who has one of the kids as a parent")).toEqual(follow({ start: "child", steps: "children" }));
+  });
+});

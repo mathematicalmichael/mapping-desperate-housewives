@@ -2783,6 +2783,49 @@
       });
       i += n - 1;
     }
+    return describing(toks);
+  }
+  var MEANS = new Set(["through", "via", "by"]);
+  var LIVED = new Set(["went", "go", "goes", "going", "gone", "been", "got", "get", "came", "come"]);
+  function describing(toks) {
+    const plain = (t) => !!t && !t.kind && !t.inMention;
+    const clear = (p) => {
+      for (let k = p.start;k < p.end; k++) {
+        toks[k].kind = false;
+        delete toks[k].joins;
+      }
+    };
+    const oneClause = (a, b) => !toks.slice(a, b).some((t) => t.breaks);
+    for (let i = 1;i < toks.length; i++) {
+      const t = toks[i];
+      if (!plain(t) || !toks.slice(0, i).some((x) => x.kind && !x.inMention))
+        continue;
+      let k = i + 1;
+      while (plain(toks[k]) && (ARTICLES.has(toks[k].word) || QUANTIFIERS.has(toks[k].word) || toks[k].word === "of"))
+        k++;
+      if (!toks[k]?.kind || toks[k].inMention)
+        continue;
+      const said = phraseAt2(toks, k);
+      if (MEANS.has(t.word) && !LIVED.has(toks[i - 1].word) && !namesPeople(said.text))
+        clear(said);
+      if (t.word !== "as")
+        continue;
+      const before = phrasesOf(toks).filter((p) => p.end <= i && oneClause(p.end - 1, i)).pop();
+      const [a, b] = [before && toKind(before.text), toKind(said.text)];
+      if (before && !namesPeople(before.text) && a?.kinds && b?.kinds && String(a.kinds) === String(b.kinds))
+        clear(said);
+    }
+    const phrases = phrasesOf(toks);
+    phrases.forEach((verb, n) => {
+      const noun = phrases[n + 1];
+      if (!noun || verb.end - verb.start !== 1 || !inflected(verb.text) || !namesPeople(noun.text) || noun.possessive || toks[noun.end]?.word === "of")
+        return;
+      const [a, b] = [toKind(verb.text), toKind(noun.text)];
+      if (!a || a.kinds || !b?.kinds || a.type !== b.type || !oneClause(verb.end - 1, noun.start))
+        return;
+      if (toks.slice(verb.end, noun.start).every((t) => plain(t) && !t.possessive && !PRONOUNS.has(t.word) && !THEY.has(t.word)))
+        clear(verb);
+    });
     return toks;
   }
   function opening(toks) {
@@ -3140,7 +3183,8 @@
     }
     if (first && (first.listed || toks[first.start].joins))
       return first.text;
-    return first && (phrases.length < all.length || !toKind(first.text)) ? first.text : r.kind;
+    const other = !!first && !!r.kind && stem(words(first.text)[0] ?? "") !== stem(r.kind);
+    return first && (phrases.length < all.length || !toKind(first.text) || other) ? first.text : r.kind;
   }
   function formCall(kg, r) {
     const toks = tokens(r);

@@ -286,6 +286,17 @@ A question that one of the other five tools answers stays with it: "Bree's husba
 When a question about one person holds two kind phrases that none of these signs joins, they count as one kind if they say the same thing ("her victims, the people she killed"), if one narrows the other ("which of her husbands did she marry first"), if one is the other ended ("which spouses is she divorced from"), or if one is the whole type and the rest are examples of it ("work ties, such as bosses or doctors").
 Otherwise both are passed to `relationships_of`, which says it did not understand the kind and filters nothing by it: "which sister is Bree married to" is not answered with Bree's sisters.
 A kind word said before the question opens is not one of them: "I adore my sister, so who is Bree married to" asks who Bree is married to.
+
+Nor is a kind word that only says more of the step beside it, in a chain or out of one.
+It is read by where it stands:
+
+| The word | Example | Read as |
+| --- | --- | --- |
+| names no people and follows "through", "via" or "by", once a kind has been said: how that came about | "ex-wives of Carlos through divorce", "the former spouse, by divorce, of someone employed by Katherine", "friends through work" | the ex-wives; employees, then former spouse; the friends |
+| is a verb that names only the type, said with a noun for one kind of that type | "worked alongside as colleagues", "worked with the most coworkers" | the colleagues, the coworkers |
+| says the same kind again after "as", when a verb has said it | "who did Tom work for as an employee" | Tom's boss |
+
+"Through his boss" names a person and is a step; so is what someone "went through"; and in "worked with Bree's coworkers" the noun is someone's, which makes it a step from them.
 The question opens at the first question word that begins a clause ("..., so who", "by whom"); with none, at a verb that begins a clause the way a question does ("..., does Karl or Tom have more relatives"); then at "how".
 A question word anywhere else may be a relative ("the friend who works there") and sets no scene.
 The same holds inside one kind argument: words for two different kinds ("sister friends") are not read as either.
