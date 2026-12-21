@@ -50,6 +50,10 @@ describe("words about the list itself name no topic", () => {
     // Two groups joined by "and" or "or" are neither said of the other.
     ["which characters were the villains or the kids", search("villains kids")],
     ["who are the kids and the villains", search("kids villains")],
+    // "by whom" after what was asked asks for the second person too.
+    ["which characters were slain, and by whom", relationships({ kind: "slain" })],
+    ["which characters got bumped off, and by who", relationships({ kind: "bumped off" })],
+    ["who was hired, and by whom, in season 2", relationships({ kind: "hired", season: 2 })],
     // A preposition or conjunction alone.
     ["who is listed as a villain", characters({ group: "villain" })],
     ["the marriages across seasons 1 to 2", relationships({ kind: "marriages", season: "1-2" })],

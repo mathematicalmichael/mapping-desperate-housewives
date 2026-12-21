@@ -1614,7 +1614,9 @@ function listCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   let so = false;
   // People two by two: a second question word, or a phrase for pairs wherever it stands
   // (also inside a phrase for a kind: "seeing each other").
-  let pairs = ws.filter((w) => ["who", "whom", "whose"].includes(w)).length > 1 || ws.some((_, i) => phraseOf(NO_TOPIC.pairs, ws, i) > 0);
+  // And "by whom" after what was asked: "which characters were slain, and by whom".
+  let pairs = ws.filter((w) => ["who", "whom", "whose"].includes(w)).length > 1 || ws.some((_, i) => phraseOf(NO_TOPIC.pairs, ws, i) > 0)
+    || ws.some((w, i) => i > 1 && w === "by" && ["whom", "who"].includes(ws[i + 1] ?? ""));
   const second = ws.some((w) => A_SECOND.has(w));
   for (let i = 0; i < ws.length; ) {
     const [what, n] = Object.entries(NO_TOPIC).map(([k, ps]) => [k, phraseOf(ps, ws, i)] as const).reduce((a, b) => (b[1] > a[1] ? b : a));
