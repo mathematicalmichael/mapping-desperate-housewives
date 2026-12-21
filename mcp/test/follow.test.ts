@@ -546,6 +546,11 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     // a word that names a group and a kind is the group after "every" or "each", as after "the"
     ["show me every villain who has zero friends", form({ start: "antagonist", steps: "friends", show: "none" })],
     ["give me every kid with nobody as a boss", form({ start: "child", steps: "boss", show: "none" })],
+    // verbs that say there is none: "lack", "avoid", and "stay out of", "keep out of", "steer clear of"
+    ["list every villain who stayed out of affairs", form({ start: "antagonist", steps: "affairs", show: "none" })],
+    ["name the housewives who lacked a marriage", form({ start: "housewife", steps: "marriage", show: "none" })],
+    ["which villains steered clear of marriage in season 2", form({ start: "antagonist", steps: "marriage", show: "none", seasons: 2 })],
+    ["which housewives avoided affairs", form({ start: "housewife", steps: "affairs", show: "none" })],
     // a clause with two auxiliaries is a step as one with one is
     ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
     ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],

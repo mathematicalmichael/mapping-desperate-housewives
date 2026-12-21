@@ -3115,7 +3115,9 @@
   var NUMBER = new Set(["number", "count", "total", "amount"]);
   var COLLECTION = new Set(["list", "lists", "tally", "tallies", "roster", "circle", "circles", "collection", "string"]);
   var EVERYONE2 = new Set(["any", "anyone", "anybody", "everyone", "everybody", "all", "every", "the", "other", "others"]);
-  var NONE = new Set(["never", "no", "without", "none", "nobody", "zero"]);
+  var NONE = new Set(["never", "no", "without", "none", "nobody", "zero", "lack", "lacks", "lacked", "lacking", "avoid", "avoids", "avoided", "avoiding"]);
+  var KEEPS = new Set(["stay", "stays", "stayed", "staying", "keep", "keeps", "kept", "keeping", "steer", "steers", "steered", "steering"]);
+  var AWAY = new Set(["out", "clear"]);
   var isNot = (w) => w === "not" || /n ?t$/.test(w) && AUXILIARY.has(w.replace(/ ?n ?t$/, ""));
   var BEFORE_A_NAME = new Set(["of", "to", "with", "by", "among", "for", "from", "in", "around"]);
   var AHEAD = ["outnumber", "outnumbers", "outnumbered", "outnumbering", "ahead", "top", "tops", "leaderboard"];
@@ -3150,6 +3152,8 @@
     });
     const negated = () => {
       if (toks.some((t, i) => i >= scene && !t.inMention && (t.less || !t.kind && NONE.has(t.word))))
+        return true;
+      if (w.some((x, i) => KEEPS.has(x) && AWAY.has(w[i + 1] ?? "") && w[i + 2] === "of"))
         return true;
       for (let i = scene;i < toks.length; i++) {
         const t = toks[i];
@@ -4047,6 +4051,8 @@
     ...SMALLER,
     ...NUMBER,
     ...COLLECTION,
+    ...KEEPS,
+    ...AWAY,
     ...EVERYONE2,
     ...NONE,
     ...BEFORE_A_NAME,

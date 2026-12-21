@@ -463,7 +463,11 @@ const EVERYONE = new Set(["any", "anyone", "anybody", "everyone", "everybody", "
 
 /** Words that say there is none, wherever they stand: "never married", "has no kids",
  *  "without a spouse", "killed nobody", "zero kills". */
-const NONE = new Set(["never", "no", "without", "none", "nobody", "zero"]);
+const NONE = new Set(["never", "no", "without", "none", "nobody", "zero", "lack", "lacks", "lacked", "lacking", "avoid", "avoids", "avoided", "avoiding"]);
+/** Verbs that say there is none with "out of" or "clear of" after them: "stayed out of
+ *  affairs", "kept out of feuds", "steered clear of marriage". */
+const KEEPS = new Set(["stay", "stays", "stayed", "staying", "keep", "keeps", "kept", "keeping", "steer", "steers", "steered", "steering"]);
+const AWAY = new Set(["out", "clear"]);
 /** "not", and a verb with "n't" ("didn't", "isnt"), which say so only of what follows. */
 const isNot = (w: string): boolean => w === "not" || (/n ?t$/.test(w) && AUXILIARY.has(w.replace(/ ?n ?t$/, "")));
 
@@ -518,6 +522,7 @@ function cueOf(toks: Tok[], named: Mention[]): { show: Cue; fewest?: true } | un
   // for people ("which villains didn't kill anyone": not "who did they date, not marry").
   const negated = (): boolean => {
     if (toks.some((t, i) => i >= scene && !t.inMention && (t.less || (!t.kind && NONE.has(t.word))))) return true;
+    if (w.some((x, i) => KEEPS.has(x) && AWAY.has(w[i + 1] ?? "") && w[i + 2] === "of")) return true;
     for (let i = scene; i < toks.length; i++) {
       const t = toks[i]!;
       if (t.kind && !namesPeople(t.core)) return false;
@@ -1615,7 +1620,7 @@ function listCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
  *  of a question is read by. Declared so that a word one typing error from one of them
  *  is not passed over (see spelling.ts). */
 declare([
-  ...LISTING_WORDS, ...PASSIVE, ...PERFECT, ...OPENING_VERBS, ...ONE_TIE, ...BIGGEST, ...SMALLEST, ...BIGGER, ...SMALLER, ...NUMBER, ...COLLECTION, ...EVERYONE, ...NONE,
+  ...LISTING_WORDS, ...PASSIVE, ...PERFECT, ...OPENING_VERBS, ...ONE_TIE, ...BIGGEST, ...SMALLEST, ...BIGGER, ...SMALLER, ...NUMBER, ...COLLECTION, ...KEEPS, ...AWAY, ...EVERYONE, ...NONE,
   ...BEFORE_A_NAME, ...SEVERAL, ...ARTICLES, ...AUXILIARY, ...LIGHT, ...HAS, ...PERSON_WORDS, ...SOMEONE, ...HEADS, ...QUANTIFIERS, ...RELATIVE, ...PREPOSITIONS,
   ...PRONOUNS.keys(), ...THEY.keys(), ...DEMONSTRATIVES, ...QUESTION_WORDS, ...OPENERS, ...SPOKEN_OF, ...FURTHER,
   ..."most fewest least many than both common mutual same share shares shared each other single among with without whose out not children people men women during including".split(" "),
