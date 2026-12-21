@@ -2947,10 +2947,19 @@
       const p = rolePhrase(ws, k);
       if (!p || !said.includes(stem(ws[k])))
         continue;
-      return before(k) === false ? p.other : p.role;
+      return before(k) === false || heldBy(ws, k, p.length) ? p.other : p.role;
     }
     return;
   }
+  function heldBy(ws, k, length) {
+    if (!ws[k].endsWith("ing") || !HELD_BY.has(ws[k + length] ?? "") || toKind(ws[k + length + 1] ?? ""))
+      return false;
+    let j = k - 1;
+    while (j >= 0 && k - j <= 4 && (HEADS.has(ws[j]) || QUANTIFIERS.has(ws[j]) || ARTICLES.has(ws[j]) || BIGGEST.has(ws[j]) || BIGGER.has(ws[j]) || SMALLEST.has(ws[j]) || SMALLER.has(ws[j])))
+      j--;
+    return j >= 0 && PERFECT.has(ws[j]);
+  }
+  var HELD_BY = new Set(["them", "him", "her", "themselves", "himself", "herself"]);
   function subjectBefore(ws, k) {
     let j = k - 1;
     while (j >= 0 && LIGHT.has(ws[j]))

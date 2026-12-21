@@ -375,6 +375,24 @@ describe("how a word of the schema is read", () => {
 
 describe("routeByRules: chains, counts, rankings and comparisons", () => {
   const form = (args: Record<string, unknown>) => [{ name: "follow_relationships", arguments: args }];
+
+  // "have" with the verb in -ing and a pronoun for the subject after it: the verb says
+  // what others are to the subject, so the other end is asked for.
+  test.each([
+    ["who did Fay Brook have working for her", { name: "relationships_of", arguments: { character: "Fay Brook", kind: "employees" } }],
+    ["which people has Fay had working for her in season 3", { name: "relationships_of", arguments: { character: "Fay Brook", kind: "employees", season: 3 } }],
+    ["how many people did Fay Brook have working for her", form({ start: "Fay Brook", steps: "employees", show: "count" })[0]!],
+    ["who had the most people working for them", form({ steps: "employees", show: "rank" })[0]!],
+    ["who had more people working for her, Ada Vale or Fay Brook", form({ start: "Ada Vale, Fay Brook", steps: "employees", show: "rank" })[0]!],
+    ["Ada Vale has kids. who did those kids have working for them?", form({ start: "Ada Vale", steps: "kids, employees" })[0]!],
+    // not with the person named between the two, nor without "have"
+    ["who had Gus working for them", { name: "relationships_of", arguments: { character: "Gus", kind: "boss" } }],
+    ["who is Gus working for", { name: "relationships_of", arguments: { character: "Gus", kind: "boss" } }],
+    ["who has been working for Fay Brook", { name: "relationships_of", arguments: { character: "Fay Brook", kind: "employees" } }],
+  ])("have ... working for them: %s", (question, expected) => {
+    expect(routeByRules(kg, question)).toEqual([expected]);
+  });
+
   test.each([
     // chains: a possessive on a kind word, "of", and a verb that adds a step
     ["Ada's husband's enemies", form({ start: "Ada Vale", steps: "husband, enemies" })],

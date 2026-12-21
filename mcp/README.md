@@ -317,6 +317,7 @@ Which end of a directed kind is asked for comes from where the words stand:
 
 - a verb before what it is said of asks who did it ("who killed the villains"), and after it who it was done to ("who did the villains kill"); a passive is the verb in "-ed" after "was", "were", "got" or before "by";
 - a role's phrase from the schema names that role of whoever comes before it ("who does Bree work for": her boss) and the other end of whoever comes after it ("who works for Bree");
+- with "have", the verb in "-ing" and a pronoun for the subject after it, the phrase says what others are to the subject, so the other end is asked for ("who did Bree have working for her", "who had the most people working for them": employees); not with the person named between the two ("who had Bree working for them": her boss);
 - an unnamed person just before such a phrase is the one it is said of, so anyone else is at the other end ("the neighbors nobody worked for", "how many people actually worked for him");
 - a role said of the group itself asks for the other end: "who has one of the kids as a parent" and "which housewives are a mother to anyone" are about children, not parents. A role with no other end recorded ("a wife to anyone") is not read.
 

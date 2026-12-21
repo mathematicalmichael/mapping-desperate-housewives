@@ -197,10 +197,23 @@ function phraseEnd(ws: string[], text: string, from: number, to: number, before:
   for (let k = from; k < ws.length && k < to; k++) {
     const p = rolePhrase(ws, k);
     if (!p || !said.includes(stem(ws[k]!))) continue;
-    return before(k) === false ? p.other : p.role;
+    return before(k) === false || heldBy(ws, k, p.length) ? p.other : p.role;
   }
   return undefined;
 }
+
+/** "Who did Bree have working for her", "who had the most people working for them":
+ *  with "have", the verb in -ing and after it a pronoun for the subject, the phrase says
+ *  what others are to the subject, so it asks for the other end. Between "have" and the
+ *  verb only unnamed people may stand: in "who had Bree working for them" the phrase is
+ *  said of Bree. */
+function heldBy(ws: string[], k: number, length: number): boolean {
+  if (!ws[k]!.endsWith("ing") || !HELD_BY.has(ws[k + length] ?? "") || toKind(ws[k + length + 1] ?? "")) return false;
+  let j = k - 1;
+  while (j >= 0 && k - j <= 4 && (HEADS.has(ws[j]!) || QUANTIFIERS.has(ws[j]!) || ARTICLES.has(ws[j]!) || BIGGEST.has(ws[j]!) || BIGGER.has(ws[j]!) || SMALLEST.has(ws[j]!) || SMALLER.has(ws[j]!))) j--;
+  return j >= 0 && PERFECT.has(ws[j]!);
+}
+const HELD_BY = new Set(["them", "him", "her", "themselves", "himself", "herself"]);
 
 /** Where the person word stands that the words at `k` are said of, when one comes just
  *  before them: "anyone working for", "people actually worked for", "nobody is employed
