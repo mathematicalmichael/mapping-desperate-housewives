@@ -4333,10 +4333,29 @@
     const person = (t) => !!t && (t.inMention ? /^[a-z]/.test(t.core) : t.kind || !!toGroup(t.core));
     return toks.flatMap((t, i) => THE_SPEAKERS.has(t.word) && !t.inMention && (!sure || i >= at) && person(toks[i + 1]) ? [`${t.word} ${toks[i + 1].word}`] : []);
   }
+  var UNREAD_TO_WEIGH = 3;
+  function outweighed(r, calls) {
+    if (!calls.length || calls[0].name === "search_story")
+      return [];
+    const toks = tokens(r);
+    const { at, sure } = opening(toks);
+    let start = Math.max(at, 0);
+    if (!sure)
+      while (start > 0 && !toks[start - 1].breaks)
+        start--;
+    const asked = r.raw.findIndex((w, i) => i >= start && /\?\W*$/.test(w));
+    const end = asked >= 0 ? asked + 1 : toks.length;
+    const speaker = (t) => t?.word.split(" ")[0] === "i";
+    const content = toks.map((t, i) => ({ t, i })).filter(({ t, i }) => i >= start && i < end && !t.inMention && /^[a-z]+$/.test(t.word) && !isStopword(t.word) && !speaker(toks[i - 1]) && !speaker(toks[i - 2]));
+    const unread = content.filter(({ t }) => !t.kind && !isRead(t.word) && toKind(t.core) === undefined && !toGroup(t.core));
+    const names = r.mentions.filter((m) => m.start >= start && m.start < end).length;
+    const read = content.length - unread.length + names;
+    return unread.length >= UNREAD_TO_WEIGH && unread.length > read ? unread.map(({ t }) => t.word) : [];
+  }
   function ruled(kg, question) {
     const r = read(kg, question);
     const calls = byRules(kg, r);
-    const passed = [...kindNotRead(r, calls), ...speakersOwn(r)].filter((w) => !r.spelt.unread.some((u) => u.typed === w));
+    const passed = [...kindNotRead(r, calls), ...speakersOwn(r), ...outweighed(r, calls)].filter((w) => !r.spelt.unread.some((u) => u.typed === w));
     if (passed.length)
       r.spelt.unread = [...r.spelt.unread, ...passed.map((typed) => ({ typed, may: [] }))];
     const { unread } = r.spelt;

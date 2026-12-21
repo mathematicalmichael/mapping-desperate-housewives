@@ -1920,10 +1920,37 @@ function speakersOwn(r: Reading): string[] {
   return toks.flatMap((t, i) => (THE_SPEAKERS.has(t.word) && !t.inMention && (!sure || i >= at) && person(toks[i + 1]) ? [`${t.word} ${toks[i + 1]!.word}`] : []));
 }
 
+/** How many words read by nothing a question may have before they are weighed. */
+const UNREAD_TO_WEIGH = 3;
+
+/** A message answered on the strength of a name and a kind word, while most of what it
+ *  says was read by nothing, is about something else: "how much would a wedding planner
+ *  charge Ada's husband for a marquee". In the question itself, from the clause that
+ *  opens it to its question mark, the words nothing reads are counted against what was
+ *  read: the names, the kind and group words and the words a rule reads. Three or more
+ *  that outnumber what was read are said back, and the message is not answered. What
+ *  stands before the question opens or after its question mark is the asker's own scene
+ *  and is not counted, nor is what the speaker says of themselves ("I'm curious"). */
+function outweighed(r: Reading, calls: ToolCall[]): string[] {
+  if (!calls.length || calls[0]!.name === "search_story") return [];
+  const toks = tokens(r);
+  const { at, sure } = opening(toks);
+  let start = Math.max(at, 0);
+  if (!sure) while (start > 0 && !toks[start - 1]!.breaks) start--;
+  const asked = r.raw.findIndex((w, i) => i >= start && /\?\W*$/.test(w));
+  const end = asked >= 0 ? asked + 1 : toks.length;
+  const speaker = (t: Tok | undefined) => t?.word.split(" ")[0] === "i";
+  const content = toks.map((t, i) => ({ t, i })).filter(({ t, i }) => i >= start && i < end && !t.inMention && /^[a-z]+$/.test(t.word) && !isStopword(t.word) && !speaker(toks[i - 1]) && !speaker(toks[i - 2]));
+  const unread = content.filter(({ t }) => !t.kind && !isRead(t.word) && toKind(t.core) === undefined && !toGroup(t.core));
+  const names = r.mentions.filter((m) => m.start >= start && m.start < end).length;
+  const read = content.length - unread.length + names;
+  return unread.length >= UNREAD_TO_WEIGH && unread.length > read ? unread.map(({ t }) => t.word) : [];
+}
+
 function ruled(kg: KnowledgeGraph, question: string): { r: Reading; calls: ToolCall[] } {
   const r = read(kg, question);
   const calls = byRules(kg, r);
-  const passed = [...kindNotRead(r, calls), ...speakersOwn(r)].filter((w) => !r.spelt.unread.some((u) => u.typed === w));
+  const passed = [...kindNotRead(r, calls), ...speakersOwn(r), ...outweighed(r, calls)].filter((w) => !r.spelt.unread.some((u) => u.typed === w));
   if (passed.length) r.spelt.unread = [...r.spelt.unread, ...passed.map((typed) => ({ typed, may: [] }))];
   const { unread } = r.spelt;
   // A word left unread with one reading is one the speller would not vouch for ("fan"

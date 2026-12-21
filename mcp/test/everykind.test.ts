@@ -102,3 +102,24 @@ describe("a person the speaker calls their own is no one of the story", () => {
     expect(unread("who is Ada's husband, in my opinion the nicest one")).toBeUndefined();
   });
 });
+
+describe("words read by nothing that outnumber what was read", () => {
+  test("three or more in the question itself, more than the names and kind words read: said back, though a kind was read", () => {
+    expect(route("does Ada's husband snore loudly during thunderstorms")).toEqual([
+      { name: "relationships_of", arguments: { character: "Ada Vale", kind: "husband" }, unread: [{ typed: "snore", may: [] }, { typed: "loudly", may: [] }, { typed: "thunderstorms", may: [] }] },
+    ]);
+    expect(unread("what colour did Fay paint her kids' bedroom ceiling")).toEqual(["colour", "paint", "bedroom", "ceiling"]);
+    expect(unread("how much would a wedding planner charge Ada's husband for a marquee")).toContain("marquee");
+  });
+
+  test("fewer than three, or no more than was read, and the question is answered", () => {
+    expect(unread("who did Ada actually marry in the end")).toBeUndefined();
+    expect(unread("who is Ada's husband these days")).toBeUndefined();
+    expect(unread("who are the kids, the friends and the enemies of Ada's husband, roughly speaking")).toBeUndefined();
+  });
+
+  test("what stands before the question opens or after its question mark is not counted", () => {
+    expect(unread("ok quick one, who is Ada's husband? asking because I skipped a bunch of episodes last night")).toBeUndefined();
+    expect(unread("the finale left me puzzled and somewhat annoyed, so who are Ada's kids")).toBeUndefined();
+  });
+});

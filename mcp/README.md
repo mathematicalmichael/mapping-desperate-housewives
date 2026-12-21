@@ -448,6 +448,9 @@ A question that names someone and says no kind the rules read is answered with e
 That is right when no kind was said, and wrong when one was said in words the vocabulary lacks: "who did Bree mentor" would list her husbands and enemies too.
 So where such an answer is given and the question, from where it opens on, has words that nothing was read by, those words are said back: `Not understood, and left out of this answer: "mentor"`.
 A caller sees them in `unread`, and the benchmark counts the answer as abstained.
+A message answered on the strength of a name and a kind word, while most of what it says was read by nothing, is about something else: "how much does a children's book illustrator like Susan actually earn", "is Susan secretly the villain fan theory".
+In the question itself, from the clause that opens it to its question mark, the words nothing reads are counted against what was read (the names, the kind and group words, the words a rule reads); three or more that outnumber what was read are said back, and the message is not answered.
+What stands before the question opens or after its question mark is the asker's own scene and is not counted.
 A person the speaker calls their own is no one of the story: from where the question opens on, a kind word, a group word or a name in small letters straight after "my" or "our" is said back with it ("how do I ask my boss for a raise", "what should we name our baby"), whatever else was read.
 What stands before the question opens is passed over as the asker's own scene ("my sister and I are arguing: who ..."), with one exception: where one person is named there and the question itself speaks of no person (no "who", no "she" or "them", no kind word), the clause the name stands in says what is asked.
 "If Tom ran a food truck, what would be on it?" says back "ran", "food", "truck"; "I keep thinking about Tom lately. Who is he tied to?" is answered.
