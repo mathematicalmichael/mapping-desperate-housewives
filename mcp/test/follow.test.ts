@@ -309,6 +309,11 @@ describe("follow_relationships on the real graph", () => {
     expect(renderResult(r, real)).toContain("inferred");
   });
 
+  test("a kind noun before the name with another kind after it is not the name's", () => {
+    expect(routeByRules(kg, "name every child Ada Vale has, adopted ones too")).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale", kind: "child" } }]);
+    expect(routeByRules(kg, "the friends Ada Vale had an affair with")[0]!.name).toBe("relationships_of");
+  });
+
   test("a role step keeps a marriage whose description does not say husband or wife", () => {
     const r = followRelationships(real, { start: "Bree Van de Kamp", steps: "husband, killed by" });
     expect(r.groups![0]!.people.map((p) => p.character.name)).toContain("George Williams");
@@ -430,6 +435,15 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["who are the people Ada Vale herself had hired married to", form({ start: "Ada Vale", steps: "employees, married" })],
     ["who is married to anyone Fay Brook was herself working for", form({ start: "Fay Brook", steps: "boss, married" })],
     ["who worked for someone Gus himself killed", form({ start: "Gus", steps: "victims, employees" })],
+    // a kind word that names people straight before the name, and after the name only
+    // that the person has them, or the same kind as a verb
+    ["the bosses Gus has had, who were they married to?", form({ start: "Gus", steps: "bosses, married" })],
+    ["who is a friend to the kids Ada Vale has?", form({ start: "Ada Vale", steps: "kids, friend" })],
+    ["the enemies Fay Brook made, who did they work for", form({ start: "Fay Brook", steps: "enemies, boss" })],
+    ["The employees Fay Brook hired are the children of which people?", form({ start: "Fay Brook", steps: "employees, parents" })],
+    ["who are the parents of all the bosses Gus has had", form({ start: "Gus", steps: "bosses, parents" })],
+    // the same kind after the comma says more about them, and is no step
+    ["the kids Ada Vale has, adopted ones too, who are their friends", form({ start: "Ada Vale", steps: "kids, friends" })],
     // a clause with two auxiliaries is a step as one with one is
     ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
     ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],

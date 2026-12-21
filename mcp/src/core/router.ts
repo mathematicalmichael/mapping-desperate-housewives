@@ -545,6 +545,10 @@ const AUXILIARY = new Set(["is", "are", "was", "were", "be", "been", "being", "d
  *  "is or was", "was in", "had an", "carried on an", "was herself having an". */
 const LIGHT = new Set([...AUXILIARY, "ever", "once", "also", "still", "actually", "or", "in", "a", "an", "the", "got", "get", "carry", "carries", "carried", "carrying", "on", "herself", "himself", "themselves"]);
 
+/** The verbs that say only that someone has the people a kind word names: "the bosses
+ *  she has had", "the enemies she made". */
+const HAS = new Set(["has", "have", "had", "having", "made", "make", "makes", "making"]);
+
 interface Phrase {
   start: number;
   end: number;
@@ -700,6 +704,30 @@ function chainAt(toks: Tok[], at: Thing): { steps: string[]; used: Set<number> }
       steps.push(p.text);
       [e, open] = [p.end, p.possessive];
       continue;
+    }
+    // "the bosses Bree has had", "the enemies Bree made", "each child Bree has": a kind
+    // word that names people straight before the thing, and after it only that the thing
+    // has them, or the same kind said as a verb ("the bosses Bree worked for").
+    const noun = phrases.find((p) => p.end === s && !p.possessive && !toks[p.end - 1]!.comma && namesPeople(p.text));
+    if (noun) {
+      let [j, has] = [e, false];
+      for (let n = 0; n < 4 && plain(toks[j]) && (LIGHT.has(toks[j]!.word) || HAS.has(toks[j]!.word)) && !toks[j - 1]!.comma; n++, j++) has ||= HAS.has(toks[j]!.word);
+      const verb = toks[j]?.kind && !toks[j - 1]!.comma ? phraseAt(toks, j) : undefined;
+      const [kn, kv] = [toKind(noun.text), verb ? toKind(verb.text) : undefined];
+      if (verb ? !!kn && !!kv && kn.type === kv.type && String(kn.kinds) === String(kv.kinds) && !namesPeople(verb.text) : has) {
+        steps.push(noun.text);
+        e = verb ? verb.end : j;
+        if (verb && plain(toks[e]) && PREPOSITIONS.has(toks[e]!.word)) e++;
+        // "..., adopted ones too", "..., step or adopted": the same kind after the comma
+        // says more about those people, as it does straight after the noun.
+        let k = e;
+        for (let n = 0; n < 2 && toks[e - 1]!.comma && plain(toks[k]) && !toks[k]!.comma; n++) k++;
+        const more = toks[e - 1]!.comma && toks[k]?.kind ? toKind(phraseAt(toks, k).text) : undefined;
+        if (more && kn && more.type === kn.type && String(more.kinds) === String(kn.kinds)) e = phraseAt(toks, k).end;
+        s = noun.start;
+        while (s > 0 && ARTICLES.has(toks[s - 1]!.word)) s--;
+        continue;
+      }
     }
     // "the people Bree has been married to": a person word before the thing, and after
     // it the kind word said of it.
@@ -1483,7 +1511,7 @@ function listCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
  *  is not passed over (see spelling.ts). */
 declare([
   ...LISTING_WORDS, ...PASSIVE, ...PERFECT, ...OPENING_VERBS, ...ONE_TIE, ...BIGGEST, ...SMALLEST, ...BIGGER, ...SMALLER, ...NUMBER, ...EVERYONE, ...NONE,
-  ...BEFORE_A_NAME, ...SEVERAL, ...ARTICLES, ...AUXILIARY, ...LIGHT, ...PERSON_WORDS, ...SOMEONE, ...HEADS, ...QUANTIFIERS, ...RELATIVE, ...PREPOSITIONS,
+  ...BEFORE_A_NAME, ...SEVERAL, ...ARTICLES, ...AUXILIARY, ...LIGHT, ...HAS, ...PERSON_WORDS, ...SOMEONE, ...HEADS, ...QUANTIFIERS, ...RELATIVE, ...PREPOSITIONS,
   ...PRONOUNS.keys(), ...THEY.keys(), ...DEMONSTRATIVES, ...QUESTION_WORDS, ...OPENERS, ...SPOKEN_OF, ...FURTHER,
   ..."most fewest least many than both common mutual same share shares shared each other single among with without whose out not children people men women during including".split(" "),
   // Of the phrases that name no topic, the words that are not filler anywhere else:

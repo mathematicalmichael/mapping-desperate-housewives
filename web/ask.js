@@ -3186,6 +3186,7 @@
   var ARTICLES = new Set(["the", "all", "a", "an", "each", "every", "their", "his", "her"]);
   var AUXILIARY = new Set(["is", "are", "was", "were", "be", "been", "being", "do", "does", "did", "has", "have", "had", "having"]);
   var LIGHT = new Set([...AUXILIARY, "ever", "once", "also", "still", "actually", "or", "in", "a", "an", "the", "got", "get", "carry", "carries", "carried", "carrying", "on", "herself", "himself", "themselves"]);
+  var HAS = new Set(["has", "have", "had", "having", "made", "make", "makes", "making"]);
   function phraseAt2(toks, i) {
     const run = (from) => {
       let j = from + 1;
@@ -3295,6 +3296,30 @@
         steps.push(p.text);
         [e, open] = [p.end, p.possessive];
         continue;
+      }
+      const noun = phrases.find((p) => p.end === s && !p.possessive && !toks[p.end - 1].comma && namesPeople(p.text));
+      if (noun) {
+        let [j, has] = [e, false];
+        for (let n = 0;n < 4 && plain(toks[j]) && (LIGHT.has(toks[j].word) || HAS.has(toks[j].word)) && !toks[j - 1].comma; n++, j++)
+          has ||= HAS.has(toks[j].word);
+        const verb = toks[j]?.kind && !toks[j - 1].comma ? phraseAt2(toks, j) : undefined;
+        const [kn, kv] = [toKind(noun.text), verb ? toKind(verb.text) : undefined];
+        if (verb ? !!kn && !!kv && kn.type === kv.type && String(kn.kinds) === String(kv.kinds) && !namesPeople(verb.text) : has) {
+          steps.push(noun.text);
+          e = verb ? verb.end : j;
+          if (verb && plain(toks[e]) && PREPOSITIONS.has(toks[e].word))
+            e++;
+          let k = e;
+          for (let n = 0;n < 2 && toks[e - 1].comma && plain(toks[k]) && !toks[k].comma; n++)
+            k++;
+          const more = toks[e - 1].comma && toks[k]?.kind ? toKind(phraseAt2(toks, k).text) : undefined;
+          if (more && kn && more.type === kn.type && String(more.kinds) === String(kn.kinds))
+            e = phraseAt2(toks, k).end;
+          s = noun.start;
+          while (s > 0 && ARTICLES.has(toks[s - 1].word))
+            s--;
+          continue;
+        }
       }
       const before = head(s, false);
       if (before >= 0 && !toks[e - 1].comma) {
@@ -3958,6 +3983,7 @@
     ...ARTICLES,
     ...AUXILIARY,
     ...LIGHT,
+    ...HAS,
     ...PERSON_WORDS,
     ...SOMEONE,
     ...HEADS,
