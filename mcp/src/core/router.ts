@@ -16,7 +16,7 @@ import { respell, type Spelt } from "./spelling.ts";
 import { callTool, trustworthy } from "./tools.ts";
 import type { Character, KnowledgeGraph, ToolCall } from "./types.ts";
 import { SCHEMA, formerOf, wordList } from "./schema.ts";
-import { IN_LAW, groupPhraseLength, inPeriod, inflected, isStopword, looseSeasonWord, namesPeople, otherEnd, phraseLength, phraseWordOnly, rolePhrase, roleWord, seasonsInText, seasonsText, stem, takesKindBefore, toGroup, toKind, unhyphened, words } from "./vocab.ts";
+import { IN_LAW, groupPhraseLength, groupPhrasesJoined, inPeriod, inflected, isStopword, looseSeasonWord, namesPeople, otherEnd, phraseLength, phraseWordOnly, rolePhrase, roleWord, seasonsInText, seasonsText, stem, takesKindBefore, toGroup, toKind, unhyphened, words } from "./vocab.ts";
 
 /** The words the rules in this file read by name: declared to the speller, and kept here
  *  to tell them from the words the schema has only inside a phrase. */
@@ -140,7 +140,7 @@ function read(kg: KnowledgeGraph, typed: string): Reading {
   // "co-workers" is "coworkers": one word of the vocabulary, not two that it lacks.
   const question = unhyphened(spelt.text);
   const whole = seasonsInText(question);
-  const text = whole.rest;
+  const text = groupPhrasesJoined(whole.rest);
   const s = ownSeasons(question) ?? whole;
   const readable = !!s.seasons && s.seasons.length > 0 && s.seasons.every(inPeriod) && !s.unread;
   const season = readable ? (s.seasons!.length === 1 ? s.seasons![0] : seasonsText(s.seasons!)) : s.seasons || s.unread ? s.said : looseSeasonWord(text);
@@ -314,8 +314,22 @@ function tokens(r: Reading): Tok[] {
     });
     i += n - 1;
   }
+  // A word for people at large that names a kind too ("folks": people, and someone's
+  // parents) is the kind only as someone's: after a possessive ("Bree's folks", "their
+  // folks") or before "of" ("the folks of anyone she dated"). "The folks she worked
+  // with" are people.
+  toks.forEach((t, i) => {
+    if (!t.kind || t.joins || !AT_LARGE_TOO.has(t.word)) return;
+    const prev = toks[i - 1];
+    if (!(prev && (prev.possessive || OWNERS.has(prev.word))) && toks[i + 1]?.word !== "of") t.kind = false;
+  });
   return describing(toks);
 }
+/** The words that say whose: "their folks", "whose folks". */
+const OWNERS = new Set(["their", "his", "her", "whose", "my", "your", "our", "its"]);
+declare(OWNERS);
+/** Words for people at large, which the schema may give a kind as well. */
+const AT_LARGE_TOO = new Set(["people", "person", "persons", "characters", "character", "ones", "folks", "individuals"]);
 
 /** Before a kind word, these say how the step before it came about: "through", "via",
  *  and "by" where it is no part of a phrase ("killed by"). */
@@ -528,8 +542,8 @@ const ARTICLES = new Set(["the", "all", "a", "an", "each", "every", "their", "hi
 /** The verbs that make a sentence of a question: "who did ...", "... has been ...". */
 const AUXILIARY = new Set(["is", "are", "was", "were", "be", "been", "being", "do", "does", "did", "has", "have", "had", "having"]);
 /** What a clause may put between a person and the kind word said of them: "has been",
- *  "is or was", "was in", "had an". */
-const LIGHT = new Set([...AUXILIARY, "ever", "once", "also", "still", "actually", "or", "in", "a", "an", "the", "got", "get"]);
+ *  "is or was", "was in", "had an", "carried on an". */
+const LIGHT = new Set([...AUXILIARY, "ever", "once", "also", "still", "actually", "or", "in", "a", "an", "the", "got", "get", "carry", "carries", "carried", "carrying", "on"]);
 
 interface Phrase {
   start: number;
@@ -594,6 +608,11 @@ const PERSON_WORDS = new Set(["people", "person", "persons", "someone", "somebod
 /** Words for a person or people left unnamed, as the subject of what is said next:
  *  "nobody worked for them", "is anyone's boss", "a mother to anyone". */
 const SOMEONE = new Set([...PERSON_WORDS, "nobody", "folks", "characters", "character"]);
+/** The nouns that head a clause said of people: the person words, and the nouns for
+ *  people that say their sex or nothing more ("the men she married", "the guys she
+ *  dated", "the folks she worked with"). The graph does not record sex, so the noun
+ *  narrows nothing. */
+const HEADS = new Set([...SOMEONE, "men", "man", "women", "woman", "guys", "guy", "ladies", "lady", "gals", "fellows"]);
 /** "one of the kids", "any of them": some of a group, which is still the group. */
 const QUANTIFIERS = new Set(["one", "any", "some", "each", "all", "most", "many", "several", "few", "either", "both"]);
 const RELATIVE = new Set(["who", "whom", "that", "which"]);
@@ -612,8 +631,9 @@ interface Thing {
  *  is theirs ("his"), or either ("her"). */
 const PRONOUNS = new Map<string, "person" | "owner" | "either">([["he", "person"], ["she", "person"], ["him", "person"], ["his", "owner"], ["her", "either"]]);
 /** Does the kind word name several people? A plural in -s, or one of the few that are
- *  plural without it. */
-const several = (text: string): boolean => /[^s]s$/.test(words(text).pop() ?? "") || ["children", "people", "men", "women"].includes(words(text).pop() ?? "");
+ *  plural without it, the collectives among them ("his staff", "her offspring"). */
+const several = (text: string): boolean =>
+  /[^s]s$/.test(words(text).pop() ?? "") || ["children", "people", "men", "women", "staff", "payroll", "offspring", "kin", "kinfolk", "kinsfolk"].includes(words(text).pop() ?? "");
 /** Words that stand for the people the steps so far have reached; true for the possessive. */
 const THEY = new Map<string, boolean>([["they", false], ["them", false], ["their", true]]);
 /** "those bosses", "that killer", "these people": people already spoken of, said again. */
@@ -639,15 +659,16 @@ function chainAt(toks: Tok[], at: Thing): { steps: string[]; used: Set<number> }
   const plain = (t: Tok | undefined) => !!t && !t.kind && !t.inMention;
   /** The person word just before `i`, with its article: straight before it ("the people
    *  working for"), or over "who" or "that" ("someone who employed") and then, when
-   *  `far`, a light word or two as well ("those who were"). */
+   *  `far`, a few light words as well ("those who were", "anyone who has been carrying
+   *  on an"). */
   const head = (i: number, far: boolean): number => {
     let j = i - 1;
     let [skipped, verb] = [0, false];
-    for (; far && skipped < 3 && j >= 0 && plain(toks[j]) && LIGHT.has(toks[j]!.word) && !toks[j]!.comma; skipped++) verb ||= AUXILIARY.has(toks[j--]!.word);
+    for (; far && skipped < 5 && j >= 0 && plain(toks[j]) && LIGHT.has(toks[j]!.word) && !toks[j]!.comma; skipped++, j--) verb ||= AUXILIARY.has(toks[j]!.word);
     // "those who were foes", "someone in conflict with": a verb needs its "who".
     if (j >= 0 && plain(toks[j]) && RELATIVE.has(toks[j]!.word)) j--;
     else if (verb) return -1;
-    if (!(j >= 0 && plain(toks[j]) && PERSON_WORDS.has(toks[j]!.word) && !toks[j]!.comma)) return -1;
+    if (!(j >= 0 && plain(toks[j]) && HEADS.has(toks[j]!.word) && !toks[j]!.comma)) return -1;
     while (j > 0 && ARTICLES.has(toks[j - 1]!.word)) j--;
     return j;
   };
@@ -685,7 +706,7 @@ function chainAt(toks: Tok[], at: Thing): { steps: string[]; used: Set<number> }
     const before = head(s, false);
     if (before >= 0 && !toks[e - 1]!.comma) {
       let j = e;
-      for (let n = 0; n < 4 && plain(toks[j]) && LIGHT.has(toks[j]!.word) && !toks[j]!.comma; n++) j++;
+      for (let n = 0; n < 5 && plain(toks[j]) && LIGHT.has(toks[j]!.word) && !toks[j]!.comma; n++) j++;
       if (toks[j]?.kind) {
         const p = phraseAt(toks, j);
         steps.push(sided(toks, p.text, { start: s, end: e }, j));
@@ -738,7 +759,8 @@ function sided(toks: Tok[], text: string, of?: { start: number; end: number }, f
 /** Does the question say this role of the thing itself, and so ask for the other end of
  *  it? "who has Bree as a mother" (Bree is the mother: her children), "which of them is a
  *  parent to anyone", "who is nobody's boss". The frames:
- *    - "as" straight after the thing: "who has Bree as their boss";
+ *    - "as" or "for" straight after the thing: "who has Bree as their boss", "who has
+ *      Bree for a boss"; and "on" with an owner word: "who has Bree on their payroll";
  *    - an unnamed person's possessive before the role ("nobody's parent"), and "whose"
  *      before it with the thing after: "whose boss is Bree";
  *    - "to" or "for" and an unnamed person after the role: "a mother to anyone", "a
@@ -755,7 +777,9 @@ function ownRole(toks: Tok[], p: Phrase, of?: { start: number; end: number }): b
   const light = (t: Tok) => plain(t) && (LIGHT.has(t.word) || ARTICLES.has(t.word));
   let j = p.start - 1;
   while (j >= 0 && ARTICLES.has(toks[j]!.word)) j--;
-  if (j >= 0 && toks[j]!.word === "as" && of?.end === j) return true;
+  // "has Bree as a boss", "has Bree for a boss", and with an owner word "has Bree on
+  // their payroll": the thing, and straight after it what it is to the one asked about.
+  if (j >= 0 && plain(toks[j]) && (["as", "for"].includes(toks[j]!.word) || (toks[j]!.word === "on" && OWNERS.has(toks[j + 1]?.word ?? ""))) && of?.end === j) return true;
   if (unnamed(toks[j]) && toks[j]!.possessive) return true;
   if (plain(toks[j]) && toks[j]!.word === "whose" && of && of.start >= p.end && toks.slice(p.end, of.start).every(light) && !toks.slice(of.end).some((t) => t.kind || t.inMention)) return true;
   let k = p.end;
@@ -769,6 +793,11 @@ function ownRole(toks: Tok[], p: Phrase, of?: { start: number; end: number }): b
   if (is && rest.every((t) => !t.word || (plain(t) && ["in", "during", "on", "at"].includes(t.word)))) return true;
   for (k++; k < toks.length && plain(toks[k]) && (ARTICLES.has(toks[k]!.word) || ["any", "single", "which", "what", "how", "many", "most", "fewest"].includes(toks[k]!.word) || BIGGER.has(toks[k]!.word) || SMALLER.has(toks[k]!.word)); ) k++;
   const whom = plain(toks[k]) && ["who", "whom"].includes(toks[k]!.word);
+  // "a parent to anyone Bree dated", "mother to someone who worked for Bree": the unnamed
+  // person is the head of the clause that holds the thing, so the role is said of the
+  // one asked about, and is a step from those people like "the parents of anyone ...".
+  const head = !!of && k < of.end && toks.slice(k + 1, Math.max(of.start, k + 1)).every((t) => plain(t) && (RELATIVE.has(t.word) || LIGHT.has(t.word) || ARTICLES.has(t.word)));
+  if (head && !is) return false;
   // "the boss of the people ..." is a step of a chain unless the thing is said to be it.
   return after === "of" ? is && (unnamed(toks[k]) || whom) : unnamed(toks[k]) || (is && whom);
 }
@@ -961,7 +990,7 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
     // picks the person up again after it, and the question is asked of the pronoun.
     const open = opening(toks);
     const again = things.find((t) => !t.name && t.start > open.at);
-    if (open.sure && again && from.name && from.possessive && chain.steps.length && Math.max(...chain.used) < open.at && !meant(chain.steps[chain.steps.length - 1])) chain = chainAt(toks, again);
+    if (open.sure && again && from.possessive && chain.steps.length && Math.max(...chain.used) < open.at && !meant(chain.steps[chain.steps.length - 1])) chain = chainAt(toks, again);
     const steps = [...chain.steps];
     const used = new Set(chain.used);
     const opens = open.at;
@@ -1397,7 +1426,7 @@ function listCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
  *  is not passed over (see spelling.ts). */
 declare([
   ...LISTING_WORDS, ...PASSIVE, ...PERFECT, ...OPENING_VERBS, ...ONE_TIE, ...BIGGEST, ...SMALLEST, ...BIGGER, ...SMALLER, ...NUMBER, ...EVERYONE, ...NONE,
-  ...BEFORE_A_NAME, ...SEVERAL, ...ARTICLES, ...AUXILIARY, ...LIGHT, ...PERSON_WORDS, ...SOMEONE, ...QUANTIFIERS, ...RELATIVE, ...PREPOSITIONS,
+  ...BEFORE_A_NAME, ...SEVERAL, ...ARTICLES, ...AUXILIARY, ...LIGHT, ...PERSON_WORDS, ...SOMEONE, ...HEADS, ...QUANTIFIERS, ...RELATIVE, ...PREPOSITIONS,
   ...PRONOUNS.keys(), ...THEY.keys(), ...DEMONSTRATIVES, ...QUESTION_WORDS, ...OPENERS, ...SPOKEN_OF, ...FURTHER,
   ..."most fewest least many than both common mutual same share shares shared each other single among with without whose out not children people men women during including".split(" "),
   // Of the phrases that name no topic, the words that are not filler anywhere else:

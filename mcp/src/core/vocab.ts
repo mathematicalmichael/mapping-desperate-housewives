@@ -228,6 +228,14 @@ function phraseRules(named: boolean): PhraseRule[] {
   return rules;
 }
 
+/** The short ways of writing a period, written out, so that every phrase a period can
+ *  stand in reads them: "s4" is "season 4" ("from s4 on", "after s2", "s4 and later"),
+ *  and "3rd" is "third" ("the 3rd season"). */
+const writtenOut = (text: string): string =>
+  text
+    .replace(new RegExp(`\\b${SHORT_LETTER}(\\d+)\\b`, "gi"), (_, n: string) => `${PERIOD.name} ${n}`)
+    .replace(/\b(\d+)(?:st|nd|rd|th)\b/gi, (all, n: string) => ORDINALS[Number(n) - PERIOD.first] ?? all);
+
 const NAMED_RULES = phraseRules(true);
 const BARE_RULES = phraseRules(false);
 
@@ -299,6 +307,8 @@ export function readSeasons(v: unknown): { seasons: number[] | undefined; unread
   if (typeof v === "number") return { seasons: Number.isInteger(v) ? [v] : undefined, unread: "" };
   if (Array.isArray(v)) return { seasons: v.length && v.every((n) => typeof n === "number" && Number.isInteger(n)) ? distinctSorted(v as number[]) : undefined, unread: "" };
   if (typeof v !== "string" || !v.trim()) return { seasons: undefined, unread: "" };
+  v = writtenOut(v);
+  if (typeof v !== "string") return { seasons: undefined, unread: "" };
   const found = periodPhrases(v, BARE_RULES);
   // "every season", "any season": all of them, which is no limit at all.
   if (found.length) return { seasons: periodsOf(found), unread: unreadSeasonWords(without(v, found)), ...(found.every((f) => f.every) ? { every: true } : {}) };
@@ -317,7 +327,8 @@ export const toSeasons = (v: unknown): number[] | undefined => readSeasons(v).se
  *  undefined when the question names none; `said` is the wording of what was found
  *  together with anything beside it that looks like part of a season phrase and was not
  *  read, so that the lookup can say so. */
-export function seasonsInText(text: string): { seasons: number[] | undefined; said: string; unread: string; rest: string } {
+export function seasonsInText(typed: string): { seasons: number[] | undefined; said: string; unread: string; rest: string } {
+  const text = writtenOut(typed);
   const found = periodPhrases(text, NAMED_RULES);
   const rest = without(text, found);
   // Only what stands next to a phrase can be an unread part of it; a number elsewhere in
@@ -428,8 +439,14 @@ const KINDS: { words: string; filter: Omit<KindFilter, "label">; label: string }
   };
 });
 
+/** Words of the schema whose stem is a word the search passes over: "seeing" for dating,
+ *  where "see" is filler. Such a word is read in its own form only. */
+const OWN_FORM = new Set(KINDS.flatMap((k) => k.words.split(" ")).filter((w) => isStopword(stem(w)) && !isStopword(w)));
+/** What a word of a question is looked up by: its stem, or itself where only that form
+ *  is in the vocabulary. */
+const key = (w: string): string => (OWN_FORM.has(w) ? w : stem(w));
 const KIND_BY_WORD = new Map<string, KindFilter>();
-for (const k of KINDS) for (const w of k.words.split(" ")) KIND_BY_WORD.set(stem(w), { label: k.label, ...k.filter });
+for (const k of KINDS) for (const w of k.words.split(" ")) KIND_BY_WORD.set(key(w), { label: k.label, ...k.filter });
 const ROLE_BY_WORD = new Map<string, Role>();
 for (const [ws, role] of ROLES) for (const w of ws.split(" ")) ROLE_BY_WORD.set(stem(w), role);
 const ROLE_WORDS = new Set(ROLES.flatMap(([ws]) => ws.split(" ")));
@@ -535,7 +552,7 @@ const ANY_KIND = new Set(ANY_WORDS.map(stem));
  *  one that asks for any kind, or a word of a phrase ("went out with"). Undefined for
  *  any other word. */
 export function vocabularyStem(word: string): string | undefined {
-  const s = stem(word.toLowerCase());
+  const s = key(word.toLowerCase());
   return KIND_BY_WORD.has(s) || ROLE_BY_WORD.has(s) || GROUP_BY_WORD.has(s) || ANY_KIND.has(s) || TAKES_KIND_BEFORE.has(s) || ((PHRASE_STEMS.has(s) || GROUP_PHRASE_STEMS.has(s)) && !isStopword(word.toLowerCase())) ? s : undefined;
 }
 
@@ -648,10 +665,11 @@ function oneKind(v: string): KindFilter | null | undefined {
   const text = v.replace(IN_LAW, "inlaw").replace(/co-work/gi, "cowork");
   // "went out with", "killed by", "works for": a phrase stands for a word of its entry.
   const toks: string[] = [];
-  const stems = words(text).map(stem);
+  const typed = words(text);
+  const stems = typed.map(stem);
   for (let i = 0; i < stems.length; i++) {
     const p = phraseAt(stems, i);
-    toks.push(p ? p.word : stems[i]!);
+    toks.push(p ? p.word : key(typed[i]!));
     if (p) i += p.stems.length - 1;
   }
   // "affair partners", "romantic partner": the second word takes its kind from the first.
@@ -663,6 +681,11 @@ function oneKind(v: string): KindFilter | null | undefined {
   const found = content.map((t) => KIND_BY_WORD.get(t)).filter((k): k is KindFilter => !!k);
   let best = found.find((k) => k.kinds) ?? found[0];
   if (!best) return content.every((t) => ANY_KIND.has(t)) ? null : undefined;
+  // "seeing romantically", "involved professionally": an adverb that names a whole type
+  // says how the word beside it is meant, so the type is asked for and not the one
+  // kind of it ("a romantic affair" is still the affair: an adjective describes).
+  const how = typed.map((w) => (/.{4}ally$/.test(w) ? KIND_BY_WORD.get(key(w)) : undefined)).find((k) => k && !k.kinds);
+  if (how && found.every((k) => k.type === how.type)) return how;
   // Words for two different kinds have no one reading ("sister friends", "killer
   // husband"): better to say so than to pick one. A word for a whole type only describes
   // ("family friend", "romantic rival"), and a kind with the kind it records as ended is
@@ -706,6 +729,28 @@ const GROUP_PHRASE_WORDS = Object.values(SCHEMA.group_phrases ?? {}).flat().flat
 const GROUP_PHRASE_STEMS = new Set(GROUP_PHRASE_WORDS.map(stem));
 reads(GROUP_PHRASE_WORDS);
 const groupPhraseAt = (stems: string[], i: number) => GROUP_PHRASES.find((p) => p.stems.every((s, k) => stems[i + k] === s));
+
+/** The question with each group's phrase written as one word, its words joined by
+ *  hyphens ("the other-residents-of-the-street"), so that what reads a question word by
+ *  word meets the group once and not the words of its phrase ("other", "residents").
+ *  Only the last word of the phrase may end a clause or be a possessive. */
+export function groupPhrasesJoined(text: string): string {
+  const raw = text.split(/\s+/).filter(Boolean);
+  const one = raw.map((w) => words(w));
+  const stems = one.map((ws) => (ws.length === 1 ? stem(ws[0]!) : ""));
+  const out: string[] = [];
+  for (let i = 0; i < raw.length; i++) {
+    const n = groupPhraseAt(stems, i)?.stems.length ?? 0;
+    const inner = raw.slice(i, i + n - 1);
+    if (n < 2 || inner.some((w) => !/^[a-z]+$/i.test(w))) {
+      out.push(raw[i]!);
+      continue;
+    }
+    out.push(raw.slice(i, i + n).join("-"));
+    i += n - 1;
+  }
+  return out.join(" ");
+}
 
 /** How many of the words from `i` on make a group's phrase of the schema: 0 when none do. */
 export function groupPhraseLength(ws: string[], i: number): number {

@@ -23,7 +23,8 @@
     group_phrases: {
       antagonist: ["bad guys"],
       child: ["young ones", "younger generation"],
-      housewife: ["desperate housewives", "main women", "leading ladies", "main ladies", "leading women"]
+      housewife: ["desperate housewives", "main women", "leading ladies", "main ladies", "leading women", "ladies of wisteria lane", "women of wisteria lane"],
+      neighbor: ["other residents of the street", "residents of the street", "other residents", "wisteria lane residents", "wisteria lane neighbors", "residents of wisteria lane", "next door neighbors"]
     },
     types: [
       "family",
@@ -121,7 +122,7 @@
       },
       {
         label: "family (parent and child)",
-        words: "parent mother father mom mum mommy dad daddy son daughter child children kid kids baby babies stepmother stepfather stepson stepdaughter adopted offspring stepchild stepchildren stepkid stepkids kiddo kiddos",
+        words: "parent mother father mom mum mommy dad daddy son daughter child children kid kids baby babies stepmother stepfather stepson stepdaughter adopted offspring stepchild stepchildren stepkid stepkids kiddo kiddos folks",
         type: "family",
         kinds: [
           "parent"
@@ -201,15 +202,13 @@
       },
       {
         label: "romantic (dating)",
-        words: "date dated dating boyfriend girlfriend engaged fiance fiancee sweetheart sweethearts beau beaus",
+        words: "date dated dating boyfriend girlfriend engaged fiance fiancee sweetheart sweethearts beau beaus seeing",
         phrases: [
           "go out with",
           "goes out with",
           "going out with",
           "went out with",
           "gone out with",
-          "seeing each other",
-          "seeing one another",
           "go out together",
           "going out together",
           "went out together"
@@ -254,7 +253,10 @@
           "bump off",
           "take the life of",
           "took the life of",
-          "taken the life of"
+          "taken the life of",
+          "do away with",
+          "did away with",
+          "done away with"
         ],
         type: "antagonistic",
         kinds: [
@@ -285,13 +287,17 @@
           "have it in for",
           "has it in for",
           "had it in for",
-          "up against"
+          "up against",
+          "beef with",
+          "fall out with",
+          "fell out with",
+          "fallen out with"
         ],
         type: "antagonistic"
       },
       {
         label: "employment (employer)",
-        words: "boss bosses employer employers employee employees employs employed hire hired hires staff gardener gardeners nanny nannies maid maids subordinate subordinates underling underlings supervisor supervisors",
+        words: "boss bosses employer employers employee employees employs employed hire hired hires staff gardener gardeners nanny nannies maid maids subordinate subordinates underling underlings supervisor supervisors worker workers payroll",
         type: "employment",
         kinds: [
           "employer"
@@ -345,7 +351,7 @@
       },
       {
         label: "parents",
-        words: "parent parents",
+        words: "parent parents folks",
         kind: "parent",
         side: "target"
       },
@@ -410,7 +416,7 @@
       },
       {
         label: "employees",
-        words: "employee employees staff subordinate subordinates underling underlings",
+        words: "employee employees staff subordinate subordinates underling underlings worker workers payroll",
         kind: "employer",
         side: "source"
       },
@@ -451,7 +457,8 @@
           "slain by",
           "bumped off by",
           "life was taken by",
-          "lives were taken by"
+          "lives were taken by",
+          "done in by"
         ],
         kind: "killer",
         side: "target"
@@ -1160,6 +1167,7 @@
     }
     return rules;
   }
+  var writtenOut = (text) => text.replace(new RegExp(`\\b${SHORT_LETTER}(\\d+)\\b`, "gi"), (_, n) => `${PERIOD.name} ${n}`).replace(/\b(\d+)(?:st|nd|rd|th)\b/gi, (all, n) => ORDINALS[Number(n) - PERIOD.first] ?? all);
   var NAMED_RULES = phraseRules(true);
   var BARE_RULES = phraseRules(false);
   var LEAVING_OUT = new RegExp(`\\b(?:except(?:\\s+for)?|excluding|other\\s+than|apart\\s+from|aside\\s+from|all\\s+but|besides|outside(?:\\s+of)?|not\\s+counting|leaving\\s+out|ignoring|but\\s+not)\\s+(?:(?:in|for|during)\\s+)?(?:the\\s+)?$`);
@@ -1210,6 +1218,9 @@
       return { seasons: v.length && v.every((n) => typeof n === "number" && Number.isInteger(n)) ? distinctSorted(v) : undefined, unread: "" };
     if (typeof v !== "string" || !v.trim())
       return { seasons: undefined, unread: "" };
+    v = writtenOut(v);
+    if (typeof v !== "string")
+      return { seasons: undefined, unread: "" };
     const found = periodPhrases(v, BARE_RULES);
     if (found.length)
       return { seasons: periodsOf(found), unread: unreadSeasonWords(without(v, found)), ...found.every((f) => f.every) ? { every: true } : {} };
@@ -1220,7 +1231,8 @@
     return { seasons: one === undefined ? undefined : [one], unread: "" };
   }
   var toSeasons = (v) => readSeasons(v).seasons;
-  function seasonsInText(text) {
+  function seasonsInText(typed) {
+    const text = writtenOut(typed);
     const found = periodPhrases(text, NAMED_RULES);
     const rest = without(text, found);
     const near = [];
@@ -1274,10 +1286,12 @@
       }
     };
   });
+  var OWN_FORM = new Set(KINDS.flatMap((k) => k.words.split(" ")).filter((w) => isStopword(stem(w)) && !isStopword(w)));
+  var key = (w) => OWN_FORM.has(w) ? w : stem(w);
   var KIND_BY_WORD = new Map;
   for (const k of KINDS)
     for (const w of k.words.split(" "))
-      KIND_BY_WORD.set(stem(w), { label: k.label, ...k.filter });
+      KIND_BY_WORD.set(key(w), { label: k.label, ...k.filter });
   var ROLE_BY_WORD = new Map;
   for (const [ws, role] of ROLES)
     for (const w of ws.split(" "))
@@ -1337,7 +1351,7 @@
   var ANY_WORDS = ["relationship", "relationships", "connection", "connections", "connected", "tie", "ties", "link", "links", "everyone", "all", "any", "people"];
   var ANY_KIND = new Set(ANY_WORDS.map(stem));
   function vocabularyStem(word) {
-    const s = stem(word.toLowerCase());
+    const s = key(word.toLowerCase());
     return KIND_BY_WORD.has(s) || ROLE_BY_WORD.has(s) || GROUP_BY_WORD.has(s) || ANY_KIND.has(s) || TAKES_KIND_BEFORE.has(s) || (PHRASE_STEMS.has(s) || GROUP_PHRASE_STEMS.has(s)) && !isStopword(word.toLowerCase()) ? s : undefined;
   }
   function formsOf(word) {
@@ -1437,10 +1451,11 @@
   function oneKind(v) {
     const text = v.replace(IN_LAW, "inlaw").replace(/co-work/gi, "cowork");
     const toks = [];
-    const stems = words(text).map(stem);
+    const typed = words(text);
+    const stems = typed.map(stem);
     for (let i = 0;i < stems.length; i++) {
       const p = phraseAt(stems, i);
-      toks.push(p ? p.word : stems[i]);
+      toks.push(p ? p.word : key(typed[i]));
       if (p)
         i += p.stems.length - 1;
     }
@@ -1453,6 +1468,9 @@
     let best = found.find((k) => k.kinds) ?? found[0];
     if (!best)
       return content.every((t) => ANY_KIND.has(t)) ? null : undefined;
+    const how = typed.map((w) => /.{4}ally$/.test(w) ? KIND_BY_WORD.get(key(w)) : undefined).find((k) => k && !k.kinds);
+    if (how && found.every((k) => k.type === how.type))
+      return how;
     for (const other of found) {
       if (!other.kinds || other.label === best.label)
         continue;
@@ -1486,6 +1504,23 @@
   var GROUP_PHRASE_STEMS = new Set(GROUP_PHRASE_WORDS.map(stem));
   reads(GROUP_PHRASE_WORDS);
   var groupPhraseAt = (stems, i) => GROUP_PHRASES.find((p) => p.stems.every((s, k) => stems[i + k] === s));
+  function groupPhrasesJoined(text) {
+    const raw = text.split(/\s+/).filter(Boolean);
+    const one = raw.map((w) => words(w));
+    const stems = one.map((ws) => ws.length === 1 ? stem(ws[0]) : "");
+    const out = [];
+    for (let i = 0;i < raw.length; i++) {
+      const n = groupPhraseAt(stems, i)?.stems.length ?? 0;
+      const inner = raw.slice(i, i + n - 1);
+      if (n < 2 || inner.some((w) => !/^[a-z]+$/i.test(w))) {
+        out.push(raw[i]);
+        continue;
+      }
+      out.push(raw.slice(i, i + n).join("-"));
+      i += n - 1;
+    }
+    return out.join(" ");
+  }
   function groupPhraseLength(ws, i) {
     return groupPhraseAt(ws.map(stem), i)?.stems.length ?? 0;
   }
@@ -2868,7 +2903,7 @@
     const spelt = respell(kg, typed);
     const question = unhyphened(spelt.text);
     const whole = seasonsInText(question);
-    const text = whole.rest;
+    const text = groupPhrasesJoined(whole.rest);
     const s = ownSeasons(question) ?? whole;
     const readable = !!s.seasons && s.seasons.length > 0 && s.seasons.every(inPeriod) && !s.unread;
     const season = readable ? s.seasons.length === 1 ? s.seasons[0] : seasonsText(s.seasons) : s.seasons || s.unread ? s.said : looseSeasonWord(text);
@@ -2977,8 +3012,18 @@
       });
       i += n - 1;
     }
+    toks.forEach((t, i) => {
+      if (!t.kind || t.joins || !AT_LARGE_TOO.has(t.word))
+        return;
+      const prev = toks[i - 1];
+      if (!(prev && (prev.possessive || OWNERS.has(prev.word))) && toks[i + 1]?.word !== "of")
+        t.kind = false;
+    });
     return describing(toks);
   }
+  var OWNERS = new Set(["their", "his", "her", "whose", "my", "your", "our", "its"]);
+  declare(OWNERS);
+  var AT_LARGE_TOO = new Set(["people", "person", "persons", "characters", "character", "ones", "folks", "individuals"]);
   var MEANS = new Set(["through", "via", "by"]);
   var LIVED = new Set(["went", "go", "goes", "going", "gone", "been", "got", "get", "came", "come"]);
   function describing(toks) {
@@ -3140,7 +3185,7 @@
   }
   var ARTICLES = new Set(["the", "all", "a", "an", "each", "every", "their", "his", "her"]);
   var AUXILIARY = new Set(["is", "are", "was", "were", "be", "been", "being", "do", "does", "did", "has", "have", "had", "having"]);
-  var LIGHT = new Set([...AUXILIARY, "ever", "once", "also", "still", "actually", "or", "in", "a", "an", "the", "got", "get"]);
+  var LIGHT = new Set([...AUXILIARY, "ever", "once", "also", "still", "actually", "or", "in", "a", "an", "the", "got", "get", "carry", "carries", "carried", "carrying", "on"]);
   function phraseAt2(toks, i) {
     const run = (from) => {
       let j = from + 1;
@@ -3189,11 +3234,12 @@
   }
   var PERSON_WORDS = new Set(["people", "person", "persons", "someone", "somebody", "anyone", "anybody", "everyone", "everybody", "whoever", "whomever", "those", "ones", "one"]);
   var SOMEONE = new Set([...PERSON_WORDS, "nobody", "folks", "characters", "character"]);
+  var HEADS = new Set([...SOMEONE, "men", "man", "women", "woman", "guys", "guy", "ladies", "lady", "gals", "fellows"]);
   var QUANTIFIERS = new Set(["one", "any", "some", "each", "all", "most", "many", "several", "few", "either", "both"]);
   var RELATIVE = new Set(["who", "whom", "that", "which"]);
   var PREPOSITIONS = new Set(["for", "to", "with", "from", "by", "under"]);
   var PRONOUNS = new Map([["he", "person"], ["she", "person"], ["him", "person"], ["his", "owner"], ["her", "either"]]);
-  var several = (text) => /[^s]s$/.test(words(text).pop() ?? "") || ["children", "people", "men", "women"].includes(words(text).pop() ?? "");
+  var several = (text) => /[^s]s$/.test(words(text).pop() ?? "") || ["children", "people", "men", "women", "staff", "payroll", "offspring", "kin", "kinfolk", "kinsfolk"].includes(words(text).pop() ?? "");
   var THEY = new Map([["they", false], ["them", false], ["their", true]]);
   var DEMONSTRATIVES = new Set(["those", "these", "that"]);
   var QUESTION_WORDS = new Set(["who", "whom", "whose", "which", "what", "how"]);
@@ -3207,13 +3253,13 @@
     const head = (i, far) => {
       let j = i - 1;
       let [skipped, verb] = [0, false];
-      for (;far && skipped < 3 && j >= 0 && plain(toks[j]) && LIGHT.has(toks[j].word) && !toks[j].comma; skipped++)
-        verb ||= AUXILIARY.has(toks[j--].word);
+      for (;far && skipped < 5 && j >= 0 && plain(toks[j]) && LIGHT.has(toks[j].word) && !toks[j].comma; skipped++, j--)
+        verb ||= AUXILIARY.has(toks[j].word);
       if (j >= 0 && plain(toks[j]) && RELATIVE.has(toks[j].word))
         j--;
       else if (verb)
         return -1;
-      if (!(j >= 0 && plain(toks[j]) && PERSON_WORDS.has(toks[j].word) && !toks[j].comma))
+      if (!(j >= 0 && plain(toks[j]) && HEADS.has(toks[j].word) && !toks[j].comma))
         return -1;
       while (j > 0 && ARTICLES.has(toks[j - 1].word))
         j--;
@@ -3253,7 +3299,7 @@
       const before = head(s, false);
       if (before >= 0 && !toks[e - 1].comma) {
         let j = e;
-        for (let n = 0;n < 4 && plain(toks[j]) && LIGHT.has(toks[j].word) && !toks[j].comma; n++)
+        for (let n = 0;n < 5 && plain(toks[j]) && LIGHT.has(toks[j].word) && !toks[j].comma; n++)
           j++;
         if (toks[j]?.kind) {
           const p = phraseAt2(toks, j);
@@ -3313,7 +3359,7 @@
     let j = p.start - 1;
     while (j >= 0 && ARTICLES.has(toks[j].word))
       j--;
-    if (j >= 0 && toks[j].word === "as" && of?.end === j)
+    if (j >= 0 && plain(toks[j]) && (["as", "for"].includes(toks[j].word) || toks[j].word === "on" && OWNERS.has(toks[j + 1]?.word ?? "")) && of?.end === j)
       return true;
     if (unnamed(toks[j]) && toks[j].possessive)
       return true;
@@ -3330,6 +3376,9 @@
     for (k++;k < toks.length && plain(toks[k]) && (ARTICLES.has(toks[k].word) || ["any", "single", "which", "what", "how", "many", "most", "fewest"].includes(toks[k].word) || BIGGER.has(toks[k].word) || SMALLER.has(toks[k].word)); )
       k++;
     const whom = plain(toks[k]) && ["who", "whom"].includes(toks[k].word);
+    const head = !!of && k < of.end && toks.slice(k + 1, Math.max(of.start, k + 1)).every((t) => plain(t) && (RELATIVE.has(t.word) || LIGHT.has(t.word) || ARTICLES.has(t.word)));
+    if (head && !is)
+      return false;
     return after === "of" ? is && (unnamed(toks[k]) || whom) : unnamed(toks[k]) || is && whom;
   }
   function otherEndAsked(toks, m) {
@@ -3473,7 +3522,7 @@
       }
       const open = opening(toks);
       const again = things.find((t) => !t.name && t.start > open.at);
-      if (open.sure && again && from.name && from.possessive && chain.steps.length && Math.max(...chain.used) < open.at && !meant(chain.steps[chain.steps.length - 1]))
+      if (open.sure && again && from.possessive && chain.steps.length && Math.max(...chain.used) < open.at && !meant(chain.steps[chain.steps.length - 1]))
         chain = chainAt(toks, again);
       const steps = [...chain.steps];
       const used = new Set(chain.used);
@@ -3863,6 +3912,7 @@
     ...LIGHT,
     ...PERSON_WORDS,
     ...SOMEONE,
+    ...HEADS,
     ...QUANTIFIERS,
     ...RELATIVE,
     ...PREPOSITIONS,

@@ -28,6 +28,10 @@ describe("a role said of the person named asks for the other end", () => {
     // "as" straight after the person.
     ["Which people have Ada Vale as their mother?", of("Ada Vale", "children")],
     ["who has had Fay as a boss", of("Fay Brook", "employees")],
+    // "for" does what "as" does, and so does "on" with an owner word.
+    ["who has Ada Vale for a mother", of("Ada Vale", "children")],
+    ["which people have had Fay for a boss", of("Fay Brook", "employees")],
+    ["who had Gus on their payroll", of("Gus", "boss")],
     // A kind with no ends is the same from either side.
     ["Ada Vale is a friend of whom?", of("Ada Vale", "friend")],
   ])("%s", (question, expected) => {
@@ -48,6 +52,15 @@ describe("a role said of the person named asks for the other end", () => {
     expect(routeByRules(kg, "How many people is Fay the boss of?")).toEqual(follow({ start: "Fay Brook", steps: "employees", show: "count" }));
     expect(routeByRules(kg, "Fay is the boss of how many people?")).toEqual(follow({ start: "Fay Brook", steps: "employees", show: "count" }));
     expect(routeByRules(kg, "Who is a parent to more people, Ada Vale or Fay?")).toEqual(follow({ start: "Ada Vale, Fay Brook", steps: "children", show: "rank" }));
+  });
+
+  test("a role said to an unnamed person who heads the clause the person is in is a step from those people", () => {
+    // "anyone Gus worked for" are the ones the parents are parents to: Gus's bosses' parents.
+    expect(routeByRules(kg, "who is a parent to anyone Gus worked for")).toEqual(follow({ start: "Gus", steps: "boss, parent" }));
+    expect(routeByRules(kg, "which people are a boss to someone Ada Vale married")).toEqual(follow({ start: "Ada Vale", steps: "married, boss" }));
+    expect(routeByRules(kg, "who is mother or father to anybody who was friends with Ada Vale")).toEqual(follow({ start: "Ada Vale", steps: "friends, mother or father" }));
+    // The person said to be it is still asked for the other end.
+    expect(routeByRules(kg, "is Fay a boss to anyone")).toEqual(of("Fay Brook", "employees"));
   });
 
   test("a role with no other end on record is not answered as if it were asked of the person", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { buildGraph, followRelationships, relationshipsOf, renderResult, routeByRules, RULES, seasonsInText, toSeasons, toShow } from "../src/core/index.ts";
+import { buildGraph, followRelationships, relationshipsOf, renderResult, routeByRules, RULES, seasonsInText, toKind, toSeasons, toShow } from "../src/core/index.ts";
 import type { Result } from "../src/core/index.ts";
 import { loadFromDisk } from "../src/node/disk.ts";
 import { fixture, RAW } from "./fixture.ts";
@@ -113,6 +113,21 @@ describe("several seasons", () => {
     expect(s.rest.trim()).toBe("ada's relationships");
     expect(seasonsInText("who was married in the last two seasons").seasons).toEqual([7, 8]);
     expect(seasonsInText("who is Ada").seasons).toBeUndefined();
+  });
+
+  test("a short form stands in every phrase the long form stands in", () => {
+    expect(seasonsInText("who was married from s4 on").seasons).toEqual([4, 5, 6, 7, 8]);
+    expect(seasonsInText("who was married after s2").seasons).toEqual([3, 4, 5, 6, 7, 8]);
+    expect(seasonsInText("who was married in s6 or earlier").seasons).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(seasonsInText("before s3, who was married").seasons).toEqual([1, 2]);
+    expect(seasonsInText("who was married in the 3rd season").seasons).toEqual([3]);
+    expect(seasonsInText("the 2nd and 5th seasons").seasons).toEqual([2, 5]);
+    expect(toSeasons("from s4 on")).toEqual([4, 5, 6, 7, 8]);
+    // The forms read before are read as they were.
+    expect(seasonsInText("ada's friends s2 to s5").seasons).toEqual([2, 3, 4, 5]);
+    expect(seasonsInText("ada's friends s2 and s5").seasons).toEqual([2, 5]);
+    // An ordinal that counts something else is no season.
+    expect(seasonsInText("who was Ada's 2nd husband").seasons).toBeUndefined();
   });
 
   test("a relationship counts when it holds in any season asked for, and the result says the set back", () => {
@@ -323,6 +338,36 @@ describe("follow_relationships on the real graph", () => {
   });
 });
 
+describe("how a word of the schema is read", () => {
+  const of = (character: string, kind?: string) => [{ name: "relationships_of", arguments: kind ? { character, kind } : { character } }];
+  test("a word whose stem the search passes over is read in its own form only", () => {
+    expect(routeByRules(kg, "who was Ada Vale seeing")).toEqual(of("Ada Vale", "seeing"));
+    expect(toKind("seeing")?.kinds).toEqual(["dating"]);
+    expect(toKind("see")).toBeNull();
+    expect(toKind("seen")).toBeUndefined();
+    expect(routeByRules(kg, "who has Ada Vale been seen with")).toEqual(of("Ada Vale"));
+  });
+
+  test("an adverb that names a whole type asks for the type", () => {
+    expect(toKind("seeing romantically")?.label).toBe("romantic");
+    expect(toKind("dated romantically")?.kinds).toBeUndefined();
+    // An adjective describes, and the one kind stands.
+    expect(toKind("romantic affair")?.kinds).toEqual(["affair"]);
+  });
+
+  test("a word for people at large is a kind only as someone's", () => {
+    expect(routeByRules(kg, "who are Cal Vale's folks")).toEqual(of("Cal Vale", "folks"));
+    expect(routeByRules(kg, "Cal Vale and their folks")[0]!.arguments.kind).toBe("folks");
+    expect(routeByRules(kg, "the folks Gus worked with")).toEqual(of("Gus", "worked with"));
+  });
+
+  test("a collective names several people", () => {
+    expect(routeByRules(kg, "who is on Fay's payroll")).toEqual(of("Fay Brook", "payroll"));
+    expect(routeByRules(kg, "who did away with Ben Vale")).toEqual(of("Ben Vale", "did away with"));
+    expect(routeByRules(kg, "who was Ben Vale done in by")).toEqual(of("Ben Vale", "killed by"));
+  });
+});
+
 describe("routeByRules: chains, counts, rankings and comparisons", () => {
   const form = (args: Record<string, unknown>) => [{ name: "follow_relationships", arguments: args }];
   test.each([
@@ -337,6 +382,26 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["Ada's husband's enemies in seasons 1 to 2", form({ start: "Ada Vale", steps: "husband, enemies", seasons: "1-2" })],
     // where a step ends: at a word that names people, and before an -ed or -ing form,
     // even when the next word is of the same type of relationship
+    // words and phrases of the schema as steps
+    ["who had beef with Ada's kids", form({ start: "Ada Vale", steps: "kids, beef with" })],
+    ["who did Gus's workers fall out with", form({ start: "Gus", steps: "workers, fall out with" })],
+    ["Ada's kids: who were they seeing", form({ start: "Ada Vale", steps: "kids, seeing" })],
+    ["who are the folks of anyone Ada married", form({ start: "Ada Vale", steps: "married, folks" })],
+    // what is said of a pronoun before the question opens is the scene, as of the name
+    ["Fay has a few people on her payroll, so how many people work for her?", form({ start: "Fay Brook", steps: "employees", show: "count" })],
+    // a noun for people heads a clause as "people" does
+    ["who killed the men Ada was married to", form({ start: "Ada Vale", steps: "married, killed by" })],
+    ["who dated the guys Ada had affairs with", form({ start: "Ada Vale", steps: "affairs, dated" })],
+    ["who are the kids of the women Ben Vale married", form({ start: "Ben Vale", steps: "married, kids" })],
+    ["the folks Gus worked for, who are their kids", form({ start: "Gus", steps: "boss, kids" })],
+    // "carry on" only carries the noun, in a clause as in a list
+    ["who was at odds with anyone who carried on an affair with Ada", form({ start: "Ada Vale", steps: "affair, at odds with" })],
+    ["the kids of anyone who was carrying on a feud with Fay", form({ start: "Fay Brook", steps: "feud, kids" })],
+    ["who is friends with the people Ada has been carrying on an affair with", form({ start: "Ada Vale", steps: "affair, friends" })],
+    // a clause with two auxiliaries is a step as one with one is
+    ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
+    ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
+    ["the kids of anyone who has been married to Ben Vale", form({ start: "Ben Vale", steps: "married, kids" })],
     ["who did Ada's enemies kill", form({ start: "Ada Vale", steps: "enemies, victims" })],
     ["who have Gus's bosses worked for", form({ start: "Gus", steps: "bosses, boss" })],
     ["who did Cal's parents marry", form({ start: "Cal Vale", steps: "parents, marry" })],

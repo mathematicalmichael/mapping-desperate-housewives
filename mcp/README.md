@@ -46,6 +46,10 @@ Every argument is free text.
 The season is taken under either name, `season` or `seasons`, by every tool: a caller that learnt one name from one tool can use it on the next.
 Names can be nicknames, partial or misspelt (`Gaby`, `Mrs. McCluskey`, `orsen`); `kind` and `group` take ordinary words (`affair`, `married`, `dad`, `worked for`, `villains`) that `src/core/vocab.ts` maps onto the graph's vocabulary.
 The word tables themselves are data: `../data/schema.json`, which also tells the validator which kinds exist and which have a direction (see "Adapting this to another show" in the main README).
+Three things about how a word of that file is read are in the code, because they are about English and not about the show.
+A word whose stem is a word the search passes over is read in its own form only: "seeing" is dating, and "see" and "seen" are not.
+An adverb that names a whole type says how the word beside it is meant, so "seeing romantically" asks for the type and not for dating alone; an adjective describes, and "a romantic affair" is still the affair.
+A word for people at large that the schema also gives a kind ("folks": people, and someone's parents) is the kind only as someone's: after a possessive ("Bree's folks", "their folks") or before "of"; "the folks she worked with" are people.
 That file is bound into the browser bundle when it is built, so run `make build` after editing it; the server and the CLI read it when they start.
 `--graph` chooses another graph, not another schema.
 Each result states how it understood the arguments, lists the matching relationships with their evidence (episode id, source, section, quote), and says so when an argument was not understood or when a relationship has no checked evidence behind it.
@@ -74,9 +78,11 @@ Where the question says the role of the person it names, it asks for the other e
 | "who is Lynette the mother of", "the people Carlos is the boss of" | the same, with the one asked about first and the clause ending at "of" | her children, his employees |
 | "whose boss is Carlos" | "whose" before the role and the person after it | his employees |
 | "which people have Carlos as their boss" | "as" straight after the person | his employees |
+| "who has Carlos for a boss", "who had Carlos on their payroll" | "for" straight after the person, or "on" with an owner word | his employees, his bosses |
 
 "Who is the boss of Carlos" and "who does Carlos have as a boss" are none of these, and ask for his boss as before.
 A count or a comparison is of the other end too: "how many people is Carlos the boss of", "who is a parent to more people, Lynette or Bree".
+Where the unnamed person after "to" heads the clause the named person is in, the role is said of the one asked about and is a step from those people: "who is a parent to anyone Carlos worked for" asks for the parents of his bosses, as "the parents of anyone Carlos worked for" does.
 A role that has no other end on record ("Bree is the wife of whom": the graph does not say which spouse is the husband) is not answered as if it were asked of her; it is a search.
 
 ### Ties that are inferred, not stored
@@ -130,6 +136,7 @@ Which words count is decided on the question itself, not on what was said before
 
 A group may be said in more than one word, and then the words together are the group and none of them a topic: "who are the bad guys".
 Those phrases are the dataset's, so the schema lists them (`group_phrases`), as it lists the phrases for a kind.
+A phrase is read as one word wherever a question is read word by word, so "the other residents of the street" is the neighbors and not the group its first word names alone.
 
 Some phrases name no topic either, and a question made of them and of a group or a kind still asks for a list.
 Nothing about where they stand tells them from a topic: "which kids turn up in season 3" and "which kids moved away in season 3" are built alike.
@@ -184,7 +191,7 @@ The matches past the best are weaker: for "blackmail", 14 of the 32 have the wor
 
 ### Several seasons
 
-Wherever a tool takes a season it takes a set of them: `3`, `1-4`, `2 and 5`, `the first four seasons`, `the last two`, `after season 5`, `before 3`, `from season 6 on`, `through season 3`, and the short forms `s1-4` and `s2 and s5`.
+Wherever a tool takes a season it takes a set of them: `3`, `1-4`, `2 and 5`, `the first four seasons`, `the last two`, `after season 5`, `before 3`, `from season 6 on`, `through season 3`, and the short forms `s1-4`, `s2 and s5` and `from s4 on`: a short form stands wherever the long one does.
 A relationship counts when it holds in any season of the set, and the result says the set back (`season = 1-4`, "in seasons 1-4").
 The phrases are built from the `period` entry of `../data/schema.json` (its name and its first and last number), not written for this show.
 
@@ -275,6 +282,7 @@ The rules read a question into the form by a closed set of signs (`formCall` in 
 | --- | --- | --- |
 | a possessive on a kind word, or "of" | a chain | "Bree's husband's enemies", "the kids of Paul's victims" |
 | a person word with a kind word in its clause | a step | "the people Bree has been married to", "whoever killed Rex", "someone employed by Gaby" |
+| a noun for people in the place of the person word | the same step: the graph records no sex, so the noun narrows nothing | "the men Susan was married to", "the guys Gaby had affairs with", "the folks Paul worked with" |
 | a verb beside a chain | one more step, its side taken from word order | "who killed Bree's husband", "who does Gaby's husband work for" |
 | a name first, then kind words, and no verb to make a sentence | the kind words are steps in order | "tom scavo spouse children" |
 | "he", "she", "him", "his", "her", after the name | the person named, and steps hang on it as on the name | "Besides Carlos himself, who are the parents of his children" |
@@ -607,7 +615,7 @@ Tune on `dev`, and read `test` for a final number.
 - **Older data still loads.**
   A graph without `kind`, direction, `aliases` or quoted `evidence` (the file before its review) is read as before: kinds are matched against descriptions, parent and child are told apart where the data allows, nothing is inferred, and relationships show as unverified.
 - **A chain is read by the signs in the table above and by nothing else.**
-  "The enemies of Bree's husband", "who killed Bree's husband" and "the people Bree has been married to" are followed; a clause on a noun that is not a person word ("the people who work for the man Gaby had an affair with") is not.
+  "The enemies of Bree's husband", "who killed Bree's husband" and "the people Bree has been married to" are followed; a clause on a noun that names no people ("the people who work for the firm Gaby hired") is not.
   A chain that also names its middle ("the enemies of Bree's husband Orson") is still read as a question about two people, unless Needle is on and picks the one it is about.
   A follow-up that changes one slot of the last question is not read.
 - **"None" is about the record.**
