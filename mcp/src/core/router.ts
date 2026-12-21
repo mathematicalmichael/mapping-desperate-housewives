@@ -10,7 +10,7 @@
 // question is about, and which misspelt word inside a sentence is meant as a name.
 
 import { reads } from "./lexicon.ts";
-import { findMentions, isNameWord, resolveName, type Mention } from "./names.ts";
+import { bears, familyMembersNear, familyNameAlone, findMentions, isNameWord, norm, resolveName, type Mention } from "./names.ts";
 import { inStory } from "./search.ts";
 import { respell, type Spelt } from "./spelling.ts";
 import { callTool, trustworthy } from "./tools.ts";
@@ -55,6 +55,38 @@ interface Reading {
  *  README. */
 export const RULES = { leadingPossessiveSlip: true };
 
+/** A family name straight after a first name is the end of one full name, not a second
+ *  person: "Gaby Solis" is the Gaby who is a Solis; "Eddie Britt", where no Eddie is a
+ *  Britt, is the one Britt whose first name is a typing error from it; and "Tom Young",
+ *  where there is none, is a name no one known bears. The same goes for a family name
+ *  after a word that was taken for a first name and not read ("Rxe Scavo"). A name no one
+ *  bears is said back (`unknown`), and its family name is not read alone, as the
+ *  best-known of the family. */
+function fullNames(kg: KnowledgeGraph, found: Mention[], raw: string[], unread: { typed: string }[]) {
+  const ends = /[,;:.?!]\W*$/;
+  const mentions: Mention[] = [];
+  const unknown: string[] = [];
+  const respelt: { typed: string; read: string }[] = [];
+  for (const m of found) {
+    const family = familyNameAlone(m);
+    const before = mentions[mentions.length - 1];
+    const word = m.start > 0 ? raw[m.start - 1]! : "";
+    if (!family || ends.test(word)) mentions.push(m);
+    else if (before && before.end === m.start && !before.possessive && !familyNameAlone(before)) {
+      const whole = { ...before, alternatives: [], end: m.end, text: `${before.text} ${m.text}`, possessive: m.possessive };
+      const who = [before.character, ...before.alternatives].find((c) => bears(c, family));
+      const near = who || before.end - before.start > 1 ? [] : familyMembersNear(kg, before.text, family);
+      mentions.pop();
+      if (who) mentions.push({ ...whole, character: who });
+      else if (near.length === 1) {
+        mentions.push({ ...whole, character: near[0]!.character });
+        respelt.push({ typed: norm(before.text), read: near[0]!.first });
+      } else unknown.push(norm(whole.text));
+    } else if (!unread.some((u) => u.typed === norm(word))) mentions.push(m);
+  }
+  return { mentions, unknown, respelt };
+}
+
 function read(kg: KnowledgeGraph, typed: string): Reading {
   const spelt = respell(kg, typed);
   // "co-workers" is "coworkers": one word of the vocabulary, not two that it lacks.
@@ -63,8 +95,10 @@ function read(kg: KnowledgeGraph, typed: string): Reading {
   const text = s.rest;
   const readable = !!s.seasons && s.seasons.length > 0 && s.seasons.every(inPeriod) && !s.unread;
   const season = readable ? (s.seasons!.length === 1 ? s.seasons![0] : seasonsText(s.seasons!)) : s.seasons || s.unread ? s.said : looseSeasonWord(text);
-  const mentions = findMentions(kg, text);
   const raw = text.split(/\s+/).filter(Boolean);
+  const { mentions, unknown, respelt } = fullNames(kg, findMentions(kg, text), raw, spelt.unread);
+  if (unknown.length) spelt.unread = [...spelt.unread, ...unknown.map((typed) => ({ typed, may: [] }))];
+  if (respelt.length) spelt.respelt = [...spelt.respelt, ...respelt];
   const first = raw[0]?.replace(/[^\w'’]+$/, "") ?? "";
   if (RULES.leadingPossessiveSlip && /['’]s$/i.test(first) && !mentions.some((m) => m.start === 0)) {
     const word = words(first).join(" ");

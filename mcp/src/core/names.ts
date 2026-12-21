@@ -234,3 +234,41 @@ export function findMentions(kg: KnowledgeGraph, text: string): Mention[] {
   }
   return out.sort((a, b) => a.start - b.start);
 }
+
+/** A person's names, each as its words without a title: the name shown and the aliases. */
+const namesOf = (c: Character): string[][] => [c.name, ...c.aliases].map((n) => untitled(norm(n).split(" ").filter(Boolean))).filter((n) => n.length);
+
+/** Does this person bear the family name: is it the end of one of their names, after a
+ *  first name ("scavo" of Tom Scavo, "van de kamp" of Bree Van de Kamp)? */
+export function bears(c: Character, family: string): boolean {
+  const f = norm(family).split(" ");
+  return namesOf(c).some((n) => n.length > f.length && n.slice(-f.length).join(" ") === f.join(" "));
+}
+
+/** The family name a mention is, where it is one standing alone: the end of the person's
+ *  name and not the start of any of their names ("Scavo", "Van de Kamp"). Undefined for a
+ *  first name, a nickname, a full name, and a family name after a title. */
+export function familyNameAlone(m: Mention): string | undefined {
+  // "Ms. Britt" is whole as it stands: no first name goes before a title.
+  const words = norm(m.text).split(" ").filter(Boolean);
+  const said = words.join(" ");
+  if (!said || TITLES.has(words[0]!) || !bears(m.character, said)) return undefined;
+  // "Mrs. Scavo" is a title and the family name, not a name that starts with it.
+  const starts = [m.character.name, ...m.character.aliases].map((n) => norm(n).split(" ").filter(Boolean)).filter((n) => !TITLES.has(n[0]!));
+  return starts.some((n) => n.slice(0, said.split(" ").length).join(" ") === said) ? undefined : said;
+}
+
+/** The people who bear a family name whose first name the word may be, each with that
+ *  first name: at most one typing error from it ("tmo" before "Scavo" is "tom"), or cut
+ *  short ("Dani" before "Van de Kamp" is "danielle"). Inside one family the names are
+ *  few, so a short name and any one error are allowed here, as they are not elsewhere. */
+export function familyMembersNear(kg: KnowledgeGraph, word: string, family: string): { character: Character; first: string }[] {
+  const w = norm(word);
+  const out: { character: Character; first: string }[] = [];
+  for (const c of kg.characters) {
+    if (!bears(c, family)) continue;
+    const first = namesOf(c).map((n) => n[0]!).find((f) => f !== w && (editDistance(w, f, 1) <= 1 || (w.length >= 3 && f.startsWith(w))));
+    if (first) out.push({ character: c, first });
+  }
+  return out;
+}

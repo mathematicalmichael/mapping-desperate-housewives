@@ -335,6 +335,18 @@ Of the words it may be, one that makes a name with its neighbours is the one: "B
 Two names that are both near ("Carlo": Carlos, Carol) leave the word unread.
 With none of these marks the word is passed over when someone else is named in the question, and said back as not understood when no one is: "how many children does noh have" answers `Not understood, and left out of this answer: "noh" ("noah"?)`.
 
+A family name straight after a first name is the end of one full name, and not a second person.
+So what stands before a family name is read against the people who bear it, and a family name is read alone, as the best-known of the family, only where no first name stands before it ("the Scavo kids", "Mrs. Scavo").
+
+| Before the family name | Reads as | Examples |
+| --- | --- | --- |
+| a first name or nickname of someone who bears it | that person | "Gaby Solis" |
+| a word the system does not know, or the first name of someone who does not bear it | the one member of the family whose first name it is one typing error from, or is cut short from; the answer notes the reading | "Tmo Scavo" is Tom Scavo, "Zack Young" is Zach Young, "Dani Van de Kamp" is Danielle, "Eddie Britt" is Edie Britt |
+| the same, with no such member or more than one | a name no one known bears: said back as not understood, and the family name is not read alone | "Rex Scavo", "Lynette Solis", "Vanessa Williams" |
+
+Inside one family the names are few, so here a short name ("Tom") and any one wrong letter ("Zack") are allowed, as they are not elsewhere.
+The cost is a word that is no name, is not in the story's text and stands before a bare family name: "how do you pronounce Van de Kamp" is said back with "pronounce" not understood (two of the 7,476 questions below; the other is "Vanessa Williams", which was answered for Dave Williams before).
+
 The first letter is taken as typed, except that it may have changed places with the second ("hwich").
 No word of fewer than four letters is taken to be what was meant: short words have too many neighbours.
 A letter that is neither a repeat nor beside the one meant is not a slip of the hand, so "theme" is not "them" and "worded" is not "worked".
