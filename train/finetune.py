@@ -3,6 +3,7 @@
     train/cactus.sh --python train/finetune.py FILE.jsonl --out ADAPTER.safetensors
         [--epochs 3] [--lr 1e-4] [--lora-rank 16] [--lora-alpha 32] [--batch-size 16]
         [--max-len 1024] [--val-split 0.05] [--seed 0] [--variation 0] [--save-epochs 4,8] [--score]
+        [--weight-bits 4|published]
 
 `cactus finetune` builds its training step with the learning-rate schedule written into
 it, so the program JAX compiles for the GPU (about twenty minutes) differs for every
@@ -49,6 +50,7 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--variation", type=int, default=0)
     ap.add_argument("--save-epochs", default="")
+    ap.add_argument("--weight-bits", default="4", help="4 (the package's rounding) or 'published': each matrix rounded as the published archive stores it")
     ap.add_argument("--score", action="store_true")
     ap.add_argument("--program-id", action="store_true")
     args = ap.parse_args()
@@ -81,7 +83,24 @@ def main():
 
     model = SimpleAttentionNetwork(config)
     configure_deploy(act_bits=getattr(config, "act_bits", 8), kv_bits=getattr(config, "kv_bits", 8))
-    emit("numerics", f"CQ W{WEIGHT_BITS} STE + A8 (matches export)")
+    if args.weight_bits == "published":
+        # The published archive holds the embedding, the three mixing matrices and the confidence head at 4 bits
+        # and every other matrix at 2 (train/pack.py reads the widths from it). Rounding to
+        # those widths on every step teaches the adapter changes that survive them.
+        from cactus.model import quantize as qz
+        scheme = {"default": 2, "embedding": 4, "mhc_phi": 4, "confidence_head": 4}
+        named = []
+        jax.tree_util.tree_map_with_path(lambda path, leaf: named.append(qz.leaf_name(path)) if qz._is_quant_leaf(path, leaf) else None, params)
+        widths = [qz.scheme_bits(name, scheme) for name in named]
+        ste = lambda tree: qz._map_quant_leaves(tree, lambda w, i: qz.cq_ste(w, widths[i]))
+        emit("numerics", f"CQ STE at the published widths ({sum(1 for b in widths if b == 2)} matrix groups at 2 bits, {sum(1 for b in widths if b == 4)} at 4) + A8")
+        for name, b in zip(named, widths):
+            emit("", f"{b} bits  {name}")
+    elif args.weight_bits == "4":
+        ste = lambda tree: cq_ste_params(tree, WEIGHT_BITS)
+        emit("numerics", f"CQ W{WEIGHT_BITS} STE + A8 (matches export)")
+    else:
+        raise SystemExit("--weight-bits is 4 or published")
     paths = ft.lora_target_paths(params)
     scale = args.lora_alpha / args.lora_rank
     rng = np.random.default_rng(args.seed)
@@ -113,7 +132,7 @@ def main():
     emit("schedule", f"{total_steps} steps  warmup {warmup}  cosine decay  peak {args.lr:g}  clip 1.0  (compiling...)")
 
     def loss_fn(lora, params, scale, ids, mask):
-        merged = cq_ste_params(ft.merge_lora(params, lora, scale), WEIGHT_BITS)
+        merged = ste(ft.merge_lora(params, lora, scale))
         logits = model.apply({"params": merged}, ids, quant=True)
         logits, targets, mask = logits[:, :-1], ids[:, 1:], mask[:, 1:]
         ce = optax.softmax_cross_entropy_with_integer_labels(logits, targets)
