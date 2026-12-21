@@ -23,6 +23,7 @@ The forms are drawn apart from it, the writers of the questions were never shown
 | Fit | `bun train/fit.ts --weights train/out/closed.cact` | how often the model writes the labelled call, on questions it trained on and on those the trainer held back |
 
 `train/run.sh closed 3` does the last three steps in one go and keeps a log.
+`train/helpers/` holds the small scripts the tuning study was run with: scoring on held-out sets, collecting from jobs, the cost log.
 
 ## Two ways to label a call
 
