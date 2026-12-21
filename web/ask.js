@@ -3409,7 +3409,7 @@
     const after = toks[k]?.word ?? "";
     if (!["to", "for", "of"].includes(after))
       return false;
-    const is = !!of && of.end <= p.start && toks.slice(of.end, p.start).every(light);
+    const is = !!of && of.end <= p.start && !toks[of.end - 1].possessive && toks.slice(of.end, p.start).every(light);
     const rest = toks[k].breaks ? [] : toks.slice(k + 1, toks.findIndex((t, i) => i > k && t.breaks) + 1 || toks.length);
     if (is && rest.every((t) => !t.word || plain(t) && ["in", "during", "on", "at"].includes(t.word)))
       return true;

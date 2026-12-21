@@ -839,7 +839,8 @@ function ownRole(toks: Tok[], p: Phrase, of?: { start: number; end: number }): b
   const after = toks[k]?.word ?? "";
   if (!["to", "for", "of"].includes(after)) return false;
   // "Bree is the mother": the thing, and nothing but "is" and an article before the role.
-  const is = !!of && of.end <= p.start && toks.slice(of.end, p.start).every(light);
+  // Not of a possessive: "Bree's kids for season 3" says whose the kids are.
+  const is = !!of && of.end <= p.start && !toks[of.end - 1]!.possessive && toks.slice(of.end, p.start).every(light);
   // "who is Bree the mother of": the clause ends there, but for what a season phrase
   // leaves behind when it is taken out ("... the mother of in season 3").
   const rest = toks[k]!.breaks ? [] : toks.slice(k + 1, toks.findIndex((t, i) => i > k && t.breaks) + 1 || toks.length);
