@@ -328,6 +328,7 @@ A group word that leads the question is what is asked for ("villains who never m
 "Any housewife" and "some villain" are the group, as "a housewife" is.
 After one kind of a type, the word for the whole type adds nothing: "everyone the housewives answered to at a job" asks for their bosses.
 "A villain" is the group where it is the subject of a verb: "everybody a villain killed", "whoever a villain has worked for".
+What a group has is the kind, and the group is the one that has it, whichever word could be either: "which kids did the villains have", "every child a villain has" and "the kids the villains have" ask for the villains' children.
 With no one named, "them" and "they" stand for the group word said last before them ("the show had scary villains, so which of them killed the most people").
 The group is looked for after the word that opens the question first, and the kind asked about is the first one said after that word.
 "Romance isn't what they are known for, but which of them ..." opens at "which" (see below for where a question opens).

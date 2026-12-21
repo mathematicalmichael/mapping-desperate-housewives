@@ -506,6 +506,12 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     // "a villain" as the subject of a verb is one of the group
     ["everybody a villain killed", form({ start: "antagonist", steps: "victims" })],
     ["name everybody a villain has worked for", form({ start: "antagonist", steps: "boss" })],
+    // what a group has: the word had is the kind, and the group is the one that has it
+    ["which kids did the villains have", form({ start: "antagonist", steps: "kids" })],
+    ["every child a villain has", form({ start: "antagonist", steps: "child" })],
+    ["who are the kids the villains have", form({ start: "antagonist", steps: "kids" })],
+    ["which sons and daughters did the villains have", form({ start: "antagonist", steps: "sons or daughters" })],
+    ["which bosses have the housewives had", form({ start: "housewife", steps: "bosses" })],
     // schema: two more ways of saying whose orders someone works under
     ["who had a job under Fay Brook", [{ name: "relationships_of", arguments: { character: "Fay Brook", kind: "employees" } }]],
     ["who took orders from the most people", form({ steps: "boss", show: "rank" })],

@@ -3339,14 +3339,15 @@
         [e, open] = [p.end, p.possessive];
         continue;
       }
-      const noun = phrases.find((p) => p.end === s && !p.possessive && !toks[p.end - 1].comma && namesPeople(p.text));
+      const helped = plain(toks[s - 1]) && AUXILIARY.has(toks[s - 1].word) && !toks[s - 1].comma && !toks[e - 1].inMention && !PRONOUNS.has(toks[e - 1].word) && !THEY.has(toks[e - 1].word);
+      const noun = phrases.find((p) => p.end === (helped ? s - 1 : s) && !p.possessive && !toks[p.end - 1].comma && namesPeople(p.text));
       if (noun) {
         let [j, has] = [e, false];
         for (let n = 0;n < 4 && plain(toks[j]) && (LIGHT.has(toks[j].word) || HAS.has(toks[j].word)) && !toks[j - 1].comma; n++, j++)
           has ||= HAS.has(toks[j].word);
         const verb = toks[j]?.kind && !toks[j - 1].comma ? phraseAt2(toks, j) : undefined;
         const [kn, kv] = [toKind(noun.text), verb ? toKind(verb.text) : undefined];
-        if (verb ? !!kn && !!kv && kn.type === kv.type && String(kn.kinds) === String(kv.kinds) && !namesPeople(verb.text) : has) {
+        if (verb ? !helped && !!kn && !!kv && kn.type === kv.type && String(kn.kinds) === String(kv.kinds) && !namesPeople(verb.text) : has) {
           steps.push(noun.text);
           e = verb ? verb.end : j;
           if (verb && plain(toks[e]) && PREPOSITIONS.has(toks[e].word))
@@ -3787,6 +3788,18 @@
       return !toks[j]?.kind && (w === "most" || w === "fewest" || BIGGER.has(w) || SMALLER.has(w) || BIGGEST.has(w) || SMALLEST.has(w));
     };
     const measured = (i) => !toks[i].possessive && measures(i - 1) && !ARTICLES.has(toks[i - 1].word) || toks[i + 1]?.word === "of" && measures(i + 2);
+    const hadBy = (i) => {
+      let j = phrases.find((p) => p.start <= i && i < p.end)?.end ?? i + 1;
+      if (AUXILIARY.has(toks[j]?.word ?? ""))
+        j++;
+      while (ARTICLES.has(toks[j]?.word ?? ""))
+        j++;
+      if (!toks[j] || !isGroup(toks[j], j) || toks[j].possessive)
+        return false;
+      for (j++;LIGHT.has(toks[j]?.word ?? "") && !HAS.has(toks[j].word); )
+        j++;
+      return HAS.has(toks[j]?.word ?? "") && !toks[j + 1]?.kind;
+    };
     const acts = (i) => {
       if (!["a", "an"].includes(toks[i - 1]?.word ?? "") || toks[i].comma)
         return false;
@@ -3797,7 +3810,7 @@
     };
     const sign = (i) => {
       const t = toks[i];
-      if (!isGroup(t) || t.kind && measured(i))
+      if (!isGroup(t) || t.kind && (measured(i) || hadBy(i)))
         return 0;
       if (!t.kind || t.possessive || after(i, "which", "what", "of", "among"))
         return 2;
