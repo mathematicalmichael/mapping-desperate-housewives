@@ -426,6 +426,10 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["who killed one of Fay Brook's employees", form({ start: "Fay Brook", steps: "employees, killed by" })],
     ["the friends of anyone married to any of Gus's bosses", form({ start: "Gus", steps: "bosses, married, friends" })],
     ["Ada Vale has kids. who hired one of them?", form({ start: "Ada Vale", steps: "kids, boss" })],
+    // "herself", "himself" after the name only stress it
+    ["who are the people Ada Vale herself had hired married to", form({ start: "Ada Vale", steps: "employees, married" })],
+    ["who is married to anyone Fay Brook was herself working for", form({ start: "Fay Brook", steps: "boss, married" })],
+    ["who worked for someone Gus himself killed", form({ start: "Gus", steps: "victims, employees" })],
     // a clause with two auxiliaries is a step as one with one is
     ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
     ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],

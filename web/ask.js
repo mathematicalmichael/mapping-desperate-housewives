@@ -3185,7 +3185,7 @@
   }
   var ARTICLES = new Set(["the", "all", "a", "an", "each", "every", "their", "his", "her"]);
   var AUXILIARY = new Set(["is", "are", "was", "were", "be", "been", "being", "do", "does", "did", "has", "have", "had", "having"]);
-  var LIGHT = new Set([...AUXILIARY, "ever", "once", "also", "still", "actually", "or", "in", "a", "an", "the", "got", "get", "carry", "carries", "carried", "carrying", "on"]);
+  var LIGHT = new Set([...AUXILIARY, "ever", "once", "also", "still", "actually", "or", "in", "a", "an", "the", "got", "get", "carry", "carries", "carried", "carrying", "on", "herself", "himself", "themselves"]);
   function phraseAt2(toks, i) {
     const run = (from) => {
       let j = from + 1;

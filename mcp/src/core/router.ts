@@ -542,8 +542,8 @@ const ARTICLES = new Set(["the", "all", "a", "an", "each", "every", "their", "hi
 /** The verbs that make a sentence of a question: "who did ...", "... has been ...". */
 const AUXILIARY = new Set(["is", "are", "was", "were", "be", "been", "being", "do", "does", "did", "has", "have", "had", "having"]);
 /** What a clause may put between a person and the kind word said of them: "has been",
- *  "is or was", "was in", "had an", "carried on an". */
-const LIGHT = new Set([...AUXILIARY, "ever", "once", "also", "still", "actually", "or", "in", "a", "an", "the", "got", "get", "carry", "carries", "carried", "carrying", "on"]);
+ *  "is or was", "was in", "had an", "carried on an", "was herself having an". */
+const LIGHT = new Set([...AUXILIARY, "ever", "once", "also", "still", "actually", "or", "in", "a", "an", "the", "got", "get", "carry", "carries", "carried", "carrying", "on", "herself", "himself", "themselves"]);
 
 interface Phrase {
   start: number;
