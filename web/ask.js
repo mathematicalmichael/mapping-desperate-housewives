@@ -4419,6 +4419,15 @@
     const person = (t) => !!t && (t.inMention ? /^[a-z]/.test(t.core) : t.kind || !!toGroup(t.core));
     return toks.flatMap((t, i) => THE_SPEAKERS.has(t.word) && !t.inMention && (!sure || i >= at) && person(toks[i + 1]) ? [`${t.word} ${toks[i + 1].word}`] : []);
   }
+  function ownedNotRead(r, calls) {
+    if (!calls.length || calls[0].name === "search_story")
+      return [];
+    const toks = tokens(r);
+    const { at, sure } = opening(toks);
+    const unread = (t) => !t.inMention && !t.kind && /^[a-z]+$/.test(t.word) && !isStopword(t.word) && !isRead(t.word) && toKind(t.core) === undefined && !toGroup(t.core);
+    const owner = (t) => !!t && t.inMention && t.possessive && !t.comma && !t.breaks;
+    return toks.flatMap((t, i) => (!sure || i >= at) && owner(toks[i - 1]) && unread(t) && (t.possessive || !(toks[i + 1]?.kind || toks[i + 1]?.inMention)) ? [t.word] : []);
+  }
   var UNREAD_TO_WEIGH = 3;
   function outweighed(r, calls) {
     if (!calls.length || calls[0].name === "search_story")
@@ -4441,7 +4450,7 @@
   function ruled(kg, question) {
     const r = read(kg, question);
     const calls = byRules(kg, r);
-    const passed = [...kindNotRead(r, calls), ...speakersOwn(r), ...outweighed(r, calls)].filter((w) => !r.spelt.unread.some((u) => u.typed === w));
+    const passed = [...new Set([...kindNotRead(r, calls), ...speakersOwn(r), ...ownedNotRead(r, calls), ...outweighed(r, calls)])].filter((w) => !r.spelt.unread.some((u) => u.typed === w));
     if (passed.length)
       r.spelt.unread = [...r.spelt.unread, ...passed.map((typed) => ({ typed, may: [] }))];
     const { unread } = r.spelt;

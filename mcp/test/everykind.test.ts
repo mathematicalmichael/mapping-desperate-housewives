@@ -37,6 +37,18 @@ describe("kind words not read do not give an every-kind answer", () => {
     expect(unread("who got on the bad side of both Ada Vale and Fay Brook")).toEqual(["side"]);
   });
 
+  test("what the person named is said to own, where nothing reads it, is said back whatever kind was read", () => {
+    expect(unread("who is Ada Vale's actor's mother")).toEqual(["actor"]);
+    expect(unread("Who is the mother of Ada Vale's stunt double?")).toEqual(["stunt"]);
+    expect(unread("what's the name of Ada Vale's understudy's husband")).toEqual(["understudy"]);
+    expect(unread("who are the kids of Ada Vale's landlord")).toEqual(["landlord"]);
+    // Before a kind word it describes, and is passed over.
+    expect(unread("who is Ada Vale's ghastly husband")).toBeUndefined();
+    // After a comma the name owns nothing; before the question opens it is the asker's scene.
+    expect(unread("which people were hired by a friend of Ada Vale's, looking only at season 2")).toBeUndefined();
+    expect(unread("I'm reading up on Ada Vale's backstory, so who were her parents married to?")).toBeUndefined();
+  });
+
   test("a question about something else is not answered with the person's relationships unmarked", () => {
     expect(unread("who plays Ada Vale")).toEqual(["plays"]);
     expect(unread("what colour is Ada Vale's car")).toEqual(["colour", "car"]);

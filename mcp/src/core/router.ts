@@ -2029,6 +2029,22 @@ function speakersOwn(r: Reading): string[] {
   return toks.flatMap((t, i) => (THE_SPEAKERS.has(t.word) && !t.inMention && (!sure || i >= at) && person(toks[i + 1]) ? [`${t.word} ${toks[i + 1]!.word}`] : []));
 }
 
+/** What the person named is said to own, where nothing reads it, is not someone of the
+ *  story: "Ada's actor's mother", "the husband of Ada's stunt double", "Ada's car: who
+ *  drives it". The word straight after a name in the possessive is said back when it is
+ *  itself in the possessive or no kind word follows it (before a kind word it describes:
+ *  "Ada's late husband"), whatever else was read. Before the question opens it is the
+ *  asker's own scene ("I'm digging into Ada's backstory, so who ...") and is passed over. */
+function ownedNotRead(r: Reading, calls: ToolCall[]): string[] {
+  if (!calls.length || calls[0]!.name === "search_story") return [];
+  const toks = tokens(r);
+  const { at, sure } = opening(toks);
+  const unread = (t: Tok) => !t.inMention && !t.kind && /^[a-z]+$/.test(t.word) && !isStopword(t.word) && !isRead(t.word) && toKind(t.core) === undefined && !toGroup(t.core);
+  // "a friend of Ada's, considering only season 2": after a comma the name owns nothing.
+  const owner = (t: Tok | undefined) => !!t && t.inMention && t.possessive && !t.comma && !t.breaks;
+  return toks.flatMap((t, i) => ((!sure || i >= at) && owner(toks[i - 1]) && unread(t) && (t.possessive || !(toks[i + 1]?.kind || toks[i + 1]?.inMention)) ? [t.word] : []));
+}
+
 /** How many words read by nothing a question may have before they are weighed. */
 const UNREAD_TO_WEIGH = 3;
 
@@ -2059,7 +2075,7 @@ function outweighed(r: Reading, calls: ToolCall[]): string[] {
 function ruled(kg: KnowledgeGraph, question: string): { r: Reading; calls: ToolCall[] } {
   const r = read(kg, question);
   const calls = byRules(kg, r);
-  const passed = [...kindNotRead(r, calls), ...speakersOwn(r), ...outweighed(r, calls)].filter((w) => !r.spelt.unread.some((u) => u.typed === w));
+  const passed = [...new Set([...kindNotRead(r, calls), ...speakersOwn(r), ...ownedNotRead(r, calls), ...outweighed(r, calls)])].filter((w) => !r.spelt.unread.some((u) => u.typed === w));
   if (passed.length) r.spelt.unread = [...r.spelt.unread, ...passed.map((typed) => ({ typed, may: [] }))];
   const { unread } = r.spelt;
   // A word left unread with one reading is one the speller would not vouch for ("fan"
