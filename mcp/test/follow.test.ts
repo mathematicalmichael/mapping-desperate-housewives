@@ -468,6 +468,64 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["Gus has had a boss or two. Show me whoever they were the parent of.", form({ start: "Gus", steps: "boss, children" })],
     ["who killed the people Ada Vale was a mother to", form({ start: "Ada Vale", steps: "children, killed by" })],
     ["who are the kids of someone Gus was an employee of", form({ start: "Gus", steps: "boss, kids" })],
+    // words with no verb: a kind word that names people straight after the name is the
+    // name's, and "of" takes the whole of it
+    ["friends of ada vale kids", form({ start: "Ada Vale", steps: "kids, friends" })],
+    ["killers of fay brook employees", form({ start: "Fay Brook", steps: "employees, killers" })],
+    ["kids of friends of gus bosses", form({ start: "Gus", steps: "bosses, friends, kids" })],
+    // with a verb or a question word the words are a sentence, and are read in its order
+    ["who are the friends of Ada Vale kids", form({ start: "Ada Vale", steps: "friends, kids" })],
+    // a verb form before the group is said of it, and is no second group
+    ["who employed the villains", form({ start: "antagonist", steps: "boss" })],
+    ["who hired the kids", form({ start: "child", steps: "boss" })],
+    // "dated or had affairs": the word straight after the group is a verb, whatever the list ends on
+    ["who have the villains dated or had affairs with", form({ start: "antagonist", steps: "dated or affairs" })],
+    ["who did the kids date or have affairs with", form({ start: "child", steps: "date or affairs" })],
+    // "whose" with the kind word asks who, as "who" does
+    ["whose employees have the villains been", form({ start: "antagonist", steps: "boss" })],
+    ["show me everybody whose boss was a housewife", form({ start: "housewife", steps: "employees" })],
+    ["whose victims were the kids", form({ start: "child", steps: "killed by" })],
+    // "the show's" before the group says only where the question is asked
+    ["who are the parents of the show's villains", form({ start: "antagonist", steps: "parents" })],
+    ["who works for the show's housewives", form({ start: "housewife", steps: "employees" })],
+    // the group, the kind said of it, and then the word that asks
+    ["the villains were killed by which people", form({ start: "antagonist", steps: "killed by" })],
+    ["kids dated who", form({ start: "child", steps: "dated" })],
+    ["villains worked for whom in season 2", form({ start: "antagonist", steps: "boss", seasons: 2 })],
+    // "any housewife", "some housewife": one of the group, whichever
+    ["list the people any housewife had an affair with", form({ start: "housewife", steps: "affair" })],
+    ["name everyone some housewife has hired", form({ start: "housewife", steps: "employees" })],
+    // schema: two more ways of saying whose orders someone works under
+    ["who had a job under Fay Brook", [{ name: "relationships_of", arguments: { character: "Fay Brook", kind: "employees" } }]],
+    ["who took orders from the most people", form({ steps: "boss", show: "rank" })],
+    // a word of size said of the people counted taken together: a list, a circle, a tally
+    ["whose list of friends is the longest", form({ steps: "friends", show: "rank" })],
+    ["who has the biggest circle of friends", form({ steps: "friends", show: "rank" })],
+    ["show me the villain with the longest list of enemies", form({ start: "antagonist", steps: "enemies", show: "rank" })],
+    ["whose tally of affairs is the highest in season 2", form({ steps: "affairs", show: "rank", seasons: 2 })],
+    ["who has the shortest list of friends", form({ steps: "friends", show: "rank", limit: "all" })],
+    // "the list of bosses" counts bosses: its "of" does not point at a group
+    ["whose list of bosses is the longest", form({ steps: "bosses", show: "rank" })],
+    // not of anything else
+    ["who has the longest marriage", [{ name: "search_story", arguments: { text: "longest marriage" } }]],
+    // a kind word that names several people in the singular is its own collection
+    ["who's got the biggest staff", form({ steps: "staff", show: "rank" })],
+    ["whose payroll was the longest in season 3", form({ steps: "payroll", show: "rank", seasons: 3 })],
+    // a word that is measured, or a role said of the people measured, is the kind and
+    // not a group, though it names one
+    ["who has more coworkers than everybody else, name them", form({ steps: "coworkers", show: "rank" })],
+    ["who was the boss of the most people", form({ steps: "employees", show: "rank" })],
+    ["which person was the employer of the greatest number of people", form({ steps: "employees", show: "rank" })],
+    // the word that asks comes last and says no kind: the question is in what came before
+    ["one of the housewives has more friends than all the rest. which one?", form({ start: "housewife", steps: "friends", show: "rank" })],
+    ["somebody had more enemies than anyone else in season 2. who?", form({ steps: "enemies", show: "rank", seasons: 2 })],
+    // a negative with a comparative is the superlative, and so is "nobody else"
+    ["nobody had more affairs than this person. who is it?", form({ steps: "affairs", show: "rank" })],
+    ["nobody was dating more people than who", form({ steps: "dating", show: "rank" })],
+    ["somebody made enemies like nobody else. tell me who.", form({ steps: "enemies", show: "rank" })],
+    // where a kind is said after the word that asks, what came before still sets the scene
+    ["nobody likes the villains, so who did they kill", form({ start: "antagonist", steps: "victims" })],
+    ["which housewives have nobody working for them", form({ start: "housewife", steps: "employees", show: "none" })],
     // a clause with two auxiliaries is a step as one with one is
     ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
     ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],

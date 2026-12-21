@@ -407,6 +407,9 @@
           "work under",
           "answer to",
           "report to",
+          "job under",
+          "take orders from",
+          "took orders from",
           "hired by",
           "employed by",
           "on the payroll of"
@@ -3105,11 +3108,12 @@
   }
   var OPENING_VERBS = new Set(["is", "are", "was", "were", "do", "does", "did", "has", "have", "had", "can", "could", "would"]);
   var ONE_TIE = new Set(["relationship", "connection", "tie", "link", "bond"]);
-  var BIGGEST = new Set(["greatest", "largest", "biggest", "highest"]);
-  var SMALLEST = new Set(["smallest", "lowest"]);
+  var BIGGEST = new Set(["greatest", "largest", "biggest", "highest", "longest"]);
+  var SMALLEST = new Set(["smallest", "lowest", "shortest"]);
   var BIGGER = new Set(["more", "greater", "larger", "bigger", "higher", "longer"]);
   var SMALLER = new Set(["fewer", "less", "smaller", "lower", "shorter"]);
   var NUMBER = new Set(["number", "count", "total", "amount"]);
+  var COLLECTION = new Set(["list", "lists", "tally", "tallies", "roster", "circle", "circles", "collection", "string"]);
   var EVERYONE2 = new Set(["any", "anyone", "anybody", "everyone", "everybody", "all", "every", "the", "other", "others"]);
   var NONE = new Set(["never", "no", "without", "none", "nobody", "zero"]);
   var isNot = (w) => w === "not" || /n ?t$/.test(w) && AUXILIARY.has(w.replace(/ ?n ?t$/, ""));
@@ -3119,11 +3123,12 @@
   var OF_EACH = ["as well as", "at once", "the two of them", "the pair of them", "every one of them", "all of them"];
   var ASKS_PEOPLE = new Set(["who", "whom", "whose", "anyone", "anybody", "everyone", "everybody", "people", "characters", "names"]);
   declare([...AHEAD, ...IN_BOTH, ...OF_EACH.flatMap((p) => p.split(" "))]);
+  var COLLECTIVES = new Set(["staff", "payroll", "offspring", "kin", "kinfolk", "kinsfolk"]);
   var SEVERAL = new Set(["three", "four", "five", "six", "3", "4", "5", "6"]);
   function cueOf(toks, named) {
     const people = named.length;
     const opens = opensAt(toks);
-    const scene = opens > 0 && named.every((m) => m.start > opens) ? opens : 0;
+    const scene = opens > 0 && named.every((m) => m.start > opens) && (named.length > 0 || toks.some((t, i) => i > opens && t.kind)) ? opens : 0;
     const w = toks.map((t, i) => t.inMention || i < scene ? "" : t.word);
     const has = (...xs) => xs.some((x) => w.includes(x));
     const pair = (a, b) => w.some((x, i) => x === a && w[i + 1] === b);
@@ -3134,6 +3139,10 @@
         if (NUMBER.has(w[i + 1] ?? ""))
           return true;
       }
+      if (best.has(x) && w.some((y) => NUMBER.has(y) || COLLECTION.has(y)))
+        return true;
+      if (best.has(x) && toks.some((t, k) => k >= scene && t.kind && COLLECTIVES.has(t.core)))
+        return true;
       if (!better.has(x))
         return false;
       const than = w.indexOf("than", i + 1);
@@ -3153,6 +3162,10 @@
       }
       return false;
     };
+    const nobody = (i) => w[i] === "nobody" || w[i] === "no" && w[i + 1] === "one";
+    const unbeaten = w.some((x, i) => nobody(i) && w.slice(i + 1).some((y, k, rest) => (BIGGER.has(y) || SMALLER.has(y)) && rest.indexOf("than", k + 1) > 0) || nobody(i) && w[i + (x === "no" ? 2 : 1)] === "else");
+    if (people === 0 && unbeaten)
+      return w.some((x) => SMALLER.has(x)) ? { show: "rank", fewest: true } : { show: "rank" };
     if (people === 0 && negated())
       return { show: "none" };
     if (w.some((x, i) => (x === "fewest" || x === "least") && w[i - 1] !== "at") || ranks(SMALLEST, SMALLER))
@@ -3249,7 +3262,7 @@
   var RELATIVE = new Set(["who", "whom", "that", "which"]);
   var PREPOSITIONS = new Set(["for", "to", "with", "from", "by", "under"]);
   var PRONOUNS = new Map([["he", "person"], ["she", "person"], ["him", "person"], ["his", "owner"], ["her", "either"]]);
-  var several = (text) => /[^s]s$/.test(words(text).pop() ?? "") || ["children", "people", "men", "women", "staff", "payroll", "offspring", "kin", "kinfolk", "kinsfolk"].includes(words(text).pop() ?? "");
+  var several = (text) => /[^s]s$/.test(words(text).pop() ?? "") || ["children", "people", "men", "women"].includes(words(text).pop() ?? "") || COLLECTIVES.has(words(text).pop() ?? "");
   var THEY = new Map([["they", false], ["them", false], ["their", true]]);
   var DEMONSTRATIVES = new Set(["those", "these", "that"]);
   var QUESTION_WORDS = new Set(["who", "whom", "whose", "which", "what", "how"]);
@@ -3291,6 +3304,9 @@
       s = clause;
       return true;
     };
+    const after = toks[e]?.kind ? phraseAt2(toks, e) : undefined;
+    if (!open && toks[s].inMention && toks[s - 1]?.word === "of" && after && namesPeople(after.text) && !toks[e - 1].comma && !toks.some((t) => !t.inMention && !t.kind && (AUXILIARY.has(t.word) || QUESTION_WORDS.has(t.word))))
+      open = true;
     if (open && at.either && clauseBefore())
       open = false;
     for (;; ) {
@@ -3413,8 +3429,16 @@
     const rest = toks[k].breaks ? [] : toks.slice(k + 1, toks.findIndex((t, i) => i > k && t.breaks) + 1 || toks.length);
     if (is && rest.every((t) => !t.word || plain(t) && ["in", "during", "on", "at"].includes(t.word)))
       return true;
-    for (k++;k < toks.length && plain(toks[k]) && (ARTICLES.has(toks[k].word) || ["any", "single", "which", "what", "how", "many", "most", "fewest"].includes(toks[k].word) || BIGGER.has(toks[k].word) || SMALLER.has(toks[k].word)); )
-      k++;
+    let counted = false;
+    for (k++;k < toks.length && plain(toks[k]); k++) {
+      const w = toks[k].word;
+      const size = ["most", "fewest"].includes(w) || BIGGER.has(w) || SMALLER.has(w) || BIGGEST.has(w) || SMALLEST.has(w);
+      if (!size && !ARTICLES.has(w) && !["any", "single", "which", "what", "how", "many"].includes(w) && !(counted && (NUMBER.has(w) || w === "of")))
+        break;
+      counted ||= size;
+    }
+    if (!of && counted && unnamed(toks[k]))
+      return true;
     const whom = plain(toks[k]) && ["who", "whom"].includes(toks[k].word);
     const head = !!of && k < of.end && toks.slice(k + 1, Math.max(of.start, k + 1)).every((t) => plain(t) && (RELATIVE.has(t.word) || LIGHT.has(t.word) || ARTICLES.has(t.word)));
     if (head && !is)
@@ -3685,25 +3709,36 @@
     const opens = opensAt(toks);
     const describes = (j) => {
       const t = toks[j];
-      return !!t && !t.kind && !t.inMention && !!t.word && !isStopword(t.word) && !QUESTION_WORDS.has(t.word) && t.word !== "most" && t.word !== "fewest" && ARTICLES.has(toks[j - 1]?.word ?? "");
+      if (!t || t.kind || t.inMention || !ARTICLES.has(toks[j - 1]?.word ?? ""))
+        return false;
+      if (t.possessive && THE_WORK.has(t.word))
+        return true;
+      return !!t.word && !isStopword(t.word) && !QUESTION_WORDS.has(t.word) && t.word !== "most" && t.word !== "fewest";
     };
     const after = (i, ...ws) => {
       let j = describes(i - 1) ? i - 2 : i - 1;
       while (j >= 0 && ARTICLES.has(toks[j].word))
         j--;
-      if (j >= 1 && toks[j].word === "of" && NUMBER.has(toks[j - 1].word))
+      if (j >= 1 && toks[j].word === "of" && (NUMBER.has(toks[j - 1].word) || COLLECTION.has(toks[j - 1].word)))
         return false;
       return j >= 0 && ws.includes(toks[j].word);
     };
     const lead = toks.findIndex((t) => !ARTICLES.has(t.word) && !t.less);
+    const measures = (j) => {
+      while (ARTICLES.has(toks[j]?.word ?? ""))
+        j++;
+      const w = toks[j]?.word ?? "";
+      return !toks[j]?.kind && (w === "most" || w === "fewest" || BIGGER.has(w) || SMALLER.has(w) || BIGGEST.has(w) || SMALLEST.has(w));
+    };
+    const measured = (i) => !toks[i].possessive && measures(i - 1) && !ARTICLES.has(toks[i - 1].word) || toks[i + 1]?.word === "of" && measures(i + 2);
     const sign = (i) => {
       const t = toks[i];
-      if (!isGroup(t))
+      if (!isGroup(t) || t.kind && measured(i))
         return 0;
       if (!t.kind || t.possessive || after(i, "which", "what", "of", "among"))
         return 2;
       const next = phrases.find((p) => p.start === i + 1);
-      if (i > 0 && !t.comma && next && namesPeople(next.text))
+      if (i > 0 && !t.comma && next && namesPeople(toks[i + 1].core))
         return 0;
       return i === lead || toks[i - 1]?.word === "the" ? 1 : 0;
     };
@@ -3719,7 +3754,7 @@
     let at = gi;
     if (gi < 0 && them >= 0) {
       for (let i = them - 1;i >= 0 && gi < 0; i--)
-        if (isGroup(toks[i]))
+        if (isGroup(toks[i]) && !(toks[i].kind && measured(i)))
           gi = i;
       at = gi < 0 ? -1 : them;
     }
@@ -3729,7 +3764,9 @@
     let thing;
     if (at >= 0) {
       let s = at;
-      while (s > 0 && ARTICLES.has(toks[s - 1].word))
+      if (describes(s - 1) && toks[s - 1].possessive)
+        s--;
+      while (s > 0 && (ARTICLES.has(toks[s - 1].word) || s === at && ["any", "some"].includes(toks[s - 1].word)))
         s--;
       if (s >= 2 && toks[s - 1].word === "of" && QUANTIFIERS.has(toks[s - 2].word) && toks[s - 3]?.word !== "which")
         s -= 2;
@@ -3753,7 +3790,7 @@
       return;
     const steps = last && (cue || chain.steps.length) ? [...chain.steps, last] : chain.steps;
     const anyWord = toks.some((t) => !t.inMention && !t.kind && !!t.word && !isStopword(t.word) && toKind(t.core) === null);
-    const who = opens >= 0 && (["who", "whom"].includes(toks[opens].word) || SPOKEN_OF.has(toks[opens + 1]?.word ?? ""));
+    const who = opens >= 0 && (["who", "whom"].includes(toks[opens].word) || SPOKEN_OF.has(toks[opens + 1]?.word ?? "") || toks[opens].word === "whose" && said?.start === opens + 1);
     const asksFor = (s) => {
       if (describes(s - 1))
         s -= 2;
@@ -3784,13 +3821,16 @@
     if (cue || !group || !thing || !said || !last)
       return;
     const beside = thing.start === at && said.start === thing.end && namesPeople(said.text) && !toks[thing.end - 1].comma;
-    const coordinate = toks.slice(said.end, thing.start).every((t) => ["and", "or"].includes(t.word) || ARTICLES.has(t.word)) && said.end <= thing.start && namesPeople(said.text);
+    const coordinate = toks.slice(said.end, thing.start).every((t) => ["and", "or"].includes(t.word) || ARTICLES.has(t.word)) && said.end <= thing.start && namesPeople(said.text) && !inflected(said.text);
     const scene = said.start < opens && clauseStart(said.start) !== home;
     const mutual = said.text.split(" ").some((_, i, ws) => phraseOf(NO_TOPIC.pairs, ws, i) > 0);
-    if (beside || who && !asksFor(thing.start) && !coordinate && !scene && !mutual)
+    const later = opens >= said.end && said.start >= thing.end;
+    if (beside || who && (later || !asksFor(thing.start)) && !coordinate && !scene && !mutual)
       return call(group, [last]);
     return;
   }
+  var THE_WORK = new Set(["show", "series", "story"]);
+  declare([...THE_WORK].filter((w) => w.length > 5));
   var AT_LARGE = new Set([...SPOKEN_OF, "everyone", "everybody", "anyone", "anybody", "cast", "member", "members"]);
   var IS_THERE = [
     "show|shows|showed|showing up",
@@ -3987,6 +4027,7 @@
     ...BIGGER,
     ...SMALLER,
     ...NUMBER,
+    ...COLLECTION,
     ...EVERYONE2,
     ...NONE,
     ...BEFORE_A_NAME,

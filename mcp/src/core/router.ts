@@ -448,11 +448,15 @@ type Cue = "count" | "rank" | "common" | "none";
 /** Words of size. Said of a number ("the largest number of", "a greater number of") they
  *  ask who has the most or the fewest, and so does a comparative between two names ("who
  *  has the bigger family, Bree or Susan") or against everyone ("more than anyone else"). */
-const BIGGEST = new Set(["greatest", "largest", "biggest", "highest"]);
-const SMALLEST = new Set(["smallest", "lowest"]);
+const BIGGEST = new Set(["greatest", "largest", "biggest", "highest", "longest"]);
+const SMALLEST = new Set(["smallest", "lowest", "shortest"]);
 const BIGGER = new Set(["more", "greater", "larger", "bigger", "higher", "longer"]);
 const SMALLER = new Set(["fewer", "less", "smaller", "lower", "shorter"]);
 const NUMBER = new Set(["number", "count", "total", "amount"]);
+/** Words for the people a kind names, taken together, which a word of size is said of as
+ *  it is of their number: "the longest list of enemies", "whose circle of friends is the
+ *  biggest", "the largest tally of affairs". */
+const COLLECTION = new Set(["list", "lists", "tally", "tallies", "roster", "circle", "circles", "collection", "string"]);
 /** What a comparative is measured against when no one is named: "than anyone", "than any
  *  of the others", "than the rest". */
 const EVERYONE = new Set(["any", "anyone", "anybody", "everyone", "everybody", "all", "every", "the", "other", "others"]);
@@ -478,6 +482,8 @@ const OF_EACH = ["as well as", "at once", "the two of them", "the pair of them",
 /** The words that ask for people. */
 const ASKS_PEOPLE = new Set(["who", "whom", "whose", "anyone", "anybody", "everyone", "everybody", "people", "characters", "names"]);
 declare([...AHEAD, ...IN_BOTH, ...OF_EACH.flatMap((p) => p.split(" "))]);
+/** Kind words that name several people in the singular. */
+const COLLECTIVES = new Set(["staff", "payroll", "offspring", "kin", "kinfolk", "kinsfolk"]);
 /** "all three of them": a number that makes "all" mean what "both" means of two. */
 const SEVERAL = new Set(["three", "four", "five", "six", "3", "4", "5", "6"]);
 
@@ -486,7 +492,9 @@ function cueOf(toks: Tok[], named: Mention[]): { show: Cue; fewest?: true } | un
   // Words said before the question opens, when the names come after it, set the scene:
   // "they're both main characters, but how are Bree and Susan connected".
   const opens = opensAt(toks);
-  const scene = opens > 0 && named.every((m) => m.start > opens) ? opens : 0;
+  // Not when no one is named and no kind is said after it: then the question is in what
+  // came before ("one of them has more friends than the rest. Which one?").
+  const scene = opens > 0 && named.every((m) => m.start > opens) && (named.length > 0 || toks.some((t, i) => i > opens && t.kind)) ? opens : 0;
   const w = toks.map((t, i) => (t.inMention || i < scene ? "" : t.word));
   const has = (...xs: string[]) => xs.some((x) => w.includes(x));
   const pair = (a: string, b: string) => w.some((x, i) => x === a && w[i + 1] === b);
@@ -495,6 +503,12 @@ function cueOf(toks: Tok[], named: Mention[]): { show: Cue; fewest?: true } | un
     w.some((x, i) => {
       if (["at", "no", "any"].includes(w[i - 1] ?? "")) return false;
       if (best.has(x) || better.has(x)) if (NUMBER.has(w[i + 1] ?? "")) return true;
+      // "whose list of friends is the longest", "the highest affair count": the size is
+      // said of the people counted, wherever the word for them stands.
+      if (best.has(x) && w.some((y) => NUMBER.has(y) || COLLECTION.has(y))) return true;
+      // "the biggest staff", "whose payroll was the longest": a kind word that names
+      // several people in the singular is its own collection.
+      if (best.has(x) && toks.some((t, k) => k >= scene && t.kind && COLLECTIVES.has(t.core))) return true;
       if (!better.has(x)) return false;
       const than = w.indexOf("than", i + 1);
       return people >= 2 || (people === 0 && than > 0 && EVERYONE.has(w[than + 1] ?? ""));
@@ -512,6 +526,11 @@ function cueOf(toks: Tok[], named: Mention[]): { show: Cue; fewest?: true } | un
     }
     return false;
   };
+  // "nobody had more affairs than this person": a negative with a comparative is the
+  // superlative, and so is "nobody else" ("piled up enemies like nobody else").
+  const nobody = (i: number) => w[i] === "nobody" || (w[i] === "no" && w[i + 1] === "one");
+  const unbeaten = w.some((x, i) => (nobody(i) && w.slice(i + 1).some((y, k, rest) => (BIGGER.has(y) || SMALLER.has(y)) && rest.indexOf("than", k + 1) > 0)) || (nobody(i) && w[i + (x === "no" ? 2 : 1)] === "else"));
+  if (people === 0 && unbeaten) return w.some((x) => SMALLER.has(x)) ? { show: "rank", fewest: true } : { show: "rank" };
   if (people === 0 && negated()) return { show: "none" };
   if (w.some((x, i) => (x === "fewest" || x === "least") && w[i - 1] !== "at") || ranks(SMALLEST, SMALLER)) return { show: "rank", fewest: true };
   if (w.some((x, i) => x === "most" && w[i - 1] !== "at") || ranks(BIGGEST, BIGGER) || has(...AHEAD)) return { show: "rank" };
@@ -650,7 +669,7 @@ const PRONOUNS = new Map<string, "person" | "owner" | "either">([["he", "person"
 /** Does the kind word name several people? A plural in -s, or one of the few that are
  *  plural without it, the collectives among them ("his staff", "her offspring"). */
 const several = (text: string): boolean =>
-  /[^s]s$/.test(words(text).pop() ?? "") || ["children", "people", "men", "women", "staff", "payroll", "offspring", "kin", "kinfolk", "kinsfolk"].includes(words(text).pop() ?? "");
+  /[^s]s$/.test(words(text).pop() ?? "") || ["children", "people", "men", "women"].includes(words(text).pop() ?? "") || COLLECTIVES.has(words(text).pop() ?? "");
 /** Words that stand for the people the steps so far have reached; true for the possessive. */
 const THEY = new Map<string, boolean>([["they", false], ["them", false], ["their", true]]);
 /** "those bosses", "that killer", "these people": people already spoken of, said again. */
@@ -704,6 +723,12 @@ function chainAt(toks: Tok[], at: Thing): { steps: string[]; used: Set<number> }
     s = clause;
     return true;
   };
+  // "friends of bree van de kamp ex-spouses": in words with no verb to make a sentence of
+  // them, a kind word that names people straight after the name is the name's, as with
+  // "'s", and "of" takes the whole of it.
+  const after = toks[e]?.kind ? phraseAt(toks, e) : undefined;
+  if (!open && toks[s]!.inMention && toks[s - 1]?.word === "of" && after && namesPeople(after.text) && !toks[e - 1]!.comma
+    && !toks.some((t) => !t.inMention && !t.kind && (AUXILIARY.has(t.word) || QUESTION_WORDS.has(t.word)))) open = true;
   // "the person that killed her": after a clause's kind word, "her" is not a possessive.
   if (open && at.either && clauseBefore()) open = false;
   for (;;) {
@@ -845,7 +870,16 @@ function ownRole(toks: Tok[], p: Phrase, of?: { start: number; end: number }): b
   // leaves behind when it is taken out ("... the mother of in season 3").
   const rest = toks[k]!.breaks ? [] : toks.slice(k + 1, toks.findIndex((t, i) => i > k && t.breaks) + 1 || toks.length);
   if (is && rest.every((t) => !t.word || (plain(t) && ["in", "during", "on", "at"].includes(t.word)))) return true;
-  for (k++; k < toks.length && plain(toks[k]) && (ARTICLES.has(toks[k]!.word) || ["any", "single", "which", "what", "how", "many", "most", "fewest"].includes(toks[k]!.word) || BIGGER.has(toks[k]!.word) || SMALLER.has(toks[k]!.word)); ) k++;
+  let counted = false;
+  for (k++; k < toks.length && plain(toks[k]); k++) {
+    const w = toks[k]!.word;
+    const size = ["most", "fewest"].includes(w) || BIGGER.has(w) || SMALLER.has(w) || BIGGEST.has(w) || SMALLEST.has(w);
+    if (!size && !ARTICLES.has(w) && !["any", "single", "which", "what", "how", "many"].includes(w) && !(counted && (NUMBER.has(w) || w === "of"))) break;
+    counted ||= size;
+  }
+  // "who was the boss of the most people", "the employer of the greatest number of
+  // people": with no one named, the role is said of the one asked about.
+  if (!of && counted && unnamed(toks[k])) return true;
   const whom = plain(toks[k]) && ["who", "whom"].includes(toks[k]!.word);
   // "a parent to anyone Bree dated", "mother to someone who worked for Bree": the unnamed
   // person is the head of the clause that holds the thing, so the role is said of the
@@ -1175,13 +1209,17 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   /** A describing word between an article and the group word: "the younger kids". */
   const describes = (j: number): boolean => {
     const t = toks[j];
-    return !!t && !t.kind && !t.inMention && !!t.word && !isStopword(t.word) && !QUESTION_WORDS.has(t.word) && t.word !== "most" && t.word !== "fewest" && ARTICLES.has(toks[j - 1]?.word ?? "");
+    if (!t || t.kind || t.inMention || !ARTICLES.has(toks[j - 1]?.word ?? "")) return false;
+    // "the show's villains": whose they are says only where the question is asked.
+    if (t.possessive && THE_WORK.has(t.word)) return true;
+    return !!t.word && !isStopword(t.word) && !QUESTION_WORDS.has(t.word) && t.word !== "most" && t.word !== "fewest";
   };
   const after = (i: number, ...ws: string[]) => {
     let j = describes(i - 1) ? i - 2 : i - 1;
     while (j >= 0 && ARTICLES.has(toks[j]!.word)) j--;
-    // "the number of enemies" counts enemies; its "of" does not point at a group.
-    if (j >= 1 && toks[j]!.word === "of" && NUMBER.has(toks[j - 1]!.word)) return false;
+    // "the number of enemies" counts enemies, and so does "the list of enemies"; its
+    // "of" does not point at a group.
+    if (j >= 1 && toks[j]!.word === "of" && (NUMBER.has(toks[j - 1]!.word) || COLLECTION.has(toks[j - 1]!.word))) return false;
     return j >= 0 && ws.includes(toks[j]!.word);
   };
   // Many words name both a group and a kind ("kids", "husbands", "enemies"). One is the
@@ -1190,14 +1228,22 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   // when "the" stands before it ("who did the villains kill") or when it leads the
   // question ("villains with no spouse").
   const lead = toks.findIndex((t) => !ARTICLES.has(t.word) && !t.less);
+  /** "more coworkers", "the most enemies", "the boss of more people": a word that is
+   *  measured, or a role said of the people measured, is the kind and not the group. */
+  const measures = (j: number): boolean => {
+    while (ARTICLES.has(toks[j]?.word ?? "")) j++;
+    const w = toks[j]?.word ?? "";
+    return !toks[j]?.kind && (w === "most" || w === "fewest" || BIGGER.has(w) || SMALLER.has(w) || BIGGEST.has(w) || SMALLEST.has(w));
+  };
+  const measured = (i: number): boolean => (!toks[i]!.possessive && measures(i - 1) && !ARTICLES.has(toks[i - 1]!.word)) || (toks[i + 1]?.word === "of" && measures(i + 2));
   const sign = (i: number): number => {
     const t = toks[i]!;
-    if (!isGroup(t)) return 0;
+    if (!isGroup(t) || (t.kind && measured(i))) return 0;
     if (!t.kind || t.possessive || after(i, "which", "what", "of", "among")) return 2;
     // "the family feuds": after an article, a word straight before one that names
     // people describes them, and is not a group of its own.
     const next = phrases.find((p) => p.start === i + 1);
-    if (i > 0 && !t.comma && next && namesPeople(next.text)) return 0;
+    if (i > 0 && !t.comma && next && namesPeople(toks[i + 1]!.core)) return 0;
     return i === lead || toks[i - 1]?.word === "the" ? 1 : 0;
   };
   const first = (from: number, to: number): number => {
@@ -1212,7 +1258,7 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   let gi = first(opens + 1, toks.length);
   let at = gi;
   if (gi < 0 && them >= 0) {
-    for (let i = them - 1; i >= 0 && gi < 0; i--) if (isGroup(toks[i]!)) gi = i;
+    for (let i = them - 1; i >= 0 && gi < 0; i--) if (isGroup(toks[i]!) && !(toks[i]!.kind && measured(i))) gi = i;
     at = gi < 0 ? -1 : them;
   }
   if (gi < 0 && opens > 0) at = gi = first(0, opens);
@@ -1221,7 +1267,9 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   let thing: Thing | undefined;
   if (at >= 0) {
     let s = at;
-    while (s > 0 && ARTICLES.has(toks[s - 1]!.word)) s--;
+    if (describes(s - 1) && toks[s - 1]!.possessive) s--;
+    // "any housewife", "some villain": one of the group, whichever.
+    while (s > 0 && (ARTICLES.has(toks[s - 1]!.word) || (s === at && ["any", "some"].includes(toks[s - 1]!.word)))) s--;
     if (s >= 2 && toks[s - 1]!.word === "of" && QUANTIFIERS.has(toks[s - 2]!.word) && toks[s - 3]?.word !== "which") s -= 2;
     thing = { start: s, end: at + 1, possessive: toks[at]!.possessive };
   }
@@ -1247,7 +1295,9 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   const steps = last && (cue || chain.steps.length) ? [...chain.steps, last] : chain.steps;
   const anyWord = toks.some((t) => !t.inMention && !t.kind && !!t.word && !isStopword(t.word) && toKind(t.core) === null);
 
-  const who = opens >= 0 && (["who", "whom"].includes(toks[opens]!.word) || SPOKEN_OF.has(toks[opens + 1]?.word ?? ""));
+  // "whose employees have the villains been", "everyone whose boss was a housewife":
+  // "whose" with the kind word asks who, as "who" does.
+  const who = opens >= 0 && (["who", "whom"].includes(toks[opens]!.word) || SPOKEN_OF.has(toks[opens + 1]?.word ?? "") || (toks[opens]!.word === "whose" && said?.start === opens + 1));
   const asksFor = (s: number): boolean => {
     // "which of the younger kids": one describing word may stand before the group.
     if (describes(s - 1)) s -= 2;
@@ -1278,17 +1328,28 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   // for any of the kids": not "which villains killed someone", whose answer is villains).
   const beside = thing.start === at && said.start === thing.end && namesPeople(said.text) && !toks[thing.end - 1]!.comma;
   // "the villains and the housewives": two groups side by side, neither said of the other.
-  const coordinate = toks.slice(said.end, thing.start).every((t) => ["and", "or"].includes(t.word) || ARTICLES.has(t.word)) && said.end <= thing.start && namesPeople(said.text);
+  // A verb form before the group is said of it ("who employed the housewives").
+  const coordinate = toks.slice(said.end, thing.start).every((t) => ["and", "or"].includes(t.word) || ARTICLES.has(t.word)) && said.end <= thing.start && namesPeople(said.text) && !inflected(said.text);
   // Nor is a kind word from before the question opened, in a clause the group is not in.
   const scene = said.start < opens && clauseStart(said.start) !== home;
   // Nor one said with a reciprocal ("who worked together as coworkers"): that is said
   // of both people alike, so it asks for pairs and not for what a group has.
   const mutual = said.text.split(" ").some((_, i, ws) => phraseOf(NO_TOPIC.pairs, ws, i) > 0);
-  if (beside || (who && !asksFor(thing.start) && !coordinate && !scene && !mutual)) return call(group, [last]);
+  // "the villains were killed by which characters", "neighbors dated who": the group, the
+  // kind said of it, and then the word that asks, so the group is not what is asked for.
+  const later = opens >= said.end && said.start >= thing.end;
+  if (beside || (who && (later || !asksFor(thing.start)) && !coordinate && !scene && !mutual)) return call(group, [last]);
   return undefined;
 }
 
 // ---- a question that names no one: what it asks to have listed ----
+
+/** What the people of a question belong to, whatever it is: "the show's villains", "the
+ *  series' leading women". */
+const THE_WORK = new Set(["show", "series", "story"]);
+// The short ones are left out of what a mistyped word may be read as: "snow" is not
+// "show", and "store" is not "story".
+declare([...THE_WORK].filter((w) => w.length > 5));
 
 /** People at large, which a question may ask for as it asks for a group: "which
  *  characters", "everyone", "the cast", "the cast members". */
@@ -1530,7 +1591,7 @@ function listCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
  *  of a question is read by. Declared so that a word one typing error from one of them
  *  is not passed over (see spelling.ts). */
 declare([
-  ...LISTING_WORDS, ...PASSIVE, ...PERFECT, ...OPENING_VERBS, ...ONE_TIE, ...BIGGEST, ...SMALLEST, ...BIGGER, ...SMALLER, ...NUMBER, ...EVERYONE, ...NONE,
+  ...LISTING_WORDS, ...PASSIVE, ...PERFECT, ...OPENING_VERBS, ...ONE_TIE, ...BIGGEST, ...SMALLEST, ...BIGGER, ...SMALLER, ...NUMBER, ...COLLECTION, ...EVERYONE, ...NONE,
   ...BEFORE_A_NAME, ...SEVERAL, ...ARTICLES, ...AUXILIARY, ...LIGHT, ...HAS, ...PERSON_WORDS, ...SOMEONE, ...HEADS, ...QUANTIFIERS, ...RELATIVE, ...PREPOSITIONS,
   ...PRONOUNS.keys(), ...THEY.keys(), ...DEMONSTRATIVES, ...QUESTION_WORDS, ...OPENERS, ...SPOKEN_OF, ...FURTHER,
   ..."most fewest least many than both common mutual same share shares shared each other single among with without whose out not children people men women during including".split(" "),
