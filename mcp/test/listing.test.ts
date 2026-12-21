@@ -95,6 +95,16 @@ describe("phrases and words the schema gives for a kind or a group", () => {
     expect(routeByRules(kg, question)).toEqual(expected);
   });
 
+  test("a group's phrase is the group once, where a kind is said of it too", () => {
+    const follow = (args: Record<string, unknown>) => [{ name: "follow_relationships", arguments: args }];
+    expect(routeByRules(kg, "who are the other residents of the street in season 2")).toEqual(characters({ group: "other residents of the street", season: 2 }));
+    // Not the group its first word names alone ("other").
+    expect(routeByRules(kg, "which people employed the other residents of the street")).toEqual(follow({ start: "neighbor", steps: "boss" }));
+    expect(routeByRules(kg, "who are the main women married to")).toEqual(follow({ start: "housewife", steps: "married" }));
+    expect(routeByRules(kg, "the leading ladies' kids")).toEqual(follow({ start: "housewife", steps: "kids" }));
+    expect(routeByRules(kg, "who did the bad guys kill in season 3")).toEqual(follow({ start: "antagonist", steps: "victims", seasons: 3 }));
+  });
+
   test("of a person too", () => {
     expect(routeByRules(kg, "who was Ada Vale up against in season 2")).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale", kind: "up against", season: 2 } }]);
     // "off" alone is no word for a killing.

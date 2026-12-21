@@ -130,6 +130,7 @@ Which words count is decided on the question itself, not on what was said before
 
 A group may be said in more than one word, and then the words together are the group and none of them a topic: "who are the bad guys".
 Those phrases are the dataset's, so the schema lists them (`group_phrases`), as it lists the phrases for a kind.
+A phrase is read as one word wherever a question is read word by word, so "the other residents of the street" is the neighbors and not the group its first word names alone.
 
 Some phrases name no topic either, and a question made of them and of a group or a kind still asks for a list.
 Nothing about where they stand tells them from a topic: "which kids turn up in season 3" and "which kids moved away in season 3" are built alike.
@@ -184,7 +185,7 @@ The matches past the best are weaker: for "blackmail", 14 of the 32 have the wor
 
 ### Several seasons
 
-Wherever a tool takes a season it takes a set of them: `3`, `1-4`, `2 and 5`, `the first four seasons`, `the last two`, `after season 5`, `before 3`, `from season 6 on`, `through season 3`, and the short forms `s1-4` and `s2 and s5`.
+Wherever a tool takes a season it takes a set of them: `3`, `1-4`, `2 and 5`, `the first four seasons`, `the last two`, `after season 5`, `before 3`, `from season 6 on`, `through season 3`, and the short forms `s1-4`, `s2 and s5` and `from s4 on`: a short form stands wherever the long one does.
 A relationship counts when it holds in any season of the set, and the result says the set back (`season = 1-4`, "in seasons 1-4").
 The phrases are built from the `period` entry of `../data/schema.json` (its name and its first and last number), not written for this show.
 

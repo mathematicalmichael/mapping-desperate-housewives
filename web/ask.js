@@ -23,7 +23,8 @@
     group_phrases: {
       antagonist: ["bad guys"],
       child: ["young ones", "younger generation"],
-      housewife: ["desperate housewives", "main women", "leading ladies", "main ladies", "leading women"]
+      housewife: ["desperate housewives", "main women", "leading ladies", "main ladies", "leading women", "ladies of wisteria lane", "women of wisteria lane"],
+      neighbor: ["other residents of the street", "residents of the street", "other residents", "wisteria lane residents", "wisteria lane neighbors", "residents of wisteria lane", "next door neighbors"]
     },
     types: [
       "family",
@@ -1491,6 +1492,23 @@
   var GROUP_PHRASE_STEMS = new Set(GROUP_PHRASE_WORDS.map(stem));
   reads(GROUP_PHRASE_WORDS);
   var groupPhraseAt = (stems, i) => GROUP_PHRASES.find((p) => p.stems.every((s, k) => stems[i + k] === s));
+  function groupPhrasesJoined(text) {
+    const raw = text.split(/\s+/).filter(Boolean);
+    const one = raw.map((w) => words(w));
+    const stems = one.map((ws) => ws.length === 1 ? stem(ws[0]) : "");
+    const out = [];
+    for (let i = 0;i < raw.length; i++) {
+      const n = groupPhraseAt(stems, i)?.stems.length ?? 0;
+      const inner = raw.slice(i, i + n - 1);
+      if (n < 2 || inner.some((w) => !/^[a-z]+$/i.test(w))) {
+        out.push(raw[i]);
+        continue;
+      }
+      out.push(raw.slice(i, i + n).join("-"));
+      i += n - 1;
+    }
+    return out.join(" ");
+  }
   function groupPhraseLength(ws, i) {
     return groupPhraseAt(ws.map(stem), i)?.stems.length ?? 0;
   }
@@ -2873,7 +2891,7 @@
     const spelt = respell(kg, typed);
     const question = unhyphened(spelt.text);
     const whole = seasonsInText(question);
-    const text = whole.rest;
+    const text = groupPhrasesJoined(whole.rest);
     const s = ownSeasons(question) ?? whole;
     const readable = !!s.seasons && s.seasons.length > 0 && s.seasons.every(inPeriod) && !s.unread;
     const season = readable ? s.seasons.length === 1 ? s.seasons[0] : seasonsText(s.seasons) : s.seasons || s.unread ? s.said : looseSeasonWord(text);

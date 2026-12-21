@@ -718,6 +718,28 @@ const GROUP_PHRASE_STEMS = new Set(GROUP_PHRASE_WORDS.map(stem));
 reads(GROUP_PHRASE_WORDS);
 const groupPhraseAt = (stems: string[], i: number) => GROUP_PHRASES.find((p) => p.stems.every((s, k) => stems[i + k] === s));
 
+/** The question with each group's phrase written as one word, its words joined by
+ *  hyphens ("the other-residents-of-the-street"), so that what reads a question word by
+ *  word meets the group once and not the words of its phrase ("other", "residents").
+ *  Only the last word of the phrase may end a clause or be a possessive. */
+export function groupPhrasesJoined(text: string): string {
+  const raw = text.split(/\s+/).filter(Boolean);
+  const one = raw.map((w) => words(w));
+  const stems = one.map((ws) => (ws.length === 1 ? stem(ws[0]!) : ""));
+  const out: string[] = [];
+  for (let i = 0; i < raw.length; i++) {
+    const n = groupPhraseAt(stems, i)?.stems.length ?? 0;
+    const inner = raw.slice(i, i + n - 1);
+    if (n < 2 || inner.some((w) => !/^[a-z]+$/i.test(w))) {
+      out.push(raw[i]!);
+      continue;
+    }
+    out.push(raw.slice(i, i + n).join("-"));
+    i += n - 1;
+  }
+  return out.join(" ");
+}
+
 /** How many of the words from `i` on make a group's phrase of the schema: 0 when none do. */
 export function groupPhraseLength(ws: string[], i: number): number {
   return groupPhraseAt(ws.map(stem), i)?.stems.length ?? 0;

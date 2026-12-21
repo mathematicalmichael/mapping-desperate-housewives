@@ -20,7 +20,8 @@
   "group_phrases": {
     "antagonist": ["bad guys"],
     "child": ["young ones", "younger generation"],
-    "housewife": ["desperate housewives", "main women", "leading ladies", "main ladies", "leading women"]
+    "housewife": ["desperate housewives", "main women", "leading ladies", "main ladies", "leading women", "ladies of wisteria lane", "women of wisteria lane"],
+    "neighbor": ["other residents of the street", "residents of the street", "other residents", "wisteria lane residents", "wisteria lane neighbors", "residents of wisteria lane", "next door neighbors"]
   },
   "types": [
     "family",
