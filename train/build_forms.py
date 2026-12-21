@@ -22,6 +22,9 @@ call, not the answer.
                                             # added to train/forms.jsonl: the second has ids
                                             # u-... and batches b16 to b30, the third v-... and
                                             # b31 to b45
+    python3 train/build_forms.py --more --only chain3=240,compare=120
+                                            # another draw of those families alone, in those
+                                            # numbers: more of what a model gets wrong
 """
 import json
 import math
@@ -143,6 +146,10 @@ def main():
         with open(OUT, encoding="utf-8") as f:
             earlier = [json.loads(line) for line in f]
     draw = len({f["id"][0] for f in earlier})  # 0 for the first draw, 1 for the second, ...
+    sizes, extras = SIZES, EXTRA
+    if "--only" in sys.argv:
+        want = {k: int(v) for k, v in (pair.split("=") for pair in sys.argv[sys.argv.index("--only") + 1].split(","))}
+        sizes, extras = {family: want.get(family, 0) for family in SIZES}, {family: 0 for family in EXTRA}
     seed = SEED + draw
     rng = random.Random(seed)
 
@@ -154,7 +161,7 @@ def main():
     # Draw with the evaluation set's own code: more than needed, since some are left out.
     with tempfile.TemporaryDirectory() as tmp:
         drawn.SEED, drawn.OUT = seed, os.path.join(tmp, "forms.jsonl")
-        drawn.SIZES = {family: math.ceil(n * (1.5 + 1.5 * draw)) + 10 for family, n in SIZES.items()}
+        drawn.SIZES = {family: math.ceil(n * (1.5 + 1.5 * draw)) + 10 if n else 1 for family, n in sizes.items()}
         argv, sys.argv = sys.argv, ["build_forms.py", "--draw"]
         try:
             drawn.main()
@@ -164,7 +171,7 @@ def main():
             pool = [json.loads(line) for line in f]
 
     forms = []
-    for family, n in SIZES.items():
+    for family, n in sizes.items():
         mine = [f for f in pool if f["family"] == family and same_question(f, family in SMALL) not in taken]
         if len(mine) < n:
             print(f"{family}: {len(mine)} forms apart from the evaluation set, {n} wanted", file=sys.stderr)
@@ -186,7 +193,7 @@ def main():
 
     # ---- kin: family ties that follow from the recorded ones ----
     seen = {(f["form"]["start"][0], f["form"]["kin"]) for f in earlier if f["family"] == "kin"}
-    while len(seen) < EXTRA["kin"] + sum(f["family"] == "kin" for f in earlier):
+    while len(seen) < extras["kin"] + sum(f["family"] == "kin" for f in earlier):
         x, word = rng.choice(known[:80]), rng.choice(list(KIN))
         if (x, word) in seen:
             continue
@@ -196,7 +203,7 @@ def main():
 
     # ---- yesno: is there such a relationship between two people ----
     seen = {(f["form"]["first"], f["form"]["second"], f["form"]["kind"]) for f in earlier if f["family"] == "yesno"}
-    while len(seen) < EXTRA["yesno"] + sum(f["family"] == "yesno" for f in earlier):
+    while len(seen) < extras["yesno"] + sum(f["family"] == "yesno" for f in earlier):
         word, template, counts = rng.choice(YESNO)
         if rng.random() < 0.5:
             r = rng.choice([r for r in graph["relationships"] if counts(r, r["source"], r["target"]) and r["source"] != r["target"]])
@@ -220,7 +227,7 @@ def main():
     # ---- topic: an event in the story, asked with no character named ----
     used = {f["form"]["record"] for f in earlier if f["family"] == "topic"}
     told = [r for r in graph["relationships"] if len(r.get("description", "")) >= 70 and r["id"] not in used]
-    for r in rng.sample(told, EXTRA["topic"]):
+    for r in rng.sample(told, extras["topic"]):
         meaning = ("A question about something that happens in the story, asked by the event or the topic alone, with no "
                    f"character named. It is about what this record describes: \"{r['description']}\" Pick the event or topic "
                    "in it (a poisoning, a fire, blackmail, a kidnapping, a secret, a job) and ask who was involved or what happened.")
