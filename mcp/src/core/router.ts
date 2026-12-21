@@ -1086,6 +1086,7 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
    *  chain on ("... had bosses, so who did those bosses work for", "their parents"). What
    *  comes before the word that opens the question ("I lose track of this family, so who
    *  ...") sets the scene and is not a step. */
+  let noOtherEnd = false;
   const stepsOf = (mentions: Mention[]): string[] => {
     const things: (Thing & { name: boolean })[] = mentions.map((m) => ({ start: m.start, end: m.end, possessive: m.possessive, name: true }));
     // A pronoun stands for someone already named. When the question is put to the name
@@ -1137,6 +1138,9 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
     const asksFor = (found: string[]): string[] => {
       if (!whose) return found;
       const other = found.length ? otherEnd(whose.text) : undefined;
+      // "whose wife did Tom work for": the graph does not say who the husband is, so the
+      // question cannot be answered, and answering it as "who did Tom work for" would be wrong.
+      if (found.length && !other) noOtherEnd = true;
       return other ? [...found, other] : [];
     };
     let lo = opens >= 0 && opens < Math.min(...chain.used) ? opens : 0;
@@ -1199,6 +1203,7 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   if (r.people.length === 1) {
     const m = r.people[0]!;
     const steps = stepsOf(r.mentions);
+    if (noOtherEnd) return { name: "search_story", arguments: { text: r.content.join(" "), ...(r.season !== undefined ? { season: r.season } : {}) } };
     if (steps.length >= 2) return call(m.character.name, steps, cue?.show === "count" ? "count" : undefined);
     const run = bareRun(toks, m);
     if (run.length >= 2) return call(m.character.name, run, cue?.show === "count" ? "count" : undefined);

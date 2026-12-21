@@ -3591,6 +3591,7 @@
       }
       return out;
     };
+    let noOtherEnd = false;
     const stepsOf = (mentions) => {
       const things = mentions.map((m) => ({ start: m.start, end: m.end, possessive: m.possessive, name: true }));
       const named = mentions[0].start;
@@ -3639,6 +3640,8 @@
         if (!whose)
           return found;
         const other = found.length ? otherEnd2(whose.text) : undefined;
+        if (found.length && !other)
+          noOtherEnd = true;
         return other ? [...found, other] : [];
       };
       let lo = opens >= 0 && opens < Math.min(...chain.used) ? opens : 0;
@@ -3697,6 +3700,8 @@
     if (r.people.length === 1) {
       const m = r.people[0];
       const steps = stepsOf(r.mentions);
+      if (noOtherEnd)
+        return { name: "search_story", arguments: { text: r.content.join(" "), ...r.season !== undefined ? { season: r.season } : {} } };
       if (steps.length >= 2)
         return call(m.character.name, steps, cue?.show === "count" ? "count" : undefined);
       const run = bareRun(toks, m);

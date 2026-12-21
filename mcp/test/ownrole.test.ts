@@ -89,5 +89,10 @@ describe("a role said of the person named asks for the other end", () => {
   test("a role with no other end on record is not answered as if it were asked of the person", () => {
     // "wife" says which of the two a spouse is, and the graph does not say who the husband is.
     expect(routeByRules(kg, "Ada Vale is the wife of whom?")).toEqual([{ name: "search_story", arguments: { text: "wife" } }]);
+    // Nor after "whose" with more asked: not answered as "who did Gus work for".
+    expect(routeByRules(kg, "whose wife did Gus work for")).toEqual([{ name: "search_story", arguments: { text: "wife work" } }]);
+    expect(routeByRules(kg, "who has a wife who worked for Gus")).toEqual([{ name: "search_story", arguments: { text: "wife worked" } }]);
+    // A role with another end is answered.
+    expect(routeByRules(kg, "whose mother did Gus work for")).toEqual(follow({ start: "Gus", steps: "boss, children" }));
   });
 });
