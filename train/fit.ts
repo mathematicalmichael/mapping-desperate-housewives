@@ -9,10 +9,8 @@
 // that it did train on. Low on both means the model has not learned the labels; high on
 // the seen group and low on the held-back one means it learned them by heart.
 //
-// train/out/heldout.json names the two groups by line number in the training file. The
-// trainer shuffles with numpy's default_rng(seed 0) and holds back the first 5%, so:
-//   python -c "import numpy as np, json; o = np.random.default_rng(0).permutation(N); \
-//     json.dump({'held': o[:K].tolist(), 'seen': o[K:2*K].tolist()}, open('train/out/heldout.json', 'w'))"
+// train/out/heldout.VARIANT.json names the two groups by line number in the training
+// file; train/heldout.py writes it, by drawing the trainer's own shuffle again.
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -36,7 +34,7 @@ interface Meta {
 }
 const meta: Meta[] = readFileSync(join(out, `${variant}.meta.jsonl`), "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l));
 const tools = JSON.parse(readFileSync(join(out, `${variant}.tools.json`), "utf8")) as unknown[];
-const groups = JSON.parse(readFileSync(join(out, "heldout.json"), "utf8")) as Record<string, number[]>;
+const groups = JSON.parse(readFileSync(join(out, `heldout.${variant}.json`), "utf8")) as Record<string, number[]>;
 
 const key = Bun.hash(Buffer.concat([readFileSync(weights), Buffer.from(JSON.stringify([tools, maxNew]))])).toString(36);
 const file = join(out, "cache", `fit.${key}.json`);
@@ -86,6 +84,8 @@ for (const [name, ids] of Object.entries(groups)) {
   const withCall = rows.filter((r) => r.m.answers[0]);
   console.log(`\n== ${name} · ${rows.length} questions ==`);
   console.log(`the labelled call exactly: ${exact.length} (${pct(exact.length, rows.length)}); of the ${withCall.length} that have a call: ${withCall.filter((r) => !r.diff).length} (${pct(withCall.filter((r) => !r.diff).length, withCall.length)})`);
+  const quiet = rows.filter((r) => !r.m.answers[0]);
+  console.log(`messages that should get no call: ${quiet.length}; the model made none on ${quiet.filter((r) => !r.got).length} (${pct(quiet.filter((r) => !r.got).length, quiet.length)})`);
   const tally = (of: (r: (typeof rows)[number]) => string) => {
     const t = new Map<string, [number, number]>();
     for (const r of rows) {

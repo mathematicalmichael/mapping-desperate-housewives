@@ -4,8 +4,8 @@
 #
 #   train/score.sh NAME [NAME...]      for train/out/NAME.cact, or NAME.safetensors
 #
-# A name with "spans" in it is scored with that labelling's tools, any other with the
-# closed one's. An adapter with no model file beside it is built first. Writes
+# A model is scored with the tools of the training file its name carries (spans,
+# closed-typos, spans-typos), and with the closed one's if it carries none. An adapter with no model file beside it is built first. Writes
 # train/out/fit.NAME.txt and train/out/bench.NAME.dev.txt, and keeps the model's answers
 # in train/out/cache/. No GPU is needed; on a machine with many cores, as a job:
 #   lightning job run --machine CPU_X_16 --reuse-snapshot=false score-1 \
@@ -17,7 +17,8 @@ export PATH="$HOME/.bun/bin:$PATH"
 jobs=${JOBS:-$(($(nproc) > 1 ? $(nproc) - 1 : 1))}
 out=train/out
 for name in "$@"; do
-  case "$name" in *spans*) variant=spans ;; *) variant=closed ;; esac
+  variant=closed
+  for v in spans closed-typos spans-typos; do case "$name" in *$v*) variant=$v ;; esac; done
   if [ ! -f "$out/$name.cact" ]; then
     train/cactus.sh build --lora "$out/$name.safetensors" --out "$out/$name.cact" 2>&1 | grep -E "wrote|rror" || true
   fi
