@@ -117,6 +117,8 @@ Which words count is decided on the question itself, not on what was said before
 
 - **What comes before the question opens sets the scene.**
   "For my notes, which teens are in season 2?" asks what "which teens are in season 2?" asks, and "my notes" is no topic.
+  A season said there is where the asker is, and is not added to the one the question says for itself: "I gave the first two seasons a miss, so who are the villains from season 3 on?" asks about seasons 3 to 8.
+  That holds for every kind of question, where the last clause has the question word or the request and what stands before it has neither; a question that says no season of its own keeps the scene's.
   A question opens at a question word that begins a clause, or at the verb a question begins with ("does", "is", "have").
 - **A request opens a question as those verbs do.**
   "I only just got to season 3, so could you tell me who the villains are?" opens at "could".
@@ -131,7 +133,7 @@ Those phrases are the dataset's, so the schema lists them (`group_phrases`), as 
 
 Some phrases name no topic either, and a question made of them and of a group or a kind still asks for a list.
 Nothing about where they stand tells them from a topic: "which kids turn up in season 3" and "which kids moved away in season 3" are built alike.
-So they are four classes of phrases, listed in `router.ts` and matched as whole phrases: "which weddings took place" is a list and "who took the kids" is a search.
+So they are classes of phrases, listed in `router.ts` and matched as whole phrases: "which weddings took place" is a list and "who took the kids" is a search.
 
 | The class | Examples | So |
 |---|---|---|
@@ -139,21 +141,35 @@ So they are four classes of phrases, listed in `router.ts` and matched as whole 
 | only that a relationship was so | "took place", "occurred", "on record", "are recorded", "ended up", "as in", "namely" | "which divorces are on record" lists the divorces |
 | the whole show | "across the whole series", "over its entire run", "from beginning to end", "overall", "at any point" | no season is meant |
 | how the seasons named go together | "in either", "in at least one of them", "in one or the other", "inclusive" | several seasons are read as any one of them already |
+| the list itself, or one entry of it | "roster", "lineup", "rundown", "roll call", "tally"; "case", "instance" | "the roster of teens for season 2" lists the teens |
+| how much of the list is wanted | "full", "complete", "entire", "combined", "only" | "season 3 only: the teens" lists the teens of season 3 |
+| a verb that only carries the noun after it | "having", "carrying on", "engaged in", "locked in" | "who was having a fling in season 2" lists the flings |
+
+"Only" straight before a verb of appearing says more than a list does, so "which teens only show up in season 2" stays a search.
+A preposition or conjunction that the search keeps in a topic names none alone: "as", "across", "through", "among", "into", "within", "if".
+Not those that set a time ("after", "before", "since"), nor "against" and "over", which can say how things stand ("which marriages are over").
+The verb of a request names no topic where it stands first, with no question word before it, and straight before what is asked for: "rattle off the villains", "dig up every feud", "fetch me all the marriages".
+That is read from the position, so the verb need not be listed; "who rattled the villains" and "blackmail in season 3" stay searches.
+What a question asks to have listed may be said by a phrase ("who went out with who"), and what stands before such a question is still the scene.
 
 A question that says something was so and names no kind is not a list of characters: "what took place in season 3" stays a search.
 
 Many words name a group and a kind of relationship both: "coworkers", "spouses", "killers".
 Such a word is the group, as in "who are the coworkers in season 3", unless the question asks for people two by two, which only a relationship answers.
-It does so in four ways:
+It does so in these ways:
 
 | The question has | Example | Lists |
 |---|---|---|
-| a word for pairs | "pairs of spouses", "which couples were married", "coworkers with each other", "colleagues of one another" | the marriages, the coworker ties |
+| a word for pairs, wherever it stands | "pairs of spouses", "which couples were married", "coworkers with each other", "colleagues of one another", "who worked together" | the marriages, the coworker ties |
+| a word for an unnamed second person | "one character killing another", "everyone who was somebody's rival", "anyone who dated someone", "which two people were married" | the ties of that kind; of a word that names a group too only as that person's: "somebody's colleague", not "which kids know someone" |
+| a kind said of the word for relationships | "the dating relationships", "every sibling relationship" | the ties of that kind; "the kids' relationships" are the kids' own, and a search |
+| a word for an ended kind straight before the kind it ends | "ex-spouses", "former husbands and wives" | the ended ties |
 | two question words | "who was coworkers with who", "who went out with who" | the ties of that kind |
 | the word bare after "be" | "who were coworkers in season 3" | the coworker ties; "who are **the** coworkers" lists the group |
 | a word beside it that names the same kind and no group | "killers and victims" | the killings |
 
 The words must name one kind between them, and one group.
+A kind said with a reciprocal is said of both people alike, so "who worked together as coworkers" asks for pairs and not for what the group of coworkers has.
 "Marriages and divorces" are two kinds and "husbands and wives" two groups, and neither is a list this tool can give in one answer, so both are searches.
 
 ### A search says how many it found
@@ -267,7 +283,10 @@ The rules read a question into the form by a closed set of signs (`formCall` in 
 | a possessive on the name before the question opens, and "he" or "she" after it | scene-setting too: the question is asked of the pronoun | "I can never keep Susan's weddings straight, so how many people has she married" |
 | "how many" | `count` | "how many kids does Lynette have" |
 | "most", "fewest"; a word of size said of a number; a comparative between two names or against everyone | `rank` | "who had the most affairs", "who has the largest number of friends", "who has more enemies, Bree or Susan", "who dated more people than anyone else" |
-| with two or more names: "both", "in common", "share" (not of "relationship" or "connection" in the singular, which is the tie between the two), "the same", "each", "all three"; or the same word before each name | `common` | "who do Susan and Edie both know", "who is connected to Susan and to Edie" |
+| a word that says one comes before the other in a count: "outnumber", "ahead", "on top", "tops" | `rank` | "whose friends outnumber the other's, Bree's or Susan's", "Bree versus Susan: who comes out ahead on enemies" |
+| with two or more names: "both", "in common", "share" (not of "relationship" or "connection" in the singular after "what", which is the tie between the two), "the same", "each", "all three"; or the same word before each name | `common` | "who do Susan and Edie both know", "who is connected to Susan and to Edie", "who do Susan and Edie share a connection with" |
+| with two or more names, a word that says the same people stand in two places: "overlap", "intersect", "alike", "twice" | `common` | "where do Bree's friends and Edie's friends overlap", "who is linked to Bree and Edie alike", "which names show up twice" |
+| with two or more names, in a question that asks for people ("who", "whose", "anyone", "which people") and not "how": a phrase that says it of each one named, "as well as", "at once", "the two of them", "the pair of them", "every one of them", or "all" straight after the names | `common` | "who is tied to Bree as well as Edie", "who do Bree, Susan and Edie all know"; but "how are the two of them connected" is about the pair |
 | of a group or of everyone: "never", "no", "without", "nobody", "zero"; "not" or "n't" before the kind word; "-less" on it | `none` | "which housewives never had an affair", "which villains didn't kill anyone", "childless villains" |
 | a group word, or no name at all | the start set | "the housewives' husbands" |
 | a group and one kind said of it, in a question that asks who and not which of the group | the group's people at the other end | "who did the villains kill", "who works for any of the housewives" |

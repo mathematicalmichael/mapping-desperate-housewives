@@ -116,12 +116,32 @@ function withoutDescribing(mentions: Mention[], raw: string[]): Mention[] {
   return others.length ? others : mentions;
 }
 
+/** The seasons a question says for itself, where what stands before it says seasons
+ *  too. Before the question opens a season is where the asker is ("I skipped the first
+ *  two seasons, so who are the villains from season 3 on", "we are on season 4 now, but
+ *  who was married in season 1"), and it is not added to the one asked about. The
+ *  question is the last clause, when it has the question word or the request and what
+ *  stands before it has neither. */
+function ownSeasons(question: string): ReturnType<typeof seasonsInText> | undefined {
+  const body = question.replace(/[\s.,;:!?]+$/, "");
+  const cut = Math.max(...[...body.matchAll(/[.,;:!?]\s+/g)].map((m) => m.index! + m[0].length), -1);
+  if (cut < 0) return undefined;
+  const [before, own] = [body.slice(0, cut), body.slice(cut)];
+  const asks = (t: string) => words(t).some((w) => ASKS.has(w)) || /\b(can|could|would|will) you\b/i.test(t);
+  if (asks(before) || !asks(own)) return undefined;
+  const [scene, asked] = [seasonsInText(before), seasonsInText(own)];
+  return scene.seasons?.length && asked.seasons?.length ? asked : undefined;
+}
+/** The words a question asks with, wherever they stand. */
+const ASKS = new Set(["who", "whom", "whose", "which", "what", "how"]);
+
 function read(kg: KnowledgeGraph, typed: string): Reading {
   const spelt = respell(kg, typed);
   // "co-workers" is "coworkers": one word of the vocabulary, not two that it lacks.
   const question = unhyphened(spelt.text);
-  const s = seasonsInText(question);
-  const text = s.rest;
+  const whole = seasonsInText(question);
+  const text = whole.rest;
+  const s = ownSeasons(question) ?? whole;
   const readable = !!s.seasons && s.seasons.length > 0 && s.seasons.every(inPeriod) && !s.unread;
   const season = readable ? (s.seasons!.length === 1 ? s.seasons![0] : seasonsText(s.seasons!)) : s.seasons || s.unread ? s.said : looseSeasonWord(text);
   const raw = text.split(/\s+/).filter(Boolean);
@@ -417,7 +437,20 @@ const NONE = new Set(["never", "no", "without", "none", "nobody", "zero"]);
 const isNot = (w: string): boolean => w === "not" || (/n ?t$/.test(w) && AUXILIARY.has(w.replace(/ ?n ?t$/, "")));
 
 /** The words that put a name in its own phrase: "to Bree and to Susan". */
-const BEFORE_A_NAME = new Set(["of", "to", "with", "by", "among", "for", "from"]);
+const BEFORE_A_NAME = new Set(["of", "to", "with", "by", "among", "for", "from", "in", "around"]);
+/** Words that say one of those named comes before the other in a count: "whose friends
+ *  outnumber the other's", "who comes out ahead", "who comes out on top", "who tops it". */
+const AHEAD = ["outnumber", "outnumbers", "outnumbered", "outnumbering", "ahead", "top", "tops", "leaderboard"];
+/** Words that say the same people stand in two places: "where do the two lists overlap",
+ *  "linked to Bree and Susan alike", "which names show up twice". */
+const IN_BOTH = ["overlap", "overlaps", "overlapping", "intersect", "intersects", "intersection", "alike", "twice"];
+/** Phrases that say a thing of each one named. They ask for the people each has only
+ *  where the question asks for people: "who is tied to the two of them", not "how are
+ *  the two of them tied". */
+const OF_EACH = ["as well as", "at once", "the two of them", "the pair of them", "every one of them", "all of them"];
+/** The words that ask for people. */
+const ASKS_PEOPLE = new Set(["who", "whom", "whose", "anyone", "anybody", "everyone", "everybody", "people", "characters", "names"]);
+declare([...AHEAD, ...IN_BOTH, ...OF_EACH.flatMap((p) => p.split(" "))]);
 /** "all three of them": a number that makes "all" mean what "both" means of two. */
 const SEVERAL = new Set(["three", "four", "five", "six", "3", "4", "5", "6"]);
 
@@ -454,11 +487,18 @@ function cueOf(toks: Tok[], named: Mention[]): { show: Cue; fewest?: true } | un
   };
   if (people === 0 && negated()) return { show: "none" };
   if (w.some((x, i) => (x === "fewest" || x === "least") && w[i - 1] !== "at") || ranks(SMALLEST, SMALLER)) return { show: "rank", fewest: true };
-  if (w.some((x, i) => x === "most" && w[i - 1] !== "at") || ranks(BIGGEST, BIGGER)) return { show: "rank" };
+  if (w.some((x, i) => x === "most" && w[i - 1] !== "at") || ranks(BIGGEST, BIGGER) || has(...AHEAD)) return { show: "rank" };
   if (pair("how", "many") || pair("number", "of")) return { show: "count" };
   if (people < 2) return undefined;
-  if (has("both", "common", "mutual", "same")) return { show: "common" };
-  if (has("share", "shares", "shared") && !w.some((x) => ONE_TIE.has(x))) return { show: "common" };
+  if (has("both", "common", "mutual", "same", ...IN_BOTH)) return { show: "common" };
+  // "Who do Bree and Susan share a connection with" asks for people; "what connection do
+  // Bree and Susan share" asks for the one between the two.
+  const asksPeople = !has("how") && w.some((x) => ASKS_PEOPLE.has(x));
+  if (has("share", "shares", "shared") && (asksPeople || !w.some((x) => ONE_TIE.has(x)))) return { show: "common" };
+  const said = w.join(" ");
+  if (asksPeople && OF_EACH.some((p) => ` ${said} `.includes(` ${p} `))) return { show: "common" };
+  // "Bree, Susan and Edie all": what follows is said of each of them.
+  if (asksPeople && toks.some((t, i) => t.word === "all" && !!toks[i - 1]?.inMention && named.some((m) => m.end === i))) return { show: "common" };
   // "each" of them, where "each other" is the pair; "all three".
   if (w.some((x, i) => (x === "each" && w[i + 1] !== "other") || (x === "all" && SEVERAL.has(w[i + 1] ?? "")))) return { show: "common" };
   // "connected to Bree and to Susan": the same word before each name asks the question
@@ -1107,7 +1147,10 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   const coordinate = toks.slice(said.end, thing.start).every((t) => ["and", "or"].includes(t.word) || ARTICLES.has(t.word)) && said.end <= thing.start && namesPeople(said.text);
   // Nor is a kind word from before the question opened, in a clause the group is not in.
   const scene = said.start < opens && clauseStart(said.start) !== home;
-  if (beside || (who && !asksFor(thing.start) && !coordinate && !scene)) return call(group, [last]);
+  // Nor one said with a reciprocal ("who worked together as coworkers"): that is said
+  // of both people alike, so it asks for pairs and not for what a group has.
+  const mutual = said.text.split(" ").some((_, i, ws) => phraseOf(NO_TOPIC.pairs, ws, i) > 0);
+  if (beside || (who && !asksFor(thing.start) && !coordinate && !scene && !mutual)) return call(group, [last]);
   return undefined;
 }
 
@@ -1145,7 +1188,7 @@ const WAS_SO = [
 /** The whole show, which limits nothing: "across the whole series", "over its entire
  *  run", "from beginning to end", "overall", "at any point". */
 const WHOLE_SHOW = [
-  "across|over|throughout|through|during the|its|this whole|entire|full series|show|run", "whole|entire|full series|show|run", "run of", "series", "throughout",
+  "across|over|throughout|through|during the|its|this whole|entire|full series|show|run", "whole|entire|full series|show|run", "run of", "course of", "series", "throughout",
   "from beginning to end", "overall", "altogether", "in total", "at any|some point|time",
 ];
 /** How the seasons named are taken together, which is how they are read already: any
@@ -1155,13 +1198,44 @@ const WHOLE_SHOW = [
 const SEASONS_TOGETHER = ["at least one", "either one", "either", "any one", "one or the other", "one or both", "inclusive", "inclusively"];
 /** People taken two by two, which is a relationship and not a group: "pairs of rivals",
  *  "which couples", "coworkers with each other", "colleagues of one another". */
-const IN_PAIRS = ["pair|pairs|pairing|pairings", "couple|couples", "each other", "one another"];
+const IN_PAIRS = ["pair|pairs|pairing|pairings", "couple|couples", "twosome|twosomes", "each other", "one another", "together"];
+/** Words that stand for a person not named, or count such people. Two of them, or one
+ *  that says there is a second, are the two ends of a relationship: "one character
+ *  killing another", "someone who killed someone", "everyone who was somebody's
+ *  rival", "any two people who dated". */
+const UNNAMED = new Set(["one", "another", "two", "someone", "somebody"]);
+const A_SECOND = new Set(["another", "two", "someone", "somebody"]);
 /** The forms of "be" that say what people are or were: "who were coworkers". */
 const BE = new Set(["is", "are", "was", "were", "been"]);
+/** The list itself, or one entry of it: "the roster of kids", "a rundown of the affairs",
+ *  "roll call of the villains", "every case of a killing". */
+const THE_LIST = [
+  "roster|rosters", "lineup|lineups", "rundown|rundowns", "roll call", "tally|tallies", "inventory", "catalog|catalogue", "overview", "breakdown", "summary", "chart|charts",
+  "case|cases", "instance|instances", "example|examples", "occurrence|occurrences",
+];
+/** How much of the list is wanted, which is all of it either way, and that nothing
+ *  else is: "the full list", "the complete roster", "one combined list", "season 2
+ *  only". */
+const IN_FULL = ["full", "complete", "whole", "entire", "comprehensive", "exhaustive", "combined", "single", "only", "solely", "purely", "strictly", "specifically", "simply"];
+/** A verb that only carries the noun after it: "having an affair", "carrying on an
+ *  affair", "locked in a rivalry", "engaged in a feud". */
+const CARRIES = ["having", "carry|carries|carried|carrying on", "conduct|conducts|conducted|conducting", "engage|engages|engaged|engaging in", "locked in", "caught up in"];
+/** Prepositions and conjunctions that the search leaves in a topic and that name none
+ *  alone: "as rivals", "across the seasons", "through divorce". Not those that set a
+ *  time ("after", "before", "since"), which a season not read would hide behind, nor
+ *  "against" and "over", which can say how things stand ("which marriages are over"). */
+const NO_TOPIC_ALONE = new Set(["as", "across", "through", "among", "amongst", "into", "within", "if", "than"]);
+/** What may stand between the verb of a request and what it asks for: "pull up every",
+ *  "run through all", "fetch me the". */
+const AFTER_A_REQUEST = new Set(["up", "out", "off", "through", "over", "me"]);
+const BEFORE_WHAT_IS_ASKED = new Set(["every", "all", "each", "the", "a", "an", "any"]);
 
 /** A list written with alternatives, spelt out: one array of words for each phrase. */
 const spelt = (list: string[]): string[][] => list.flatMap((p) => p.split(" ").reduce<string[][]>((all, alts) => all.flatMap((a) => alts.split("|").map((w) => [...a, w])), [[]]));
-const NO_TOPIC = { there: spelt(IS_THERE), so: spelt(WAS_SO), whole: spelt(WHOLE_SHOW), together: spelt(SEASONS_TOGETHER), pairs: spelt(IN_PAIRS) };
+const NO_TOPIC = {
+  there: spelt(IS_THERE), so: spelt(WAS_SO), whole: spelt(WHOLE_SHOW), together: spelt(SEASONS_TOGETHER), pairs: spelt(IN_PAIRS),
+  list: spelt(THE_LIST), full: spelt(IN_FULL), carries: spelt(CARRIES),
+};
 /** How many words the longest of these phrases takes up at `i`; 0 when none begins there. */
 const phraseOf = (phrases: string[][], ws: string[], i: number): number =>
   Math.max(0, ...phrases.filter((p) => p.every((w, k) => ws[i + k] === w)).map((p) => p.length));
@@ -1174,12 +1248,29 @@ const phraseOf = (phrases: string[][], ws: string[], i: number): number =>
  *  they"), and every word counts. A question word that begins no clause opens the
  *  question all the same when no such word stands before it, for then it is no
  *  relative: "I wonder which kids ..." against "the kids who ...". */
-function askedWords(r: Reading, groups: Set<string>): string[] {
+function askedWords(r: Reading, groups: Set<string>): string[] & { owned: Set<number> } {
   const toks = tokens(r);
-  const lists = (t: Tok) => AT_LARGE.has(t.word) || (!isStopword(t.word) && (!!toGroup(t.word, groups) || toKind(t.word) !== undefined));
+  const ws = toks.map((t) => t.word);
+  // In one word, or in a phrase: "the bad guys", "went out with", "each other".
+  const lists = (t: Tok, i: number) =>
+    AT_LARGE.has(t.word) || (!isStopword(t.word) && (!!toGroup(t.word, groups) || toKind(t.word) !== undefined)) ||
+    groupPhraseLength(ws, i) > 0 || phraseLength(ws, i) > 1 || phraseOf(NO_TOPIC.pairs, ws, i) > 0;
   const { at, sure } = opening(toks);
-  const opens = at > 0 && (sure || !toks.slice(0, at).some(lists)) && toks.slice(at).some(lists);
-  return r.raw.slice(opens ? at : 0).flatMap((w) => words(w));
+  const opens = at > 0 && (sure || !toks.slice(0, at).some(lists)) && toks.some((t, i) => i >= at && lists(t, i));
+  const asked = r.raw.slice(opens ? at : 0);
+  const out = asked.flatMap((w) => words(w));
+  // The words written as owners: "the kids' relationships", "the villains' feuds".
+  const owned = new Set<number>();
+  let n = 0;
+  for (const w of asked) {
+    const parts = words(w);
+    if (/['\u2019]s?$/.test(w.replace(/[.,;:!?]+$/, "")) && parts.length) {
+      owned.add(n + parts.length - 1);
+      if (parts[parts.length - 1] === "s" && parts.length > 1) owned.add(n + parts.length - 2);
+    }
+    n += parts.length;
+  }
+  return Object.assign(out, { owned });
 }
 
 /** The list a question with no one named asks for: of the characters, or those of a
@@ -1199,26 +1290,39 @@ function listCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   const withSeason = <T extends Record<string, unknown>>(args: T) => (r.season !== undefined ? { ...args, season: r.season } : args);
   const groups = new Set(kg.characters.map((c) => c.group));
   const ws = askedWords(r, groups);
+  const owned = ws.owned;
   /** The words that name something: a group, a kind (null for "relationships", which
    *  is any kind), or both. `whole` when the word names a whole kind on its own, and
    *  `bare` when it stands straight after "be". */
-  const named: { text: string; group: string | undefined; kind: ReturnType<typeof toKind>; whole: boolean; bare: boolean }[] = [];
+  const named: { text: string; group: string | undefined; kind: ReturnType<typeof toKind>; whole: boolean; bare: boolean; next: boolean; of?: boolean }[] = [];
+  /** Is the word that ends before `i` followed straight by one that names something,
+   *  with no possessive between: "dating relationships", not "the kids' relationships". */
+  const before = (i: number): boolean => i < ws.length && !isStopword(ws[i]!) && (toKind(ws[i]!) !== undefined || !!toGroup(ws[i]!, groups)) && !owned.has(i - 1);
   let listing = false;
   let so = false;
-  let pairs = ws.filter((w) => ["who", "whom", "whose"].includes(w)).length > 1;
+  // People two by two: a second question word, or a phrase for pairs wherever it stands
+  // (also inside a phrase for a kind: "seeing each other").
+  let pairs = ws.filter((w) => ["who", "whom", "whose"].includes(w)).length > 1 || ws.some((_, i) => phraseOf(NO_TOPIC.pairs, ws, i) > 0);
+  const second = ws.some((w) => A_SECOND.has(w));
   for (let i = 0; i < ws.length; ) {
     const [what, n] = Object.entries(NO_TOPIC).map(([k, ps]) => [k, phraseOf(ps, ws, i)] as const).reduce((a, b) => (b[1] > a[1] ? b : a));
     if (n) {
+      // "who only shows up in season 3" is in no other season: more than a list says.
+      if (what === "full" && phraseOf(NO_TOPIC.there, ws, i + n)) return undefined;
       if (what === "so") so = true;
       if (what === "pairs") pairs = true;
       i += n;
+      continue;
+    }
+    if (NO_TOPIC_ALONE.has(ws[i]!) || UNNAMED.has(ws[i]!)) {
+      i++;
       continue;
     }
     // "the bad guys": a group said in more than one word, which the schema lists too.
     const together = groupPhraseLength(ws, i);
     if (together) {
       const text = ws.slice(i, i + together).join(" ");
-      named.push({ text, group: toGroup(text, groups), kind: undefined, whole: false, bare: false });
+      named.push({ text, group: toGroup(text, groups), kind: undefined, whole: false, bare: false, next: false });
       i += together;
       continue;
     }
@@ -1226,6 +1330,7 @@ function listCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
     const run = phraseLength(ws, i);
     const text = ws.slice(i, i + Math.max(run, 1)).join(" ");
     const bare = BE.has(ws[i - 1] ?? "");
+    const of = owned.has(i - 1) && A_SECOND.has(ws[ws[i - 1] === "s" ? i - 2 : i - 1] ?? "");
     i += Math.max(run, 1);
     if (run < 2) {
       if (LISTING.has(stem(text))) listing = true;
@@ -1233,13 +1338,28 @@ function listCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
     }
     const group = run < 2 ? toGroup(text, groups) : undefined;
     const kind = toKind(text);
+    // The verb of a request, which stands first, with no question word before it, and
+    // straight before what is asked for: "pull up every affair", "rattle off the kids",
+    // "fetch me all the villains". Not "who took out the villains".
+    if (!group && kind === undefined && ws.slice(0, i - 1).every((w) => isStopword(w) && !QUESTION_WORDS.has(w))) {
+      let k = i;
+      while (AFTER_A_REQUEST.has(ws[k] ?? "")) k++;
+      if (BEFORE_WHAT_IS_ASKED.has(ws[k] ?? "")) {
+        i = k;
+        continue;
+      }
+    }
     if (!group && kind === undefined) return undefined;
     // "killed by" names the whole kind as "killed" does: by its word that names one.
     const whole = kind ? text.split(" ").find((w) => WHOLE_KIND.has(stem(w))) : undefined;
-    named.push({ text: whole ?? text, group, kind, whole: !!whole, bare });
+    named.push({ text: whole ?? text, group, kind, whole: !!whole, bare, next: before(i), of });
   }
   const same = <T>(xs: T[]): boolean => xs.every((x) => x === xs[0]);
-  const two = pairs || (named.length > 0 && named.every((n) => n.bare && n.whole));
+  // An unnamed second person makes pairs of a kind that is named, and nothing of a group.
+  // An unnamed second person makes pairs of a kind that is named: of a word that names
+  // a group too only as that person's ("somebody's colleague", not "which kids know
+  // someone").
+  const two = pairs || (second && named.some((n) => n.kind && (!n.group || n.of))) || (named.length > 0 && named.every((n) => n.bare && n.whole));
   // Nothing but a group, or no one at all: the characters. Not where the words say
   // that something was so ("what took place in season 3"), which is said of no one,
   // and not of two groups at once, which is neither one.
@@ -1255,8 +1375,21 @@ function listCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   if (!named.length || named.some((n) => n.kind === undefined)) return undefined;
   if (!kinds.length) return r.season !== undefined ? { name: "list_relationships", arguments: withSeason({}) } : undefined;
   const whole = named.find((n) => n.whole);
-  if (!same(kinds.map((k) => `${k.type} ${k.kinds?.join(" ") ?? ""}`)) || !(whole || two)) return undefined;
-  return { name: "list_relationships", arguments: withSeason({ kind: (whole ?? named.find((n) => n.kind))!.text }) };
+  // "dating relationships", "the coworker relationship": a kind said of the word for
+  // relationships of any kind names all of that kind. Not a type alone ("the villains'
+  // relationships" are those the villains have).
+  const ofAKind = named.some((n, i) => n.kind === null && !!named[i - 1]?.kind?.kinds && named[i - 1]!.next);
+  if (same(kinds.map((k) => `${k.type} ${k.kinds?.join(" ") ?? ""}`))) {
+    return whole || two || ofAKind ? { name: "list_relationships", arguments: withSeason({ kind: (whole ?? named.find((n) => n.kind))!.text }) } : undefined;
+  }
+  // "ex-husbands", "former spouses": a word for the kind a relationship is recorded as
+  // when ended, straight before a word for the kind it ends, names the ended one with
+  // it, as the two do of a person. That is a relationship and no group, so it is all of
+  // that kind. Not "marriages and divorces", which asks for both.
+  const said = [...new Set(named.filter((n) => n.kind).map((n) => n.text))].join(" ");
+  const ended = kinds.every((k) => k.kinds) ? toKind(said) : undefined;
+  if (!ended?.kinds || !named.filter((n) => n.kind?.label === ended.label).every((n) => n.next)) return undefined;
+  return { name: "list_relationships", arguments: withSeason({ kind: said }) };
 }
 
 /** The closed lists above, and the words tested by name in this file: what the grammar
@@ -1269,7 +1402,7 @@ declare([
   ..."most fewest least many than both common mutual same share shares shared each other single among with without whose out not children people men women during including".split(" "),
   // Of the phrases that name no topic, the words that are not filler anywhere else:
   // "snow" is not "show" mistyped because "show up" is listed.
-  ...AT_LARGE, ...Object.values(NO_TOPIC).flat(2).filter((w) => !isStopword(w)),
+  ...AT_LARGE, ...Object.values(NO_TOPIC).flat(2).filter((w) => !isStopword(w)), ...NO_TOPIC_ALONE, ...AFTER_A_REQUEST, ...BEFORE_WHAT_IS_ASKED,
 ]);
 
 /** The calls as the reader of a question hands them on: with the mistyped words it read

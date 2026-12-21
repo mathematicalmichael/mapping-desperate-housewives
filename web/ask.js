@@ -10,9 +10,9 @@
     },
     groups: {
       child: "child children kid kids teen teens teenager teenagers son sons daughter daughters youngster youngsters kiddo kiddos",
-      antagonist: "antagonist antagonists villain villains baddie baddies bad enemy enemies criminal criminals killer killers",
+      antagonist: "antagonist antagonists villain villains baddie baddies bad enemy enemies criminal criminals killer killers evil villainous",
       spouse: "spouse spouses husband husbands partner partners",
-      housewife: "housewife housewives wife wives main lead leads protagonist protagonists",
+      housewife: "housewife housewives wife wives main lead leads leading protagonist protagonists",
       neighbor: "neighbor neighbors neighbour neighbours resident residents",
       romance: "romance romances lover lovers boyfriend boyfriends girlfriend girlfriends",
       family: "family families relative relatives parent parents",
@@ -23,7 +23,7 @@
     group_phrases: {
       antagonist: ["bad guys"],
       child: ["young ones", "younger generation"],
-      housewife: ["desperate housewives"]
+      housewife: ["desperate housewives", "main women", "leading ladies", "main ladies", "leading women"]
     },
     types: [
       "family",
@@ -188,6 +188,10 @@
       {
         label: "romantic (affair)",
         words: "affair affairs cheat cheated cheating mistress slept sleep sleeping fling hookup adultery unfaithful infidelity extramarital liaison liaisons tryst trysts",
+        phrases: [
+          "sneak around",
+          "snuck around"
+        ],
         type: "romantic",
         kinds: [
           "affair"
@@ -203,7 +207,12 @@
           "goes out with",
           "going out with",
           "went out with",
-          "gone out with"
+          "gone out with",
+          "seeing each other",
+          "seeing one another",
+          "go out together",
+          "going out together",
+          "went out together"
         ],
         type: "romantic",
         kinds: [
@@ -256,7 +265,11 @@
       },
       {
         label: "antagonistic (rival)",
-        words: "rival rivals rivalry rivalries competitor competitors compete competes competed competing competition",
+        words: "rival rivals rivalry rivalries competitor competitors compete competes competed competing competition vie vies vied vying",
+        phrases: [
+          "compete against",
+          "compete with"
+        ],
         type: "antagonistic",
         kinds: [
           "rival"
@@ -271,7 +284,8 @@
           "bad blood with",
           "have it in for",
           "has it in for",
-          "had it in for"
+          "had it in for",
+          "up against"
         ],
         type: "antagonistic"
       },
@@ -290,7 +304,8 @@
         phrases: [
           "work with",
           "work alongside",
-          "in business with"
+          "in business with",
+          "work together"
         ],
         type: "employment",
         kinds: [
@@ -444,7 +459,7 @@
     ],
     questions: {
       takes_kind_before: "partner partners",
-      whole_kind: "affair affairs cheat cheated cheating fling flings marriage marriages married marry wedding weddings divorce divorces divorced dating dated romance romances romantic murder murders murdered murderer murderers kill killed killing killings victim victims sibling siblings friendship friendships friends rivalry rivalries rival rivals feud feuds family families relatives coworker coworkers colleague colleagues employee employees hired"
+      whole_kind: "affair affairs cheat cheated cheating fling flings marriage marriages married marry wedding weddings divorce divorces divorced dating dated romance romances romantic murder murders murdered murderer murderers kill killed killing killings victim victims sibling siblings friendship friendships friends rivalry rivalries rival rivals feud feuds family families relatives coworker coworkers colleague colleagues employee employees hired workmate workmates infidelity liaison liaisons tryst trysts homicide homicides"
     },
     names: {
       titles: "mr mrs ms miss dr doctor detective det father sister reverend rev judge principal mama officer nurse aunt uncle",
@@ -2836,11 +2851,25 @@
     });
     return others.length ? others : mentions;
   }
+  function ownSeasons(question) {
+    const body = question.replace(/[\s.,;:!?]+$/, "");
+    const cut = Math.max(...[...body.matchAll(/[.,;:!?]\s+/g)].map((m) => m.index + m[0].length), -1);
+    if (cut < 0)
+      return;
+    const [before, own] = [body.slice(0, cut), body.slice(cut)];
+    const asks = (t) => words(t).some((w) => ASKS.has(w)) || /\b(can|could|would|will) you\b/i.test(t);
+    if (asks(before) || !asks(own))
+      return;
+    const [scene, asked] = [seasonsInText(before), seasonsInText(own)];
+    return scene.seasons?.length && asked.seasons?.length ? asked : undefined;
+  }
+  var ASKS = new Set(["who", "whom", "whose", "which", "what", "how"]);
   function read(kg, typed) {
     const spelt = respell(kg, typed);
     const question = unhyphened(spelt.text);
-    const s = seasonsInText(question);
-    const text = s.rest;
+    const whole = seasonsInText(question);
+    const text = whole.rest;
+    const s = ownSeasons(question) ?? whole;
     const readable = !!s.seasons && s.seasons.length > 0 && s.seasons.every(inPeriod) && !s.unread;
     const season = readable ? s.seasons.length === 1 ? s.seasons[0] : seasonsText(s.seasons) : s.seasons || s.unread ? s.said : looseSeasonWord(text);
     const raw = text.split(/\s+/).filter(Boolean);
@@ -3030,7 +3059,12 @@
   var EVERYONE2 = new Set(["any", "anyone", "anybody", "everyone", "everybody", "all", "every", "the", "other", "others"]);
   var NONE = new Set(["never", "no", "without", "none", "nobody", "zero"]);
   var isNot = (w) => w === "not" || /n ?t$/.test(w) && AUXILIARY.has(w.replace(/ ?n ?t$/, ""));
-  var BEFORE_A_NAME = new Set(["of", "to", "with", "by", "among", "for", "from"]);
+  var BEFORE_A_NAME = new Set(["of", "to", "with", "by", "among", "for", "from", "in", "around"]);
+  var AHEAD = ["outnumber", "outnumbers", "outnumbered", "outnumbering", "ahead", "top", "tops", "leaderboard"];
+  var IN_BOTH = ["overlap", "overlaps", "overlapping", "intersect", "intersects", "intersection", "alike", "twice"];
+  var OF_EACH = ["as well as", "at once", "the two of them", "the pair of them", "every one of them", "all of them"];
+  var ASKS_PEOPLE = new Set(["who", "whom", "whose", "anyone", "anybody", "everyone", "everybody", "people", "characters", "names"]);
+  declare([...AHEAD, ...IN_BOTH, ...OF_EACH.flatMap((p) => p.split(" "))]);
   var SEVERAL = new Set(["three", "four", "five", "six", "3", "4", "5", "6"]);
   function cueOf(toks, named) {
     const people = named.length;
@@ -3069,15 +3103,21 @@
       return { show: "none" };
     if (w.some((x, i) => (x === "fewest" || x === "least") && w[i - 1] !== "at") || ranks(SMALLEST, SMALLER))
       return { show: "rank", fewest: true };
-    if (w.some((x, i) => x === "most" && w[i - 1] !== "at") || ranks(BIGGEST, BIGGER))
+    if (w.some((x, i) => x === "most" && w[i - 1] !== "at") || ranks(BIGGEST, BIGGER) || has(...AHEAD))
       return { show: "rank" };
     if (pair("how", "many") || pair("number", "of"))
       return { show: "count" };
     if (people < 2)
       return;
-    if (has("both", "common", "mutual", "same"))
+    if (has("both", "common", "mutual", "same", ...IN_BOTH))
       return { show: "common" };
-    if (has("share", "shares", "shared") && !w.some((x) => ONE_TIE.has(x)))
+    const asksPeople = !has("how") && w.some((x) => ASKS_PEOPLE.has(x));
+    if (has("share", "shares", "shared") && (asksPeople || !w.some((x) => ONE_TIE.has(x))))
+      return { show: "common" };
+    const said = w.join(" ");
+    if (asksPeople && OF_EACH.some((p) => ` ${said} `.includes(` ${p} `)))
+      return { show: "common" };
+    if (asksPeople && toks.some((t, i) => t.word === "all" && !!toks[i - 1]?.inMention && named.some((m) => m.end === i)))
       return { show: "common" };
     if (w.some((x, i) => x === "each" && w[i + 1] !== "other" || x === "all" && SEVERAL.has(w[i + 1] ?? "")))
       return { show: "common" };
@@ -3613,7 +3653,8 @@
     const beside = thing.start === at && said.start === thing.end && namesPeople(said.text) && !toks[thing.end - 1].comma;
     const coordinate = toks.slice(said.end, thing.start).every((t) => ["and", "or"].includes(t.word) || ARTICLES.has(t.word)) && said.end <= thing.start && namesPeople(said.text);
     const scene = said.start < opens && clauseStart(said.start) !== home;
-    if (beside || who && !asksFor(thing.start) && !coordinate && !scene)
+    const mutual = said.text.split(" ").some((_, i, ws) => phraseOf(NO_TOPIC.pairs, ws, i) > 0);
+    if (beside || who && !asksFor(thing.start) && !coordinate && !scene && !mutual)
       return call(group, [last]);
     return;
   }
@@ -3651,6 +3692,7 @@
     "across|over|throughout|through|during the|its|this whole|entire|full series|show|run",
     "whole|entire|full series|show|run",
     "run of",
+    "course of",
     "series",
     "throughout",
     "from beginning to end",
@@ -3660,29 +3702,81 @@
     "at any|some point|time"
   ];
   var SEASONS_TOGETHER = ["at least one", "either one", "either", "any one", "one or the other", "one or both", "inclusive", "inclusively"];
-  var IN_PAIRS = ["pair|pairs|pairing|pairings", "couple|couples", "each other", "one another"];
+  var IN_PAIRS = ["pair|pairs|pairing|pairings", "couple|couples", "twosome|twosomes", "each other", "one another", "together"];
+  var UNNAMED = new Set(["one", "another", "two", "someone", "somebody"]);
+  var A_SECOND = new Set(["another", "two", "someone", "somebody"]);
   var BE = new Set(["is", "are", "was", "were", "been"]);
+  var THE_LIST = [
+    "roster|rosters",
+    "lineup|lineups",
+    "rundown|rundowns",
+    "roll call",
+    "tally|tallies",
+    "inventory",
+    "catalog|catalogue",
+    "overview",
+    "breakdown",
+    "summary",
+    "chart|charts",
+    "case|cases",
+    "instance|instances",
+    "example|examples",
+    "occurrence|occurrences"
+  ];
+  var IN_FULL = ["full", "complete", "whole", "entire", "comprehensive", "exhaustive", "combined", "single", "only", "solely", "purely", "strictly", "specifically", "simply"];
+  var CARRIES = ["having", "carry|carries|carried|carrying on", "conduct|conducts|conducted|conducting", "engage|engages|engaged|engaging in", "locked in", "caught up in"];
+  var NO_TOPIC_ALONE = new Set(["as", "across", "through", "among", "amongst", "into", "within", "if", "than"]);
+  var AFTER_A_REQUEST = new Set(["up", "out", "off", "through", "over", "me"]);
+  var BEFORE_WHAT_IS_ASKED = new Set(["every", "all", "each", "the", "a", "an", "any"]);
   var spelt = (list) => list.flatMap((p) => p.split(" ").reduce((all, alts) => all.flatMap((a) => alts.split("|").map((w) => [...a, w])), [[]]));
-  var NO_TOPIC = { there: spelt(IS_THERE), so: spelt(WAS_SO), whole: spelt(WHOLE_SHOW), together: spelt(SEASONS_TOGETHER), pairs: spelt(IN_PAIRS) };
+  var NO_TOPIC = {
+    there: spelt(IS_THERE),
+    so: spelt(WAS_SO),
+    whole: spelt(WHOLE_SHOW),
+    together: spelt(SEASONS_TOGETHER),
+    pairs: spelt(IN_PAIRS),
+    list: spelt(THE_LIST),
+    full: spelt(IN_FULL),
+    carries: spelt(CARRIES)
+  };
   var phraseOf = (phrases, ws, i) => Math.max(0, ...phrases.filter((p) => p.every((w, k) => ws[i + k] === w)).map((p) => p.length));
   function askedWords(r, groups) {
     const toks = tokens(r);
-    const lists = (t) => AT_LARGE.has(t.word) || !isStopword(t.word) && (!!toGroup(t.word, groups) || toKind(t.word) !== undefined);
+    const ws = toks.map((t) => t.word);
+    const lists = (t, i) => AT_LARGE.has(t.word) || !isStopword(t.word) && (!!toGroup(t.word, groups) || toKind(t.word) !== undefined) || groupPhraseLength(ws, i) > 0 || phraseLength(ws, i) > 1 || phraseOf(NO_TOPIC.pairs, ws, i) > 0;
     const { at, sure } = opening(toks);
-    const opens = at > 0 && (sure || !toks.slice(0, at).some(lists)) && toks.slice(at).some(lists);
-    return r.raw.slice(opens ? at : 0).flatMap((w) => words(w));
+    const opens = at > 0 && (sure || !toks.slice(0, at).some(lists)) && toks.some((t, i) => i >= at && lists(t, i));
+    const asked = r.raw.slice(opens ? at : 0);
+    const out = asked.flatMap((w) => words(w));
+    const owned = new Set;
+    let n = 0;
+    for (const w of asked) {
+      const parts = words(w);
+      if (/['\u2019]s?$/.test(w.replace(/[.,;:!?]+$/, "")) && parts.length) {
+        owned.add(n + parts.length - 1);
+        if (parts[parts.length - 1] === "s" && parts.length > 1)
+          owned.add(n + parts.length - 2);
+      }
+      n += parts.length;
+    }
+    return Object.assign(out, { owned });
   }
   function listCall(kg, r) {
     const withSeason = (args) => r.season !== undefined ? { ...args, season: r.season } : args;
     const groups = new Set(kg.characters.map((c) => c.group));
     const ws = askedWords(r, groups);
+    const owned = ws.owned;
     const named = [];
+    const before = (i) => i < ws.length && !isStopword(ws[i]) && (toKind(ws[i]) !== undefined || !!toGroup(ws[i], groups)) && !owned.has(i - 1);
     let listing = false;
     let so = false;
-    let pairs = ws.filter((w) => ["who", "whom", "whose"].includes(w)).length > 1;
+    let pairs = ws.filter((w) => ["who", "whom", "whose"].includes(w)).length > 1 || ws.some((_, i) => phraseOf(NO_TOPIC.pairs, ws, i) > 0);
+    const second = ws.some((w) => A_SECOND.has(w));
     for (let i = 0;i < ws.length; ) {
       const [what, n] = Object.entries(NO_TOPIC).map(([k, ps]) => [k, phraseOf(ps, ws, i)]).reduce((a, b) => b[1] > a[1] ? b : a);
       if (n) {
+        if (what === "full" && phraseOf(NO_TOPIC.there, ws, i + n))
+          return;
         if (what === "so")
           so = true;
         if (what === "pairs")
@@ -3690,16 +3784,21 @@
         i += n;
         continue;
       }
+      if (NO_TOPIC_ALONE.has(ws[i]) || UNNAMED.has(ws[i])) {
+        i++;
+        continue;
+      }
       const together = groupPhraseLength(ws, i);
       if (together) {
         const text = ws.slice(i, i + together).join(" ");
-        named.push({ text, group: toGroup(text, groups), kind: undefined, whole: false, bare: false });
+        named.push({ text, group: toGroup(text, groups), kind: undefined, whole: false, bare: false, next: false });
         i += together;
         continue;
       }
       const run = phraseLength(ws, i);
       const text = ws.slice(i, i + Math.max(run, 1)).join(" ");
       const bare = BE.has(ws[i - 1] ?? "");
+      const of = owned.has(i - 1) && A_SECOND.has(ws[ws[i - 1] === "s" ? i - 2 : i - 1] ?? "");
       i += Math.max(run, 1);
       if (run < 2) {
         if (LISTING.has(stem(text)))
@@ -3709,13 +3808,22 @@
       }
       const group = run < 2 ? toGroup(text, groups) : undefined;
       const kind = toKind(text);
+      if (!group && kind === undefined && ws.slice(0, i - 1).every((w) => isStopword(w) && !QUESTION_WORDS.has(w))) {
+        let k = i;
+        while (AFTER_A_REQUEST.has(ws[k] ?? ""))
+          k++;
+        if (BEFORE_WHAT_IS_ASKED.has(ws[k] ?? "")) {
+          i = k;
+          continue;
+        }
+      }
       if (!group && kind === undefined)
         return;
       const whole = kind ? text.split(" ").find((w) => WHOLE_KIND.has(stem(w))) : undefined;
-      named.push({ text: whole ?? text, group, kind, whole: !!whole, bare });
+      named.push({ text: whole ?? text, group, kind, whole: !!whole, bare, next: before(i), of });
     }
     const same = (xs) => xs.every((x) => x === xs[0]);
-    const two = pairs || named.length > 0 && named.every((n) => n.bare && n.whole);
+    const two = pairs || second && named.some((n) => n.kind && (!n.group || n.of)) || named.length > 0 && named.every((n) => n.bare && n.whole);
     if (!so && !two && named.every((n) => n.group) && same(named.map((n) => n.group)) && (named.length || listing || r.season !== undefined)) {
       return { name: "list_characters", arguments: withSeason(named.length ? { group: named[0].text } : {}) };
     }
@@ -3725,9 +3833,15 @@
     if (!kinds.length)
       return r.season !== undefined ? { name: "list_relationships", arguments: withSeason({}) } : undefined;
     const whole = named.find((n) => n.whole);
-    if (!same(kinds.map((k) => `${k.type} ${k.kinds?.join(" ") ?? ""}`)) || !(whole || two))
+    const ofAKind = named.some((n, i) => n.kind === null && !!named[i - 1]?.kind?.kinds && named[i - 1].next);
+    if (same(kinds.map((k) => `${k.type} ${k.kinds?.join(" ") ?? ""}`))) {
+      return whole || two || ofAKind ? { name: "list_relationships", arguments: withSeason({ kind: (whole ?? named.find((n) => n.kind)).text }) } : undefined;
+    }
+    const said = [...new Set(named.filter((n) => n.kind).map((n) => n.text))].join(" ");
+    const ended = kinds.every((k) => k.kinds) ? toKind(said) : undefined;
+    if (!ended?.kinds || !named.filter((n) => n.kind?.label === ended.label).every((n) => n.next))
       return;
-    return { name: "list_relationships", arguments: withSeason({ kind: (whole ?? named.find((n) => n.kind)).text }) };
+    return { name: "list_relationships", arguments: withSeason({ kind: said }) };
   }
   declare([
     ...LISTING_WORDS,
@@ -3761,7 +3875,10 @@
     ...FURTHER,
     ..."most fewest least many than both common mutual same share shares shared each other single among with without whose out not children people men women during including".split(" "),
     ...AT_LARGE,
-    ...Object.values(NO_TOPIC).flat(2).filter((w) => !isStopword(w))
+    ...Object.values(NO_TOPIC).flat(2).filter((w) => !isStopword(w)),
+    ...NO_TOPIC_ALONE,
+    ...AFTER_A_REQUEST,
+    ...BEFORE_WHAT_IS_ASKED
   ]);
   var handOn = (r, calls) => {
     const { respelt, unread } = r.spelt;

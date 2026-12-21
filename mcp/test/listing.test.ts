@@ -10,6 +10,98 @@ const characters = (args: Record<string, unknown>) => [{ name: "list_characters"
 const relationships = (args: Record<string, unknown>) => [{ name: "list_relationships", arguments: args }];
 const search = (text: string, season?: number | string) => [{ name: "search_story", arguments: season === undefined ? { text } : { text, season } }];
 
+describe("words about the list itself name no topic", () => {
+  test.each([
+    // The list, or one entry of it.
+    ["the roster of teens for season 2", characters({ group: "teens", season: 2 })],
+    ["a rundown of the feuds, season 1", relationships({ kind: "feuds", season: 1 })],
+    ["roll call of the neighbors", characters({ group: "neighbors" })],
+    ["every instance of a murder in season 2", relationships({ kind: "murder", season: 2 })],
+    // How much of it is wanted.
+    ["the complete lineup of villains", characters({ group: "villains" })],
+    ["a combined tally of the weddings", relationships({ kind: "weddings" })],
+    ["season 3 only: the teens", characters({ group: "teens", season: 3 })],
+    // A verb that only carries the noun.
+    ["who was having a fling in season 2", relationships({ kind: "fling", season: 2 })],
+    ["which people were carrying on a feud", relationships({ kind: "feud" })],
+    // A preposition or conjunction alone.
+    ["who is listed as a villain", characters({ group: "villain" })],
+    ["the marriages across seasons 1 to 2", relationships({ kind: "marriages", season: "1-2" })],
+  ])("%s", (question, expected) => {
+    expect(routeByRules(kg, question)).toEqual(expected);
+  });
+
+  test("the verb of a request stands first and straight before what is asked for", () => {
+    expect(routeByRules(kg, "rattle off the villains in season 3")).toEqual(characters({ group: "villains", season: 3 }));
+    expect(routeByRules(kg, "dig up every feud")).toEqual(relationships({ kind: "feud" }));
+    expect(routeByRules(kg, "could you fetch me all the marriages")).toEqual(relationships({ kind: "marriages" }));
+    // After a question word the same place holds a verb that says something.
+    expect(routeByRules(kg, "who rattled the villains in season 3")[0]!.name).toBe("search_story");
+    // And a noun before a preposition is a topic.
+    expect(routeByRules(kg, "blackmail in season 3")[0]!.name).toBe("search_story");
+  });
+
+  test("\"only\" before a verb of appearing says more than a list does", () => {
+    expect(routeByRules(kg, "which teens only show up in season 2")[0]!.name).toBe("search_story");
+  });
+
+  test("what is asked may be said by a phrase, and the scene before it is still the scene", () => {
+    expect(routeByRules(kg, "I need this for my quiz night, so who went out with who?")).toEqual(relationships({ kind: "went out with" }));
+  });
+});
+
+describe("people two by two are a relationship", () => {
+  test.each([
+    // An unnamed second person.
+    ["every instance of one person murdering another", relationships({ kind: "murdering" })],
+    ["everyone who was somebody's rival in season 2", relationships({ kind: "rival", season: 2 })],
+    ["anyone who dated someone in season 1", relationships({ kind: "dated", season: 1 })],
+    ["which two people were married", relationships({ kind: "married" })],
+    // A word that names a group too, as that person's.
+    ["everyone who was somebody's colleague", relationships({ kind: "colleague" })],
+    // A reciprocal, wherever it stands.
+    ["who was feuding together in season 3", relationships({ kind: "feuding", season: 3 })],
+    ["which twosomes were dating", relationships({ kind: "dating" })],
+    ["who worked together as colleagues", relationships({ kind: "colleagues" })],
+    // A kind said of the word for relationships of any kind.
+    ["the dating relationships in season 2", relationships({ kind: "dating", season: 2 })],
+    ["every sibling relationship", relationships({ kind: "sibling" })],
+    // A kind and the kind it is recorded as when ended.
+    ["ex-spouses season 2", relationships({ kind: "ex spouses", season: 2 })],
+    ["which former husbands and wives are there", relationships({ kind: "former husbands wives" })],
+  ])("%s", (question, expected) => {
+    expect(routeByRules(kg, question)).toEqual(expected);
+  });
+
+  test("not where the unnamed person is beside a group, or the word is the group's own", () => {
+    expect(routeByRules(kg, "which teens know someone in season 2")).toEqual(characters({ group: "teens", season: 2 }));
+    expect(routeByRules(kg, "the teens' relationships in season 2")[0]!.name).toBe("search_story");
+    expect(routeByRules(kg, "the villain's relationships")[0]!.name).toBe("search_story");
+    // Two kinds with no one reading stay a search.
+    expect(routeByRules(kg, "the former villains")[0]!.name).toBe("search_story");
+    expect(routeByRules(kg, "dating and murder pairs")[0]!.name).toBe("search_story");
+  });
+});
+
+describe("phrases and words the schema gives for a kind or a group", () => {
+  test.each([
+    ["which couples were seeing each other", relationships({ kind: "seeing each other" })],
+    ["who was sneaking around with who in season 2", relationships({ kind: "sneaking around", season: 2 })],
+    ["who is vying with who", relationships({ kind: "vying" })],
+    ["all the trysts in season 1", relationships({ kind: "trysts", season: 1 })],
+    ["who are the leading ladies", characters({ group: "leading ladies" })],
+    ["the evil characters in season 3", characters({ group: "evil", season: 3 })],
+  ])("%s", (question, expected) => {
+    expect(routeByRules(kg, question)).toEqual(expected);
+  });
+
+  test("of a person too", () => {
+    expect(routeByRules(kg, "who was Ada Vale up against in season 2")).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale", kind: "up against", season: 2 } }]);
+    // "off" alone is no word for a killing.
+    expect(routeByRules(kg, "who saw Ada Vale off")[0]!.arguments.kind).toBeUndefined();
+  });
+});
+
 describe("what is said before the question opens sets the scene", () => {
   test.each([
     ["before I forget, which teens are in season 2?", characters({ group: "teens", season: 2 })],
@@ -21,6 +113,15 @@ describe("what is said before the question opens sets the scene", () => {
     ["the affairs were a lot to follow, so which people are in season 2?", characters({ season: 2 })],
   ])("%s", (question, expected) => {
     expect(routeByRules(kg, question)).toEqual(expected);
+  });
+
+  test("a season said in the scene is not added to the question's own", () => {
+    expect(routeByRules(kg, "I gave the first two seasons a miss, so who are the villains from season 3 on?")).toEqual(characters({ group: "villains", season: "3-8" }));
+    expect(routeByRules(kg, "we are on season 3 now, but which marriages were there in season 1?")).toEqual(relationships({ kind: "marriages", season: 1 }));
+    expect(routeByRules(kg, "I am done with season 2, so could you list the teens in season 1?")).toEqual(characters({ group: "teens", season: 1 }));
+    // Seasons said within the question, or before one that says none, are all asked about.
+    expect(routeByRules(kg, "which marriages were there in season 1, or in season 2?")).toEqual(relationships({ kind: "marriages", season: "1-2" }));
+    expect(routeByRules(kg, "Seasons 1 and 2 only. Who are the teens?")).toEqual(characters({ group: "teens", season: "1-2" }));
   });
 
   test("a request opens a question as a question word does", () => {
