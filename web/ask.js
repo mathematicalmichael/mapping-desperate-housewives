@@ -1160,6 +1160,7 @@
     }
     return rules;
   }
+  var writtenOut = (text) => text.replace(new RegExp(`\\b${SHORT_LETTER}(\\d+)\\b`, "gi"), (_, n) => `${PERIOD.name} ${n}`).replace(/\b(\d+)(?:st|nd|rd|th)\b/gi, (all, n) => ORDINALS[Number(n) - PERIOD.first] ?? all);
   var NAMED_RULES = phraseRules(true);
   var BARE_RULES = phraseRules(false);
   var LEAVING_OUT = new RegExp(`\\b(?:except(?:\\s+for)?|excluding|other\\s+than|apart\\s+from|aside\\s+from|all\\s+but|besides|outside(?:\\s+of)?|not\\s+counting|leaving\\s+out|ignoring|but\\s+not)\\s+(?:(?:in|for|during)\\s+)?(?:the\\s+)?$`);
@@ -1210,6 +1211,9 @@
       return { seasons: v.length && v.every((n) => typeof n === "number" && Number.isInteger(n)) ? distinctSorted(v) : undefined, unread: "" };
     if (typeof v !== "string" || !v.trim())
       return { seasons: undefined, unread: "" };
+    v = writtenOut(v);
+    if (typeof v !== "string")
+      return { seasons: undefined, unread: "" };
     const found = periodPhrases(v, BARE_RULES);
     if (found.length)
       return { seasons: periodsOf(found), unread: unreadSeasonWords(without(v, found)), ...found.every((f) => f.every) ? { every: true } : {} };
@@ -1220,7 +1224,8 @@
     return { seasons: one === undefined ? undefined : [one], unread: "" };
   }
   var toSeasons = (v) => readSeasons(v).seasons;
-  function seasonsInText(text) {
+  function seasonsInText(typed) {
+    const text = writtenOut(typed);
     const found = periodPhrases(text, NAMED_RULES);
     const rest = without(text, found);
     const near = [];

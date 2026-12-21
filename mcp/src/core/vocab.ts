@@ -228,6 +228,14 @@ function phraseRules(named: boolean): PhraseRule[] {
   return rules;
 }
 
+/** The short ways of writing a period, written out, so that every phrase a period can
+ *  stand in reads them: "s4" is "season 4" ("from s4 on", "after s2", "s4 and later"),
+ *  and "3rd" is "third" ("the 3rd season"). */
+const writtenOut = (text: string): string =>
+  text
+    .replace(new RegExp(`\\b${SHORT_LETTER}(\\d+)\\b`, "gi"), (_, n: string) => `${PERIOD.name} ${n}`)
+    .replace(/\b(\d+)(?:st|nd|rd|th)\b/gi, (all, n: string) => ORDINALS[Number(n) - PERIOD.first] ?? all);
+
 const NAMED_RULES = phraseRules(true);
 const BARE_RULES = phraseRules(false);
 
@@ -299,6 +307,8 @@ export function readSeasons(v: unknown): { seasons: number[] | undefined; unread
   if (typeof v === "number") return { seasons: Number.isInteger(v) ? [v] : undefined, unread: "" };
   if (Array.isArray(v)) return { seasons: v.length && v.every((n) => typeof n === "number" && Number.isInteger(n)) ? distinctSorted(v as number[]) : undefined, unread: "" };
   if (typeof v !== "string" || !v.trim()) return { seasons: undefined, unread: "" };
+  v = writtenOut(v);
+  if (typeof v !== "string") return { seasons: undefined, unread: "" };
   const found = periodPhrases(v, BARE_RULES);
   // "every season", "any season": all of them, which is no limit at all.
   if (found.length) return { seasons: periodsOf(found), unread: unreadSeasonWords(without(v, found)), ...(found.every((f) => f.every) ? { every: true } : {}) };
@@ -317,7 +327,8 @@ export const toSeasons = (v: unknown): number[] | undefined => readSeasons(v).se
  *  undefined when the question names none; `said` is the wording of what was found
  *  together with anything beside it that looks like part of a season phrase and was not
  *  read, so that the lookup can say so. */
-export function seasonsInText(text: string): { seasons: number[] | undefined; said: string; unread: string; rest: string } {
+export function seasonsInText(typed: string): { seasons: number[] | undefined; said: string; unread: string; rest: string } {
+  const text = writtenOut(typed);
   const found = periodPhrases(text, NAMED_RULES);
   const rest = without(text, found);
   // Only what stands next to a phrase can be an unread part of it; a number elsewhere in

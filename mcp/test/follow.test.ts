@@ -115,6 +115,21 @@ describe("several seasons", () => {
     expect(seasonsInText("who is Ada").seasons).toBeUndefined();
   });
 
+  test("a short form stands in every phrase the long form stands in", () => {
+    expect(seasonsInText("who was married from s4 on").seasons).toEqual([4, 5, 6, 7, 8]);
+    expect(seasonsInText("who was married after s2").seasons).toEqual([3, 4, 5, 6, 7, 8]);
+    expect(seasonsInText("who was married in s6 or earlier").seasons).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(seasonsInText("before s3, who was married").seasons).toEqual([1, 2]);
+    expect(seasonsInText("who was married in the 3rd season").seasons).toEqual([3]);
+    expect(seasonsInText("the 2nd and 5th seasons").seasons).toEqual([2, 5]);
+    expect(toSeasons("from s4 on")).toEqual([4, 5, 6, 7, 8]);
+    // The forms read before are read as they were.
+    expect(seasonsInText("ada's friends s2 to s5").seasons).toEqual([2, 3, 4, 5]);
+    expect(seasonsInText("ada's friends s2 and s5").seasons).toEqual([2, 5]);
+    // An ordinal that counts something else is no season.
+    expect(seasonsInText("who was Ada's 2nd husband").seasons).toBeUndefined();
+  });
+
   test("a relationship counts when it holds in any season asked for, and the result says the set back", () => {
     const r = relationshipsOf(kg, { character: "Ada", season: "seasons 1 to 2" });
     expect(r.understood.season).toBe("1-2");
