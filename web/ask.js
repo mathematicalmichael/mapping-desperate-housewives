@@ -407,6 +407,9 @@
           "work under",
           "answer to",
           "report to",
+          "job under",
+          "take orders from",
+          "took orders from",
           "hired by",
           "employed by",
           "on the payroll of"

@@ -495,6 +495,9 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     // "any housewife", "some housewife": one of the group, whichever
     ["list the people any housewife had an affair with", form({ start: "housewife", steps: "affair" })],
     ["name everyone some housewife has hired", form({ start: "housewife", steps: "employees" })],
+    // schema: two more ways of saying whose orders someone works under
+    ["who had a job under Fay Brook", [{ name: "relationships_of", arguments: { character: "Fay Brook", kind: "employees" } }]],
+    ["who took orders from the most people", form({ steps: "boss", show: "rank" })],
     // a clause with two auxiliaries is a step as one with one is
     ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
     ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
