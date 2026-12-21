@@ -3363,8 +3363,10 @@
   var WAS_SO = ["take|takes|took|taking place", "on record", "end|ends|ended|ending up", "wind|winds|wound|winding up", "as in"];
   var WHOLE_SHOW = ["across|over|throughout the|its whole|entire series|show|run", "whole|entire series|show|run", "run of", "series", "throughout"];
   var SEASONS_TOGETHER = ["at least one", "either one", "either", "inclusive"];
+  var IN_PAIRS = ["pair|pairs|pairing|pairings", "couple|couples", "each other", "one another"];
+  var BE = new Set(["is", "are", "was", "were", "been"]);
   var spelt = (list) => list.flatMap((p) => p.split(" ").reduce((all, alts) => all.flatMap((a) => alts.split("|").map((w) => [...a, w])), [[]]));
-  var NO_TOPIC = { there: spelt(IS_THERE), so: spelt(WAS_SO), whole: spelt(WHOLE_SHOW), together: spelt(SEASONS_TOGETHER) };
+  var NO_TOPIC = { there: spelt(IS_THERE), so: spelt(WAS_SO), whole: spelt(WHOLE_SHOW), together: spelt(SEASONS_TOGETHER), pairs: spelt(IN_PAIRS) };
   var phraseOf = (phrases, ws, i) => Math.max(0, ...phrases.filter((p) => p.every((w, k) => ws[i + k] === w)).map((p) => p.length));
   function askedWords(r, groups) {
     const toks = tokens(r);
@@ -3380,16 +3382,20 @@
     const named = [];
     let listing = false;
     let so = false;
+    let pairs = ws.filter((w) => ["who", "whom", "whose"].includes(w)).length > 1;
     for (let i = 0;i < ws.length; ) {
       const [what, n] = Object.entries(NO_TOPIC).map(([k, ps]) => [k, phraseOf(ps, ws, i)]).reduce((a, b) => b[1] > a[1] ? b : a);
       if (n) {
         if (what === "so")
           so = true;
+        if (what === "pairs")
+          pairs = true;
         i += n;
         continue;
       }
       const run = phraseLength(ws, i);
       const text = ws.slice(i, i + Math.max(run, 1)).join(" ");
+      const bare = BE.has(ws[i - 1] ?? "");
       i += Math.max(run, 1);
       if (run < 2) {
         if (LISTING.has(stem(text)))
@@ -3402,16 +3408,22 @@
       if (!group && kind === undefined)
         return;
       const whole = kind ? text.split(" ").find((w) => WHOLE_KIND.has(stem(w))) : undefined;
-      named.push({ text: whole ?? text, group, kind, whole: !!whole });
+      named.push({ text: whole ?? text, group, kind, whole: !!whole, bare });
     }
-    if (!so && named.every((n) => n.group) && (named.length || listing || r.season !== undefined)) {
+    const same = (xs) => xs.every((x) => x === xs[0]);
+    const two = pairs || named.length > 0 && named.every((n) => n.bare && n.whole);
+    if (!so && !two && named.every((n) => n.group) && same(named.map((n) => n.group)) && (named.length || listing || r.season !== undefined)) {
       return { name: "list_characters", arguments: withSeason(named.length ? { group: named[0].text } : {}) };
     }
+    const kinds = named.flatMap((n) => n.kind ? [n.kind] : []);
+    if (!named.length || named.some((n) => n.kind === undefined))
+      return;
+    if (!kinds.length)
+      return r.season !== undefined ? { name: "list_relationships", arguments: withSeason({}) } : undefined;
     const whole = named.find((n) => n.whole);
-    if (named.length && named.every((n) => n.whole || n.kind === null) && (whole || r.season !== undefined)) {
-      return { name: "list_relationships", arguments: withSeason(whole ? { kind: whole.text } : {}) };
-    }
-    return;
+    if (!same(kinds.map((k) => `${k.type} ${k.kinds?.join(" ") ?? ""}`)) || !(whole || two))
+      return;
+    return { name: "list_relationships", arguments: withSeason({ kind: (whole ?? named.find((n) => n.kind)).text }) };
   }
   reads([
     ...LISTING_WORDS,

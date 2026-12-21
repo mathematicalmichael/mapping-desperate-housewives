@@ -123,6 +123,20 @@ They are four short lists in `router.ts`, matched as whole phrases, so "which we
 
 A question that says something was so and names no kind is not a list of characters: "what took place in season 3" stays a search.
 
+Many words name a group and a kind of relationship both: "coworkers", "spouses", "killers".
+Such a word is the group, as in "who are the coworkers in season 3", unless the question asks for people two by two, which only a relationship answers.
+It does so in four ways:
+
+| The question has | Example | Lists |
+|---|---|---|
+| a word for pairs | "pairs of spouses", "which couples were married", "coworkers with each other", "colleagues of one another" | the marriages, the coworker ties |
+| two question words | "who was coworkers with who", "who went out with who" | the ties of that kind |
+| the word bare after "be" | "who were coworkers in season 3" | the coworker ties; "who are **the** coworkers" lists the group |
+| a word beside it that names the same kind and no group | "killers and victims" | the killings |
+
+The words must name one kind between them, and one group.
+"Marriages and divorces" are two kinds and "husbands and wives" two groups, and neither is a list this tool can give in one answer, so both are searches.
+
 ### A search says how many it found
 
 `search_story` returns its best matches, at most eight, and counts everything that matched: "Showing the best 8 of 32 relationships that mention "blackmail". Give a limit of 32 to see them all."

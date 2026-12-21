@@ -81,3 +81,48 @@ describe("phrases that name no topic", () => {
     expect(routeByRules(kg, question)).toEqual(expected);
   });
 });
+
+describe("a word that names a group and a kind both", () => {
+  test("is the group, on its own or after an article", () => {
+    expect(routeByRules(kg, "colleagues season 3")).toEqual(characters({ group: "colleagues", season: 3 }));
+    expect(routeByRules(kg, "Who are the colleagues in season 3?")).toEqual(characters({ group: "colleagues", season: 3 }));
+    expect(routeByRules(kg, "which spouses show up in season 1")).toEqual(characters({ group: "spouses", season: 1 }));
+  });
+
+  test.each([
+    // A word for pairs.
+    ["What pairs of spouses does season 2 have?", relationships({ kind: "spouses", season: 2 })],
+    ["which pairs of rivals were there in season 2?", relationships({ kind: "rivals", season: 2 })],
+    ["Which couples were divorced from each other in season 3?", relationships({ kind: "divorced", season: 3 })],
+    ["who were friends with each other in season 3?", relationships({ kind: "friends", season: 3 })],
+    ["which characters were relatives of one another in season 1?", relationships({ kind: "relatives", season: 1 })],
+    ["colleagues season 3 pairs", relationships({ kind: "colleagues", season: 3 })],
+    // Two question words.
+    ["who was coworkers with who in season 2", relationships({ kind: "coworkers", season: 2 })],
+    ["who went out with who in season 2?", relationships({ kind: "went out with", season: 2 })],
+    // Bare after "be".
+    ["Who were colleagues in season 3?", relationships({ kind: "colleagues", season: 3 })],
+    ["who were family in season 2", relationships({ kind: "family", season: 2 })],
+    // Beside a word that names the same kind and no group.
+    ["season 2 murderers and victims", relationships({ kind: "murderers", season: 2 })],
+    ["Which killer-and-victim pairs are there in season 1?", relationships({ kind: "victim", season: 1 })],
+  ])("asks for the relationships: %s", (question, expected) => {
+    expect(routeByRules(kg, question)).toEqual(expected);
+  });
+
+  test.each([
+    // Two kinds are not one kind, and two groups are not one group.
+    ["marriages and divorces in season 3", search("marriages divorces", 3)],
+    ["who had the family feuds", search("family feuds")],
+    ["who are the husbands and wives in season 2", search("husbands wives", 2)],
+    ["who are the parents and children", search("parents children")],
+    // Pairs of nothing in particular.
+    ["which pairs were there in season 2", search("pairs", 2)],
+  ])("%s stays a search", (question, expected) => {
+    expect(routeByRules(kg, question)).toEqual(expected);
+  });
+
+  test("words for one group are that group", () => {
+    expect(routeByRules(kg, "kids and teens in season 2")).toEqual(characters({ group: "kids", season: 2 }));
+  });
+});
