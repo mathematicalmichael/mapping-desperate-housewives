@@ -1,7 +1,7 @@
 // Ways of putting the rules and one or two tuned models together, scored side by side.
 //
 //   bun train/combine.ts --model A=train/out/cache/KEY.json [--model B=...]
-//                        [--questions FILE] [--split dev|test]
+//                        [--questions FILE] [--split dev|test] [--by family|style]
 //
 // Each --model names the answers a model gave (the file train/bench.ts keeps and prints
 // the place of; for the test split the file beside it ending .test.json is read). Nothing
@@ -108,4 +108,28 @@ if (a) {
   const silent = answered.filter((i) => !has(a.entries[i]!));
   console.log(`\nThe rules answer ${answered.length}. A agrees on ${agreed.length} (the rules right on ${right(agreed)}), differs on ${differed.length} (the rules right on ${right(differed)}, ` +
     `A right on ${differed.filter((i) => a.entries[i]!.scored.outcome === "correct").length}), has no answer on ${silent.length} (the rules right on ${right(silent)}).`);
+
+  // Where the rules have no answer: what does the first model do there? The rules are "wrongly silent" on a
+  // question that has an answer, and "rightly silent" on one that has none.
+  const out = (e: Entry) => e.scored.outcome;
+  const tally = (is: number[]) => `right on ${is.filter((i) => out(a.entries[i]!) === "correct").length}, wrong on ${is.filter((i) => out(a.entries[i]!) === "wrong").length}, silent on ${is.filter((i) => out(a.entries[i]!) === "abstained").length}`;
+  const all = selected.map((_, i) => i);
+  const wronglySilent = all.filter((i) => out(rules[i]!) === "abstained");
+  const rightlySilent = all.filter((i) => !has(rules[i]!) && out(rules[i]!) === "correct");
+  const rulesWrong = all.filter((i) => out(rules[i]!) === "wrong");
+  console.log(`The rules are wrongly silent on ${wronglySilent.length}: A is ${tally(wronglySilent)}.`);
+  if (rightlySilent.length) console.log(`The rules are rightly silent on ${rightlySilent.length}: A is ${tally(rightlySilent)}.`);
+  console.log(`The rules are wrong on ${rulesWrong.length}: A is ${tally(rulesWrong)}.`);
+  const by = args("--by")[0] as "family" | "style" | undefined;
+  if (by && split !== "test") {
+    const groups = [...new Set(selected.map((r) => String(r[by])))].sort();
+    console.log(`\nBy ${by}: questions, the rules right / silent / wrong, A right / silent / wrong, "R then A" right / wrong, and A on the rules' wrongly silent ones`);
+    for (const g of groups) {
+      const is = all.filter((i) => String(selected[i]![by]) === g);
+      const n = (es: Entry[], o: string) => String(is.filter((i) => out(es[i]!) === o).length).padStart(5);
+      const then = is.map((i) => (has(rules[i]!) ? rules[i]! : a.entries[i]!));
+      const t = (o: string) => String(then.filter((e) => out(e) === o).length).padStart(5);
+      console.log(`${g.padEnd(14)} ${String(is.length).padStart(5)}  ${n(rules, "correct")}${n(rules, "abstained")}${n(rules, "wrong")}  ${n(a.entries, "correct")}${n(a.entries, "abstained")}${n(a.entries, "wrong")}  ${t("correct")}${t("wrong")}   ${tally(is.filter((i) => out(rules[i]!) === "abstained"))}`);
+    }
+  }
 }
