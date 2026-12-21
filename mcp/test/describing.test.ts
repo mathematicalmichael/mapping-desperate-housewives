@@ -86,3 +86,13 @@ describe("kind words after \"including\" are examples of the step already said",
     expect(routeByRules(kg, "who is close to Ada Vale, including friends")).toEqual(of("Ada Vale", "friends"));
   });
 });
+
+describe("the schema's phrases for a boss", () => {
+  test("\"answer to\" and \"report to\" ask for the boss of the person before them", () => {
+    expect(routeByRules(kg, "who does Gus answer to")).toEqual(of("Gus", "boss"));
+    expect(routeByRules(kg, "who did Gus report to in season 3")).toEqual([{ name: "relationships_of", arguments: { character: "Gus", kind: "boss", season: 3 } }]);
+    expect(routeByRules(kg, "who reports to Fay")).toEqual(of("Fay Brook", "employees"));
+    // The same kind again after "as" is Gus's own end of it, and no second kind.
+    expect(routeByRules(kg, "Which people did Gus answer to as an employee?")).toEqual(of("Gus", "boss"));
+  });
+});

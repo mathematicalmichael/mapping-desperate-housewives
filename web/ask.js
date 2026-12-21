@@ -356,6 +356,8 @@
         phrases: [
           "work for",
           "work under",
+          "answer to",
+          "report to",
           "hired by",
           "employed by"
         ],
