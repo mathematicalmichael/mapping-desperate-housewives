@@ -3,7 +3,7 @@
 // picks badly from closed enums when the question uses a synonym, so the tools take
 // free text and normalise it here.
 
-import { DIRECTED_KINDS, PERIOD, SCHEMA, pattern } from "./schema.ts";
+import { DIRECTED_KINDS, PERIOD, SCHEMA, formerOf, pattern } from "./schema.ts";
 import type { RelType } from "./types.ts";
 
 const STOP = new Set(
@@ -24,6 +24,8 @@ export function stem(t: string): string {
   if (t.length <= 3) return t;
   if (t.endsWith("ically")) return t.slice(0, -4); // romantically -> romantic
   if (t.endsWith("ies") || t.endsWith("ied")) return t.slice(0, -3) + "y";
+  // The plural of an -ing word is that word: killings -> killing -> kill.
+  if (t.endsWith("ings") && t.length > 5) return stem(t.slice(0, -1));
   for (const suf of ["ing", "ed", "es", "s"]) {
     if (t.endsWith(suf) && t.length - suf.length >= 3 && !(suf === "s" && t.endsWith("ss"))) {
       let base = t.slice(0, -suf.length);
@@ -333,6 +335,10 @@ const KIND_BY_WORD = new Map<string, KindFilter>();
 for (const k of KINDS) for (const w of k.words.split(" ")) KIND_BY_WORD.set(stem(w), { label: k.label, ...k.filter });
 const ROLE_BY_WORD = new Map<string, Role>();
 for (const [ws, role] of ROLES) for (const w of ws.split(" ")) ROLE_BY_WORD.set(stem(w), role);
+const ROLE_WORDS = new Set(ROLES.flatMap(([ws]) => ws.split(" ")));
+/** Is this exactly one of the words the schema lists for a role ("employees", where
+ *  "employed" has the same stem and is not)? */
+export const roleWord = (w: string): boolean => ROLE_WORDS.has(w.toLowerCase());
 
 // ---- phrases: a kind, or one end of a kind, said in more than one word ----
 //
@@ -365,6 +371,16 @@ export function rolePhrase(ws: string[], i: number): { length: number; role: str
   const p = phraseAt(ws.map(stem), i);
   const other = p?.role?.side ? ROLES.map(([, r]) => r).find((r) => r.kind === p.role!.kind && !!r.side && r.side !== p.role!.side && !r.pattern) : undefined;
   return p?.role && other ? { length: p.stems.length, role: p.role.label, other: other.label } : undefined;
+}
+
+/** The kind at the other end of this one: the parent's "children", the boss's
+ *  "employees". The words themselves when the kind has no ends ("friend"), and undefined
+ *  when it has none to give ("wife": the graph does not say who the husband is). */
+export function otherEnd(text: string): string | undefined {
+  const k = toKind(text);
+  if (!k) return undefined;
+  if (!k.side) return k.role ? undefined : text;
+  return ROLES.map(([, r]) => r).find((r) => !!k.kinds?.includes(r.kind) && !!r.side && r.side !== k.side && !r.pattern)?.label;
 }
 
 /** Words that take their kind from the kind word before them: "affair partner" is the
@@ -455,13 +471,25 @@ function oneKind(v: string): KindFilter | null | undefined {
   if (!content.length) return null;
   // "romantic affair", "family (spouse)": the more specific word wins.
   const found = content.map((t) => KIND_BY_WORD.get(t)).filter((k): k is KindFilter => !!k);
-  const best = found.find((k) => k.kinds) ?? found[0];
+  let best = found.find((k) => k.kinds) ?? found[0];
   if (!best) return content.every((t) => ANY_KIND.has(t)) ? null : undefined;
+  // Words for two different kinds have no one reading ("sister friends", "killer
+  // husband"): better to say so than to pick one. A word for a whole type only describes
+  // ("family friend", "romantic rival"), and a kind with the kind it records as ended is
+  // the ended one ("ex husband", "divorced spouses").
+  for (const other of found) {
+    if (!other.kinds || other.label === best.label) continue;
+    const ended = (a: KindFilter, b: KindFilter) => a.kinds!.every((k) => b.kinds!.some((earlier) => formerOf(earlier).includes(k)));
+    if (ended(other, best)) best = other;
+    else if (!ended(best, other)) return undefined;
+  }
   // "dad", "sons", "boss": a role within the kind. The labels below read back to the
   // same filter, so the form in the web app can show and resubmit them.
   const roles = content.map((t) => ROLE_BY_WORD.get(t)).filter((r): r is Role => !!r && !!best.kinds?.includes(r.kind));
   const role = roles.find((r) => r.pattern) ?? roles[0];
   if (!role) return best;
+  // The two ends of one kind in one phrase ("son parents") have no one reading either.
+  if (roles.some((r) => r.side && role.side && r.side !== role.side)) return undefined;
   // The other roles the same end of the same kind can be: mother beside father, wife
   // beside husband.
   const others = ROLES.map(([, r]) => r).filter((r) => r.kind === role.kind && r.side === role.side && r.label !== role.label && r.pattern).map((r) => r.pattern!);
@@ -486,9 +514,10 @@ for (const [g, ws] of GROUPS) for (const w of ws.split(" ")) GROUP_BY_WORD.set(s
 
 const KIND_WORDS = KINDS.flatMap((k) => k.words.split(" "));
 /** The stems of kind words that are listed in a plain form: "marry", "kill", "date". */
-const PLAIN_FORMS = new Set(KIND_WORDS.filter((w) => !/(ed|ing)$/.test(w)).map(stem));
-/** The stems of those listed in an -ed or -ing form: the verbs among them. */
-const VERB_STEMS = new Set(KIND_WORDS.filter((w) => /(ed|ing)$/.test(w)).map(stem));
+const PLAIN_FORMS = new Set(KIND_WORDS.filter((w) => !/(ed|ings?)$/.test(w)).map(stem));
+/** The stems of those also listed in an -ed or -ing form: the verbs among them.
+ *  "sibling" and "wedding" have no plainer form, so "siblings" is a plural. */
+const VERB_STEMS = new Set(KIND_WORDS.filter((w) => /(ed|ing)$/.test(w)).map(stem).filter((w) => PLAIN_FORMS.has(w)));
 
 /** Does the word name people: a role or a group ("husband", "boss", "enemy"), or a plural
  *  ("rivals", "siblings")? Such a word is the head of its phrase. A word in -s whose

@@ -13,8 +13,8 @@
     groups: {
       child: "child children kid kids teen teens teenager teenagers son sons daughter daughters",
       antagonist: "antagonist antagonists villain villains baddie baddies bad enemy enemies criminal criminals killer killers",
-      spouse: "spouse spouses husband husbands wife wives partner partners",
-      housewife: "housewife housewives main lead leads protagonist protagonists",
+      spouse: "spouse spouses husband husbands partner partners",
+      housewife: "housewife housewives wife wives main lead leads protagonist protagonists",
       neighbor: "neighbor neighbors neighbour neighbours resident residents",
       romance: "romance romances lover lovers boyfriend boyfriends girlfriend girlfriends",
       family: "family families relative relatives parent parents",
@@ -234,8 +234,17 @@
         mention: "\\bkill|\\bmurder|strangl|\\bshot\\b|\\bshoots?\\b|poison|\\bstab(s|bed)?\\b|\\bdeath\\b|\\bdies\\b|\\bdied\\b|suicide"
       },
       {
+        label: "antagonistic (rival)",
+        words: "rival rivals rivalry",
+        type: "antagonistic",
+        kinds: [
+          "rival"
+        ],
+        pattern: "rival"
+      },
+      {
         label: "antagonistic",
-        words: "enemy enemies rival rivals rivalry feud feuds nemesis antagonist antagonists antagonistic conflict conflicts hate hated hates fight fights fought villain villains blackmail blackmailed threat threatened foe foes adversary adversaries clash clashes clashed",
+        words: "enemy enemies feud feuds nemesis antagonist antagonists antagonistic conflict conflicts hate hated hates fight fights fought villain villains blackmail blackmailed threat threatened foe foes adversary adversaries clash clashes clashed",
         phrases: [
           "at odds with"
         ],
@@ -744,6 +753,8 @@
       return t.slice(0, -4);
     if (t.endsWith("ies") || t.endsWith("ied"))
       return t.slice(0, -3) + "y";
+    if (t.endsWith("ings") && t.length > 5)
+      return stem(t.slice(0, -1));
     for (const suf of ["ing", "ed", "es", "s"]) {
       if (t.endsWith(suf) && t.length - suf.length >= 3 && !(suf === "s" && t.endsWith("ss"))) {
         let base = t.slice(0, -suf.length);
@@ -912,6 +923,7 @@
   for (const [ws, role] of ROLES)
     for (const w of ws.split(" "))
       ROLE_BY_WORD.set(stem(w), role);
+  var ROLE_WORDS = new Set(ROLES.flatMap(([ws]) => ws.split(" ")));
   var firstWord = (ws) => stem(ws.split(" ")[0]);
   var PHRASES = [
     ...SCHEMA.terms.flatMap((t) => (t.phrases ?? []).map((p) => ({ stems: words(p).map(stem), word: firstWord(t.words) }))),
@@ -984,13 +996,24 @@
     if (!content.length)
       return null;
     const found = content.map((t) => KIND_BY_WORD.get(t)).filter((k) => !!k);
-    const best = found.find((k) => k.kinds) ?? found[0];
+    let best = found.find((k) => k.kinds) ?? found[0];
     if (!best)
       return content.every((t) => ANY_KIND.has(t)) ? null : undefined;
+    for (const other of found) {
+      if (!other.kinds || other.label === best.label)
+        continue;
+      const ended = (a, b) => a.kinds.every((k) => b.kinds.some((earlier) => formerOf(earlier).includes(k)));
+      if (ended(other, best))
+        best = other;
+      else if (!ended(best, other))
+        return;
+    }
     const roles = content.map((t) => ROLE_BY_WORD.get(t)).filter((r) => !!r && !!best.kinds?.includes(r.kind));
     const role = roles.find((r) => r.pattern) ?? roles[0];
     if (!role)
       return best;
+    if (roles.some((r) => r.side && role.side && r.side !== role.side))
+      return;
     const others = ROLES.map(([, r]) => r).filter((r) => r.kind === role.kind && r.side === role.side && r.label !== role.label && r.pattern).map((r) => r.pattern);
     return {
       ...best,
@@ -1005,8 +1028,8 @@
     for (const w of ws.split(" "))
       GROUP_BY_WORD.set(stem(w), g);
   var KIND_WORDS = KINDS.flatMap((k) => k.words.split(" "));
-  var PLAIN_FORMS = new Set(KIND_WORDS.filter((w) => !/(ed|ing)$/.test(w)).map(stem));
-  var VERB_STEMS = new Set(KIND_WORDS.filter((w) => /(ed|ing)$/.test(w)).map(stem));
+  var PLAIN_FORMS = new Set(KIND_WORDS.filter((w) => !/(ed|ings?)$/.test(w)).map(stem));
+  var VERB_STEMS = new Set(KIND_WORDS.filter((w) => /(ed|ing)$/.test(w)).map(stem).filter((w) => PLAIN_FORMS.has(w)));
   function toGroup(v, known = []) {
     if (typeof v !== "string")
       return;
@@ -1843,6 +1866,9 @@
       const common = new Set([...first.keys()].filter((id) => members.every((c) => sets.get(c).has(id))));
       const groups = members.map((c) => groupOf(c, common));
       const names = [...common].map((id) => kg.byId.get(id).name);
+      if (!given.length && !start.group && !start.everyone && members.length === 2) {
+        notes.push(`This is who ${members[0].name} and ${members[1].name} are each tied to. What ties the two of them to each other is another question: connection_between answers it.`);
+      }
       return result(TOOL, {
         show,
         summary: `${from} ${members.length === 2 ? "both" : "all"} reach ${common.size ? plural(common.size, "person").replace("persons", "people") : "no one"} by ${chain}${where}${names.length ? `: ${listed(names)}` : ""}.`,

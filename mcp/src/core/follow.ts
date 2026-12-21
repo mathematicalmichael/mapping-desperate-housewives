@@ -273,6 +273,11 @@ export function followRelationships(kg: KnowledgeGraph, args: { start?: unknown;
     const common = new Set([...first.keys()].filter((id) => members.every((c) => sets.get(c)!.has(id))));
     const groups = members.map((c) => groupOf(c, common));
     const names = [...common].map((id) => kg.byId.get(id)!.name);
+    // "What do Bree and Susan share" fits two readings: the people both are tied to, and
+    // the tie between the two. With no kind named, say which this is and name the other.
+    if (!given.length && !start.group && !start.everyone && members.length === 2) {
+      notes.push(`This is who ${members[0]!.name} and ${members[1]!.name} are each tied to. What ties the two of them to each other is another question: connection_between answers it.`);
+    }
     return result(TOOL, {
       show,
       summary: `${from} ${members.length === 2 ? "both" : "all"} reach ${common.size ? plural(common.size, "person").replace("persons", "people") : "no one"} by ${chain}${where}${names.length ? `: ${listed(names)}` : ""}.`,

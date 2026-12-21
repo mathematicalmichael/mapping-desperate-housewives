@@ -8,8 +8,8 @@
   "groups": {
     "child": "child children kid kids teen teens teenager teenagers son sons daughter daughters",
     "antagonist": "antagonist antagonists villain villains baddie baddies bad enemy enemies criminal criminals killer killers",
-    "spouse": "spouse spouses husband husbands wife wives partner partners",
-    "housewife": "housewife housewives main lead leads protagonist protagonists",
+    "spouse": "spouse spouses husband husbands partner partners",
+    "housewife": "housewife housewives wife wives main lead leads protagonist protagonists",
     "neighbor": "neighbor neighbors neighbour neighbours resident residents",
     "romance": "romance romances lover lovers boyfriend boyfriends girlfriend girlfriends",
     "family": "family families relative relatives parent parents",
@@ -229,8 +229,17 @@
       "mention": "\\bkill|\\bmurder|strangl|\\bshot\\b|\\bshoots?\\b|poison|\\bstab(s|bed)?\\b|\\bdeath\\b|\\bdies\\b|\\bdied\\b|suicide"
     },
     {
+      "label": "antagonistic (rival)",
+      "words": "rival rivals rivalry",
+      "type": "antagonistic",
+      "kinds": [
+        "rival"
+      ],
+      "pattern": "rival"
+    },
+    {
       "label": "antagonistic",
-      "words": "enemy enemies rival rivals rivalry feud feuds nemesis antagonist antagonists antagonistic conflict conflicts hate hated hates fight fights fought villain villains blackmail blackmailed threat threatened foe foes adversary adversaries clash clashes clashed",
+      "words": "enemy enemies feud feuds nemesis antagonist antagonists antagonistic conflict conflicts hate hated hates fight fights fought villain villains blackmail blackmailed threat threatened foe foes adversary adversaries clash clashes clashed",
       "phrases": [
         "at odds with"
       ],

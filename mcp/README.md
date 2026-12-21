@@ -153,6 +153,7 @@ What it means:
   **`count`** gives how many distinct people, one number per start member, zeros included.
   **`rank`** orders the start members by that number, largest first, ties by name, zeros left out.
   **`common`** gives the people every start member reaches.
+  For two people and no steps it adds a note that names the other reading of such a question, the tie between the two, and the tool that answers it ("what relationship do Bree and Susan share" fits both).
   **`none`** gives the start members who reach no one, and says that this means nothing is recorded, not that it did not happen.
 - **With no steps**, `list` gives the start members and `count` how many there are; `rank`, `common` and `none` use `any`.
 - A relationship with no evidence stays in and stays flagged as unverified.
@@ -181,12 +182,33 @@ The rules read a question into the form by a closed set of signs (`formCall` in 
 | "they", "them", "their", "those people", or the kind of the last step said again ("those bosses", "that killer") | the people reached so far, and the chain goes on from there | "Rick had bosses, so who did those bosses work for", "whoever she dated, who are their kids" |
 | kind words before the word that opens the question | scene-setting, not steps | "I lose track of this family, so who are the kids of Tom's wife" |
 | "how many" | `count` | "how many kids does Lynette have" |
-| "most", "fewest", "more" between two names | `rank` | "who had the most affairs", "who has more enemies, Bree or Susan" |
-| "both", "in common", "share", with two names | `common` | "who do Susan and Edie both know" |
-| "never", "no", "without", of a group or of everyone | `none` | "which housewives never had an affair" |
+| "most", "fewest"; a word of size said of a number; a comparative between two names or against everyone | `rank` | "who had the most affairs", "who has the largest number of friends", "who has more enemies, Bree or Susan", "who dated more people than anyone else" |
+| with two or more names: "both", "in common", "share", "the same", "each", "all three"; or the same word before each name | `common` | "who do Susan and Edie both know", "who is connected to Susan and to Edie" |
+| of a group or of everyone: "never", "no", "without", "nobody", "zero"; "not" or "n't" before the kind word; "-less" on it | `none` | "which housewives never had an affair", "which villains didn't kill anyone", "childless villains" |
 | a group word, or no name at all | the start set | "the housewives' husbands" |
+| a group and one kind said of it, in a question that asks who and not which of the group | the group's people at the other end | "who did the villains kill", "who works for any of the housewives" |
+| a group word and then a word that names people, with nothing else | the same | "villains victims" |
+
+Many words name both a group and a kind ("kids", "husbands", "enemies").
+Such a word is the group when it is a possessive, follows "which", is what "of" or "among" points at, has "the" before it ("who did the kids marry") or leads the question ("kids who never married"); after an article and straight before a word that names people it only describes them ("the family feuds").
+"One of the kids" and "any of the kids" are the kids.
+With no one named, "them" and "they" stand for the group word said last before them ("the show had scary villains, so which of them killed the most people").
+The group is looked for after the word that opens the question first, and the kind asked about is the first one said after that word.
+The question opens at the first question word that begins a clause ("romance isn't what they are known for, but which of them ..." opens at "which").
+"Not" and "n't" ask for none only there, before any kind word that is a verb: "who did the housewives date, just dating, not affairs" is a list.
+A question whose answer would be members of the group, with no "most", "never" or "how many" to say how, is left to the search ("which villains killed someone"), and so is one where "most" or "never" is asked of someone other than the group ("who never worked for the housewives").
+
+Which end of a directed kind is asked for comes from where the words stand:
+
+- a verb before what it is said of asks who did it ("who killed the villains"), and after it who it was done to ("who did the villains kill"); a passive is the verb in "-ed" after "was", "were", "got" or before "by";
+- a role's phrase from the schema names that role of whoever comes before it ("who does Bree work for": her boss) and the other end of whoever comes after it ("who works for Bree");
+- an unnamed person just before such a phrase is the one it is said of, so anyone else is at the other end ("the neighbors nobody worked for", "how many people actually worked for him");
+- a role said of the group itself asks for the other end: "who has one of the kids as a parent" and "which housewives are a mother to anyone" are about children, not parents. A role with no other end recorded ("a wife to anyone") is not read.
 
 A question that one of the other five tools answers stays with it: "Bree's husband" is still `relationships_of`.
+When a question about one person holds two kind phrases that none of these signs joins, they count as one kind if they say the same thing ("her victims, the people she killed"), if one narrows the other ("which of her husbands did she marry first"), if one is the other ended ("which spouses is she divorced from"), or if one is the whole type and the rest are examples of it ("work ties, such as bosses or doctors").
+Otherwise both are passed to `relationships_of`, which says it did not understand the kind and filters nothing by it: "I adore my sister, so who is Bree married to" is not answered with Bree's sisters.
+The same holds inside one kind argument: words for two different kinds ("sister friends") are not read as either.
 A pronoun is read as the person named only where nothing else could be meant: after a step that names a kind of person ("Bree's husband, who are his enemies") the reading stays with the chain.
 
 ### Size
