@@ -7,7 +7,7 @@ import { routeByRules } from "../src/core/index.ts";
 import { fixture } from "./fixture.ts";
 
 const kg = fixture();
-const of = (character: string, kind: string, season?: number) => [{ name: "relationships_of", arguments: season === undefined ? { character, kind } : { character, kind, season } }];
+const of = (character: string, kind: string, season?: number | string) => [{ name: "relationships_of", arguments: season === undefined ? { character, kind } : { character, kind, season } }];
 const follow = (args: Record<string, unknown>) => [{ name: "follow_relationships", arguments: args }];
 
 describe("a role said of the person named asks for the other end", () => {
@@ -44,6 +44,9 @@ describe("a role said of the person named asks for the other end", () => {
     ["Who is Gus's boss?", of("Gus", "boss")],
     ["Who does Gus have as a boss?", of("Gus", "boss")],
     ["Who is the mother of Cal Vale in season 2?", of("Cal Vale", "mother", 2)],
+    // A possessive says whose the people are, whatever preposition a season phrase leaves.
+    ["Ada Vale's kids for season 3", of("Ada Vale", "kids", 3)],
+    ["show me Fay Brook's employees for seasons 2-3", of("Fay Brook", "employees", "2-3")],
   ])("not where the role is someone else's: %s", (question, expected) => {
     expect(routeByRules(kg, question)).toEqual(expected);
   });

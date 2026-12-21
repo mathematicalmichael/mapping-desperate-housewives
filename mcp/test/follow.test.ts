@@ -309,6 +309,11 @@ describe("follow_relationships on the real graph", () => {
     expect(renderResult(r, real)).toContain("inferred");
   });
 
+  test("a kind noun before the name with another kind after it is not the name's", () => {
+    expect(routeByRules(kg, "name every child Ada Vale has, adopted ones too")).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale", kind: "child" } }]);
+    expect(routeByRules(kg, "the friends Ada Vale had an affair with")[0]!.name).toBe("relationships_of");
+  });
+
   test("a role step keeps a marriage whose description does not say husband or wife", () => {
     const r = followRelationships(real, { start: "Bree Van de Kamp", steps: "husband, killed by" });
     expect(r.groups![0]!.people.map((p) => p.character.name)).toContain("George Williams");
@@ -370,6 +375,24 @@ describe("how a word of the schema is read", () => {
 
 describe("routeByRules: chains, counts, rankings and comparisons", () => {
   const form = (args: Record<string, unknown>) => [{ name: "follow_relationships", arguments: args }];
+
+  // "have" with the verb in -ing and a pronoun for the subject after it: the verb says
+  // what others are to the subject, so the other end is asked for.
+  test.each([
+    ["who did Fay Brook have working for her", { name: "relationships_of", arguments: { character: "Fay Brook", kind: "employees" } }],
+    ["which people has Fay had working for her in season 3", { name: "relationships_of", arguments: { character: "Fay Brook", kind: "employees", season: 3 } }],
+    ["how many people did Fay Brook have working for her", form({ start: "Fay Brook", steps: "employees", show: "count" })[0]!],
+    ["who had the most people working for them", form({ steps: "employees", show: "rank" })[0]!],
+    ["who had more people working for her, Ada Vale or Fay Brook", form({ start: "Ada Vale, Fay Brook", steps: "employees", show: "rank" })[0]!],
+    ["Ada Vale has kids. who did those kids have working for them?", form({ start: "Ada Vale", steps: "kids, employees" })[0]!],
+    // not with the person named between the two, nor without "have"
+    ["who had Gus working for them", { name: "relationships_of", arguments: { character: "Gus", kind: "boss" } }],
+    ["who is Gus working for", { name: "relationships_of", arguments: { character: "Gus", kind: "boss" } }],
+    ["who has been working for Fay Brook", { name: "relationships_of", arguments: { character: "Fay Brook", kind: "employees" } }],
+  ])("have ... working for them: %s", (question, expected) => {
+    expect(routeByRules(kg, question)).toEqual([expected]);
+  });
+
   test.each([
     // chains: a possessive on a kind word, "of", and a verb that adds a step
     ["Ada's husband's enemies", form({ start: "Ada Vale", steps: "husband, enemies" })],
@@ -398,6 +421,53 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["who was at odds with anyone who carried on an affair with Ada", form({ start: "Ada Vale", steps: "affair, at odds with" })],
     ["the kids of anyone who was carrying on a feud with Fay", form({ start: "Fay Brook", steps: "feud, kids" })],
     ["who is friends with the people Ada has been carrying on an affair with", form({ start: "Ada Vale", steps: "affair, friends" })],
+    // a demonstrative with a noun for people stands for the people a sentence spoke of
+    ["Gus worked for somebody. Who did that somebody kill?", form({ start: "Gus", steps: "boss, victims" })],
+    ["Ben Vale was killed by someone. Who are that someone's kids?", form({ start: "Ben Vale", steps: "killed by, kids" })],
+    ["Fay hired people, and who else were those same people working for?", form({ start: "Fay Brook", steps: "employees, boss" })],
+    ["Ada dated someone, and that someone had enemies, so who are those other people friends with?", form({ start: "Ada Vale", steps: "dated, enemies, friends" })],
+    // a kind word said with one: the word that takes its kind from what was said, and the
+    // whole type the step is a kind of
+    ["Ada had affairs. Who have those partners been married to?", form({ start: "Ada Vale", steps: "affairs, married" })],
+    ["Ada had affairs; who are those lovers' kids?", form({ start: "Ada Vale", steps: "affairs, kids" })],
+    // "the" with the kind word of the step just taken
+    ["Ada has kids. Those kids have friends. Who are the friends' bosses?", form({ start: "Ada Vale", steps: "kids, friends, bosses" })],
+    // not where someone else's follows: those are further people
+    ["Ada has kids, those kids have parents, so who are the children those parents have?", form({ start: "Ada Vale", steps: "kids, parents, children" })],
+    // "whose K": the kind is said of the one asked about, so its other end is asked for
+    // from the people the rest of the question reaches
+    ["whose children has Ada Vale hired", form({ start: "Ada Vale", steps: "employees, parents" })],
+    ["whose boss did Gus kill", form({ start: "Gus", steps: "victims, employees" })],
+    ["whose friend was married to Fay Brook", form({ start: "Fay Brook", steps: "married, friend" })],
+    ["whose mother was dating someone Ada Vale worked for", form({ start: "Ada Vale", steps: "boss, dating, children" })],
+    // and so does "who has a K who ..."
+    ["who has a boss who was friends with Ben Vale", form({ start: "Ben Vale", steps: "friends, employees" })],
+    ["which people had a friend that Ada Vale divorced", form({ start: "Ada Vale", steps: "divorced, friend" })],
+    ["who has a parent that killed Ada Vale", form({ start: "Ada Vale", steps: "killed by, children" })],
+    // "one of", "any of": some of the people is still the people
+    ["who dated someone who worked for one of Ada Vale's kids", form({ start: "Ada Vale", steps: "kids, employees, dated" })],
+    ["who killed one of Fay Brook's employees", form({ start: "Fay Brook", steps: "employees, killed by" })],
+    ["the friends of anyone married to any of Gus's bosses", form({ start: "Gus", steps: "bosses, married, friends" })],
+    ["Ada Vale has kids. who hired one of them?", form({ start: "Ada Vale", steps: "kids, boss" })],
+    // "herself", "himself" after the name only stress it
+    ["who are the people Ada Vale herself had hired married to", form({ start: "Ada Vale", steps: "employees, married" })],
+    ["who is married to anyone Fay Brook was herself working for", form({ start: "Fay Brook", steps: "boss, married" })],
+    ["who worked for someone Gus himself killed", form({ start: "Gus", steps: "victims, employees" })],
+    // a kind word that names people straight before the name, and after the name only
+    // that the person has them, or the same kind as a verb
+    ["the bosses Gus has had, who were they married to?", form({ start: "Gus", steps: "bosses, married" })],
+    ["who is a friend to the kids Ada Vale has?", form({ start: "Ada Vale", steps: "kids, friend" })],
+    ["the enemies Fay Brook made, who did they work for", form({ start: "Fay Brook", steps: "enemies, boss" })],
+    ["The employees Fay Brook hired are the children of which people?", form({ start: "Fay Brook", steps: "employees, parents" })],
+    ["who are the parents of all the bosses Gus has had", form({ start: "Gus", steps: "bosses, parents" })],
+    // the same kind after the comma says more about them, and is no step
+    ["the kids Ada Vale has, adopted ones too, who are their friends", form({ start: "Ada Vale", steps: "kids, friends" })],
+    // a role said of the person inside the clause, which ends on its preposition: the
+    // person word stands for the other end
+    ["list the friends of anyone Fay Brook was the boss of", form({ start: "Fay Brook", steps: "employees, friends" })],
+    ["Gus has had a boss or two. Show me whoever they were the parent of.", form({ start: "Gus", steps: "boss, children" })],
+    ["who killed the people Ada Vale was a mother to", form({ start: "Ada Vale", steps: "children, killed by" })],
+    ["who are the kids of someone Gus was an employee of", form({ start: "Gus", steps: "boss, kids" })],
     // a clause with two auxiliaries is a step as one with one is
     ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
     ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],

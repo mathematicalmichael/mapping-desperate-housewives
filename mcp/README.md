@@ -282,11 +282,15 @@ The rules read a question into the form by a closed set of signs (`formCall` in 
 | --- | --- | --- |
 | a possessive on a kind word, or "of" | a chain | "Bree's husband's enemies", "the kids of Paul's victims" |
 | a person word with a kind word in its clause | a step | "the people Bree has been married to", "whoever killed Rex", "someone employed by Gaby" |
+| a kind word that names people straight before the name, and after the name only that the person has them ("has had", "made") or the same kind as a verb | a step: those people are the name's | "the bosses Lynette has had, who were they friends with", "the enemies Paul made", "who is a parent to the kids Bob has", "the spouses Bree divorced" |
 | a noun for people in the place of the person word | the same step: the graph records no sex, so the noun narrows nothing | "the men Susan was married to", "the guys Gaby had affairs with", "the folks Paul worked with" |
+| "one of", "any of", "some of" before the people a step reached | still those people, and what is said of the one is a step from them | "who dated someone who worked for one of Bree's kids", "whoever killed any of them" |
 | a verb beside a chain | one more step, its side taken from word order | "who killed Bree's husband", "who does Gaby's husband work for" |
 | a name first, then kind words, and no verb to make a sentence | the kind words are steps in order | "tom scavo spouse children" |
 | "he", "she", "him", "his", "her", after the name | the person named, and steps hang on it as on the name | "Besides Carlos himself, who are the parents of his children" |
 | "they", "them", "their", "those people", or the kind of the last step said again ("those bosses", "that killer") | the people reached so far, and the chain goes on from there | "Rick had bosses, so who did those bosses work for", "whoever she dated, who are their kids" |
+| a demonstrative with any noun for people ("that someone", "those same guys", "those other people"); with a word that takes its kind from what was said ("had affairs ... those partners") or names the whole type of the step ("had affairs ... those lovers"); and "the" with the kind word of the step just taken ("had coworkers ... the coworkers' kids") | the same | "Lucy worked for somebody. Who did that somebody kill?", "Karl had romances. Those partners had workmates. Give me the workmates' kids." |
+| "whose" before a kind word, or "who has a" kind word and then "who" or "that" | the kind is said of the one asked about, so its other end is one more step from the people the rest of the question reaches | "whose kids did Susan work for" (the parents of her bosses), "which characters have a parent who dated Karl" (the children of those he dated) |
 | kind words before the question opens | scene-setting, not steps and not the kind asked about | "I lose track of this family, so who are the kids of Tom's wife", "she went through a few jobs, so how many coworkers did she have" |
 | a possessive on the name before the question opens, and "he" or "she" after it | scene-setting too: the question is asked of the pronoun | "I can never keep Susan's weddings straight, so how many people has she married" |
 | "how many" | `count` | "how many kids does Lynette have" |
@@ -313,6 +317,8 @@ Which end of a directed kind is asked for comes from where the words stand:
 
 - a verb before what it is said of asks who did it ("who killed the villains"), and after it who it was done to ("who did the villains kill"); a passive is the verb in "-ed" after "was", "were", "got" or before "by";
 - a role's phrase from the schema names that role of whoever comes before it ("who does Bree work for": her boss) and the other end of whoever comes after it ("who works for Bree");
+- with "have", the verb in "-ing" and a pronoun for the subject after it, the phrase says what others are to the subject, so the other end is asked for ("who did Bree have working for her", "who had the most people working for them": employees); not with the person named between the two ("who had Bree working for them": her boss);
+- a role said of the person inside a clause that ends on "of", "to" or "for" makes the person word the other end ("anyone Lynette was the boss of": her employees, "whoever they were a mother to": their children);
 - an unnamed person just before such a phrase is the one it is said of, so anyone else is at the other end ("the neighbors nobody worked for", "how many people actually worked for him");
 - a role said of the group itself asks for the other end: "who has one of the kids as a parent" and "which housewives are a mother to anyone" are about children, not parents. A role with no other end recorded ("a wife to anyone") is not read.
 

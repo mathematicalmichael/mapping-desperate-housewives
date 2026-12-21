@@ -2947,10 +2947,19 @@
       const p = rolePhrase(ws, k);
       if (!p || !said.includes(stem(ws[k])))
         continue;
-      return before(k) === false ? p.other : p.role;
+      return before(k) === false || heldBy(ws, k, p.length) ? p.other : p.role;
     }
     return;
   }
+  function heldBy(ws, k, length) {
+    if (!ws[k].endsWith("ing") || !HELD_BY.has(ws[k + length] ?? "") || toKind(ws[k + length + 1] ?? ""))
+      return false;
+    let j = k - 1;
+    while (j >= 0 && k - j <= 4 && (HEADS.has(ws[j]) || QUANTIFIERS.has(ws[j]) || ARTICLES.has(ws[j]) || BIGGEST.has(ws[j]) || BIGGER.has(ws[j]) || SMALLEST.has(ws[j]) || SMALLER.has(ws[j])))
+      j--;
+    return j >= 0 && PERFECT.has(ws[j]);
+  }
+  var HELD_BY = new Set(["them", "him", "her", "themselves", "himself", "herself"]);
   function subjectBefore(ws, k) {
     let j = k - 1;
     while (j >= 0 && LIGHT.has(ws[j]))
@@ -3185,7 +3194,8 @@
   }
   var ARTICLES = new Set(["the", "all", "a", "an", "each", "every", "their", "his", "her"]);
   var AUXILIARY = new Set(["is", "are", "was", "were", "be", "been", "being", "do", "does", "did", "has", "have", "had", "having"]);
-  var LIGHT = new Set([...AUXILIARY, "ever", "once", "also", "still", "actually", "or", "in", "a", "an", "the", "got", "get", "carry", "carries", "carried", "carrying", "on"]);
+  var LIGHT = new Set([...AUXILIARY, "ever", "once", "also", "still", "actually", "or", "in", "a", "an", "the", "got", "get", "carry", "carries", "carried", "carrying", "on", "herself", "himself", "themselves"]);
+  var HAS = new Set(["has", "have", "had", "having", "made", "make", "makes", "making"]);
   function phraseAt2(toks, i) {
     const run = (from) => {
       let j = from + 1;
@@ -3296,6 +3306,30 @@
         [e, open] = [p.end, p.possessive];
         continue;
       }
+      const noun = phrases.find((p) => p.end === s && !p.possessive && !toks[p.end - 1].comma && namesPeople(p.text));
+      if (noun) {
+        let [j, has] = [e, false];
+        for (let n = 0;n < 4 && plain(toks[j]) && (LIGHT.has(toks[j].word) || HAS.has(toks[j].word)) && !toks[j - 1].comma; n++, j++)
+          has ||= HAS.has(toks[j].word);
+        const verb = toks[j]?.kind && !toks[j - 1].comma ? phraseAt2(toks, j) : undefined;
+        const [kn, kv] = [toKind(noun.text), verb ? toKind(verb.text) : undefined];
+        if (verb ? !!kn && !!kv && kn.type === kv.type && String(kn.kinds) === String(kv.kinds) && !namesPeople(verb.text) : has) {
+          steps.push(noun.text);
+          e = verb ? verb.end : j;
+          if (verb && plain(toks[e]) && PREPOSITIONS.has(toks[e].word))
+            e++;
+          let k = e;
+          for (let n = 0;n < 2 && toks[e - 1].comma && plain(toks[k]) && !toks[k].comma; n++)
+            k++;
+          const more = toks[e - 1].comma && toks[k]?.kind ? toKind(phraseAt2(toks, k).text) : undefined;
+          if (more && kn && more.type === kn.type && String(more.kinds) === String(kn.kinds))
+            e = phraseAt2(toks, k).end;
+          s = noun.start;
+          while (s > 0 && ARTICLES.has(toks[s - 1].word))
+            s--;
+          continue;
+        }
+      }
       const before = head(s, false);
       if (before >= 0 && !toks[e - 1].comma) {
         let j = e;
@@ -3303,13 +3337,19 @@
           j++;
         if (toks[j]?.kind) {
           const p = phraseAt2(toks, j);
-          steps.push(sided(toks, p.text, { start: s, end: e }, j));
+          const then = toks[p.end + 1];
+          const own = namesPeople(p.text) && toks.slice(e, j).some((t) => BE.has(t.word)) && plain(toks[p.end]) && ["of", "to", "for"].includes(toks[p.end].word) && (!then || toks[p.end].comma || toks[p.end].breaks || plain(then) && !ARTICLES.has(then.word) && !HEADS.has(then.word) && !DEMONSTRATIVES.has(then.word) && !THEY.has(then.word) && !PRONOUNS.has(then.word));
+          steps.push((own ? otherEnd2(p.text) : undefined) ?? sided(toks, p.text, { start: s, end: e }, j));
           e = p.end;
-          if (plain(toks[e]) && PREPOSITIONS.has(toks[e].word))
+          if (plain(toks[e]) && (PREPOSITIONS.has(toks[e].word) || own && toks[e].word === "of"))
             e++;
           s = before;
           continue;
         }
+      }
+      if (s >= 2 && plain(toks[s - 1]) && toks[s - 1].word === "of" && plain(toks[s - 2]) && QUANTIFIERS.has(toks[s - 2].word) && !toks[s - 2].comma) {
+        s -= 2;
+        continue;
       }
       if (clauseBefore())
         continue;
@@ -3369,7 +3409,7 @@
     const after = toks[k]?.word ?? "";
     if (!["to", "for", "of"].includes(after))
       return false;
-    const is = !!of && of.end <= p.start && toks.slice(of.end, p.start).every(light);
+    const is = !!of && of.end <= p.start && !toks[of.end - 1].possessive && toks.slice(of.end, p.start).every(light);
     const rest = toks[k].breaks ? [] : toks.slice(k + 1, toks.findIndex((t, i) => i > k && t.breaks) + 1 || toks.length);
     if (is && rest.every((t) => !t.word || plain(t) && ["in", "during", "on", "at"].includes(t.word)))
       return true;
@@ -3484,6 +3524,12 @@
       const [ka, kb] = [toKind(a), toKind(b)];
       return !!ka && !!kb && ka.type === kb.type && String(ka.kinds) === String(kb.kinds) && ka.side === kb.side && String(ka.must) === String(kb.must);
     };
+    const refersTo = (step, ref) => {
+      if (samePeople(step, ref) || takesKindBefore(ref) && toKind(ref) === undefined)
+        return true;
+      const [ks, kr] = [toKind(step), toKind(ref)];
+      return !!ks && !!kr && ks.type === kr.type && !kr.kinds && !!ks.kinds;
+    };
     const references = (from) => {
       const out = [];
       for (let i = from;i < toks.length; i++) {
@@ -3492,11 +3538,16 @@
           continue;
         if (THEY.has(t.word))
           out.push({ thing: { start: i, end: i + 1, possessive: THEY.get(t.word) } });
+        const the = t.word === "the" && next?.kind ? phrases.find((p) => p.start === i + 1) : undefined;
+        const further = toks[the?.end ?? 0];
+        if (the && namesPeople(the.text) && !(further && (further.inMention || !further.kind && (DEMONSTRATIVES.has(further.word) || THEY.has(further.word) || PRONOUNS.has(further.word)))))
+          out.push({ thing: { start: i, end: the.end, possessive: the.possessive }, kind: the.text, definite: true });
         if (!DEMONSTRATIVES.has(t.word) || !next || next.inMention)
           continue;
-        if (!next.kind && SPOKEN_OF.has(next.word))
-          out.push({ thing: { start: i, end: i + 2, possessive: next.possessive } });
-        const said = next.kind ? phrases.find((p) => p.start === i + 1) : undefined;
+        const noun = !next.kind && ["same", "other"].includes(next.word) ? i + 2 : i + 1;
+        if (toks[noun] && !toks[noun].kind && !toks[noun].inMention && HEADS.has(toks[noun].word))
+          out.push({ thing: { start: i, end: noun + 1, possessive: toks[noun].possessive } });
+        const said = toks[noun]?.kind ? phrases.find((p) => p.start === noun) : undefined;
         if (said && namesPeople(said.text))
           out.push({ thing: { start: i, end: said.end, possessive: said.possessive }, kind: said.text });
       }
@@ -3527,6 +3578,31 @@
       const steps = [...chain.steps];
       const used = new Set(chain.used);
       const opens = open.at;
+      const whose = (() => {
+        if (opens < 0)
+          return;
+        let k = opens + 1;
+        if (toks[opens].word !== "whose") {
+          while (k < named && !toks[k].kind && !toks[k].inMention && (SPOKEN_OF.has(toks[k].word) || toks[k].word === "else" || toks[k].word === "other"))
+            k++;
+          if (!["has", "have", "had"].includes(toks[k]?.word ?? "") || !["a", "an"].includes(toks[k + 1]?.word ?? ""))
+            return;
+          k += 2;
+        }
+        const p = phrases.find((x) => x.start === k);
+        if (!p || p.end > named || p.possessive || inflected(p.text) || used.has(p.start))
+          return;
+        const then = toks[p.end];
+        return toks[opens].word === "whose" || !!then && !then.kind && !then.inMention && RELATIVE.has(then.word) ? p : undefined;
+      })();
+      if (whose)
+        used.add(whose.start);
+      const asksFor = (found) => {
+        if (!whose)
+          return found;
+        const other = found.length ? otherEnd2(whose.text) : undefined;
+        return other ? [...found, other] : [];
+      };
       let lo = opens >= 0 && opens < Math.min(...chain.used) ? opens : 0;
       for (;; ) {
         const span = { start: Math.min(...chain.used), end: Math.max(...chain.used) + 1 };
@@ -3537,16 +3613,24 @@
           const hi = clauseStart(starts) > span.end ? clauseStart(starts) : starts;
           const before = looseAt(new Set([...used, ...c.used]), span, Math.max(lo, span.end), hi);
           const last = steps[steps.length - 1];
-          if (ref.kind === undefined ? !before && last === undefined : !(last !== undefined && samePeople(last, ref.kind)) && !(before && samePeople(before.step, ref.kind)))
+          if (ref.kind === undefined) {
+            if (!before && last === undefined)
+              continue;
+            next = { chain: c, before };
+            break;
+          }
+          const same = last !== undefined && samePeople(last, ref.kind);
+          const between = !!before && (ref.definite ? samePeople(before.step, ref.kind) : refersTo(before.step, ref.kind));
+          if (!same && !between && !(!ref.definite && last !== undefined && refersTo(last, ref.kind)))
             continue;
-          next = { chain: c, before: ref.kind !== undefined && last !== undefined && samePeople(last, ref.kind) ? undefined : before };
+          next = { chain: c, before: same ? undefined : between ? before : undefined };
           break;
         }
         if (!next) {
-          const last = steps.length ? looseAt(used, span, lo) : undefined;
+          const last = steps.length || whose ? looseAt(used, span, lo) : undefined;
           if (last)
             steps.push(last.step);
-          return steps;
+          return asksFor(steps);
         }
         if (next.before)
           steps.push(next.before.step);
@@ -3910,6 +3994,7 @@
     ...ARTICLES,
     ...AUXILIARY,
     ...LIGHT,
+    ...HAS,
     ...PERSON_WORDS,
     ...SOMEONE,
     ...HEADS,
