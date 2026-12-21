@@ -154,16 +154,20 @@ A question that says something was so and names no kind is not a list of charact
 
 Many words name a group and a kind of relationship both: "coworkers", "spouses", "killers".
 Such a word is the group, as in "who are the coworkers in season 3", unless the question asks for people two by two, which only a relationship answers.
-It does so in four ways:
+It does so in these ways:
 
 | The question has | Example | Lists |
 |---|---|---|
-| a word for pairs | "pairs of spouses", "which couples were married", "coworkers with each other", "colleagues of one another" | the marriages, the coworker ties |
+| a word for pairs, wherever it stands | "pairs of spouses", "which couples were married", "coworkers with each other", "colleagues of one another", "who worked together" | the marriages, the coworker ties |
+| a word for an unnamed second person | "one character killing another", "everyone who was somebody's rival", "anyone who dated someone", "which two people were married" | the ties of that kind; of a word that names a group too only as that person's: "somebody's colleague", not "which kids know someone" |
+| a kind said of the word for relationships | "the dating relationships", "every sibling relationship" | the ties of that kind; "the kids' relationships" are the kids' own, and a search |
+| a word for an ended kind straight before the kind it ends | "ex-spouses", "former husbands and wives" | the ended ties |
 | two question words | "who was coworkers with who", "who went out with who" | the ties of that kind |
 | the word bare after "be" | "who were coworkers in season 3" | the coworker ties; "who are **the** coworkers" lists the group |
 | a word beside it that names the same kind and no group | "killers and victims" | the killings |
 
 The words must name one kind between them, and one group.
+A kind said with a reciprocal is said of both people alike, so "who worked together as coworkers" asks for pairs and not for what the group of coworkers has.
 "Marriages and divorces" are two kinds and "husbands and wives" two groups, and neither is a list this tool can give in one answer, so both are searches.
 
 ### A search says how many it found

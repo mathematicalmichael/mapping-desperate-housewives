@@ -50,6 +50,39 @@ describe("words about the list itself name no topic", () => {
   });
 });
 
+describe("people two by two are a relationship", () => {
+  test.each([
+    // An unnamed second person.
+    ["every instance of one person murdering another", relationships({ kind: "murdering" })],
+    ["everyone who was somebody's rival in season 2", relationships({ kind: "rival", season: 2 })],
+    ["anyone who dated someone in season 1", relationships({ kind: "dated", season: 1 })],
+    ["which two people were married", relationships({ kind: "married" })],
+    // A word that names a group too, as that person's.
+    ["everyone who was somebody's colleague", relationships({ kind: "colleague" })],
+    // A reciprocal, wherever it stands.
+    ["who was feuding together in season 3", relationships({ kind: "feuding", season: 3 })],
+    ["which twosomes were dating", relationships({ kind: "dating" })],
+    ["who worked together as colleagues", relationships({ kind: "colleagues" })],
+    // A kind said of the word for relationships of any kind.
+    ["the dating relationships in season 2", relationships({ kind: "dating", season: 2 })],
+    ["every sibling relationship", relationships({ kind: "sibling" })],
+    // A kind and the kind it is recorded as when ended.
+    ["ex-spouses season 2", relationships({ kind: "ex spouses", season: 2 })],
+    ["which former husbands and wives are there", relationships({ kind: "former husbands wives" })],
+  ])("%s", (question, expected) => {
+    expect(routeByRules(kg, question)).toEqual(expected);
+  });
+
+  test("not where the unnamed person is beside a group, or the word is the group's own", () => {
+    expect(routeByRules(kg, "which teens know someone in season 2")).toEqual(characters({ group: "teens", season: 2 }));
+    expect(routeByRules(kg, "the teens' relationships in season 2")[0]!.name).toBe("search_story");
+    expect(routeByRules(kg, "the villain's relationships")[0]!.name).toBe("search_story");
+    // Two kinds with no one reading stay a search.
+    expect(routeByRules(kg, "the former villains")[0]!.name).toBe("search_story");
+    expect(routeByRules(kg, "dating and murder pairs")[0]!.name).toBe("search_story");
+  });
+});
+
 describe("phrases and words the schema gives for a kind or a group", () => {
   test.each([
     ["which couples were seeing each other", relationships({ kind: "seeing each other" })],
