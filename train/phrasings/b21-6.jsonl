@@ -58,7 +58,7 @@
 {"form": "u-yesno-056", "style": "reworded", "q": "Is there any record of Carmen Sanchez and Eddie Orlofsky being at odds with each other?", "spans": {"people": ["Carmen Sanchez", "Eddie Orlofsky"], "steps": ["at odds with"]}}
 {"form": "u-yesno-056", "style": "casual-names", "q": "did carmen and eddie have beef", "spans": {"people": ["carmen", "eddie"], "steps": ["have beef"]}}
 {"form": "u-yesno-056", "style": "free", "q": "Carmen Sanchez versus Eddie Orlofsky. Was that ever a thing, as in foes?", "spans": {"people": ["Carmen Sanchez", "Eddie Orlofsky"], "steps": ["foes"]}}
-{"form": "u-topic-008", "style": "plain", "q": "Who was the boss at the advertising agency?", "spans": {"topic": "advertising agency"}}
+{"form": "u-topic-008", "style": "plain", "q": "Who was in charge at the advertising agency?", "spans": {"topic": "advertising agency"}}
 {"form": "u-topic-008", "style": "chatty", "q": "there was this storyline about a boss who gets taken out drinking to make work easier, and I've lost the details. what happened with the drinking?", "spans": {"topic": "drinking"}}
 {"form": "u-topic-008", "style": "terse", "q": "ad agency boss fired", "spans": {"topic": "fired"}}
 {"form": "u-topic-008", "style": "reworded", "q": "Which characters were caught up in the firing at the ad agency?", "spans": {"topic": "firing"}}
