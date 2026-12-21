@@ -274,6 +274,10 @@ function actAt(ws: string[], text: string, from = 0): { ends: [acting: string, a
   return at < 0 ? undefined : { ends, at, end: at + Math.max(phraseLength(ws, at), 1) };
 }
 
+/** May the word after "be" be a passive participle? Not a form in -ing, and not an
+ *  adjective in -ble: "is responsible for the death of" is said of the one who did it. */
+const mayBePassive = (word: string): boolean => !word.endsWith("ing") && !/[ai]ble$/.test(word);
+
 function directed(r: Reading, c: Character, kind: string | undefined): string | undefined {
   if (!kind) return kind;
   const named = r.mentions.find((x) => x.character === c);
@@ -295,7 +299,7 @@ function directed(r: Reading, c: Character, kind: string | undefined): string | 
   // "is Paul killing" and "is the one with the most kills" are not.
   // And a participle that is not in -ed, where "be" stands straight before it or
   // straight before the name with the verb straight after: "was slain", "was Rex slain".
-  const strict = !toks[at]!.endsWith("ing") && !PERFECT.has(toks[at - 1] ?? "") && (PASSIVE.has(toks[at - 1] ?? "") || (PASSIVE.has(toks[m.start - 1] ?? "") && m.end === at));
+  const strict = mayBePassive(toks[at]!) && !PERFECT.has(toks[at - 1] ?? "") && (PASSIVE.has(toks[at - 1] ?? "") || (PASSIVE.has(toks[m.start - 1] ?? "") && m.end === at));
   const passive = by || strict || (toks[at]!.endsWith("ed") && !PERFECT.has(toks[at - 1] ?? "") && (PASSIVE.has(toks[m.start - 1] ?? "") || toks.slice(m.end, at).some((t) => PASSIVE.has(t))));
   const acting = before ? !passive : by;
   return act.ends[acting ? 0 : 1];
@@ -982,7 +986,7 @@ function sided(toks: Tok[], text: string, of?: { start: number; end: number }, f
   if (!act) return text;
   const at = act.at;
   const by = toks[act.end]?.word === "by";
-  if (!of) return act.ends[by || PASSIVE.has(toks[at - 1]?.word ?? "") || others(at) ? 1 : 0]!;
+  if (!of) return act.ends[by || (mayBePassive(toks[at]!.word) && PASSIVE.has(toks[at - 1]?.word ?? "")) || others(at) ? 1 : 0]!;
   // "anyone employing them", "did nobody kill": an unnamed person straight before the
   // verb, after what is spoken of, is the verb's subject, and what is spoken of is acted
   // on. In the passive that person is the one acted on: "by which of them was no one
@@ -990,14 +994,14 @@ function sided(toks: Tok[], text: string, of?: { start: number; end: number }, f
   const someone = subjectBefore(ws, at);
   if (someone >= of.end) {
     const be = ws[someone - 1] === "no" ? someone - 2 : someone - 1;
-    const passive = by || (!ws[at]!.endsWith("ing") && (PASSIVE.has(ws[at - 1] ?? "") || PASSIVE.has(ws[be] ?? "")));
+    const passive = by || (mayBePassive(ws[at]!) && (PASSIVE.has(ws[at - 1] ?? "") || PASSIVE.has(ws[be] ?? "")));
     return act.ends[passive ? 0 : 1]!;
   }
   const before = of.end <= at;
   // A participle that is not in -ed is a passive where "be" stands straight before it,
   // or straight before what it is said of with the verb straight after: "were slain",
   // "were the villains slain". Not "is Paul killing".
-  const strict = !toks[at]!.word.endsWith("ing") && !PERFECT.has(toks[at - 1]?.word ?? "") && (PASSIVE.has(toks[at - 1]?.word ?? "") || (PASSIVE.has(toks[of.start - 1]?.word ?? "") && of.end === at));
+  const strict = mayBePassive(toks[at]!.word) && !PERFECT.has(toks[at - 1]?.word ?? "") && (PASSIVE.has(toks[at - 1]?.word ?? "") || (PASSIVE.has(toks[of.start - 1]?.word ?? "") && of.end === at));
   const passive = by || strict || (toks[at]!.word.endsWith("ed") && !PERFECT.has(toks[at - 1]?.word ?? "") && (PASSIVE.has(toks[of.start - 1]?.word ?? "") || toks.slice(of.end, at).some((t) => PASSIVE.has(t.word))));
   return act.ends[(before ? !passive : by) ? 0 : 1]!;
 }
@@ -1028,7 +1032,8 @@ function ownRole(toks: Tok[], p: Phrase, of?: { start: number; end: number }): b
   if (j >= 0 && plain(toks[j]) && (["as", "for"].includes(toks[j]!.word) || (toks[j]!.word === "on" && OWNERS.has(toks[j + 1]?.word ?? ""))) && of?.end === j) return true;
   if (unnamed(toks[j]) && toks[j]!.possessive) return true;
   // "Bree is whose boss": the thing, "is", and "whose" before the role, with no one after.
-  if (plain(toks[j]) && toks[j]!.word === "whose" && of && of.end <= j && !toks[of.end - 1]!.possessive && toks.slice(of.end, j).every(light) && !toks.slice(p.end).some((t) => t.kind || t.inMention)) return true;
+  // Not "the villains whose boss ...": straight after the thing "whose" is the thing's own.
+  if (plain(toks[j]) && toks[j]!.word === "whose" && of && of.end < j && !toks[of.end - 1]!.possessive && toks.slice(of.end, j).every(light) && !toks.slice(p.end).some((t) => t.kind || t.inMention)) return true;
   if (plain(toks[j]) && toks[j]!.word === "whose" && of && of.start >= p.end && toks.slice(p.end, of.start).every(light) && !toks.slice(of.end).some((t) => t.kind || t.inMention)) return true;
   let k = p.end;
   const after = toks[k]?.word ?? "";
@@ -1366,9 +1371,20 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
       return other ? [...found, other] : [];
     };
     let lo = opens >= 0 && opens < Math.min(...chain.used) ? opens : 0;
+    // "her work life: bosses, staff, coworkers", "the bosses and coworkers in her work
+    // life": a list of kinds that name people, set off by punctuation from the word
+    // for the whole type they are kinds of or said to be in it, spells that word out
+    // and is no step from it, at the end of the chain or before "they".
+    const spellsOut = (list: { step: string; start: number; end: number } | undefined, spanStart: number): boolean => {
+      const whole = toKind(steps[steps.length - 1] ?? "");
+      const within = (a: number, b: number) => a < b && toks[b - 1]!.word === "in" && toks.slice(a, b - 1).every((t) => !t.kind && !t.inMention && ["is", "are", "was", "were"].includes(t.word));
+      const kinds = list?.step.split(" or ") ?? [];
+      const apart = !!list && ((list.start > 0 && (toks[list.start - 1]!.comma || toks[list.start - 1]!.breaks)) || within(list.end, spanStart));
+      return !!whole && !whole.kinds && kinds.length > 1 && apart && namesPeople(list!.step) && kinds.every((k) => toKind(k)?.type === whole.type);
+    };
     for (;;) {
       const span = { start: Math.min(...chain.used), end: Math.max(...chain.used) + 1 };
-      let next: { chain: { steps: string[]; used: Set<number> }; before?: { step: string; end: number } } | undefined;
+      let next: { chain: { steps: string[]; used: Set<number> }; before?: { step: string; start: number; end: number } } | undefined;
       for (const ref of references(span.end)) {
         const c = chainAt(toks, ref.thing);
         const starts = Math.min(...c.used);
@@ -1399,19 +1415,10 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
       }
       if (!next) {
         const last = steps.length || whose ? looseAt(used, span, lo) : undefined;
-        // "her work life: bosses, staff, coworkers", "the bosses and coworkers in her work
-        // life": a list of kinds that name people, set off by punctuation from the word
-        // for the whole type they are kinds of or said to be in it, spells that word out
-        // and is no step from it.
-        const whole = toKind(steps[steps.length - 1] ?? "");
-        const within = (a: number, b: number) => a < b && toks[b - 1]!.word === "in" && toks.slice(a, b - 1).every((t) => !t.kind && !t.inMention && ["is", "are", "was", "were"].includes(t.word));
-        const list = last?.step.split(" or ") ?? [];
-        const apart = !!last && ((last.start > 0 && (toks[last.start - 1]!.comma || toks[last.start - 1]!.breaks)) || within(last.end, span.start));
-        const spelt = !!whole && !whole.kinds && list.length > 1 && apart && namesPeople(last!.step) && list.every((k) => toKind(k)?.type === whole.type);
-        if (last && !spelt) steps.push(last.step);
+        if (last && !spellsOut(last, span.start)) steps.push(last.step);
         return asksFor(steps);
       }
-      if (next.before) steps.push(next.before.step);
+      if (next.before && !spellsOut(next.before, span.start)) steps.push(next.before.step);
       chain = next.chain;
       steps.push(...chain.steps);
       chain.used.forEach((k) => used.add(k));
@@ -1424,9 +1431,22 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
 
   if (r.people.length >= 2) {
     // Two or more people and a word that compares them.
-    if (!cue) return undefined;
     const used = new Set<number>();
     r.mentions.forEach((m) => { for (let k = m.start; k < m.end; k++) used.add(k); });
+    if (!cue) {
+      // "which exes do Bree and Rex have", "who are the kids Bree and Rex have": the
+      // question asks for people of a kind, in the plural, and names two. What is
+      // between the two is not people, so these are the ones both have.
+      const open = opening(toks);
+      // Not where one name is whose the other is ("the enemies of Ada's husband Ben").
+      if (!open.sure || r.mentions.some((m) => m.possessive)) return undefined;
+      let k = open.at + 1;
+      if (toks[open.at]!.word === "who") while (toks[k] && !toks[k]!.kind && !toks[k]!.inMention && (["are", "were"].includes(toks[k]!.word) || ARTICLES.has(toks[k]!.word))) k++;
+      else if (toks[open.at]!.word !== "which") return undefined;
+      const p = phrases.find((x) => x.start === k);
+      if (!p || k === open.at + 1 && toks[open.at]!.word === "who" || !namesPeople(p.text) || !several(p.text) || p.possessive || inflected(p.text)) return undefined;
+      return call(names, [sided(toks, p.text, undefined, p.start)], "common");
+    }
     // In a comparison the names answer "who" ("who killed more people, Bree or Susan").
     // In what they share, a verb is said of the names together ("who works for both
     // Bree and Susan"), so its side is read from where they stand.

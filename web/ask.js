@@ -256,7 +256,9 @@
           "taken the life of",
           "do away with",
           "did away with",
-          "done away with"
+          "done away with",
+          "cause the death of",
+          "responsible for the death of"
         ],
         type: "antagonistic",
         kinds: [
@@ -1392,7 +1394,7 @@
     }
     const plural = (n) => n.endsWith("fe") ? n.slice(0, -2) + "ves" : n.endsWith("f") ? n.slice(0, -1) + "ves" : n.endsWith("y") ? n.slice(0, -1) + "ies" : n + "s";
     const either = (xs) => xs.map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+")).join("|");
-    const forms = (v) => [v, `${v}s`, `${v}ing`, ...v.endsWith("e") ? [`${v.slice(0, -1)}ing`] : []];
+    const forms = (v) => [v, `${v}s`, `${v}ing`, ...v.endsWith("e") ? [`${v.slice(0, -1)}ing`, `${v}d`] : [`${v}ed`]];
     return [...by].map(([noun, verbs]) => ({ noun, N: either([noun, plural(noun)]), plurals: either([plural(noun)]), V: either([...new Set([...verbs].flatMap(forms))].sort((a, b) => b.length - a.length)) }));
   })();
   var OWNER_AS_OBJECT = { their: "them", her: "her", his: "him", whose: "whom", its: "it" };
@@ -3068,6 +3070,7 @@
     const at = ws.findIndex((w, k) => k >= from && !!w && said.includes(stem(w)));
     return at < 0 ? undefined : { ends, at, end: at + Math.max(phraseLength(ws, at), 1) };
   }
+  var mayBePassive = (word) => !word.endsWith("ing") && !/[ai]ble$/.test(word);
   function directed(r, c, kind) {
     if (!kind)
       return kind;
@@ -3086,7 +3089,7 @@
     const at = act.at;
     const before = m.end <= at;
     const by = toks[act.end] === "by";
-    const strict = !toks[at].endsWith("ing") && !PERFECT.has(toks[at - 1] ?? "") && (PASSIVE.has(toks[at - 1] ?? "") || PASSIVE.has(toks[m.start - 1] ?? "") && m.end === at);
+    const strict = mayBePassive(toks[at]) && !PERFECT.has(toks[at - 1] ?? "") && (PASSIVE.has(toks[at - 1] ?? "") || PASSIVE.has(toks[m.start - 1] ?? "") && m.end === at);
     const passive = by || strict || toks[at].endsWith("ed") && !PERFECT.has(toks[at - 1] ?? "") && (PASSIVE.has(toks[m.start - 1] ?? "") || toks.slice(m.end, at).some((t) => PASSIVE.has(t)));
     const acting = before ? !passive : by;
     return act.ends[acting ? 0 : 1];
@@ -3568,15 +3571,15 @@
     const at = act.at;
     const by = toks[act.end]?.word === "by";
     if (!of)
-      return act.ends[by || PASSIVE.has(toks[at - 1]?.word ?? "") || others(at) ? 1 : 0];
+      return act.ends[by || mayBePassive(toks[at].word) && PASSIVE.has(toks[at - 1]?.word ?? "") || others(at) ? 1 : 0];
     const someone = subjectBefore(ws, at);
     if (someone >= of.end) {
       const be = ws[someone - 1] === "no" ? someone - 2 : someone - 1;
-      const passive = by || !ws[at].endsWith("ing") && (PASSIVE.has(ws[at - 1] ?? "") || PASSIVE.has(ws[be] ?? ""));
+      const passive = by || mayBePassive(ws[at]) && (PASSIVE.has(ws[at - 1] ?? "") || PASSIVE.has(ws[be] ?? ""));
       return act.ends[passive ? 0 : 1];
     }
     const before = of.end <= at;
-    const strict = !toks[at].word.endsWith("ing") && !PERFECT.has(toks[at - 1]?.word ?? "") && (PASSIVE.has(toks[at - 1]?.word ?? "") || PASSIVE.has(toks[of.start - 1]?.word ?? "") && of.end === at);
+    const strict = mayBePassive(toks[at].word) && !PERFECT.has(toks[at - 1]?.word ?? "") && (PASSIVE.has(toks[at - 1]?.word ?? "") || PASSIVE.has(toks[of.start - 1]?.word ?? "") && of.end === at);
     const passive = by || strict || toks[at].word.endsWith("ed") && !PERFECT.has(toks[at - 1]?.word ?? "") && (PASSIVE.has(toks[of.start - 1]?.word ?? "") || toks.slice(of.end, at).some((t) => PASSIVE.has(t.word)));
     return act.ends[(before ? !passive : by) ? 0 : 1];
   }
@@ -3593,7 +3596,7 @@
       return true;
     if (unnamed(toks[j]) && toks[j].possessive)
       return true;
-    if (plain(toks[j]) && toks[j].word === "whose" && of && of.end <= j && !toks[of.end - 1].possessive && toks.slice(of.end, j).every(light) && !toks.slice(p.end).some((t) => t.kind || t.inMention))
+    if (plain(toks[j]) && toks[j].word === "whose" && of && of.end < j && !toks[of.end - 1].possessive && toks.slice(of.end, j).every(light) && !toks.slice(p.end).some((t) => t.kind || t.inMention))
       return true;
     if (plain(toks[j]) && toks[j].word === "whose" && of && of.start >= p.end && toks.slice(p.end, of.start).every(light) && !toks.slice(of.end).some((t) => t.kind || t.inMention))
       return true;
@@ -3856,6 +3859,13 @@
         return other ? [...found, other] : [];
       };
       let lo = opens >= 0 && opens < Math.min(...chain.used) ? opens : 0;
+      const spellsOut = (list, spanStart) => {
+        const whole = toKind(steps[steps.length - 1] ?? "");
+        const within = (a, b) => a < b && toks[b - 1].word === "in" && toks.slice(a, b - 1).every((t) => !t.kind && !t.inMention && ["is", "are", "was", "were"].includes(t.word));
+        const kinds = list?.step.split(" or ") ?? [];
+        const apart = !!list && (list.start > 0 && (toks[list.start - 1].comma || toks[list.start - 1].breaks) || within(list.end, spanStart));
+        return !!whole && !whole.kinds && kinds.length > 1 && apart && namesPeople(list.step) && kinds.every((k) => toKind(k)?.type === whole.type);
+      };
       for (;; ) {
         const span = { start: Math.min(...chain.used), end: Math.max(...chain.used) + 1 };
         let next;
@@ -3881,16 +3891,11 @@
         }
         if (!next) {
           const last = steps.length || whose ? looseAt(used, span, lo) : undefined;
-          const whole = toKind(steps[steps.length - 1] ?? "");
-          const within = (a, b) => a < b && toks[b - 1].word === "in" && toks.slice(a, b - 1).every((t) => !t.kind && !t.inMention && ["is", "are", "was", "were"].includes(t.word));
-          const list = last?.step.split(" or ") ?? [];
-          const apart = !!last && (last.start > 0 && (toks[last.start - 1].comma || toks[last.start - 1].breaks) || within(last.end, span.start));
-          const spelt = !!whole && !whole.kinds && list.length > 1 && apart && namesPeople(last.step) && list.every((k) => toKind(k)?.type === whole.type);
-          if (last && !spelt)
+          if (last && !spellsOut(last, span.start))
             steps.push(last.step);
           return asksFor(steps);
         }
-        if (next.before)
+        if (next.before && !spellsOut(next.before, span.start))
           steps.push(next.before.step);
         chain = next.chain;
         steps.push(...chain.steps);
@@ -3900,13 +3905,26 @@
     };
     const names = r.people.map((m) => m.character.name).join(", ");
     if (r.people.length >= 2) {
-      if (!cue)
-        return;
       const used = new Set;
       r.mentions.forEach((m) => {
         for (let k = m.start;k < m.end; k++)
           used.add(k);
       });
+      if (!cue) {
+        const open = opening(toks);
+        if (!open.sure || r.mentions.some((m) => m.possessive))
+          return;
+        let k = open.at + 1;
+        if (toks[open.at].word === "who")
+          while (toks[k] && !toks[k].kind && !toks[k].inMention && (["are", "were"].includes(toks[k].word) || ARTICLES.has(toks[k].word)))
+            k++;
+        else if (toks[open.at].word !== "which")
+          return;
+        const p = phrases.find((x) => x.start === k);
+        if (!p || k === open.at + 1 && toks[open.at].word === "who" || !namesPeople(p.text) || !several(p.text) || p.possessive || inflected(p.text))
+          return;
+        return call(names, [sided(toks, p.text, undefined, p.start)], "common");
+      }
       const together = { start: Math.min(...r.mentions.map((m) => m.start)), end: Math.max(...r.mentions.map((m) => m.end)) };
       const lo = asked(toks, phrases.filter((p) => !used.has(p.start)))[0]?.start ?? 0;
       const step = looseAt(used, cue.show === "common" ? together : undefined, lo)?.step;

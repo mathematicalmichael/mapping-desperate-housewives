@@ -112,4 +112,11 @@ describe("a role said of the person named asks for the other end", () => {
     // A role with another end is answered.
     expect(routeByRules(kg, "whose mother did Gus work for")).toEqual(follow({ start: "Gus", steps: "boss, children" }));
   });
+
+  test("\"whose\" straight after the people spoken of says the role is theirs to have", () => {
+    // "Fay was whose boss" has "was" between; here nothing stands between, and the role names the other end.
+    expect(routeByRules(kg, "list each villain whose victim count is zero")).toEqual(follow({ start: "antagonist", steps: "victim", show: "none" }));
+    expect(routeByRules(kg, "list each villain whose employee count is zero")).toEqual(follow({ start: "antagonist", steps: "employee", show: "none" }));
+    expect(routeByRules(kg, "name the kids whose number of employees is zero")).toEqual(follow({ start: "child", steps: "employees", show: "none" }));
+  });
 });

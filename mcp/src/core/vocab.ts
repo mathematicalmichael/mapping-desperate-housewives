@@ -613,8 +613,9 @@ const OF_A_NOUN = (() => {
   }
   const plural = (n: string) => (n.endsWith("fe") ? n.slice(0, -2) + "ves" : n.endsWith("f") ? n.slice(0, -1) + "ves" : n.endsWith("y") ? n.slice(0, -1) + "ies" : n + "s");
   const either = (xs: string[]) => xs.map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+")).join("|");
-  // The forms of a verb the schema lists, and the regular ones it leaves out ("taking").
-  const forms = (v: string) => [v, `${v}s`, `${v}ing`, ...(v.endsWith("e") ? [`${v.slice(0, -1)}ing`] : [])];
+  // The forms of a verb the schema lists, and the regular ones it leaves out ("taking",
+  // "caused": a phrase is listed once for a stem, so a regular past is not listed).
+  const forms = (v: string) => [v, `${v}s`, `${v}ing`, ...(v.endsWith("e") ? [`${v.slice(0, -1)}ing`, `${v}d`] : [`${v}ed`])];
   return [...by].map(([noun, verbs]) => ({ noun, N: either([noun, plural(noun)]), plurals: either([plural(noun)]), V: either([...new Set([...verbs].flatMap(forms))].sort((a, b) => b.length - a.length)) }));
 })();
 /** An owner as the object of a verb, and as the subject of one. */

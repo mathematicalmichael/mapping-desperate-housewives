@@ -18,6 +18,11 @@ describe("a verb phrase that ends in \"the ... of\" is written in the schema's o
     ["someone whose life was taken by Fay", "someone who was taken the life of by Fay"],
     ["the kids' lives were taken by whom", "the kids were taken the life of by whom"],
     ["which people had their lives taken by Fay", "which people were taken the life of by Fay"],
+    // A regular verb's past is not listed in the schema (a phrase is listed once for a stem) and is a form of it all the same.
+    ["whose death did Fay cause", "whom did Fay cause the death of"],
+    ["someone whose death was caused by Fay", "someone who was caused the death of by Fay"],
+    ["who caused the deaths of her friends", "who caused the death of her friends"],
+    ["who caused Ben Vale's death", "who caused the death of Ben Vale"],
     // Not the verb with another object, not another noun, and not a role's phrase.
     ["who took a long look at Ben Vale's life", "who took a long look at Ben Vale's life"],
     ["who took Ben Vale's car", "who took Ben Vale's car"],
@@ -437,6 +442,18 @@ describe("how a word of the schema is read", () => {
     expect(routeByRules(kg, "who has Fay Brook slain")).toEqual(of("Fay Brook", "victims"));
     expect(routeByRules(kg, "who is Fay Brook killing")).toEqual(of("Fay Brook", "victims"));
   });
+
+  test("an adjective in -ble after \"be\" is no passive: it is said of the one who did it", () => {
+    expect(routeByRules(kg, "who is responsible for the death of Ben Vale")).toEqual(of("Ben Vale", "killed by"));
+    expect(routeByRules(kg, "who was Fay Brook responsible for the death of")).toEqual(of("Fay Brook", "victims"));
+    expect(routeByRules(kg, "Fay Brook is responsible for the death of whom")).toEqual(of("Fay Brook", "victims"));
+    expect(routeByRules(kg, "who is responsible for the deaths of Ada Vale's friends")).toEqual([{ name: "follow_relationships", arguments: { start: "Ada Vale", steps: "friends, killed by" } }]);
+    expect(routeByRules(kg, "who was responsible for the deaths of the most people")).toEqual([{ name: "follow_relationships", arguments: { steps: "victims", show: "rank" } }]);
+    expect(routeByRules(kg, "which of the villains is responsible for the death of no one")).toEqual([{ name: "follow_relationships", arguments: { start: "antagonist", steps: "victims", show: "none" } }]);
+    // Nor is a form in -ing, and a participle still is.
+    expect(routeByRules(kg, "who was killing the most people")).toEqual([{ name: "follow_relationships", arguments: { steps: "victims", show: "rank" } }]);
+    expect(routeByRules(kg, "who was killed by the most people")).toEqual([{ name: "follow_relationships", arguments: { steps: "killed by", show: "rank" } }]);
+  });
 });
 
 describe("routeByRules: chains, counts, rankings and comparisons", () => {
@@ -687,6 +704,17 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["who took the lives of Ada Vale's friends", form({ start: "Ada Vale", steps: "friends, killed by" })],
     ["who dated someone whose life was taken by Fay Brook", form({ start: "Fay Brook", steps: "victims, dated" })],
     ["which people had their lives taken by a friend of Ada Vale", form({ start: "Ada Vale", steps: "friend, victims" })],
+    // a list of kinds of the type just said, set off by punctuation, spells that type out before "they" too, and is no step
+    ["Think of everyone Ada Vale had a job with, bosses and colleagues alike. How many siblings do they have?", form({ start: "Ada Vale", steps: "job, siblings", show: "count" })],
+    ["Ada Vale's work life: bosses, staff, colleagues. Who are their kids?", form({ start: "Ada Vale", steps: "work, kids" })],
+    ["Ada Vale's family: parents, kids and siblings. How many friends do they have?", form({ start: "Ada Vale", steps: "family, friends", show: "count" })],
+    // not a list of another type, which is a step
+    ["Ada Vale's family, and the bosses and staff of them. Who did they date?", form({ start: "Ada Vale", steps: "family, bosses or staff, date" })],
+    // the same of a regular verb, whose past the schema does not list
+    ["who caused the death of Ben Vale", [{ name: "relationships_of", arguments: { character: "Ben Vale", kind: "killed by" } }]],
+    ["whose death did Fay Brook cause", [{ name: "relationships_of", arguments: { character: "Fay Brook", kind: "victims" } }]],
+    ["whose deaths were caused by a friend of Ada Vale", form({ start: "Ada Vale", steps: "friend, victims" })],
+    ["who caused the deaths of Ada Vale's friends", form({ start: "Ada Vale", steps: "friends, killed by" })],
     // "a villain" of whom a role is said is one of the group: the question asks for the other end of the role
     ["which people had a villain as a former spouse", form({ start: "antagonist", steps: "former spouse" })],
     ["who has a villain for a mother or father", form({ start: "antagonist", steps: "children" })],
@@ -828,6 +856,10 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["who killed the most people", form({ steps: "victims", show: "rank" })],
     ["which kids have the most friends in season 2", form({ start: "child", steps: "friends", show: "rank", seasons: 2 })],
     ["who has the fewest friends", form({ steps: "friends", show: "rank", limit: "all" })],
+    // two people named and people of a kind asked for, in the plural: the ones both have
+    ["which friends do Ada Vale and Fay Brook have", form({ start: "Ada Vale, Fay Brook", steps: "friends", show: "common" })],
+    ["who are the kids Ada Vale and Ben Vale have together", form({ start: "Ada Vale, Ben Vale", steps: "kids", show: "common" })],
+    ["who are the parents of Ada Vale and Ben Vale", form({ start: "Ada Vale, Ben Vale", steps: "parents", show: "common" })],
     ["who has more enemies, Ada or Fay", form({ start: "Ada Vale, Fay Brook", steps: "enemies", show: "rank" })],
     // a word of size said of a number ranks, where "number of" alone counts
     ["which kids have the largest number of friends", form({ start: "child", steps: "friends", show: "rank" })],
