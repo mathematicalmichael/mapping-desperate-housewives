@@ -1409,7 +1409,8 @@ const IS_THERE = [
  *  on record", "are recorded", "who ended up married"; and the phrases that say a thing
  *  again: "as in", "namely". */
 const WAS_SO = [
-  "take|takes|took|taking place", "occur|occurs|occurred|occurring", "come|comes|came|coming about", "on record", "is|are|was|were|be|been recorded|documented|known",
+  "take|takes|took|taking place", "occur|occurs|occurred|occurring", "come|comes|came|coming about", "exist|exists|existed|existing", "on record", "on the books",
+  "is|are|was|were|be|been recorded|documented|known|found", "recorded|documented|found",
   "end|ends|ended|ending up", "wind|winds|wound|winding up", "as in", "namely",
 ];
 /** The whole show, which limits nothing: "across the whole series", "over its entire

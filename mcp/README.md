@@ -145,7 +145,7 @@ So they are classes of phrases, listed in `router.ts` and matched as whole phras
 | The class | Examples | So |
 |---|---|---|
 | only that someone is there: verbs of appearing, and phrases of belonging to a group | "show up", "turn up", "pop up", "feature", "are seen", "are present"; "part of", "members of", "belong to", "count as", "are considered", "make up", "serve as", "act as", "fill the ... role", "play the part of", "the group of" | "which teens turn up in season 3" lists the teens |
-| only that a relationship was so | "took place", "occurred", "on record", "are recorded", "ended up", "as in", "namely" | "which divorces are on record" lists the divorces |
+| only that a relationship was so | "took place", "occurred", "exist", "on record", "on the books", "are recorded", "can be found", "ended up", "as in", "namely" | "which divorces are on record" lists the divorces |
 | the whole show | "across the whole series", "over its entire run", "from beginning to end", "overall", "at any point" | no season is meant |
 | how the seasons named go together | "in either", "in at least one of them", "in one or the other", "inclusive" | several seasons are read as any one of them already |
 | the list itself, or one entry of it | "roster", "lineup", "rundown", "roll call", "tally"; "case", "instance" | "the roster of teens for season 2" lists the teens |

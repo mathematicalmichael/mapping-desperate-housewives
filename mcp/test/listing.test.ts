@@ -31,6 +31,10 @@ describe("words about the list itself name no topic", () => {
     ["who played the part of the villain", characters({ group: "villain" })],
     ["which characters belong to the group of housewives", characters({ group: "housewives" })],
     ["who served time", search("served time")],
+    // Saying only that the relationship is there.
+    ["between which characters did a marriage exist", relationships({ kind: "marriage" })],
+    ["which affairs are on the books", relationships({ kind: "affairs" })],
+    ["which marriages can be found in season 2", relationships({ kind: "marriages", season: 2 })],
     // A preposition or conjunction alone.
     ["who is listed as a villain", characters({ group: "villain" })],
     ["the marriages across seasons 1 to 2", relationships({ kind: "marriages", season: "1-2" })],
