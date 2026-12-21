@@ -16,7 +16,7 @@ import { JOINS_NAMES, respell, strange, type Spelt } from "./spelling.ts";
 import { callTool, trustworthy } from "./tools.ts";
 import type { Character, KnowledgeGraph, ToolCall } from "./types.ts";
 import { SCHEMA, formerOf, wordList } from "./schema.ts";
-import { IN_LAW, actEnds, groupPhraseLength, groupPhrasesJoined, inPeriod, inflected, isStopword, looseSeasonWord, namesAnyKind, namesPeople, otherEnd, ownerPhrasesTurned, phraseLength, phraseWordOnly, rolePhrase, roleWord, seasonsInText, seasonsText, stem, takesKindBefore, tieNamed, toGroup, toKind, unhyphened, words } from "./vocab.ts";
+import { IN_LAW, actEnds, groupPhraseLength, groupPhrasesJoined, inPeriod, inflected, isStopword, looseSeasonWord, namesAnyKind, namesPeople, otherEnd, ownerPhrasesTurned, particlesJoined, phraseLength, phraseWordOnly, rolePhrase, roleWord, seasonsInText, seasonsText, stem, takesKindBefore, tieNamed, toGroup, toKind, unhyphened, words } from "./vocab.ts";
 
 /** The words the rules in this file read by name: declared to the speller, and kept here
  *  to tell them from the words the schema has only inside a phrase. */
@@ -176,7 +176,7 @@ const ASKS = new Set(["who", "whom", "whose", "which", "what", "how"]);
 function read(kg: KnowledgeGraph, typed: string): Reading {
   const spelt = respell(kg, typed);
   // "co-workers" is "coworkers": one word of the vocabulary, not two that it lacks.
-  const question = ownerPhrasesTurned(unhyphened(spelt.text));
+  const question = particlesJoined(ownerPhrasesTurned(unhyphened(spelt.text)));
   const whole = seasonsInText(question);
   const text = groupPhrasesJoined(whole.rest);
   const s = ownSeasons(question) ?? whole;

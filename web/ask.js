@@ -1414,6 +1414,18 @@
     }
     return out;
   }
+  var PARTICLES = new Set(["off", "out", "in", "up", "down", "away", "over"]);
+  var OBJECT_PRONOUN = /^(?:(?:any|all|each|one|some|both|none|either|neither)\s+of\s+)?(?:them|him|her|it|us|me|you)$/i;
+  var PARTICLE_VERBS = SCHEMA.terms.filter((t) => t.subject).flatMap((t) => t.phrases ?? []).map((p) => words(p)).filter((w) => w.length === 2 && PARTICLES.has(w[1]));
+  function particlesJoined(text) {
+    let out = text;
+    for (const [verb, particle] of PARTICLE_VERBS) {
+      const v = verb;
+      const V = [v, `${v}s`, `${v}ing`, ...v.endsWith("e") ? [`${v.slice(0, -1)}ing`, `${v}d`] : [`${v}ed`]].join("|");
+      out = out.replace(new RegExp(`\\b(${V})\\s+((?:[^\\s,.;:?!]+\\s+){0,2}?[^\\s,.;:?!]+)\\s+${particle}\\b`, "gi"), (all, verbForm, object) => OBJECT_PRONOUN.test(object) || object.split(/\s+/).every((w) => /^[A-Z]/.test(w)) ? `${verbForm} ${particle} ${object}` : all);
+    }
+    return out;
+  }
   var IN_LAW = /\b(?:(?:step)?(?:mother|father|sister|brother|son|daughter|parents?)[- ]in[- ]laws?|in-?laws?)\b/gi;
   var ANY_WORDS = ["relationship", "relationships", "connection", "connections", "connected", "tie", "ties", "link", "links", "everyone", "all", "any", "people"];
   var ANY_KIND = new Set(ANY_WORDS.map(stem));
@@ -2998,7 +3010,7 @@
   var ASKS = new Set(["who", "whom", "whose", "which", "what", "how"]);
   function read(kg, typed) {
     const spelt = respell(kg, typed);
-    const question = ownerPhrasesTurned(unhyphened(spelt.text));
+    const question = particlesJoined(ownerPhrasesTurned(unhyphened(spelt.text)));
     const whole = seasonsInText(question);
     const text = groupPhrasesJoined(whole.rest);
     const s = ownSeasons(question) ?? whole;

@@ -8,4 +8,4 @@ export { evidenceLine, relationshipHead, renderResult, seasonRange } from "./ren
 export { routeByRules, routeWithModel, RULES, type Routed } from "./router.ts";
 export { searchRelationships } from "./search.ts";
 export { callTool, mcpTools, needleTools, TOOLS, trustworthy, type ToolDef } from "./tools.ts";
-export { ownerPhrasesTurned, seasonsInText, seasonsText, toGroup, toKind, toSeason, toSeasons } from "./vocab.ts";
+export { ownerPhrasesTurned, particlesJoined, seasonsInText, seasonsText, toGroup, toKind, toSeason, toSeasons } from "./vocab.ts";
