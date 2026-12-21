@@ -1,0 +1,72 @@
+{"form": "u-common-026", "style": "plain", "q": "Which people have ties to both Paul Young and Noah Taylor?", "spans": {"people": ["Paul Young", "Noah Taylor"], "cue": "both"}}
+{"form": "u-common-026", "style": "chatty", "q": "I feel like the same few names keep coming up around Paul Young and around Noah Taylor. who's linked to the two of them?", "spans": {"people": ["Paul Young", "Noah Taylor"], "cue": "the two of them"}}
+{"form": "u-common-026", "style": "terse", "q": "paul young noah taylor common connections", "spans": {"people": ["paul young", "noah taylor"], "cue": "common"}}
+{"form": "u-common-026", "style": "reworded", "q": "Who is connected, in whatever way, to Paul Young as well as to Noah Taylor?", "spans": {"people": ["Paul Young", "Noah Taylor"], "cue": "as well as"}}
+{"form": "u-common-026", "style": "casual-names", "q": "who do paul and noah have in common", "spans": {"people": ["paul", "noah"], "cue": "in common"}}
+{"form": "u-common-026", "style": "free", "q": "Show me everyone Paul Young and Noah Taylor share a connection with.", "spans": {"people": ["Paul Young", "Noah Taylor"], "cue": "share"}}
+{"form": "u-common-036", "style": "plain", "q": "Who do Ben Faulkner and Carlos Solis have in common?", "spans": {"people": ["Ben Faulkner", "Carlos Solis"], "cue": "in common"}}
+{"form": "u-common-036", "style": "chatty", "q": "ok these two don't obviously overlap, but I'd like to know who is tied to both Ben Faulkner and Carlos Solis in some way", "spans": {"people": ["Ben Faulkner", "Carlos Solis"], "cue": "both"}}
+{"form": "u-common-036", "style": "terse", "q": "ben faulkner carlos solis mutual connections", "spans": {"people": ["ben faulkner", "carlos solis"], "cue": "mutual"}}
+{"form": "u-common-036", "style": "reworded", "q": "Which people are linked to each of Ben Faulkner and Carlos Solis?", "spans": {"people": ["Ben Faulkner", "Carlos Solis"], "cue": "each of"}}
+{"form": "u-common-036", "style": "casual-names", "q": "who do ben and mr solis share a link with", "spans": {"people": ["ben", "mr solis"], "cue": "share"}}
+{"form": "u-common-036", "style": "free", "q": "Find the overlap between Ben Faulkner's connections and Carlos Solis's.", "spans": {"people": ["Ben Faulkner", "Carlos Solis"], "cue": "overlap"}}
+{"form": "u-common-061", "style": "plain", "q": "Which people are connected to Julie Mayer and Edie Britt both?", "spans": {"people": ["Julie Mayer", "Edie Britt"], "cue": "both"}}
+{"form": "u-common-061", "style": "chatty", "q": "there's a lot of shared history on that street, so tell me, who's got some kind of tie to Julie Mayer and ALSO to Edie Britt?", "spans": {"people": ["Julie Mayer", "Edie Britt"], "cue": "ALSO"}}
+{"form": "u-common-061", "style": "terse", "q": "julie mayer edie britt connections overlap", "spans": {"people": ["julie mayer", "edie britt"], "cue": "overlap"}}
+{"form": "u-common-061", "style": "reworded", "q": "Who figures among the connections of Julie Mayer and of Edie Britt at once?", "spans": {"people": ["Julie Mayer", "Edie Britt"], "cue": "at once"}}
+{"form": "u-common-061", "style": "casual-names", "q": "who do julie and edie have in common", "spans": {"people": ["julie", "edie"], "cue": "in common"}}
+{"form": "u-common-061", "style": "free", "q": "Julie Mayer, Edie Britt: the people they are mutually connected to, please.", "spans": {"people": ["Julie Mayer", "Edie Britt"], "cue": "mutually"}}
+{"form": "u-common-069", "style": "plain", "q": "Which family members do Danielle Van de Kamp and Sam Allen share in seasons 4 and 6?", "spans": {"people": ["Danielle Van de Kamp", "Sam Allen"], "steps": ["family members"], "seasons": "seasons 4 and 6", "cue": "share"}}
+{"form": "u-common-069", "style": "chatty", "q": "weird combo of seasons, I know, but in season 4 or season 6, who is related to Danielle Van de Kamp and to Sam Allen as well?", "spans": {"people": ["Danielle Van de Kamp", "Sam Allen"], "steps": ["related to"], "seasons": "season 4 or season 6", "cue": "as well"}}
+{"form": "u-common-069", "style": "terse", "q": "danielle van de kamp sam allen common relatives s4 s6", "spans": {"people": ["danielle van de kamp", "sam allen"], "steps": ["relatives"], "seasons": "s4 s6", "cue": "common"}}
+{"form": "u-common-069", "style": "reworded", "q": "Who counted as kin to Danielle Van de Kamp and Sam Allen alike during the fourth and sixth seasons?", "spans": {"people": ["Danielle Van de Kamp", "Sam Allen"], "steps": ["kin to"], "seasons": "the fourth and sixth seasons", "cue": "alike"}}
+{"form": "u-common-069", "style": "casual-names", "q": "who's family to both danielle katz and sam allen in s4 and s6", "spans": {"people": ["danielle katz", "sam allen"], "steps": ["family to"], "seasons": "s4 and s6", "cue": "both"}}
+{"form": "u-common-069", "style": "free", "q": "Seasons 4 and 6 only: take Danielle Van de Kamp's family and Sam Allen's family, and tell me who overlaps.", "spans": {"people": ["Danielle Van de Kamp", "Sam Allen"], "steps": ["family"], "seasons": "Seasons 4 and 6", "cue": "overlaps"}}
+{"form": "u-common-076", "style": "plain", "q": "Who is linked to Zach Young as well as Ana Solis?", "spans": {"people": ["Zach Young", "Ana Solis"], "cue": "as well as"}}
+{"form": "u-common-076", "style": "chatty", "q": "I wouldn't have put these two in the same sentence, but who do Zach Young and Ana Solis have in common, connection-wise?", "spans": {"people": ["Zach Young", "Ana Solis"], "cue": "in common"}}
+{"form": "u-common-076", "style": "terse", "q": "zach young ana solis mutual", "spans": {"people": ["zach young", "ana solis"], "cue": "mutual"}}
+{"form": "u-common-076", "style": "reworded", "q": "Which people have some relationship with Zach Young and with Ana Solis too?", "spans": {"people": ["Zach Young", "Ana Solis"], "cue": "too"}}
+{"form": "u-common-076", "style": "casual-names", "q": "who do zachary and ana both have ties to", "spans": {"people": ["zachary", "ana"], "cue": "both"}}
+{"form": "u-common-076", "style": "free", "q": "Name anyone that Zach Young's circle and Ana Solis's circle share.", "spans": {"people": ["Zach Young", "Ana Solis"], "cue": "share"}}
+{"form": "u-common-087", "style": "plain", "q": "Who is related to both Caleb Applewhite and Renee Perry?", "spans": {"people": ["Caleb Applewhite", "Renee Perry"], "steps": ["related to"], "cue": "both"}}
+{"form": "u-common-087", "style": "chatty", "q": "I doubt there's much, but humor me: what relatives would Caleb Applewhite and Renee Perry have in common?", "spans": {"people": ["Caleb Applewhite", "Renee Perry"], "steps": ["relatives"], "cue": "in common"}}
+{"form": "u-common-087", "style": "terse", "q": "caleb applewhite renee perry shared family", "spans": {"people": ["caleb applewhite", "renee perry"], "steps": ["family"], "cue": "shared"}}
+{"form": "u-common-087", "style": "reworded", "q": "Which people belong to the families of Caleb Applewhite and Renee Perry alike?", "spans": {"people": ["Caleb Applewhite", "Renee Perry"], "steps": ["families"], "cue": "alike"}}
+{"form": "u-common-087", "style": "casual-names", "q": "which family members do caleb and renee share", "spans": {"people": ["caleb", "renee"], "steps": ["family members"], "cue": "share"}}
+{"form": "u-common-087", "style": "free", "q": "Caleb Applewhite and Renee Perry: mutual kin, list them.", "spans": {"people": ["Caleb Applewhite", "Renee Perry"], "steps": ["kin"], "cue": "mutual"}}
+{"form": "u-common-088", "style": "plain", "q": "In seasons 1 through 7, which people have ties to Porter Scavo as well as Eddie Orlofsky?", "spans": {"people": ["Porter Scavo", "Eddie Orlofsky"], "seasons": "seasons 1 through 7", "cue": "as well as"}}
+{"form": "u-common-088", "style": "chatty", "q": "ok so sticking to everything before season 8, who do Porter Scavo and Eddie Orlofsky have in common?", "spans": {"people": ["Porter Scavo", "Eddie Orlofsky"], "seasons": "before season 8", "cue": "in common"}}
+{"form": "u-common-088", "style": "terse", "q": "porter scavo eddie orlofsky shared connections s1-7", "spans": {"people": ["porter scavo", "eddie orlofsky"], "seasons": "s1-7", "cue": "shared"}}
+{"form": "u-common-088", "style": "reworded", "q": "During the first seven seasons, who was linked to each of Porter Scavo and Eddie Orlofsky?", "spans": {"people": ["Porter Scavo", "Eddie Orlofsky"], "seasons": "the first seven seasons", "cue": "each of"}}
+{"form": "u-common-088", "style": "casual-names", "q": "who are porter and eddie both tied to in seasons 1 to 7", "spans": {"people": ["porter", "eddie"], "seasons": "seasons 1 to 7", "cue": "both"}}
+{"form": "u-common-088", "style": "free", "q": "First seven seasons only. Find the people Porter Scavo and Eddie Orlofsky are mutually connected to.", "spans": {"people": ["Porter Scavo", "Eddie Orlofsky"], "seasons": "First seven seasons", "cue": "mutually"}}
+{"form": "u-common-090", "style": "plain", "q": "Who is a friend of both Zach Young and Edie Britt?", "spans": {"people": ["Zach Young", "Edie Britt"], "steps": ["a friend of"], "cue": "both"}}
+{"form": "u-common-090", "style": "chatty", "q": "odd pair, I know. which friends do Zach Young and Edie Britt share, counting the whole show?", "spans": {"people": ["Zach Young", "Edie Britt"], "steps": ["friends"], "cue": "share"}}
+{"form": "u-common-090", "style": "terse", "q": "zach young edie britt mutual friends", "spans": {"people": ["zach young", "edie britt"], "steps": ["friends"], "cue": "mutual"}}
+{"form": "u-common-090", "style": "reworded", "q": "Which people were on friendly terms with Zach Young and with Edie Britt alike?", "spans": {"people": ["Zach Young", "Edie Britt"], "steps": ["on friendly terms with"], "cue": "alike"}}
+{"form": "u-common-090", "style": "casual-names", "q": "which pals do zachary and edie have in common", "spans": {"people": ["zachary", "edie"], "steps": ["pals"], "cue": "in common"}}
+{"form": "u-common-090", "style": "free", "q": "Zach Young has friends, so does Edie Britt. Who's the overlap?", "spans": {"people": ["Zach Young", "Edie Britt"], "steps": ["friends"], "cue": "overlap"}}
+{"form": "u-pair-030", "style": "plain", "q": "What is the relationship between Anne Schilling and Lynette Scavo?", "spans": {"people": ["Anne Schilling", "Lynette Scavo"]}}
+{"form": "u-pair-030", "style": "chatty", "q": "I've forgotten the backstory completely, so what's the deal with Anne Schilling and Lynette Scavo, how do they know each other?", "spans": {"people": ["Anne Schilling", "Lynette Scavo"]}}
+{"form": "u-pair-030", "style": "terse", "q": "anne schilling lynette scavo relationship", "spans": {"people": ["anne schilling", "lynette scavo"]}}
+{"form": "u-pair-030", "style": "reworded", "q": "In what way is Anne Schilling tied to Lynette Scavo?", "spans": {"people": ["Anne Schilling", "Lynette Scavo"]}}
+{"form": "u-pair-030", "style": "casual-names", "q": "what's the link between mrs schilling and lynette", "spans": {"people": ["mrs schilling", "lynette"]}}
+{"form": "u-pair-030", "style": "free", "q": "Anne Schilling. Lynette Scavo. What are they to each other?", "spans": {"people": ["Anne Schilling", "Lynette Scavo"]}}
+{"form": "u-pair-044", "style": "plain", "q": "How do Lynette Scavo and Mary Alice Young know each other?", "spans": {"people": ["Lynette Scavo", "Mary Alice Young"]}}
+{"form": "u-pair-044", "style": "chatty", "q": "ok so the narrator, Mary Alice Young, and Lynette Scavo: remind me what the connection between those two actually is?", "spans": {"people": ["Lynette Scavo", "Mary Alice Young"]}}
+{"form": "u-pair-044", "style": "terse", "q": "lynette scavo mary alice young connection", "spans": {"people": ["lynette scavo", "mary alice young"]}}
+{"form": "u-pair-044", "style": "reworded", "q": "What links Lynette Scavo with Mary Alice Young?", "spans": {"people": ["Lynette Scavo", "Mary Alice Young"]}}
+{"form": "u-pair-044", "style": "casual-names", "q": "what were lynette and mary-alice to one another", "spans": {"people": ["lynette", "mary-alice"]}}
+{"form": "u-pair-044", "style": "free", "q": "Tell me every tie on record between Lynette Scavo and Mary Alice Young.", "spans": {"people": ["Lynette Scavo", "Mary Alice Young"]}}
+{"form": "u-pair-070", "style": "plain", "q": "What connects Marisa Sanchez and Claudia Sanchez?", "spans": {"people": ["Marisa Sanchez", "Claudia Sanchez"]}}
+{"form": "u-pair-070", "style": "chatty", "q": "they share a surname so I assume something's going on, but what exactly is Marisa Sanchez to Claudia Sanchez?", "spans": {"people": ["Marisa Sanchez", "Claudia Sanchez"]}}
+{"form": "u-pair-070", "style": "terse", "q": "marisa sanchez claudia sanchez how connected", "spans": {"people": ["marisa sanchez", "claudia sanchez"]}}
+{"form": "u-pair-070", "style": "reworded", "q": "By what relationship are Marisa Sanchez and Claudia Sanchez bound to one another?", "spans": {"people": ["Marisa Sanchez", "Claudia Sanchez"]}}
+{"form": "u-pair-070", "style": "casual-names", "q": "whats the connection between marisa and claudia", "spans": {"people": ["marisa", "claudia"]}}
+{"form": "u-pair-070", "style": "free", "q": "Look up Marisa Sanchez and Claudia Sanchez for me. What's the relationship there?", "spans": {"people": ["Marisa Sanchez", "Claudia Sanchez"]}}
+{"form": "u-pair-072", "style": "plain", "q": "What ties are there between Orson Hodge and Katherine Mayfair?", "spans": {"people": ["Orson Hodge", "Katherine Mayfair"]}}
+{"form": "u-pair-072", "style": "chatty", "q": "these two share a fair bit of screen time later on, so how exactly are Orson Hodge and Katherine Mayfair linked?", "spans": {"people": ["Orson Hodge", "Katherine Mayfair"]}}
+{"form": "u-pair-072", "style": "terse", "q": "orson hodge katherine mayfair ties", "spans": {"people": ["orson hodge", "katherine mayfair"]}}
+{"form": "u-pair-072", "style": "reworded", "q": "Which relationships exist directly between Orson Hodge and Katherine Mayfair?", "spans": {"people": ["Orson Hodge", "Katherine Mayfair"]}}
+{"form": "u-pair-072", "style": "casual-names", "q": "how do orson and kathy know each other", "spans": {"people": ["orson", "kathy"]}}
+{"form": "u-pair-072", "style": "free", "q": "Orson Hodge and Katherine Mayfair, what's the story between them?", "spans": {"people": ["Orson Hodge", "Katherine Mayfair"]}}

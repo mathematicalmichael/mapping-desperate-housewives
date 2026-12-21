@@ -1,0 +1,72 @@
+{"form": "u-kin-031", "style": "plain", "q": "Who are Carolyn Bigsby's relatives by marriage?", "spans": {"people": ["Carolyn Bigsby"], "steps": ["relatives by marriage"]}}
+{"form": "u-kin-031", "style": "chatty", "q": "so I'm filling in a family tree, and I need to know who Carolyn Bigsby's in-laws are?", "spans": {"people": ["Carolyn Bigsby"], "steps": ["in-laws"]}}
+{"form": "u-kin-031", "style": "terse", "q": "carolyn bigsby in-laws", "spans": {"people": ["carolyn bigsby"], "steps": ["in-laws"]}}
+{"form": "u-kin-031", "style": "reworded", "q": "Which people are related by marriage to Carolyn Bigsby?", "spans": {"people": ["Carolyn Bigsby"], "steps": ["related by marriage to"]}}
+{"form": "u-kin-031", "style": "casual-names", "q": "who are Mrs. Bigsby's in laws?", "spans": {"people": ["Mrs. Bigsby"], "steps": ["in laws"]}}
+{"form": "u-kin-031", "style": "free", "q": "Mother-in-law, brother-in-law, that sort of thing: who has Carolyn Bigsby got?", "spans": {"people": ["Carolyn Bigsby"], "steps": ["Mother-in-law, brother-in-law"]}}
+{"form": "u-kin-036", "style": "plain", "q": "Who are Karen McCluskey's grandkids?", "spans": {"people": ["Karen McCluskey"], "steps": ["grandkids"]}}
+{"form": "u-kin-036", "style": "chatty", "q": "she's a grandma figure to half the lane, but who are the actual grandchildren of Karen McCluskey?", "spans": {"people": ["Karen McCluskey"], "steps": ["grandchildren of"]}}
+{"form": "u-kin-036", "style": "terse", "q": "karen mccluskey grandchildren", "spans": {"people": ["karen mccluskey"], "steps": ["grandchildren"]}}
+{"form": "u-kin-036", "style": "reworded", "q": "Which people have Karen McCluskey as a grandmother?", "spans": {"people": ["Karen McCluskey"], "steps": ["as a grandmother"]}}
+{"form": "u-kin-036", "style": "casual-names", "q": "who are McCluskey's grandchildren?", "spans": {"people": ["McCluskey"], "steps": ["grandchildren"]}}
+{"form": "u-kin-036", "style": "free", "q": "hey google, karen mccluskey's grandsons and granddaughters, who are they", "spans": {"people": ["karen mccluskey"], "steps": ["grandsons and granddaughters"]}}
+{"form": "u-kin-042", "style": "plain", "q": "Which in-laws does Trip Weston have?", "spans": {"people": ["Trip Weston"], "steps": ["in-laws"]}}
+{"form": "u-kin-042", "style": "chatty", "q": "he turns up late in the run, so I never worked this out, who did Trip Weston pick up as family by marriage?", "spans": {"people": ["Trip Weston"], "steps": ["family by marriage"]}}
+{"form": "u-kin-042", "style": "terse", "q": "trip weston relatives by marriage", "spans": {"people": ["trip weston"], "steps": ["relatives by marriage"]}}
+{"form": "u-kin-042", "style": "reworded", "q": "Who counts as kin by marriage to Trip Weston?", "spans": {"people": ["Trip Weston"], "steps": ["kin by marriage to"]}}
+{"form": "u-kin-042", "style": "casual-names", "q": "who are trip's inlaws?", "spans": {"people": ["trip"], "steps": ["inlaws"]}}
+{"form": "u-kin-042", "style": "free", "q": "Trip Weston's in-law side of the family. Who's in it?", "spans": {"people": ["Trip Weston"], "steps": ["in-law"]}}
+{"form": "u-yesno-018", "style": "plain", "q": "Is Juanita Solis related to Gabrielle Solis?", "spans": {"people": ["Juanita Solis", "Gabrielle Solis"], "steps": ["related to"]}}
+{"form": "u-yesno-018", "style": "chatty", "q": "I'm sorting out who belongs to which household, so are Juanita Solis and Gabrielle Solis family?", "spans": {"people": ["Juanita Solis", "Gabrielle Solis"], "steps": ["family"]}}
+{"form": "u-yesno-018", "style": "terse", "q": "are juanita solis and gabrielle solis relatives", "spans": {"people": ["juanita solis", "gabrielle solis"], "steps": ["relatives"]}}
+{"form": "u-yesno-018", "style": "reworded", "q": "Is there a family tie between Gabrielle Solis and Juanita Solis?", "spans": {"people": ["Juanita Solis", "Gabrielle Solis"], "steps": ["family tie"]}}
+{"form": "u-yesno-018", "style": "casual-names", "q": "is juanita any relation to Gaby?", "spans": {"people": ["juanita", "Gaby"], "steps": ["relation to"]}}
+{"form": "u-yesno-018", "style": "free", "q": "Juanita Solis and Gabrielle Solis. Kin or not?", "spans": {"people": ["Juanita Solis", "Gabrielle Solis"], "steps": ["Kin"]}}
+{"form": "u-yesno-021", "style": "plain", "q": "Was Paul Young ever an enemy of Lee McDermott?", "spans": {"people": ["Paul Young", "Lee McDermott"], "steps": ["enemy of"]}}
+{"form": "u-yesno-021", "style": "chatty", "q": "trying to settle an argument with my roommate, did Paul Young and Lee McDermott ever count as foes?", "spans": {"people": ["Paul Young", "Lee McDermott"], "steps": ["foes"]}}
+{"form": "u-yesno-021", "style": "terse", "q": "paul young lee mcdermott enemies yes or no", "spans": {"people": ["paul young", "lee mcdermott"], "steps": ["enemies"]}}
+{"form": "u-yesno-021", "style": "reworded", "q": "Did Lee McDermott and Paul Young ever find themselves at odds with each other?", "spans": {"people": ["Paul Young", "Lee McDermott"], "steps": ["at odds with"]}}
+{"form": "u-yesno-021", "style": "casual-names", "q": "were paul and lee ever in conflict with each other?", "spans": {"people": ["paul", "lee"], "steps": ["in conflict with"]}}
+{"form": "u-yesno-021", "style": "free", "q": "Paul Young vs Lee McDermott: was there ever bad blood?", "spans": {"people": ["Paul Young", "Lee McDermott"], "steps": ["bad blood"]}}
+{"form": "u-yesno-027", "style": "plain", "q": "Were Carlos Solis and Gabrielle Solis married to each other in season 4?", "spans": {"people": ["Carlos Solis", "Gabrielle Solis"], "steps": ["married to"], "seasons": "season 4"}}
+{"form": "u-yesno-027", "style": "chatty", "q": "it's on and off with those two, so in the fourth season specifically, is Carlos Solis the husband of Gabrielle Solis?", "spans": {"people": ["Carlos Solis", "Gabrielle Solis"], "steps": ["husband of"], "seasons": "the fourth season"}}
+{"form": "u-yesno-027", "style": "terse", "q": "carlos solis gabrielle solis married season 4", "spans": {"people": ["carlos solis", "gabrielle solis"], "steps": ["married"], "seasons": "season 4"}}
+{"form": "u-yesno-027", "style": "reworded", "q": "During season four, was Gabrielle Solis the spouse of Carlos Solis?", "spans": {"people": ["Carlos Solis", "Gabrielle Solis"], "steps": ["spouse of"], "seasons": "season four"}}
+{"form": "u-yesno-027", "style": "casual-names", "q": "are carlos and Gabby hitched in s4?", "spans": {"people": ["carlos", "Gabby"], "steps": ["hitched"], "seasons": "s4"}}
+{"form": "u-yesno-027", "style": "free", "q": "Season 4. Carlos Solis and Gabrielle Solis. Husband and wife at that point, yes or no?", "spans": {"people": ["Carlos Solis", "Gabrielle Solis"], "steps": ["Husband and wife"], "seasons": "Season 4"}}
+{"form": "u-yesno-043", "style": "plain", "q": "Was Dave Williams friends with Andrew Van de Kamp in season 5?", "spans": {"people": ["Dave Williams", "Andrew Van de Kamp"], "steps": ["friends with"], "seasons": "season 5"}}
+{"form": "u-yesno-043", "style": "chatty", "q": "this came up in a rewatch thread, were Dave Williams and Andrew Van de Kamp on friendly terms in season five?", "spans": {"people": ["Dave Williams", "Andrew Van de Kamp"], "steps": ["on friendly terms"], "seasons": "season five"}}
+{"form": "u-yesno-043", "style": "terse", "q": "dave williams andrew van de kamp friends s5", "spans": {"people": ["dave williams", "andrew van de kamp"], "steps": ["friends"], "seasons": "s5"}}
+{"form": "u-yesno-043", "style": "reworded", "q": "In the fifth season, did Andrew Van de Kamp count Dave Williams as a friend?", "spans": {"people": ["Dave Williams", "Andrew Van de Kamp"], "steps": ["friend"], "seasons": "the fifth season"}}
+{"form": "u-yesno-043", "style": "casual-names", "q": "is David Dash buddies with andrew in season 5?", "spans": {"people": ["David Dash", "andrew"], "steps": ["buddies with"], "seasons": "season 5"}}
+{"form": "u-yesno-043", "style": "free", "q": "Dave Williams and Andrew Van de Kamp, season 5: pals? Yes or no.", "spans": {"people": ["Dave Williams", "Andrew Van de Kamp"], "steps": ["pals"], "seasons": "season 5"}}
+{"form": "u-yesno-058", "style": "plain", "q": "Was John Rowland married to Chuck Vance in season 1?", "spans": {"people": ["John Rowland", "Chuck Vance"], "steps": ["married to"], "seasons": "season 1"}}
+{"form": "u-yesno-058", "style": "chatty", "q": "ok I'm checking every pairing for a chart I'm making, were John Rowland and Chuck Vance spouses in the first season?", "spans": {"people": ["John Rowland", "Chuck Vance"], "steps": ["spouses"], "seasons": "the first season"}}
+{"form": "u-yesno-058", "style": "terse", "q": "john rowland chuck vance married s1", "spans": {"people": ["john rowland", "chuck vance"], "steps": ["married"], "seasons": "s1"}}
+{"form": "u-yesno-058", "style": "reworded", "q": "During season one, had Chuck Vance wed John Rowland?", "spans": {"people": ["John Rowland", "Chuck Vance"], "steps": ["wed"], "seasons": "season one"}}
+{"form": "u-yesno-058", "style": "casual-names", "q": "were john and Detective Vance husbands in season 1?", "spans": {"people": ["john", "Detective Vance"], "steps": ["husbands"], "seasons": "season 1"}}
+{"form": "u-yesno-058", "style": "free", "q": "Quick check: John Rowland, Chuck Vance, a marriage between them in season 1?", "spans": {"people": ["John Rowland", "Chuck Vance"], "steps": ["marriage"], "seasons": "season 1"}}
+{"form": "u-topic-023", "style": "plain", "q": "Who had an affair with their own ex-spouse?", "spans": {"topic": "affair with their own ex-spouse"}}
+{"form": "u-topic-023", "style": "chatty", "q": "there's a storyline where two exes get back together in secret while both are with other people, who was that again?", "spans": {"topic": "exes get back together in secret"}}
+{"form": "u-topic-023", "style": "terse", "q": "divorced couple secret affair", "spans": {"topic": "secret affair"}}
+{"form": "u-topic-023", "style": "reworded", "q": "Which former husband and wife became lovers again without their current partners knowing?", "spans": {"topic": "became lovers again"}}
+{"form": "u-topic-023", "style": "casual-names", "q": "who was hooking up with their ex on the sly?", "spans": {"topic": "hooking up with their ex"}}
+{"form": "u-topic-023", "style": "free", "q": "Cheating with an ex. Which two did that?", "spans": {"topic": "Cheating with an ex"}}
+{"form": "u-topic-024", "style": "plain", "q": "Which group of friends does the narrator tell the story of?", "spans": {"topic": "narrator"}}
+{"form": "u-topic-024", "style": "chatty", "q": "so the show has that voice from beyond the grave, and I'm wondering which friends the narration is mostly about?", "spans": {"topic": "narration"}}
+{"form": "u-topic-024", "style": "terse", "q": "narrated core group of friends", "spans": {"topic": "narrated"}}
+{"form": "u-topic-024", "style": "reworded", "q": "Around which circle of friends is the story narrated?", "spans": {"topic": "narrated"}}
+{"form": "u-topic-024", "style": "casual-names", "q": "who's in the friend group the voice-over keeps talking about?", "spans": {"topic": "voice-over"}}
+{"form": "u-topic-024", "style": "free", "q": "The storyteller of the series had a close circle. Who was in it?", "spans": {"topic": "storyteller"}}
+{"form": "u-topic-050", "style": "plain", "q": "Who was killed after selling information about where someone was hiding?", "spans": {"topic": "selling information"}}
+{"form": "u-topic-050", "style": "chatty", "q": "I remember somebody giving away a hiding place for money and then getting killed for it, who was involved in that?", "spans": {"topic": "giving away a hiding place"}}
+{"form": "u-topic-050", "style": "terse", "q": "sold hiding place information then killed", "spans": {"topic": "sold hiding place information"}}
+{"form": "u-topic-050", "style": "reworded", "q": "Whose whereabouts were sold to a man who then killed the seller?", "spans": {"topic": "whereabouts were sold"}}
+{"form": "u-topic-050", "style": "casual-names", "q": "who ratted out someone's hideout and got killed for it?", "spans": {"topic": "ratted out"}}
+{"form": "u-topic-050", "style": "free", "q": "Somebody on the show got paid for a tip-off and was killed straight after. What happened there?", "spans": {"topic": "tip-off"}}
+{"form": "u-topic-059", "style": "plain", "q": "Who was framed for attacking a girl?", "spans": {"topic": "framed"}}
+{"form": "u-topic-059", "style": "chatty", "q": "wasn't there a plot where someone gets set up to look like he attacked a girl who'd turned him down, who was in on that?", "spans": {"topic": "set up"}}
+{"form": "u-topic-059", "style": "terse", "q": "framed as attacker storyline", "spans": {"topic": "framed as attacker"}}
+{"form": "u-topic-059", "style": "reworded", "q": "Which character was falsely made out to be an attacker, and by whom?", "spans": {"topic": "falsely made out to be an attacker"}}
+{"form": "u-topic-059", "style": "casual-names", "q": "who got stitched up for an assault they didn't commit?", "spans": {"topic": "stitched up"}}
+{"form": "u-topic-059", "style": "free", "q": "A frame-up over an attack. Who did the framing and who took the fall?", "spans": {"topic": "frame-up"}}

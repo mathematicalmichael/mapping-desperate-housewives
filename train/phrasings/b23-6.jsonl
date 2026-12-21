@@ -1,0 +1,72 @@
+{"form": "u-relationships-017", "style": "plain", "q": "Which characters killed someone in season 4, and who were the victims?", "spans": {"steps": ["killed"], "seasons": "season 4"}}
+{"form": "u-relationships-017", "style": "chatty", "q": "season 4 gets pretty bloody, so remind me, what are all the killings in it?", "spans": {"steps": ["killings"], "seasons": "season 4"}}
+{"form": "u-relationships-017", "style": "terse", "q": "list of kills s4", "spans": {"steps": ["kills"], "seasons": "s4"}}
+{"form": "u-relationships-017", "style": "reworded", "q": "Which characters took another's life in the fourth season, and whose?", "spans": {"steps": ["took another's life"], "seasons": "the fourth season"}}
+{"form": "u-relationships-017", "style": "casual-names", "q": "who got killed by who in season four?", "spans": {"steps": ["killed by"], "seasons": "season four"}}
+{"form": "u-relationships-017", "style": "free", "q": "Killings. Season 4. All of them.", "spans": {"steps": ["Killings"], "seasons": "Season 4"}}
+{"form": "u-relationships-028", "style": "plain", "q": "Which affairs were going on in seasons 4 and 5?", "spans": {"steps": ["affairs"], "seasons": "seasons 4 and 5"}}
+{"form": "u-relationships-028", "style": "chatty", "q": "ok gossip time: over the fourth and fifth seasons, who was having an affair with who?", "spans": {"steps": ["having an affair with"], "seasons": "the fourth and fifth seasons"}}
+{"form": "u-relationships-028", "style": "terse", "q": "all affairs s4 s5", "spans": {"steps": ["affairs"], "seasons": "s4 s5"}}
+{"form": "u-relationships-028", "style": "reworded", "q": "Which pairs of characters were cheating together at some point in season four or five?", "spans": {"steps": ["cheating together"], "seasons": "season four or five"}}
+{"form": "u-relationships-028", "style": "casual-names", "q": "who was sneaking around with who in seasons 4-5?", "spans": {"steps": ["sneaking around with"], "seasons": "seasons 4-5"}}
+{"form": "u-relationships-028", "style": "free", "q": "Every extramarital affair from season 4 or season 5, list them out.", "spans": {"steps": ["affair"], "seasons": "season 4 or season 5"}}
+{"form": "u-kin-005", "style": "plain", "q": "Which characters are grandchildren of Rex Van de Kamp?", "spans": {"people": ["Rex Van de Kamp"], "steps": ["grandchildren"]}}
+{"form": "u-kin-005", "style": "chatty", "q": "I was drawing out a family tree the other day and got stuck: who are Rex Van de Kamp's grandkids?", "spans": {"people": ["Rex Van de Kamp"], "steps": ["grandkids"]}}
+{"form": "u-kin-005", "style": "terse", "q": "rex van de kamp grandchildren", "spans": {"people": ["rex van de kamp"], "steps": ["grandchildren"]}}
+{"form": "u-kin-005", "style": "reworded", "q": "Which characters is Rex Van de Kamp a grandfather to?", "spans": {"people": ["Rex Van de Kamp"], "steps": ["grandfather to"]}}
+{"form": "u-kin-005", "style": "casual-names", "q": "who are rex's grandchildren?", "spans": {"people": ["rex"], "steps": ["grandchildren"]}}
+{"form": "u-kin-005", "style": "free", "q": "Show me the grandsons and granddaughters of Rex Van de Kamp.", "spans": {"people": ["Rex Van de Kamp"], "steps": ["grandsons and granddaughters"]}}
+{"form": "u-kin-025", "style": "plain", "q": "Who are the in-laws of Katherine Mayfair?", "spans": {"people": ["Katherine Mayfair"], "steps": ["in-laws"]}}
+{"form": "u-kin-025", "style": "chatty", "q": "ok I'm trying to pin down the extended family here, who would count as Katherine Mayfair's relatives by marriage?", "spans": {"people": ["Katherine Mayfair"], "steps": ["relatives by marriage"]}}
+{"form": "u-kin-025", "style": "terse", "q": "katherine mayfair in laws", "spans": {"people": ["katherine mayfair"], "steps": ["in laws"]}}
+{"form": "u-kin-025", "style": "reworded", "q": "Which people are Katherine Mayfair's kin through marriage, whether her own or a family member's?", "spans": {"people": ["Katherine Mayfair"], "steps": ["kin through marriage"]}}
+{"form": "u-kin-025", "style": "casual-names", "q": "who are kathy's in-laws?", "spans": {"people": ["kathy"], "steps": ["in-laws"]}}
+{"form": "u-kin-025", "style": "free", "q": "Katherine Mayfair's family by marriage: her spouses' relatives and her relatives' spouses. Who are they?", "spans": {"people": ["Katherine Mayfair"], "steps": ["family by marriage"]}}
+{"form": "u-kin-033", "style": "plain", "q": "Which characters are Edie Britt's in-laws?", "spans": {"people": ["Edie Britt"], "steps": ["in-laws"]}}
+{"form": "u-kin-033", "style": "chatty", "q": "this one's for my family-tree spreadsheet: who does Edie Britt have as in-laws, like her husbands' families or whoever married into hers?", "spans": {"people": ["Edie Britt"], "steps": ["in-laws"]}}
+{"form": "u-kin-033", "style": "terse", "q": "edie britt relatives by marriage", "spans": {"people": ["edie britt"], "steps": ["relatives by marriage"]}}
+{"form": "u-kin-033", "style": "reworded", "q": "Through marriage, hers or a relative's, which people ended up as in-law family to Edie Britt?", "spans": {"people": ["Edie Britt"], "steps": ["in-law family"]}}
+{"form": "u-kin-033", "style": "casual-names", "q": "who are edie's inlaws?", "spans": {"people": ["edie"], "steps": ["inlaws"]}}
+{"form": "u-kin-033", "style": "free", "q": "Edie Britt married into some families and some people married into hers. List all those in-laws.", "spans": {"people": ["Edie Britt"], "steps": ["in-laws"]}}
+{"form": "u-kin-044", "style": "plain", "q": "Which characters does Adam Mayfair have as grandchildren?", "spans": {"people": ["Adam Mayfair"], "steps": ["grandchildren"]}}
+{"form": "u-kin-044", "style": "chatty", "q": "does anyone know, since I can't find it anywhere, who the grandkids of Adam Mayfair would be?", "spans": {"people": ["Adam Mayfair"], "steps": ["grandkids"]}}
+{"form": "u-kin-044", "style": "terse", "q": "grandchildren of adam mayfair", "spans": {"people": ["adam mayfair"], "steps": ["grandchildren"]}}
+{"form": "u-kin-044", "style": "reworded", "q": "Which people are grandsons or granddaughters to Adam Mayfair?", "spans": {"people": ["Adam Mayfair"], "steps": ["grandsons or granddaughters"]}}
+{"form": "u-kin-044", "style": "casual-names", "q": "who are dr. mayfair's grandchildren?", "spans": {"people": ["dr. mayfair"], "steps": ["grandchildren"]}}
+{"form": "u-kin-044", "style": "free", "q": "Adam Mayfair, grandpa to whom?", "spans": {"people": ["Adam Mayfair"], "steps": ["grandpa to"]}}
+{"form": "u-yesno-011", "style": "plain", "q": "Did Dylan Mayfair and Adam Mayfair have an affair?", "spans": {"people": ["Dylan Mayfair", "Adam Mayfair"], "steps": ["have an affair"]}}
+{"form": "u-yesno-011", "style": "chatty", "q": "ok I might be misremembering a storyline, but was there ever an affair between Dylan Mayfair and Adam Mayfair?", "spans": {"people": ["Dylan Mayfair", "Adam Mayfair"], "steps": ["affair"]}}
+{"form": "u-yesno-011", "style": "terse", "q": "dylan mayfair adam mayfair affair yes or no", "spans": {"people": ["dylan mayfair", "adam mayfair"], "steps": ["affair"]}}
+{"form": "u-yesno-011", "style": "reworded", "q": "Is it on record that Dylan Mayfair was ever Adam Mayfair's affair partner?", "spans": {"people": ["Dylan Mayfair", "Adam Mayfair"], "steps": ["affair partner"]}}
+{"form": "u-yesno-011", "style": "casual-names", "q": "did dylan ever have an affair with dr. mayfair?", "spans": {"people": ["dylan", "dr. mayfair"], "steps": ["have an affair with"]}}
+{"form": "u-yesno-011", "style": "free", "q": "True or false: Dylan Mayfair cheated with Adam Mayfair.", "spans": {"people": ["Dylan Mayfair", "Adam Mayfair"], "steps": ["cheated with"]}}
+{"form": "u-yesno-016", "style": "plain", "q": "Was Parker Scavo friends with Karen McCluskey in season 1?", "spans": {"people": ["Parker Scavo", "Karen McCluskey"], "steps": ["friends with"], "seasons": "season 1"}}
+{"form": "u-yesno-016", "style": "chatty", "q": "hey so thinking back to the first season, would you say Parker Scavo and Karen McCluskey were friends at that point?", "spans": {"people": ["Parker Scavo", "Karen McCluskey"], "steps": ["friends"], "seasons": "the first season"}}
+{"form": "u-yesno-016", "style": "terse", "q": "parker scavo karen mccluskey friends s1 yes/no", "spans": {"people": ["parker scavo", "karen mccluskey"], "steps": ["friends"], "seasons": "s1"}}
+{"form": "u-yesno-016", "style": "reworded", "q": "During season one, did a friendship exist between Parker Scavo and Karen McCluskey?", "spans": {"people": ["Parker Scavo", "Karen McCluskey"], "steps": ["friendship"], "seasons": "season one"}}
+{"form": "u-yesno-016", "style": "casual-names", "q": "were parker and mrs. mccluskey pals in season 1?", "spans": {"people": ["parker", "mrs. mccluskey"], "steps": ["pals"], "seasons": "season 1"}}
+{"form": "u-yesno-016", "style": "free", "q": "Season 1. Parker Scavo and Karen McCluskey: buddies or not?", "spans": {"people": ["Parker Scavo", "Karen McCluskey"], "steps": ["buddies"], "seasons": "Season 1"}}
+{"form": "u-yesno-019", "style": "plain", "q": "Were Ben Faulkner and Julie Mayer ever having an affair?", "spans": {"people": ["Ben Faulkner", "Julie Mayer"], "steps": ["having an affair"]}}
+{"form": "u-yesno-019", "style": "chatty", "q": "so I skipped a bunch of episodes and need to check: did Ben Faulkner and Julie Mayer actually carry on an affair at any point?", "spans": {"people": ["Ben Faulkner", "Julie Mayer"], "steps": ["carry on an affair"]}}
+{"form": "u-yesno-019", "style": "terse", "q": "ben faulkner affair with julie mayer true or not", "spans": {"people": ["ben faulkner", "julie mayer"], "steps": ["affair with"]}}
+{"form": "u-yesno-019", "style": "reworded", "q": "Has an affair between Julie Mayer and Ben Faulkner ever been established?", "spans": {"people": ["Ben Faulkner", "Julie Mayer"], "steps": ["affair"]}}
+{"form": "u-yesno-019", "style": "casual-names", "q": "did ben and julie have an affair?", "spans": {"people": ["ben", "julie"], "steps": ["have an affair"]}}
+{"form": "u-yesno-019", "style": "free", "q": "Ben Faulkner sneaking around with Julie Mayer. Did that happen, yes or no?", "spans": {"people": ["Ben Faulkner", "Julie Mayer"], "steps": ["sneaking around with"]}}
+{"form": "u-yesno-024", "style": "plain", "q": "Was Mike Delfino an enemy of Matthew Applewhite?", "spans": {"people": ["Mike Delfino", "Matthew Applewhite"], "steps": ["enemy"]}}
+{"form": "u-yesno-024", "style": "chatty", "q": "ok quick sanity check for my rewatch notes, were Mike Delfino and Matthew Applewhite ever actually enemies, or am I making that up?", "spans": {"people": ["Mike Delfino", "Matthew Applewhite"], "steps": ["enemies"]}}
+{"form": "u-yesno-024", "style": "terse", "q": "mike delfino matthew applewhite enemies or not", "spans": {"people": ["mike delfino", "matthew applewhite"], "steps": ["enemies"]}}
+{"form": "u-yesno-024", "style": "reworded", "q": "Did hostility ever exist between Mike Delfino and Matthew Applewhite, the two counting as foes?", "spans": {"people": ["Mike Delfino", "Matthew Applewhite"], "steps": ["foes"]}}
+{"form": "u-yesno-024", "style": "casual-names", "q": "was mike ever at odds with matthew?", "spans": {"people": ["mike", "matthew"], "steps": ["at odds with"]}}
+{"form": "u-yesno-024", "style": "free", "q": "Mike Delfino versus Matthew Applewhite. Is that a real feud on the show?", "spans": {"people": ["Mike Delfino", "Matthew Applewhite"], "steps": ["feud"]}}
+{"form": "u-yesno-034", "style": "plain", "q": "Has Katherine Mayfair ever dated Mike Delfino?", "spans": {"people": ["Katherine Mayfair", "Mike Delfino"], "steps": ["dated"]}}
+{"form": "u-yesno-034", "style": "chatty", "q": "my sister and I disagree on this one, so did Katherine Mayfair go out with Mike Delfino or not?", "spans": {"people": ["Katherine Mayfair", "Mike Delfino"], "steps": ["go out with"]}}
+{"form": "u-yesno-034", "style": "terse", "q": "did katherine mayfair date mike delfino", "spans": {"people": ["katherine mayfair", "mike delfino"], "steps": ["date"]}}
+{"form": "u-yesno-034", "style": "reworded", "q": "Was Mike Delfino at any time Katherine Mayfair's boyfriend?", "spans": {"people": ["Katherine Mayfair", "Mike Delfino"], "steps": ["boyfriend"]}}
+{"form": "u-yesno-034", "style": "casual-names", "q": "were kathy and mike ever dating?", "spans": {"people": ["kathy", "mike"], "steps": ["dating"]}}
+{"form": "u-yesno-034", "style": "free", "q": "Katherine Mayfair and Mike Delfino, were they ever seeing each other? A simple yes or no will do.", "spans": {"people": ["Katherine Mayfair", "Mike Delfino"], "steps": ["seeing each other"]}}
+{"form": "u-topic-025", "style": "plain", "q": "Who was tricked into selling a house?", "spans": {"topic": "tricked into selling a house"}}
+{"form": "u-topic-025", "style": "chatty", "q": "there's a storyline I only vaguely remember about a shady house sale on the street, what happened there and who was involved?", "spans": {"topic": "house sale"}}
+{"form": "u-topic-025", "style": "terse", "q": "house sale trick neighbors fall out", "spans": {"topic": "house sale trick"}}
+{"form": "u-topic-025", "style": "reworded", "q": "A home changed hands through deceit; between which people did that cause a rift?", "spans": {"topic": "home changed hands through deceit"}}
+{"form": "u-topic-025", "style": "casual-names", "q": "who got conned into giving up their place?", "spans": {"topic": "conned into giving up their place"}}
+{"form": "u-topic-025", "style": "free", "q": "Tell me about the falling-out over a house that got sold under false pretenses.", "spans": {"topic": "house that got sold under false pretenses"}}
