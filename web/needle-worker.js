@@ -13,8 +13,8 @@
     groups: {
       child: "child children kid kids teen teens teenager teenagers son sons daughter daughters",
       antagonist: "antagonist antagonists villain villains baddie baddies bad enemy enemies criminal criminals killer killers",
-      spouse: "spouse spouses husband husbands wife wives partner partners",
-      housewife: "housewife housewives main lead leads protagonist protagonists",
+      spouse: "spouse spouses husband husbands partner partners",
+      housewife: "housewife housewives wife wives main lead leads protagonist protagonists",
       neighbor: "neighbor neighbors neighbour neighbours resident residents",
       romance: "romance romances lover lovers boyfriend boyfriends girlfriend girlfriends",
       family: "family families relative relatives parent parents",
@@ -34,7 +34,8 @@
         type: "family"
       },
       "ex-spouse": {
-        type: "family"
+        type: "family",
+        former: "spouse"
       },
       parent: {
         type: "family",
@@ -189,6 +190,13 @@
       {
         label: "romantic (dating)",
         words: "date dated dating boyfriend girlfriend engaged fiance fiancee",
+        phrases: [
+          "go out with",
+          "goes out with",
+          "going out with",
+          "went out with",
+          "gone out with"
+        ],
         type: "romantic",
         kinds: [
           "dating"
@@ -226,8 +234,20 @@
         mention: "\\bkill|\\bmurder|strangl|\\bshot\\b|\\bshoots?\\b|poison|\\bstab(s|bed)?\\b|\\bdeath\\b|\\bdies\\b|\\bdied\\b|suicide"
       },
       {
+        label: "antagonistic (rival)",
+        words: "rival rivals rivalry",
+        type: "antagonistic",
+        kinds: [
+          "rival"
+        ],
+        pattern: "rival"
+      },
+      {
         label: "antagonistic",
-        words: "enemy enemies rival rivals rivalry feud feuds nemesis antagonist antagonists antagonistic conflict conflicts hate hated hates fight fights fought villain villains blackmail blackmailed threat threatened",
+        words: "enemy enemies feud feuds nemesis antagonist antagonists antagonistic conflict conflicts hate hated hates fight fights fought villain villains blackmail blackmailed threat threatened foe foes adversary adversaries clash clashes clashed",
+        phrases: [
+          "at odds with"
+        ],
         type: "antagonistic"
       },
       {
@@ -331,6 +351,12 @@
       {
         label: "boss",
         words: "boss bosses employer employers",
+        phrases: [
+          "work for",
+          "work under",
+          "hired by",
+          "employed by"
+        ],
         kind: "employer",
         side: "target"
       },
@@ -370,11 +396,17 @@
       {
         label: "killed by",
         words: "killer killers murderer murderers",
+        phrases: [
+          "killed by",
+          "murdered by",
+          "at the hands of"
+        ],
         kind: "killer",
         side: "target"
       }
     ],
     questions: {
+      takes_kind_before: "partner partners",
       whole_kind: "affair affairs cheat cheated cheating fling flings marriage marriages married marry wedding weddings divorce divorces divorced dating dated romance romances romantic murder murders murdered murderer murderers kill killed killing killings victim victims sibling siblings friendship friendships friends rivalry rivalries rival rivals feud feuds family families relatives coworker coworkers colleague colleagues employee employees hired"
     },
     names: {
@@ -401,6 +433,7 @@
   var TYPES = SCHEMA.types;
   var KIND_DEFS = SCHEMA.kinds;
   var DIRECTED_KINDS = Object.keys(SCHEMA.kinds).filter((k) => SCHEMA.kinds[k].directed);
+  var formerOf = (kind) => Object.keys(SCHEMA.kinds).filter((k) => SCHEMA.kinds[k].former === kind);
   var pattern = (source) => source ? new RegExp(source, "i") : undefined;
   var wordList = (s) => s.split(/\s+/).filter(Boolean);
 
@@ -720,6 +753,8 @@
       return t.slice(0, -4);
     if (t.endsWith("ies") || t.endsWith("ied"))
       return t.slice(0, -3) + "y";
+    if (t.endsWith("ings") && t.length > 5)
+      return stem(t.slice(0, -1));
     for (const suf of ["ing", "ed", "es", "s"]) {
       if (t.endsWith(suf) && t.length - suf.length >= 3 && !(suf === "s" && t.endsWith("ss"))) {
         let base = t.slice(0, -suf.length);
@@ -757,6 +792,7 @@
     return;
   }
   var NUM = `(?:\\d+|${CARDINALS.join("|")})`;
+  var ORD = `(?:${ORDINALS.join("|")}|final|last)`;
   var NAME = `${PERIOD.name}s?`;
   var SHORT_LETTER = PERIOD.name[0];
   var num = (s) => /^\d+$/.test(s) ? Number(s) : NUMBER_WORDS[s] ?? NaN;
@@ -766,31 +802,61 @@
       out.push(n);
     return out;
   };
-  var numbersIn = (s) => [...s.matchAll(new RegExp(`\\b${NUM}\\b`, "g"))].map((m) => num(m[0]));
+  var numbersIn = (s) => [...s.matchAll(new RegExp(`\\b(?:${NUM}|${ORD})\\b`, "g"))].map((m) => num(m[0]));
   var SEP = `(?:\\s*,\\s*(?:and\\s+|or\\s+)?|\\s+(?:and|or)\\s+|\\s*&\\s*)`;
+  var THE = `(?:the\\s+)?`;
+  var TO = `(?:to|through|thru|until|till|-|–|—)`;
+  var ONWARD = `onward|onwards|forward|forwards`;
+  var ON = `(?:on|${ONWARD})`;
+  var END = `(?=\\s*(?:[,.?!;:)]|$)|\\s+(?:who|whom|whose|which|what|how|did|does|do|is|are|was|were|has|have|had)\\b)`;
+  var words_ = (min, max) => `(?:[a-z'’-]+\\s+){${min},${max}}?`;
+  var BEFORE_A_PERIOD = [
+    ["no\\s+later\\s+than", "upTo"],
+    ["no\\s+earlier\\s+than", "from"],
+    ["after|later\\s+than|following|beyond", "after"],
+    ["before|prior\\s+to|earlier\\s+than|preceding", "before"],
+    ["since|from|starting(?:\\s+(?:in|with|from))?|beginning(?:\\s+(?:in|with|from))?", "from"],
+    ["until|till|through|thru|up\\s+to|by", "upTo"]
+  ];
   function phraseRules(named) {
     const lead = named ? `${NAME}\\s+` : `(?:${NAME}\\s+)?`;
     const tail = named ? `\\s+${PERIOD.name}s` : `(?:\\s+${NAME})?`;
+    const one = `(?:${lead}(${NUM})|${THE}(${ORD})\\s+${PERIOD.name})`;
     const rx = (src) => new RegExp(src, "g");
     const from = (a) => a > PERIOD.last ? [] : span(a, PERIOD.last);
     const upTo = (a) => a < PERIOD.first ? [] : span(PERIOD.first, a);
+    const ranged = (range, n) => range === "after" ? from(n + 1) : range === "before" ? upTo(n - 1) : range === "from" ? from(n) : upTo(n);
     const rules = [
-      [rx(`\\b(first|last|final)\\s+(${NUM})${tail}\\b`), (m) => {
+      [rx(`\\b(?:every|each|any|all)(?:\\s+of)?(?:\\s+the)?\\s+${NAME}\\b`), () => [], true],
+      [rx(`\\b(first|last|final)\\s+(${NUM})${tail}(?:\\s*[,:]\\s*(?:so\\s+)?(${NUM}(?:${SEP}${NUM})+))?\\b`), (m) => {
         const k = num(m[2]);
-        return !(k >= 1) ? [] : m[1] === "first" ? span(PERIOD.first, PERIOD.first + k - 1) : span(PERIOD.last - k + 1, PERIOD.last);
+        const counted = !(k >= 1) ? [] : m[1] === "first" ? span(PERIOD.first, PERIOD.first + k - 1) : span(PERIOD.last - k + 1, PERIOD.last);
+        return m[3] ? [...counted, ...numbersIn(m[3])] : counted;
       }],
       [rx(`\\b${SHORT_LETTER}(\\d+)\\s*(?:-|–|—|to|through|thru)\\s*${SHORT_LETTER}?(\\d+)\\b`), (m) => span(Number(m[1]), Number(m[2]))],
       [rx(`\\b${SHORT_LETTER}\\d+(?:${SEP}${SHORT_LETTER}?\\d+)+\\b`), (m) => [...m[0].matchAll(/\d+/g)].map((d) => Number(d[0]))],
       [rx(`\\bbetween\\s+${lead}(${NUM})\\s+and\\s+(?:${NAME}\\s+)?(${NUM})\\b`), (m) => span(num(m[1]), num(m[2]))],
-      [rx(`\\b(?:from\\s+)?${lead}(${NUM})\\s*(?:to|through|thru|until|till|-|–|—)\\s*(?:${NAME}\\s+)?(${NUM})\\b`), (m) => span(num(m[1]), num(m[2]))],
-      [rx(`\\b(after|since|before|until|till|through|thru|up\\s+to|by|from|starting)\\s+${lead}(${NUM})(?:\\s+(?:on|onward|onwards))?\\b`), (m) => {
-        const n = num(m[2]);
+      [rx(`\\bbetween\\s+${THE}(${ORD})(?:\\s+${PERIOD.name})?\\s+and\\s+${THE}(${ORD})\\s+${NAME}\\b`), (m) => span(num(m[1]), num(m[2]))],
+      [rx(`\\b(?:from\\s+)?${lead}(${NUM})\\s*${TO}\\s*(?:${NAME}\\s+)?(${NUM})\\b`), (m) => span(num(m[1]), num(m[2]))],
+      [rx(`\\b(?:from\\s+)?${THE}(${ORD})\\s*${TO}\\s*${THE}(${ORD})\\s+${NAME}\\b`), (m) => span(num(m[1]), num(m[2]))],
+      [rx(`\\b(?:from\\s+)?${THE}(${ORD})\\s+${PERIOD.name}\\s*${TO}\\s*${THE}(${ORD})(?:\\s+${PERIOD.name}\\b|${END})`), (m) => span(num(m[1]), num(m[2]))],
+      [rx(`\\b${lead}(${NUM})\\s+(?:through|thru|until|till|up\\s+to)\\s+${words_(1, 6)}${PERIOD.name}\\s+(${NUM})\\b`), (m) => span(num(m[1]), num(m[2]))],
+      [rx(`\\bfrom\\s+${lead}(${NUM})\\s+${words_(0, 3)}to\\s+${words_(0, 6)}${PERIOD.name}\\s+(${NUM})\\b`), (m) => span(num(m[1]), num(m[2]))],
+      [rx(`\\b(?:from\\s+)?${one}\\s+(?:to|through|thru|until|till|up\\s+to)\\s+the\\s+(?:very\\s+)?(?:end|finale|last)\\b`), (m) => from(num(m[1] ?? m[2]))],
+      [rx(`\\b(${BEFORE_A_PERIOD.map(([w]) => w).join("|")})\\s+${one}(\\s+${ON}\\b)?`), (m) => {
         const word = m[1].replace(/\s+/g, " ");
-        return word === "after" ? from(n + 1) : word === "before" ? upTo(n - 1) : ["since", "from", "starting"].includes(word) ? from(n) : upTo(n);
+        const n = num(m[2] ?? m[3]);
+        if (word === "from" && !m[4])
+          return [n];
+        const range = BEFORE_A_PERIOD.find(([w]) => new RegExp(`^(?:${w})$`).test(word))?.[1] ?? "upTo";
+        return ranged(range, n);
       }],
-      [rx(`\\b${lead}(${NUM})\\s+(?:(onward|onwards)|and\\s+(later|after|up|on|onward|onwards|beyond|earlier|before))\\b`), (m) => ["earlier", "before"].includes(m[3] ?? "") ? upTo(num(m[1])) : from(num(m[1]))],
+      [rx(`\\b${one}\\s+(?:(${ONWARD})\\b|(?:and|or)\\s+(later|after|up|on|onward|onwards|beyond|above|earlier|before|below)\\b|on${END})`), (m) => ["earlier", "before", "below"].includes(m[4] ?? "") ? upTo(num(m[1] ?? m[2])) : from(num(m[1] ?? m[2]))],
+      [rx(`\\b${NUM}\\s+${PERIOD.name}s(?:\\s+[a-z]+)?\\s*[,:]\\s*(?:so\\s+)?(${NUM}(?:${SEP}${NUM})+)\\b`), (m) => numbersIn(m[1])],
       named ? [rx(`\\b(?:${PERIOD.name}s\\s+${NUM}(?:${SEP}(?:${NAME}\\s+)?${NUM})+|${PERIOD.name}\\s+${NUM}(?:${SEP}(?:${PERIOD.name}\\s+${NUM}|\\d+))+)\\b`), (m) => numbersIn(m[0])] : [rx(`\\b${lead}${NUM}(?:${SEP}(?:${NAME}\\s+)?${NUM})+\\b`), (m) => numbersIn(m[0])],
-      [rx(`\\b(${ORDINALS.join("|")}|final|last)\\s+${PERIOD.name}\\b`), (m) => [NUMBER_WORDS[m[1]]]],
+      [rx(`\\b${ORD}(?:${SEP}${THE}${ORD})+\\s+${NAME}\\b`), (m) => numbersIn(m[0])],
+      [rx(`\\b${ORD}\\s+${PERIOD.name}(?:${SEP}${THE}${ORD}(?:\\s+${PERIOD.name}\\b|${END}))+`), (m) => numbersIn(m[0])],
+      [rx(`\\b(${ORD})\\s+${PERIOD.name}\\b`), (m) => [NUMBER_WORDS[m[1]]]],
       [rx(`\\b${NAME}\\s+(${NUM})\\b`), (m) => [num(m[1])]],
       [rx(`\\b${SHORT_LETTER}(\\d+)\\b`), (m) => [Number(m[1])]]
     ];
@@ -800,21 +866,24 @@
         const [a, b] = p.split("-").map((x) => Number(x.trim()));
         return span(a, b ?? a);
       })]);
-      rules.push([rx(`^\\s*(${NUM}|${ORDINALS.join("|")}|final|last)\\s*$`), (m) => [num(m[1])]]);
+      rules.push([rx(`^\\s*(${NUM}|${ORD})\\s*$`), (m) => [num(m[1])]]);
     }
     return rules;
   }
   var NAMED_RULES = phraseRules(true);
   var BARE_RULES = phraseRules(false);
+  var LEAVING_OUT = new RegExp(`\\b(?:except(?:\\s+for)?|excluding|other\\s+than|apart\\s+from|aside\\s+from|all\\s+but|besides|outside(?:\\s+of)?|not\\s+counting|leaving\\s+out|ignoring|but\\s+not)\\s+(?:(?:in|for|during)\\s+)?(?:the\\s+)?$`);
   function periodPhrases(text, rules) {
     const t = text.toLowerCase();
     const found = [];
-    for (const [re, read] of rules) {
+    for (const [re, read, every] of rules) {
       re.lastIndex = 0;
       for (let m = re.exec(t);m; m = re.exec(t)) {
-        const [start, end] = [m.index, m.index + m[0].length];
+        const end = m.index + m[0].length;
+        const out = LEAVING_OUT.exec(t.slice(0, m.index));
+        const start = out ? out.index : m.index;
         if (!found.some((f) => start < f.end && end > f.start))
-          found.push({ set: read(m), start, end });
+          found.push({ set: read(m), start, end, ...every ? { every } : {}, ...out ? { out: true } : {} });
         if (m[0] === "")
           re.lastIndex++;
       }
@@ -822,6 +891,14 @@
     return found.sort((a, b) => a.start - b.start);
   }
   var distinctSorted = (xs) => [...new Set(xs)].sort((a, b) => a - b);
+  function periodsOf(found) {
+    const named = found.filter((f) => !f.every && !f.out);
+    const out = new Set(found.filter((f) => f.out && !f.every).flatMap((f) => f.set));
+    if (!named.length && !out.size)
+      return;
+    const base = named.length ? named.flatMap((f) => f.set) : span(PERIOD.first, PERIOD.last);
+    return distinctSorted(base.filter((n) => !out.has(n)));
+  }
   var without = (text, found) => {
     let rest = "";
     let at = 0;
@@ -831,8 +908,9 @@
     }
     return rest + text.slice(at);
   };
+  var UNREAD_BESIDE = `through|thru|until|till|${ONWARD}|later|earlier|prior|except|excluding|besides`;
   function unreadSeasonWords(rest) {
-    const odd = new RegExp(`^(?:[-–—]?\\d+|${SHORT_LETTER}\\d+|${NAME})$`, "i");
+    const odd = new RegExp(`^(?:[-–—]?\\d+|${SHORT_LETTER}\\d+|${NAME}|${UNREAD_BESIDE})$`, "i");
     return rest.split(/\s+/).map((t) => t.replace(/^[^\w–—-]+|[^\w]+$/g, "")).filter((t) => odd.test(t)).join(" ");
   }
   function readSeasons(v) {
@@ -844,7 +922,7 @@
       return { seasons: undefined, unread: "" };
     const found = periodPhrases(v, BARE_RULES);
     if (found.length)
-      return { seasons: distinctSorted(found.flatMap((f) => f.set)), unread: unreadSeasonWords(without(v, found)) };
+      return { seasons: periodsOf(found), unread: unreadSeasonWords(without(v, found)), ...found.every((f) => f.every) ? { every: true } : {} };
     const one = toSeason(v);
     return { seasons: one === undefined ? undefined : [one], unread: "" };
   }
@@ -888,6 +966,27 @@
   for (const [ws, role] of ROLES)
     for (const w of ws.split(" "))
       ROLE_BY_WORD.set(stem(w), role);
+  var ROLE_WORDS = new Set(ROLES.flatMap(([ws]) => ws.split(" ")));
+  var firstWord = (ws) => stem(ws.split(" ")[0]);
+  var PHRASES = [
+    ...SCHEMA.terms.flatMap((t) => (t.phrases ?? []).map((p) => ({ stems: words(p).map(stem), word: firstWord(t.words) }))),
+    ...SCHEMA.roles.flatMap((r, i) => (r.phrases ?? []).map((p) => ({ stems: words(p).map(stem), word: firstWord(r.words), role: ROLES[i][1] })))
+  ].sort((a, b) => b.stems.length - a.stems.length);
+  var phraseAt = (stems, i) => PHRASES.find((p) => p.stems.every((s, k) => stems[i + k] === s));
+  var TAKES_KIND_BEFORE = new Set((SCHEMA.questions.takes_kind_before ?? "").split(/\s+/).filter(Boolean).map(stem));
+  function kindWordAlone(v) {
+    if (typeof v !== "string")
+      return;
+    const said = words(v).filter((w) => !isStopword(w));
+    const word = said.find((w) => TAKES_KIND_BEFORE.has(stem(w)));
+    if (!word || said.some((w) => !TAKES_KIND_BEFORE.has(stem(w)) && KIND_BY_WORD.has(stem(w))))
+      return;
+    const own = SCHEMA.terms.find((t) => t.words.split(" ").some((w) => stem(w) === stem(word)));
+    const listed = own?.words.split(" ") ?? [];
+    const before = listed[listed.findIndex((w) => stem(w) === stem(word)) - 1];
+    const others = [...new Set(SCHEMA.terms.map((t) => t.type))].filter((t) => t !== own?.type);
+    return `"${word}" on its own does not say which kind of relationship. It takes its kind from the word before it${own && before ? `: "${before} ${word}" is ${own.label}` : ""}; other readings are ${others.join(", ")}. Say which.`;
+  }
   var IN_LAW = /\b(?:(?:step)?(?:mother|father|sister|brother|son|daughter|parents?)[- ]in[- ]laws?|in-?laws?)\b/gi;
   var ANY_KIND = new Set(["relationship", "relationships", "connection", "connections", "connected", "tie", "ties", "link", "links", "everyone", "all", "any", "people"].map(stem));
   function toKind(v) {
@@ -896,19 +995,83 @@
     const own = KINDS.find((k) => k.label === v.trim().toLowerCase());
     if (own)
       return { label: own.label, ...own.filter };
-    const text = v.replace(/ex-(husband|wife|spouse)/gi, "ex").replace(IN_LAW, "inlaw").replace(/co-work/gi, "cowork").replace(/\b(kill|murder)\w*\s+by\b/gi, "killer").replace(/\bwork\w*\s+(for|under)\b/gi, "boss").replace(/\b(hired|employed)\s+by\b/gi, "boss");
-    const toks = words(text).map(stem);
-    const content = toks.filter((t) => !isStopword(t));
+    const alternatives = v.split(/,|\/|\b(?:or|and)\b/i).filter((s) => s.trim());
+    if (alternatives.length > 1) {
+      const read = alternatives.map(oneKind).filter((k) => !!k);
+      if (read.length === 1)
+        return read[0];
+      if (read.length > 1) {
+        const lead = v.slice(0, v.indexOf(alternatives[0]) + alternatives[0].length).trim().split(/\s+/).slice(0, -1).join(" ");
+        const each = lead ? alternatives.map((a, i) => oneKind(i ? `${lead} ${a}` : a)).filter((k) => !!k) : [];
+        return together(read) ?? (each.length === read.length ? together(each) : undefined);
+      }
+    }
+    return oneKind(v);
+  }
+  function together(found) {
+    const distinct = found.filter((k, i) => found.findIndex((o) => o.label === k.label) === i);
+    const first = distinct[0];
+    if (distinct.length === 1)
+      return first;
+    if (distinct.some((k) => k.type !== first.type))
+      return;
+    const whole = distinct.find((k) => !k.kinds && !k.pattern);
+    if (whole)
+      return whole;
+    const termOf = (k) => KINDS.find((t) => t.filter.kinds === k.kinds);
+    const term = termOf(first);
+    if (term && distinct.every((k) => termOf(k) === term)) {
+      const filter = { label: term.label, ...term.filter };
+      if (!first.side || distinct.some((k) => k.side !== first.side))
+        return filter;
+      const general = ROLES.map(([, r]) => r).find((r) => !!term.filter.kinds?.includes(r.kind) && r.side === first.side && !r.pattern);
+      return general ? { ...filter, label: `${term.label.split(" (")[0]} (${general.label})`, side: first.side } : undefined;
+    }
+    const plain = (k) => !!k.kinds && !k.side && !k.role && !k.must && !k.derive && k.kinds.every((name) => !DIRECTED_KINDS.includes(name) && oneKind(name)?.kinds === k.kinds);
+    if (!distinct.every(plain))
+      return;
+    const typeLabel = KINDS.find((t) => t.filter.type === first.type && !t.filter.kinds)?.label ?? first.type;
+    const kinds = [...new Set(distinct.flatMap((k) => k.kinds))];
+    const all = (key) => {
+      const sources = distinct.map((k) => k[key]?.source);
+      return sources.every((s) => s) ? { [key]: new RegExp(sources.join("|"), "i") } : {};
+    };
+    return { label: `${typeLabel} (${kinds.join(" or ")})`, type: first.type, kinds, ...all("pattern"), ...all("mention") };
+  }
+  function oneKind(v) {
+    const text = v.replace(IN_LAW, "inlaw").replace(/co-work/gi, "cowork");
+    const toks = [];
+    const stems = words(text).map(stem);
+    for (let i = 0;i < stems.length; i++) {
+      const p = phraseAt(stems, i);
+      toks.push(p ? p.word : stems[i]);
+      if (p)
+        i += p.stems.length - 1;
+    }
+    const content = toks.filter((t) => !isStopword(t)).filter((t, i, all) => !(i > 0 && TAKES_KIND_BEFORE.has(t) && KIND_BY_WORD.has(all[i - 1]) && !TAKES_KIND_BEFORE.has(all[i - 1])));
     if (!content.length)
       return null;
+    if (content.some((t) => TAKES_KIND_BEFORE.has(t)) && !content.some((t) => !TAKES_KIND_BEFORE.has(t) && KIND_BY_WORD.has(t)))
+      return;
     const found = content.map((t) => KIND_BY_WORD.get(t)).filter((k) => !!k);
-    const best = found.find((k) => k.kinds) ?? found[0];
+    let best = found.find((k) => k.kinds) ?? found[0];
     if (!best)
       return content.every((t) => ANY_KIND.has(t)) ? null : undefined;
+    for (const other of found) {
+      if (!other.kinds || other.label === best.label)
+        continue;
+      const ended = (a, b) => a.kinds.every((k) => b.kinds.some((earlier) => formerOf(earlier).includes(k)));
+      if (ended(other, best))
+        best = other;
+      else if (!ended(best, other))
+        return;
+    }
     const roles = content.map((t) => ROLE_BY_WORD.get(t)).filter((r) => !!r && !!best.kinds?.includes(r.kind));
     const role = roles.find((r) => r.pattern) ?? roles[0];
     if (!role)
       return best;
+    if (roles.some((r) => r.side && role.side && r.side !== role.side))
+      return;
     const others = ROLES.map(([, r]) => r).filter((r) => r.kind === role.kind && r.side === role.side && r.label !== role.label && r.pattern).map((r) => r.pattern);
     return {
       ...best,
@@ -922,6 +1085,9 @@
   for (const [g, ws] of GROUPS)
     for (const w of ws.split(" "))
       GROUP_BY_WORD.set(stem(w), g);
+  var KIND_WORDS = KINDS.flatMap((k) => k.words.split(" "));
+  var PLAIN_FORMS = new Set(KIND_WORDS.filter((w) => !/(ed|ings?)$/.test(w)).map(stem));
+  var VERB_STEMS = new Set(KIND_WORDS.filter((w) => /(ed|ing)$/.test(w)).map(stem).filter((w) => PLAIN_FORMS.has(w)));
   function toGroup(v, known = []) {
     if (typeof v !== "string")
       return;
@@ -1133,7 +1299,9 @@
   function seasonArg(v, notes, misread) {
     if (v === undefined || v === null || v === "")
       return;
-    const { seasons: s, unread } = readSeasons(v);
+    const { seasons: s, unread, every } = readSeasons(v);
+    if (every && !unread)
+      return;
     if (!s?.length || !s.every(inPeriod)) {
       misread.push("season");
       notes.push(`Season ${JSON.stringify(v)} is not one of ${PERIOD.first} to ${PERIOD.last}, so all seasons are shown.`);
@@ -1221,7 +1389,10 @@
     let rels = (kg.edgesOf.get(c.id) ?? []).filter((r) => during(seasons, r.seasons));
     if (!kind)
       return { rels, found: [] };
-    rels = applyKind(kg, rels, kind, c.id, notes, strict);
+    const ended = seasons === undefined ? (kind.kinds ?? []).flatMap(formerOf).filter((k) => !kind.kinds.includes(k)) : [];
+    rels = applyKind(kg, rels, ended.length ? { ...kind, kinds: [...kind.kinds, ...ended] } : kind, c.id, notes, strict);
+    if (rels.some((r) => r.kind && ended.includes(r.kind)))
+      notes.push(`No ${PERIOD.name} was asked for, so the ones recorded as ended are counted too (${ended.join(", ")}).`);
     if (!kind.derive)
       return { rels, found: [] };
     if (kind.derive === "grandparent" || kind.derive === "grandchild") {
@@ -1255,7 +1426,7 @@
       understood.kind = kind.label;
     } else if (kind === undefined) {
       misread.push("kind");
-      notes.push(`"${String(args.kind)}" is not a kind of relationship I recognise, so every kind is shown.`);
+      notes.push(kindWordAlone(args.kind) ?? `"${String(args.kind)}" is not a kind of relationship I recognise, so every kind is shown.`);
     }
     const { rels, found } = tiesOf(kg, c, kind ?? null, season, notes);
     const other = (r) => r.source === c.id ? r.target : r.source;
@@ -1470,7 +1641,7 @@
       return result(tool, {
         ok: false,
         summary: `"${String(args.kind)}" is not a kind of relationship I recognise.`,
-        notes: ["Kinds: married, divorced, parents, siblings, in-laws, dating, affairs, friends, neighbors, rivals, enemies, killed, employers, coworkers; or a type: family, romantic, antagonistic, employment."],
+        notes: [...kindWordAlone(args.kind) ? [kindWordAlone(args.kind)] : [], "Kinds: married, divorced, parents, siblings, in-laws, dating, affairs, friends, neighbors, rivals, enemies, killed, employers, coworkers; or a type: family, romantic, antagonistic, employment."],
         misread: ["kind"]
       });
     }
@@ -1692,7 +1863,7 @@
     understood.start = start.said;
     const given = stepsOf(args.steps);
     if (typeof given === "string") {
-      return fail(`"${given}" is not a kind of relationship I recognise.`, "steps", ["Steps are kind words in order, separated by commas: married, kids, parents, siblings, affair, dating, friends, enemies, victims, killed by, boss, employees, coworkers, family, romantic, work; or any."]);
+      return fail(`"${given}" is not a kind of relationship I recognise.`, "steps", [...kindWordAlone(given) ? [kindWordAlone(given)] : [], "Steps are kind words in order, separated by commas: married, kids, parents, siblings, affair, dating, friends, enemies, victims, killed by, boss, employees, coworkers, family, romantic, work; or any."]);
     }
     let show = "list";
     if (args.show !== undefined && args.show !== null && args.show !== "") {
@@ -1755,6 +1926,9 @@
       const common = new Set([...first.keys()].filter((id) => members.every((c) => sets.get(c).has(id))));
       const groups = members.map((c) => groupOf(c, common));
       const names = [...common].map((id) => kg.byId.get(id).name);
+      if (!given.length && !start.group && !start.everyone && members.length === 2) {
+        notes.push(`This is who ${members[0].name} and ${members[1].name} are each tied to. What ties the two of them to each other is another question: connection_between answers it.`);
+      }
       return result(TOOL, {
         show,
         summary: `${from} ${members.length === 2 ? "both" : "all"} reach ${common.size ? plural(common.size, "person").replace("persons", "people") : "no one"} by ${chain}${where}${names.length ? `: ${listed(names)}` : ""}.`,

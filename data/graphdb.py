@@ -61,6 +61,13 @@ def schema_problems(schema=SCHEMA):
             found.append(f"schema: directed kind {kind!r} needs a forward and a reverse reading")
         if spec.get("both_ways") and not spec.get("directed"):
             found.append(f"schema: kind {kind!r} is both_ways but not directed")
+        former = spec.get("former")
+        if former is not None:
+            earlier = schema["kinds"].get(former)
+            if earlier is None or former == kind:
+                found.append(f"schema: kind {kind!r} is the former of {former!r}, which is not another kind")
+            elif earlier["type"] != spec["type"] or earlier.get("directed") or spec.get("directed") or earlier.get("former"):
+                found.append(f"schema: kind {kind!r} is the former of {former!r}: both must be of one type and undirected, and {former!r} not itself a former kind")
     for term in schema["terms"]:
         if term["type"] not in types:
             found.append(f"schema: term {term['label']!r} has unknown type {term['type']!r}")
@@ -73,6 +80,27 @@ def schema_problems(schema=SCHEMA):
             found.append(f"schema: role {role['label']!r} names unknown kind {role['kind']!r}")
         elif role.get("side") and not spec.get("directed"):
             found.append(f"schema: role {role['label']!r} has a side, but {role['kind']!r} is not directed")
+    # A word that takes its kind from the kind word before it ("affair partner") keeps
+    # the meaning of its own term when it stands alone, so it must be a word of one.
+    term_words = {word for term in schema["terms"] for word in term["words"].split()}
+    for word in schema["questions"].get("takes_kind_before", "").split():
+        if word not in term_words:
+            found.append(f"schema: questions.takes_kind_before has {word!r}, which is not a word of any term")
+    # A phrase is a kind, or one end of a kind, said in more than one word ("went out
+    # with", "killed by"). It reads as its term or role by way of that entry's first
+    # word, and like a word it belongs to one entry only.
+    seen = {}
+    for key in ("terms", "roles"):
+        for entry in schema[key]:
+            for phrase in entry.get("phrases", []):
+                where = f"{key} {entry['label']!r}"
+                parts = phrase.split() if isinstance(phrase, str) else []
+                if len(parts) < 2 or phrase != " ".join(parts) or not all(part.isalpha() and part.islower() for part in parts):
+                    found.append(f"schema: {where} has the phrase {phrase!r}, which must be two or more lower-case words with one space between")
+                elif phrase in seen:
+                    found.append(f"schema: the phrase {phrase!r} is in {seen[phrase]} and in {where}")
+                else:
+                    seen[phrase] = where
     return found
 
 

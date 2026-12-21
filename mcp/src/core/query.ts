@@ -8,8 +8,8 @@ import { resolveName } from "./names.ts";
 import { searchRelationships } from "./search.ts";
 import type { Character, CharacterHit, InferredHit, KnowledgeGraph, Relationship, RelationshipHit, Result } from "./types.ts";
 import { REL_TYPES } from "./types.ts";
-import { PERIOD } from "./schema.ts";
-import { during, inPeriod, inSeasons, readSeasons, seasonsText, toGroup, toKind, type KindFilter } from "./vocab.ts";
+import { PERIOD, formerOf } from "./schema.ts";
+import { during, inPeriod, inSeasons, kindWordAlone, readSeasons, seasonsText, toGroup, toKind, type KindFilter } from "./vocab.ts";
 
 /** Evidence entries carried per relationship in a result. Legacy name-matched cites run
  *  to 170 per relationship; quoted evidence is what a reader needs, a few at a time. */
@@ -115,7 +115,8 @@ export type Seasons = readonly number[] | undefined;
 /** One season or several: 3, "season three", "1-4", "the first four", "after season 5". */
 export function seasonArg(v: unknown, notes: string[], misread: string[]): Seasons {
   if (v === undefined || v === null || v === "") return undefined;
-  const { seasons: s, unread } = readSeasons(v);
+  const { seasons: s, unread, every } = readSeasons(v);
+  if (every && !unread) return undefined;
   if (!s?.length || !s.every(inPeriod)) {
     misread.push("season");
     notes.push(`Season ${JSON.stringify(v)} is not one of ${PERIOD.first} to ${PERIOD.last}, so all seasons are shown.`);
@@ -222,7 +223,12 @@ function applyKind(kg: KnowledgeGraph, rels: Relationship[], k: KindFilter, self
 export function tiesOf(kg: KnowledgeGraph, c: Character, kind: KindFilter | null, seasons: Seasons, notes: string[], strict = false): { rels: Relationship[]; found: Inferred[] } {
   let rels = (kg.edgesOf.get(c.id) ?? []).filter((r) => during(seasons, r.seasons));
   if (!kind) return { rels, found: [] };
-  rels = applyKind(kg, rels, kind, c.id, notes, strict);
+  // With no season asked, a kind takes in the kinds that record it as ended: who someone
+  // has been married to includes who they are divorced from, also from before the first
+  // season. With a season asked it is who held then, so it does not.
+  const ended = seasons === undefined ? (kind.kinds ?? []).flatMap(formerOf).filter((k) => !kind.kinds!.includes(k)) : [];
+  rels = applyKind(kg, rels, ended.length ? { ...kind, kinds: [...kind.kinds!, ...ended] } : kind, c.id, notes, strict);
+  if (rels.some((r) => r.kind && ended.includes(r.kind))) notes.push(`No ${PERIOD.name} was asked for, so the ones recorded as ended are counted too (${ended.join(", ")}).`);
   // Kin that follows from other relationships: worked out where it is not on record.
   if (!kind.derive) return { rels, found: [] };
   if (kind.derive === "grandparent" || kind.derive === "grandchild") {
@@ -259,7 +265,7 @@ export function relationshipsOf(kg: KnowledgeGraph, args: { character?: unknown;
     understood.kind = kind.label;
   } else if (kind === undefined) {
     misread.push("kind");
-    notes.push(`"${String(args.kind)}" is not a kind of relationship I recognise, so every kind is shown.`);
+    notes.push(kindWordAlone(args.kind) ?? `"${String(args.kind)}" is not a kind of relationship I recognise, so every kind is shown.`);
   }
   const { rels, found } = tiesOf(kg, c, kind ?? null, season, notes);
   const other = (r: Relationship) => (r.source === c.id ? r.target : r.source);
@@ -490,7 +496,7 @@ export function listRelationships(kg: KnowledgeGraph, args: { kind?: unknown; se
     return result(tool, {
       ok: false,
       summary: `"${String(args.kind)}" is not a kind of relationship I recognise.`,
-      notes: ["Kinds: married, divorced, parents, siblings, in-laws, dating, affairs, friends, neighbors, rivals, enemies, killed, employers, coworkers; or a type: family, romantic, antagonistic, employment."],
+      notes: [...(kindWordAlone(args.kind) ? [kindWordAlone(args.kind)!] : []), "Kinds: married, divorced, parents, siblings, in-laws, dating, affairs, friends, neighbors, rivals, enemies, killed, employers, coworkers; or a type: family, romantic, antagonistic, employment."],
       misread: ["kind"],
     });
   }

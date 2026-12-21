@@ -2,8 +2,8 @@
 // to what the code assumes, so a slip in the file fails here and not in an answer.
 
 import { expect, test } from "bun:test";
-import { DIRECTED_KINDS, KIND_DEFS, PERIOD, SCHEMA, TYPES, pattern, wordList } from "../src/core/schema.ts";
-import { KIN, PERIOD_PHRASE, stem, toGroup, toKind, toSeasons } from "../src/core/vocab.ts";
+import { DIRECTED_KINDS, KIND_DEFS, PERIOD, SCHEMA, TYPES, formerOf, pattern, wordList } from "../src/core/schema.ts";
+import { KIN, PERIOD_PHRASE, kindWordAlone, stem, takesKindBefore, toGroup, toKind, toSeasons } from "../src/core/vocab.ts";
 
 test("every kind belongs to a declared type, and a directed kind reads both ways", () => {
   for (const [kind, def] of Object.entries(KIND_DEFS)) {
@@ -12,6 +12,18 @@ test("every kind belongs to a declared type, and a directed kind reads both ways
     if (def.both_ways) expect([kind, def.directed]).toEqual([kind, true]);
   }
   expect(DIRECTED_KINDS.length).toBeGreaterThan(0);
+});
+
+test("a kind that records another as ended names a kind of the same type, neither directed, and no chain of them", () => {
+  const former = Object.entries(KIND_DEFS).filter(([, def]) => def.former !== undefined);
+  expect(former.length).toBeGreaterThan(0);
+  for (const [kind, def] of former) {
+    const earlier = KIND_DEFS[def.former!];
+    expect([kind, earlier !== undefined, def.former !== kind]).toEqual([kind, true, true]);
+    expect([kind, earlier!.type, !!earlier!.directed, !!def.directed, earlier!.former]).toEqual([kind, def.type, false, false, undefined]);
+    expect(formerOf(def.former!)).toContain(kind);
+  }
+  expect(formerOf("no such kind")).toEqual([]);
 });
 
 test("terms and roles name kinds that exist, of the right type", () => {
@@ -85,6 +97,41 @@ test("a word belongs to one term only, and to one role only", () => {
   };
   expect(clashes(SCHEMA.terms)).toEqual([]);
   expect(clashes(SCHEMA.roles)).toEqual([]);
+});
+
+test("a phrase is two or more words, belongs to one term or role, and reads as it", () => {
+  const owner = new Map<string, string>();
+  const said = (label: string, phrases: string[] = []) =>
+    phrases.map((p) => {
+      expect([p, /^[a-z]+( [a-z]+)+$/.test(p)]).toEqual([p, true]);
+      const key = p.split(" ").map(stem).join(" ");
+      expect([p, owner.get(key)]).toEqual([p, undefined]);
+      owner.set(key, label);
+      return p;
+    });
+  for (const t of SCHEMA.terms) for (const p of said(t.label, t.phrases)) expect([p, toKind(p)?.label]).toEqual([p, t.label]);
+  for (const r of SCHEMA.roles)
+    for (const p of said(r.label, r.phrases)) {
+      const found = toKind(p);
+      expect([p, found?.kinds?.includes(r.kind), found?.label.endsWith(`(${r.label})`)]).toEqual([p, true, true]);
+    }
+  // Any form of its words will do, and other words around it do not hide it.
+  expect(toKind("working for")?.label).toBe(toKind("boss")?.label);
+  expect(toKind("who she works under now")?.label).toBe(toKind("boss")?.label);
+  expect(toKind("murdered by")?.label).toBe(toKind("killer")?.label);
+  // Not the words apart, or in another order.
+  expect(toKind("out with")?.label).toBeUndefined();
+  expect(toKind("for work")?.label).toBe(toKind("work")?.label);
+});
+
+test("a word that takes its kind from the word before it is also a word of a term", () => {
+  // Alone it does not say which kind; the term that lists it is what the tool names as
+  // one of its readings.
+  for (const word of wordList(SCHEMA.questions.takes_kind_before ?? "")) {
+    expect([word, takesKindBefore(word), toKind(word), !!kindWordAlone(word)]).toEqual([word, true, undefined, true]);
+    expect([word, SCHEMA.terms.some((t) => wordList(t.words).includes(word))]).toEqual([word, true]);
+  }
+  expect(takesKindBefore("friend")).toBe(false);
 });
 
 test("every role word reads as its role", () => {

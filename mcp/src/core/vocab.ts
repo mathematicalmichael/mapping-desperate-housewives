@@ -3,7 +3,7 @@
 // picks badly from closed enums when the question uses a synonym, so the tools take
 // free text and normalise it here.
 
-import { PERIOD, SCHEMA, pattern } from "./schema.ts";
+import { DIRECTED_KINDS, PERIOD, SCHEMA, formerOf, pattern } from "./schema.ts";
 import type { RelType } from "./types.ts";
 
 const STOP = new Set(
@@ -24,6 +24,8 @@ export function stem(t: string): string {
   if (t.length <= 3) return t;
   if (t.endsWith("ically")) return t.slice(0, -4); // romantically -> romantic
   if (t.endsWith("ies") || t.endsWith("ied")) return t.slice(0, -3) + "y";
+  // The plural of an -ing word is that word: killings -> killing -> kill.
+  if (t.endsWith("ings") && t.length > 5) return stem(t.slice(0, -1));
   for (const suf of ["ing", "ed", "es", "s"]) {
     if (t.endsWith(suf) && t.length - suf.length >= 3 && !(suf === "s" && t.endsWith("ss"))) {
       let base = t.slice(0, -suf.length);
@@ -101,9 +103,12 @@ interface PeriodPhrase {
   /** Where it sits in the text. */
   start: number;
   end: number;
+  /** "every season", "any season": no season in particular. */
+  every?: boolean;
 }
 
 const NUM = `(?:\\d+|${CARDINALS.join("|")})`;
+const ORD = `(?:${ORDINALS.join("|")}|final|last)`;
 const NAME = `${PERIOD.name}s?`;
 /** "s" in "s3". */
 const SHORT_LETTER = PERIOD.name[0]!;
@@ -113,45 +118,95 @@ const span = (a: number, b: number): number[] => {
   for (let n = Math.min(a, b); n <= Math.max(a, b) && out.length < 1000; n++) out.push(n);
   return out;
 };
-const numbersIn = (s: string): number[] => [...s.matchAll(new RegExp(`\\b${NUM}\\b`, "g"))].map((m) => num(m[0]));
+const numbersIn = (s: string): number[] => [...s.matchAll(new RegExp(`\\b(?:${NUM}|${ORD})\\b`, "g"))].map((m) => num(m[0]));
 const SEP = `(?:\\s*,\\s*(?:and\\s+|or\\s+)?|\\s+(?:and|or)\\s+|\\s*&\\s*)`;
+const THE = `(?:the\\s+)?`;
+/** The words that make a range between two periods. */
+const TO = `(?:to|through|thru|until|till|-|–|—)`;
+/** After a period: from it on. */
+const ONWARD = `onward|onwards|forward|forwards`;
+const ON = `(?:on|${ONWARD})`;
+/** Nothing more of the phrase follows: the sentence ends, or the question itself starts
+ *  ("season 3 on?", "season 3 on who was she seeing": not "season 3 on the lane"). */
+const END = `(?=\\s*(?:[,.?!;:)]|$)|\\s+(?:who|whom|whose|which|what|how|did|does|do|is|are|was|were|has|have|had)\\b)`;
+/** A few words with no comma among them. */
+const words_ = (min: number, max: number) => `(?:[a-z'’-]+\\s+){${min},${max}}?`;
 
-type PhraseRule = [RegExp, (m: RegExpExecArray) => number[]];
+/** The words before a period that make a range of it, and which. */
+const BEFORE_A_PERIOD: [words: string, range: "from" | "after" | "before" | "upTo"][] = [
+  ["no\\s+later\\s+than", "upTo"],
+  ["no\\s+earlier\\s+than", "from"],
+  ["after|later\\s+than|following|beyond", "after"],
+  ["before|prior\\s+to|earlier\\s+than|preceding", "before"],
+  ["since|from|starting(?:\\s+(?:in|with|from))?|beginning(?:\\s+(?:in|with|from))?", "from"],
+  ["until|till|through|thru|up\\s+to|by", "upTo"],
+];
+
+type PhraseRule = [RegExp, (m: RegExpExecArray) => number[], every?: boolean];
 
 /** The rules, most specific first. `named`: the period's name must be in the phrase. */
 function phraseRules(named: boolean): PhraseRule[] {
   const lead = named ? `${NAME}\\s+` : `(?:${NAME}\\s+)?`; // "season " before a number
   const tail = named ? `\\s+${PERIOD.name}s` : `(?:\\s+${NAME})?`; // " seasons" after a count
+  /** One period by its number or by its place: "season 3", "the third season". */
+  const one = `(?:${lead}(${NUM})|${THE}(${ORD})\\s+${PERIOD.name})`;
   const rx = (src: string) => new RegExp(src, "g");
   const from = (a: number) => (a > PERIOD.last ? [] : span(a, PERIOD.last));
   const upTo = (a: number) => (a < PERIOD.first ? [] : span(PERIOD.first, a));
+  const ranged = (range: string, n: number) => (range === "after" ? from(n + 1) : range === "before" ? upTo(n - 1) : range === "from" ? from(n) : upTo(n));
   const rules: PhraseRule[] = [
-    // "the first four seasons", "the last two seasons"
-    [rx(`\\b(first|last|final)\\s+(${NUM})${tail}\\b`), (m) => {
+    // "every season", "in any season", "all of the seasons": none in particular.
+    [rx(`\\b(?:every|each|any|all)(?:\\s+of)?(?:\\s+the)?\\s+${NAME}\\b`), () => [], true],
+    // "the first four seasons", "the last two seasons"; and said again as numbers, "the
+    // last two seasons, 7 and 8"
+    [rx(`\\b(first|last|final)\\s+(${NUM})${tail}(?:\\s*[,:]\\s*(?:so\\s+)?(${NUM}(?:${SEP}${NUM})+))?\\b`), (m) => {
       const k = num(m[2]!);
-      return !(k >= 1) ? [] : m[1] === "first" ? span(PERIOD.first, PERIOD.first + k - 1) : span(PERIOD.last - k + 1, PERIOD.last);
+      const counted = !(k >= 1) ? [] : m[1] === "first" ? span(PERIOD.first, PERIOD.first + k - 1) : span(PERIOD.last - k + 1, PERIOD.last);
+      return m[3] ? [...counted, ...numbersIn(m[3])] : counted;
     }],
     // "s1-4", "s2 to s5", "s2 and s5"
     [rx(`\\b${SHORT_LETTER}(\\d+)\\s*(?:-|–|—|to|through|thru)\\s*${SHORT_LETTER}?(\\d+)\\b`), (m) => span(Number(m[1]), Number(m[2]))],
     [rx(`\\b${SHORT_LETTER}\\d+(?:${SEP}${SHORT_LETTER}?\\d+)+\\b`), (m) => [...m[0].matchAll(/\d+/g)].map((d) => Number(d[0]))],
-    // "between seasons 2 and 5"
+    // "between seasons 2 and 5", "between the fourth and seventh seasons"
     [rx(`\\bbetween\\s+${lead}(${NUM})\\s+and\\s+(?:${NAME}\\s+)?(${NUM})\\b`), (m) => span(num(m[1]!), num(m[2]!))],
+    [rx(`\\bbetween\\s+${THE}(${ORD})(?:\\s+${PERIOD.name})?\\s+and\\s+${THE}(${ORD})\\s+${NAME}\\b`), (m) => span(num(m[1]!), num(m[2]!))],
     // "seasons 1 to 4", "from season 2 through season 5", "1-4"
-    [rx(`\\b(?:from\\s+)?${lead}(${NUM})\\s*(?:to|through|thru|until|till|-|–|—)\\s*(?:${NAME}\\s+)?(${NUM})\\b`), (m) => span(num(m[1]!), num(m[2]!))],
-    // "after season 5", "before season 3", "from season 6 on", "through season 3"
-    [rx(`\\b(after|since|before|until|till|through|thru|up\\s+to|by|from|starting)\\s+${lead}(${NUM})(?:\\s+(?:on|onward|onwards))?\\b`), (m) => {
-      const n = num(m[2]!);
+    [rx(`\\b(?:from\\s+)?${lead}(${NUM})\\s*${TO}\\s*(?:${NAME}\\s+)?(${NUM})\\b`), (m) => span(num(m[1]!), num(m[2]!))],
+    // "the first through third seasons", "from the second season to the fifth"
+    [rx(`\\b(?:from\\s+)?${THE}(${ORD})\\s*${TO}\\s*${THE}(${ORD})\\s+${NAME}\\b`), (m) => span(num(m[1]!), num(m[2]!))],
+    [rx(`\\b(?:from\\s+)?${THE}(${ORD})\\s+${PERIOD.name}\\s*${TO}\\s*${THE}(${ORD})(?:\\s+${PERIOD.name}\\b|${END})`), (m) => span(num(m[1]!), num(m[2]!))],
+    // "season 4 through the end of the show in season 8", "from season 2 all the way to
+    // season 5": a range word, a few words with no comma, and the period it runs to
+    [rx(`\\b${lead}(${NUM})\\s+(?:through|thru|until|till|up\\s+to)\\s+${words_(1, 6)}${PERIOD.name}\\s+(${NUM})\\b`), (m) => span(num(m[1]!), num(m[2]!))],
+    [rx(`\\bfrom\\s+${lead}(${NUM})\\s+${words_(0, 3)}to\\s+${words_(0, 6)}${PERIOD.name}\\s+(${NUM})\\b`), (m) => span(num(m[1]!), num(m[2]!))],
+    // "season 6 through the end", "the sixth season until the finale"
+    [rx(`\\b(?:from\\s+)?${one}\\s+(?:to|through|thru|until|till|up\\s+to)\\s+the\\s+(?:very\\s+)?(?:end|finale|last)\\b`), (m) => from(num(m[1] ?? m[2]!))],
+    // "after season 5", "before the third season", "from season 6 on", "through season 3",
+    // "prior to season 5"; "from season 3" with nothing after it is that season
+    [rx(`\\b(${BEFORE_A_PERIOD.map(([w]) => w).join("|")})\\s+${one}(\\s+${ON}\\b)?`), (m) => {
       const word = m[1]!.replace(/\s+/g, " ");
-      return word === "after" ? from(n + 1) : word === "before" ? upTo(n - 1) : ["since", "from", "starting"].includes(word) ? from(n) : upTo(n);
+      const n = num(m[2] ?? m[3]!);
+      // "the villain from season 3" is of that season; "from season 3 on" runs from it.
+      if (word === "from" && !m[4]) return [n];
+      const range = BEFORE_A_PERIOD.find(([w]) => new RegExp(`^(?:${w})$`).test(word))?.[1] ?? "upTo";
+      return ranged(range, n);
     }],
-    // "season 5 onwards", "season 5 and later", "season 3 and earlier"
-    [rx(`\\b${lead}(${NUM})\\s+(?:(onward|onwards)|and\\s+(later|after|up|on|onward|onwards|beyond|earlier|before))\\b`), (m) => (["earlier", "before"].includes(m[3] ?? "") ? upTo(num(m[1]!)) : from(num(m[1]!)))],
+    // "season 5 onwards", "season 5 and later", "season 3 or earlier", "the fourth season
+    // onward", "season 3 on" where the sentence ends
+    [rx(`\\b${one}\\s+(?:(${ONWARD})\\b|(?:and|or)\\s+(later|after|up|on|onward|onwards|beyond|above|earlier|before|below)\\b|on${END})`), (m) =>
+      ["earlier", "before", "below"].includes(m[4] ?? "") ? upTo(num(m[1] ?? m[2]!)) : from(num(m[1] ?? m[2]!))],
+    // "two seasons, 3 and 7": a count of periods, and then which
+    [rx(`\\b${NUM}\\s+${PERIOD.name}s(?:\\s+[a-z]+)?\\s*[,:]\\s*(?:so\\s+)?(${NUM}(?:${SEP}${NUM})+)\\b`), (m) => numbersIn(m[1]!)],
     // "seasons 2 and 3", "seasons 1, 2 and 5", "season 2 and season 3"
     named
       ? [rx(`\\b(?:${PERIOD.name}s\\s+${NUM}(?:${SEP}(?:${NAME}\\s+)?${NUM})+|${PERIOD.name}\\s+${NUM}(?:${SEP}(?:${PERIOD.name}\\s+${NUM}|\\d+))+)\\b`), (m) => numbersIn(m[0])]
       : [rx(`\\b${lead}${NUM}(?:${SEP}(?:${NAME}\\s+)?${NUM})+\\b`), (m) => numbersIn(m[0])],
+    // "the third and sixth seasons", "the second or the fourth season", "the fifth, sixth
+    // or seventh season"; "the second season or the sixth"
+    [rx(`\\b${ORD}(?:${SEP}${THE}${ORD})+\\s+${NAME}\\b`), (m) => numbersIn(m[0])],
+    [rx(`\\b${ORD}\\s+${PERIOD.name}(?:${SEP}${THE}${ORD}(?:\\s+${PERIOD.name}\\b|${END}))+`), (m) => numbersIn(m[0])],
     // "the third season", "the final season"
-    [rx(`\\b(${ORDINALS.join("|")}|final|last)\\s+${PERIOD.name}\\b`), (m) => [NUMBER_WORDS[m[1]!]!]],
+    [rx(`\\b(${ORD})\\s+${PERIOD.name}\\b`), (m) => [NUMBER_WORDS[m[1]!]!]],
     // "season 3", "s3"
     [rx(`\\b${NAME}\\s+(${NUM})\\b`), (m) => [num(m[1]!)]],
     [rx(`\\b${SHORT_LETTER}(\\d+)\\b`), (m) => [Number(m[1])]],
@@ -160,7 +215,7 @@ function phraseRules(named: boolean): PhraseRule[] {
     // The compact form results use to say a set back ("1-3, 5"), and a bare number or ordinal.
     const part = `\\d+(?:\\s*-\\s*\\d+)?`;
     rules.unshift([rx(`^\\s*(?:${NAME}\\s+)?(${part}(?:\\s*,\\s*${part})*)\\s*$`), (m) => m[1]!.split(",").flatMap((p) => { const [a, b] = p.split("-").map((x) => Number(x.trim())); return span(a!, b ?? a!); })]);
-    rules.push([rx(`^\\s*(${NUM}|${ORDINALS.join("|")}|final|last)\\s*$`), (m) => [num(m[1]!)]]);
+    rules.push([rx(`^\\s*(${NUM}|${ORD})\\s*$`), (m) => [num(m[1]!)]]);
   }
   return rules;
 }
@@ -168,14 +223,21 @@ function phraseRules(named: boolean): PhraseRule[] {
 const NAMED_RULES = phraseRules(true);
 const BARE_RULES = phraseRules(false);
 
-function periodPhrases(text: string, rules: PhraseRule[]): PeriodPhrase[] {
+/** Words before a period phrase that leave it out: "except season 3", "all but the first
+ *  season", "other than in seasons 1 and 2". */
+const LEAVING_OUT = new RegExp(`\\b(?:except(?:\\s+for)?|excluding|other\\s+than|apart\\s+from|aside\\s+from|all\\s+but|besides|outside(?:\\s+of)?|not\\s+counting|leaving\\s+out|ignoring|but\\s+not)\\s+(?:(?:in|for|during)\\s+)?(?:the\\s+)?$`);
+
+function periodPhrases(text: string, rules: PhraseRule[]): (PeriodPhrase & { out?: boolean })[] {
   const t = text.toLowerCase();
-  const found: PeriodPhrase[] = [];
-  for (const [re, read] of rules) {
+  const found: (PeriodPhrase & { out?: boolean })[] = [];
+  for (const [re, read, every] of rules) {
     re.lastIndex = 0;
     for (let m = re.exec(t); m; m = re.exec(t)) {
-      const [start, end] = [m.index, m.index + m[0].length];
-      if (!found.some((f) => start < f.end && end > f.start)) found.push({ set: read(m), start, end });
+      const end = m.index + m[0].length;
+      // The words that leave the phrase out are part of it.
+      const out = LEAVING_OUT.exec(t.slice(0, m.index));
+      const start = out ? out.index : m.index;
+      if (!found.some((f) => start < f.end && end > f.start)) found.push({ set: read(m), start, end, ...(every ? { every } : {}), ...(out ? { out: true } : {}) });
       if (m[0] === "") re.lastIndex++;
     }
   }
@@ -183,6 +245,18 @@ function periodPhrases(text: string, rules: PhraseRule[]): PeriodPhrase[] {
 }
 
 const distinctSorted = (xs: number[]) => [...new Set(xs)].sort((a, b) => a - b);
+
+/** The periods a question's phrases name together: those named, less those left out
+ *  ("seasons 1 to 4 except season 3"; "every season but the last" is all but that one).
+ *  Undefined when they name none in particular ("every season"). */
+function periodsOf(found: (PeriodPhrase & { out?: boolean })[]): number[] | undefined {
+  const named = found.filter((f) => !f.every && !f.out);
+  const out = new Set(found.filter((f) => f.out && !f.every).flatMap((f) => f.set));
+  if (!named.length && !out.size) return undefined;
+  const base = named.length ? named.flatMap((f) => f.set) : span(PERIOD.first, PERIOD.last);
+  return distinctSorted(base.filter((n) => !out.has(n)));
+}
+
 
 const without = (text: string, found: PeriodPhrase[]): string => {
   let rest = "";
@@ -194,12 +268,17 @@ const without = (text: string, found: PeriodPhrase[]): string => {
   return rest + text.slice(at);
 };
 
+/** Words that make a range of a period, or leave one out. One of them left standing
+ *  beside a phrase that was read without it means the phrase said more than was read
+ *  ("season 4 through the middle of the show", "every season except the last"). */
+const UNREAD_BESIDE = `through|thru|until|till|${ONWARD}|later|earlier|prior|except|excluding|besides`;
+
 /** What is left of a season phrase once the parts that were read are taken out, if it
  *  still looks like part of one: a number, "s4", "-4", or the word "season" with nothing
  *  to go with it. Such a leftover must be said back, never dropped: "seasons 1 to 4"
  *  read as season 1 is a wrong answer that looks right. */
 export function unreadSeasonWords(rest: string): string {
-  const odd = new RegExp(`^(?:[-–—]?\\d+|${SHORT_LETTER}\\d+|${NAME})$`, "i");
+  const odd = new RegExp(`^(?:[-–—]?\\d+|${SHORT_LETTER}\\d+|${NAME}|${UNREAD_BESIDE})$`, "i");
   return rest.split(/\s+/).map((t) => t.replace(/^[^\w–—-]+|[^\w]+$/g, "")).filter((t) => odd.test(t)).join(" ");
 }
 
@@ -208,12 +287,13 @@ export function unreadSeasonWords(rest: string): string {
  *  "season 12" (not a season) from no season at all, which is undefined. An empty list is
  *  a phrase that names no season ("after season 8"). `unread` is what in the argument
  *  looked like more of the phrase and was not understood. */
-export function readSeasons(v: unknown): { seasons: number[] | undefined; unread: string } {
+export function readSeasons(v: unknown): { seasons: number[] | undefined; unread: string; every?: boolean } {
   if (typeof v === "number") return { seasons: Number.isInteger(v) ? [v] : undefined, unread: "" };
   if (Array.isArray(v)) return { seasons: v.length && v.every((n) => typeof n === "number" && Number.isInteger(n)) ? distinctSorted(v as number[]) : undefined, unread: "" };
   if (typeof v !== "string" || !v.trim()) return { seasons: undefined, unread: "" };
   const found = periodPhrases(v, BARE_RULES);
-  if (found.length) return { seasons: distinctSorted(found.flatMap((f) => f.set)), unread: unreadSeasonWords(without(v, found)) };
+  // "every season", "any season": all of them, which is no limit at all.
+  if (found.length) return { seasons: periodsOf(found), unread: unreadSeasonWords(without(v, found)), ...(found.every((f) => f.every) ? { every: true } : {}) };
   const one = toSeason(v);
   return { seasons: one === undefined ? undefined : [one], unread: "" };
 }
@@ -236,7 +316,13 @@ export function seasonsInText(text: string): { seasons: number[] | undefined; sa
   });
   const unread = unreadSeasonWords(near.join(" "));
   const said = [...found.map((f) => text.slice(f.start, f.end)), unread].filter(Boolean).join(" ");
-  return { seasons: found.length ? distinctSorted(found.flatMap((f) => f.set)) : undefined, said, unread, rest };
+  let seasons = periodsOf(found);
+  // "I'm up to season 8 ..., who was she dating that season": "that season" is one
+  // season, the one the phrase before it names, whatever range the phrase made of it.
+  const named = found.filter((f) => !f.every);
+  const numbers = named.length === 1 ? numbersIn(text.slice(named[0]!.start, named[0]!.end).toLowerCase()) : [];
+  if (seasons && seasons.length > 1 && numbers.length === 1 && new RegExp(`\\b(?:that|this)\\s+${PERIOD.name}\\b`, "i").test(text.slice(named[0]!.end))) seasons = [numbers[0]!];
+  return { seasons, said, unread, rest };
 }
 
 /** The period's name with no number that could be read ("the early seasons"), with the
@@ -333,6 +419,73 @@ const KIND_BY_WORD = new Map<string, KindFilter>();
 for (const k of KINDS) for (const w of k.words.split(" ")) KIND_BY_WORD.set(stem(w), { label: k.label, ...k.filter });
 const ROLE_BY_WORD = new Map<string, Role>();
 for (const [ws, role] of ROLES) for (const w of ws.split(" ")) ROLE_BY_WORD.set(stem(w), role);
+const ROLE_WORDS = new Set(ROLES.flatMap(([ws]) => ws.split(" ")));
+/** Is this exactly one of the words the schema lists for a role ("employees", where
+ *  "employed" has the same stem and is not)? */
+export const roleWord = (w: string): boolean => ROLE_WORDS.has(w.toLowerCase());
+
+// ---- phrases: a kind, or one end of a kind, said in more than one word ----
+//
+// "went out with" is dating and "at odds with" an enmity: no one word of them says so.
+// A role's phrase is how the role is said of the person who has it: "Ada works for ..."
+// names Ada's boss, "Ben was killed by ..." Ben's killer. The schema lists them; a
+// phrase reads as its term or role by standing for that entry's first word.
+
+interface PhraseDef {
+  stems: string[];
+  /** The word of its term or role that the phrase stands for. */
+  word: string;
+  role?: Role;
+}
+const firstWord = (ws: string) => stem(ws.split(" ")[0]!);
+const PHRASES: PhraseDef[] = [
+  ...SCHEMA.terms.flatMap((t) => (t.phrases ?? []).map((p) => ({ stems: words(p).map(stem), word: firstWord(t.words) }))),
+  ...SCHEMA.roles.flatMap((r, i) => (r.phrases ?? []).map((p) => ({ stems: words(p).map(stem), word: firstWord(r.words), role: ROLES[i]![1] }))),
+].sort((a, b) => b.stems.length - a.stems.length);
+const phraseAt = (stems: string[], i: number): PhraseDef | undefined => PHRASES.find((p) => p.stems.every((s, k) => stems[i + k] === s));
+
+/** How many of the words from `i` on make a phrase of the schema: 0 when none do. */
+export function phraseLength(ws: string[], i: number): number {
+  return phraseAt(ws.map(stem), i)?.stems.length ?? 0;
+}
+
+/** The role phrase that starts at word `i`: the role it names of the person it is said
+ *  of, and the role at the other end of the same kind ("works for": boss, employees). */
+export function rolePhrase(ws: string[], i: number): { length: number; role: string; other: string } | undefined {
+  const p = phraseAt(ws.map(stem), i);
+  const other = p?.role?.side ? ROLES.map(([, r]) => r).find((r) => r.kind === p.role!.kind && !!r.side && r.side !== p.role!.side && !r.pattern) : undefined;
+  return p?.role && other ? { length: p.stems.length, role: p.role.label, other: other.label } : undefined;
+}
+
+/** The kind at the other end of this one: the parent's "children", the boss's
+ *  "employees". The words themselves when the kind has no ends ("friend"), and undefined
+ *  when it has none to give ("wife": the graph does not say who the husband is). */
+export function otherEnd(text: string): string | undefined {
+  const k = toKind(text);
+  if (!k) return undefined;
+  if (!k.side) return k.role ? undefined : text;
+  return ROLES.map(([, r]) => r).find((r) => !!k.kinds?.includes(r.kind) && !!r.side && r.side !== k.side && !r.pattern)?.label;
+}
+
+/** Words that take their kind from the kind word before them: "affair partner" is the
+ *  affair, "business partner" the business. Alone, such a word means what its term says. */
+const TAKES_KIND_BEFORE = new Set((SCHEMA.questions.takes_kind_before ?? "").split(/\s+/).filter(Boolean).map(stem));
+export const takesKindBefore = (v: string): boolean => TAKES_KIND_BEFORE.has(stem(words(v).pop() ?? ""));
+
+/** What to say when such a word stands alone ("partners"): the kind it has after the
+ *  word its own term lists before it, and that any other kind comes from the word
+ *  before it too. Undefined for any other words. */
+export function kindWordAlone(v: unknown): string | undefined {
+  if (typeof v !== "string") return undefined;
+  const said = words(v).filter((w) => !isStopword(w));
+  const word = said.find((w) => TAKES_KIND_BEFORE.has(stem(w)));
+  if (!word || said.some((w) => !TAKES_KIND_BEFORE.has(stem(w)) && KIND_BY_WORD.has(stem(w)))) return undefined;
+  const own = SCHEMA.terms.find((t) => t.words.split(" ").some((w) => stem(w) === stem(word)));
+  const listed = own?.words.split(" ") ?? [];
+  const before = listed[listed.findIndex((w) => stem(w) === stem(word)) - 1];
+  const others = [...new Set(SCHEMA.terms.map((t) => t.type))].filter((t) => t !== own?.type);
+  return `"${word}" on its own does not say which kind of relationship. It takes its kind from the word before it${own && before ? `: "${before} ${word}" is ${own.label}` : ""}; other readings are ${others.join(", ")}. Say which.`;
+}
 
 /** "mother-in-law", "brother in law", "in-laws": one kind, however it is hyphenated. */
 export const IN_LAW = /\b(?:(?:step)?(?:mother|father|sister|brother|son|daughter|parents?)[- ]in[- ]laws?|in-?laws?)\b/gi;
@@ -341,33 +494,103 @@ export const IN_LAW = /\b(?:(?:step)?(?:mother|father|sister|brother|son|daughte
 const ANY_KIND = new Set(["relationship", "relationships", "connection", "connections", "connected", "tie", "ties", "link", "links", "everyone", "all", "any", "people"].map(stem));
 
 /** "affair" / "her enemies" / "married to" -> a filter. `null` = the words name no
- *  particular kind; `undefined` = there were words but none was recognised. */
+ *  particular kind; `undefined` = there were words but none was recognised, or they name
+ *  alternatives that no one filter covers ("friends or enemies"). */
 export function toKind(v: unknown): KindFilter | null | undefined {
   if (typeof v !== "string") return null;
   // A kind's own label reads back as that kind, whatever narrower words it contains
   // ("family (parent and child)" is not a request for parents only).
   const own = KINDS.find((k) => k.label === v.trim().toLowerCase());
   if (own) return { label: own.label, ...own.filter };
-  const text = v
-    .replace(/ex-(husband|wife|spouse)/gi, "ex")
-    .replace(IN_LAW, "inlaw")
-    .replace(/co-work/gi, "cowork")
-    // The other end of a directed kind: "killed by", "works for".
-    .replace(/\b(kill|murder)\w*\s+by\b/gi, "killer")
-    .replace(/\bwork\w*\s+(for|under)\b/gi, "boss")
-    .replace(/\b(hired|employed)\s+by\b/gi, "boss");
-  const toks = words(text).map(stem);
-  const content = toks.filter((t) => !isStopword(t));
+  // "husbands or wives", "dated or had an affair", "kids, step-kids included": words
+  // joined by "or", "and" or a comma are alternatives, and ask for all of them.
+  const alternatives = v.split(/,|\/|\b(?:or|and)\b/i).filter((s) => s.trim());
+  if (alternatives.length > 1) {
+    const read = alternatives.map(oneKind).filter((k): k is KindFilter => !!k);
+    if (read.length === 1) return read[0];
+    if (read.length > 1) {
+      // "former husbands or wives": where the alternatives have no one filter as they
+      // stand, the words that describe the first are meant for each.
+      const lead = v.slice(0, v.indexOf(alternatives[0]!) + alternatives[0]!.length).trim().split(/\s+/).slice(0, -1).join(" ");
+      const each = lead ? alternatives.map((a, i) => oneKind(i ? `${lead} ${a}` : a)).filter((k): k is KindFilter => !!k) : [];
+      return together(read) ?? (each.length === read.length ? together(each) : undefined);
+    }
+  }
+  return oneKind(v);
+}
+
+/** The one filter that covers all of these, if there is one. Roles of one kind give the
+ *  role that holds them both (mother or father: parents; husband or wife: spouse). Kinds
+ *  of one type give the kinds together (dated or had an affair), where neither has a side
+ *  or a condition of its own. Anything else has no single filter. */
+function together(found: KindFilter[]): KindFilter | undefined {
+  const distinct = found.filter((k, i) => found.findIndex((o) => o.label === k.label) === i);
+  const first = distinct[0]!;
+  if (distinct.length === 1) return first;
+  if (distinct.some((k) => k.type !== first.type)) return undefined;
+  // One of them is the whole type already: "romantic or dating".
+  const whole = distinct.find((k) => !k.kinds && !k.pattern);
+  if (whole) return whole;
+  const termOf = (k: KindFilter) => KINDS.find((t) => t.filter.kinds === k.kinds);
+  const term = termOf(first);
+  if (term && distinct.every((k) => termOf(k) === term)) {
+    const filter: KindFilter = { label: term.label, ...term.filter };
+    if (!first.side || distinct.some((k) => k.side !== first.side)) return filter;
+    // The same end of a directed kind: the role that says no more than the end.
+    const general = ROLES.map(([, r]) => r).find((r) => !!term.filter.kinds?.includes(r.kind) && r.side === first.side && !r.pattern);
+    return general ? { ...filter, label: `${term.label.split(" (")[0]} (${general.label})`, side: first.side } : undefined;
+  }
+  // Different kinds of one type. Each must be a kind that reads back by its own name.
+  const plain = (k: KindFilter) => !!k.kinds && !k.side && !k.role && !k.must && !k.derive && k.kinds.every((name) => !DIRECTED_KINDS.includes(name) && oneKind(name)?.kinds === k.kinds);
+  if (!distinct.every(plain)) return undefined;
+  const typeLabel = KINDS.find((t) => t.filter.type === first.type && !t.filter.kinds)?.label ?? first.type;
+  const kinds = [...new Set(distinct.flatMap((k) => k.kinds!))];
+  const all = (key: "pattern" | "mention") => {
+    const sources = distinct.map((k) => k[key]?.source);
+    return sources.every((s) => s) ? { [key]: new RegExp(sources.join("|"), "i") } : {};
+  };
+  return { label: `${typeLabel} (${kinds.join(" or ")})`, type: first.type, kinds, ...all("pattern"), ...all("mention") };
+}
+
+/** One kind, from words that name no alternatives. */
+function oneKind(v: string): KindFilter | null | undefined {
+  // "ex-husband", "ex-wives": the hyphen parts into two words below, and "ex" is the more
+  // specific of them.
+  const text = v.replace(IN_LAW, "inlaw").replace(/co-work/gi, "cowork");
+  // "went out with", "killed by", "works for": a phrase stands for a word of its entry.
+  const toks: string[] = [];
+  const stems = words(text).map(stem);
+  for (let i = 0; i < stems.length; i++) {
+    const p = phraseAt(stems, i);
+    toks.push(p ? p.word : stems[i]!);
+    if (p) i += p.stems.length - 1;
+  }
+  // "affair partners", "romantic partner": the second word takes its kind from the first.
+  const content = toks.filter((t) => !isStopword(t)).filter((t, i, all) => !(i > 0 && TAKES_KIND_BEFORE.has(t) && KIND_BY_WORD.has(all[i - 1]!) && !TAKES_KIND_BEFORE.has(all[i - 1]!)));
   if (!content.length) return null;
+  // "partners" with no kind word beside it does not say which kind: not understood.
+  if (content.some((t) => TAKES_KIND_BEFORE.has(t)) && !content.some((t) => !TAKES_KIND_BEFORE.has(t) && KIND_BY_WORD.has(t))) return undefined;
   // "romantic affair", "family (spouse)": the more specific word wins.
   const found = content.map((t) => KIND_BY_WORD.get(t)).filter((k): k is KindFilter => !!k);
-  const best = found.find((k) => k.kinds) ?? found[0];
+  let best = found.find((k) => k.kinds) ?? found[0];
   if (!best) return content.every((t) => ANY_KIND.has(t)) ? null : undefined;
+  // Words for two different kinds have no one reading ("sister friends", "killer
+  // husband"): better to say so than to pick one. A word for a whole type only describes
+  // ("family friend", "romantic rival"), and a kind with the kind it records as ended is
+  // the ended one ("ex husband", "divorced spouses").
+  for (const other of found) {
+    if (!other.kinds || other.label === best.label) continue;
+    const ended = (a: KindFilter, b: KindFilter) => a.kinds!.every((k) => b.kinds!.some((earlier) => formerOf(earlier).includes(k)));
+    if (ended(other, best)) best = other;
+    else if (!ended(best, other)) return undefined;
+  }
   // "dad", "sons", "boss": a role within the kind. The labels below read back to the
   // same filter, so the form in the web app can show and resubmit them.
   const roles = content.map((t) => ROLE_BY_WORD.get(t)).filter((r): r is Role => !!r && !!best.kinds?.includes(r.kind));
   const role = roles.find((r) => r.pattern) ?? roles[0];
   if (!role) return best;
+  // The two ends of one kind in one phrase ("son parents") have no one reading either.
+  if (roles.some((r) => r.side && role.side && r.side !== role.side)) return undefined;
   // The other roles the same end of the same kind can be: mother beside father, wife
   // beside husband.
   const others = ROLES.map(([, r]) => r).filter((r) => r.kind === role.kind && r.side === role.side && r.label !== role.label && r.pattern).map((r) => r.pattern!);
@@ -384,6 +607,34 @@ export function toKind(v: unknown): KindFilter | null | undefined {
 const GROUPS: [group: string, words: string][] = Object.entries(SCHEMA.groups);
 const GROUP_BY_WORD = new Map<string, string>();
 for (const [g, ws] of GROUPS) for (const w of ws.split(" ")) GROUP_BY_WORD.set(stem(w), g);
+
+// ---- what sort of word a kind word is ----
+//
+// The schema lists the words; these two tell, from the lists and the word's ending, how a
+// word sits in a sentence, which is what parts one step of a chain from the next.
+
+const KIND_WORDS = KINDS.flatMap((k) => k.words.split(" "));
+/** The stems of kind words that are listed in a plain form: "marry", "kill", "date". */
+const PLAIN_FORMS = new Set(KIND_WORDS.filter((w) => !/(ed|ings?)$/.test(w)).map(stem));
+/** The stems of those also listed in an -ed or -ing form: the verbs among them.
+ *  "sibling" and "wedding" have no plainer form, so "siblings" is a plural. */
+const VERB_STEMS = new Set(KIND_WORDS.filter((w) => /(ed|ing)$/.test(w)).map(stem).filter((w) => PLAIN_FORMS.has(w)));
+
+/** Does the word name people: a role or a group ("husband", "boss", "enemy"), or a plural
+ *  ("rivals", "siblings")? Such a word is the head of its phrase. A word in -s whose
+ *  -ed or -ing form is listed is taken as a verb, not a plural ("kills", "dates",
+ *  "works"), which leaves out the few that are both ("her dates"). */
+export function namesPeople(v: string): boolean {
+  const w = words(v).pop() ?? "";
+  return ROLE_BY_WORD.has(stem(w)) || GROUP_BY_WORD.has(stem(w)) || (w.length > 3 && /[^s]s$/.test(w) && !VERB_STEMS.has(stem(w)));
+}
+
+/** Is the word the -ed or -ing form of a kind word ("married", "dating", "killed")?
+ *  "sibling" and "wedding" are not: nothing plainer is listed for them. */
+export function inflected(v: string): boolean {
+  const w = words(v).pop() ?? "";
+  return /(ed|ing)$/.test(w) && PLAIN_FORMS.has(stem(w));
+}
 
 /** "kids" -> "child", "villains" -> "antagonist". Falls back to a group name the data
  *  itself uses; undefined when the words name no group. */

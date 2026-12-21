@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { buildGraph, callTool, connectionBetween, listCharacters, listRelationships, relationshipsOf, renderResult, searchStory, seasonRange, toKind, toSeason } from "../src/core/index.ts";
+import { buildGraph, callTool, connectionBetween, followRelationships, listCharacters, listRelationships, relationshipsOf, renderResult, searchStory, seasonRange, toKind, toSeason } from "../src/core/index.ts";
+import { inflected, namesPeople, stem } from "../src/core/vocab.ts";
 import { loadFromDisk } from "../src/node/disk.ts";
 import { fixture } from "./fixture.ts";
 
@@ -118,6 +119,49 @@ describe("relationships_of", () => {
     }
     expect(toKind("family (parent and child)")!.side).toBeUndefined();
     expect(toKind("employment (employer)")!.side).toBeUndefined();
+  });
+});
+
+describe("a kind that records another as ended (the schema's `former`)", () => {
+  // Ina is married to Jon, and was divorced from Kit before the first season.
+  const person = (id: string, name: string) => ({ id, name, seasons: [1, 2], group: "outsider" });
+  const g = buildGraph({
+    characters: [person("ina", "Ina Marsh"), person("jon", "Jon Marsh"), person("kit", "Kit Doyle"), person("lou", "Lou Doyle")],
+    relationships: [
+      { id: "ina-jon-spouse", source: "ina", target: "jon", type: "family", kind: "spouse", seasons: [1, 2], description: "Married.", status: "verified", evidence: [] },
+      { id: "ina-kit-ex", source: "ina", target: "kit", type: "family", kind: "ex-spouse", seasons: [1], description: "Divorced before the story starts.", status: "verified", evidence: [] },
+      { id: "kit-lou-parent", source: "kit", target: "lou", type: "family", kind: "parent", seasons: [1, 2], description: "Father and child.", status: "verified", evidence: [] },
+    ],
+  });
+  const ids = (r: { relationships: { id: string }[] }) => r.relationships.map((x) => x.id).sort();
+
+  test("with no season asked, it counts, each row says its kind, and a note says so", () => {
+    const r = relationshipsOf(g, { character: "Ina", kind: "married" });
+    expect(r.relationships.map((x) => [x.id, x.kind]).sort()).toEqual([["ina-jon-spouse", "spouse"], ["ina-kit-ex", "ex-spouse"]]);
+    expect(r.understood.kind).toBe("family (spouse)");
+    expect(r.notes.join(" ")).toContain("recorded as ended are counted too (ex-spouse)");
+    expect(ids(relationshipsOf(g, { character: "Ina", kind: "husband" }))).toEqual(["ina-jon-spouse", "ina-kit-ex"]);
+  });
+
+  test("with a season asked, it is who held then", () => {
+    const r = relationshipsOf(g, { character: "Ina", kind: "married", season: 1 });
+    expect(ids(r)).toEqual(["ina-jon-spouse"]);
+    expect(r.notes.join(" ")).not.toContain("ended");
+  });
+
+  test("the ended kind asked for by its own word is itself alone", () => {
+    expect(ids(relationshipsOf(g, { character: "Ina", kind: "ex" }))).toEqual(["ina-kit-ex"]);
+    expect(relationshipsOf(g, { character: "Jon", kind: "married" }).notes.join(" ")).not.toContain("ended");
+  });
+
+  test("a step of a chain means the same", () => {
+    const people = (r: { answer?: unknown }) => Object.values((r.answer as { people: Record<string, string[]> }).people)[0];
+    expect(people(followRelationships(g, { start: "Ina", steps: "married, kids" }))).toEqual(["lou"]);
+    expect(people(followRelationships(g, { start: "Ina", steps: "married, kids", seasons: 1 }))).toEqual([]);
+  });
+
+  test("a list of all the marriages stays the records of that kind", () => {
+    expect(ids(listRelationships(g, { kind: "marriages" }))).toEqual(["ina-jon-spouse"]);
   });
 });
 
@@ -437,7 +481,93 @@ describe("vocabulary", () => {
     expect(toKind(undefined)).toBeNull();
     expect(toKind("zorblax")).toBeUndefined();
     expect(toKind("ex-husband")?.kinds).toEqual(["ex-spouse"]);
+    expect(toKind("ex-wives")?.kinds).toEqual(["ex-spouse"]);
+    expect(toKind("ex-spouses")?.label).toBe("family (ex-spouse)");
     expect(toKind("worked for")?.type).toBe("employment");
+  });
+
+  test("words joined by or, and or a comma are alternatives with one filter between them", () => {
+    // roles of one kind: the role that holds them both, or the kind
+    expect(toKind("sons or daughters")?.label).toBe("family (children)");
+    expect(toKind("mothers and fathers")?.label).toBe("family (parents)");
+    expect(toKind("husband or wife")?.label).toBe("family (spouse)");
+    expect(toKind("husband or wife")?.role).toBeUndefined();
+    expect(toKind("brothers, sisters")?.label).toBe("family (sibling)");
+    expect(toKind("mother or son")?.side).toBeUndefined();
+    expect(toKind("kids, step-kids")?.label).toBe("family (children)");
+    // kinds of one type: both
+    expect(toKind("dated or had an affair")?.kinds?.slice().sort()).toEqual(["affair", "dating"]);
+    expect(toKind("dated or had an affair")?.label).toBe("romantic (dating or affair)");
+    expect(toKind("spouses or ex-spouses")?.kinds?.slice().sort()).toEqual(["ex-spouse", "spouse"]);
+    // one of them is the whole type
+    expect(toKind("romantic or dating")?.label).toBe("romantic");
+    // a describing word before the first is meant for each
+    expect(toKind("former husbands or wives")?.label).toBe("family (ex-spouse)");
+    // the same thing twice, and a word that is no kind
+    expect(toKind("affairs and flings")?.kinds).toEqual(["affair"]);
+    expect(toKind("friends or whatever")?.kinds).toEqual(["friend"]);
+    // no one filter: different types, or one end of a kind with another kind
+    expect(toKind("friends or enemies")).toBeUndefined();
+    expect(toKind("husband or kids")).toBeUndefined();
+    // the label of such a filter reads back, and a kind's own label is not taken apart
+    expect(toKind(toKind("dated or had an affair")!.label)?.kinds?.slice().sort()).toEqual(["affair", "dating"]);
+    expect(toKind("friends and neighbors")?.label).toBe("friends and neighbors");
+    expect(toKind("family (aunts, uncles and cousins)")?.label).toBe("family (aunts, uncles and cousins)");
+  });
+
+  test("rivals are a kind of their own, and enemies the whole type", () => {
+    expect(toKind("rivals")?.kinds).toEqual(["rival"]);
+    expect(toKind("rivalries")?.label).toBe("antagonistic (rival)");
+    expect(toKind("enemies")?.kinds).toBeUndefined();
+    expect(toKind("enemies")?.label).toBe("antagonistic");
+  });
+
+  test("words for two different kinds in one phrase are not read as either", () => {
+    expect(toKind("sister friends")).toBeUndefined();
+    expect(toKind("killer husband")).toBeUndefined();
+    // the two ends of one kind
+    expect(toKind("son parents")).toBeUndefined();
+    // a word for a whole type only describes
+    expect(toKind("family friend")?.kinds).toEqual(["friend"]);
+    expect(toKind("work friend")?.kinds).toEqual(["friend"]);
+    // a kind with the kind it records as ended is the ended one, in either order
+    expect(toKind("ex husband")?.kinds).toEqual(["ex-spouse"]);
+    expect(toKind("divorced spouses")?.kinds).toEqual(["ex-spouse"]);
+    // one kind in two words, and a role with its kind
+    expect(toKind("murder victims")?.label).toBe("antagonistic (victims)");
+    expect(toKind("adopted son")?.label).toBe("family (son)");
+    expect(toKind("husband married")?.label).toBe("family (husband)");
+  });
+
+  test("a word that takes its kind from the kind word before it", () => {
+    expect(toKind("affair partners")?.kinds).toEqual(["affair"]);
+    expect(toKind("dating partner")?.kinds).toEqual(["dating"]);
+    expect(toKind("romantic partners")?.label).toBe("romantic");
+    expect(toKind("business partners")?.kinds).toEqual(["coworker"]);
+    // Alone, and after a word that is no kind word, it does not say which kind, and the
+    // tool says what it could be.
+    expect(toKind("partners")).toBeUndefined();
+    expect(toKind("her partners")).toBeUndefined();
+    const r = relationshipsOf(kg, { character: "Ada", kind: "partners" });
+    expect(r.misread).toEqual(["kind"]);
+    expect(r.notes.join(" ")).toContain('"business partners" is employment (coworker)');
+    expect(r.notes.join(" ")).toContain("romantic");
+  });
+
+  test("what sort of word a kind word is: one that names people, an -ed or -ing form", () => {
+    for (const w of ["husband", "boss", "enemy", "killers", "rivals", "siblings", "ex-wives"]) expect([w, namesPeople(w)]).toEqual([w, true]);
+    for (const w of ["adopted", "business", "dating", "married", "murder", "ex"]) expect([w, namesPeople(w)]).toEqual([w, false]);
+    // The plural of an -ing word is that word: "killings" is "killing", which is "kill".
+    expect(stem("killings")).toBe(stem("kill"));
+    expect(stem("meetings")).toBe(stem("meet"));
+    expect(stem("things")).toBe("thing");
+    expect(toKind("killings")?.kinds).toEqual(["killer"]);
+    expect(namesPeople("killings")).toBe(false);
+    // A word in -s that also has an -ed or -ing form listed is a verb, not a plural.
+    for (const w of ["kills", "dates", "works", "hires", "marries"]) expect([w, namesPeople(w)]).toEqual([w, false]);
+    for (const w of ["married", "dating", "killed", "worked", "divorced"]) expect([w, inflected(w)]).toEqual([w, true]);
+    // Nothing plainer is listed for these, so they are words of their own.
+    for (const w of ["sibling", "wedding", "adopted", "husband"]) expect([w, inflected(w)]).toEqual([w, false]);
   });
 });
 

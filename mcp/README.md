@@ -109,7 +109,21 @@ Wherever a tool takes a season it takes a set of them: `3`, `1-4`, `2 and 5`, `t
 A relationship counts when it holds in any season of the set, and the result says the set back (`season = 1-4`, "in seasons 1-4").
 The phrases are built from the `period` entry of `../data/schema.json` (its name and its first and last number), not written for this show.
 
+| A phrase | Reads as | Examples (of 8 seasons) |
+| --- | --- | --- |
+| a season by number or by place | that season | "season 3", "s3", "the third season", "the final season" |
+| a count from either end | that many | "the first four seasons", "the last two seasons, 7 and 8" |
+| two seasons and a word that runs from one to the other | every season between | "seasons 1 to 4", "from the second season to the fifth", "between the fourth and seventh seasons", "season 4 through the end of the show in season 8" |
+| a word before a season that makes a range of it | from it or up to it | "after season 5" (6-8), "prior to season 5" (1-4), "since the second season" (2-8), "by the third season" (1-3), "no later than season 5" (1-5); "from season 3" is a range only with "on", "onward" or "to" after it, and alone is season 3 ("the villain from season 3") |
+| a word after a season that makes a range of it | from it or up to it | "season 3 or later", "the fourth season onward", "season 5 on" where the sentence ends, "season 6 through the end", "season 2 or earlier" |
+| seasons joined by "and", "or" or a comma | each of them | "seasons 2 and 5", "the third and sixth seasons", "the second season or the sixth", "two seasons, 3 and 7" |
+| a word before a season that leaves it out | every other season, or the others named | "except season 3" (1-2, 4-8), "all but the first season", "seasons 1 to 4 except season 3" |
+| "every", "each", "any" or "all" before the word | no season in particular | "in any season", "taking every season into account" |
+
+"That season" after a phrase with one number in it is that one season, whatever range the phrase made: "I'm up to season 8 ..., who was she seeing that season" is season 8.
+
 Whatever is not understood in a season phrase is said and never dropped: "seasons 1 to 4 and 12" answers for seasons 1-4 with the note `"12" was not understood`, and "the early seasons" answers for every season and says the phrase was not read.
+The same goes for a word that makes a range or leaves a season out, when it stands beside a phrase that was read without it: "season 4 through the middle of the show" and "every season except the last" are said back as not understood.
 A caller that guessed the argument sees it in `misread`.
 
 `connection_between` takes a season too: "were Susan and Mike married in season 8" lists what holds between the two in season 8 and notes how many relationships in other seasons it left out.
@@ -133,6 +147,16 @@ What it means:
 - **A step** from a character is the people at the other end of that character's relationships that the word asks for, on the side it names ("kids" and not parents, "boss" and not employees), holding in at least one season asked for.
   It is what `relationships_of` returns for the same word, inferred ties included and marked, with one difference: a relationship recorded without a kind matches only a word for its whole type (`work`, `family`) or `any`.
   Its description is not searched for the kind.
+- **Kind words joined by "or", "and" or a comma** are one step when one filter holds them all, and a kind that was not understood otherwise.
+  Two ends of one kind give the kind (`sons or daughters` is children, `husband or wife` is a spouse, `mother or son` is parent and child both ways).
+  Two kinds of one type give both (`dated or had an affair`), unless either is one end of a directed kind.
+  Words of different types (`friends or enemies`) have no one filter, and the result says the step was not understood.
+- **A kind that has ended** counts when no season is asked for.
+  The schema can say that one kind records another as ended (`"former": "spouse"` on `ex-spouse`).
+  A step over the earlier kind, and `relationships_of` with it, then takes both: who someone has been married to includes who they are divorced from, also from before the first season.
+  Each row still says which kind it is, and a note says the ended ones are counted.
+  With a season asked for it is who held then, so only the kind itself counts.
+  `list_relationships` and `connection_between` do not do this: "all the marriages" is the records of kind `spouse`.
 - **A chain** takes the steps in order from each start member separately.
   The result for a start member is the distinct people the last step reaches, without the start member ("Bree's husbands' wives" does not answer Bree); the sets on the way may contain them.
   When `list` or `count` leaves a start member out this way, a note says so and gives the path, and an otherwise empty result reads "reaches no one else: the steps lead back to ...".
@@ -143,6 +167,7 @@ What it means:
   **`count`** gives how many distinct people, one number per start member, zeros included.
   **`rank`** orders the start members by that number, largest first, ties by name, zeros left out.
   **`common`** gives the people every start member reaches.
+  For two people and no steps it adds a note that names the other reading of such a question, the tie between the two, and the tool that answers it ("what relationship do Bree and Susan share" fits both).
   **`none`** gives the start members who reach no one, and says that this means nothing is recorded, not that it did not happen.
 - **With no steps**, `list` gives the start members and `count` how many there are; `rank`, `common` and `none` use `any`.
 - A relationship with no evidence stays in and stays flagged as unverified.
@@ -164,15 +189,46 @@ The rules read a question into the form by a closed set of signs (`formCall` in 
 | Sign in the question | Reading | Example |
 | --- | --- | --- |
 | a possessive on a kind word, or "of" | a chain | "Bree's husband's enemies", "the kids of Paul's victims" |
+| a person word with a kind word in its clause | a step | "the people Bree has been married to", "whoever killed Rex", "someone employed by Gaby" |
 | a verb beside a chain | one more step, its side taken from word order | "who killed Bree's husband", "who does Gaby's husband work for" |
+| a name first, then kind words, and no verb to make a sentence | the kind words are steps in order | "tom scavo spouse children" |
+| "he", "she", "him", "his", "her", after the name | the person named, and steps hang on it as on the name | "Besides Carlos himself, who are the parents of his children" |
+| "they", "them", "their", "those people", or the kind of the last step said again ("those bosses", "that killer") | the people reached so far, and the chain goes on from there | "Rick had bosses, so who did those bosses work for", "whoever she dated, who are their kids" |
+| kind words before the question opens | scene-setting, not steps and not the kind asked about | "I lose track of this family, so who are the kids of Tom's wife", "she went through a few jobs, so how many coworkers did she have" |
+| a possessive on the name before the question opens, and "he" or "she" after it | scene-setting too: the question is asked of the pronoun | "I can never keep Susan's weddings straight, so how many people has she married" |
 | "how many" | `count` | "how many kids does Lynette have" |
-| "most", "fewest", "more" between two names | `rank` | "who had the most affairs", "who has more enemies, Bree or Susan" |
-| "both", "in common", "share", with two names | `common` | "who do Susan and Edie both know" |
-| "never", "no", "without", of a group or of everyone | `none` | "which housewives never had an affair" |
+| "most", "fewest"; a word of size said of a number; a comparative between two names or against everyone | `rank` | "who had the most affairs", "who has the largest number of friends", "who has more enemies, Bree or Susan", "who dated more people than anyone else" |
+| with two or more names: "both", "in common", "share" (not of "relationship" or "connection" in the singular, which is the tie between the two), "the same", "each", "all three"; or the same word before each name | `common` | "who do Susan and Edie both know", "who is connected to Susan and to Edie" |
+| of a group or of everyone: "never", "no", "without", "nobody", "zero"; "not" or "n't" before the kind word; "-less" on it | `none` | "which housewives never had an affair", "which villains didn't kill anyone", "childless villains" |
 | a group word, or no name at all | the start set | "the housewives' husbands" |
+| a group and one kind said of it, in a question that asks who and not which of the group | the group's people at the other end | "who did the villains kill", "who works for any of the housewives" |
+| a group word and then a word that names people, with nothing else | the same | "villains victims" |
+
+Many words name both a group and a kind ("kids", "husbands", "enemies").
+Such a word is the group when it is a possessive, follows "which", is what "of" or "among" points at, has "the" before it ("who did the kids marry") or leads the question ("kids who never married"); after an article and straight before a word that names people it only describes them ("the family feuds").
+"One of the kids" and "any of the kids" are the kids.
+With no one named, "them" and "they" stand for the group word said last before them ("the show had scary villains, so which of them killed the most people").
+The group is looked for after the word that opens the question first, and the kind asked about is the first one said after that word.
+"Romance isn't what they are known for, but which of them ..." opens at "which" (see below for where a question opens).
+"Not" and "n't" ask for none only there, before any kind word that is a verb: "who did the housewives date, just dating, not affairs" is a list.
+A question whose answer would be members of the group, with no "most", "never" or "how many" to say how, is left to the search ("which villains killed someone"), and so is one where "most" or "never" is asked of someone other than the group ("who never worked for the housewives").
+
+Which end of a directed kind is asked for comes from where the words stand:
+
+- a verb before what it is said of asks who did it ("who killed the villains"), and after it who it was done to ("who did the villains kill"); a passive is the verb in "-ed" after "was", "were", "got" or before "by";
+- a role's phrase from the schema names that role of whoever comes before it ("who does Bree work for": her boss) and the other end of whoever comes after it ("who works for Bree");
+- an unnamed person just before such a phrase is the one it is said of, so anyone else is at the other end ("the neighbors nobody worked for", "how many people actually worked for him");
+- a role said of the group itself asks for the other end: "who has one of the kids as a parent" and "which housewives are a mother to anyone" are about children, not parents. A role with no other end recorded ("a wife to anyone") is not read.
 
 A question that one of the other five tools answers stays with it: "Bree's husband" is still `relationships_of`.
-Relative clauses ("the people who work for the man Gaby had an affair with") are not read.
+When a question about one person holds two kind phrases that none of these signs joins, they count as one kind if they say the same thing ("her victims, the people she killed"), if one narrows the other ("which of her husbands did she marry first"), if one is the other ended ("which spouses is she divorced from"), or if one is the whole type and the rest are examples of it ("work ties, such as bosses or doctors").
+Otherwise both are passed to `relationships_of`, which says it did not understand the kind and filters nothing by it: "which sister is Bree married to" is not answered with Bree's sisters.
+A kind word said before the question opens is not one of them: "I adore my sister, so who is Bree married to" asks who Bree is married to.
+The question opens at the first question word that begins a clause ("..., so who", "by whom"); with none, at a verb that begins a clause the way a question does ("..., does Karl or Tom have more relatives"); then at "how".
+A question word anywhere else may be a relative ("the friend who works there") and sets no scene.
+The same holds inside one kind argument: words for two different kinds ("sister friends") are not read as either.
+A word that takes its kind from the word before it does not say which kind alone: "partners" is not understood, and the note says that "business partners" is one kind and names the other types it could be.
+A pronoun is read as the person named only where nothing else could be meant: after a step that names a kind of person ("Bree's husband, who are his enemies") the reading stays with the chain.
 
 ### Size
 
@@ -367,8 +423,8 @@ Tune on `dev`, and read `test` for a final number.
   "Bree's wife" gets the same list where a description says "husband and wife".
 - **Older data still loads.**
   A graph without `kind`, direction, `aliases` or quoted `evidence` (the file before its review) is read as before: kinds are matched against descriptions, parent and child are told apart where the data allows, nothing is inferred, and relationships show as unverified.
-- **A chain is read from possessives and "of", not from clauses.**
-  "The enemies of Bree's husband" and "who killed Bree's husband" are followed; "the people who work for the man Gaby had an affair with" is not.
+- **A chain is read by the signs in the table above and by nothing else.**
+  "The enemies of Bree's husband", "who killed Bree's husband" and "the people Bree has been married to" are followed; a clause on a noun that is not a person word ("the people who work for the man Gaby had an affair with") is not.
   A chain that also names its middle ("the enemies of Bree's husband Orson") is still read as a question about two people, unless Needle is on and picks the one it is about.
   A follow-up that changes one slot of the last question is not read.
 - **"None" is about the record.**

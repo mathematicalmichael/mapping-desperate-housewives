@@ -26,6 +26,8 @@ export interface KindDef {
   /** How the edge reads from source to target, and from target to source. */
   forward?: string;
   reverse?: string;
+  /** The kind this one records as ended: `"former": "spouse"` on `ex-spouse`. */
+  former?: string;
 }
 
 /** A word or group of words that asks for some relationships: one kind, several, or a
@@ -33,6 +35,8 @@ export interface KindDef {
 export interface TermDef {
   label: string;
   words: string;
+  /** The kind said in more than one word: "went out with". */
+  phrases?: string[];
   type: string;
   kinds?: string[];
   pattern?: string;
@@ -44,6 +48,9 @@ export interface TermDef {
 export interface RoleDef {
   label: string;
   words: string;
+  /** The role said in more than one word, as it is said of the person who has it:
+   *  "works for" (that person's boss), "killed by" (that person's killer). */
+  phrases?: string[];
   kind: string;
   side?: "source" | "target";
   pattern?: string;
@@ -56,7 +63,13 @@ interface Schema {
   kinds: Record<string, KindDef>;
   terms: TermDef[];
   roles: RoleDef[];
-  questions: { whole_kind: string };
+  questions: {
+    /** Words that, on their own, ask for every relationship of their kind ("affairs"). */
+    whole_kind: string;
+    /** Words that take their kind from the kind word before them ("affair partner",
+     *  "business partner") and keep their own term's meaning alone. */
+    takes_kind_before?: string;
+  };
   names: { titles: string; common_words: string };
   search: { synonyms: string[] };
 }
@@ -67,6 +80,9 @@ export const PERIOD = SCHEMA.period;
 export const TYPES: readonly string[] = SCHEMA.types;
 export const KIND_DEFS: Readonly<Record<string, KindDef>> = SCHEMA.kinds;
 export const DIRECTED_KINDS: readonly string[] = Object.keys(SCHEMA.kinds).filter((k) => SCHEMA.kinds[k]!.directed);
+
+/** The kinds that record `kind` as ended (their `former` names it): spouse -> ex-spouse. */
+export const formerOf = (kind: string): string[] => Object.keys(SCHEMA.kinds).filter((k) => SCHEMA.kinds[k]!.former === kind);
 
 /** A pattern from the schema as a regular expression. */
 export const pattern = (source: string | undefined): RegExp | undefined => (source ? new RegExp(source, "i") : undefined);

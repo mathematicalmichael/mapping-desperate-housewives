@@ -31,7 +31,7 @@ import { resolveName } from "./names.ts";
 import { charHit, limitArg, plural, relHit, result, saidSeasons, seasonArg, tiesOf, typeOrder, type Seasons } from "./query.ts";
 import { SCHEMA } from "./schema.ts";
 import type { Character, FormAnswer, Hop, KnowledgeGraph, Reached, Relationship, Result, Show, StartGroup } from "./types.ts";
-import { during, inSeasons, toGroup, toKind, words, type KindFilter } from "./vocab.ts";
+import { during, inSeasons, kindWordAlone, toGroup, toKind, words, type KindFilter } from "./vocab.ts";
 
 const TOOL = "follow_relationships";
 
@@ -208,7 +208,7 @@ export function followRelationships(kg: KnowledgeGraph, args: { start?: unknown;
 
   const given = stepsOf(args.steps);
   if (typeof given === "string") {
-    return fail(`"${given}" is not a kind of relationship I recognise.`, "steps", ["Steps are kind words in order, separated by commas: married, kids, parents, siblings, affair, dating, friends, enemies, victims, killed by, boss, employees, coworkers, family, romantic, work; or any."]);
+    return fail(`"${given}" is not a kind of relationship I recognise.`, "steps", [...(kindWordAlone(given) ? [kindWordAlone(given)!] : []), "Steps are kind words in order, separated by commas: married, kids, parents, siblings, affair, dating, friends, enemies, victims, killed by, boss, employees, coworkers, family, romantic, work; or any."]);
   }
 
   let show: Show = "list";
@@ -273,6 +273,11 @@ export function followRelationships(kg: KnowledgeGraph, args: { start?: unknown;
     const common = new Set([...first.keys()].filter((id) => members.every((c) => sets.get(c)!.has(id))));
     const groups = members.map((c) => groupOf(c, common));
     const names = [...common].map((id) => kg.byId.get(id)!.name);
+    // "What do Bree and Susan share" fits two readings: the people both are tied to, and
+    // the tie between the two. With no kind named, say which this is and name the other.
+    if (!given.length && !start.group && !start.everyone && members.length === 2) {
+      notes.push(`This is who ${members[0]!.name} and ${members[1]!.name} are each tied to. What ties the two of them to each other is another question: connection_between answers it.`);
+    }
     return result(TOOL, {
       show,
       summary: `${from} ${members.length === 2 ? "both" : "all"} reach ${common.size ? plural(common.size, "person").replace("persons", "people") : "no one"} by ${chain}${where}${names.length ? `: ${listed(names)}` : ""}.`,

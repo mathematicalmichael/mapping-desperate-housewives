@@ -5,7 +5,7 @@ is turned into a lookup and whether the answer that comes back is right.
 
 | File | What it is |
 | --- | --- |
-| `build_forms.py` | Draws the forms and computes their gold answers. Seeded, so it writes the same file every time for the same graph. |
+| `build_forms.py` | Drew the forms, and works out their gold answers from the graph. |
 | `forms.jsonl` | Its output: 320 forms. |
 | `WRITING.md` | The brief for writing questions from forms. |
 | `phrasings/` | The written questions, one file per writer, with the writers' notes. `phrasings/reviews/` holds what a second reader flagged, each with a corrected wording. |
@@ -13,8 +13,8 @@ is turned into a lookup and whether the answer that comes back is right.
 | `questions.jsonl` | Its output: what a scorer reads. One row per question. |
 
 ```
-python3 eval/build_forms.py           # rewrite forms.jsonl
-python3 eval/build_forms.py --check   # is forms.jsonl still what the graph gives?
+python3 eval/build_forms.py           # work out the gold answers in forms.jsonl again
+python3 eval/build_forms.py --check   # are the gold answers still what the graph gives?
 python3 eval/assemble.py              # check phrasings/, rewrite questions.jsonl
 make -C mcp bench                     # score the question answering in mcp/ on the dev split
 ```
@@ -52,6 +52,17 @@ the query form covers they come from `data/queryref.py`, the reference implement
 `make -C mcp forms-check` holds the TypeScript to. For `pair`, `characters` and
 `relationships` they are a filter over the graph, written out in `build_forms.py`.
 
+The forms were drawn once and are kept, because the questions were written for them.
+The gold answers are not kept: `build_forms.py` works each one out again from its form, so a
+correction to the graph, or to what a step means, moves the gold and leaves the questions as
+they are. `--draw` draws new forms, after which every question has to be written again.
+
+A step means what its `meaning` told the writers. "Married" is everyone a character is or has
+been married to, so with no season asked it counts former spouses too, including the ones
+divorced before the first season (Karl Mayer for Susan). With a season asked it is who they
+were married to then. A list of all the marriages (`relationships`) is the records of kind
+`spouse` only, as its meaning says.
+
 So a gold answer is what the graph says, with the graph's own errors and gaps in it. The set
 measures agreement with the graph. Used to test what a language model knows about the show,
 it measures that only as far as the graph is right.
@@ -80,7 +91,7 @@ Forms are split 60/40 into `dev` and `test`, by form, so every wording of one fo
 side. Tune on dev. Look at test only as numbers: the scorer prints aggregates for test and
 never a question, a call or an answer. Once someone has read the test questions while
 changing the system, the test numbers stop meaning what they say; draw a new split
-(`SEED` in `build_forms.py`) and have new questions written.
+(`SEED` in `build_forms.py`, then `--draw`) and have new questions written.
 
 ## What it does not cover
 

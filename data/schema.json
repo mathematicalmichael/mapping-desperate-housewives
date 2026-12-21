@@ -8,8 +8,8 @@
   "groups": {
     "child": "child children kid kids teen teens teenager teenagers son sons daughter daughters",
     "antagonist": "antagonist antagonists villain villains baddie baddies bad enemy enemies criminal criminals killer killers",
-    "spouse": "spouse spouses husband husbands wife wives partner partners",
-    "housewife": "housewife housewives main lead leads protagonist protagonists",
+    "spouse": "spouse spouses husband husbands partner partners",
+    "housewife": "housewife housewives wife wives main lead leads protagonist protagonists",
     "neighbor": "neighbor neighbors neighbour neighbours resident residents",
     "romance": "romance romances lover lovers boyfriend boyfriends girlfriend girlfriends",
     "family": "family families relative relatives parent parents",
@@ -29,7 +29,8 @@
       "type": "family"
     },
     "ex-spouse": {
-      "type": "family"
+      "type": "family",
+      "former": "spouse"
     },
     "parent": {
       "type": "family",
@@ -184,6 +185,13 @@
     {
       "label": "romantic (dating)",
       "words": "date dated dating boyfriend girlfriend engaged fiance fiancee",
+      "phrases": [
+        "go out with",
+        "goes out with",
+        "going out with",
+        "went out with",
+        "gone out with"
+      ],
       "type": "romantic",
       "kinds": [
         "dating"
@@ -221,8 +229,20 @@
       "mention": "\\bkill|\\bmurder|strangl|\\bshot\\b|\\bshoots?\\b|poison|\\bstab(s|bed)?\\b|\\bdeath\\b|\\bdies\\b|\\bdied\\b|suicide"
     },
     {
+      "label": "antagonistic (rival)",
+      "words": "rival rivals rivalry",
+      "type": "antagonistic",
+      "kinds": [
+        "rival"
+      ],
+      "pattern": "rival"
+    },
+    {
       "label": "antagonistic",
-      "words": "enemy enemies rival rivals rivalry feud feuds nemesis antagonist antagonists antagonistic conflict conflicts hate hated hates fight fights fought villain villains blackmail blackmailed threat threatened",
+      "words": "enemy enemies feud feuds nemesis antagonist antagonists antagonistic conflict conflicts hate hated hates fight fights fought villain villains blackmail blackmailed threat threatened foe foes adversary adversaries clash clashes clashed",
+      "phrases": [
+        "at odds with"
+      ],
       "type": "antagonistic"
     },
     {
@@ -326,6 +346,12 @@
     {
       "label": "boss",
       "words": "boss bosses employer employers",
+      "phrases": [
+        "work for",
+        "work under",
+        "hired by",
+        "employed by"
+      ],
       "kind": "employer",
       "side": "target"
     },
@@ -365,11 +391,17 @@
     {
       "label": "killed by",
       "words": "killer killers murderer murderers",
+      "phrases": [
+        "killed by",
+        "murdered by",
+        "at the hands of"
+      ],
       "kind": "killer",
       "side": "target"
     }
   ],
   "questions": {
+    "takes_kind_before": "partner partners",
     "whole_kind": "affair affairs cheat cheated cheating fling flings marriage marriages married marry wedding weddings divorce divorces divorced dating dated romance romances romantic murder murders murdered murderer murderers kill killed killing killings victim victims sibling siblings friendship friendships friends rivalry rivalries rival rivals feud feuds family families relatives coworker coworkers colleague colleagues employee employees hired"
   },
   "names": {
