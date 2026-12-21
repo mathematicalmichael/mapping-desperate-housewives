@@ -12,7 +12,7 @@
 import { reads } from "./lexicon.ts";
 import { findMentions, isNameWord, resolveName, type Mention } from "./names.ts";
 import { inStory } from "./search.ts";
-import { misspelt, type Misspelt } from "./spelling.ts";
+import { respell, type Spelt } from "./spelling.ts";
 import { callTool, trustworthy } from "./tools.ts";
 import type { Character, KnowledgeGraph, ToolCall } from "./types.ts";
 import { SCHEMA, formerOf, wordList } from "./schema.ts";
@@ -41,8 +41,9 @@ interface Reading {
   content: string[];
   /** The first of them that names a kind of relationship. */
   kind: string | undefined;
-  /** Words that look mistyped and could not be read (see spelling.ts). */
-  unread: Misspelt[];
+  /** The mistyped words: those that were read, and those that could not be (see
+   *  spelling.ts). The rest of the reading is of the question with the first put right. */
+  spelt: Spelt;
 }
 
 /** Rules that can be switched off, so that the eval can measure what each one changes
@@ -54,7 +55,9 @@ interface Reading {
  *  README. */
 export const RULES = { leadingPossessiveSlip: true };
 
-function read(kg: KnowledgeGraph, question: string): Reading {
+function read(kg: KnowledgeGraph, typed: string): Reading {
+  const spelt = respell(kg, typed);
+  const question = spelt.text;
   const s = seasonsInText(question);
   const text = s.rest;
   const readable = !!s.seasons && s.seasons.length > 0 && s.seasons.every(inPeriod) && !s.unread;
@@ -77,7 +80,7 @@ function read(kg: KnowledgeGraph, question: string): Reading {
     content,
     // "mother-in-law" is one kind, not the word "mother".
     kind: new RegExp(IN_LAW.source, "i").test(text) ? "in-law" : content.find((w) => toKind(w)),
-    unread: misspelt(kg, question),
+    spelt,
   };
 }
 
@@ -947,9 +950,13 @@ reads([
   ..."most fewest least many than both common mutual same share shares shared each other single among with without whose out not children people men women".split(" "),
 ]);
 
-/** The calls as the reader of a question hands them on: with the words it could not
- *  read, so that the result says the answer is to the rest. */
-const handOn = (r: Reading, calls: ToolCall[]): ToolCall[] => (r.unread.length ? calls.map((c) => ({ ...c, unread: r.unread })) : calls);
+/** The calls as the reader of a question hands them on: with the mistyped words it read
+ *  and those it could not, so that the result says so. */
+const handOn = (r: Reading, calls: ToolCall[]): ToolCall[] => {
+  const { respelt, unread } = r.spelt;
+  if (!respelt.length && !unread.length) return calls;
+  return calls.map((c) => ({ ...c, ...(unread.length ? { unread } : {}), ...(respelt.length ? { respelt } : {}) }));
+};
 
 function byRules(kg: KnowledgeGraph, r: Reading): ToolCall[] {
   const withSeason = <T extends Record<string, unknown>>(args: T) => (r.season !== undefined ? { ...args, season: r.season } : args);

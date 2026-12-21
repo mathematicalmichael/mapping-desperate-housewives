@@ -3,12 +3,17 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { callTool, routeByRules } from "../src/core/index.ts";
 import { isRead } from "../src/core/lexicon.ts";
-import { misspelt, nearWords, oneSlipFrom } from "../src/core/spelling.ts";
+import { nearWords, oneSlipFrom, respell } from "../src/core/spelling.ts";
 import { vocabularyForm, vocabularyStem } from "../src/core/vocab.ts";
 import { fixture } from "./fixture.ts";
 
 const kg = fixture();
-const flagged = (q: string) => misspelt(kg, q).map((m) => `${m.typed} > ${m.may.join(" | ")}`);
+/** The mistyped words of a question, in the order found: "typed > read", or with every
+ *  word it may be where there is more than one. */
+const flagged = (q: string) => {
+  const { respelt, unread } = respell(kg, q);
+  return [...respelt.map((r) => `${r.typed} > ${r.read}`), ...unread.map((u) => `${u.typed} > ${u.may.join(" | ")}`)];
+};
 
 describe("one typing error", () => {
   test("the four slips of the hand, and no other change", () => {
@@ -27,7 +32,7 @@ describe("one typing error", () => {
   });
 });
 
-describe("words that may not be passed over", () => {
+describe("mistyped words", () => {
   test.each([
     ["who is Ada maried to", ["maried > married"]],
     ["who is Ada mraried to", ["mraried > married"]],
@@ -38,8 +43,17 @@ describe("words that may not be passed over", () => {
     ["who do Ada and Fay boht know", ["boht > both"]],
     ["who has the moost friends", ["moost > most"]],
     // What was typed may be a letter short of four; what was meant may not be.
-    ["Ada's kis", ["kis > kids | kiss"]],
     ["who went out wth Ada", ["wth > with"]],
+    // Two words with different meanings are that near: left unread.
+    ["Ada's kis", ["kis > kids | kiss"]],
+    ["who has the mos friends", ["mos > moms | most"]],
+    // Two forms of one word are one meaning; the likelier slip is the one read.
+    ["Ada's friendd", ["friendd > friend"]],
+    ["who datd Ada", ["datd > dated"]],
+    // The ending the rules read on a kind word, on a mistyped one.
+    ["which villains are chidlless", ["chidlless > childless"]],
+    // A phrase is read by its small words too.
+    ["who wnet out with Ada", ["wnet > went"]],
     // One part of a hyphenated word.
     ["Ada's ex-husbnad", ["husbnad > husband"]],
   ])("%s", (q, want) => expect(flagged(q)).toEqual(want));
@@ -54,8 +68,9 @@ describe("words that may not be passed over", () => {
     // A known word with a regular ending is a word: a worker, not "worked".
     "which worker did Fay hire",
     "is Gus a cheater",
-    // Near a filler word only: mistyped or not, it changes nothing.
+    // Near a filler word only: mistyped or not, it is passed over.
     "pleese, who is Fay",
+    "who died in the snow",
     // A real word that differs from one the rules read by more than a slip of the hand.
     "the theme of the show",
     "a worded answer",
@@ -71,18 +86,45 @@ describe("words that may not be passed over", () => {
   test("what was meant is written as the vocabulary writes its words", () => {
     expect(vocabularyForm("marries")).toBe(vocabularyStem("marry"));
     expect(vocabularyForm("divorcing")).toBe(vocabularyStem("divorce"));
-    expect(vocabularyForm("tiees")).toBeUndefined();
+    expect(vocabularyForm("romantically")).toBe(vocabularyStem("romantic"));
+    expect(vocabularyForm("employ")).toBe(vocabularyStem("employs")); // "employs" is listed
+    // Not what the stemmer alone would read: no verb ending on a noun, no plural of "all".
+    for (const no of ["tiees", "daded", "killled", "alls"]) expect(vocabularyForm(no)).toBeUndefined();
     expect(nearWords(kg, "trees")).toEqual([]);
+    // A bare stem is not a form ("peopl"), unless it is a short word of its own ("hat").
+    expect(nearWords(kg, "peopl")).toEqual(["people"]);
+    expect(nearWords(kg, "hat")).toEqual([]);
   });
 });
 
-describe("a question with such a word", () => {
-  test("is answered without it, and the result says so", () => {
-    const calls = routeByRules(kg, "who is Ada maried to");
-    expect(calls).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale" }, unread: [{ typed: "maried", may: ["married"] }] }]);
+describe("a question with a mistyped word", () => {
+  test("is read with the word put right, and the result says how it was read", () => {
+    const calls = routeByRules(kg, "who is Ada maried to in sesaon 2");
+    expect(calls).toEqual([{
+      name: "relationships_of", arguments: { character: "Ada Vale", kind: "married", season: 2 },
+      respelt: [{ typed: "maried", read: "married" }, { typed: "sesaon", read: "season" }],
+    }]);
+    const res = callTool(kg, calls[0]!);
+    expect(res.misread).toEqual([]);
+    expect(res.notes[0]).toBe('Read "maried" as "married", "sesaon" as "season".');
+  });
+  test.each([
+    ["Whihc villains nevr married", { name: "follow_relationships", arguments: { start: "antagonist", steps: "married", show: "none" } }],
+    ["how mnay enemeis does Fay have", { name: "follow_relationships", arguments: { start: "Fay Brook", steps: "enemies", show: "count" } }],
+    ["who wnet out with Ada", { name: "relationships_of", arguments: { character: "Ada Vale", kind: "went out with" } }],
+    ["Ada's ex-husbnad", { name: "relationships_of", arguments: { character: "Ada Vale", kind: "ex" } }], // as "ex-husband" is read
+    ["which villains are chidlless", { name: "follow_relationships", arguments: { start: "antagonist", steps: "child", show: "none" } }],
+  ])("%s", (q, call) => {
+    const [got] = routeByRules(kg, q);
+    expect({ name: got!.name, arguments: got!.arguments }).toEqual(call);
+    expect(got!.unread).toBeUndefined();
+  });
+  test("with two readings it is answered without the word, and the result says so", () => {
+    const calls = routeByRules(kg, "Ada's kis");
+    expect(calls).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale" }, unread: [{ typed: "kis", may: ["kids", "kiss"] }] }]);
     const res = callTool(kg, calls[0]!);
     expect(res.misread).toEqual(["question"]);
-    expect(res.notes[0]).toBe('Not understood, and left out of this answer: "maried" ("married"?). Check the spelling.');
+    expect(res.notes[0]).toBe('Not understood, and left out of this answer: "kis" ("kids" or "kiss"?). Check the spelling.');
   });
   test("a question with none carries nothing", () => {
     expect(routeByRules(kg, "who is Ada married to")).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale", kind: "married" } }]);

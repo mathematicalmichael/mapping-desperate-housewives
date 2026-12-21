@@ -1205,6 +1205,7 @@
     ...SCHEMA.roles.flatMap((r, i) => (r.phrases ?? []).map((p) => ({ stems: words(p).map(stem), word: firstWord(r.words), role: ROLES[i][1] })))
   ].sort((a, b) => b.stems.length - a.stems.length);
   var PHRASE_STEMS = new Set(PHRASES.flatMap((p) => p.stems));
+  reads([...SCHEMA.terms, ...SCHEMA.roles].flatMap((t) => t.phrases ?? []).flatMap((p) => words(p)));
   var phraseAt = (stems, i) => PHRASES.find((p) => p.stems.every((s, k) => stems[i + k] === s));
   function phraseLength(ws, i) {
     return phraseAt(ws.map(stem), i)?.stems.length ?? 0;
@@ -1248,15 +1249,29 @@
     const w = word.toLowerCase();
     const cut = w.slice(0, -1);
     const last = w.slice(-1);
-    const forms = [w, `${w}s`];
-    if (/(s|x|z|ch|sh|o)$/.test(w))
+    if (isStopword(w))
+      return [w];
+    const verb = VERB_STEMS.has(stem(w));
+    const forms = [w];
+    if (["s", "ed", "ing"].some((ending) => w === stem(w) + ending))
+      forms.push(stem(w));
+    if (/(?:s|x|z|ch|sh)$/.test(w))
       forms.push(`${w}es`);
-    if (last === "e")
-      forms.push(`${w}d`, `${cut}ing`);
     else if (last === "y" && !/[aeiou]y$/.test(w))
-      forms.push(`${cut}ies`, `${cut}ied`, `${w}ing`);
+      forms.push(`${cut}ies`);
     else
-      forms.push(`${w}ed`, `${w}ing`, `${w}${last}ed`, `${w}${last}ing`);
+      forms.push(`${w}s`);
+    if (w.endsWith("ic"))
+      forms.push(`${w}ally`);
+    if (verb && last === "e")
+      forms.push(`${w}d`, `${cut}ing`);
+    else if (verb && last === "y" && !/[aeiou]y$/.test(w))
+      forms.push(`${cut}ied`, `${w}ing`);
+    else if (verb) {
+      forms.push(`${w}ed`, `${w}ing`);
+      if (/[^aeiou][aeiou][^aeiouwxy]$/.test(w))
+        forms.push(`${w}${last}ed`, `${w}${last}ing`);
+    }
     return forms.filter((f) => stem(f) === stem(w));
   }
   var forms;
@@ -2392,7 +2407,7 @@
     ["ly", /[^l]$/]
   ];
   function known(kg, word) {
-    if (listed2(kg, word) || vocabularyStem(word))
+    if (listed2(kg, word) || vocabularyStem(word) && (stem(word) !== word || word.length <= SHORTEST))
       return true;
     return ENDINGS.some(([ending, after]) => {
       const base = word.slice(0, -ending.length);
@@ -2407,8 +2422,14 @@
       return `rule ${word}`;
     return isStopword(word) ? "filler" : undefined;
   }
+  var LESS = "less";
   function nearWords(kg, typed) {
     const word = typed.toLowerCase();
+    if (word.endsWith(LESS) && !known(kg, word)) {
+      const base = nearWords(kg, word.slice(0, -LESS.length)).filter((w) => vocabularyForm(w));
+      if (base.length)
+        return base.map((w) => w + LESS);
+    }
     if (word.length < SHORTEST - 1 || !/^[a-z]+$/.test(word) || known(kg, word))
       return [];
     const byMeaning = new Map;
@@ -2427,19 +2448,32 @@
       return [];
     return [...byMeaning.values()].sort((a, b) => a.rank - b.rank).map((c) => c.word);
   }
-  function misspelt(kg, question) {
+  function respell(kg, question) {
     const mentions = findMentions(kg, question);
-    const out = [];
-    question.split(/\s+/).filter(Boolean).forEach((token, i) => {
+    const respelt = [];
+    const unread = [];
+    let i = -1;
+    const text = question.replace(/\S+/g, (token) => {
+      i++;
       if (mentions.some((m) => i >= m.start && i < m.end))
-        return;
-      for (const run of token.match(/[A-Za-z]+/g) ?? []) {
-        const may = nearWords(kg, run);
-        if (may.length && !out.some((o) => o.typed === run.toLowerCase()))
-          out.push({ typed: run.toLowerCase(), may });
-      }
+        return token;
+      return token.replace(/[A-Za-z]+/g, (run) => {
+        const typed = run.toLowerCase();
+        const may = nearWords(kg, typed);
+        if (!may.length)
+          return run;
+        if (may.length > 1) {
+          if (!unread.some((u) => u.typed === typed))
+            unread.push({ typed, may });
+          return run;
+        }
+        const read = may[0];
+        if (!respelt.some((r) => r.typed === typed))
+          respelt.push({ typed, read });
+        return /^[A-Z]/.test(run) ? read[0].toUpperCase() + read.slice(1) : read;
+      });
     });
-    return out;
+    return { text, respelt, unread };
   }
 
   // src/core/tools.ts
@@ -2562,10 +2596,11 @@
     }
     const args = call.arguments && typeof call.arguments === "object" ? call.arguments : {};
     const res = tool.run(kg, args);
+    const read = call.respelt?.length ? [`Read ${call.respelt.map((r) => `"${r.typed}" as "${r.read}"`).join(", ")}.`] : [];
     if (!call.unread?.length)
-      return res;
+      return read.length ? { ...res, notes: [...read, ...res.notes] } : res;
     const each = call.unread.map((u) => `"${u.typed}"${u.may.length ? ` (${u.may.map((w) => `"${w}"`).join(" or ")}?)` : ""}`);
-    return { ...res, notes: [`Not understood, and left out of this answer: ${each.join(", ")}. Check the spelling.`, ...res.notes], misread: [...res.misread, "question"] };
+    return { ...res, notes: [`Not understood, and left out of this answer: ${each.join(", ")}. Check the spelling.`, ...read, ...res.notes], misread: [...res.misread, "question"] };
   }
   var trustworthy = (r) => r.ok && r.misread.length === 0;
 
@@ -2574,7 +2609,9 @@
   var LISTING = new Set(LISTING_WORDS.map(stem));
   var WHOLE_KIND = new Set(wordList(SCHEMA.questions.whole_kind).map(stem));
   var RULES = { leadingPossessiveSlip: true };
-  function read(kg, question) {
+  function read(kg, typed) {
+    const spelt = respell(kg, typed);
+    const question = spelt.text;
     const s = seasonsInText(question);
     const text = s.rest;
     const readable = !!s.seasons && s.seasons.length > 0 && s.seasons.every(inPeriod) && !s.unread;
@@ -2597,7 +2634,7 @@
       people: mentions.filter((m, i) => mentions.findIndex((o) => o.character === m.character) === i),
       content,
       kind: new RegExp(IN_LAW.source, "i").test(text) ? "in-law" : content.find((w) => toKind(w)),
-      unread: misspelt(kg, question)
+      spelt
     };
   }
   var PASSIVE = new Set(["was", "were", "is", "are", "been", "being", "got", "get", "gets"]);
@@ -3311,7 +3348,12 @@
     ...FURTHER,
     ..."most fewest least many than both common mutual same share shares shared each other single among with without whose out not children people men women".split(" ")
   ]);
-  var handOn = (r, calls) => r.unread.length ? calls.map((c) => ({ ...c, unread: r.unread })) : calls;
+  var handOn = (r, calls) => {
+    const { respelt, unread } = r.spelt;
+    if (!respelt.length && !unread.length)
+      return calls;
+    return calls.map((c) => ({ ...c, ...unread.length ? { unread } : {}, ...respelt.length ? { respelt } : {} }));
+  };
   function byRules(kg, r) {
     const withSeason = (args) => r.season !== undefined ? { ...args, season: r.season } : args;
     const form = formCall(kg, r);

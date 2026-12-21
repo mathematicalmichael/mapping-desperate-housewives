@@ -8,6 +8,10 @@
 //   A word that is one typing error from a word the rules read, and is not itself a word
 //   the system knows, is that word mistyped. It may not be passed over.
 //
+// Where exactly one word the rules read is that near, the word is read as it: "maried"
+// is "married". Where two with different meanings are ("kis": kids, kiss), it is left
+// unread, and the answer says that it was given without it.
+//
 // "Knows" is wide: a word of the vocabulary, a word a rule reads by name, a filler word,
 // a word of a name, or any word of the story's own text ("arson" is a word, though it is
 // one letter from Orson). "One typing error" is what a hand does on a keyboard:
@@ -29,7 +33,7 @@ import { isRead } from "./lexicon.ts";
 import { findMentions, isNameWord, isTitle } from "./names.ts";
 import { storyWords } from "./search.ts";
 import type { KnowledgeGraph } from "./types.ts";
-import { isStopword, vocabularyForm, vocabularyStem } from "./vocab.ts";
+import { isStopword, stem, vocabularyForm, vocabularyStem } from "./vocab.ts";
 
 const LETTERS = "abcdefghijklmnopqrstuvwxyz";
 
@@ -80,9 +84,10 @@ const ENDINGS: [ending: string, after: RegExp][] = [
 
 /** Is this a word the system knows, so that it is never taken for another? Listed, or
  *  read by the vocabulary as it stands ("relate", "tied": the stemmer knows more forms
- *  than are listed), or a listed word of four letters or more with a regular ending. */
+ *  than are listed, though a bare stem of some length such as "peopl" is no form), or a
+ *  listed word of four letters or more with a regular ending. */
 function known(kg: KnowledgeGraph, word: string): boolean {
-  if (listed(kg, word) || vocabularyStem(word)) return true;
+  if (listed(kg, word) || (vocabularyStem(word) && (stem(word) !== word || word.length <= SHORTEST))) return true;
   return ENDINGS.some(([ending, after]) => {
     const base = word.slice(0, -ending.length);
     return word.endsWith(ending) && base.length >= SHORTEST && after.test(base) && listed(kg, base);
@@ -99,6 +104,8 @@ function meaning(word: string): string | undefined {
   return isStopword(word) ? "filler" : undefined;
 }
 
+const LESS = "less";
+
 export interface Misspelt {
   /** The word as typed, lower case. */
   typed: string;
@@ -106,11 +113,17 @@ export interface Misspelt {
   may: string[];
 }
 
-/** The words the rules read that are one typing error from this one. Empty for a word
- *  the system knows, a short word, a word that is near nothing, and a word that is near
- *  filler words only: mistyped or not, that one changes nothing. */
+/** The words the rules read that are one typing error from this one, one for each
+ *  meaning. Empty for a word the system knows, a short word, a word that is near
+ *  nothing, and a word that is near filler words only: mistyped or not, that one is
+ *  passed over, and "snow" is not "show". */
 export function nearWords(kg: KnowledgeGraph, typed: string): string[] {
   const word = typed.toLowerCase();
+  // "chidlless": the ending the rules read on a kind word, on a mistyped one.
+  if (word.endsWith(LESS) && !known(kg, word)) {
+    const base = nearWords(kg, word.slice(0, -LESS.length)).filter((w) => vocabularyForm(w));
+    if (base.length) return base.map((w) => w + LESS);
+  }
   if (word.length < SHORTEST - 1 || !/^[a-z]+$/.test(word) || known(kg, word)) return [];
   const byMeaning = new Map<string, { word: string; rank: number }>();
   for (const [candidate, slip] of oneSlipFrom(word)) {
@@ -125,17 +138,37 @@ export function nearWords(kg: KnowledgeGraph, typed: string): string[] {
   return [...byMeaning.values()].sort((a, b) => a.rank - b.rank).map((c) => c.word);
 }
 
-/** The words of a question that look mistyped: outside names, each word that is one
- *  typing error from a word the rules read. */
-export function misspelt(kg: KnowledgeGraph, question: string): Misspelt[] {
+export interface Spelt {
+  /** The question with each mistyped word that has one reading written as that word. */
+  text: string;
+  /** Those words: as typed, and as read. */
+  respelt: { typed: string; read: string }[];
+  /** The mistyped words that have more than one reading, left as typed. */
+  unread: Misspelt[];
+}
+
+/** Read the mistyped words of a question: outside names, each word that is one typing
+ *  error from a word the rules read. Capitals are kept where the word had one. */
+export function respell(kg: KnowledgeGraph, question: string): Spelt {
   const mentions = findMentions(kg, question);
-  const out: Misspelt[] = [];
-  question.split(/\s+/).filter(Boolean).forEach((token, i) => {
-    if (mentions.some((m) => i >= m.start && i < m.end)) return;
-    for (const run of token.match(/[A-Za-z]+/g) ?? []) {
-      const may = nearWords(kg, run);
-      if (may.length && !out.some((o) => o.typed === run.toLowerCase())) out.push({ typed: run.toLowerCase(), may });
-    }
+  const respelt: Spelt["respelt"] = [];
+  const unread: Misspelt[] = [];
+  let i = -1;
+  const text = question.replace(/\S+/g, (token) => {
+    i++;
+    if (mentions.some((m) => i >= m.start && i < m.end)) return token;
+    return token.replace(/[A-Za-z]+/g, (run) => {
+      const typed = run.toLowerCase();
+      const may = nearWords(kg, typed);
+      if (!may.length) return run;
+      if (may.length > 1) {
+        if (!unread.some((u) => u.typed === typed)) unread.push({ typed, may });
+        return run;
+      }
+      const read = may[0]!;
+      if (!respelt.some((r) => r.typed === typed)) respelt.push({ typed, read });
+      return /^[A-Z]/.test(run) ? read[0]!.toUpperCase() + read.slice(1) : read;
+    });
   });
-  return out;
+  return { text, respelt, unread };
 }

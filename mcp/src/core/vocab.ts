@@ -451,6 +451,8 @@ const PHRASES: PhraseDef[] = [
   ...SCHEMA.roles.flatMap((r, i) => (r.phrases ?? []).map((p) => ({ stems: words(p).map(stem), word: firstWord(r.words), role: ROLES[i]![1] }))),
 ].sort((a, b) => b.stems.length - a.stems.length);
 const PHRASE_STEMS = new Set(PHRASES.flatMap((p) => p.stems));
+// A phrase is read word by word, its small words too: "wen out with" is no phrase.
+reads([...SCHEMA.terms, ...SCHEMA.roles].flatMap((t) => t.phrases ?? []).flatMap((p) => words(p)));
 const phraseAt = (stems: string[], i: number): PhraseDef | undefined => PHRASES.find((p) => p.stems.every((s, k) => stems[i + k] === s));
 
 /** How many of the words from `i` on make a phrase of the schema: 0 when none do. */
@@ -511,17 +513,30 @@ export function vocabularyStem(word: string): string | undefined {
   return KIND_BY_WORD.has(s) || ROLE_BY_WORD.has(s) || GROUP_BY_WORD.has(s) || ANY_KIND.has(s) || TAKES_KIND_BEFORE.has(s) || (PHRASE_STEMS.has(s) && !isStopword(word.toLowerCase())) ? s : undefined;
 }
 
-/** The forms a listed word is written in: itself and its regular endings, as far as the
- *  stemmer reads them back as the same word ("marry": marries, married, marrying). */
+/** The forms a listed word is written in: itself, its plural, and for a verb (a word
+ *  the schema also lists in -ed or -ing) those endings, as far as the stemmer reads them
+ *  back as the same word: "marry" gives marries, married, marrying. */
 function formsOf(word: string): string[] {
   const w = word.toLowerCase();
   const cut = w.slice(0, -1);
   const last = w.slice(-1);
-  const forms = [w, `${w}s`];
-  if (/(s|x|z|ch|sh|o)$/.test(w)) forms.push(`${w}es`);
-  if (last === "e") forms.push(`${w}d`, `${cut}ing`);
-  else if (last === "y" && !/[aeiou]y$/.test(w)) forms.push(`${cut}ies`, `${cut}ied`, `${w}ing`);
-  else forms.push(`${w}ed`, `${w}ing`, `${w}${last}ed`, `${w}${last}ing`);
+  // A filler word takes no ending: "all" is listed, and "alls" is no word.
+  if (isStopword(w)) return [w];
+  const verb = VERB_STEMS.has(stem(w));
+  const forms = [w];
+  // "employs" is listed and "employ" is not: the word an ending was put on is a form.
+  if (["s", "ed", "ing"].some((ending) => w === stem(w) + ending)) forms.push(stem(w));
+  if (/(?:s|x|z|ch|sh)$/.test(w)) forms.push(`${w}es`);
+  else if (last === "y" && !/[aeiou]y$/.test(w)) forms.push(`${cut}ies`);
+  else forms.push(`${w}s`);
+  if (w.endsWith("ic")) forms.push(`${w}ally`);
+  if (verb && last === "e") forms.push(`${w}d`, `${cut}ing`);
+  else if (verb && last === "y" && !/[aeiou]y$/.test(w)) forms.push(`${cut}ied`, `${w}ing`);
+  else if (verb) {
+    forms.push(`${w}ed`, `${w}ing`);
+    // "wed", "stab": one vowel and one consonant at the end double the consonant.
+    if (/[^aeiou][aeiou][^aeiouwxy]$/.test(w)) forms.push(`${w}${last}ed`, `${w}${last}ing`);
+  }
   return forms.filter((f) => stem(f) === stem(w));
 }
 
