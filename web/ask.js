@@ -283,6 +283,7 @@
         words: "enemy enemies feud feuds nemesis antagonist antagonists antagonistic conflict conflicts hate hated hates fight fights fought villain villains blackmail blackmailed threat threatened foe foes adversary adversaries clash clashes clashed hostile hostility animosity grudge grudges quarrel quarrels opponent opponents archenemy",
         phrases: [
           "at odds with",
+          "at odds",
           "bad blood with",
           "have it in for",
           "has it in for",
@@ -2948,7 +2949,7 @@
     const said = words(text).map(stem);
     for (let k = from;k < ws.length && k < to; k++) {
       const p = rolePhrase(ws, k);
-      if (!p || !said.includes(stem(ws[k])))
+      if (!p || !said.includes(stem(ws[k])) || !ws.slice(k, k + p.length).some((w) => !isStopword(w) && said.includes(stem(w))))
         continue;
       return before(k) === false || heldBy(ws, k, p.length) ? p.other : p.role;
     }
@@ -3283,6 +3284,8 @@
       let [skipped, verb] = [0, false];
       for (;far && skipped < 5 && j >= 0 && plain(toks[j]) && LIGHT.has(toks[j].word) && !toks[j].comma; skipped++, j--)
         verb ||= AUXILIARY.has(toks[j].word);
+      if (far && j >= 1 && plain(toks[j]) && !toks[j].comma && !isStopword(toks[j].word) && !HEADS.has(toks[j].word) && plain(toks[j - 1]) && RELATIVE.has(toks[j - 1].word))
+        j--;
       if (j >= 0 && plain(toks[j]) && RELATIVE.has(toks[j].word))
         j--;
       else if (verb)
@@ -3292,6 +3295,13 @@
       while (j > 0 && ARTICLES.has(toks[j - 1].word))
         j--;
       return j;
+    };
+    const subject = (noun, person) => {
+      let v = e;
+      for (let n = 0;n < 5 && plain(toks[v]) && LIGHT.has(toks[v].word) && !toks[v].comma; n++)
+        v++;
+      const between = toks.slice(person, noun.start);
+      return ARTICLES.has(toks[noun.start - 1]?.word ?? "") && between.every((t) => plain(t) && (ARTICLES.has(t.word) || HEADS.has(t.word) || RELATIVE.has(t.word))) && !toks[e - 1].comma && !!toks[v]?.kind && !namesPeople(phraseAt2(toks, v).text);
     };
     const clauseBefore = () => {
       let j = s - 1;
@@ -3304,6 +3314,8 @@
         return false;
       const clause = head(said.start, true);
       if (clause < 0)
+        return false;
+      if (subject(said, clause))
         return false;
       steps.push(sided(toks, said.text, { start: s, end: e }, said.start));
       s = clause;
@@ -3356,6 +3368,10 @@
         let j = e;
         for (let n = 0;n < 5 && plain(toks[j]) && LIGHT.has(toks[j].word) && !toks[j].comma; n++)
           j++;
+        const as = phraseOf(NO_TOPIC.there, toks.map((t) => plain(t) ? t.word : ""), j);
+        if (as && toks[j + as - 1].word === "as")
+          for (j += as;plain(toks[j]) && ARTICLES.has(toks[j].word); )
+            j++;
         if (toks[j]?.kind) {
           const p = phraseAt2(toks, j);
           const then = toks[p.end + 1];
@@ -3372,6 +3388,10 @@
         s -= 2;
         continue;
       }
+      if (steps.length && s >= 2 && plain(toks[s - 1]) && ["on", "among", "amongst"].includes(toks[s - 1].word) && plain(toks[s - 2]) && SOMEONE.has(toks[s - 2].word) && !toks[s - 2].comma) {
+        s -= 2;
+        continue;
+      }
       if (clauseBefore())
         continue;
       let j = s - 1;
@@ -3382,8 +3402,11 @@
         steps.push(owned.text);
         s = owned.start;
         const owner = head(s, true);
-        if (owner >= 0)
+        if (owner >= 0 && !subject(owned, owner))
           s = owner;
+        else
+          while (s > 0 && plain(toks[s - 1]) && ARTICLES.has(toks[s - 1].word) && !toks[s - 1].comma)
+            s--;
         continue;
       }
       break;
@@ -3664,7 +3687,8 @@
         for (const ref of references(span.end)) {
           const c = chainAt(toks, ref.thing);
           const starts = Math.min(...c.used);
-          const hi = clauseStart(starts) > span.end ? clauseStart(starts) : starts;
+          const asks = toks.findIndex((t, k) => k >= span.end && k < starts && !t.kind && !t.inMention && QUESTION_WORDS.has(t.word));
+          const hi = clauseStart(starts) > span.end ? clauseStart(starts) : asks >= 0 ? asks : starts;
           const before = looseAt(new Set([...used, ...c.used]), span, Math.max(lo, span.end), hi);
           const last = steps[steps.length - 1];
           if (ref.kind === undefined) {

@@ -196,7 +196,8 @@ function phraseEnd(ws: string[], text: string, from: number, to: number, before:
   const said = words(text).map(stem);
   for (let k = from; k < ws.length && k < to; k++) {
     const p = rolePhrase(ws, k);
-    if (!p || !said.includes(stem(ws[k]!))) continue;
+    // "at the hands of" does not answer for "at odds with": more than a filler word is shared.
+    if (!p || !said.includes(stem(ws[k]!)) || !ws.slice(k, k + p.length).some((w) => !isStopword(w) && said.includes(stem(w)))) continue;
     return before(k) === false || heldBy(ws, k, p.length) ? p.other : p.role;
   }
   return undefined;
@@ -708,12 +709,25 @@ function chainAt(toks: Tok[], at: Thing): { steps: string[]; used: Set<number> }
     let j = i - 1;
     let [skipped, verb] = [0, false];
     for (; far && skipped < 5 && j >= 0 && plain(toks[j]) && LIGHT.has(toks[j]!.word) && !toks[j]!.comma; skipped++, j--) verb ||= AUXILIARY.has(toks[j]!.word);
+    // "who died at the hands of", "who shared a workplace with": straight after "who" one
+    // verb may stand that only carries the kind word.
+    if (far && j >= 1 && plain(toks[j]) && !toks[j]!.comma && !isStopword(toks[j]!.word) && !HEADS.has(toks[j]!.word) && plain(toks[j - 1]) && RELATIVE.has(toks[j - 1]!.word)) j--;
     // "those who were foes", "someone in conflict with": a verb needs its "who".
     if (j >= 0 && plain(toks[j]) && RELATIVE.has(toks[j]!.word)) j--;
     else if (verb) return -1;
     if (!(j >= 0 && plain(toks[j]) && HEADS.has(toks[j]!.word) && !toks[j]!.comma)) return -1;
     while (j > 0 && ARTICLES.has(toks[j - 1]!.word)) j--;
     return j;
+  };
+  /** "anyone that a child of Bree has dated": a noun with its article straight after the
+   *  person word or its "that", and a verb after the thing. The noun is the subject of
+   *  that verb and the person word its object, not what the noun is said of. */
+  const subject = (noun: Phrase, person: number): boolean => {
+    let v = e;
+    for (let n = 0; n < 5 && plain(toks[v]) && LIGHT.has(toks[v]!.word) && !toks[v]!.comma; n++) v++;
+    const between = toks.slice(person, noun.start);
+    return ARTICLES.has(toks[noun.start - 1]?.word ?? "") && between.every((t) => plain(t) && (ARTICLES.has(t.word) || HEADS.has(t.word) || RELATIVE.has(t.word)))
+      && !toks[e - 1]!.comma && !!toks[v]?.kind && !namesPeople(phraseAt(toks, v).text);
   };
   /** "the people working for Bree", "whoever killed Bree": the kind word before the
    *  thing, and a person word before that. */
@@ -726,6 +740,7 @@ function chainAt(toks: Tok[], at: Thing): { steps: string[]; used: Set<number> }
     if (!said || said.possessive || toks[j]!.comma) return false;
     const clause = head(said.start, true);
     if (clause < 0) return false;
+    if (subject(said, clause)) return false;
     steps.push(sided(toks, said.text, { start: s, end: e }, said.start));
     s = clause;
     return true;
@@ -780,6 +795,10 @@ function chainAt(toks: Tok[], at: Thing): { steps: string[]; used: Set<number> }
     if (before >= 0 && !toks[e - 1]!.comma) {
       let j = e;
       for (let n = 0; n < 5 && plain(toks[j]) && LIGHT.has(toks[j]!.word) && !toks[j]!.comma; n++) j++;
+      // "someone Bree counts as a friend", "anyone she regarded as an enemy": a phrase of
+      // belonging says the kind word after it of the person word.
+      const as = phraseOf(NO_TOPIC.there, toks.map((t) => (plain(t) ? t.word : "")), j);
+      if (as && toks[j + as - 1]!.word === "as") for (j += as; plain(toks[j]) && ARTICLES.has(toks[j]!.word); ) j++;
       if (toks[j]?.kind) {
         const p = phraseAt(toks, j);
         // "anyone Bree was the boss of", "whoever they were a mother to": the role is
@@ -801,6 +820,12 @@ function chainAt(toks: Tok[], at: Thing): { steps: string[]; used: Set<number> }
       s -= 2;
       continue;
     }
+    // "someone on Bree's staff", "anyone among her kids": a person word joined to the
+    // people reached by "on" or "among" is one of them.
+    if (steps.length && s >= 2 && plain(toks[s - 1]) && ["on", "among", "amongst"].includes(toks[s - 1]!.word) && plain(toks[s - 2]) && SOMEONE.has(toks[s - 2]!.word) && !toks[s - 2]!.comma) {
+      s -= 2;
+      continue;
+    }
     if (clauseBefore()) continue;
     // "the enemies of ...": the one step that ends just before "of" ("the ex husbands of",
     // not "married friends of").
@@ -812,7 +837,10 @@ function chainAt(toks: Tok[], at: Thing): { steps: string[]; used: Set<number> }
       s = owned.start;
       // "those who were foes of Bree": the person word the step belongs to.
       const owner = head(s, true);
-      if (owner >= 0) s = owner;
+      if (owner >= 0 && !subject(owned, owner)) s = owner;
+      // "anyone that a child of Bree dated": the article is part of what the step names,
+      // so a person word before it can take the clause after.
+      else while (s > 0 && plain(toks[s - 1]) && ARTICLES.has(toks[s - 1]!.word) && !toks[s - 1]!.comma) s--;
       continue;
     }
     break;
@@ -1171,7 +1199,10 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
         const starts = Math.min(...c.used);
         // A kind word between the two is a step of its own: before the clause of the
         // reference when that is a later clause, else before the reference.
-        const hi = clauseStart(starts) > span.end ? clauseStart(starts) : starts;
+        // "her dates, who killed them": a verb after the word that asks has the
+        // reference for its object, and is read with it.
+        const asks = toks.findIndex((t, k) => k >= span.end && k < starts && !t.kind && !t.inMention && QUESTION_WORDS.has(t.word));
+        const hi = clauseStart(starts) > span.end ? clauseStart(starts) : asks >= 0 ? asks : starts;
         const before = looseAt(new Set([...used, ...c.used]), span, Math.max(lo, span.end), hi);
         const last = steps[steps.length - 1];
         if (ref.kind === undefined) {

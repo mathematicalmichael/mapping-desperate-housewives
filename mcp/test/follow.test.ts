@@ -551,6 +551,32 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["name the housewives who lacked a marriage", form({ start: "housewife", steps: "marriage", show: "none" })],
     ["which villains steered clear of marriage in season 2", form({ start: "antagonist", steps: "marriage", show: "none", seasons: 2 })],
     ["which housewives avoided affairs", form({ start: "housewife", steps: "affairs", show: "none" })],
+    // a verb after the word that asks has "them" after it for its object
+    ["Ada Vale's dates, who killed them", form({ start: "Ada Vale", steps: "dates, killed by" })],
+    ["Ada Vale's dates, who did they kill", form({ start: "Ada Vale", steps: "dates, victims" })],
+    ["Ada Vale's kids, who hired them", form({ start: "Ada Vale", steps: "kids, boss" })],
+    ["Ada Vale's dates, who was killed by them", form({ start: "Ada Vale", steps: "dates, victims" })],
+    ["of the people Ada Vale went out with, who ended up murdering any of them", form({ start: "Ada Vale", steps: "went out with, killed by" })],
+    // a noun with its article straight after the person word is the subject of the verb after the name
+    ["who was in conflict with anyone that a child of Ben Vale has dated", form({ start: "Ben Vale", steps: "child, dated, conflict" })],
+    ["who killed anyone that a friend of Ada Vale worked for", form({ start: "Ada Vale", steps: "friend, boss, killed by" })],
+    ["who is friends with anyone a child of Ben Vale dated", form({ start: "Ben Vale", steps: "child, dated, friends" })],
+    ["who is friends with anyone who is a child of Ben Vale", form({ start: "Ben Vale", steps: "child, friends" })],
+    ["to whom have the people that carried on an affair with Ada Vale been wed", form({ start: "Ada Vale", steps: "affair, wed" })],
+    // straight after "who" one verb may stand that only carries the kind word
+    ["which characters were friends with someone who died at the hands of Fay Brook", form({ start: "Fay Brook", steps: "victims, friends" })],
+    ["which characters were at odds with anyone who shared a workplace with a colleague of Fay Brook", form({ start: "Fay Brook", steps: "colleague, workplace, at odds with" })],
+    ["which characters were at odds with someone who died at the hands of a son or daughter of Ben Vale", form({ start: "Ben Vale", steps: "son or daughter, victims, at odds with" })],
+    ["the people who died at the hands of Fay Brook, who had they been feuding with", form({ start: "Fay Brook", steps: "victims, feuding" })],
+    // a phrase of belonging with "as" says the kind word after it of the person word
+    ["which people were killed by someone Ada Vale counts as a friend", form({ start: "Ada Vale", steps: "friend, victims" })],
+    ["who dated anyone Ada Vale regarded as an enemy", form({ start: "Ada Vale", steps: "enemy, dated" })],
+    // "at odds" with its "with" moved to the front
+    ["with whom were Fay Brook's staff at odds", form({ start: "Fay Brook", steps: "staff, at odds" })],
+    ["with which characters were the sons and daughters of anyone who employed Gus at odds", form({ start: "Gus", steps: "boss, sons or daughters, at odds" })],
+    // a person word joined to the people reached by "on" or "among" is one of them
+    ["which people shared a workplace with a colleague of someone on Fay Brook's staff", form({ start: "Fay Brook", steps: "staff, colleague, workplace" })],
+    ["who dated anyone among Ada Vale's friends", form({ start: "Ada Vale", steps: "friends, dated" })],
     // a clause with two auxiliaries is a step as one with one is
     ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
     ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
