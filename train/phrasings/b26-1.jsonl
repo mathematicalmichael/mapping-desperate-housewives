@@ -1,0 +1,72 @@
+{"form": "u-hop-014", "style": "plain", "q": "Who are the people Paul Young calls his parents?", "spans": {"people": ["Paul Young"], "steps": ["parents"]}}
+{"form": "u-hop-014", "style": "chatty", "q": "we hear a ton about his wife and kid but never this, so who were Paul Young's mom and dad?", "spans": {"people": ["Paul Young"], "steps": ["mom and dad"]}}
+{"form": "u-hop-014", "style": "terse", "q": "paul young parents names", "spans": {"people": ["paul young"], "steps": ["parents"]}}
+{"form": "u-hop-014", "style": "reworded", "q": "Paul Young is the child of which characters, counting step and adoptive ones?", "spans": {"people": ["Paul Young"], "steps": ["the child of"]}}
+{"form": "u-hop-014", "style": "casual-names", "q": "todd's mother and father, who are they", "spans": {"people": ["todd"], "steps": ["mother and father"]}}
+{"form": "u-hop-014", "style": "free", "q": "Parents of Paul Young, please. Step-parents count.", "spans": {"people": ["Paul Young"], "steps": ["Parents"]}}
+{"form": "u-hop-058", "style": "plain", "q": "Who are Mike Delfino's relatives?", "spans": {"people": ["Mike Delfino"], "steps": ["relatives"]}}
+{"form": "u-hop-058", "style": "chatty", "q": "I know about the obvious ones, but can you give me everybody who counts as family for Mike Delfino, in-laws and exes included?", "spans": {"people": ["Mike Delfino"], "steps": ["family"]}}
+{"form": "u-hop-058", "style": "terse", "q": "mike delfino family members", "spans": {"people": ["mike delfino"], "steps": ["family members"]}}
+{"form": "u-hop-058", "style": "reworded", "q": "Which characters is Mike Delfino related to by blood or by marriage?", "spans": {"people": ["Mike Delfino"], "steps": ["related to"]}}
+{"form": "u-hop-058", "style": "casual-names", "q": "who's in Mr. Delfino's family tree", "spans": {"people": ["Mr. Delfino"], "steps": ["family tree"]}}
+{"form": "u-hop-058", "style": "free", "q": "Mike Delfino's kin. All of them, please, wives and children and the rest.", "spans": {"people": ["Mike Delfino"], "steps": ["kin"]}}
+{"form": "u-hop-059", "style": "plain", "q": "Who was killed by Mary Alice Young?", "spans": {"people": ["Mary Alice Young"], "steps": ["killed by"]}}
+{"form": "u-hop-059", "style": "chatty", "q": "ok spoilers are fine, I've seen it all before, so who did Mary Alice Young actually kill?", "spans": {"people": ["Mary Alice Young"], "steps": ["kill"]}}
+{"form": "u-hop-059", "style": "terse", "q": "mary alice young victims", "spans": {"people": ["mary alice young"], "steps": ["victims"]}}
+{"form": "u-hop-059", "style": "reworded", "q": "Which people died at the hands of Mary Alice Young?", "spans": {"people": ["Mary Alice Young"], "steps": ["died at the hands of"]}}
+{"form": "u-hop-059", "style": "casual-names", "q": "people Mary Alice killed, who were they", "spans": {"people": ["Mary Alice"], "steps": ["killed"]}}
+{"form": "u-hop-059", "style": "free", "q": "Mary Alice Young took somebody's life. Whose?", "spans": {"people": ["Mary Alice Young"], "steps": ["took somebody's life"]}}
+{"form": "u-hop-068", "style": "plain", "q": "Who did Danny Bolen date or have an affair with?", "spans": {"people": ["Danny Bolen"], "steps": ["date or have an affair with"]}}
+{"form": "u-hop-068", "style": "chatty", "q": "teen romance is not my strong suit, so remind me who Danny Bolen's love interests were?", "spans": {"people": ["Danny Bolen"], "steps": ["love interests"]}}
+{"form": "u-hop-068", "style": "terse", "q": "danny bolen romantic partners", "spans": {"people": ["danny bolen"], "steps": ["romantic partners"]}}
+{"form": "u-hop-068", "style": "reworded", "q": "Which characters had a romance with Danny Bolen?", "spans": {"people": ["Danny Bolen"], "steps": ["had a romance with"]}}
+{"form": "u-hop-068", "style": "casual-names", "q": "who has danny been involved with romantically", "spans": {"people": ["danny"], "steps": ["involved with romantically"]}}
+{"form": "u-hop-068", "style": "free", "q": "Danny Bolen's sweethearts and flings. Names?", "spans": {"people": ["Danny Bolen"], "steps": ["sweethearts and flings"]}}
+{"form": "u-hop-133", "style": "plain", "q": "Who were Carmen Sanchez's relatives in seasons 3 and 5?", "spans": {"people": ["Carmen Sanchez"], "steps": ["relatives"], "seasons": "seasons 3 and 5"}}
+{"form": "u-hop-133", "style": "chatty", "q": "I barely remember her, to be honest, but who's family to Carmen Sanchez if we only look at season 3 and season 5?", "spans": {"people": ["Carmen Sanchez"], "steps": ["family"], "seasons": "season 3 and season 5"}}
+{"form": "u-hop-133", "style": "terse", "q": "carmen sanchez family s3 s5", "spans": {"people": ["carmen sanchez"], "steps": ["family"], "seasons": "s3 s5"}}
+{"form": "u-hop-133", "style": "reworded", "q": "Limiting it to the third and fifth seasons, to whom was Carmen Sanchez related?", "spans": {"people": ["Carmen Sanchez"], "steps": ["related"], "seasons": "the third and fifth seasons"}}
+{"form": "u-hop-133", "style": "casual-names", "q": "who are carmen's kin in seasons three and five", "spans": {"people": ["carmen"], "steps": ["kin"], "seasons": "seasons three and five"}}
+{"form": "u-hop-133", "style": "free", "q": "Carmen Sanchez: every family member on file. Seasons 3 & 5 only.", "spans": {"people": ["Carmen Sanchez"], "steps": ["family member"], "seasons": "Seasons 3 & 5"}}
+{"form": "u-chain2-020", "style": "plain", "q": "Who has worked for the people Trip Weston dated?", "spans": {"people": ["Trip Weston"], "steps": ["dated", "worked for"]}}
+{"form": "u-chain2-020", "style": "chatty", "q": "this is a two-parter in my head: take whoever Trip Weston went out with, and tell me who their employees were?", "spans": {"people": ["Trip Weston"], "steps": ["went out with", "employees"]}}
+{"form": "u-chain2-020", "style": "terse", "q": "trip weston dates staff", "spans": {"people": ["trip weston"], "steps": ["dates", "staff"]}}
+{"form": "u-chain2-020", "style": "reworded", "q": "Which characters were employed by someone who was once Trip Weston's date?", "spans": {"people": ["Trip Weston"], "steps": ["date", "employed by"]}}
+{"form": "u-chain2-020", "style": "casual-names", "q": "who worked under the people trip dated", "spans": {"people": ["trip"], "steps": ["dated", "worked under"]}}
+{"form": "u-chain2-020", "style": "free", "q": "Trip Weston dated people. Now list anyone on the payroll of those people.", "spans": {"people": ["Trip Weston"], "steps": ["dated", "on the payroll of"]}}
+{"form": "u-chain2-025", "style": "plain", "q": "Who were the bosses of the people who worked for Katherine Mayfair?", "spans": {"people": ["Katherine Mayfair"], "steps": ["worked for", "bosses"]}}
+{"form": "u-chain2-025", "style": "chatty", "q": "I'm curious about her staff, so who did the people employed by Katherine Mayfair themselves work for?", "spans": {"people": ["Katherine Mayfair"], "steps": ["employed by", "work for"]}}
+{"form": "u-chain2-025", "style": "terse", "q": "katherine mayfair employees their bosses", "spans": {"people": ["katherine mayfair"], "steps": ["employees", "bosses"]}}
+{"form": "u-chain2-025", "style": "reworded", "q": "Which characters employed someone who was also on Katherine Mayfair's staff?", "spans": {"people": ["Katherine Mayfair"], "steps": ["staff", "employed"]}}
+{"form": "u-chain2-025", "style": "casual-names", "q": "who did Kathy's workers take orders from", "spans": {"people": ["Kathy"], "steps": ["workers", "take orders from"]}}
+{"form": "u-chain2-025", "style": "free", "q": "Find everyone who worked under Katherine Mayfair, then give me each of their employers.", "spans": {"people": ["Katherine Mayfair"], "steps": ["worked under", "employers"]}}
+{"form": "u-chain2-059", "style": "plain", "q": "Who were the enemies of Susan Mayer's ex-husbands?", "spans": {"people": ["Susan Mayer"], "steps": ["ex-husbands", "enemies"]}}
+{"form": "u-chain2-059", "style": "chatty", "q": "she's had more than one marriage fall apart if I'm counting right, so who did the men Susan Mayer divorced end up feuding with?", "spans": {"people": ["Susan Mayer"], "steps": ["divorced", "feuding with"]}}
+{"form": "u-chain2-059", "style": "terse", "q": "susan mayer ex spouses enemies", "spans": {"people": ["susan mayer"], "steps": ["ex spouses", "enemies"]}}
+{"form": "u-chain2-059", "style": "reworded", "q": "Which people were in conflict with anyone Susan Mayer is divorced from?", "spans": {"people": ["Susan Mayer"], "steps": ["divorced from", "in conflict with"]}}
+{"form": "u-chain2-059", "style": "casual-names", "q": "who had beef with Susie's former husbands", "spans": {"people": ["Susie"], "steps": ["former husbands", "had beef with"]}}
+{"form": "u-chain2-059", "style": "free", "q": "Susan Mayer has ex-spouses. Who were their foes? Killers and rivals count.", "spans": {"people": ["Susan Mayer"], "steps": ["ex-spouses", "foes"]}}
+{"form": "u-chain2-084", "style": "plain", "q": "Who had affairs with Susan Mayer's parents?", "spans": {"people": ["Susan Mayer"], "steps": ["parents", "had affairs with"]}}
+{"form": "u-chain2-084", "style": "chatty", "q": "there's some messy history in that family, so who were Susan Mayer's mom and dad having affairs with?", "spans": {"people": ["Susan Mayer"], "steps": ["mom and dad", "having affairs with"]}}
+{"form": "u-chain2-084", "style": "terse", "q": "susan mayer parents affair partners", "spans": {"people": ["susan mayer"], "steps": ["parents", "affair partners"]}}
+{"form": "u-chain2-084", "style": "reworded", "q": "With which people was a parent or step-parent of Susan Mayer unfaithful?", "spans": {"people": ["Susan Mayer"], "steps": ["parent or step-parent", "unfaithful"]}}
+{"form": "u-chain2-084", "style": "casual-names", "q": "who did susan delfino's folks cheat with", "spans": {"people": ["susan delfino"], "steps": ["folks", "cheat with"]}}
+{"form": "u-chain2-084", "style": "free", "q": "Susan Mayer's mother and father: list their extramarital lovers.", "spans": {"people": ["Susan Mayer"], "steps": ["mother and father", "extramarital lovers"]}}
+{"form": "u-chain2-086", "style": "plain", "q": "From season 4 onward, who were Edie Britt's enemies dating?", "spans": {"people": ["Edie Britt"], "steps": ["enemies", "dating"], "seasons": "season 4 onward"}}
+{"form": "u-chain2-086", "style": "chatty", "q": "she made plenty of people mad, so in seasons 4 through 8 who did the rivals and enemies of Edie Britt go out with?", "spans": {"people": ["Edie Britt"], "steps": ["rivals and enemies", "go out with"], "seasons": "seasons 4 through 8"}}
+{"form": "u-chain2-086", "style": "terse", "q": "edie britt foes boyfriends girlfriends season 4 on", "spans": {"people": ["edie britt"], "steps": ["foes", "boyfriends girlfriends"], "seasons": "season 4 on"}}
+{"form": "u-chain2-086", "style": "reworded", "q": "After season 3, which people went on dates with someone who was at odds with Edie Britt?", "spans": {"people": ["Edie Britt"], "steps": ["at odds with", "went on dates with"], "seasons": "After season 3"}}
+{"form": "u-chain2-086", "style": "casual-names", "q": "who were edie's enemies seeing in the last five seasons", "spans": {"people": ["edie"], "steps": ["enemies", "seeing"], "seasons": "the last five seasons"}}
+{"form": "u-chain2-086", "style": "free", "q": "Edie Britt had adversaries. Season four on, who did they date?", "spans": {"people": ["Edie Britt"], "steps": ["adversaries", "date"], "seasons": "Season four on"}}
+{"form": "u-chain2-091", "style": "plain", "q": "Who worked for Justin's enemies?", "spans": {"people": ["Justin"], "steps": ["enemies", "worked for"]}}
+{"form": "u-chain2-091", "style": "chatty", "q": "minor character, I know, but Justin had a few people against him, so who were the employees of those enemies?", "spans": {"people": ["Justin"], "steps": ["enemies", "employees"]}}
+{"form": "u-chain2-091", "style": "terse", "q": "justin enemies staff", "spans": {"people": ["justin"], "steps": ["enemies", "staff"]}}
+{"form": "u-chain2-091", "style": "reworded", "q": "Which characters were employed by anyone who was in conflict with Justin?", "spans": {"people": ["Justin"], "steps": ["in conflict with", "employed by"]}}
+{"form": "u-chain2-091", "style": "casual-names", "q": "who was on the payroll of justin's foes", "spans": {"people": ["justin"], "steps": ["foes", "on the payroll of"]}}
+{"form": "u-chain2-091", "style": "free", "q": "Take the people Justin clashed with. Who reported to them at work?", "spans": {"people": ["Justin"], "steps": ["clashed with", "reported to"]}}
+{"form": "u-chain2-094", "style": "plain", "q": "Who was killed by the people Bree Van de Kamp dated or had affairs with?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["dated or had affairs with", "killed by"]}}
+{"form": "u-chain2-094", "style": "chatty", "q": "her taste in men is questionable to say the least, so who did Bree Van de Kamp's love interests end up killing?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["love interests", "killing"]}}
+{"form": "u-chain2-094", "style": "terse", "q": "bree van de kamp romantic partners victims", "spans": {"people": ["bree van de kamp"], "steps": ["romantic partners", "victims"]}}
+{"form": "u-chain2-094", "style": "reworded", "q": "Which characters died at the hands of someone Bree Van de Kamp was romantically involved with?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["romantically involved with", "died at the hands of"]}}
+{"form": "u-chain2-094", "style": "casual-names", "q": "who did Bree's boyfriends and lovers kill", "spans": {"people": ["Bree"], "steps": ["boyfriends and lovers", "kill"]}}
+{"form": "u-chain2-094", "style": "free", "q": "Bree Van de Kamp had romances. Some of those people took a life. Whose?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["romances", "took a life"]}}

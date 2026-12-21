@@ -1,0 +1,72 @@
+{"form": "u-rank-027", "style": "plain", "q": "Who had the most affairs in seasons 2 and 6?", "spans": {"steps": ["affairs"], "seasons": "seasons 2 and 6", "cue": "the most"}}
+{"form": "u-rank-027", "style": "chatty", "q": "ok looking at season 2 and season 6 together, which character was having an affair with more people than anybody else?", "spans": {"steps": ["having an affair with"], "seasons": "season 2 and season 6", "cue": "more"}}
+{"form": "u-rank-027", "style": "terse", "q": "most affair partners s2 and s6", "spans": {"steps": ["affair partners"], "seasons": "s2 and s6", "cue": "most"}}
+{"form": "u-rank-027", "style": "reworded", "q": "Taking seasons two and six, which character cheated with the greatest number of people?", "spans": {"steps": ["cheated with"], "seasons": "seasons two and six", "cue": "the greatest number of"}}
+{"form": "u-rank-027", "style": "casual-names", "q": "who was the biggest cheater in seasons 2 and 6", "spans": {"steps": ["cheater"], "seasons": "seasons 2 and 6", "cue": "biggest"}}
+{"form": "u-rank-027", "style": "free", "q": "Seasons 2 and 6. Show me whoever tops the list for number of affairs.", "spans": {"steps": ["affairs"], "seasons": "Seasons 2 and 6", "cue": "tops the list"}}
+{"form": "u-rank-045", "style": "plain", "q": "Which of the kids was romantically involved with the most people in season 2?", "spans": {"group": "kids", "steps": ["romantically involved with"], "seasons": "season 2", "cue": "the most"}}
+{"form": "u-rank-045", "style": "chatty", "q": "teen drama was at its peak in season 2, so which kid had more love interests than any of the others?", "spans": {"group": "kid", "steps": ["love interests"], "seasons": "season 2", "cue": "more"}}
+{"form": "u-rank-045", "style": "terse", "q": "kid with most romances season 2", "spans": {"group": "kid", "steps": ["romances"], "seasons": "season 2", "cue": "most"}}
+{"form": "u-rank-045", "style": "reworded", "q": "In the second season, which of the children and teenagers dated or had affairs with the highest number of people?", "spans": {"group": "children and teenagers", "steps": ["dated or had affairs with"], "seasons": "the second season", "cue": "the highest number of"}}
+{"form": "u-rank-045", "style": "casual-names", "q": "which of the youngsters had the most romantic partners in season two", "spans": {"group": "youngsters", "steps": ["romantic partners"], "seasons": "season two", "cue": "the most"}}
+{"form": "u-rank-045", "style": "free", "q": "Among the kids, who leads in romantic entanglements for season 2?", "spans": {"group": "kids", "steps": ["romantic entanglements"], "seasons": "season 2", "cue": "leads"}}
+{"form": "u-rank-058", "style": "plain", "q": "Which housewife dated or had an affair with the most people in season 3?", "spans": {"group": "housewife", "steps": ["dated or had an affair with"], "seasons": "season 3", "cue": "the most"}}
+{"form": "u-rank-058", "style": "chatty", "q": "everyone's love life was a mess in season 3, but which of the housewives was romantically linked to the greatest number of people?", "spans": {"group": "housewives", "steps": ["romantically linked to"], "seasons": "season 3", "cue": "the greatest number of"}}
+{"form": "u-rank-058", "style": "terse", "q": "housewife most love interests s3", "spans": {"group": "housewife", "steps": ["love interests"], "seasons": "s3", "cue": "most"}}
+{"form": "u-rank-058", "style": "reworded", "q": "During season three, who among the show's main women got romantically involved with more people than the rest?", "spans": {"group": "main women", "steps": ["romantically involved with"], "seasons": "season three", "cue": "more"}}
+{"form": "u-rank-058", "style": "casual-names", "q": "which of the leading ladies had the most romances in season 3", "spans": {"group": "leading ladies", "steps": ["romances"], "seasons": "season 3", "cue": "the most"}}
+{"form": "u-rank-058", "style": "free", "q": "Rank the housewives by romantic partners in season 3 and give me number one.", "spans": {"group": "housewives", "steps": ["romantic partners"], "seasons": "season 3", "cue": "number one"}}
+{"form": "u-grouplist-002", "style": "plain", "q": "Who were the love interests of the villains in seasons 2 and 5?", "spans": {"group": "villains", "steps": ["love interests"], "seasons": "seasons 2 and 5"}}
+{"form": "u-grouplist-002", "style": "chatty", "q": "I only care about season 2 and season 5 here, so who did the show's villains date or have affairs with in those?", "spans": {"group": "villains", "steps": ["date or have affairs with"], "seasons": "season 2 and season 5"}}
+{"form": "u-grouplist-002", "style": "terse", "q": "villains romantic partners s2 s5", "spans": {"group": "villains", "steps": ["romantic partners"], "seasons": "s2 s5"}}
+{"form": "u-grouplist-002", "style": "reworded", "q": "Which characters had a romance with one of the antagonists in season two or season five?", "spans": {"group": "antagonists", "steps": ["had a romance with"], "seasons": "season two or season five"}}
+{"form": "u-grouplist-002", "style": "casual-names", "q": "who did the bad guys get romantically involved with in seasons 2 and 5", "spans": {"group": "bad guys", "steps": ["romantically involved with"], "seasons": "seasons 2 and 5"}}
+{"form": "u-grouplist-002", "style": "free", "q": "List everybody who dated or had something on the side with a villain. Seasons 2 and 5 only.", "spans": {"group": "villain", "steps": ["dated or had something on the side with"], "seasons": "Seasons 2 and 5"}}
+{"form": "u-grouplist-017", "style": "plain", "q": "Who were the villains dating in season 6?", "spans": {"group": "villains", "steps": ["dating"], "seasons": "season 6"}}
+{"form": "u-grouplist-017", "style": "chatty", "q": "ok so I'm curious about season 6, who were the villains' girlfriends or boyfriends that year?", "spans": {"group": "villains", "steps": ["girlfriends or boyfriends"], "seasons": "season 6"}}
+{"form": "u-grouplist-017", "style": "terse", "q": "season 6 villains dating who", "spans": {"group": "villains", "steps": ["dating"], "seasons": "season 6"}}
+{"form": "u-grouplist-017", "style": "reworded", "q": "Which characters went out with an antagonist over the course of the sixth season?", "spans": {"group": "antagonist", "steps": ["went out with"], "seasons": "the sixth season"}}
+{"form": "u-grouplist-017", "style": "casual-names", "q": "who did the baddies date in s6", "spans": {"group": "baddies", "steps": ["date"], "seasons": "s6"}}
+{"form": "u-grouplist-017", "style": "free", "q": "Season 6: name the people the villains were seeing.", "spans": {"group": "villains", "steps": ["seeing"], "seasons": "Season 6"}}
+{"form": "u-grouplist-039", "style": "plain", "q": "Who did the kids date or have affairs with in seasons 1 and 6?", "spans": {"group": "kids", "steps": ["date or have affairs with"], "seasons": "seasons 1 and 6"}}
+{"form": "u-grouplist-039", "style": "chatty", "q": "I'm looking at just season 1 and season 6, so who all were the kids' love interests in those two?", "spans": {"group": "kids", "steps": ["love interests"], "seasons": "season 1 and season 6"}}
+{"form": "u-grouplist-039", "style": "terse", "q": "kids romantic partners s1 s6", "spans": {"group": "kids", "steps": ["romantic partners"], "seasons": "s1 s6"}}
+{"form": "u-grouplist-039", "style": "reworded", "q": "Which characters were romantically attached to any of the children or teenagers in season one or season six?", "spans": {"group": "children or teenagers", "steps": ["romantically attached to"], "seasons": "season one or season six"}}
+{"form": "u-grouplist-039", "style": "casual-names", "q": "who did the young ones get romantically involved with in seasons 1 and 6", "spans": {"group": "young ones", "steps": ["romantically involved with"], "seasons": "seasons 1 and 6"}}
+{"form": "u-grouplist-039", "style": "free", "q": "Seasons 1 and 6. Every romance the kids had: who was on the other side?", "spans": {"group": "kids", "steps": ["romance"], "seasons": "Seasons 1 and 6"}}
+{"form": "u-grouplist-041", "style": "plain", "q": "Who did the kids have affairs with in seasons 6 to 8?", "spans": {"group": "kids", "steps": ["have affairs with"], "seasons": "seasons 6 to 8"}}
+{"form": "u-grouplist-041", "style": "chatty", "q": "so from season 6 on the kids aren't really little anymore, who were any of them having an affair with?", "spans": {"group": "kids", "steps": ["having an affair with"], "seasons": "season 6 on"}}
+{"form": "u-grouplist-041", "style": "terse", "q": "kids affair partners s6-8", "spans": {"group": "kids", "steps": ["affair partners"], "seasons": "s6-8"}}
+{"form": "u-grouplist-041", "style": "reworded", "q": "After season 5, which characters were involved in an affair with one of the children or teenagers?", "spans": {"group": "children or teenagers", "steps": ["involved in an affair with"], "seasons": "After season 5"}}
+{"form": "u-grouplist-041", "style": "casual-names", "q": "who did the youngsters cheat with in the last three seasons", "spans": {"group": "youngsters", "steps": ["cheat with"], "seasons": "the last three seasons"}}
+{"form": "u-grouplist-041", "style": "free", "q": "Give me whoever the kids carried on affairs with, seasons 6, 7 and 8.", "spans": {"group": "kids", "steps": ["carried on affairs with"], "seasons": "seasons 6, 7 and 8"}}
+{"form": "u-characters-012", "style": "plain", "q": "Which neighbors appear in seasons 3 through 7?", "spans": {"group": "neighbors", "seasons": "seasons 3 through 7"}}
+{"form": "u-characters-012", "style": "chatty", "q": "I skipped the first two years, so who are the neighbors that show up at some point from season 3 to season 7?", "spans": {"group": "neighbors", "seasons": "season 3 to season 7"}}
+{"form": "u-characters-012", "style": "terse", "q": "neighbors list s3-7", "spans": {"group": "neighbors", "seasons": "s3-7"}}
+{"form": "u-characters-012", "style": "reworded", "q": "Which other residents of the street are present in seasons three to seven?", "spans": {"group": "other residents of the street", "seasons": "seasons three to seven"}}
+{"form": "u-characters-012", "style": "casual-names", "q": "who are the neighbours in seasons 3, 4, 5, 6 and 7", "spans": {"group": "neighbours", "seasons": "seasons 3, 4, 5, 6 and 7"}}
+{"form": "u-characters-012", "style": "free", "q": "Show me the neighbors. Seasons 3 to 7.", "spans": {"group": "neighbors", "seasons": "Seasons 3 to 7"}}
+{"form": "u-characters-016", "style": "plain", "q": "Which kids appear in season 5?", "spans": {"group": "kids", "seasons": "season 5"}}
+{"form": "u-characters-016", "style": "chatty", "q": "after the time jump everything changes, so who are all the kids we see in season 5?", "spans": {"group": "kids", "seasons": "season 5"}}
+{"form": "u-characters-016", "style": "terse", "q": "season 5 kids", "spans": {"group": "kids", "seasons": "season 5"}}
+{"form": "u-characters-016", "style": "reworded", "q": "Which children and teenagers are part of the fifth season?", "spans": {"group": "children and teenagers", "seasons": "the fifth season"}}
+{"form": "u-characters-016", "style": "casual-names", "q": "who are the little ones and teens in s5", "spans": {"group": "little ones and teens", "seasons": "s5"}}
+{"form": "u-characters-016", "style": "free", "q": "List every kid in season 5.", "spans": {"group": "kid", "seasons": "season 5"}}
+{"form": "u-characters-038", "style": "plain", "q": "Who were the villains of season 2?", "spans": {"group": "villains", "seasons": "season 2"}}
+{"form": "u-characters-038", "style": "chatty", "q": "there were a few people I loved to hate back then, so who exactly were the villains in season 2?", "spans": {"group": "villains", "seasons": "season 2"}}
+{"form": "u-characters-038", "style": "terse", "q": "s2 villains", "spans": {"group": "villains", "seasons": "s2"}}
+{"form": "u-characters-038", "style": "reworded", "q": "Which antagonists feature in the second season?", "spans": {"group": "antagonists", "seasons": "the second season"}}
+{"form": "u-characters-038", "style": "casual-names", "q": "who are the bad guys in season two", "spans": {"group": "bad guys", "seasons": "season two"}}
+{"form": "u-characters-038", "style": "free", "q": "Name the baddies. Season 2 only.", "spans": {"group": "baddies", "seasons": "Season 2"}}
+{"form": "u-relationships-014", "style": "plain", "q": "Which couples were dating in season 8?", "spans": {"steps": ["dating"], "seasons": "season 8"}}
+{"form": "u-relationships-014", "style": "chatty", "q": "for the final season, I'd love a rundown of who was going out with whom?", "spans": {"steps": ["going out with"], "seasons": "the final season"}}
+{"form": "u-relationships-014", "style": "terse", "q": "dating relationships season 8", "spans": {"steps": ["dating"], "seasons": "season 8"}}
+{"form": "u-relationships-014", "style": "reworded", "q": "Which pairs of characters were seeing each other during the eighth season?", "spans": {"steps": ["seeing each other"], "seasons": "the eighth season"}}
+{"form": "u-relationships-014", "style": "casual-names", "q": "who was boyfriend and girlfriend with who in s8", "spans": {"steps": ["boyfriend and girlfriend"], "seasons": "s8"}}
+{"form": "u-relationships-014", "style": "free", "q": "Show me every dating couple from the last season.", "spans": {"steps": ["dating"], "seasons": "the last season"}}
+{"form": "u-relationships-015", "style": "plain", "q": "What rivalries were there in seasons 3 and 5?", "spans": {"steps": ["rivalries"], "seasons": "seasons 3 and 5"}}
+{"form": "u-relationships-015", "style": "chatty", "q": "I love a good feud, so which characters were rivals of each other in season 3 or season 5?", "spans": {"steps": ["rivals"], "seasons": "season 3 or season 5"}}
+{"form": "u-relationships-015", "style": "terse", "q": "rivalries s3 s5", "spans": {"steps": ["rivalries"], "seasons": "s3 s5"}}
+{"form": "u-relationships-015", "style": "reworded", "q": "Between which characters was there a rivalry during seasons three and five?", "spans": {"steps": ["rivalry"], "seasons": "seasons three and five"}}
+{"form": "u-relationships-015", "style": "casual-names", "q": "who was competing against who in seasons 3 and 5", "spans": {"steps": ["competing against"], "seasons": "seasons 3 and 5"}}
+{"form": "u-relationships-015", "style": "free", "q": "List all the rival pairs. Seasons 3 and 5.", "spans": {"steps": ["rival"], "seasons": "Seasons 3 and 5"}}

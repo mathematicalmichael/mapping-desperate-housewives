@@ -1,0 +1,72 @@
+{"form": "u-hop-001", "style": "plain", "q": "Who has Lynette Scavo divorced?", "spans": {"people": ["Lynette Scavo"], "steps": ["divorced"]}}
+{"form": "u-hop-001", "style": "chatty", "q": "I know things got rocky for her at one point, so who are Lynette Scavo's ex-husbands, if she has any?", "spans": {"people": ["Lynette Scavo"], "steps": ["ex-husbands"]}}
+{"form": "u-hop-001", "style": "terse", "q": "lynette scavo ex spouses", "spans": {"people": ["lynette scavo"], "steps": ["ex spouses"]}}
+{"form": "u-hop-001", "style": "reworded", "q": "Which characters are former spouses of Lynette Scavo?", "spans": {"people": ["Lynette Scavo"], "steps": ["former spouses"]}}
+{"form": "u-hop-001", "style": "casual-names", "q": "who's lynette divorced from", "spans": {"people": ["lynette"], "steps": ["divorced from"]}}
+{"form": "u-hop-001", "style": "free", "q": "Lynette Scavo's marriages that ended in divorce: who were they with?", "spans": {"people": ["Lynette Scavo"], "steps": ["marriages that ended in divorce"]}}
+{"form": "u-hop-003", "style": "plain", "q": "Who were Katherine Mayfair's spouses in seasons 1 to 3?", "spans": {"people": ["Katherine Mayfair"], "steps": ["spouses"], "seasons": "seasons 1 to 3"}}
+{"form": "u-hop-003", "style": "chatty", "q": "this might be before her time on the street, but who was Katherine Mayfair's husband back in seasons one through three?", "spans": {"people": ["Katherine Mayfair"], "steps": ["husband"], "seasons": "seasons one through three"}}
+{"form": "u-hop-003", "style": "terse", "q": "katherine mayfair married s1-3", "spans": {"people": ["katherine mayfair"], "steps": ["married"], "seasons": "s1-3"}}
+{"form": "u-hop-003", "style": "reworded", "q": "Before season 4, to whom was Katherine Mayfair wed?", "spans": {"people": ["Katherine Mayfair"], "steps": ["wed"], "seasons": "Before season 4"}}
+{"form": "u-hop-003", "style": "casual-names", "q": "Who was Mrs. Mayfair married to in the first three seasons?", "spans": {"people": ["Mrs. Mayfair"], "steps": ["married to"], "seasons": "the first three seasons"}}
+{"form": "u-hop-003", "style": "free", "q": "First three seasons only: name whoever Katherine Mayfair had tied the knot with.", "spans": {"people": ["Katherine Mayfair"], "steps": ["tied the knot with"], "seasons": "First three seasons"}}
+{"form": "u-hop-006", "style": "plain", "q": "Who is Bob Hunter friends with?", "spans": {"people": ["Bob Hunter"], "steps": ["friends with"]}}
+{"form": "u-hop-006", "style": "chatty", "q": "he seems to keep to himself a bit, so who actually counts as a friend of Bob Hunter?", "spans": {"people": ["Bob Hunter"], "steps": ["friend"]}}
+{"form": "u-hop-006", "style": "terse", "q": "bob hunter friends list", "spans": {"people": ["bob hunter"], "steps": ["friends"]}}
+{"form": "u-hop-006", "style": "reworded", "q": "Which characters does Bob Hunter count among his pals?", "spans": {"people": ["Bob Hunter"], "steps": ["pals"]}}
+{"form": "u-hop-006", "style": "casual-names", "q": "who are bob's buddies", "spans": {"people": ["bob"], "steps": ["buddies"]}}
+{"form": "u-hop-006", "style": "free", "q": "Friendships involving Bob Hunter, show me all of them.", "spans": {"people": ["Bob Hunter"], "steps": ["Friendships"]}}
+{"form": "u-hop-099", "style": "plain", "q": "Who are the ex-wives of Orson Hodge?", "spans": {"people": ["Orson Hodge"], "steps": ["ex-wives"]}}
+{"form": "u-hop-099", "style": "chatty", "q": "the dentist has quite a past, so who did Orson Hodge end up getting divorced from?", "spans": {"people": ["Orson Hodge"], "steps": ["divorced from"]}}
+{"form": "u-hop-099", "style": "terse", "q": "orson hodge divorces", "spans": {"people": ["orson hodge"], "steps": ["divorces"]}}
+{"form": "u-hop-099", "style": "reworded", "q": "Name the people whose ex-husband is Orson Hodge.", "spans": {"people": ["Orson Hodge"], "steps": ["ex-husband"]}}
+{"form": "u-hop-099", "style": "casual-names", "q": "Who are Orson's ex-spouses?", "spans": {"people": ["Orson"], "steps": ["ex-spouses"]}}
+{"form": "u-hop-099", "style": "free", "q": "Orson Hodge is a divorced man. Divorced from whom?", "spans": {"people": ["Orson Hodge"], "steps": ["Divorced from"]}}
+{"form": "u-hop-100", "style": "plain", "q": "Who were Susan Mayer's employees?", "spans": {"people": ["Susan Mayer"], "steps": ["employees"]}}
+{"form": "u-hop-100", "style": "chatty", "q": "I don't picture her as a boss at all, but who has ever been on staff for Susan Mayer?", "spans": {"people": ["Susan Mayer"], "steps": ["on staff for"]}}
+{"form": "u-hop-100", "style": "terse", "q": "people who worked for susan mayer", "spans": {"people": ["susan mayer"], "steps": ["worked for"]}}
+{"form": "u-hop-100", "style": "reworded", "q": "Which characters has Susan Mayer employed?", "spans": {"people": ["Susan Mayer"], "steps": ["employed"]}}
+{"form": "u-hop-100", "style": "casual-names", "q": "Who did Susan Delfino have working for her?", "spans": {"people": ["Susan Delfino"], "steps": ["working for"]}}
+{"form": "u-hop-100", "style": "free", "q": "Whose boss was Susan Mayer?", "spans": {"people": ["Susan Mayer"], "steps": ["boss"]}}
+{"form": "u-hop-106", "style": "plain", "q": "Who was Roy Bender's wife or husband in season 1?", "spans": {"people": ["Roy Bender"], "steps": ["wife or husband"], "seasons": "season 1"}}
+{"form": "u-hop-106", "style": "chatty", "q": "I'm not even sure he's around that early, but who was Roy Bender married to in season one?", "spans": {"people": ["Roy Bender"], "steps": ["married to"], "seasons": "season one"}}
+{"form": "u-hop-106", "style": "terse", "q": "roy bender spouse s1", "spans": {"people": ["roy bender"], "steps": ["spouse"], "seasons": "s1"}}
+{"form": "u-hop-106", "style": "reworded", "q": "During the first season, with whom was Roy Bender joined in marriage?", "spans": {"people": ["Roy Bender"], "steps": ["joined in marriage"], "seasons": "the first season"}}
+{"form": "u-hop-106", "style": "casual-names", "q": "who was roy married to in season 1", "spans": {"people": ["roy"], "steps": ["married to"], "seasons": "season 1"}}
+{"form": "u-hop-106", "style": "free", "q": "Season 1, Roy Bender: any marriage partner? Name them.", "spans": {"people": ["Roy Bender"], "steps": ["marriage partner"], "seasons": "Season 1"}}
+{"form": "u-hop-123", "style": "plain", "q": "Who was Monique Polier romantically linked to in season 7?", "spans": {"people": ["Monique Polier"], "steps": ["romantically linked to"], "seasons": "season 7"}}
+{"form": "u-hop-123", "style": "chatty", "q": "bit of an obscure one, but who was Monique Polier dating or having an affair with in season seven?", "spans": {"people": ["Monique Polier"], "steps": ["dating or having an affair with"], "seasons": "season seven"}}
+{"form": "u-hop-123", "style": "terse", "q": "monique polier romance season 7", "spans": {"people": ["monique polier"], "steps": ["romance"], "seasons": "season 7"}}
+{"form": "u-hop-123", "style": "reworded", "q": "In the seventh season, which characters had a romantic relationship with Monique Polier?", "spans": {"people": ["Monique Polier"], "steps": ["romantic relationship"], "seasons": "the seventh season"}}
+{"form": "u-hop-123", "style": "casual-names", "q": "Who were Monique's romantic partners in season 7?", "spans": {"people": ["Monique"], "steps": ["romantic partners"], "seasons": "season 7"}}
+{"form": "u-hop-123", "style": "free", "q": "Season 7. Monique Polier and matters of the heart: who was there?", "spans": {"people": ["Monique Polier"], "steps": ["matters of the heart"], "seasons": "Season 7"}}
+{"form": "u-hop-137", "style": "plain", "q": "Who has Mike Delfino killed?", "spans": {"people": ["Mike Delfino"], "steps": ["killed"]}}
+{"form": "u-hop-137", "style": "chatty", "q": "he's got a shady past for sure, so who exactly would be on the list of Mike Delfino's victims?", "spans": {"people": ["Mike Delfino"], "steps": ["victims"]}}
+{"form": "u-hop-137", "style": "terse", "q": "mike delfino kills list", "spans": {"people": ["mike delfino"], "steps": ["kills"]}}
+{"form": "u-hop-137", "style": "reworded", "q": "Who was done away with by Mike Delfino?", "spans": {"people": ["Mike Delfino"], "steps": ["done away with by"]}}
+{"form": "u-hop-137", "style": "casual-names", "q": "Who did Mr. Delfino kill?", "spans": {"people": ["Mr. Delfino"], "steps": ["kill"]}}
+{"form": "u-hop-137", "style": "free", "q": "Whose killer is Mike Delfino?", "spans": {"people": ["Mike Delfino"], "steps": ["killer"]}}
+{"form": "u-hop-146", "style": "plain", "q": "Who are Austin McCann's kids?", "spans": {"people": ["Austin McCann"], "steps": ["kids"]}}
+{"form": "u-hop-146", "style": "chatty", "q": "I vaguely recall a baby storyline around him, so who are the children of Austin McCann on record?", "spans": {"people": ["Austin McCann"], "steps": ["children"]}}
+{"form": "u-hop-146", "style": "terse", "q": "austin mccann sons daughters", "spans": {"people": ["austin mccann"], "steps": ["sons daughters"]}}
+{"form": "u-hop-146", "style": "reworded", "q": "Austin McCann is a parent of which characters?", "spans": {"people": ["Austin McCann"], "steps": ["parent of"]}}
+{"form": "u-hop-146", "style": "casual-names", "q": "austin's offspring, who are they", "spans": {"people": ["austin"], "steps": ["offspring"]}}
+{"form": "u-hop-146", "style": "free", "q": "Whose father is Austin McCann?", "spans": {"people": ["Austin McCann"], "steps": ["father"]}}
+{"form": "u-chain2-006", "style": "plain", "q": "From season 3 on, who did Susan Mayer's enemies work for?", "spans": {"people": ["Susan Mayer"], "steps": ["enemies", "work for"], "seasons": "season 3 on"}}
+{"form": "u-chain2-006", "style": "chatty", "q": "ok skipping the first two years, I'm wondering who were the bosses of the people Susan Mayer was in conflict with in seasons 3 through 8?", "spans": {"people": ["Susan Mayer"], "steps": ["in conflict with", "bosses"], "seasons": "seasons 3 through 8"}}
+{"form": "u-chain2-006", "style": "terse", "q": "susan mayer enemies employers s3-8", "spans": {"people": ["susan mayer"], "steps": ["enemies", "employers"], "seasons": "s3-8"}}
+{"form": "u-chain2-006", "style": "reworded", "q": "After season 2, the foes of Susan Mayer were employed by which characters?", "spans": {"people": ["Susan Mayer"], "steps": ["foes", "employed by"], "seasons": "After season 2"}}
+{"form": "u-chain2-006", "style": "casual-names", "q": "Who have Susie's enemies worked for in seasons 3-8?", "spans": {"people": ["Susie"], "steps": ["enemies", "worked for"], "seasons": "seasons 3-8"}}
+{"form": "u-chain2-006", "style": "free", "q": "Season three onward. Anyone at odds with Susan Mayer: who did they report to?", "spans": {"people": ["Susan Mayer"], "steps": ["at odds with", "report to"], "seasons": "Season three onward"}}
+{"form": "u-chain2-007", "style": "plain", "q": "From season 4 on, who did the people Mike Delfino dated have affairs with?", "spans": {"people": ["Mike Delfino"], "steps": ["dated", "have affairs with"], "seasons": "season 4 on"}}
+{"form": "u-chain2-007", "style": "chatty", "q": "so this is about his later years on the show, who were the people Mike Delfino went out with having an affair with in seasons 4 through 8?", "spans": {"people": ["Mike Delfino"], "steps": ["went out with", "having an affair with"], "seasons": "seasons 4 through 8"}}
+{"form": "u-chain2-007", "style": "terse", "q": "mike delfino girlfriends affairs s4-8", "spans": {"people": ["mike delfino"], "steps": ["girlfriends", "affairs"], "seasons": "s4-8"}}
+{"form": "u-chain2-007", "style": "reworded", "q": "After season 3, anyone Mike Delfino was dating cheated with which characters?", "spans": {"people": ["Mike Delfino"], "steps": ["dating", "cheated with"], "seasons": "After season 3"}}
+{"form": "u-chain2-007", "style": "casual-names", "q": "Who did Mike's dates have affairs with in seasons 4-8?", "spans": {"people": ["Mike"], "steps": ["dates", "have affairs with"], "seasons": "seasons 4-8"}}
+{"form": "u-chain2-007", "style": "free", "q": "Seasons four to eight. Mike Delfino's girlfriends had lovers on the side. Who?", "spans": {"people": ["Mike Delfino"], "steps": ["girlfriends", "lovers on the side"], "seasons": "Seasons four to eight"}}
+{"form": "u-chain2-010", "style": "plain", "q": "Who was killed by an ex-husband of Gabrielle Solis?", "spans": {"people": ["Gabrielle Solis"], "steps": ["ex-husband", "killed by"]}}
+{"form": "u-chain2-010", "style": "chatty", "q": "ok bit grim, but the people Gabrielle Solis has divorced, who did they kill?", "spans": {"people": ["Gabrielle Solis"], "steps": ["divorced", "kill"]}}
+{"form": "u-chain2-010", "style": "terse", "q": "gabrielle solis ex spouses victims", "spans": {"people": ["gabrielle solis"], "steps": ["ex spouses", "victims"]}}
+{"form": "u-chain2-010", "style": "reworded", "q": "Which characters lost their life to someone Gabrielle Solis got divorced from?", "spans": {"people": ["Gabrielle Solis"], "steps": ["divorced from", "lost their life to"]}}
+{"form": "u-chain2-010", "style": "casual-names", "q": "Who did Gaby's ex-husbands kill?", "spans": {"people": ["Gaby"], "steps": ["ex-husbands", "kill"]}}
+{"form": "u-chain2-010", "style": "free", "q": "Gabrielle Solis has former spouses. List anyone those former spouses killed.", "spans": {"people": ["Gabrielle Solis"], "steps": ["former spouses", "killed"]}}

@@ -274,6 +274,11 @@ def main():
         # Named for how many batches of the second draw are in it: closed-p8 has eight.
         batches = len({row["id"][2:5] for row in added if row["id"].startswith("x-b") and int(row["id"][3:5]) > 15})
         sets += [(f"closed-p{batches}", added)]
+        if "--typos" in sys.argv:
+            # Its own generator, so the typing-error copies made above stay as they were.
+            trng = random.Random(SEED + 2)
+            sets += [(f"closed-p{batches}-typos", added + [t for row in added if row["form"] is not None
+                                                           for which in ("words", "names") if (t := with_typos(row, which, trng))])]
     for variant, rows in sets:
         closed = variant.startswith("closed")
         offered = tools(closed)

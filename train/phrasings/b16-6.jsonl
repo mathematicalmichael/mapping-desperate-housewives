@@ -1,0 +1,72 @@
+{"form": "u-characters-025", "style": "plain", "q": "Which neighbors appear in the first three seasons?", "spans": {"group": "neighbors", "seasons": "the first three seasons"}}
+{"form": "u-characters-025", "style": "chatty", "q": "I'm putting together a little guide for my mum, so who were the neighbors on the show during seasons 1 to 3?", "spans": {"group": "neighbors", "seasons": "seasons 1 to 3"}}
+{"form": "u-characters-025", "style": "terse", "q": "neighbors seasons 1-3 list", "spans": {"group": "neighbors", "seasons": "seasons 1-3"}}
+{"form": "u-characters-025", "style": "reworded", "q": "Which of the neighbours were around at any point before season 4?", "spans": {"group": "neighbours", "seasons": "before season 4"}}
+{"form": "u-characters-025", "style": "casual-names", "q": "Who were the other residents of the street in s1 through s3?", "spans": {"group": "other residents of the street", "seasons": "s1 through s3"}}
+{"form": "u-characters-025", "style": "free", "q": "Show me every neighbor who turns up in season 1, 2 or 3.", "spans": {"group": "neighbor", "seasons": "season 1, 2 or 3"}}
+{"form": "u-relationships-005", "style": "plain", "q": "What affairs were going on in season 5?", "spans": {"steps": ["affairs"], "seasons": "season 5"}}
+{"form": "u-relationships-005", "style": "chatty", "q": "ok gossip time, who was having an affair with who in season 5?", "spans": {"steps": ["having an affair"], "seasons": "season 5"}}
+{"form": "u-relationships-005", "style": "terse", "q": "season 5 affairs", "spans": {"steps": ["affairs"], "seasons": "season 5"}}
+{"form": "u-relationships-005", "style": "reworded", "q": "Which pairs of characters were carrying on an affair during the fifth season?", "spans": {"steps": ["carrying on an affair"], "seasons": "the fifth season"}}
+{"form": "u-relationships-005", "style": "casual-names", "q": "all the cheating that went on in s5, who was involved", "spans": {"steps": ["cheating"], "seasons": "s5"}}
+{"form": "u-relationships-005", "style": "free", "q": "Give me every affair on record for season five.", "spans": {"steps": ["affair"], "seasons": "season five"}}
+{"form": "u-relationships-007", "style": "plain", "q": "Which divorces are on record from season 4 on?", "spans": {"steps": ["divorces"], "seasons": "season 4 on"}}
+{"form": "u-relationships-007", "style": "chatty", "q": "so many marriages fall apart on this show, can you run me through who was divorced from who in seasons 4 through 8?", "spans": {"steps": ["divorced from"], "seasons": "seasons 4 through 8"}}
+{"form": "u-relationships-007", "style": "terse", "q": "divorced couples season 4 onwards", "spans": {"steps": ["divorced"], "seasons": "season 4 onwards"}}
+{"form": "u-relationships-007", "style": "reworded", "q": "Which characters were ex-husband and ex-wife to each other after season 3?", "spans": {"steps": ["ex-husband and ex-wife"], "seasons": "after season 3"}}
+{"form": "u-relationships-007", "style": "casual-names", "q": "Who's an ex-spouse of who in s4-8?", "spans": {"steps": ["ex-spouse"], "seasons": "s4-8"}}
+{"form": "u-relationships-007", "style": "free", "q": "Show all former marriages that count for seasons 4, 5, 6, 7 and 8.", "spans": {"steps": ["former marriages"], "seasons": "seasons 4, 5, 6, 7 and 8"}}
+{"form": "u-relationships-018", "style": "plain", "q": "Who is divorced from whom from season 3 onward?", "spans": {"steps": ["divorced from"], "seasons": "season 3 onward"}}
+{"form": "u-relationships-018", "style": "chatty", "q": "I've lost count of the breakups honestly, so what are all the divorces that apply to seasons 3 through 8?", "spans": {"steps": ["divorces"], "seasons": "seasons 3 through 8"}}
+{"form": "u-relationships-018", "style": "terse", "q": "ex-spouses s3-8", "spans": {"steps": ["ex-spouses"], "seasons": "s3-8"}}
+{"form": "u-relationships-018", "style": "reworded", "q": "Which former husbands and wives does the show have after season 2?", "spans": {"steps": ["former husbands and wives"], "seasons": "after season 2"}}
+{"form": "u-relationships-018", "style": "casual-names", "q": "Which couples count as divorced, season 3 on?", "spans": {"steps": ["divorced"], "seasons": "season 3 on"}}
+{"form": "u-relationships-018", "style": "free", "q": "Seasons 3, 4, 5, 6, 7, 8. Every divorce, please.", "spans": {"steps": ["divorce"], "seasons": "Seasons 3, 4, 5, 6, 7, 8"}}
+{"form": "u-relationships-026", "style": "plain", "q": "What divorces are there in the last three seasons?", "spans": {"steps": ["divorces"], "seasons": "the last three seasons"}}
+{"form": "u-relationships-026", "style": "chatty", "q": "I'm near the end of my rewatch now, so tell me which characters are ex-spouses of each other in seasons 6 to 8?", "spans": {"steps": ["ex-spouses"], "seasons": "seasons 6 to 8"}}
+{"form": "u-relationships-026", "style": "terse", "q": "divorces season 6 on", "spans": {"steps": ["divorces"], "seasons": "season 6 on"}}
+{"form": "u-relationships-026", "style": "reworded", "q": "From season 6 onwards, which pairs are former spouses?", "spans": {"steps": ["former spouses"], "seasons": "season 6 onwards"}}
+{"form": "u-relationships-026", "style": "casual-names", "q": "who's divorced from who after season 5", "spans": {"steps": ["divorced from"], "seasons": "after season 5"}}
+{"form": "u-relationships-026", "style": "free", "q": "Pull up the list of ex-husband and ex-wife pairs for s6, s7 and s8.", "spans": {"steps": ["ex-husband and ex-wife"], "seasons": "s6, s7 and s8"}}
+{"form": "u-relationships-036", "style": "plain", "q": "Which characters were coworkers in seasons 1 and 6?", "spans": {"steps": ["coworkers"], "seasons": "seasons 1 and 6"}}
+{"form": "u-relationships-036", "style": "chatty", "q": "not the romance stuff for once, I just want to know who was a colleague of who in season 1 and season 6?", "spans": {"steps": ["colleague"], "seasons": "season 1 and season 6"}}
+{"form": "u-relationships-036", "style": "terse", "q": "coworker relationships s1 s6", "spans": {"steps": ["coworker"], "seasons": "s1 s6"}}
+{"form": "u-relationships-036", "style": "reworded", "q": "Which pairs shared a workplace or ran a business together during seasons one and six?", "spans": {"steps": ["shared a workplace or ran a business together"], "seasons": "seasons one and six"}}
+{"form": "u-relationships-036", "style": "casual-names", "q": "who were workmates in season 1 and in season 6", "spans": {"steps": ["workmates"], "seasons": "season 1 and in season 6"}}
+{"form": "u-relationships-036", "style": "free", "q": "List all co-worker ties, but only for season one and season six.", "spans": {"steps": ["co-worker"], "seasons": "season one and season six"}}
+{"form": "u-yesno-002", "style": "plain", "q": "Did Matthew Applewhite date Melanie Foster?", "spans": {"people": ["Matthew Applewhite", "Melanie Foster"], "steps": ["date"]}}
+{"form": "u-yesno-002", "style": "chatty", "q": "my memory of the early episodes is fuzzy, were Matthew Applewhite and Melanie Foster ever actually dating?", "spans": {"people": ["Matthew Applewhite", "Melanie Foster"], "steps": ["dating"]}}
+{"form": "u-yesno-002", "style": "terse", "q": "matthew applewhite and melanie foster dated or not", "spans": {"people": ["matthew applewhite", "melanie foster"], "steps": ["dated"]}}
+{"form": "u-yesno-002", "style": "reworded", "q": "Was Melanie Foster ever the girlfriend of Matthew Applewhite?", "spans": {"people": ["Matthew Applewhite", "Melanie Foster"], "steps": ["girlfriend"]}}
+{"form": "u-yesno-002", "style": "casual-names", "q": "Did Matthew and Melanie go out?", "spans": {"people": ["Matthew", "Melanie"], "steps": ["go out"]}}
+{"form": "u-yesno-002", "style": "free", "q": "True or false: Matthew Applewhite went out with Melanie Foster.", "spans": {"people": ["Matthew Applewhite", "Melanie Foster"], "steps": ["went out with"]}}
+{"form": "u-yesno-005", "style": "plain", "q": "Were Dylan Mayfair and John Rowland friends?", "spans": {"people": ["Dylan Mayfair", "John Rowland"], "steps": ["friends"]}}
+{"form": "u-yesno-005", "style": "chatty", "q": "random pairing I know, but were Dylan Mayfair and John Rowland ever friends at any point?", "spans": {"people": ["Dylan Mayfair", "John Rowland"], "steps": ["friends"]}}
+{"form": "u-yesno-005", "style": "terse", "q": "dylan mayfair john rowland friends yes or no", "spans": {"people": ["dylan mayfair", "john rowland"], "steps": ["friends"]}}
+{"form": "u-yesno-005", "style": "reworded", "q": "Is there a friendship on record between John Rowland and Dylan Mayfair?", "spans": {"people": ["Dylan Mayfair", "John Rowland"], "steps": ["friendship"]}}
+{"form": "u-yesno-005", "style": "casual-names", "q": "Is Dylan friends with John?", "spans": {"people": ["Dylan", "John"], "steps": ["friends"]}}
+{"form": "u-yesno-005", "style": "free", "q": "Hey, can you check whether Dylan Mayfair ever counted John Rowland as a pal?", "spans": {"people": ["Dylan Mayfair", "John Rowland"], "steps": ["pal"]}}
+{"form": "u-yesno-052", "style": "plain", "q": "Was Ian Hainsworth a friend of Alma Hodge?", "spans": {"people": ["Ian Hainsworth", "Alma Hodge"], "steps": ["friend"]}}
+{"form": "u-yesno-052", "style": "chatty", "q": "they were both around at the same time I think, so did Ian Hainsworth and Alma Hodge ever become friends?", "spans": {"people": ["Ian Hainsworth", "Alma Hodge"], "steps": ["friends"]}}
+{"form": "u-yesno-052", "style": "terse", "q": "ian hainsworth alma hodge friends or no", "spans": {"people": ["ian hainsworth", "alma hodge"], "steps": ["friends"]}}
+{"form": "u-yesno-052", "style": "reworded", "q": "Did a friendship ever exist between Alma Hodge and Ian Hainsworth?", "spans": {"people": ["Ian Hainsworth", "Alma Hodge"], "steps": ["friendship"]}}
+{"form": "u-yesno-052", "style": "casual-names", "q": "Were Ian and Alma buddies?", "spans": {"people": ["Ian", "Alma"], "steps": ["buddies"]}}
+{"form": "u-yesno-052", "style": "free", "q": "Ian Hainsworth and Alma Hodge. Friends, yes or no?", "spans": {"people": ["Ian Hainsworth", "Alma Hodge"], "steps": ["Friends"]}}
+{"form": "u-yesno-053", "style": "plain", "q": "Was Andrew Van de Kamp ever married to Wayne Davis?", "spans": {"people": ["Andrew Van de Kamp", "Wayne Davis"], "steps": ["married to"]}}
+{"form": "u-yesno-053", "style": "chatty", "q": "ok this is going to sound ridiculous, but did Andrew Van de Kamp and Wayne Davis ever get married on the show?", "spans": {"people": ["Andrew Van de Kamp", "Wayne Davis"], "steps": ["get married"]}}
+{"form": "u-yesno-053", "style": "terse", "q": "andrew van de kamp wayne davis married", "spans": {"people": ["andrew van de kamp", "wayne davis"], "steps": ["married"]}}
+{"form": "u-yesno-053", "style": "reworded", "q": "Were Wayne Davis and Andrew Van de Kamp at any time each other's spouse?", "spans": {"people": ["Andrew Van de Kamp", "Wayne Davis"], "steps": ["spouse"]}}
+{"form": "u-yesno-053", "style": "casual-names", "q": "Did Andrew ever marry Wayne?", "spans": {"people": ["Andrew", "Wayne"], "steps": ["marry"]}}
+{"form": "u-yesno-053", "style": "free", "q": "Quick fact check: were Andrew Van de Kamp and Wayne Davis ever wed?", "spans": {"people": ["Andrew Van de Kamp", "Wayne Davis"], "steps": ["wed"]}}
+{"form": "u-yesno-055", "style": "plain", "q": "Did Karl Mayer and Dylan Mayfair ever marry?", "spans": {"people": ["Karl Mayer", "Dylan Mayfair"], "steps": ["marry"]}}
+{"form": "u-yesno-055", "style": "chatty", "q": "he walked down the aisle more than once so I have to ask, was Dylan Mayfair ever one of Karl Mayer's wives?", "spans": {"people": ["Karl Mayer", "Dylan Mayfair"], "steps": ["wives"]}}
+{"form": "u-yesno-055", "style": "terse", "q": "karl mayer dylan mayfair ever married", "spans": {"people": ["karl mayer", "dylan mayfair"], "steps": ["married"]}}
+{"form": "u-yesno-055", "style": "reworded", "q": "Has Dylan Mayfair at any point been the spouse of Karl Mayer?", "spans": {"people": ["Karl Mayer", "Dylan Mayfair"], "steps": ["spouse"]}}
+{"form": "u-yesno-055", "style": "casual-names", "q": "Was Karl married to Dylan?", "spans": {"people": ["Karl", "Dylan"], "steps": ["married to"]}}
+{"form": "u-yesno-055", "style": "free", "q": "Karl Mayer and Dylan Mayfair as husband and wife, did that ever happen?", "spans": {"people": ["Karl Mayer", "Dylan Mayfair"], "steps": ["husband and wife"]}}
+{"form": "u-topic-031", "style": "plain", "q": "What happened with the adoption arrangement?", "spans": {"topic": "adoption"}}
+{"form": "u-topic-031", "style": "chatty", "q": "there was this heartbreaking storyline where a couple gets a baby and then the birth mother wants her back, so what happened with that custody situation?", "spans": {"topic": "custody"}}
+{"form": "u-topic-031", "style": "terse", "q": "birth mother takes baby back", "spans": {"topic": "takes baby back"}}
+{"form": "u-topic-031", "style": "reworded", "q": "Which characters were party to the arrangement to adopt a baby girl?", "spans": {"topic": "adopt"}}
+{"form": "u-topic-031", "style": "casual-names", "q": "Who ended up with temporary custody of a baby and then lost her?", "spans": {"topic": "temporary custody"}}
+{"form": "u-topic-031", "style": "free", "q": "Somebody on the show adopted a baby and then had to hand her back. Who?", "spans": {"topic": "adopted a baby"}}

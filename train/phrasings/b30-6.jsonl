@@ -1,0 +1,66 @@
+{"form": "u-kin-035", "style": "plain", "q": "Which characters are Carolyn Bigsby's siblings?", "spans": {"people": ["Carolyn Bigsby"], "steps": ["siblings"]}}
+{"form": "u-kin-035", "style": "chatty", "q": "all I remember is the supermarket, so who are Carolyn Bigsby's brothers or sisters, counting half and step ones?", "spans": {"people": ["Carolyn Bigsby"], "steps": ["brothers or sisters"]}}
+{"form": "u-kin-035", "style": "terse", "q": "carolyn bigsby sibling names", "spans": {"people": ["carolyn bigsby"], "steps": ["sibling"]}}
+{"form": "u-kin-035", "style": "reworded", "q": "Carolyn Bigsby is sister or half-sister to which characters?", "spans": {"people": ["Carolyn Bigsby"], "steps": ["sister or half-sister to"]}}
+{"form": "u-kin-035", "style": "casual-names", "q": "who are mrs. bigsby's brothers and sisters", "spans": {"people": ["mrs. bigsby"], "steps": ["brothers and sisters"]}}
+{"form": "u-kin-035", "style": "free", "q": "Whose sister is Carolyn Bigsby?", "spans": {"people": ["Carolyn Bigsby"], "steps": ["Whose sister"]}}
+{"form": "u-yesno-023", "style": "plain", "q": "Did Lee McDermott and Danielle Van de Kamp ever marry?", "spans": {"people": ["Lee McDermott", "Danielle Van de Kamp"], "steps": ["marry"]}}
+{"form": "u-yesno-023", "style": "chatty", "q": "ok this one's out of left field, but have Lee McDermott and Danielle Van de Kamp at any point been husband and wife?", "spans": {"people": ["Lee McDermott", "Danielle Van de Kamp"], "steps": ["husband and wife"]}}
+{"form": "u-yesno-023", "style": "terse", "q": "lee mcdermott danielle van de kamp married yes no", "spans": {"people": ["lee mcdermott", "danielle van de kamp"], "steps": ["married"]}}
+{"form": "u-yesno-023", "style": "reworded", "q": "Has Danielle Van de Kamp ever been the spouse of Lee McDermott?", "spans": {"people": ["Lee McDermott", "Danielle Van de Kamp"], "steps": ["spouse"]}}
+{"form": "u-yesno-023", "style": "casual-names", "q": "were lee and danielle katz ever hitched", "spans": {"people": ["lee", "danielle katz"], "steps": ["hitched"]}}
+{"form": "u-yesno-023", "style": "free", "q": "Lee McDermott, Danielle Van de Kamp, a wedding: did that ever happen?", "spans": {"people": ["Lee McDermott", "Danielle Van de Kamp"], "steps": ["wedding"]}}
+{"form": "u-yesno-049", "style": "plain", "q": "Were Zach Young and Betty Applewhite ever having an affair?", "spans": {"people": ["Zach Young", "Betty Applewhite"], "steps": ["having an affair"]}}
+{"form": "u-yesno-049", "style": "chatty", "q": "strange thought, but was there ever anything like an affair going on between Zach Young and Betty Applewhite?", "spans": {"people": ["Zach Young", "Betty Applewhite"], "steps": ["affair"]}}
+{"form": "u-yesno-049", "style": "terse", "q": "zach young betty applewhite affair true or false", "spans": {"people": ["zach young", "betty applewhite"], "steps": ["affair"]}}
+{"form": "u-yesno-049", "style": "reworded", "q": "Is Betty Applewhite on record as an affair partner of Zach Young?", "spans": {"people": ["Zach Young", "Betty Applewhite"], "steps": ["affair partner"]}}
+{"form": "u-yesno-049", "style": "casual-names", "q": "did zachary cheat with betty", "spans": {"people": ["zachary", "betty"], "steps": ["cheat with"]}}
+{"form": "u-yesno-049", "style": "free", "q": "Zach Young and Betty Applewhite, carrying on behind someone's back? Yes or no.", "spans": {"people": ["Zach Young", "Betty Applewhite"], "steps": ["carrying on behind someone's back"]}}
+{"form": "u-yesno-051", "style": "plain", "q": "Was Gloria Hodge an enemy of Orson Hodge in season 6?", "spans": {"people": ["Gloria Hodge", "Orson Hodge"], "steps": ["enemy"], "seasons": "season 6"}}
+{"form": "u-yesno-051", "style": "chatty", "q": "those two had a rough history, but during season 6 specifically, were Gloria Hodge and Orson Hodge in conflict with each other?", "spans": {"people": ["Gloria Hodge", "Orson Hodge"], "steps": ["in conflict with"], "seasons": "season 6"}}
+{"form": "u-yesno-051", "style": "terse", "q": "gloria hodge orson hodge enemies s6 yes or no", "spans": {"people": ["gloria hodge", "orson hodge"], "steps": ["enemies"], "seasons": "s6"}}
+{"form": "u-yesno-051", "style": "reworded", "q": "Does the sixth season show Gloria Hodge and Orson Hodge as foes?", "spans": {"people": ["Gloria Hodge", "Orson Hodge"], "steps": ["foes"], "seasons": "the sixth season"}}
+{"form": "u-yesno-051", "style": "casual-names", "q": "is gloria at odds with orson in season six", "spans": {"people": ["gloria", "orson"], "steps": ["at odds with"], "seasons": "season six"}}
+{"form": "u-yesno-051", "style": "free", "q": "Season 6. Gloria Hodge versus Orson Hodge: were they adversaries then?", "spans": {"people": ["Gloria Hodge", "Orson Hodge"], "steps": ["adversaries"], "seasons": "Season 6"}}
+{"form": "u-topic-006", "style": "plain", "q": "Who was hired to find out who sent the blackmail note?", "spans": {"topic": "blackmail note"}}
+{"form": "u-topic-006", "style": "chatty", "q": "early on somebody pays a private investigator to track down whoever wrote the blackmail letter, so who was it that hired him?", "spans": {"topic": "blackmail letter"}}
+{"form": "u-topic-006", "style": "terse", "q": "blackmail note sender hired investigator", "spans": {"topic": "blackmail note"}}
+{"form": "u-topic-006", "style": "reworded", "q": "Who took money to track down and kill a blackmailer?", "spans": {"topic": "blackmailer"}}
+{"form": "u-topic-006", "style": "casual-names", "q": "who got paid to find out who wrote the nasty note", "spans": {"topic": "nasty note"}}
+{"form": "u-topic-006", "style": "free", "q": "A man was hired first to investigate and then to kill. Who hired him?", "spans": {"topic": "hired first to investigate and then to kill"}}
+{"form": "u-topic-011", "style": "plain", "q": "Who was unfaithful on her wedding night?", "spans": {"topic": "wedding night"}}
+{"form": "u-topic-011", "style": "chatty", "q": "there's a marriage that's basically doomed from day one because the bride cheats straight away, whose marriage was that?", "spans": {"topic": "bride cheats"}}
+{"form": "u-topic-011", "style": "terse", "q": "wedding night infidelity", "spans": {"topic": "wedding night infidelity"}}
+{"form": "u-topic-011", "style": "reworded", "q": "Which marriage ended with the husband's death after the wife had strayed from the very start?", "spans": {"topic": "husband's death"}}
+{"form": "u-topic-011", "style": "casual-names", "q": "who cheated on her new hubby the same night they got married", "spans": {"topic": "cheated on her new hubby"}}
+{"form": "u-topic-011", "style": "free", "q": "A wife was sleeping with her ex from the night of the wedding. Name the couple.", "spans": {"topic": "night of the wedding"}}
+{"form": "u-topic-016", "style": "plain", "q": "Which women competed for the same man?", "spans": {"topic": "competed for the same man"}}
+{"form": "u-topic-016", "style": "chatty", "q": "right from the pilot there are two women chasing the same guy, so who was involved in that competition?", "spans": {"topic": "chasing the same guy"}}
+{"form": "u-topic-016", "style": "terse", "q": "rivalry over a man neighbors", "spans": {"topic": "rivalry over a man"}}
+{"form": "u-topic-016", "style": "reworded", "q": "Who set her sights on a neighbor and vied with another woman for him?", "spans": {"topic": "set her sights on"}}
+{"form": "u-topic-016", "style": "casual-names", "q": "who was fighting over the plumber", "spans": {"topic": "fighting over"}}
+{"form": "u-topic-016", "style": "free", "q": "Tell me about the tug-of-war between two women over one man next door.", "spans": {"topic": "tug-of-war"}}
+{"form": "u-topic-022", "style": "plain", "q": "Who kept the secret about the body?", "spans": {"topic": "secret about the body"}}
+{"form": "u-topic-022", "style": "chatty", "q": "in the last season one of the neighbors finds out about the buried body and says nothing, who was doing the covering up?", "spans": {"topic": "buried body"}}
+{"form": "u-topic-022", "style": "terse", "q": "body secret kept by neighbor", "spans": {"topic": "body secret"}}
+{"form": "u-topic-022", "style": "reworded", "q": "Which friend protected a woman by staying silent about a corpse?", "spans": {"topic": "corpse"}}
+{"form": "u-topic-022", "style": "casual-names", "q": "who knew about the dead guy and kept his mouth shut", "spans": {"topic": "dead guy"}}
+{"form": "u-topic-022", "style": "free", "q": "Somebody found out where a body was and protected the woman involved. Who?", "spans": {"topic": "body"}}
+{"form": "u-topic-029", "style": "plain", "q": "Who was drugged and raped by an ex-wife?", "spans": {"topic": "drugged and raped"}}
+{"form": "u-topic-029", "style": "chatty", "q": "there's a disturbing plot where a woman comes back and tries to force her former husband to return to her, who were they?", "spans": {"topic": "force her former husband"}}
+{"form": "u-topic-029", "style": "terse", "q": "ex-wife blackmail drugging storyline", "spans": {"topic": "blackmail drugging"}}
+{"form": "u-topic-029", "style": "reworded", "q": "Which returning wife resorted to blackmail to win her husband back?", "spans": {"topic": "blackmail"}}
+{"form": "u-topic-029", "style": "casual-names", "q": "who slipped her ex something and assaulted him", "spans": {"topic": "slipped her ex something"}}
+{"form": "u-topic-029", "style": "free", "q": "A woman came back to reclaim her husband and stopped at nothing. Who was she?", "spans": {"topic": "reclaim her husband"}}
+{"form": "u-topic-045", "style": "plain", "q": "Who held a grudge over a car accident?", "spans": {"topic": "grudge"}}
+{"form": "u-topic-045", "style": "chatty", "q": "a whole season builds up to somebody getting even for an old accident on the road, so who was that and who was he after?", "spans": {"topic": "getting even"}}
+{"form": "u-topic-045", "style": "terse", "q": "grudge past car accident", "spans": {"topic": "grudge"}}
+{"form": "u-topic-045", "style": "reworded", "q": "Which character's resentment toward a neighbor went back to a crash years earlier?", "spans": {"topic": "resentment"}}
+{"form": "u-topic-045", "style": "casual-names", "q": "who had a vendetta because of some old car smash", "spans": {"topic": "vendetta"}}
+{"form": "u-topic-045", "style": "free", "q": "Someone moved onto the street with a score to settle over a crash. Who, and with whom?", "spans": {"topic": "score to settle"}}
+{"form": "u-topic-049", "style": "plain", "q": "Who was in the love triangle?", "spans": {"topic": "love triangle"}}
+{"form": "u-topic-049", "style": "chatty", "q": "there's that mess where a woman gets engaged to her friend's ex-husband and then he goes back to the ex, who were the three people?", "spans": {"topic": "engaged to her friend's ex-husband"}}
+{"form": "u-topic-049", "style": "terse", "q": "love triangle engagement remarriage", "spans": {"topic": "love triangle"}}
+{"form": "u-topic-049", "style": "reworded", "q": "Which woman was left by her fiance so that he could remarry his former wife?", "spans": {"topic": "left by her fiance"}}
+{"form": "u-topic-049", "style": "casual-names", "q": "who got dumped right before the wedding so the guy could go back to his ex", "spans": {"topic": "dumped"}}
+{"form": "u-topic-049", "style": "free", "q": "A broken engagement turned two women into rivals. Who were they?", "spans": {"topic": "broken engagement"}}

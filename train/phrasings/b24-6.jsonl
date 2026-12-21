@@ -1,0 +1,72 @@
+{"form": "u-characters-023", "style": "plain", "q": "Which kids appear in seasons 5 and 8?", "spans": {"group": "kids", "seasons": "seasons 5 and 8"}}
+{"form": "u-characters-023", "style": "chatty", "q": "after the time jump I lost track, so who are the kids we see in season 5 and in season 8?", "spans": {"group": "kids", "seasons": "season 5 and in season 8"}}
+{"form": "u-characters-023", "style": "terse", "q": "kids s5 s8", "spans": {"group": "kids", "seasons": "s5 s8"}}
+{"form": "u-characters-023", "style": "reworded", "q": "Which of the children are present in either the fifth or the eighth season?", "spans": {"group": "children", "seasons": "the fifth or the eighth season"}}
+{"form": "u-characters-023", "style": "casual-names", "q": "Who are the little ones and teens in season 5 or season 8?", "spans": {"group": "little ones and teens", "seasons": "season 5 or season 8"}}
+{"form": "u-characters-023", "style": "free", "q": "Season five and season eight only. Run me through the kids.", "spans": {"group": "kids", "seasons": "Season five and season eight"}}
+{"form": "u-relationships-016", "style": "plain", "q": "Who were coworkers in seasons 3 to 5?", "spans": {"steps": ["coworkers"], "seasons": "seasons 3 to 5"}}
+{"form": "u-relationships-016", "style": "chatty", "q": "I'm more into the workplace drama than the romance, so which people worked alongside each other in season 3 through season 5?", "spans": {"steps": ["worked alongside"], "seasons": "season 3 through season 5"}}
+{"form": "u-relationships-016", "style": "terse", "q": "coworkers business partners seasons 3-5", "spans": {"steps": ["coworkers business partners"], "seasons": "seasons 3-5"}}
+{"form": "u-relationships-016", "style": "reworded", "q": "Which pairs of characters were colleagues during seasons three, four and five?", "spans": {"steps": ["colleagues"], "seasons": "seasons three, four and five"}}
+{"form": "u-relationships-016", "style": "casual-names", "q": "who was whose workmate in s3-5", "spans": {"steps": ["workmate"], "seasons": "s3-5"}}
+{"form": "u-relationships-016", "style": "free", "q": "Pull every co-worker relationship from s3, s4 and s5.", "spans": {"steps": ["co-worker"], "seasons": "s3, s4 and s5"}}
+{"form": "u-kin-008", "style": "plain", "q": "Who does Julie Mayer have as grandparents?", "spans": {"people": ["Julie Mayer"], "steps": ["grandparents"]}}
+{"form": "u-kin-008", "style": "chatty", "q": "we meet a few of the older generation over the years, so who exactly are Julie Mayer's grandma and grandpa?", "spans": {"people": ["Julie Mayer"], "steps": ["grandma and grandpa"]}}
+{"form": "u-kin-008", "style": "terse", "q": "julie mayer grandparents", "spans": {"people": ["julie mayer"], "steps": ["grandparents"]}}
+{"form": "u-kin-008", "style": "reworded", "q": "Which characters are grandmother or grandfather to Julie Mayer?", "spans": {"people": ["Julie Mayer"], "steps": ["grandmother or grandfather"]}}
+{"form": "u-kin-008", "style": "casual-names", "q": "Who are Julie's grandparents?", "spans": {"people": ["Julie"], "steps": ["grandparents"]}}
+{"form": "u-kin-008", "style": "free", "q": "Go up two generations from Julie Mayer. Who are her grandparents?", "spans": {"people": ["Julie Mayer"], "steps": ["grandparents"]}}
+{"form": "u-kin-047", "style": "plain", "q": "Who are Hector Sanchez's grandmother and grandfather?", "spans": {"people": ["Hector Sanchez"], "steps": ["grandmother and grandfather"]}}
+{"form": "u-kin-047", "style": "chatty", "q": "this might not even be covered, but do we know who Hector Sanchez's grandparents were?", "spans": {"people": ["Hector Sanchez"], "steps": ["grandparents"]}}
+{"form": "u-kin-047", "style": "terse", "q": "hector sanchez grandparents names", "spans": {"people": ["hector sanchez"], "steps": ["grandparents"]}}
+{"form": "u-kin-047", "style": "reworded", "q": "Which people stand as grandparents to Hector Sanchez?", "spans": {"people": ["Hector Sanchez"], "steps": ["grandparents"]}}
+{"form": "u-kin-047", "style": "casual-names", "q": "Who were Hector's grandma and grandpa?", "spans": {"people": ["Hector"], "steps": ["grandma and grandpa"]}}
+{"form": "u-kin-047", "style": "free", "q": "hector sanchez's grandparnets, who are they", "spans": {"people": ["hector sanchez"], "steps": ["grandparnets"]}}
+{"form": "u-yesno-009", "style": "plain", "q": "Is Eli Scruggs a friend of Lynette Scavo?", "spans": {"people": ["Eli Scruggs", "Lynette Scavo"], "steps": ["friend"]}}
+{"form": "u-yesno-009", "style": "chatty", "q": "he fixed stuff for everyone on the street, but were Eli Scruggs and Lynette Scavo actually friends?", "spans": {"people": ["Eli Scruggs", "Lynette Scavo"], "steps": ["friends"]}}
+{"form": "u-yesno-009", "style": "terse", "q": "eli scruggs lynette scavo friends", "spans": {"people": ["eli scruggs", "lynette scavo"], "steps": ["friends"]}}
+{"form": "u-yesno-009", "style": "reworded", "q": "Does a friendship link Lynette Scavo and Eli Scruggs?", "spans": {"people": ["Eli Scruggs", "Lynette Scavo"], "steps": ["friendship"]}}
+{"form": "u-yesno-009", "style": "casual-names", "q": "Was Eli pals with Lynette?", "spans": {"people": ["Eli", "Lynette"], "steps": ["pals"]}}
+{"form": "u-yesno-009", "style": "free", "q": "Eli Scruggs and Lynette Scavo: buddies, yes or no?", "spans": {"people": ["Eli Scruggs", "Lynette Scavo"], "steps": ["buddies"]}}
+{"form": "u-yesno-010", "style": "plain", "q": "Did Eddie Orlofsky and Gabrielle Solis have a friendship?", "spans": {"people": ["Eddie Orlofsky", "Gabrielle Solis"], "steps": ["friendship"]}}
+{"form": "u-yesno-010", "style": "chatty", "q": "knowing how his story ends this feels strange to ask, but was Eddie Orlofsky ever friends with Gabrielle Solis?", "spans": {"people": ["Eddie Orlofsky", "Gabrielle Solis"], "steps": ["friends with"]}}
+{"form": "u-yesno-010", "style": "terse", "q": "were eddie orlofsky and gabrielle solis friends", "spans": {"people": ["eddie orlofsky", "gabrielle solis"], "steps": ["friends"]}}
+{"form": "u-yesno-010", "style": "reworded", "q": "Could Gabrielle Solis be counted among the friends of Eddie Orlofsky?", "spans": {"people": ["Eddie Orlofsky", "Gabrielle Solis"], "steps": ["friends"]}}
+{"form": "u-yesno-010", "style": "casual-names", "q": "Was Gaby a friend of Eddie's?", "spans": {"people": ["Eddie", "Gaby"], "steps": ["friend"]}}
+{"form": "u-yesno-010", "style": "free", "q": "Fact check please. Eddie Orlofsky and Gabrielle Solis were mates.", "spans": {"people": ["Eddie Orlofsky", "Gabrielle Solis"], "steps": ["mates"]}}
+{"form": "u-yesno-060", "style": "plain", "q": "Was Dave Williams killed by John Rowland?", "spans": {"people": ["John Rowland", "Dave Williams"], "steps": ["killed by"]}}
+{"form": "u-yesno-060", "style": "chatty", "q": "I can't remember how it ended for him, so was John Rowland the one who killed Dave Williams?", "spans": {"people": ["John Rowland", "Dave Williams"], "steps": ["killed"]}}
+{"form": "u-yesno-060", "style": "terse", "q": "john rowland killed dave williams yes or no", "spans": {"people": ["john rowland", "dave williams"], "steps": ["killed"]}}
+{"form": "u-yesno-060", "style": "reworded", "q": "Did Dave Williams die at the hands of John Rowland?", "spans": {"people": ["John Rowland", "Dave Williams"], "steps": ["die at the hands of"]}}
+{"form": "u-yesno-060", "style": "casual-names", "q": "Did John kill Dave?", "spans": {"people": ["John", "Dave"], "steps": ["kill"]}}
+{"form": "u-yesno-060", "style": "free", "q": "Dave Williams's killer: was it John Rowland?", "spans": {"people": ["John Rowland", "Dave Williams"], "steps": ["killer"]}}
+{"form": "u-topic-005", "style": "plain", "q": "Which children were switched at birth?", "spans": {"topic": "switched at birth"}}
+{"form": "u-topic-005", "style": "chatty", "q": "there was that wild storyline where two families went home from the hospital with the wrong babies, who was involved in that?", "spans": {"topic": "wrong babies"}}
+{"form": "u-topic-005", "style": "terse", "q": "baby swap storyline who", "spans": {"topic": "baby swap"}}
+{"form": "u-topic-005", "style": "reworded", "q": "Whose babies were exchanged by accident in the maternity ward?", "spans": {"topic": "exchanged by accident"}}
+{"form": "u-topic-005", "style": "casual-names", "q": "who was in the babies mixed up at the hospital story", "spans": {"topic": "mixed up at the hospital"}}
+{"form": "u-topic-005", "style": "free", "q": "Tell me about the switched-at-birth plot and who was in it.", "spans": {"topic": "switched-at-birth"}}
+{"form": "u-topic-036", "style": "plain", "q": "Who almost became an adoptive father?", "spans": {"topic": "adoptive father"}}
+{"form": "u-topic-036", "style": "chatty", "q": "I cried at this one: a newborn goes home with a couple, they win in court, and then she's reclaimed anyway, so who lost the baby in that custody fight?", "spans": {"topic": "custody fight"}}
+{"form": "u-topic-036", "style": "terse", "q": "failed adoption who was involved", "spans": {"topic": "failed adoption"}}
+{"form": "u-topic-036", "style": "reworded", "q": "Which characters had a child they hoped to adopt reclaimed by her birth mother?", "spans": {"topic": "reclaimed by her birth mother"}}
+{"form": "u-topic-036", "style": "casual-names", "q": "who took a baby home from the hospital hoping to keep her", "spans": {"topic": "took a baby home"}}
+{"form": "u-topic-036", "style": "free", "q": "The birth mother who changed her mind. Whose baby plans did that wreck?", "spans": {"topic": "birth mother who changed her mind"}}
+{"form": "u-topic-038", "style": "plain", "q": "Who was held hostage by an ex-husband?", "spans": {"topic": "held hostage"}}
+{"form": "u-topic-038", "style": "chatty", "q": "I vaguely remember a finale where a cop tracks down his former wife and it ends with a gun going off, so who got shot?", "spans": {"topic": "got shot"}}
+{"form": "u-topic-038", "style": "terse", "q": "abusive ex-husband shot dead", "spans": {"topic": "abusive ex-husband"}}
+{"form": "u-topic-038", "style": "reworded", "q": "Which character was gunned down by the woman he was holding captive?", "spans": {"topic": "holding captive"}}
+{"form": "u-topic-038", "style": "casual-names", "q": "who was in the standoff with the policeman ex", "spans": {"topic": "standoff"}}
+{"form": "u-topic-038", "style": "free", "q": "A woman shoots the man who tracked her down. Who are they?", "spans": {"topic": "shoots"}}
+{"form": "u-topic-043", "style": "plain", "q": "Who had a secret sister?", "spans": {"topic": "secret sister"}}
+{"form": "u-topic-043", "style": "chatty", "q": "late in the show there's a reveal about someone quietly sending money to a sibling the family had given away, who was that about?", "spans": {"topic": "sending money"}}
+{"form": "u-topic-043", "style": "terse", "q": "sister given up by parents", "spans": {"topic": "given up by parents"}}
+{"form": "u-topic-043", "style": "reworded", "q": "Which character was financially supporting a sibling in secret?", "spans": {"topic": "supporting a sibling in secret"}}
+{"form": "u-topic-043", "style": "casual-names", "q": "who was looking after a sister nobody knew about", "spans": {"topic": "sister nobody knew about"}}
+{"form": "u-topic-043", "style": "free", "q": "Somebody's parents gave up a daughter and the brother kept helping her on the quiet. Who's the brother?", "spans": {"topic": "gave up a daughter"}}
+{"form": "u-topic-051", "style": "plain", "q": "Who was strangled at the coffee shop?", "spans": {"topic": "strangled"}}
+{"form": "u-topic-051", "style": "chatty", "q": "there's that horrible scene where a waitress is closing up alone for the night and gets attacked, who killed her?", "spans": {"topic": "waitress"}}
+{"form": "u-topic-051", "style": "terse", "q": "coffee shop strangling", "spans": {"topic": "strangling"}}
+{"form": "u-topic-051", "style": "reworded", "q": "Which character choked a young woman to death as she locked up her workplace?", "spans": {"topic": "choked"}}
+{"form": "u-topic-051", "style": "casual-names", "q": "who's the guy that throttled the girl from the cafe", "spans": {"topic": "throttled"}}
+{"form": "u-topic-051", "style": "free", "q": "A coffee shop worker gets murdered at closing time. Who's the murderer?", "spans": {"topic": "murdered"}}

@@ -1,0 +1,72 @@
+{"form": "u-rank-056", "style": "plain", "q": "Who made the most enemies in season 6?", "spans": {"steps": ["enemies"], "seasons": "season 6", "cue": "the most"}}
+{"form": "u-rank-056", "style": "chatty", "q": "that year had a lot of people at each other's throats, so who had the greatest number of foes in season six?", "spans": {"steps": ["foes"], "seasons": "season six", "cue": "the greatest number of"}}
+{"form": "u-rank-056", "style": "terse", "q": "season 6 most enemies character", "spans": {"steps": ["enemies"], "seasons": "season 6", "cue": "most"}}
+{"form": "u-rank-056", "style": "reworded", "q": "In the sixth season, who was at odds with more characters than anyone else?", "spans": {"steps": ["at odds with"], "seasons": "the sixth season", "cue": "more"}}
+{"form": "u-rank-056", "style": "casual-names", "q": "Who's got the longest list of people they had beef with in s6?", "spans": {"steps": ["had beef with"], "seasons": "s6", "cue": "the longest"}}
+{"form": "u-rank-056", "style": "free", "q": "Season 6. Find me the single most embattled character, the one with the highest count of adversaries.", "spans": {"steps": ["adversaries"], "seasons": "Season 6", "cue": "the highest count of"}}
+{"form": "u-none-015", "style": "plain", "q": "Which kids didn't have any friends in seasons 2 and 3?", "spans": {"group": "kids", "steps": ["friends"], "seasons": "seasons 2 and 3", "cue": "didn't"}}
+{"form": "u-none-015", "style": "chatty", "q": "poor things, but I'm curious which of the children went without a single friend in season two and season three?", "spans": {"group": "children", "steps": ["friend"], "seasons": "season two and season three", "cue": "without"}}
+{"form": "u-none-015", "style": "terse", "q": "kids zero friends s2-3", "spans": {"group": "kids", "steps": ["friends"], "seasons": "s2-3", "cue": "zero"}}
+{"form": "u-none-015", "style": "reworded", "q": "Across the second and third seasons, which of the young characters were friends with nobody?", "spans": {"group": "young characters", "steps": ["friends with"], "seasons": "the second and third seasons", "cue": "nobody"}}
+{"form": "u-none-015", "style": "casual-names", "q": "Which of the youngsters never had a pal in seasons 2-3?", "spans": {"group": "youngsters", "steps": ["pal"], "seasons": "seasons 2-3", "cue": "never"}}
+{"form": "u-none-015", "style": "free", "q": "Seasons two and three. I want the kids who have no buddies at all.", "spans": {"group": "kids", "steps": ["buddies"], "seasons": "Seasons two and three", "cue": "no"}}
+{"form": "u-none-031", "style": "plain", "q": "Which of the neighbors dated nobody in season 4?", "spans": {"group": "neighbors", "steps": ["dated"], "seasons": "season 4", "cue": "nobody"}}
+{"form": "u-none-031", "style": "chatty", "q": "I'm guessing not everyone on the street had a love life, so which neighbors weren't dating anyone in season four?", "spans": {"group": "neighbors", "steps": ["dating"], "seasons": "season four", "cue": "weren't"}}
+{"form": "u-none-031", "style": "terse", "q": "neighbors no boyfriend or girlfriend s4", "spans": {"group": "neighbors", "steps": ["boyfriend or girlfriend"], "seasons": "s4", "cue": "no"}}
+{"form": "u-none-031", "style": "reworded", "q": "During the fourth season, which of the other residents of the lane went without a single date?", "spans": {"group": "other residents of the lane", "steps": ["date"], "seasons": "the fourth season", "cue": "without"}}
+{"form": "u-none-031", "style": "casual-names", "q": "Which of the neighbours had zero dating partners in season 4?", "spans": {"group": "neighbours", "steps": ["dating partners"], "seasons": "season 4", "cue": "zero"}}
+{"form": "u-none-031", "style": "free", "q": "Season 4. Neighbors who never went out with anybody: list them.", "spans": {"group": "Neighbors", "steps": ["went out with"], "seasons": "Season 4", "cue": "never"}}
+{"form": "u-grouplist-012", "style": "plain", "q": "Who were the housewives married to in season 8?", "spans": {"group": "housewives", "steps": ["married to"], "seasons": "season 8"}}
+{"form": "u-grouplist-012", "style": "chatty", "q": "for the final season I want to get it all straight, so who are the spouses of the housewives in season eight?", "spans": {"group": "housewives", "steps": ["spouses"], "seasons": "season eight"}}
+{"form": "u-grouplist-012", "style": "terse", "q": "housewives husbands season 8", "spans": {"group": "housewives", "steps": ["husbands"], "seasons": "season 8"}}
+{"form": "u-grouplist-012", "style": "reworded", "q": "In the eighth season, to whom were the show's main women wed?", "spans": {"group": "main women", "steps": ["wed"], "seasons": "the eighth season"}}
+{"form": "u-grouplist-012", "style": "casual-names", "q": "Who are the leading ladies' husbands or wives in s8?", "spans": {"group": "leading ladies", "steps": ["husbands or wives"], "seasons": "s8"}}
+{"form": "u-grouplist-012", "style": "free", "q": "Season 8: every person one of the housewives has tied the knot with, in one list.", "spans": {"group": "housewives", "steps": ["tied the knot with"], "seasons": "Season 8"}}
+{"form": "u-grouplist-016", "style": "plain", "q": "Who was killed by the housewives in seasons 2 and 4?", "spans": {"group": "housewives", "steps": ["killed by"], "seasons": "seasons 2 and 4"}}
+{"form": "u-grouplist-016", "style": "chatty", "q": "not that they're angels, so tell me, who did any of the housewives kill in season 2 or season 4?", "spans": {"group": "housewives", "steps": ["kill"], "seasons": "season 2 or season 4"}}
+{"form": "u-grouplist-016", "style": "terse", "q": "housewives victims s2 s4", "spans": {"group": "housewives", "steps": ["victims"], "seasons": "s2 s4"}}
+{"form": "u-grouplist-016", "style": "reworded", "q": "Counting the second and fourth seasons only, which characters had their lives ended by one of the main women?", "spans": {"group": "main women", "steps": ["had their lives ended by"], "seasons": "the second and fourth seasons"}}
+{"form": "u-grouplist-016", "style": "casual-names", "q": "Who did the main ladies kill in seasons 2 & 4?", "spans": {"group": "main ladies", "steps": ["kill"], "seasons": "seasons 2 & 4"}}
+{"form": "u-grouplist-016", "style": "free", "q": "Seasons two and four. Any housewife with a body count: who's in it?", "spans": {"group": "housewife", "steps": ["body count"], "seasons": "Seasons two and four"}}
+{"form": "u-grouplist-024", "style": "plain", "q": "Who are the spouses of the villains in seasons 1 to 5?", "spans": {"group": "villains", "steps": ["spouses"], "seasons": "seasons 1 to 5"}}
+{"form": "u-grouplist-024", "style": "chatty", "q": "even the nastiest people on this show find someone to settle down with, so who did the villains wed in seasons 1 through 5?", "spans": {"group": "villains", "steps": ["wed"], "seasons": "seasons 1 through 5"}}
+{"form": "u-grouplist-024", "style": "terse", "q": "villains husbands wives s1-5", "spans": {"group": "villains", "steps": ["husbands wives"], "seasons": "s1-5"}}
+{"form": "u-grouplist-024", "style": "reworded", "q": "Before season 6, which characters were joined in marriage to one of the antagonists?", "spans": {"group": "antagonists", "steps": ["joined in marriage to"], "seasons": "Before season 6"}}
+{"form": "u-grouplist-024", "style": "casual-names", "q": "Who were the baddies' other halves in seasons 1-5?", "spans": {"group": "baddies", "steps": ["other halves"], "seasons": "seasons 1-5"}}
+{"form": "u-grouplist-024", "style": "free", "q": "First five seasons. Give me the marriage partners of every villain.", "spans": {"group": "villain", "steps": ["marriage partners"], "seasons": "First five seasons"}}
+{"form": "u-grouplist-036", "style": "plain", "q": "Which characters are the villains' kids in seasons 2 through 5?", "spans": {"group": "villains", "steps": ["kids"], "seasons": "seasons 2 through 5"}}
+{"form": "u-grouplist-036", "style": "chatty", "q": "I always wonder how their families turned out, so who are the sons and daughters of the villains between season 2 and season 5?", "spans": {"group": "villains", "steps": ["sons and daughters"], "seasons": "between season 2 and season 5"}}
+{"form": "u-grouplist-036", "style": "terse", "q": "villains children s2-5", "spans": {"group": "villains", "steps": ["children"], "seasons": "s2-5"}}
+{"form": "u-grouplist-036", "style": "reworded", "q": "Across seasons two to five, the antagonists were parents of which characters?", "spans": {"group": "antagonists", "steps": ["parents of"], "seasons": "seasons two to five"}}
+{"form": "u-grouplist-036", "style": "casual-names", "q": "Who are the bad guys' offspring in seasons 2-5?", "spans": {"group": "bad guys", "steps": ["offspring"], "seasons": "seasons 2-5"}}
+{"form": "u-grouplist-036", "style": "free", "q": "Seasons 2 to 5: every child a villain has, step-kids and adopted ones too.", "spans": {"group": "villain", "steps": ["child"], "seasons": "Seasons 2 to 5"}}
+{"form": "u-characters-031", "style": "plain", "q": "Which housewives appear from season 5 onward?", "spans": {"group": "housewives", "seasons": "season 5 onward"}}
+{"form": "u-characters-031", "style": "chatty", "q": "after the five-year jump the lineup changes a bit, so who counts as one of the housewives in seasons 5 through 8?", "spans": {"group": "housewives", "seasons": "seasons 5 through 8"}}
+{"form": "u-characters-031", "style": "terse", "q": "housewives s5-8", "spans": {"group": "housewives", "seasons": "s5-8"}}
+{"form": "u-characters-031", "style": "reworded", "q": "After season 4, who are the main women of the show?", "spans": {"group": "main women", "seasons": "After season 4"}}
+{"form": "u-characters-031", "style": "casual-names", "q": "Who are the leading ladies in seasons 5-8?", "spans": {"group": "leading ladies", "seasons": "seasons 5-8"}}
+{"form": "u-characters-031", "style": "free", "q": "Give me the roster of housewives, season five and later.", "spans": {"group": "housewives", "seasons": "season five and later"}}
+{"form": "u-relationships-035", "style": "plain", "q": "Which divorces are there in seasons 2 through 7?", "spans": {"steps": ["divorces"], "seasons": "seasons 2 through 7"}}
+{"form": "u-relationships-035", "style": "chatty", "q": "there's a lot of marriages falling apart on this show, so who got divorced from who in seasons 2 to 7?", "spans": {"steps": ["divorced"], "seasons": "seasons 2 to 7"}}
+{"form": "u-relationships-035", "style": "terse", "q": "ex-spouses s2-7", "spans": {"steps": ["ex-spouses"], "seasons": "s2-7"}}
+{"form": "u-relationships-035", "style": "reworded", "q": "Between season 2 and season 7, which couples were former husband and wife?", "spans": {"steps": ["former husband and wife"], "seasons": "Between season 2 and season 7"}}
+{"form": "u-relationships-035", "style": "casual-names", "q": "Who are the divorced couples in seasons 2-7?", "spans": {"steps": ["divorced couples"], "seasons": "seasons 2-7"}}
+{"form": "u-relationships-035", "style": "free", "q": "Seasons two through seven. Show every ex-husband and ex-wife pairing.", "spans": {"steps": ["ex-husband and ex-wife"], "seasons": "Seasons two through seven"}}
+{"form": "u-relationships-038", "style": "plain", "q": "Who killed whom in seasons 3 to 7?", "spans": {"steps": ["killed"], "seasons": "seasons 3 to 7"}}
+{"form": "u-relationships-038", "style": "chatty", "q": "the body count on this street is ridiculous, so what are all the killings in seasons 3 through 7?", "spans": {"steps": ["killings"], "seasons": "seasons 3 through 7"}}
+{"form": "u-relationships-038", "style": "terse", "q": "killers and victims s3-7", "spans": {"steps": ["killers and victims"], "seasons": "s3-7"}}
+{"form": "u-relationships-038", "style": "reworded", "q": "Between season 3 and season 7, which characters took another character's life?", "spans": {"steps": ["took another character's life"], "seasons": "Between season 3 and season 7"}}
+{"form": "u-relationships-038", "style": "casual-names", "q": "What slayings happen in seasons 3-7?", "spans": {"steps": ["slayings"], "seasons": "seasons 3-7"}}
+{"form": "u-relationships-038", "style": "free", "q": "Seasons three through seven. List each case of one person killing another.", "spans": {"steps": ["killing"], "seasons": "Seasons three through seven"}}
+{"form": "u-kin-020", "style": "plain", "q": "Who are the siblings of Andrew Van de Kamp?", "spans": {"people": ["Andrew Van de Kamp"], "steps": ["siblings"]}}
+{"form": "u-kin-020", "style": "chatty", "q": "counting halves and steps too, because that family is complicated, who are all the brothers and sisters of Andrew Van de Kamp?", "spans": {"people": ["Andrew Van de Kamp"], "steps": ["brothers and sisters"]}}
+{"form": "u-kin-020", "style": "terse", "q": "andrew van de kamp sibling list", "spans": {"people": ["andrew van de kamp"], "steps": ["sibling"]}}
+{"form": "u-kin-020", "style": "reworded", "q": "Which characters grew up as brother or sister to Andrew Van de Kamp, full, half or step?", "spans": {"people": ["Andrew Van de Kamp"], "steps": ["brother or sister"]}}
+{"form": "u-kin-020", "style": "casual-names", "q": "Name Andrew's sisters and brothers.", "spans": {"people": ["Andrew"], "steps": ["sisters and brothers"]}}
+{"form": "u-kin-020", "style": "free", "q": "Andrew Van de Kamp: full siblings, half-siblings, step-siblings. Everyone, please.", "spans": {"people": ["Andrew Van de Kamp"], "steps": ["full siblings, half-siblings, step-siblings"]}}
+{"form": "u-kin-032", "style": "plain", "q": "Who are the grandchildren of Beth Young?", "spans": {"people": ["Beth Young"], "steps": ["grandchildren"]}}
+{"form": "u-kin-032", "style": "chatty", "q": "this sounds silly given her age, but who would count as a grandchild of Beth Young?", "spans": {"people": ["Beth Young"], "steps": ["grandchild"]}}
+{"form": "u-kin-032", "style": "terse", "q": "beth young grandchildren", "spans": {"people": ["beth young"], "steps": ["grandchildren"]}}
+{"form": "u-kin-032", "style": "reworded", "q": "Beth Young is grandmother to which characters?", "spans": {"people": ["Beth Young"], "steps": ["grandmother to"]}}
+{"form": "u-kin-032", "style": "casual-names", "q": "who are beth's grandkids", "spans": {"people": ["beth"], "steps": ["grandkids"]}}
+{"form": "u-kin-032", "style": "free", "q": "Go two generations down from Beth Young. Who do you land on?", "spans": {"people": ["Beth Young"], "steps": ["two generations down"]}}

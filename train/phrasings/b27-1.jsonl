@@ -1,0 +1,72 @@
+{"form": "u-hop-005", "style": "plain", "q": "Who were Karen McCluskey's employers?", "spans": {"people": ["Karen McCluskey"], "steps": ["employers"]}}
+{"form": "u-hop-005", "style": "chatty", "q": "I didn't think she ever had a job on the show, but who has Karen McCluskey actually been employed by?", "spans": {"people": ["Karen McCluskey"], "steps": ["employed by"]}}
+{"form": "u-hop-005", "style": "terse", "q": "karen mccluskey bosses", "spans": {"people": ["karen mccluskey"], "steps": ["bosses"]}}
+{"form": "u-hop-005", "style": "reworded", "q": "Which characters has Karen McCluskey taken a paycheck from?", "spans": {"people": ["Karen McCluskey"], "steps": ["taken a paycheck from"]}}
+{"form": "u-hop-005", "style": "casual-names", "q": "who did mrs. mccluskey work for", "spans": {"people": ["mrs. mccluskey"], "steps": ["work for"]}}
+{"form": "u-hop-005", "style": "free", "q": "Whose employee has Karen McCluskey been?", "spans": {"people": ["Karen McCluskey"], "steps": ["Whose employee"]}}
+{"form": "u-hop-013", "style": "plain", "q": "Who are Stella Wingfield's work contacts?", "spans": {"people": ["Stella Wingfield"], "steps": ["work contacts"]}}
+{"form": "u-hop-013", "style": "chatty", "q": "she mostly shows up as somebody's mom, so I'm curious who Stella Wingfield was connected to professionally?", "spans": {"people": ["Stella Wingfield"], "steps": ["connected to professionally"]}}
+{"form": "u-hop-013", "style": "terse", "q": "stella wingfield job contacts", "spans": {"people": ["stella wingfield"], "steps": ["job contacts"]}}
+{"form": "u-hop-013", "style": "reworded", "q": "Which bosses, staff, colleagues or professionals had dealings with Stella Wingfield?", "spans": {"people": ["Stella Wingfield"], "steps": ["bosses, staff, colleagues or professionals"]}}
+{"form": "u-hop-013", "style": "casual-names", "q": "who did stella know through work", "spans": {"people": ["stella"], "steps": ["know through work"]}}
+{"form": "u-hop-013", "style": "free", "q": "Stella Wingfield, work side of things only. Who's on that list?", "spans": {"people": ["Stella Wingfield"], "steps": ["work side of things"]}}
+{"form": "u-hop-018", "style": "plain", "q": "Who are the kids of Adam Mayfair?", "spans": {"people": ["Adam Mayfair"], "steps": ["kids"]}}
+{"form": "u-hop-018", "style": "chatty", "q": "trying to get that household straight in my head, who does Adam Mayfair have as children, stepkids included?", "spans": {"people": ["Adam Mayfair"], "steps": ["children"]}}
+{"form": "u-hop-018", "style": "terse", "q": "adam mayfair children", "spans": {"people": ["adam mayfair"], "steps": ["children"]}}
+{"form": "u-hop-018", "style": "reworded", "q": "To which characters is Adam Mayfair a father or stepfather?", "spans": {"people": ["Adam Mayfair"], "steps": ["father or stepfather"]}}
+{"form": "u-hop-018", "style": "casual-names", "q": "who are dr. mayfair's kids", "spans": {"people": ["dr. mayfair"], "steps": ["kids"]}}
+{"form": "u-hop-018", "style": "free", "q": "Adam Mayfair is a parent to whom?", "spans": {"people": ["Adam Mayfair"], "steps": ["parent to"]}}
+{"form": "u-hop-021", "style": "plain", "q": "Who is Edie Britt related to?", "spans": {"people": ["Edie Britt"], "steps": ["related to"]}}
+{"form": "u-hop-021", "style": "chatty", "q": "for somebody who acts like a lone wolf she must have people somewhere, so who are Edie Britt's family members?", "spans": {"people": ["Edie Britt"], "steps": ["family members"]}}
+{"form": "u-hop-021", "style": "terse", "q": "edie britt relatives", "spans": {"people": ["edie britt"], "steps": ["relatives"]}}
+{"form": "u-hop-021", "style": "reworded", "q": "Which characters belong to the family of Edie Britt, whether by blood, marriage or divorce?", "spans": {"people": ["Edie Britt"], "steps": ["family"]}}
+{"form": "u-hop-021", "style": "casual-names", "q": "who are ms. britt's relatives", "spans": {"people": ["ms. britt"], "steps": ["relatives"]}}
+{"form": "u-hop-021", "style": "free", "q": "Spouses, exes, parents, kids, in-laws: give me the lot for Edie Britt.", "spans": {"people": ["Edie Britt"], "steps": ["Spouses, exes, parents, kids, in-laws"]}}
+{"form": "u-hop-028", "style": "plain", "q": "Who were Bree Van de Kamp's employees?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["employees"]}}
+{"form": "u-hop-028", "style": "chatty", "q": "once the catering thing took off she must have hired people, so who did Bree Van de Kamp have working for her?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["working for"]}}
+{"form": "u-hop-028", "style": "terse", "q": "bree van de kamp staff", "spans": {"people": ["bree van de kamp"], "steps": ["staff"]}}
+{"form": "u-hop-028", "style": "reworded", "q": "Which characters has Bree Van de Kamp employed?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["employed"]}}
+{"form": "u-hop-028", "style": "casual-names", "q": "who's worked for bree", "spans": {"people": ["bree"], "steps": ["worked for"]}}
+{"form": "u-hop-028", "style": "free", "q": "Whose boss has Bree Van de Kamp been?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["Whose boss"]}}
+{"form": "u-hop-033", "style": "plain", "q": "Who were Patrick Logan's children in seasons 1 to 3?", "spans": {"people": ["Patrick Logan"], "steps": ["children"], "seasons": "seasons 1 to 3"}}
+{"form": "u-hop-033", "style": "chatty", "q": "I know he matters later on, but going by the first three seasons only, who does Patrick Logan have as kids?", "spans": {"people": ["Patrick Logan"], "steps": ["kids"], "seasons": "the first three seasons"}}
+{"form": "u-hop-033", "style": "terse", "q": "patrick logan kids s1-3", "spans": {"people": ["patrick logan"], "steps": ["kids"], "seasons": "s1-3"}}
+{"form": "u-hop-033", "style": "reworded", "q": "Before season 4, to whom was Patrick Logan a father?", "spans": {"people": ["Patrick Logan"], "steps": ["a father"], "seasons": "Before season 4"}}
+{"form": "u-hop-033", "style": "casual-names", "q": "who are patrick's sons and daughters in seasons 1-3", "spans": {"people": ["patrick"], "steps": ["sons and daughters"], "seasons": "seasons 1-3"}}
+{"form": "u-hop-033", "style": "free", "q": "Patrick Logan's offspring, seasons one through three, please.", "spans": {"people": ["Patrick Logan"], "steps": ["offspring"], "seasons": "seasons one through three"}}
+{"form": "u-hop-038", "style": "plain", "q": "Who has been employed by Matthew Applewhite?", "spans": {"people": ["Matthew Applewhite"], "steps": ["employed by"]}}
+{"form": "u-hop-038", "style": "chatty", "q": "this may be a dead end since he's a teenager, but who, if anyone, worked for Matthew Applewhite?", "spans": {"people": ["Matthew Applewhite"], "steps": ["worked for"]}}
+{"form": "u-hop-038", "style": "terse", "q": "matthew applewhite employees", "spans": {"people": ["matthew applewhite"], "steps": ["employees"]}}
+{"form": "u-hop-038", "style": "reworded", "q": "Which characters had Matthew Applewhite as their boss?", "spans": {"people": ["Matthew Applewhite"], "steps": ["as their boss"]}}
+{"form": "u-hop-038", "style": "casual-names", "q": "who works for matthew", "spans": {"people": ["matthew"], "steps": ["works for"]}}
+{"form": "u-hop-038", "style": "free", "q": "Matthew Applewhite's hired help: list them.", "spans": {"people": ["Matthew Applewhite"], "steps": ["hired help"]}}
+{"form": "u-hop-040", "style": "plain", "q": "Who has been married to Beth Young?", "spans": {"people": ["Beth Young"], "steps": ["married to"]}}
+{"form": "u-hop-040", "style": "chatty", "q": "I'm fuzzy on the later seasons, who was it that Beth Young walked down the aisle with?", "spans": {"people": ["Beth Young"], "steps": ["walked down the aisle with"]}}
+{"form": "u-hop-040", "style": "terse", "q": "beth young spouse", "spans": {"people": ["beth young"], "steps": ["spouse"]}}
+{"form": "u-hop-040", "style": "reworded", "q": "Beth Young became the wife of which characters?", "spans": {"people": ["Beth Young"], "steps": ["wife of"]}}
+{"form": "u-hop-040", "style": "casual-names", "q": "who did beth marry", "spans": {"people": ["beth"], "steps": ["marry"]}}
+{"form": "u-hop-040", "style": "free", "q": "Beth Young. Husbands, current or former?", "spans": {"people": ["Beth Young"], "steps": ["Husbands"]}}
+{"form": "u-hop-056", "style": "plain", "q": "Who had an affair with John Rowland?", "spans": {"people": ["John Rowland"], "steps": ["had an affair with"]}}
+{"form": "u-hop-056", "style": "chatty", "q": "ok the gardener storyline, remind me who John Rowland was carrying on an affair with?", "spans": {"people": ["John Rowland"], "steps": ["carrying on an affair with"]}}
+{"form": "u-hop-056", "style": "terse", "q": "john rowland affairs", "spans": {"people": ["john rowland"], "steps": ["affairs"]}}
+{"form": "u-hop-056", "style": "reworded", "q": "Which characters did John Rowland have an illicit relationship with?", "spans": {"people": ["John Rowland"], "steps": ["illicit relationship"]}}
+{"form": "u-hop-056", "style": "casual-names", "q": "who was john sleeping with on the sly", "spans": {"people": ["john"], "steps": ["sleeping with on the sly"]}}
+{"form": "u-hop-056", "style": "free", "q": "Whose affair partner was John Rowland?", "spans": {"people": ["John Rowland"], "steps": ["affair partner"]}}
+{"form": "u-hop-073", "style": "plain", "q": "Who are Tom Scavo's family members?", "spans": {"people": ["Tom Scavo"], "steps": ["family members"]}}
+{"form": "u-hop-073", "style": "chatty", "q": "that house always seemed packed, so who all is Tom Scavo related to when you add everybody up?", "spans": {"people": ["Tom Scavo"], "steps": ["related to"]}}
+{"form": "u-hop-073", "style": "terse", "q": "tom scavo relatives full list", "spans": {"people": ["tom scavo"], "steps": ["relatives"]}}
+{"form": "u-hop-073", "style": "reworded", "q": "Which characters make up the kin of Tom Scavo, in-laws and exes included?", "spans": {"people": ["Tom Scavo"], "steps": ["kin"]}}
+{"form": "u-hop-073", "style": "casual-names", "q": "who does tommy have for relatives", "spans": {"people": ["tommy"], "steps": ["relatives"]}}
+{"form": "u-hop-073", "style": "free", "q": "Draw me Tom Scavo's family tree, everyone on it.", "spans": {"people": ["Tom Scavo"], "steps": ["family tree"]}}
+{"form": "u-hop-082", "style": "plain", "q": "Who were Juanita Solis's relatives in season 6?", "spans": {"people": ["Juanita Solis"], "steps": ["relatives"], "seasons": "season 6"}}
+{"form": "u-hop-082", "style": "chatty", "q": "ok for season 6 only, since that household changes a lot, who counted as family for Juanita Solis?", "spans": {"people": ["Juanita Solis"], "steps": ["family"], "seasons": "season 6"}}
+{"form": "u-hop-082", "style": "terse", "q": "juanita solis family s6", "spans": {"people": ["juanita solis"], "steps": ["family"], "seasons": "s6"}}
+{"form": "u-hop-082", "style": "reworded", "q": "During the sixth season, which characters was Juanita Solis related to?", "spans": {"people": ["Juanita Solis"], "steps": ["related to"], "seasons": "the sixth season"}}
+{"form": "u-hop-082", "style": "casual-names", "q": "who's juanita's family in season six", "spans": {"people": ["juanita"], "steps": ["family"], "seasons": "season six"}}
+{"form": "u-hop-082", "style": "free", "q": "Juanita Solis, season 6. Who are her kin?", "spans": {"people": ["Juanita Solis"], "steps": ["kin"], "seasons": "season 6"}}
+{"form": "u-hop-116", "style": "plain", "q": "Who is Lee McDermott married to, now or in the past?", "spans": {"people": ["Lee McDermott"], "steps": ["married to"]}}
+{"form": "u-hop-116", "style": "chatty", "q": "I adore him, and I'm wondering who Lee McDermott ended up getting hitched to?", "spans": {"people": ["Lee McDermott"], "steps": ["hitched to"]}}
+{"form": "u-hop-116", "style": "terse", "q": "lee mcdermott husband", "spans": {"people": ["lee mcdermott"], "steps": ["husband"]}}
+{"form": "u-hop-116", "style": "reworded", "q": "Which characters have been a spouse to Lee McDermott?", "spans": {"people": ["Lee McDermott"], "steps": ["spouse"]}}
+{"form": "u-hop-116", "style": "casual-names", "q": "who did lee exchange vows with", "spans": {"people": ["lee"], "steps": ["exchange vows with"]}}
+{"form": "u-hop-116", "style": "free", "q": "Whose husband is Lee McDermott?", "spans": {"people": ["Lee McDermott"], "steps": ["Whose husband"]}}

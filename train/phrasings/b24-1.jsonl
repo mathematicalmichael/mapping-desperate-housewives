@@ -1,0 +1,72 @@
+{"form": "u-hop-004", "style": "plain", "q": "Who is responsible for killing Ian Hainsworth?", "spans": {"people": ["Ian Hainsworth"], "steps": ["killing"]}}
+{"form": "u-hop-004", "style": "chatty", "q": "I feel like I blinked and missed it, so who was Ian Hainsworth's killer supposed to be?", "spans": {"people": ["Ian Hainsworth"], "steps": ["killer"]}}
+{"form": "u-hop-004", "style": "terse", "q": "ian hainsworth killed by", "spans": {"people": ["ian hainsworth"], "steps": ["killed by"]}}
+{"form": "u-hop-004", "style": "reworded", "q": "Which character took the life of Ian Hainsworth?", "spans": {"people": ["Ian Hainsworth"], "steps": ["took the life of"]}}
+{"form": "u-hop-004", "style": "casual-names", "q": "Who killed Ian?", "spans": {"people": ["Ian"], "steps": ["killed"]}}
+{"form": "u-hop-004", "style": "free", "q": "Somebody bumped off Ian Hainsworth, right? Name them.", "spans": {"people": ["Ian Hainsworth"], "steps": ["bumped off"]}}
+{"form": "u-hop-031", "style": "plain", "q": "Who were Edie Britt's husbands?", "spans": {"people": ["Edie Britt"], "steps": ["husbands"]}}
+{"form": "u-hop-031", "style": "chatty", "q": "Edie Britt went through men like nobody's business, but which ones did she actually marry?", "spans": {"people": ["Edie Britt"], "steps": ["marry"]}}
+{"form": "u-hop-031", "style": "terse", "q": "edie britt spouses", "spans": {"people": ["edie britt"], "steps": ["spouses"]}}
+{"form": "u-hop-031", "style": "reworded", "q": "To which men has Edie Britt been wed?", "spans": {"people": ["Edie Britt"], "steps": ["been wed"]}}
+{"form": "u-hop-031", "style": "casual-names", "q": "Who did Ms. Britt tie the knot with?", "spans": {"people": ["Ms. Britt"], "steps": ["tie the knot with"]}}
+{"form": "u-hop-031", "style": "free", "q": "Hey, pull up Edie Britt's marriages. Who were they to?", "spans": {"people": ["Edie Britt"], "steps": ["marriages"]}}
+{"form": "u-hop-035", "style": "plain", "q": "Who are the parents of Benjamin Katz?", "spans": {"people": ["Benjamin Katz"], "steps": ["parents"]}}
+{"form": "u-hop-035", "style": "chatty", "q": "the whole baby storyline confused me, so who are Benjamin Katz's mother and father as far as the show is concerned?", "spans": {"people": ["Benjamin Katz"], "steps": ["mother and father"]}}
+{"form": "u-hop-035", "style": "terse", "q": "benjamin katz parents", "spans": {"people": ["benjamin katz"], "steps": ["parents"]}}
+{"form": "u-hop-035", "style": "reworded", "q": "Benjamin Katz is the child of which characters?", "spans": {"people": ["Benjamin Katz"], "steps": ["child of"]}}
+{"form": "u-hop-035", "style": "casual-names", "q": "Who are Benjy's mom and dad?", "spans": {"people": ["Benjy"], "steps": ["mom and dad"]}}
+{"form": "u-hop-035", "style": "free", "q": "Benjamin Katz. Parents, step or adoptive ones too. Who?", "spans": {"people": ["Benjamin Katz"], "steps": ["Parents"]}}
+{"form": "u-hop-074", "style": "plain", "q": "Who was Orson Hodge's affair with?", "spans": {"people": ["Orson Hodge"], "steps": ["affair with"]}}
+{"form": "u-hop-074", "style": "chatty", "q": "I know there was a scandal in his past somewhere, so which people did Orson Hodge have affairs with?", "spans": {"people": ["Orson Hodge"], "steps": ["have affairs with"]}}
+{"form": "u-hop-074", "style": "terse", "q": "orson hodge had affair with", "spans": {"people": ["orson hodge"], "steps": ["had affair with"]}}
+{"form": "u-hop-074", "style": "reworded", "q": "Which characters were Orson Hodge's partners in an affair?", "spans": {"people": ["Orson Hodge"], "steps": ["partners in an affair"]}}
+{"form": "u-hop-074", "style": "casual-names", "q": "orson's affairs, who were they with", "spans": {"people": ["orson"], "steps": ["affairs"]}}
+{"form": "u-hop-074", "style": "free", "q": "Orson Hodge was seeing somebody on the side at some point. Who?", "spans": {"people": ["Orson Hodge"], "steps": ["seeing somebody on the side"]}}
+{"form": "u-hop-083", "style": "plain", "q": "Who are Anne Schilling's mother and father?", "spans": {"people": ["Anne Schilling"], "steps": ["mother and father"]}}
+{"form": "u-hop-083", "style": "chatty", "q": "do we ever find out anything about where she comes from, like who Anne Schilling's parents are?", "spans": {"people": ["Anne Schilling"], "steps": ["parents"]}}
+{"form": "u-hop-083", "style": "terse", "q": "anne schilling parents names", "spans": {"people": ["anne schilling"], "steps": ["parents"]}}
+{"form": "u-hop-083", "style": "reworded", "q": "Which people does Anne Schilling have as parents?", "spans": {"people": ["Anne Schilling"], "steps": ["parents"]}}
+{"form": "u-hop-083", "style": "casual-names", "q": "Who are Mrs. Schilling's folks?", "spans": {"people": ["Mrs. Schilling"], "steps": ["folks"]}}
+{"form": "u-hop-083", "style": "free", "q": "Look up Anne Schilling for me and tell me who her mum and dad are.", "spans": {"people": ["Anne Schilling"], "steps": ["mum and dad"]}}
+{"form": "u-hop-088", "style": "plain", "q": "Who are Stella Wingfield's children in seasons 6 to 8?", "spans": {"people": ["Stella Wingfield"], "steps": ["children"], "seasons": "seasons 6 to 8"}}
+{"form": "u-hop-088", "style": "chatty", "q": "by the last three seasons I'd lost track of her family, so which kids did Stella Wingfield have at that point?", "spans": {"people": ["Stella Wingfield"], "steps": ["kids"], "seasons": "the last three seasons"}}
+{"form": "u-hop-088", "style": "terse", "q": "stella wingfield children season 6 onward", "spans": {"people": ["stella wingfield"], "steps": ["children"], "seasons": "season 6 onward"}}
+{"form": "u-hop-088", "style": "reworded", "q": "From season 6 on, which characters were sons or daughters of Stella Wingfield?", "spans": {"people": ["Stella Wingfield"], "steps": ["sons or daughters"], "seasons": "season 6 on"}}
+{"form": "u-hop-088", "style": "casual-names", "q": "Who are Stella's kids after season 5?", "spans": {"people": ["Stella"], "steps": ["kids"], "seasons": "after season 5"}}
+{"form": "u-hop-088", "style": "free", "q": "Stella Wingfield's offspring, seasons 6, 7 and 8 only.", "spans": {"people": ["Stella Wingfield"], "steps": ["offspring"], "seasons": "seasons 6, 7 and 8"}}
+{"form": "u-hop-089", "style": "plain", "q": "Who did Martha Huber marry?", "spans": {"people": ["Martha Huber"], "steps": ["marry"]}}
+{"form": "u-hop-089", "style": "chatty", "q": "she's always Mrs. something so I assume there was a wedding once, who was Martha Huber married to?", "spans": {"people": ["Martha Huber"], "steps": ["married to"]}}
+{"form": "u-hop-089", "style": "terse", "q": "martha huber marriages", "spans": {"people": ["martha huber"], "steps": ["marriages"]}}
+{"form": "u-hop-089", "style": "reworded", "q": "Which characters have been the spouse of Martha Huber?", "spans": {"people": ["Martha Huber"], "steps": ["spouse"]}}
+{"form": "u-hop-089", "style": "casual-names", "q": "Who was Mrs. Huber's husband?", "spans": {"people": ["Mrs. Huber"], "steps": ["husband"]}}
+{"form": "u-hop-089", "style": "free", "q": "Tell me who Martha Huber wed, if anyone.", "spans": {"people": ["Martha Huber"], "steps": ["wed"]}}
+{"form": "u-hop-090", "style": "plain", "q": "Who were Dave Williams's wives?", "spans": {"people": ["Dave Williams"], "steps": ["wives"]}}
+{"form": "u-hop-090", "style": "chatty", "q": "trying to piece together his backstory here, so who has Dave Williams been married to over the years?", "spans": {"people": ["Dave Williams"], "steps": ["been married to"]}}
+{"form": "u-hop-090", "style": "terse", "q": "dave williams spouses list", "spans": {"people": ["dave williams"], "steps": ["spouses"]}}
+{"form": "u-hop-090", "style": "reworded", "q": "Which women did Dave Williams take as a wife?", "spans": {"people": ["Dave Williams"], "steps": ["take as a wife"]}}
+{"form": "u-hop-090", "style": "casual-names", "q": "Who did Dave marry?", "spans": {"people": ["Dave"], "steps": ["marry"]}}
+{"form": "u-hop-090", "style": "free", "q": "Dave Williams, marriages, all of them. Who's on the list?", "spans": {"people": ["Dave Williams"], "steps": ["marriages"]}}
+{"form": "u-hop-094", "style": "plain", "q": "Who are the children of Betty Applewhite?", "spans": {"people": ["Betty Applewhite"], "steps": ["children"]}}
+{"form": "u-hop-094", "style": "chatty", "q": "that family creeped me out in the best way, so remind me who Betty Applewhite's kids were?", "spans": {"people": ["Betty Applewhite"], "steps": ["kids"]}}
+{"form": "u-hop-094", "style": "terse", "q": "betty applewhite children", "spans": {"people": ["betty applewhite"], "steps": ["children"]}}
+{"form": "u-hop-094", "style": "reworded", "q": "Which characters count as offspring of Betty Applewhite?", "spans": {"people": ["Betty Applewhite"], "steps": ["offspring"]}}
+{"form": "u-hop-094", "style": "casual-names", "q": "Who does Betty have as sons or daughters?", "spans": {"people": ["Betty"], "steps": ["sons or daughters"]}}
+{"form": "u-hop-094", "style": "free", "q": "Whose mother is Betty Applewhite?", "spans": {"people": ["Betty Applewhite"], "steps": ["mother"]}}
+{"form": "u-hop-103", "style": "plain", "q": "Who is Mike Delfino friends with?", "spans": {"people": ["Mike Delfino"], "steps": ["friends with"]}}
+{"form": "u-hop-103", "style": "chatty", "q": "he's kind of a loner but he must have some, so who would you call Mike Delfino's friends?", "spans": {"people": ["Mike Delfino"], "steps": ["friends"]}}
+{"form": "u-hop-103", "style": "terse", "q": "mike delfino friends list", "spans": {"people": ["mike delfino"], "steps": ["friends"]}}
+{"form": "u-hop-103", "style": "reworded", "q": "Which characters does Mike Delfino count among his pals?", "spans": {"people": ["Mike Delfino"], "steps": ["pals"]}}
+{"form": "u-hop-103", "style": "casual-names", "q": "Who are Mike's buddies?", "spans": {"people": ["Mike"], "steps": ["buddies"]}}
+{"form": "u-hop-103", "style": "free", "q": "Mike Delfino's mates. Run through them for me.", "spans": {"people": ["Mike Delfino"], "steps": ["mates"]}}
+{"form": "u-hop-105", "style": "plain", "q": "In seasons 1 to 3, who are the parents of Keith Watson?", "spans": {"people": ["Keith Watson"], "steps": ["parents"], "seasons": "seasons 1 to 3"}}
+{"form": "u-hop-105", "style": "chatty", "q": "humour me on this, who were Keith Watson's mum and dad as of the first three seasons?", "spans": {"people": ["Keith Watson"], "steps": ["mum and dad"], "seasons": "the first three seasons"}}
+{"form": "u-hop-105", "style": "terse", "q": "keith watson parents s1-3", "spans": {"people": ["keith watson"], "steps": ["parents"], "seasons": "s1-3"}}
+{"form": "u-hop-105", "style": "reworded", "q": "Before season 4, which characters were mother or father to Keith Watson?", "spans": {"people": ["Keith Watson"], "steps": ["mother or father"], "seasons": "Before season 4"}}
+{"form": "u-hop-105", "style": "casual-names", "q": "Who are Keith's folks in seasons 1-3?", "spans": {"people": ["Keith"], "steps": ["folks"], "seasons": "seasons 1-3"}}
+{"form": "u-hop-105", "style": "free", "q": "Seasons one, two and three only: Keith Watson's parents, who are they?", "spans": {"people": ["Keith Watson"], "steps": ["parents"], "seasons": "Seasons one, two and three"}}
+{"form": "u-hop-115", "style": "plain", "q": "Which people did Dr. Albert Goldfine have as enemies?", "spans": {"people": ["Dr. Albert Goldfine"], "steps": ["enemies"]}}
+{"form": "u-hop-115", "style": "chatty", "q": "you wouldn't think a therapist would get into fights, but who did Dr. Albert Goldfine end up at odds with?", "spans": {"people": ["Dr. Albert Goldfine"], "steps": ["at odds with"]}}
+{"form": "u-hop-115", "style": "terse", "q": "dr albert goldfine enemies", "spans": {"people": ["dr albert goldfine"], "steps": ["enemies"]}}
+{"form": "u-hop-115", "style": "reworded", "q": "With which characters was Dr. Albert Goldfine locked in conflict?", "spans": {"people": ["Dr. Albert Goldfine"], "steps": ["locked in conflict"]}}
+{"form": "u-hop-115", "style": "casual-names", "q": "Who were Dr. Goldfine's foes?", "spans": {"people": ["Dr. Goldfine"], "steps": ["foes"]}}
+{"form": "u-hop-115", "style": "free", "q": "Dr. Albert Goldfine, adversaries. Anyone he fought with or who went after him.", "spans": {"people": ["Dr. Albert Goldfine"], "steps": ["adversaries"]}}

@@ -1,0 +1,72 @@
+{"form": "u-hop-009", "style": "plain", "q": "Who has Orson Hodge worked alongside?", "spans": {"people": ["Orson Hodge"], "steps": ["worked alongside"]}}
+{"form": "u-hop-009", "style": "chatty", "q": "he had the dental practice and later a hand in the catering, so who would count as Orson Hodge's colleagues or business partners?", "spans": {"people": ["Orson Hodge"], "steps": ["colleagues or business partners"]}}
+{"form": "u-hop-009", "style": "terse", "q": "orson hodge coworkers list", "spans": {"people": ["orson hodge"], "steps": ["coworkers"]}}
+{"form": "u-hop-009", "style": "reworded", "q": "Which characters shared a workplace or a business venture with Orson Hodge?", "spans": {"people": ["Orson Hodge"], "steps": ["shared a workplace or a business venture with"]}}
+{"form": "u-hop-009", "style": "casual-names", "q": "who are dr. orson's workmates", "spans": {"people": ["dr. orson"], "steps": ["workmates"]}}
+{"form": "u-hop-009", "style": "free", "q": "Orson Hodge, people on the same job as him: names, please.", "spans": {"people": ["Orson Hodge"], "steps": ["on the same job as him"]}}
+{"form": "u-hop-016", "style": "plain", "q": "Who were Susan Mayer's boyfriends in seasons 3 to 8?", "spans": {"people": ["Susan Mayer"], "steps": ["boyfriends"], "seasons": "seasons 3 to 8"}}
+{"form": "u-hop-016", "style": "chatty", "q": "her love life is a rollercoaster, so skipping the first two years, who did Susan Mayer go out with after season 2?", "spans": {"people": ["Susan Mayer"], "steps": ["go out with"], "seasons": "after season 2"}}
+{"form": "u-hop-016", "style": "terse", "q": "susan mayer dated s3-8", "spans": {"people": ["susan mayer"], "steps": ["dated"], "seasons": "s3-8"}}
+{"form": "u-hop-016", "style": "reworded", "q": "With which characters was Susan Mayer in a dating relationship during seasons three through eight?", "spans": {"people": ["Susan Mayer"], "steps": ["in a dating relationship"], "seasons": "seasons three through eight"}}
+{"form": "u-hop-016", "style": "casual-names", "q": "who was susie seeing from season 3 on", "spans": {"people": ["susie"], "steps": ["seeing"], "seasons": "season 3 on"}}
+{"form": "u-hop-016", "style": "free", "q": "Season 3 and later: whose girlfriend was Susan Mayer?", "spans": {"people": ["Susan Mayer"], "steps": ["whose girlfriend"], "seasons": "Season 3 and later"}}
+{"form": "u-hop-029", "style": "plain", "q": "Who were Dylan Mayfair's parents in seasons 5 and 6?", "spans": {"people": ["Dylan Mayfair"], "steps": ["parents"], "seasons": "seasons 5 and 6"}}
+{"form": "u-hop-029", "style": "chatty", "q": "after everything that came out about her past, who actually counted as a parent to Dylan Mayfair in seasons 5 to 6?", "spans": {"people": ["Dylan Mayfair"], "steps": ["parent"], "seasons": "seasons 5 to 6"}}
+{"form": "u-hop-029", "style": "terse", "q": "dylan mayfair mother father s5-6", "spans": {"people": ["dylan mayfair"], "steps": ["mother father"], "seasons": "s5-6"}}
+{"form": "u-hop-029", "style": "reworded", "q": "In season five and season six, Dylan Mayfair was the daughter or stepdaughter of which characters?", "spans": {"people": ["Dylan Mayfair"], "steps": ["daughter or stepdaughter of"], "seasons": "season five and season six"}}
+{"form": "u-hop-029", "style": "casual-names", "q": "who are dylan's folks in s5 and s6", "spans": {"people": ["dylan"], "steps": ["folks"], "seasons": "s5 and s6"}}
+{"form": "u-hop-029", "style": "free", "q": "Dylan Mayfair. Seasons 5-6. Mom, dad, step-anything: who?", "spans": {"people": ["Dylan Mayfair"], "steps": ["Mom, dad, step-anything"], "seasons": "Seasons 5-6"}}
+{"form": "u-hop-047", "style": "plain", "q": "Who has Bree Van de Kamp dated or had an affair with?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["dated or had an affair with"]}}
+{"form": "u-hop-047", "style": "chatty", "q": "for someone so buttoned-up she got around, so who were all of Bree Van de Kamp's romances over the eight seasons?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["romances"]}}
+{"form": "u-hop-047", "style": "terse", "q": "bree van de kamp love interests all", "spans": {"people": ["bree van de kamp"], "steps": ["love interests"]}}
+{"form": "u-hop-047", "style": "reworded", "q": "Which characters were romantically attached to Bree Van de Kamp at some point?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["romantically attached to"]}}
+{"form": "u-hop-047", "style": "casual-names", "q": "who did bree get romantic with", "spans": {"people": ["bree"], "steps": ["get romantic with"]}}
+{"form": "u-hop-047", "style": "free", "q": "Run me through Bree Van de Kamp's boyfriends and lovers.", "spans": {"people": ["Bree Van de Kamp"], "steps": ["boyfriends and lovers"]}}
+{"form": "u-hop-063", "style": "plain", "q": "Who are Lucy Lindquist's mother and father?", "spans": {"people": ["Lucy Lindquist"], "steps": ["mother and father"]}}
+{"form": "u-hop-063", "style": "chatty", "q": "I only know her as the sister who visits, so who do we know of as Lucy Lindquist's parents?", "spans": {"people": ["Lucy Lindquist"], "steps": ["parents"]}}
+{"form": "u-hop-063", "style": "terse", "q": "lucy lindquist parents", "spans": {"people": ["lucy lindquist"], "steps": ["parents"]}}
+{"form": "u-hop-063", "style": "reworded", "q": "Lucy Lindquist is the daughter of which characters?", "spans": {"people": ["Lucy Lindquist"], "steps": ["daughter of"]}}
+{"form": "u-hop-063", "style": "casual-names", "q": "who are lucy lindquist's mum and dad", "spans": {"people": ["lucy lindquist"], "steps": ["mum and dad"]}}
+{"form": "u-hop-063", "style": "free", "q": "Name the people Lucy Lindquist calls mom or dad.", "spans": {"people": ["Lucy Lindquist"], "steps": ["mom or dad"]}}
+{"form": "u-hop-067", "style": "plain", "q": "Who are Bob Hunter's kids?", "spans": {"people": ["Bob Hunter"], "steps": ["kids"]}}
+{"form": "u-hop-067", "style": "chatty", "q": "I remember an adoption storyline late in the show, so who does Bob Hunter have as children?", "spans": {"people": ["Bob Hunter"], "steps": ["children"]}}
+{"form": "u-hop-067", "style": "terse", "q": "bob hunter children", "spans": {"people": ["bob hunter"], "steps": ["children"]}}
+{"form": "u-hop-067", "style": "reworded", "q": "Bob Hunter is father, stepfather or adoptive father to which characters?", "spans": {"people": ["Bob Hunter"], "steps": ["father, stepfather or adoptive father to"]}}
+{"form": "u-hop-067", "style": "casual-names", "q": "who are bob's sons or daughters", "spans": {"people": ["bob"], "steps": ["sons or daughters"]}}
+{"form": "u-hop-067", "style": "free", "q": "Who has Bob Hunter for a dad?", "spans": {"people": ["Bob Hunter"], "steps": ["for a dad"]}}
+{"form": "u-hop-077", "style": "plain", "q": "Who was Gabrielle Solis cheating with in seasons 2 and 3?", "spans": {"people": ["Gabrielle Solis"], "steps": ["cheating with"], "seasons": "seasons 2 and 3"}}
+{"form": "u-hop-077", "style": "chatty", "q": "I thought that had all wound down by then, but in seasons 2 to 3 who was Gabrielle Solis having an affair with?", "spans": {"people": ["Gabrielle Solis"], "steps": ["having an affair with"], "seasons": "seasons 2 to 3"}}
+{"form": "u-hop-077", "style": "terse", "q": "gabrielle solis affair s2-3", "spans": {"people": ["gabrielle solis"], "steps": ["affair"], "seasons": "s2-3"}}
+{"form": "u-hop-077", "style": "reworded", "q": "During season two and season three, which characters did Gabrielle Solis take as a lover behind her husband's back?", "spans": {"people": ["Gabrielle Solis"], "steps": ["a lover behind her husband's back"], "seasons": "season two and season three"}}
+{"form": "u-hop-077", "style": "casual-names", "q": "who was gaby sneaking around with in s2 and s3", "spans": {"people": ["gaby"], "steps": ["sneaking around with"], "seasons": "s2 and s3"}}
+{"form": "u-hop-077", "style": "free", "q": "Seasons 2-3 only. Gabrielle Solis strayed with whom?", "spans": {"people": ["Gabrielle Solis"], "steps": ["strayed with"], "seasons": "Seasons 2-3"}}
+{"form": "u-hop-087", "style": "plain", "q": "Who has employed Ana Solis?", "spans": {"people": ["Ana Solis"], "steps": ["employed"]}}
+{"form": "u-hop-087", "style": "chatty", "q": "she had that waitressing gig for a while I think, so who were Ana Solis's bosses over the run of the show?", "spans": {"people": ["Ana Solis"], "steps": ["bosses"]}}
+{"form": "u-hop-087", "style": "terse", "q": "ana solis employer", "spans": {"people": ["ana solis"], "steps": ["employer"]}}
+{"form": "u-hop-087", "style": "reworded", "q": "On whose payroll has Ana Solis been?", "spans": {"people": ["Ana Solis"], "steps": ["On whose payroll"]}}
+{"form": "u-hop-087", "style": "casual-names", "q": "who did ana work for", "spans": {"people": ["ana"], "steps": ["work for"]}}
+{"form": "u-hop-087", "style": "free", "q": "Ana Solis had a job at some point. Who was she answering to?", "spans": {"people": ["Ana Solis"], "steps": ["answering to"]}}
+{"form": "u-hop-114", "style": "plain", "q": "Who were John Rowland's employees?", "spans": {"people": ["John Rowland"], "steps": ["employees"]}}
+{"form": "u-hop-114", "style": "chatty", "q": "he ends up owning a restaurant, if I remember right, so who did John Rowland have on staff?", "spans": {"people": ["John Rowland"], "steps": ["on staff"]}}
+{"form": "u-hop-114", "style": "terse", "q": "john rowland staff", "spans": {"people": ["john rowland"], "steps": ["staff"]}}
+{"form": "u-hop-114", "style": "reworded", "q": "Which characters were hired by John Rowland?", "spans": {"people": ["John Rowland"], "steps": ["hired by"]}}
+{"form": "u-hop-114", "style": "casual-names", "q": "who did john hire", "spans": {"people": ["john"], "steps": ["hire"]}}
+{"form": "u-hop-114", "style": "free", "q": "John Rowland as an employer: who reported to him?", "spans": {"people": ["John Rowland"], "steps": ["reported to"]}}
+{"form": "u-hop-120", "style": "plain", "q": "Which characters are Sam Allen's relatives?", "spans": {"people": ["Sam Allen"], "steps": ["relatives"]}}
+{"form": "u-hop-120", "style": "chatty", "q": "the big reveal about him changes everything, so who turns out to be family to Sam Allen?", "spans": {"people": ["Sam Allen"], "steps": ["family"]}}
+{"form": "u-hop-120", "style": "terse", "q": "sam allen family members", "spans": {"people": ["sam allen"], "steps": ["family members"]}}
+{"form": "u-hop-120", "style": "reworded", "q": "Which characters count among Sam Allen's kin, half and step relations included?", "spans": {"people": ["Sam Allen"], "steps": ["kin"]}}
+{"form": "u-hop-120", "style": "casual-names", "q": "who's sam related to", "spans": {"people": ["sam"], "steps": ["related to"]}}
+{"form": "u-hop-120", "style": "free", "q": "Parents, siblings, anyone by marriage: who does Sam Allen have?", "spans": {"people": ["Sam Allen"], "steps": ["Parents, siblings, anyone by marriage"]}}
+{"form": "u-hop-143", "style": "plain", "q": "Who were Angie Bolen's affair partners?", "spans": {"people": ["Angie Bolen"], "steps": ["affair partners"]}}
+{"form": "u-hop-143", "style": "chatty", "q": "with everything she was hiding I'd like to check this too, so who did Angie Bolen cheat with, if anyone?", "spans": {"people": ["Angie Bolen"], "steps": ["cheat with"]}}
+{"form": "u-hop-143", "style": "terse", "q": "angie bolen affairs who with", "spans": {"people": ["angie bolen"], "steps": ["affairs"]}}
+{"form": "u-hop-143", "style": "reworded", "q": "Which characters was Angie Bolen unfaithful with?", "spans": {"people": ["Angie Bolen"], "steps": ["unfaithful with"]}}
+{"form": "u-hop-143", "style": "casual-names", "q": "who did angela deluca have an affair with", "spans": {"people": ["angela deluca"], "steps": ["have an affair with"]}}
+{"form": "u-hop-143", "style": "free", "q": "Angie Bolen, extramarital stuff only. Who?", "spans": {"people": ["Angie Bolen"], "steps": ["extramarital"]}}
+{"form": "u-hop-145", "style": "plain", "q": "Who is related to Orson Hodge?", "spans": {"people": ["Orson Hodge"], "steps": ["related to"]}}
+{"form": "u-hop-145", "style": "chatty", "q": "between his mother and his marriages it gets complicated, so who are all the relatives Orson Hodge has on the show?", "spans": {"people": ["Orson Hodge"], "steps": ["relatives"]}}
+{"form": "u-hop-145", "style": "terse", "q": "orson hodge family", "spans": {"people": ["orson hodge"], "steps": ["family"]}}
+{"form": "u-hop-145", "style": "reworded", "q": "Which characters are tied to Orson Hodge by blood or by marriage?", "spans": {"people": ["Orson Hodge"], "steps": ["by blood or by marriage"]}}
+{"form": "u-hop-145", "style": "casual-names", "q": "who does orson call family", "spans": {"people": ["orson"], "steps": ["family"]}}
+{"form": "u-hop-145", "style": "free", "q": "Give me everyone on Orson Hodge's side of the family tree, in-laws and steps too.", "spans": {"people": ["Orson Hodge"], "steps": ["family"]}}

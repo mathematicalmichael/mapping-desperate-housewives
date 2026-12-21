@@ -1,0 +1,72 @@
+{"form": "u-kin-034", "style": "plain", "q": "Which characters are Nora Huntington's grandmother and grandfather?", "spans": {"people": ["Nora Huntington"], "steps": ["grandmother and grandfather"]}}
+{"form": "u-kin-034", "style": "chatty", "q": "probably a long shot, but do we ever find out who Nora Huntington's grandparents are?", "spans": {"people": ["Nora Huntington"], "steps": ["grandparents"]}}
+{"form": "u-kin-034", "style": "terse", "q": "nora huntington grandparents", "spans": {"people": ["nora huntington"], "steps": ["grandparents"]}}
+{"form": "u-kin-034", "style": "reworded", "q": "Whose granddaughter is Nora Huntington?", "spans": {"people": ["Nora Huntington"], "steps": ["Whose granddaughter"]}}
+{"form": "u-kin-034", "style": "casual-names", "q": "who are nora's grandma and grandpa", "spans": {"people": ["nora"], "steps": ["grandma and grandpa"]}}
+{"form": "u-kin-034", "style": "free", "q": "Go up two generations from Nora Huntington. Who's there?", "spans": {"people": ["Nora Huntington"], "steps": ["up two generations"]}}
+{"form": "u-kin-041", "style": "plain", "q": "Which characters are grandchildren of Amber James?", "spans": {"people": ["Amber James"], "steps": ["grandchildren"]}}
+{"form": "u-kin-041", "style": "chatty", "q": "ok so Amber James comes up at one point and I started wondering, who are her grandkids, if she has any?", "spans": {"people": ["Amber James"], "steps": ["grandkids"]}}
+{"form": "u-kin-041", "style": "terse", "q": "amber james grandsons granddaughters", "spans": {"people": ["amber james"], "steps": ["grandsons granddaughters"]}}
+{"form": "u-kin-041", "style": "reworded", "q": "Who has Amber James for a grandmother?", "spans": {"people": ["Amber James"], "steps": ["grandmother"]}}
+{"form": "u-kin-041", "style": "casual-names", "q": "who are amber's grandchildren", "spans": {"people": ["amber"], "steps": ["grandchildren"]}}
+{"form": "u-kin-041", "style": "free", "q": "Amber James, two generations down: who do we find?", "spans": {"people": ["Amber James"], "steps": ["two generations down"]}}
+{"form": "u-yesno-006", "style": "plain", "q": "Is Stella Wingfield related to Lucy Lindquist?", "spans": {"people": ["Stella Wingfield", "Lucy Lindquist"], "steps": ["related to"]}}
+{"form": "u-yesno-006", "style": "chatty", "q": "wait, I think I missed something, are Stella Wingfield and Lucy Lindquist actually family or am I making that up?", "spans": {"people": ["Stella Wingfield", "Lucy Lindquist"], "steps": ["family"]}}
+{"form": "u-yesno-006", "style": "terse", "q": "stella wingfield lucy lindquist related", "spans": {"people": ["stella wingfield", "lucy lindquist"], "steps": ["related"]}}
+{"form": "u-yesno-006", "style": "reworded", "q": "Does a family tie exist between Lucy Lindquist and Stella Wingfield?", "spans": {"people": ["Stella Wingfield", "Lucy Lindquist"], "steps": ["family tie"]}}
+{"form": "u-yesno-006", "style": "casual-names", "q": "are stella and lucy lindquist relatives?", "spans": {"people": ["stella", "lucy lindquist"], "steps": ["relatives"]}}
+{"form": "u-yesno-006", "style": "free", "q": "Stella Wingfield and Lucy Lindquist: kin, yes or no?", "spans": {"people": ["Stella Wingfield", "Lucy Lindquist"], "steps": ["kin"]}}
+{"form": "u-yesno-015", "style": "plain", "q": "Were Harvey Bigsby and Monique Polier involved in an affair?", "spans": {"people": ["Harvey Bigsby", "Monique Polier"], "steps": ["involved in an affair"]}}
+{"form": "u-yesno-015", "style": "chatty", "q": "ok so I half remember this, did Harvey Bigsby and Monique Polier carry on an affair or am I mixing people up?", "spans": {"people": ["Harvey Bigsby", "Monique Polier"], "steps": ["carry on an affair"]}}
+{"form": "u-yesno-015", "style": "terse", "q": "harvey bigsby monique polier affair", "spans": {"people": ["harvey bigsby", "monique polier"], "steps": ["affair"]}}
+{"form": "u-yesno-015", "style": "reworded", "q": "Did Monique Polier ever cheat with Harvey Bigsby?", "spans": {"people": ["Harvey Bigsby", "Monique Polier"], "steps": ["cheat with"]}}
+{"form": "u-yesno-015", "style": "casual-names", "q": "were harvey and monique having an affair", "spans": {"people": ["harvey", "monique"], "steps": ["having an affair"]}}
+{"form": "u-yesno-015", "style": "free", "q": "True or false: Harvey Bigsby was sneaking around with Monique Polier.", "spans": {"people": ["Harvey Bigsby", "Monique Polier"], "steps": ["sneaking around with"]}}
+{"form": "u-yesno-028", "style": "plain", "q": "Was Tom Scavo ever an enemy of Felicia Tilman?", "spans": {"people": ["Tom Scavo", "Felicia Tilman"], "steps": ["an enemy of"]}}
+{"form": "u-yesno-028", "style": "chatty", "q": "I can't picture them even talking, but humor me, was there ever bad blood between Tom Scavo and Felicia Tilman?", "spans": {"people": ["Tom Scavo", "Felicia Tilman"], "steps": ["bad blood between"]}}
+{"form": "u-yesno-028", "style": "terse", "q": "tom scavo felicia tilman enemies", "spans": {"people": ["tom scavo", "felicia tilman"], "steps": ["enemies"]}}
+{"form": "u-yesno-028", "style": "reworded", "q": "Did Felicia Tilman and Tom Scavo ever stand against each other as foes?", "spans": {"people": ["Tom Scavo", "Felicia Tilman"], "steps": ["foes"]}}
+{"form": "u-yesno-028", "style": "casual-names", "q": "did tom and felicia tillman ever have beef", "spans": {"people": ["tom", "felicia tillman"], "steps": ["have beef"]}}
+{"form": "u-yesno-028", "style": "free", "q": "Tom Scavo and Felicia Tilman, at odds with each other: yes or no?", "spans": {"people": ["Tom Scavo", "Felicia Tilman"], "steps": ["at odds with"]}}
+{"form": "u-yesno-035", "style": "plain", "q": "Was Chuck Vance killed by Andrew Van de Kamp in season 8?", "spans": {"people": ["Andrew Van de Kamp", "Chuck Vance"], "steps": ["killed by"], "seasons": "season 8"}}
+{"form": "u-yesno-035", "style": "chatty", "q": "ok I'm fuzzy on the season 8 mystery. was it Andrew Van de Kamp who killed Chuck Vance?", "spans": {"people": ["Andrew Van de Kamp", "Chuck Vance"], "steps": ["killed"], "seasons": "season 8"}}
+{"form": "u-yesno-035", "style": "terse", "q": "andrew van de kamp kill chuck vance s8", "spans": {"people": ["andrew van de kamp", "chuck vance"], "steps": ["kill"], "seasons": "s8"}}
+{"form": "u-yesno-035", "style": "reworded", "q": "In the eighth season, did Chuck Vance die at the hands of Andrew Van de Kamp?", "spans": {"people": ["Andrew Van de Kamp", "Chuck Vance"], "steps": ["die at the hands of"], "seasons": "the eighth season"}}
+{"form": "u-yesno-035", "style": "casual-names", "q": "did andrew kill detective vance in season eight", "spans": {"people": ["andrew", "detective vance"], "steps": ["kill"], "seasons": "season eight"}}
+{"form": "u-yesno-035", "style": "free", "q": "Yes or no: Andrew Van de Kamp is the one who finished off Chuck Vance in season 8.", "spans": {"people": ["Andrew Van de Kamp", "Chuck Vance"], "steps": ["finished off"], "seasons": "season 8"}}
+{"form": "u-yesno-048", "style": "plain", "q": "Did Alejandro Perez and Betty Applewhite ever have an affair?", "spans": {"people": ["Alejandro Perez", "Betty Applewhite"], "steps": ["have an affair"]}}
+{"form": "u-yesno-048", "style": "chatty", "q": "this would be a wild crossover since they're seasons apart, but was Alejandro Perez ever cheating with Betty Applewhite?", "spans": {"people": ["Alejandro Perez", "Betty Applewhite"], "steps": ["cheating with"]}}
+{"form": "u-yesno-048", "style": "terse", "q": "alejandro perez betty applewhite affair yes or no", "spans": {"people": ["alejandro perez", "betty applewhite"], "steps": ["affair"]}}
+{"form": "u-yesno-048", "style": "reworded", "q": "Was Betty Applewhite ever the secret lover of Alejandro Perez?", "spans": {"people": ["Alejandro Perez", "Betty Applewhite"], "steps": ["secret lover"]}}
+{"form": "u-yesno-048", "style": "casual-names", "q": "were alejandro and betty having an affair", "spans": {"people": ["alejandro", "betty"], "steps": ["having an affair"]}}
+{"form": "u-yesno-048", "style": "free", "q": "Check something for me. Alejandro Perez had a fling on the side with Betty Applewhite. True?", "spans": {"people": ["Alejandro Perez", "Betty Applewhite"], "steps": ["had a fling on the side with"]}}
+{"form": "u-yesno-054", "style": "plain", "q": "Was Orson Hodge the one who killed Chuck Vance?", "spans": {"people": ["Orson Hodge", "Chuck Vance"], "steps": ["killed"]}}
+{"form": "u-yesno-054", "style": "chatty", "q": "ok don't judge me for skipping ahead, but is it Orson Hodge who ends up killing Chuck Vance?", "spans": {"people": ["Orson Hodge", "Chuck Vance"], "steps": ["killing"]}}
+{"form": "u-yesno-054", "style": "terse", "q": "orson hodge chuck vance killer", "spans": {"people": ["orson hodge", "chuck vance"], "steps": ["killer"]}}
+{"form": "u-yesno-054", "style": "reworded", "q": "Did Chuck Vance meet his death at the hands of Orson Hodge?", "spans": {"people": ["Orson Hodge", "Chuck Vance"], "steps": ["meet his death at the hands of"]}}
+{"form": "u-yesno-054", "style": "casual-names", "q": "did dr. orson kill chuck", "spans": {"people": ["dr. orson", "chuck"], "steps": ["kill"]}}
+{"form": "u-yesno-054", "style": "free", "q": "Chuck Vance was killed by Orson Hodge. Right or wrong?", "spans": {"people": ["Orson Hodge", "Chuck Vance"], "steps": ["killed by"]}}
+{"form": "u-topic-009", "style": "plain", "q": "Which child was threatened with expulsion from school?", "spans": {"topic": "expulsion"}}
+{"form": "u-topic-009", "style": "chatty", "q": "I vaguely remember a scene where a mom gets called in about her kid acting up. who was the school principal in that?", "spans": {"topic": "school principal"}}
+{"form": "u-topic-009", "style": "terse", "q": "kid nearly expelled from school", "spans": {"topic": "expelled"}}
+{"form": "u-topic-009", "style": "reworded", "q": "Who was summoned by a principal over a daughter's bad behaviour?", "spans": {"topic": "principal"}}
+{"form": "u-topic-009", "style": "casual-names", "q": "who almost got kicked out of school?", "spans": {"topic": "kicked out of school"}}
+{"form": "u-topic-009", "style": "free", "q": "There's a headteacher who threatens to throw a girl out. What's that about?", "spans": {"topic": "headteacher"}}
+{"form": "u-topic-018", "style": "plain", "q": "Who let his brother take the blame for a killing?", "spans": {"topic": "take the blame"}}
+{"form": "u-topic-018", "style": "chatty", "q": "there's a storyline where someone is silenced before she can report a crime, right? who was behind that?", "spans": {"topic": "silenced"}}
+{"form": "u-topic-018", "style": "terse", "q": "murder blamed on the wrong brother", "spans": {"topic": "murder"}}
+{"form": "u-topic-018", "style": "reworded", "q": "Which killing was committed to keep someone from being reported?", "spans": {"topic": "killing"}}
+{"form": "u-topic-018", "style": "casual-names", "q": "who got framed for something his brother did", "spans": {"topic": "framed"}}
+{"form": "u-topic-018", "style": "free", "q": "Somebody was killed to keep her quiet. What happened there?", "spans": {"topic": "killed to keep her quiet"}}
+{"form": "u-topic-033", "style": "plain", "q": "Who are the two fathers fighting over the same son?", "spans": {"topic": "two fathers"}}
+{"form": "u-topic-033", "style": "chatty", "q": "there's this long feud on the show where one guy hunts another over a woman's death, who were the two of them again?", "spans": {"topic": "feud"}}
+{"form": "u-topic-033", "style": "terse", "q": "revenge for a woman's death who hunted who", "spans": {"topic": "revenge"}}
+{"form": "u-topic-033", "style": "reworded", "q": "Which long-running rivalry grew out of a woman's death?", "spans": {"topic": "rivalry"}}
+{"form": "u-topic-033", "style": "casual-names", "q": "which two guys had a grudge over a kid they both called their son", "spans": {"topic": "grudge"}}
+{"form": "u-topic-033", "style": "free", "q": "Two dads, one son, and they can't stand each other. Who?", "spans": {"topic": "Two dads"}}
+{"form": "u-topic-048", "style": "plain", "q": "Who got engaged to another woman's ex-husband?", "spans": {"topic": "engaged"}}
+{"form": "u-topic-048", "style": "chatty", "q": "wasn't there a whole mess where one of the women started dating another one's ex-husband? who was that?", "spans": {"topic": "ex-husband"}}
+{"form": "u-topic-048", "style": "terse", "q": "engagement to ex husband of neighbor drama", "spans": {"topic": "engagement"}}
+{"form": "u-topic-048", "style": "reworded", "q": "Which romance with a former husband of someone else on the street led to a proposal?", "spans": {"topic": "proposal"}}
+{"form": "u-topic-048", "style": "casual-names", "q": "which couple was about to tie the knot and it caused a huge fight with his ex-wife", "spans": {"topic": "about to tie the knot"}}
+{"form": "u-topic-048", "style": "free", "q": "Somebody dated another character's ex and it blew up into major drama. Who was involved?", "spans": {"topic": "dated another character's ex"}}

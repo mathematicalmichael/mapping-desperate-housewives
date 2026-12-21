@@ -1,0 +1,72 @@
+{"form": "u-hop-065", "style": "plain", "q": "Which relatives does Benjamin Katz have on the show?", "spans": {"people": ["Benjamin Katz"], "steps": ["relatives"]}}
+{"form": "u-hop-065", "style": "chatty", "q": "the baby of the series confuses me a bit, so tell me, who all is Benjamin Katz related to?", "spans": {"people": ["Benjamin Katz"], "steps": ["related to"]}}
+{"form": "u-hop-065", "style": "terse", "q": "benjamin katz family", "spans": {"people": ["benjamin katz"], "steps": ["family"]}}
+{"form": "u-hop-065", "style": "reworded", "q": "Who are the people that count as family to Benjamin Katz, in-laws and all?", "spans": {"people": ["Benjamin Katz"], "steps": ["family to"]}}
+{"form": "u-hop-065", "style": "casual-names", "q": "who does little benjy have for family", "spans": {"people": ["benjy"], "steps": ["family"]}}
+{"form": "u-hop-065", "style": "free", "q": "Run me through Benjamin Katz's kinfolk.", "spans": {"people": ["Benjamin Katz"], "steps": ["kinfolk"]}}
+{"form": "u-hop-085", "style": "plain", "q": "Who was Alejandro Perez in conflict with during season 7?", "spans": {"people": ["Alejandro Perez"], "steps": ["in conflict with"], "seasons": "season 7"}}
+{"form": "u-hop-085", "style": "chatty", "q": "just reached season 7 and this Alejandro Perez guy is creeping me out. who's he up against, like who are his enemies this season?", "spans": {"people": ["Alejandro Perez"], "steps": ["enemies"], "seasons": "season 7"}}
+{"form": "u-hop-085", "style": "terse", "q": "alejandro perez enemies s7", "spans": {"people": ["alejandro perez"], "steps": ["enemies"], "seasons": "s7"}}
+{"form": "u-hop-085", "style": "reworded", "q": "Which characters were adversaries of Alejandro Perez in the seventh season?", "spans": {"people": ["Alejandro Perez"], "steps": ["adversaries of"], "seasons": "the seventh season"}}
+{"form": "u-hop-085", "style": "casual-names", "q": "who were alejandro's foes in season seven", "spans": {"people": ["alejandro"], "steps": ["foes"], "seasons": "season seven"}}
+{"form": "u-hop-085", "style": "free", "q": "Alejandro Perez made trouble in season 7. Who was he feuding with?", "spans": {"people": ["Alejandro Perez"], "steps": ["feuding with"], "seasons": "season 7"}}
+{"form": "u-hop-092", "style": "plain", "q": "Which people were killed by Donny in seasons 5 through 7?", "spans": {"people": ["Donny"], "steps": ["killed by"], "seasons": "seasons 5 through 7"}}
+{"form": "u-hop-092", "style": "chatty", "q": "I only know Donny as a name that gets dropped later, so I'm checking: who, if anybody, does he kill in season 5, 6 or 7?", "spans": {"people": ["Donny"], "steps": ["kill"], "seasons": "season 5, 6 or 7"}}
+{"form": "u-hop-092", "style": "terse", "q": "donny victims s5-7", "spans": {"people": ["donny"], "steps": ["victims"], "seasons": "s5-7"}}
+{"form": "u-hop-092", "style": "reworded", "q": "Who was slain by Donny over the fifth, sixth and seventh seasons?", "spans": {"people": ["Donny"], "steps": ["slain by"], "seasons": "the fifth, sixth and seventh seasons"}}
+{"form": "u-hop-092", "style": "casual-names", "q": "who did donny bump off in seasons 5-7", "spans": {"people": ["donny"], "steps": ["bump off"], "seasons": "seasons 5-7"}}
+{"form": "u-hop-092", "style": "free", "q": "List Donny's kills from season five to season seven.", "spans": {"people": ["Donny"], "steps": ["kills"], "seasons": "season five to season seven"}}
+{"form": "u-hop-104", "style": "plain", "q": "Who has George Williams gone out with?", "spans": {"people": ["George Williams"], "steps": ["gone out with"]}}
+{"form": "u-hop-104", "style": "chatty", "q": "the pharmacist gives me the creeps but I'm curious anyway, who did George Williams actually date on the show?", "spans": {"people": ["George Williams"], "steps": ["date"]}}
+{"form": "u-hop-104", "style": "terse", "q": "george williams dating history", "spans": {"people": ["george williams"], "steps": ["dating"]}}
+{"form": "u-hop-104", "style": "reworded", "q": "With which characters was George Williams in a dating relationship?", "spans": {"people": ["George Williams"], "steps": ["in a dating relationship"]}}
+{"form": "u-hop-104", "style": "casual-names", "q": "who was george seeing?", "spans": {"people": ["george"], "steps": ["seeing"]}}
+{"form": "u-hop-104", "style": "free", "q": "George Williams's dates. All of them, please.", "spans": {"people": ["George Williams"], "steps": ["dates"]}}
+{"form": "u-hop-140", "style": "plain", "q": "Who died at the hands of Martha Huber?", "spans": {"people": ["Martha Huber"], "steps": ["died at the hands of"]}}
+{"form": "u-hop-140", "style": "chatty", "q": "she's such a snoop, but I honestly can't remember whether she went further than that. is there a list of people Martha Huber actually killed?", "spans": {"people": ["Martha Huber"], "steps": ["killed"]}}
+{"form": "u-hop-140", "style": "terse", "q": "martha huber victims", "spans": {"people": ["martha huber"], "steps": ["victims"]}}
+{"form": "u-hop-140", "style": "reworded", "q": "Which characters had their lives ended by Martha Huber?", "spans": {"people": ["Martha Huber"], "steps": ["had their lives ended by"]}}
+{"form": "u-hop-140", "style": "casual-names", "q": "who did mrs. huber kill", "spans": {"people": ["mrs. huber"], "steps": ["kill"]}}
+{"form": "u-hop-140", "style": "free", "q": "Name everyone Martha Huber did in.", "spans": {"people": ["Martha Huber"], "steps": ["did in"]}}
+{"form": "u-chain2-016", "style": "plain", "q": "Who was killed by the people Katherine Mayfair divorced?", "spans": {"people": ["Katherine Mayfair"], "steps": ["divorced", "killed by"]}}
+{"form": "u-chain2-016", "style": "chatty", "q": "Katherine Mayfair really knows how to pick them, huh. her ex-husbands, who did they end up killing?", "spans": {"people": ["Katherine Mayfair"], "steps": ["ex-husbands", "killing"]}}
+{"form": "u-chain2-016", "style": "terse", "q": "katherine mayfair ex spouse victims", "spans": {"people": ["katherine mayfair"], "steps": ["ex spouse", "victims"]}}
+{"form": "u-chain2-016", "style": "reworded", "q": "Which people lost their lives to someone Katherine Mayfair is divorced from?", "spans": {"people": ["Katherine Mayfair"], "steps": ["divorced from", "lost their lives to"]}}
+{"form": "u-chain2-016", "style": "casual-names", "q": "who did mrs. mayfair's former husbands kill", "spans": {"people": ["mrs. mayfair"], "steps": ["former husbands", "kill"]}}
+{"form": "u-chain2-016", "style": "free", "q": "Katherine Mayfair got divorced from somebody. Who did that somebody kill?", "spans": {"people": ["Katherine Mayfair"], "steps": ["got divorced from", "kill"]}}
+{"form": "u-chain2-022", "style": "plain", "q": "In season 8, who are the kids of Tom Scavo's friends?", "spans": {"people": ["Tom Scavo"], "steps": ["friends", "kids"], "seasons": "season 8"}}
+{"form": "u-chain2-022", "style": "chatty", "q": "ok last season rewatch thoughts: Tom Scavo has a few buddies on the street, so which children belong to those buddies in season 8?", "spans": {"people": ["Tom Scavo"], "steps": ["buddies", "children"], "seasons": "season 8"}}
+{"form": "u-chain2-022", "style": "terse", "q": "tom scavo friends children s8", "spans": {"people": ["tom scavo"], "steps": ["friends", "children"], "seasons": "s8"}}
+{"form": "u-chain2-022", "style": "reworded", "q": "Which sons and daughters do the people Tom Scavo is friends with have during the eighth season?", "spans": {"people": ["Tom Scavo"], "steps": ["friends with", "sons and daughters"], "seasons": "the eighth season"}}
+{"form": "u-chain2-022", "style": "casual-names", "q": "who are tommy's pals' kids in season eight", "spans": {"people": ["tommy"], "steps": ["pals", "kids"], "seasons": "season eight"}}
+{"form": "u-chain2-022", "style": "free", "q": "Season 8 only. Take Tom Scavo's friends and give me their offspring.", "spans": {"people": ["Tom Scavo"], "steps": ["friends", "offspring"], "seasons": "Season 8"}}
+{"form": "u-chain2-028", "style": "plain", "q": "Who were the romantic partners of the people Danielle Van de Kamp had an affair with?", "spans": {"people": ["Danielle Van de Kamp"], "steps": ["had an affair with", "romantic partners"]}}
+{"form": "u-chain2-028", "style": "chatty", "q": "Danielle Van de Kamp got into some scandalous stuff, and I'm wondering about whoever she had a secret affair with, who else did they date or fool around with?", "spans": {"people": ["Danielle Van de Kamp"], "steps": ["had a secret affair with", "date or fool around with"]}}
+{"form": "u-chain2-028", "style": "terse", "q": "danielle van de kamp affair partners lovers", "spans": {"people": ["danielle van de kamp"], "steps": ["affair partners", "lovers"]}}
+{"form": "u-chain2-028", "style": "reworded", "q": "Which characters were romantically linked to someone who carried on an affair with Danielle Van de Kamp?", "spans": {"people": ["Danielle Van de Kamp"], "steps": ["carried on an affair with", "romantically linked to"]}}
+{"form": "u-chain2-028", "style": "casual-names", "q": "who did danielle's affair partners hook up with or date", "spans": {"people": ["danielle"], "steps": ["affair partners", "hook up with or date"]}}
+{"form": "u-chain2-028", "style": "free", "q": "Danielle Van de Kamp cheated with people. Show me those people's flings and sweethearts.", "spans": {"people": ["Danielle Van de Kamp"], "steps": ["cheated with", "flings and sweethearts"]}}
+{"form": "u-chain2-044", "style": "plain", "q": "Who did the men Susan Mayer had affairs with date?", "spans": {"people": ["Susan Mayer"], "steps": ["had affairs with", "date"]}}
+{"form": "u-chain2-044", "style": "chatty", "q": "ok so Susan Mayer wasn't always a saint, she had an affair at some point, right? who was that person dating, apart from her?", "spans": {"people": ["Susan Mayer"], "steps": ["had an affair", "dating"]}}
+{"form": "u-chain2-044", "style": "terse", "q": "susan mayer affair partners dated who", "spans": {"people": ["susan mayer"], "steps": ["affair partners", "dated"]}}
+{"form": "u-chain2-044", "style": "reworded", "q": "Which characters went out with anyone Susan Mayer was having an affair with?", "spans": {"people": ["Susan Mayer"], "steps": ["having an affair with", "went out with"]}}
+{"form": "u-chain2-044", "style": "casual-names", "q": "who was dating the people susan delfino cheated with", "spans": {"people": ["susan delfino"], "steps": ["cheated with", "dating"]}}
+{"form": "u-chain2-044", "style": "free", "q": "Find whoever Susan Mayer had a fling on the side with, then list everyone they were going steady with.", "spans": {"people": ["Susan Mayer"], "steps": ["had a fling on the side with", "going steady with"]}}
+{"form": "u-chain2-049", "style": "plain", "q": "Who were the bosses of the women Carlos Solis married?", "spans": {"people": ["Carlos Solis"], "steps": ["married", "bosses"]}}
+{"form": "u-chain2-049", "style": "chatty", "q": "I never thought of his wife as having a job, but who did anyone Carlos Solis has been married to actually work for?", "spans": {"people": ["Carlos Solis"], "steps": ["been married to", "work for"]}}
+{"form": "u-chain2-049", "style": "terse", "q": "carlos solis wife employer", "spans": {"people": ["carlos solis"], "steps": ["wife", "employer"]}}
+{"form": "u-chain2-049", "style": "reworded", "q": "By whom was any spouse of Carlos Solis employed?", "spans": {"people": ["Carlos Solis"], "steps": ["spouse", "employed"]}}
+{"form": "u-chain2-049", "style": "casual-names", "q": "who did carlos's wives work for", "spans": {"people": ["carlos"], "steps": ["wives", "work for"]}}
+{"form": "u-chain2-049", "style": "free", "q": "Carlos Solis's spouses must have had jobs at some point. Who did they report to?", "spans": {"people": ["Carlos Solis"], "steps": ["spouses", "report to"]}}
+{"form": "u-chain2-056", "style": "plain", "q": "Who killed Claudia Sanchez's husband?", "spans": {"people": ["Claudia Sanchez"], "steps": ["husband", "killed"]}}
+{"form": "u-chain2-056", "style": "chatty", "q": "I've forgotten the details of the Claudia Sanchez storyline, who was it that killed the person she was married to?", "spans": {"people": ["Claudia Sanchez"], "steps": ["married to", "killed"]}}
+{"form": "u-chain2-056", "style": "terse", "q": "claudia sanchez spouse killer", "spans": {"people": ["claudia sanchez"], "steps": ["spouse", "killer"]}}
+{"form": "u-chain2-056", "style": "reworded", "q": "By whom were the people Claudia Sanchez wed slain?", "spans": {"people": ["Claudia Sanchez"], "steps": ["wed", "slain"]}}
+{"form": "u-chain2-056", "style": "casual-names", "q": "who killed claudia's hubby", "spans": {"people": ["claudia"], "steps": ["hubby", "killed"]}}
+{"form": "u-chain2-056", "style": "free", "q": "Claudia Sanchez's husbands: who took their lives?", "spans": {"people": ["Claudia Sanchez"], "steps": ["husbands", "took their lives"]}}
+{"form": "u-chain2-064", "style": "plain", "q": "Who have Noah Taylor's staff also worked for?", "spans": {"people": ["Noah Taylor"], "steps": ["staff", "worked for"]}}
+{"form": "u-chain2-064", "style": "chatty", "q": "Noah Taylor had people working for him, and I'm wondering who else those same people were employed by?", "spans": {"people": ["Noah Taylor"], "steps": ["working for", "employed by"]}}
+{"form": "u-chain2-064", "style": "terse", "q": "noah taylor employees other employers", "spans": {"people": ["noah taylor"], "steps": ["employees", "employers"]}}
+{"form": "u-chain2-064", "style": "reworded", "q": "Which people have employed someone who was once in the service of Noah Taylor?", "spans": {"people": ["Noah Taylor"], "steps": ["in the service of", "employed"]}}
+{"form": "u-chain2-064", "style": "casual-names", "q": "who did noah's employees work for besides him", "spans": {"people": ["noah"], "steps": ["employees", "work for"]}}
+{"form": "u-chain2-064", "style": "free", "q": "Noah Taylor hired some people. Who else did they answer to?", "spans": {"people": ["Noah Taylor"], "steps": ["hired", "answer to"]}}

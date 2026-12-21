@@ -1,0 +1,72 @@
+{"form": "u-common-066", "style": "plain", "q": "Who is an enemy of both Paul Young and Karl Mayer?", "spans": {"people": ["Paul Young", "Karl Mayer"], "steps": ["enemy"], "cue": "both"}}
+{"form": "u-common-066", "style": "chatty", "q": "Paul Young and Karl Mayer rubbed plenty of people the wrong way over the years. so which enemies do they share?", "spans": {"people": ["Paul Young", "Karl Mayer"], "steps": ["enemies"], "cue": "share"}}
+{"form": "u-common-066", "style": "terse", "q": "paul young karl mayer common enemies", "spans": {"people": ["paul young", "karl mayer"], "steps": ["enemies"], "cue": "common"}}
+{"form": "u-common-066", "style": "reworded", "q": "Which people were at odds with Karl Mayer and with Paul Young as well?", "spans": {"people": ["Paul Young", "Karl Mayer"], "steps": ["at odds with"], "cue": "as well"}}
+{"form": "u-common-066", "style": "casual-names", "q": "who did paul and karl both have beef with", "spans": {"people": ["paul", "karl"], "steps": ["have beef with"], "cue": "both"}}
+{"form": "u-common-066", "style": "free", "q": "Paul Young's foes, Karl Mayer's foes. Any overlap?", "spans": {"people": ["Paul Young", "Karl Mayer"], "steps": ["foes"], "cue": "overlap"}}
+{"form": "u-common-084", "style": "plain", "q": "Which characters are connected to Angie Bolen as well as Mary Alice Young?", "spans": {"people": ["Angie Bolen", "Mary Alice Young"], "cue": "as well as"}}
+{"form": "u-common-084", "style": "chatty", "q": "they were never on the lane at the same time, but I wonder, who has ties to both Angie Bolen and Mary Alice Young?", "spans": {"people": ["Angie Bolen", "Mary Alice Young"], "cue": "both"}}
+{"form": "u-common-084", "style": "terse", "q": "angie bolen and mary alice young overlap in connections", "spans": {"people": ["angie bolen", "mary alice young"], "cue": "overlap"}}
+{"form": "u-common-084", "style": "reworded", "q": "Which people figure in the relationships of Mary Alice Young and equally in those of Angie Bolen?", "spans": {"people": ["Angie Bolen", "Mary Alice Young"], "cue": "equally"}}
+{"form": "u-common-084", "style": "casual-names", "q": "who do angie and mary alice have in common?", "spans": {"people": ["angie", "mary alice"], "cue": "in common"}}
+{"form": "u-common-084", "style": "free", "q": "Angie Bolen knew people. Mary Alice Young knew people. Who's on both lists?", "spans": {"people": ["Angie Bolen", "Mary Alice Young"], "cue": "both"}}
+{"form": "u-pair-043", "style": "plain", "q": "What is the relationship between Danielle Van de Kamp and Benjamin Katz?", "spans": {"people": ["Danielle Van de Kamp", "Benjamin Katz"]}}
+{"form": "u-pair-043", "style": "chatty", "q": "I keep getting tangled up in the Van de Kamp household, so how exactly do Danielle Van de Kamp and Benjamin Katz fit together?", "spans": {"people": ["Danielle Van de Kamp", "Benjamin Katz"]}}
+{"form": "u-pair-043", "style": "terse", "q": "danielle van de kamp benjamin katz connection", "spans": {"people": ["danielle van de kamp", "benjamin katz"]}}
+{"form": "u-pair-043", "style": "reworded", "q": "In what way is Benjamin Katz linked to Danielle Van de Kamp?", "spans": {"people": ["Danielle Van de Kamp", "Benjamin Katz"]}}
+{"form": "u-pair-043", "style": "casual-names", "q": "what's danielle to benjy?", "spans": {"people": ["danielle", "benjy"]}}
+{"form": "u-pair-043", "style": "free", "q": "Danielle Van de Kamp, Benjamin Katz. What's the story between those two?", "spans": {"people": ["Danielle Van de Kamp", "Benjamin Katz"]}}
+{"form": "u-pair-053", "style": "plain", "q": "How do Felicia Tilman and Karen McCluskey know each other?", "spans": {"people": ["Felicia Tilman", "Karen McCluskey"]}}
+{"form": "u-pair-053", "style": "chatty", "q": "I don't remember them ever sharing much screen time, so what's the link between Felicia Tilman and Karen McCluskey, if there is one?", "spans": {"people": ["Felicia Tilman", "Karen McCluskey"]}}
+{"form": "u-pair-053", "style": "terse", "q": "felicia tilman karen mccluskey relationship", "spans": {"people": ["felicia tilman", "karen mccluskey"]}}
+{"form": "u-pair-053", "style": "reworded", "q": "What ties Karen McCluskey to Felicia Tilman?", "spans": {"people": ["Felicia Tilman", "Karen McCluskey"]}}
+{"form": "u-pair-053", "style": "casual-names", "q": "what do felicia tillman and mrs mccluskey have to do with each other", "spans": {"people": ["felicia tillman", "mrs mccluskey"]}}
+{"form": "u-pair-053", "style": "free", "q": "Tell me every way Felicia Tilman and Karen McCluskey are linked.", "spans": {"people": ["Felicia Tilman", "Karen McCluskey"]}}
+{"form": "u-pair-056", "style": "plain", "q": "What connects Carmen Sanchez and Juanita Solis?", "spans": {"people": ["Carmen Sanchez", "Juanita Solis"]}}
+{"form": "u-pair-056", "style": "chatty", "q": "ok so there's a Carmen Sanchez and a Juanita Solis and I can't work out what they are to each other, can you tell me?", "spans": {"people": ["Carmen Sanchez", "Juanita Solis"]}}
+{"form": "u-pair-056", "style": "terse", "q": "carmen sanchez juanita solis link", "spans": {"people": ["carmen sanchez", "juanita solis"]}}
+{"form": "u-pair-056", "style": "reworded", "q": "By what relationship is Juanita Solis bound to Carmen Sanchez?", "spans": {"people": ["Carmen Sanchez", "Juanita Solis"]}}
+{"form": "u-pair-056", "style": "casual-names", "q": "carmen and juanita, what's the deal with those two", "spans": {"people": ["carmen", "juanita"]}}
+{"form": "u-pair-056", "style": "free", "q": "Look up Carmen Sanchez and Juanita Solis together and show me what's on record between them.", "spans": {"people": ["Carmen Sanchez", "Juanita Solis"]}}
+{"form": "u-pair-060", "style": "plain", "q": "What are Tom Scavo and Parker Scavo to each other?", "spans": {"people": ["Tom Scavo", "Parker Scavo"]}}
+{"form": "u-pair-060", "style": "chatty", "q": "too many Scavos for me to keep straight honestly, so where does Parker Scavo stand in relation to Tom Scavo?", "spans": {"people": ["Tom Scavo", "Parker Scavo"]}}
+{"form": "u-pair-060", "style": "terse", "q": "tom scavo parker scavo relation", "spans": {"people": ["tom scavo", "parker scavo"]}}
+{"form": "u-pair-060", "style": "reworded", "q": "Which relationships exist directly between Parker Scavo and Tom Scavo?", "spans": {"people": ["Tom Scavo", "Parker Scavo"]}}
+{"form": "u-pair-060", "style": "casual-names", "q": "how do tommy and parker connect", "spans": {"people": ["tommy", "parker"]}}
+{"form": "u-pair-060", "style": "free", "q": "Tom Scavo and Parker Scavo: same last name, but what's the actual link?", "spans": {"people": ["Tom Scavo", "Parker Scavo"]}}
+{"form": "u-pair-071", "style": "plain", "q": "What is Katherine Mayfair's connection to Gabrielle Solis?", "spans": {"people": ["Katherine Mayfair", "Gabrielle Solis"]}}
+{"form": "u-pair-071", "style": "chatty", "q": "so Katherine Mayfair arrives a few seasons in and I'm curious how she and Gabrielle Solis relate to one another, what have you got?", "spans": {"people": ["Katherine Mayfair", "Gabrielle Solis"]}}
+{"form": "u-pair-071", "style": "terse", "q": "katherine mayfair and gabrielle solis ties", "spans": {"people": ["katherine mayfair", "gabrielle solis"]}}
+{"form": "u-pair-071", "style": "reworded", "q": "Through what relationships are Gabrielle Solis and Katherine Mayfair joined?", "spans": {"people": ["Katherine Mayfair", "Gabrielle Solis"]}}
+{"form": "u-pair-071", "style": "casual-names", "q": "what's between kathy and gaby", "spans": {"people": ["kathy", "gaby"]}}
+{"form": "u-pair-071", "style": "free", "q": "Katherine Mayfair on one side, Gabrielle Solis on the other. What links them?", "spans": {"people": ["Katherine Mayfair", "Gabrielle Solis"]}}
+{"form": "u-rank-015", "style": "plain", "q": "Which character had the most lovers in season 3?", "spans": {"steps": ["lovers"], "seasons": "season 3", "cue": "the most"}}
+{"form": "u-rank-015", "style": "chatty", "q": "season 3 is basically musical chairs with the couples, so who ended up dating or cheating with more people than anyone else that year?", "spans": {"steps": ["dating or cheating with"], "seasons": "season 3", "cue": "more"}}
+{"form": "u-rank-015", "style": "terse", "q": "most romantic partners season 3", "spans": {"steps": ["romantic partners"], "seasons": "season 3", "cue": "most"}}
+{"form": "u-rank-015", "style": "reworded", "q": "During the third season, who was romantically involved with the greatest number of people?", "spans": {"steps": ["romantically involved with"], "seasons": "the third season", "cue": "the greatest number of"}}
+{"form": "u-rank-015", "style": "casual-names", "q": "who racked up the most flings and dates in s3?", "spans": {"steps": ["flings and dates"], "seasons": "s3", "cue": "the most"}}
+{"form": "u-rank-015", "style": "free", "q": "Season three. Biggest love life. Who?", "spans": {"steps": ["love life"], "seasons": "Season three", "cue": "Biggest"}}
+{"form": "u-rank-033", "style": "plain", "q": "Which housewife had the most romantic partners in season 2?", "spans": {"group": "housewife", "steps": ["romantic partners"], "seasons": "season 2", "cue": "the most"}}
+{"form": "u-rank-033", "style": "chatty", "q": "my friend and I are arguing about this: out of the housewives, who dated or fooled around with the most people in season 2?", "spans": {"group": "housewives", "steps": ["dated or fooled around with"], "seasons": "season 2", "cue": "the most"}}
+{"form": "u-rank-033", "style": "terse", "q": "housewives most lovers s2", "spans": {"group": "housewives", "steps": ["lovers"], "seasons": "s2", "cue": "most"}}
+{"form": "u-rank-033", "style": "reworded", "q": "Among the housewives, whose count of boyfriends and affairs was highest during the second season?", "spans": {"group": "housewives", "steps": ["boyfriends and affairs"], "seasons": "the second season", "cue": "highest"}}
+{"form": "u-rank-033", "style": "casual-names", "q": "which of the main ladies had the most love interests in season two", "spans": {"group": "main ladies", "steps": ["love interests"], "seasons": "season two", "cue": "the most"}}
+{"form": "u-rank-033", "style": "free", "q": "Season 2: which of the housewives had more flings and romances than the rest?", "spans": {"group": "housewives", "steps": ["flings and romances"], "seasons": "Season 2", "cue": "more"}}
+{"form": "u-rank-050", "style": "plain", "q": "Which character worked for the most people in season 7?", "spans": {"steps": ["worked for"], "seasons": "season 7", "cue": "the most"}}
+{"form": "u-rank-050", "style": "chatty", "q": "I feel like somebody was juggling jobs all through season 7, so who had more employers than anyone else that season?", "spans": {"steps": ["employers"], "seasons": "season 7", "cue": "more"}}
+{"form": "u-rank-050", "style": "terse", "q": "most bosses s7", "spans": {"steps": ["bosses"], "seasons": "s7", "cue": "most"}}
+{"form": "u-rank-050", "style": "reworded", "q": "In the seventh season, who was employed by the largest number of people?", "spans": {"steps": ["employed by"], "seasons": "the seventh season", "cue": "the largest number of"}}
+{"form": "u-rank-050", "style": "casual-names", "q": "who had the most people to report to in season seven", "spans": {"steps": ["report to"], "seasons": "season seven", "cue": "the most"}}
+{"form": "u-rank-050", "style": "free", "q": "Season 7. Top of the list for number of bosses. Who is it?", "spans": {"steps": ["bosses"], "seasons": "Season 7", "cue": "Top"}}
+{"form": "u-none-014", "style": "plain", "q": "Which villains had no coworkers during the first three seasons?", "spans": {"group": "villains", "steps": ["coworkers"], "seasons": "the first three seasons", "cue": "no"}}
+{"form": "u-none-014", "style": "chatty", "q": "ok so the bad guys on this show mostly seem to operate solo. in seasons 1 to 3, which of them never had a single colleague or business partner?", "spans": {"group": "bad guys", "steps": ["colleague or business partner"], "seasons": "seasons 1 to 3", "cue": "never"}}
+{"form": "u-none-014", "style": "terse", "q": "villains without coworkers s1-3", "spans": {"group": "villains", "steps": ["coworkers"], "seasons": "s1-3", "cue": "without"}}
+{"form": "u-none-014", "style": "reworded", "q": "Which of the antagonists worked alongside nobody before season 4?", "spans": {"group": "antagonists", "steps": ["worked alongside"], "seasons": "before season 4", "cue": "nobody"}}
+{"form": "u-none-014", "style": "casual-names", "q": "which baddies have zero coworkers in seasons 1-3", "spans": {"group": "baddies", "steps": ["coworkers"], "seasons": "seasons 1-3", "cue": "zero"}}
+{"form": "u-none-014", "style": "free", "q": "Seasons one through three: name the villains who didn't have any workmates.", "spans": {"group": "villains", "steps": ["workmates"], "seasons": "Seasons one through three", "cue": "didn't"}}
+{"form": "u-none-023", "style": "plain", "q": "Which of the housewives never worked for anyone in the first six seasons?", "spans": {"group": "housewives", "steps": ["worked for"], "seasons": "the first six seasons", "cue": "never"}}
+{"form": "u-none-023", "style": "chatty", "q": "so some of them clearly don't need a paycheck lol. from season 1 up to season 6, which housewives have no boss at all?", "spans": {"group": "housewives", "steps": ["boss"], "seasons": "season 1 up to season 6", "cue": "no"}}
+{"form": "u-none-023", "style": "terse", "q": "housewives no employer s1-6", "spans": {"group": "housewives", "steps": ["employer"], "seasons": "s1-6", "cue": "no"}}
+{"form": "u-none-023", "style": "reworded", "q": "Before season 7, which of the housewives were employed by nobody?", "spans": {"group": "housewives", "steps": ["employed by"], "seasons": "Before season 7", "cue": "nobody"}}
+{"form": "u-none-023", "style": "casual-names", "q": "which of the leading ladies had zero bosses in seasons 1 through 6", "spans": {"group": "leading ladies", "steps": ["bosses"], "seasons": "seasons 1 through 6", "cue": "zero"}}
+{"form": "u-none-023", "style": "free", "q": "Seasons 1-6. Housewives without a single boss. List them.", "spans": {"group": "Housewives", "steps": ["boss"], "seasons": "Seasons 1-6", "cue": "without"}}

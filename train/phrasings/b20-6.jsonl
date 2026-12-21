@@ -1,0 +1,72 @@
+{"form": "u-kin-016", "style": "plain", "q": "Who are Patrick Logan's brothers and sisters?", "spans": {"people": ["Patrick Logan"], "steps": ["brothers and sisters"]}}
+{"form": "u-kin-016", "style": "chatty", "q": "he turns up so late that we learn almost nothing, but which characters, if any, are siblings of Patrick Logan?", "spans": {"people": ["Patrick Logan"], "steps": ["siblings"]}}
+{"form": "u-kin-016", "style": "terse", "q": "patrick logan sibling names", "spans": {"people": ["patrick logan"], "steps": ["sibling"]}}
+{"form": "u-kin-016", "style": "reworded", "q": "Patrick Logan is brother, half-brother or stepbrother to whom?", "spans": {"people": ["Patrick Logan"], "steps": ["brother, half-brother or stepbrother"]}}
+{"form": "u-kin-016", "style": "casual-names", "q": "Who is Patrick's brother or sister?", "spans": {"people": ["Patrick"], "steps": ["brother or sister"]}}
+{"form": "u-kin-016", "style": "free", "q": "Any sisters or brothers for Patrick Logan? List them.", "spans": {"people": ["Patrick Logan"], "steps": ["sisters or brothers"]}}
+{"form": "u-kin-019", "style": "plain", "q": "Who are the in-laws of Austin McCann?", "spans": {"people": ["Austin McCann"], "steps": ["in-laws"]}}
+{"form": "u-kin-019", "style": "chatty", "q": "not sure there even are any, but who would count as Austin McCann's relatives by marriage?", "spans": {"people": ["Austin McCann"], "steps": ["relatives by marriage"]}}
+{"form": "u-kin-019", "style": "terse", "q": "austin mccann in laws", "spans": {"people": ["austin mccann"], "steps": ["in laws"]}}
+{"form": "u-kin-019", "style": "reworded", "q": "Which characters became Austin McCann's family by marriage?", "spans": {"people": ["Austin McCann"], "steps": ["family by marriage"]}}
+{"form": "u-kin-019", "style": "casual-names", "q": "Who are Austin's in-laws?", "spans": {"people": ["Austin"], "steps": ["in-laws"]}}
+{"form": "u-kin-019", "style": "free", "q": "Whose in-law is Austin McCann?", "spans": {"people": ["Austin McCann"], "steps": ["in-law"]}}
+{"form": "u-kin-028", "style": "plain", "q": "Who are the grandparents of Carolyn Bigsby?", "spans": {"people": ["Carolyn Bigsby"], "steps": ["grandparents"]}}
+{"form": "u-kin-028", "style": "chatty", "q": "random genealogy question, who are Carolyn Bigsby's grandmother and grandfather supposed to be?", "spans": {"people": ["Carolyn Bigsby"], "steps": ["grandmother and grandfather"]}}
+{"form": "u-kin-028", "style": "terse", "q": "carolyn bigsby grandparents", "spans": {"people": ["carolyn bigsby"], "steps": ["grandparents"]}}
+{"form": "u-kin-028", "style": "reworded", "q": "Carolyn Bigsby is a grandchild of which characters?", "spans": {"people": ["Carolyn Bigsby"], "steps": ["grandchild of"]}}
+{"form": "u-kin-028", "style": "casual-names", "q": "Who were Mrs. Bigsby's grandma and grandpa?", "spans": {"people": ["Mrs. Bigsby"], "steps": ["grandma and grandpa"]}}
+{"form": "u-kin-028", "style": "free", "q": "Go two generations up from Carolyn Bigsby. Who is there?", "spans": {"people": ["Carolyn Bigsby"], "steps": ["two generations up"]}}
+{"form": "u-kin-050", "style": "plain", "q": "Which characters are Addison Prudy's in-laws?", "spans": {"people": ["Addison Prudy"], "steps": ["in-laws"]}}
+{"form": "u-kin-050", "style": "chatty", "q": "he's such a minor character but I'm curious anyway, who is Addison Prudy related to by marriage?", "spans": {"people": ["Addison Prudy"], "steps": ["related to by marriage"]}}
+{"form": "u-kin-050", "style": "terse", "q": "addison prudy relatives by marriage", "spans": {"people": ["addison prudy"], "steps": ["relatives by marriage"]}}
+{"form": "u-kin-050", "style": "reworded", "q": "Who belongs to the family Addison Prudy married into, or married into his?", "spans": {"people": ["Addison Prudy"], "steps": ["married into"]}}
+{"form": "u-kin-050", "style": "casual-names", "q": "who are addison's in-laws", "spans": {"people": ["addison"], "steps": ["in-laws"]}}
+{"form": "u-kin-050", "style": "free", "q": "In-laws of Addison Prudy. Names, please.", "spans": {"people": ["Addison Prudy"], "steps": ["In-laws"]}}
+{"form": "u-yesno-008", "style": "plain", "q": "Was Alejandro Perez killed by Carlos Solis?", "spans": {"people": ["Carlos Solis", "Alejandro Perez"], "steps": ["killed by"]}}
+{"form": "u-yesno-008", "style": "chatty", "q": "ok I need this cleared up because my friend and I disagree, is Carlos Solis the one who killed Alejandro Perez?", "spans": {"people": ["Carlos Solis", "Alejandro Perez"], "steps": ["killed"]}}
+{"form": "u-yesno-008", "style": "terse", "q": "carlos solis kill alejandro perez yes or no", "spans": {"people": ["carlos solis", "alejandro perez"], "steps": ["kill"]}}
+{"form": "u-yesno-008", "style": "reworded", "q": "Did Alejandro Perez die at the hands of Carlos Solis?", "spans": {"people": ["Carlos Solis", "Alejandro Perez"], "steps": ["die at the hands of"]}}
+{"form": "u-yesno-008", "style": "casual-names", "q": "Did Carlos kill Alejandro?", "spans": {"people": ["Carlos", "Alejandro"], "steps": ["kill"]}}
+{"form": "u-yesno-008", "style": "free", "q": "True or false: Carlos Solis took the life of Alejandro Perez.", "spans": {"people": ["Carlos Solis", "Alejandro Perez"], "steps": ["took the life of"]}}
+{"form": "u-yesno-033", "style": "plain", "q": "Is Bob Hunter responsible for killing Sam Allen?", "spans": {"people": ["Bob Hunter", "Sam Allen"], "steps": ["killing"]}}
+{"form": "u-yesno-033", "style": "chatty", "q": "I've got the later seasons muddled, was it Bob Hunter who killed Sam Allen or am I mixing things up?", "spans": {"people": ["Bob Hunter", "Sam Allen"], "steps": ["killed"]}}
+{"form": "u-yesno-033", "style": "terse", "q": "bob hunter killer of sam allen yes or no", "spans": {"people": ["bob hunter", "sam allen"], "steps": ["killer of"]}}
+{"form": "u-yesno-033", "style": "reworded", "q": "Was Sam Allen's life ended by Bob Hunter?", "spans": {"people": ["Bob Hunter", "Sam Allen"], "steps": ["life ended by"]}}
+{"form": "u-yesno-033", "style": "casual-names", "q": "did bob kill sam", "spans": {"people": ["bob", "sam"], "steps": ["kill"]}}
+{"form": "u-yesno-033", "style": "free", "q": "Bob Hunter bumped off Sam Allen. Yes or no?", "spans": {"people": ["Bob Hunter", "Sam Allen"], "steps": ["bumped off"]}}
+{"form": "u-yesno-038", "style": "plain", "q": "Were Edie Britt and Karl Mayer enemies at any point?", "spans": {"people": ["Edie Britt", "Karl Mayer"], "steps": ["enemies"]}}
+{"form": "u-yesno-038", "style": "chatty", "q": "those two were such a mess that I honestly can't tell, did Edie Britt and Karl Mayer ever count as foes?", "spans": {"people": ["Edie Britt", "Karl Mayer"], "steps": ["foes"]}}
+{"form": "u-yesno-038", "style": "terse", "q": "edie britt karl mayer enemies yes no", "spans": {"people": ["edie britt", "karl mayer"], "steps": ["enemies"]}}
+{"form": "u-yesno-038", "style": "reworded", "q": "Was there ever a feud between Karl Mayer and Edie Britt?", "spans": {"people": ["Edie Britt", "Karl Mayer"], "steps": ["feud"]}}
+{"form": "u-yesno-038", "style": "casual-names", "q": "Was Edie ever at odds with Karl?", "spans": {"people": ["Edie", "Karl"], "steps": ["at odds with"]}}
+{"form": "u-yesno-038", "style": "free", "q": "Any bad blood between Edie Britt and Karl Mayer, yes or no?", "spans": {"people": ["Edie Britt", "Karl Mayer"], "steps": ["bad blood"]}}
+{"form": "u-yesno-047", "style": "plain", "q": "Was Mary Wagner ever married to Richard Watson?", "spans": {"people": ["Mary Wagner", "Richard Watson"], "steps": ["married to"]}}
+{"form": "u-yesno-047", "style": "chatty", "q": "I'm trying to sort out that family and got stuck, were Mary Wagner and Richard Watson husband and wife at some point?", "spans": {"people": ["Mary Wagner", "Richard Watson"], "steps": ["husband and wife"]}}
+{"form": "u-yesno-047", "style": "terse", "q": "mary wagner richard watson ever married", "spans": {"people": ["mary wagner", "richard watson"], "steps": ["married"]}}
+{"form": "u-yesno-047", "style": "reworded", "q": "Did Richard Watson and Mary Wagner ever tie the knot?", "spans": {"people": ["Mary Wagner", "Richard Watson"], "steps": ["tie the knot"]}}
+{"form": "u-yesno-047", "style": "casual-names", "q": "Were Dr. Mary Wagner and Richard ever spouses?", "spans": {"people": ["Dr. Mary Wagner", "Richard"], "steps": ["spouses"]}}
+{"form": "u-yesno-047", "style": "free", "q": "Mary Wagner, Richard Watson. Wed at any time, or never?", "spans": {"people": ["Mary Wagner", "Richard Watson"], "steps": ["Wed"]}}
+{"form": "u-topic-007", "style": "plain", "q": "Who was being blackmailed over a secret?", "spans": {"topic": "blackmailed"}}
+{"form": "u-topic-007", "style": "chatty", "q": "so the whole show kicks off with someone taking her own life, and I never got why, what drove her to suicide?", "spans": {"topic": "suicide"}}
+{"form": "u-topic-007", "style": "terse", "q": "blackmail who was involved", "spans": {"topic": "blackmail"}}
+{"form": "u-topic-007", "style": "reworded", "q": "Which neighbor was extorted over something she was hiding?", "spans": {"topic": "extorted"}}
+{"form": "u-topic-007", "style": "casual-names", "q": "Who got shaken down over a secret?", "spans": {"topic": "shaken down"}}
+{"form": "u-topic-007", "style": "free", "q": "Tell me about the suicide. Who pushed her to it?", "spans": {"topic": "suicide"}}
+{"form": "u-topic-026", "style": "plain", "q": "Which mother hid the truth about her son's past?", "spans": {"topic": "son's past"}}
+{"form": "u-topic-026", "style": "chatty", "q": "there's that storyline about an adopted boy who doesn't know where he came from, who adopted him?", "spans": {"topic": "adopted"}}
+{"form": "u-topic-026", "style": "terse", "q": "adoptive mother son secret past", "spans": {"topic": "adoptive mother"}}
+{"form": "u-topic-026", "style": "reworded", "q": "Whose origins were concealed from him by the woman who raised him?", "spans": {"topic": "origins were concealed"}}
+{"form": "u-topic-026", "style": "casual-names", "q": "Which kid was never told where he really came from?", "spans": {"topic": "never told where he really came from"}}
+{"form": "u-topic-026", "style": "free", "q": "An adoption with a cover-up. Who are the parent and the child?", "spans": {"topic": "adoption"}}
+{"form": "u-topic-030", "style": "plain", "q": "Who was accused of abuse through a family counselor?", "spans": {"topic": "accused of abuse"}}
+{"form": "u-topic-030", "style": "chatty", "q": "I remember a therapist-type guy one household goes to see at some point, who was that family counselor working with?", "spans": {"topic": "family counselor"}}
+{"form": "u-topic-030", "style": "terse", "q": "abuse accusation who accused who", "spans": {"topic": "abuse accusation"}}
+{"form": "u-topic-030", "style": "reworded", "q": "A claim of abuse was made via a counselor; against whom was it made?", "spans": {"topic": "claim of abuse"}}
+{"form": "u-topic-030", "style": "casual-names", "q": "Which family went to see the family therapist?", "spans": {"topic": "family therapist"}}
+{"form": "u-topic-030", "style": "free", "q": "Family counseling storyline. Who went, and what came out of it?", "spans": {"topic": "Family counseling"}}
+{"form": "u-topic-057", "style": "plain", "q": "Which two women competed over the same man?", "spans": {"topic": "competed over the same man"}}
+{"form": "u-topic-057", "style": "chatty", "q": "there was that thing late in the show where two neighbors were both after one guy and then ended up close, who were the two fighting over a man?", "spans": {"topic": "fighting over a man"}}
+{"form": "u-topic-057", "style": "terse", "q": "two women competing for same man", "spans": {"topic": "competing for same man"}}
+{"form": "u-topic-057", "style": "reworded", "q": "Who was at first a rival for a man's attention and later joined the other woman's inner circle?", "spans": {"topic": "rival for a man's attention"}}
+{"form": "u-topic-057", "style": "casual-names", "q": "Who was in the tug-of-war over a guy?", "spans": {"topic": "tug-of-war over a guy"}}
+{"form": "u-topic-057", "style": "free", "q": "Rivals in love first, close friends later. Which pair is that?", "spans": {"topic": "Rivals in love"}}

@@ -1,0 +1,72 @@
+{"form": "u-none-026", "style": "plain", "q": "Which housewives weren't married to anyone in season 7?", "spans": {"group": "housewives", "steps": ["married to"], "seasons": "season 7", "cue": "weren't"}}
+{"form": "u-none-026", "style": "chatty", "q": "by season 7 a couple of them are flying solo, I think. which of the housewives have no husband that season?", "spans": {"group": "housewives", "steps": ["husband"], "seasons": "season 7", "cue": "no"}}
+{"form": "u-none-026", "style": "terse", "q": "housewives without a spouse s7", "spans": {"group": "housewives", "steps": ["spouse"], "seasons": "s7", "cue": "without"}}
+{"form": "u-none-026", "style": "reworded", "q": "Who among the housewives was wed to nobody over the course of the seventh season?", "spans": {"group": "housewives", "steps": ["wed to"], "seasons": "the seventh season", "cue": "nobody"}}
+{"form": "u-none-026", "style": "casual-names", "q": "which of the lead women had zero spouses in season seven", "spans": {"group": "lead women", "steps": ["spouses"], "seasons": "season seven", "cue": "zero"}}
+{"form": "u-none-026", "style": "free", "q": "Season 7. Housewives who never had a husband or wife in it. List them.", "spans": {"group": "Housewives", "steps": ["husband or wife"], "seasons": "Season 7", "cue": "never"}}
+{"form": "u-none-027", "style": "plain", "q": "Which villains dated nobody in the first four seasons?", "spans": {"group": "villains", "steps": ["dated"], "seasons": "the first four seasons", "cue": "nobody"}}
+{"form": "u-none-027", "style": "chatty", "q": "funny thing to wonder about, but which of the villains from seasons 1 to 4 didn't go out with anyone at all?", "spans": {"group": "villains", "steps": ["go out with"], "seasons": "seasons 1 to 4", "cue": "didn't"}}
+{"form": "u-none-027", "style": "terse", "q": "antagonists no dates s1-4", "spans": {"group": "antagonists", "steps": ["dates"], "seasons": "s1-4", "cue": "no"}}
+{"form": "u-none-027", "style": "reworded", "q": "Before season 5, which of the show's villains lacked any dating partner?", "spans": {"group": "villains", "steps": ["dating partner"], "seasons": "Before season 5", "cue": "lacked"}}
+{"form": "u-none-027", "style": "casual-names", "q": "which baddies had zero boyfriends or girlfriends in seasons 1-4", "spans": {"group": "baddies", "steps": ["boyfriends or girlfriends"], "seasons": "seasons 1-4", "cue": "zero"}}
+{"form": "u-none-027", "style": "free", "q": "The first four seasons: show me every bad guy who wasn't dating a soul.", "spans": {"group": "bad guy", "steps": ["dating"], "seasons": "The first four seasons", "cue": "wasn't"}}
+{"form": "u-none-033", "style": "plain", "q": "Which of the housewives didn't date anyone in seasons 5 and 7?", "spans": {"group": "housewives", "steps": ["date"], "seasons": "seasons 5 and 7", "cue": "didn't"}}
+{"form": "u-none-033", "style": "chatty", "q": "so I'm only looking at season 5 and season 7 here. which housewives have no dating life whatsoever in those two?", "spans": {"group": "housewives", "steps": ["dating"], "seasons": "season 5 and season 7", "cue": "no"}}
+{"form": "u-none-033", "style": "terse", "q": "housewives zero boyfriends s5 s7", "spans": {"group": "housewives", "steps": ["boyfriends"], "seasons": "s5 s7", "cue": "zero"}}
+{"form": "u-none-033", "style": "reworded", "q": "Who among the housewives went out with nobody in either the fifth or the seventh season?", "spans": {"group": "housewives", "steps": ["went out with"], "seasons": "the fifth or the seventh season", "cue": "nobody"}}
+{"form": "u-none-033", "style": "casual-names", "q": "which of the main ladies never had a date in seasons five and seven", "spans": {"group": "main ladies", "steps": ["date"], "seasons": "seasons five and seven", "cue": "never"}}
+{"form": "u-none-033", "style": "free", "q": "Seasons 5 and 7. Give me the housewives without a single person they were seeing.", "spans": {"group": "housewives", "steps": ["seeing"], "seasons": "Seasons 5 and 7", "cue": "without"}}
+{"form": "u-grouplist-003", "style": "plain", "q": "Which parents of the housewives are around in season 1?", "spans": {"group": "housewives", "steps": ["parents"], "seasons": "season 1"}}
+{"form": "u-grouplist-003", "style": "chatty", "q": "we meet somebody's mom pretty early, don't we? in season 1, who are the mothers and fathers of the housewives?", "spans": {"group": "housewives", "steps": ["mothers and fathers"], "seasons": "season 1"}}
+{"form": "u-grouplist-003", "style": "terse", "q": "housewives parents s1", "spans": {"group": "housewives", "steps": ["parents"], "seasons": "s1"}}
+{"form": "u-grouplist-003", "style": "reworded", "q": "Whose daughters were the housewives, going only by the first season?", "spans": {"group": "housewives", "steps": ["Whose daughters"], "seasons": "the first season"}}
+{"form": "u-grouplist-003", "style": "casual-names", "q": "who are the moms and dads of the main women in season one", "spans": {"group": "main women", "steps": ["moms and dads"], "seasons": "season one"}}
+{"form": "u-grouplist-003", "style": "free", "q": "Season 1: one combined list of the housewives' folks, step-parents too.", "spans": {"group": "housewives", "steps": ["folks"], "seasons": "Season 1"}}
+{"form": "u-grouplist-015", "style": "plain", "q": "Which people had affairs with the kids?", "spans": {"group": "kids", "steps": ["had affairs with"]}}
+{"form": "u-grouplist-015", "style": "chatty", "q": "they get up to as much as their parents honestly. who have the kids been having affairs with?", "spans": {"group": "kids", "steps": ["having affairs with"]}}
+{"form": "u-grouplist-015", "style": "terse", "q": "kids affairs list", "spans": {"group": "kids", "steps": ["affairs"]}}
+{"form": "u-grouplist-015", "style": "reworded", "q": "With whom did any of the children and teenagers carry on an affair?", "spans": {"group": "children and teenagers", "steps": ["carry on an affair"]}}
+{"form": "u-grouplist-015", "style": "casual-names", "q": "who were the youngsters sneaking around with", "spans": {"group": "youngsters", "steps": ["sneaking around with"]}}
+{"form": "u-grouplist-015", "style": "free", "q": "Affair partners of the kids. Everybody, one list.", "spans": {"group": "kids", "steps": ["Affair partners"]}}
+{"form": "u-characters-004", "style": "plain", "q": "Which neighbors appear from season 4 onward?", "spans": {"group": "neighbors", "seasons": "season 4 onward"}}
+{"form": "u-characters-004", "style": "chatty", "q": "the street changes a lot after the first few years. who counts as the neighbors in seasons 4 through 8?", "spans": {"group": "neighbors", "seasons": "seasons 4 through 8"}}
+{"form": "u-characters-004", "style": "terse", "q": "neighbors s4-8", "spans": {"group": "neighbors", "seasons": "s4-8"}}
+{"form": "u-characters-004", "style": "reworded", "q": "Who made up the neighbors after season 3?", "spans": {"group": "neighbors", "seasons": "after season 3"}}
+{"form": "u-characters-004", "style": "casual-names", "q": "who are the neighbours from season four on", "spans": {"group": "neighbours", "seasons": "season four on"}}
+{"form": "u-characters-004", "style": "free", "q": "List the neighbor characters for seasons 4 to 8.", "spans": {"group": "neighbor", "seasons": "seasons 4 to 8"}}
+{"form": "u-characters-019", "style": "plain", "q": "Who were the villains in seasons 4 and 5?", "spans": {"group": "villains", "seasons": "seasons 4 and 5"}}
+{"form": "u-characters-019", "style": "chatty", "q": "trying to remember who was causing all the trouble in the middle of the run. who are the villains of season 4 and season 5?", "spans": {"group": "villains", "seasons": "season 4 and season 5"}}
+{"form": "u-characters-019", "style": "terse", "q": "villains s4 s5", "spans": {"group": "villains", "seasons": "s4 s5"}}
+{"form": "u-characters-019", "style": "reworded", "q": "Which characters served as antagonists over the fourth and fifth seasons?", "spans": {"group": "antagonists", "seasons": "the fourth and fifth seasons"}}
+{"form": "u-characters-019", "style": "casual-names", "q": "who are the baddies in seasons four and five", "spans": {"group": "baddies", "seasons": "seasons four and five"}}
+{"form": "u-characters-019", "style": "free", "q": "Seasons 4-5: the bad guys, please.", "spans": {"group": "bad guys", "seasons": "Seasons 4-5"}}
+{"form": "u-characters-029", "style": "plain", "q": "Which kids are on the show from season 5 on?", "spans": {"group": "kids", "seasons": "season 5 on"}}
+{"form": "u-characters-029", "style": "chatty", "q": "after the jump there are suddenly new faces everywhere, so who are all the kids in seasons 5 to 8?", "spans": {"group": "kids", "seasons": "seasons 5 to 8"}}
+{"form": "u-characters-029", "style": "terse", "q": "kids s5-8", "spans": {"group": "kids", "seasons": "s5-8"}}
+{"form": "u-characters-029", "style": "reworded", "q": "Who are the children and teenagers appearing after season 4?", "spans": {"group": "children and teenagers", "seasons": "after season 4"}}
+{"form": "u-characters-029", "style": "casual-names", "q": "who are the youngsters in seasons five through eight", "spans": {"group": "youngsters", "seasons": "seasons five through eight"}}
+{"form": "u-characters-029", "style": "free", "q": "Season 5 onward: every child character, go.", "spans": {"group": "child", "seasons": "Season 5 onward"}}
+{"form": "u-relationships-013", "style": "plain", "q": "Which rivalries are there in the first seven seasons?", "spans": {"steps": ["rivalries"], "seasons": "the first seven seasons"}}
+{"form": "u-relationships-013", "style": "chatty", "q": "half the fun of this show is people trying to one-up each other. who was a rival of whom in seasons 1 through 7?", "spans": {"steps": ["rival"], "seasons": "seasons 1 through 7"}}
+{"form": "u-relationships-013", "style": "terse", "q": "rivalries s1-7", "spans": {"steps": ["rivalries"], "seasons": "s1-7"}}
+{"form": "u-relationships-013", "style": "reworded", "q": "Which pairs were in competition with each other before season 8?", "spans": {"steps": ["in competition with"], "seasons": "before season 8"}}
+{"form": "u-relationships-013", "style": "casual-names", "q": "who had a rivalry going in seasons one to seven", "spans": {"steps": ["rivalry"], "seasons": "seasons one to seven"}}
+{"form": "u-relationships-013", "style": "free", "q": "Every case of two people being rivals, up to and including season 7. List them.", "spans": {"steps": ["rivals"], "seasons": "up to and including season 7"}}
+{"form": "u-relationships-021", "style": "plain", "q": "Who were coworkers in seasons 5 and 6?", "spans": {"steps": ["coworkers"], "seasons": "seasons 5 and 6"}}
+{"form": "u-relationships-021", "style": "chatty", "q": "so who's actually got a job alongside somebody after the time jump? I mean which people were working with each other in season 5 or season 6?", "spans": {"steps": ["working with"], "seasons": "season 5 or season 6"}}
+{"form": "u-relationships-021", "style": "terse", "q": "coworker pairs s5-6", "spans": {"steps": ["coworker"], "seasons": "s5-6"}}
+{"form": "u-relationships-021", "style": "reworded", "q": "Which characters shared a workplace or a business during the fifth and sixth seasons?", "spans": {"steps": ["shared a workplace or a business"], "seasons": "the fifth and sixth seasons"}}
+{"form": "u-relationships-021", "style": "casual-names", "q": "who were work buddies in seasons five and six", "spans": {"steps": ["work buddies"], "seasons": "seasons five and six"}}
+{"form": "u-relationships-021", "style": "free", "q": "Seasons 5 to 6. I want every colleague relationship. Show me.", "spans": {"steps": ["colleague"], "seasons": "Seasons 5 to 6"}}
+{"form": "u-relationships-023", "style": "plain", "q": "Which coworker relationships existed in seasons 5 through 7?", "spans": {"steps": ["coworker"], "seasons": "seasons 5 through 7"}}
+{"form": "u-relationships-023", "style": "chatty", "q": "there's a lot of new jobs and side ventures in the back half. from season 5 to season 7, who had who as a colleague?", "spans": {"steps": ["colleague"], "seasons": "season 5 to season 7"}}
+{"form": "u-relationships-023", "style": "terse", "q": "who worked together s5-7", "spans": {"steps": ["worked together"], "seasons": "s5-7"}}
+{"form": "u-relationships-023", "style": "reworded", "q": "Which pairs of characters were business partners or workmates in the fifth, sixth or seventh season?", "spans": {"steps": ["business partners or workmates"], "seasons": "the fifth, sixth or seventh season"}}
+{"form": "u-relationships-023", "style": "casual-names", "q": "who were coworkers in seasons 5, 6 and 7", "spans": {"steps": ["coworkers"], "seasons": "seasons 5, 6 and 7"}}
+{"form": "u-relationships-023", "style": "free", "q": "Give me the list of people who worked side by side, season five through season seven.", "spans": {"steps": ["worked side by side"], "seasons": "season five through season seven"}}
+{"form": "u-relationships-031", "style": "plain", "q": "Which couples were dating in the first six seasons?", "spans": {"steps": ["dating"], "seasons": "the first six seasons"}}
+{"form": "u-relationships-031", "style": "chatty", "q": "I want to make a giant chart, so can you give me everyone who went out with someone from season 1 to season 6?", "spans": {"steps": ["went out with"], "seasons": "season 1 to season 6"}}
+{"form": "u-relationships-031", "style": "terse", "q": "dating relationships s1-6", "spans": {"steps": ["dating"], "seasons": "s1-6"}}
+{"form": "u-relationships-031", "style": "reworded", "q": "Who courted whom before season 7?", "spans": {"steps": ["courted"], "seasons": "before season 7"}}
+{"form": "u-relationships-031", "style": "casual-names", "q": "who was seeing who in seasons one through six", "spans": {"steps": ["seeing"], "seasons": "seasons one through six"}}
+{"form": "u-relationships-031", "style": "free", "q": "All the dating that went on, seasons 1-6. Pairs, please.", "spans": {"steps": ["dating"], "seasons": "seasons 1-6"}}

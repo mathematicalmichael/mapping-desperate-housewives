@@ -1,0 +1,72 @@
+{"form": "u-hop-007", "style": "plain", "q": "Who were Gloria Hodge's victims?", "spans": {"people": ["Gloria Hodge"], "steps": ["victims"]}}
+{"form": "u-hop-007", "style": "chatty", "q": "ok so I knew Gloria Hodge was bad news from the minute she turned up, but who did she actually end up killing?", "spans": {"people": ["Gloria Hodge"], "steps": ["killing"]}}
+{"form": "u-hop-007", "style": "terse", "q": "people gloria hodge killed", "spans": {"people": ["gloria hodge"], "steps": ["killed"]}}
+{"form": "u-hop-007", "style": "reworded", "q": "Which characters lost their lives at the hands of Gloria Hodge?", "spans": {"people": ["Gloria Hodge"], "steps": ["lost their lives at the hands of"]}}
+{"form": "u-hop-007", "style": "casual-names", "q": "who did gloria kill?", "spans": {"people": ["gloria"], "steps": ["kill"]}}
+{"form": "u-hop-007", "style": "free", "q": "Tell me who Gloria Hodge did away with.", "spans": {"people": ["Gloria Hodge"], "steps": ["did away with"]}}
+{"form": "u-hop-020", "style": "plain", "q": "Who are Marisa Sanchez's relatives?", "spans": {"people": ["Marisa Sanchez"], "steps": ["relatives"]}}
+{"form": "u-hop-020", "style": "chatty", "q": "I'm trying to place Marisa Sanchez, she pops up and I can't remember who she belongs with. Who's she related to?", "spans": {"people": ["Marisa Sanchez"], "steps": ["related to"]}}
+{"form": "u-hop-020", "style": "terse", "q": "marisa sanchez family members", "spans": {"people": ["marisa sanchez"], "steps": ["family members"]}}
+{"form": "u-hop-020", "style": "reworded", "q": "To which characters is Marisa Sanchez tied by blood or marriage?", "spans": {"people": ["Marisa Sanchez"], "steps": ["tied by blood or marriage"]}}
+{"form": "u-hop-020", "style": "casual-names", "q": "who's in marisa's family", "spans": {"people": ["marisa"], "steps": ["family"]}}
+{"form": "u-hop-020", "style": "free", "q": "List the kin of Marisa Sanchez.", "spans": {"people": ["Marisa Sanchez"], "steps": ["kin"]}}
+{"form": "u-hop-046", "style": "plain", "q": "Who did Maria Scott marry?", "spans": {"people": ["Maria Scott"], "steps": ["marry"]}}
+{"form": "u-hop-046", "style": "chatty", "q": "quick question while I'm mid-episode: Maria Scott, who has she been married to over the years?", "spans": {"people": ["Maria Scott"], "steps": ["been married to"]}}
+{"form": "u-hop-046", "style": "terse", "q": "maria scott spouse", "spans": {"people": ["maria scott"], "steps": ["spouse"]}}
+{"form": "u-hop-046", "style": "reworded", "q": "With whom has Maria Scott been joined in marriage?", "spans": {"people": ["Maria Scott"], "steps": ["joined in marriage"]}}
+{"form": "u-hop-046", "style": "casual-names", "q": "Who is Maria married to?", "spans": {"people": ["Maria"], "steps": ["married to"]}}
+{"form": "u-hop-046", "style": "free", "q": "Maria Scott's husbands. Who are they?", "spans": {"people": ["Maria Scott"], "steps": ["husbands"]}}
+{"form": "u-hop-051", "style": "plain", "q": "Who are Matthew Applewhite's spouses?", "spans": {"people": ["Matthew Applewhite"], "steps": ["spouses"]}}
+{"form": "u-hop-051", "style": "chatty", "q": "this might be a silly one since he's so young, but did Matthew Applewhite ever get married to anybody, and if so who?", "spans": {"people": ["Matthew Applewhite"], "steps": ["get married to"]}}
+{"form": "u-hop-051", "style": "terse", "q": "matthew applewhite wife", "spans": {"people": ["matthew applewhite"], "steps": ["wife"]}}
+{"form": "u-hop-051", "style": "reworded", "q": "Which people have wed Matthew Applewhite?", "spans": {"people": ["Matthew Applewhite"], "steps": ["wed"]}}
+{"form": "u-hop-051", "style": "casual-names", "q": "who did matthew marry", "spans": {"people": ["matthew"], "steps": ["marry"]}}
+{"form": "u-hop-051", "style": "free", "q": "Name anyone Matthew Applewhite has tied the knot with.", "spans": {"people": ["Matthew Applewhite"], "steps": ["tied the knot with"]}}
+{"form": "u-hop-055", "style": "plain", "q": "Who is Orson Hodge friends with?", "spans": {"people": ["Orson Hodge"], "steps": ["friends with"]}}
+{"form": "u-hop-055", "style": "chatty", "q": "Orson Hodge always seemed like a bit of a loner to me, so I'm curious, does he have any actual friends and who are they?", "spans": {"people": ["Orson Hodge"], "steps": ["friends"]}}
+{"form": "u-hop-055", "style": "terse", "q": "orson hodge friends list", "spans": {"people": ["orson hodge"], "steps": ["friends"]}}
+{"form": "u-hop-055", "style": "reworded", "q": "Which characters count Orson Hodge as a friend?", "spans": {"people": ["Orson Hodge"], "steps": ["friend"]}}
+{"form": "u-hop-055", "style": "casual-names", "q": "who are dr. orson's buddies?", "spans": {"people": ["dr. orson"], "steps": ["buddies"]}}
+{"form": "u-hop-055", "style": "free", "q": "Show me Orson Hodge's pals.", "spans": {"people": ["Orson Hodge"], "steps": ["pals"]}}
+{"form": "u-hop-072", "style": "plain", "q": "Which characters are related to Gloria Hodge?", "spans": {"people": ["Gloria Hodge"], "steps": ["related to"]}}
+{"form": "u-hop-072", "style": "chatty", "q": "so Gloria Hodge shows up out of nowhere and I'm lost, who exactly are her relatives on the show?", "spans": {"people": ["Gloria Hodge"], "steps": ["relatives"]}}
+{"form": "u-hop-072", "style": "terse", "q": "gloria hodge family members", "spans": {"people": ["gloria hodge"], "steps": ["family members"]}}
+{"form": "u-hop-072", "style": "reworded", "q": "Which characters are kin to Gloria Hodge, whether by birth or by marriage?", "spans": {"people": ["Gloria Hodge"], "steps": ["kin to"]}}
+{"form": "u-hop-072", "style": "casual-names", "q": "gloria's family, who's in it?", "spans": {"people": ["gloria"], "steps": ["family"]}}
+{"form": "u-hop-072", "style": "free", "q": "Hey, look up Gloria Hodge and tell me everyone she's family with.", "spans": {"people": ["Gloria Hodge"], "steps": ["family with"]}}
+{"form": "u-hop-095", "style": "plain", "q": "Who are the mother and father of Beth Young?", "spans": {"people": ["Beth Young"], "steps": ["mother and father"]}}
+{"form": "u-hop-095", "style": "chatty", "q": "ok I missed a few episodes and now there's this Beth Young person, where does she come from? like who are her parents", "spans": {"people": ["Beth Young"], "steps": ["parents"]}}
+{"form": "u-hop-095", "style": "terse", "q": "beth young parents", "spans": {"people": ["beth young"], "steps": ["parents"]}}
+{"form": "u-hop-095", "style": "reworded", "q": "Which characters are parents to Beth Young, step-parents and adoptive ones included?", "spans": {"people": ["Beth Young"], "steps": ["parents to"]}}
+{"form": "u-hop-095", "style": "casual-names", "q": "who are beth's mom and dad", "spans": {"people": ["beth"], "steps": ["mom and dad"]}}
+{"form": "u-hop-095", "style": "free", "q": "Whose daughter is Beth Young?", "spans": {"people": ["Beth Young"], "steps": ["Whose daughter"]}}
+{"form": "u-hop-097", "style": "plain", "q": "Which relatives did Beth Young have in season 1?", "spans": {"people": ["Beth Young"], "steps": ["relatives"], "seasons": "season 1"}}
+{"form": "u-hop-097", "style": "chatty", "q": "so going only by season 1, does Beth Young have any family around and who would that be?", "spans": {"people": ["Beth Young"], "steps": ["family"], "seasons": "season 1"}}
+{"form": "u-hop-097", "style": "terse", "q": "beth young family s1", "spans": {"people": ["beth young"], "steps": ["family"], "seasons": "s1"}}
+{"form": "u-hop-097", "style": "reworded", "q": "During the first season, to whom was Beth Young related?", "spans": {"people": ["Beth Young"], "steps": ["related"], "seasons": "the first season"}}
+{"form": "u-hop-097", "style": "casual-names", "q": "who was beth related to in season one", "spans": {"people": ["beth"], "steps": ["related to"], "seasons": "season one"}}
+{"form": "u-hop-097", "style": "free", "q": "Season 1 only. Who counts as Beth Young's kin?", "spans": {"people": ["Beth Young"], "steps": ["kin"], "seasons": "Season 1"}}
+{"form": "u-hop-131", "style": "plain", "q": "Who made up Bree Van de Kamp's family in season 3?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["family"], "seasons": "season 3"}}
+{"form": "u-hop-131", "style": "chatty", "q": "we just started season 3 and my husband keeps asking who's who, so who are all of Bree Van de Kamp's relatives at that point?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["relatives"], "seasons": "season 3"}}
+{"form": "u-hop-131", "style": "terse", "q": "bree van de kamp relatives season 3", "spans": {"people": ["bree van de kamp"], "steps": ["relatives"], "seasons": "season 3"}}
+{"form": "u-hop-131", "style": "reworded", "q": "Which people was Bree Van de Kamp related to, by blood or by marriage, over the course of the third season?", "spans": {"people": ["Bree Van de Kamp"], "steps": ["related to"], "seasons": "the third season"}}
+{"form": "u-hop-131", "style": "casual-names", "q": "who is bree's family in s3", "spans": {"people": ["bree"], "steps": ["family"], "seasons": "s3"}}
+{"form": "u-hop-131", "style": "free", "q": "Give me Bree Van de Kamp's kin as of season three.", "spans": {"people": ["Bree Van de Kamp"], "steps": ["kin"], "seasons": "season three"}}
+{"form": "u-chain2-002", "style": "plain", "q": "From season 4 on, who are the children of the men Edie Britt married?", "spans": {"people": ["Edie Britt"], "steps": ["married", "children"], "seasons": "season 4 on"}}
+{"form": "u-chain2-002", "style": "chatty", "q": "so I'm into the later years now and Edie Britt's love life is a lot. counting seasons 4 through 8, who are her husbands' kids?", "spans": {"people": ["Edie Britt"], "steps": ["husbands", "kids"], "seasons": "seasons 4 through 8"}}
+{"form": "u-chain2-002", "style": "terse", "q": "edie britt spouses children s4-8", "spans": {"people": ["edie britt"], "steps": ["spouses", "children"], "seasons": "s4-8"}}
+{"form": "u-chain2-002", "style": "reworded", "q": "Which sons and daughters belong to anyone Edie Britt was wed to after season 3?", "spans": {"people": ["Edie Britt"], "steps": ["wed to", "sons and daughters"], "seasons": "after season 3"}}
+{"form": "u-chain2-002", "style": "casual-names", "q": "who are the kids of edie's husbands, season 4 onward?", "spans": {"people": ["edie"], "steps": ["husbands", "kids"], "seasons": "season 4 onward"}}
+{"form": "u-chain2-002", "style": "free", "q": "Edie Britt has had husbands. In seasons 4-8, what children did those husbands have?", "spans": {"people": ["Edie Britt"], "steps": ["husbands", "children"], "seasons": "seasons 4-8"}}
+{"form": "u-chain2-018", "style": "plain", "q": "Who have Gabrielle Solis's children been in conflict with?", "spans": {"people": ["Gabrielle Solis"], "steps": ["children", "in conflict with"]}}
+{"form": "u-chain2-018", "style": "chatty", "q": "random thought, the younger generation gets into it with people too, so who are the enemies of Gabrielle Solis's kids?", "spans": {"people": ["Gabrielle Solis"], "steps": ["kids", "enemies"]}}
+{"form": "u-chain2-018", "style": "terse", "q": "enemies of gabrielle solis children", "spans": {"people": ["gabrielle solis"], "steps": ["children", "enemies"]}}
+{"form": "u-chain2-018", "style": "reworded", "q": "Which characters were at odds with the daughters and sons of Gabrielle Solis?", "spans": {"people": ["Gabrielle Solis"], "steps": ["daughters and sons", "at odds with"]}}
+{"form": "u-chain2-018", "style": "casual-names", "q": "who are gaby's kids' enemies?", "spans": {"people": ["gaby"], "steps": ["kids", "enemies"]}}
+{"form": "u-chain2-018", "style": "free", "q": "Gabrielle Solis is a mom. Who had it in for her children?", "spans": {"people": ["Gabrielle Solis"], "steps": ["children", "had it in for"]}}
+{"form": "u-chain2-023", "style": "plain", "q": "Who were the people Susan Mayer dated married to?", "spans": {"people": ["Susan Mayer"], "steps": ["dated", "married to"]}}
+{"form": "u-chain2-023", "style": "chatty", "q": "ok so Susan Mayer has gone out with a fair few guys, and I'm wondering who those guys have been married to at one time or another?", "spans": {"people": ["Susan Mayer"], "steps": ["gone out with", "been married to"]}}
+{"form": "u-chain2-023", "style": "terse", "q": "susan mayer boyfriends spouses", "spans": {"people": ["susan mayer"], "steps": ["boyfriends", "spouses"]}}
+{"form": "u-chain2-023", "style": "reworded", "q": "Which people have been wed to someone who was once in a dating relationship with Susan Mayer?", "spans": {"people": ["Susan Mayer"], "steps": ["in a dating relationship with", "wed to"]}}
+{"form": "u-chain2-023", "style": "casual-names", "q": "who have susie's boyfriends been married to", "spans": {"people": ["susie"], "steps": ["boyfriends", "been married to"]}}
+{"form": "u-chain2-023", "style": "free", "q": "Think of everybody Susan Mayer dated. Now tell me their husbands and wives.", "spans": {"people": ["Susan Mayer"], "steps": ["dated", "husbands and wives"]}}

@@ -1,0 +1,72 @@
+{"form": "u-common-032", "style": "plain", "q": "Who is friends with all three of Edie Britt, Andrew Van de Kamp and Renee Perry?", "spans": {"people": ["Edie Britt", "Andrew Van de Kamp", "Renee Perry"], "steps": ["friends"], "cue": "all three"}}
+{"form": "u-common-032", "style": "chatty", "q": "random trio, I know, but which people were friends of Edie Britt, friends of Andrew Van de Kamp and friends of Renee Perry too?", "spans": {"people": ["Edie Britt", "Andrew Van de Kamp", "Renee Perry"], "steps": ["friends"], "cue": "too"}}
+{"form": "u-common-032", "style": "terse", "q": "edie britt andrew van de kamp renee perry mutual friends", "spans": {"people": ["edie britt", "andrew van de kamp", "renee perry"], "steps": ["friends"], "cue": "mutual"}}
+{"form": "u-common-032", "style": "reworded", "q": "Which characters were befriended by each of Edie Britt, Andrew Van de Kamp and Renee Perry?", "spans": {"people": ["Edie Britt", "Andrew Van de Kamp", "Renee Perry"], "steps": ["befriended by"], "cue": "each of"}}
+{"form": "u-common-032", "style": "casual-names", "q": "what friends do edie, andrew and renee have in common", "spans": {"people": ["edie", "andrew", "renee"], "steps": ["friends"], "cue": "in common"}}
+{"form": "u-common-032", "style": "free", "q": "Edie Britt, Andrew Van de Kamp, Renee Perry. Three lists of pals. Who is on every one?", "spans": {"people": ["Edie Britt", "Andrew Van de Kamp", "Renee Perry"], "steps": ["pals"], "cue": "every one"}}
+{"form": "u-common-057", "style": "plain", "q": "Which people have a relationship with Katherine Mayfair and with Adam Mayfair too?", "spans": {"people": ["Katherine Mayfair", "Adam Mayfair"], "cue": "too"}}
+{"form": "u-common-057", "style": "chatty", "q": "they were a couple so there must be loads, but who is tied in some way to both Katherine Mayfair and Adam Mayfair?", "spans": {"people": ["Katherine Mayfair", "Adam Mayfair"], "cue": "both"}}
+{"form": "u-common-057", "style": "terse", "q": "katherine mayfair adam mayfair common connections", "spans": {"people": ["katherine mayfair", "adam mayfair"], "cue": "common"}}
+{"form": "u-common-057", "style": "reworded", "q": "Which characters figure in the lives of Katherine Mayfair and Adam Mayfair alike?", "spans": {"people": ["Katherine Mayfair", "Adam Mayfair"], "cue": "alike"}}
+{"form": "u-common-057", "style": "casual-names", "q": "who do kathy and dr. mayfair have in common", "spans": {"people": ["kathy", "dr. mayfair"], "cue": "in common"}}
+{"form": "u-common-057", "style": "free", "q": "Take everyone linked to Katherine Mayfair. Take everyone linked to Adam Mayfair. Who appears twice?", "spans": {"people": ["Katherine Mayfair", "Adam Mayfair"], "cue": "appears twice"}}
+{"form": "u-common-060", "style": "plain", "q": "Who is connected to Ana Solis and Lynette Scavo both?", "spans": {"people": ["Ana Solis", "Lynette Scavo"], "cue": "both"}}
+{"form": "u-common-060", "style": "chatty", "q": "I can't think of a scene with the two of them, so who has ties to Ana Solis and to Lynette Scavo as well?", "spans": {"people": ["Ana Solis", "Lynette Scavo"], "cue": "as well"}}
+{"form": "u-common-060", "style": "terse", "q": "ana solis lynette scavo mutual connections", "spans": {"people": ["ana solis", "lynette scavo"], "cue": "mutual"}}
+{"form": "u-common-060", "style": "reworded", "q": "Which characters have some relationship with each of Ana Solis and Lynette Scavo?", "spans": {"people": ["Ana Solis", "Lynette Scavo"], "cue": "each of"}}
+{"form": "u-common-060", "style": "casual-names", "q": "who do ana and mrs. scavo share", "spans": {"people": ["ana", "mrs. scavo"], "cue": "share"}}
+{"form": "u-common-060", "style": "free", "q": "Ana Solis's relationships and Lynette Scavo's relationships: give me the ones in common.", "spans": {"people": ["Ana Solis", "Lynette Scavo"], "cue": "in common"}}
+{"form": "u-common-083", "style": "plain", "q": "Which work contacts do Eddie Orlofsky and Karl Mayer share?", "spans": {"people": ["Eddie Orlofsky", "Karl Mayer"], "steps": ["work contacts"], "cue": "share"}}
+{"form": "u-common-083", "style": "chatty", "q": "a troubled kid and a divorce lawyer, of all people, so who was connected through work to Eddie Orlofsky and to Karl Mayer too?", "spans": {"people": ["Eddie Orlofsky", "Karl Mayer"], "steps": ["connected through work"], "cue": "too"}}
+{"form": "u-common-083", "style": "terse", "q": "eddie orlofsky karl mayer work relationships in common", "spans": {"people": ["eddie orlofsky", "karl mayer"], "steps": ["work relationships"], "cue": "in common"}}
+{"form": "u-common-083", "style": "reworded", "q": "Which characters served as boss, employee, colleague or professional to Eddie Orlofsky and Karl Mayer alike?", "spans": {"people": ["Eddie Orlofsky", "Karl Mayer"], "steps": ["boss, employee, colleague or professional"], "cue": "alike"}}
+{"form": "u-common-083", "style": "casual-names", "q": "who did eddie and karl both deal with at work", "spans": {"people": ["eddie", "karl"], "steps": ["deal with at work"], "cue": "both"}}
+{"form": "u-common-083", "style": "free", "q": "Eddie Orlofsky's professional dealings, Karl Mayer's professional dealings: which names are on the one list and the other?", "spans": {"people": ["Eddie Orlofsky", "Karl Mayer"], "steps": ["professional dealings"], "cue": "on the one list and the other"}}
+{"form": "u-pair-005", "style": "plain", "q": "What is the relationship between Chuck Vance and Orson Hodge?", "spans": {"people": ["Chuck Vance", "Orson Hodge"]}}
+{"form": "u-pair-005", "style": "chatty", "q": "I didn't think these two had much to do with each other, so what's on record between Chuck Vance and Orson Hodge?", "spans": {"people": ["Chuck Vance", "Orson Hodge"]}}
+{"form": "u-pair-005", "style": "terse", "q": "chuck vance orson hodge connection", "spans": {"people": ["chuck vance", "orson hodge"]}}
+{"form": "u-pair-005", "style": "reworded", "q": "In what manner are Chuck Vance and Orson Hodge linked?", "spans": {"people": ["Chuck Vance", "Orson Hodge"]}}
+{"form": "u-pair-005", "style": "casual-names", "q": "how are detective vance and orson connected", "spans": {"people": ["detective vance", "orson"]}}
+{"form": "u-pair-005", "style": "free", "q": "Orson Hodge and Chuck Vance. What's between them?", "spans": {"people": ["Chuck Vance", "Orson Hodge"]}}
+{"form": "u-pair-040", "style": "plain", "q": "What are Preston Scavo and Eddie Orlofsky to each other?", "spans": {"people": ["Preston Scavo", "Eddie Orlofsky"]}}
+{"form": "u-pair-040", "style": "chatty", "q": "they're in a lot of scenes together, so what would you call the link between Preston Scavo and Eddie Orlofsky?", "spans": {"people": ["Preston Scavo", "Eddie Orlofsky"]}}
+{"form": "u-pair-040", "style": "terse", "q": "preston scavo eddie orlofsky how related", "spans": {"people": ["preston scavo", "eddie orlofsky"]}}
+{"form": "u-pair-040", "style": "reworded", "q": "Which relationships are recorded between Preston Scavo and Eddie Orlofsky?", "spans": {"people": ["Preston Scavo", "Eddie Orlofsky"]}}
+{"form": "u-pair-040", "style": "casual-names", "q": "preston and eddie, what's their connection", "spans": {"people": ["preston", "eddie"]}}
+{"form": "u-pair-040", "style": "free", "q": "Look up Preston Scavo together with Eddie Orlofsky and show me how they connect.", "spans": {"people": ["Preston Scavo", "Eddie Orlofsky"]}}
+{"form": "u-pair-048", "style": "plain", "q": "How do Carlos Solis and Bree Van de Kamp relate to each other?", "spans": {"people": ["Carlos Solis", "Bree Van de Kamp"]}}
+{"form": "u-pair-048", "style": "chatty", "q": "their dynamic shifts a lot over time, so what are all the ways Carlos Solis and Bree Van de Kamp are connected?", "spans": {"people": ["Carlos Solis", "Bree Van de Kamp"]}}
+{"form": "u-pair-048", "style": "terse", "q": "carlos solis bree van de kamp relationship", "spans": {"people": ["carlos solis", "bree van de kamp"]}}
+{"form": "u-pair-048", "style": "reworded", "q": "What ties, of any kind, exist between Carlos Solis and Bree Van de Kamp?", "spans": {"people": ["Carlos Solis", "Bree Van de Kamp"]}}
+{"form": "u-pair-048", "style": "casual-names", "q": "what's going on between carlos and bree", "spans": {"people": ["carlos", "bree"]}}
+{"form": "u-pair-048", "style": "free", "q": "Describe Carlos Solis's relationship with Bree Van de Kamp, everything on record.", "spans": {"people": ["Carlos Solis", "Bree Van de Kamp"]}}
+{"form": "u-pair-051", "style": "plain", "q": "What was the relationship between Paige Scavo and Lynette Scavo in season 5?", "spans": {"people": ["Paige Scavo", "Lynette Scavo"], "seasons": "season 5"}}
+{"form": "u-pair-051", "style": "chatty", "q": "timeline check, as of season 5 what link is there between Paige Scavo and Lynette Scavo, if there's one at all?", "spans": {"people": ["Paige Scavo", "Lynette Scavo"], "seasons": "season 5"}}
+{"form": "u-pair-051", "style": "terse", "q": "paige scavo lynette scavo connection s5", "spans": {"people": ["paige scavo", "lynette scavo"], "seasons": "s5"}}
+{"form": "u-pair-051", "style": "reworded", "q": "During the fifth season, in what way was Paige Scavo tied to Lynette Scavo?", "spans": {"people": ["Paige Scavo", "Lynette Scavo"], "seasons": "the fifth season"}}
+{"form": "u-pair-051", "style": "casual-names", "q": "how are paige and lynette related in season five", "spans": {"people": ["paige", "lynette"], "seasons": "season five"}}
+{"form": "u-pair-051", "style": "free", "q": "Season 5 only. Paige Scavo and Lynette Scavo: what's on record between them?", "spans": {"people": ["Paige Scavo", "Lynette Scavo"], "seasons": "Season 5"}}
+{"form": "u-pair-055", "style": "plain", "q": "How were Grace Sanchez and Carmen Sanchez connected in seasons 1 and 2?", "spans": {"people": ["Grace Sanchez", "Carmen Sanchez"], "seasons": "seasons 1 and 2"}}
+{"form": "u-pair-055", "style": "chatty", "q": "I know they turn up much later, but going by the first two seasons, what's the relationship between Grace Sanchez and Carmen Sanchez?", "spans": {"people": ["Grace Sanchez", "Carmen Sanchez"], "seasons": "the first two seasons"}}
+{"form": "u-pair-055", "style": "terse", "q": "grace sanchez carmen sanchez relationship s1-2", "spans": {"people": ["grace sanchez", "carmen sanchez"], "seasons": "s1-2"}}
+{"form": "u-pair-055", "style": "reworded", "q": "Before season 3, what linked Grace Sanchez with Carmen Sanchez?", "spans": {"people": ["Grace Sanchez", "Carmen Sanchez"], "seasons": "Before season 3"}}
+{"form": "u-pair-055", "style": "casual-names", "q": "what's grace to carmen in seasons 1-2", "spans": {"people": ["grace", "carmen"], "seasons": "seasons 1-2"}}
+{"form": "u-pair-055", "style": "free", "q": "Grace Sanchez, Carmen Sanchez, seasons one and two. How do they connect?", "spans": {"people": ["Grace Sanchez", "Carmen Sanchez"], "seasons": "seasons one and two"}}
+{"form": "u-pair-068", "style": "plain", "q": "How does Mitzi Kinsky know Susan Mayer?", "spans": {"people": ["Mitzi Kinsky", "Susan Mayer"]}}
+{"form": "u-pair-068", "style": "chatty", "q": "she's the grumpy one from down the road as I recall, so what's Mitzi Kinsky's connection to Susan Mayer?", "spans": {"people": ["Mitzi Kinsky", "Susan Mayer"]}}
+{"form": "u-pair-068", "style": "terse", "q": "mitzi kinsky susan mayer link", "spans": {"people": ["mitzi kinsky", "susan mayer"]}}
+{"form": "u-pair-068", "style": "reworded", "q": "What is the nature of the tie between Mitzi Kinsky and Susan Mayer?", "spans": {"people": ["Mitzi Kinsky", "Susan Mayer"]}}
+{"form": "u-pair-068", "style": "casual-names", "q": "how are mrs. kinsky and susie connected", "spans": {"people": ["mrs. kinsky", "susie"]}}
+{"form": "u-pair-068", "style": "free", "q": "Susan Mayer and Mitzi Kinsky: spell out the relationship.", "spans": {"people": ["Mitzi Kinsky", "Susan Mayer"]}}
+{"form": "u-pair-075", "style": "plain", "q": "What is the connection between Libby Collins and Gabrielle Solis?", "spans": {"people": ["Libby Collins", "Gabrielle Solis"]}}
+{"form": "u-pair-075", "style": "chatty", "q": "I only vaguely remember her from the adoption plot, so how exactly are Libby Collins and Gabrielle Solis linked?", "spans": {"people": ["Libby Collins", "Gabrielle Solis"]}}
+{"form": "u-pair-075", "style": "terse", "q": "libby collins gabrielle solis how connected", "spans": {"people": ["libby collins", "gabrielle solis"]}}
+{"form": "u-pair-075", "style": "reworded", "q": "By what relationships is Libby Collins bound to Gabrielle Solis?", "spans": {"people": ["Libby Collins", "Gabrielle Solis"]}}
+{"form": "u-pair-075", "style": "casual-names", "q": "what's the story with libby and gaby", "spans": {"people": ["libby", "gaby"]}}
+{"form": "u-pair-075", "style": "free", "q": "Tell me what Gabrielle Solis and Libby Collins have to do with one another.", "spans": {"people": ["Libby Collins", "Gabrielle Solis"]}}
+{"form": "u-pair-078", "style": "plain", "q": "How are Dave Williams and Paige Dash related?", "spans": {"people": ["Dave Williams", "Paige Dash"]}}
+{"form": "u-pair-078", "style": "chatty", "q": "her name only comes up a few times, so remind me what Paige Dash was to Dave Williams?", "spans": {"people": ["Dave Williams", "Paige Dash"]}}
+{"form": "u-pair-078", "style": "terse", "q": "dave williams paige dash relationship", "spans": {"people": ["dave williams", "paige dash"]}}
+{"form": "u-pair-078", "style": "reworded", "q": "What relationship does the record show between Dave Williams and Paige Dash?", "spans": {"people": ["Dave Williams", "Paige Dash"]}}
+{"form": "u-pair-078", "style": "casual-names", "q": "how's david dash connected to paige dash", "spans": {"people": ["david dash", "paige dash"]}}
+{"form": "u-pair-078", "style": "free", "q": "Dave Williams. Paige Dash. Connection?", "spans": {"people": ["Dave Williams", "Paige Dash"]}}
