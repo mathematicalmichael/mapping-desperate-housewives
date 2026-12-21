@@ -704,6 +704,12 @@ function chainAt(toks: Tok[], at: Thing): { steps: string[]; used: Set<number> }
     s = clause;
     return true;
   };
+  // "friends of bree van de kamp ex-spouses": in words with no verb to make a sentence of
+  // them, a kind word that names people straight after the name is the name's, as with
+  // "'s", and "of" takes the whole of it.
+  const after = toks[e]?.kind ? phraseAt(toks, e) : undefined;
+  if (!open && toks[s]!.inMention && toks[s - 1]?.word === "of" && after && namesPeople(after.text) && !toks[e - 1]!.comma
+    && !toks.some((t) => !t.inMention && !t.kind && (AUXILIARY.has(t.word) || QUESTION_WORDS.has(t.word)))) open = true;
   // "the person that killed her": after a clause's kind word, "her" is not a possessive.
   if (open && at.either && clauseBefore()) open = false;
   for (;;) {

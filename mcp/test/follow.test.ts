@@ -468,6 +468,13 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["Gus has had a boss or two. Show me whoever they were the parent of.", form({ start: "Gus", steps: "boss, children" })],
     ["who killed the people Ada Vale was a mother to", form({ start: "Ada Vale", steps: "children, killed by" })],
     ["who are the kids of someone Gus was an employee of", form({ start: "Gus", steps: "boss, kids" })],
+    // words with no verb: a kind word that names people straight after the name is the
+    // name's, and "of" takes the whole of it
+    ["friends of ada vale kids", form({ start: "Ada Vale", steps: "kids, friends" })],
+    ["killers of fay brook employees", form({ start: "Fay Brook", steps: "employees, killers" })],
+    ["kids of friends of gus bosses", form({ start: "Gus", steps: "bosses, friends, kids" })],
+    // with a verb or a question word the words are a sentence, and are read in its order
+    ["who are the friends of Ada Vale kids", form({ start: "Ada Vale", steps: "friends, kids" })],
     // a clause with two auxiliaries is a step as one with one is
     ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
     ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],

@@ -3291,6 +3291,9 @@
       s = clause;
       return true;
     };
+    const after = toks[e]?.kind ? phraseAt2(toks, e) : undefined;
+    if (!open && toks[s].inMention && toks[s - 1]?.word === "of" && after && namesPeople(after.text) && !toks[e - 1].comma && !toks.some((t) => !t.inMention && !t.kind && (AUXILIARY.has(t.word) || QUESTION_WORDS.has(t.word))))
+      open = true;
     if (open && at.either && clauseBefore())
       open = false;
     for (;; ) {
