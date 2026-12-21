@@ -501,6 +501,8 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     // "any housewife", "some housewife": one of the group, whichever
     ["list the people any housewife had an affair with", form({ start: "housewife", steps: "affair" })],
     ["name everyone some housewife has hired", form({ start: "housewife", steps: "employees" })],
+    // after one kind of it, the word for the whole type adds nothing
+    ["show me everyone the housewives worked for at a job", form({ start: "housewife", steps: "boss" })],
     // schema: two more ways of saying whose orders someone works under
     ["who had a job under Fay Brook", [{ name: "relationships_of", arguments: { character: "Fay Brook", kind: "employees" } }]],
     ["who took orders from the most people", form({ steps: "boss", show: "rank" })],

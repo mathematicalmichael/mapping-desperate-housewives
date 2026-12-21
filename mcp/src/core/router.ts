@@ -1366,7 +1366,11 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   const last = said && (ownRole(toks, said, span) ? otherEnd(said.text) : sided(toks, said.text, span, said.start));
   // A role said of the group itself that has no other end to ask for ("is anyone's wife").
   if (said && last === undefined) return undefined;
-  const steps = last && (cue || chain.steps.length) ? [...chain.steps, last] : chain.steps;
+  // "whoever a villain reported to at work": after one kind of it, the word for the whole
+  // type adds nothing.
+  const [stepKind, saidKind] = [toKind(chain.steps[chain.steps.length - 1] ?? ""), said ? toKind(said.text) : undefined];
+  const whole = !!stepKind?.kinds && !!saidKind && !saidKind.kinds && stepKind.type === saidKind.type;
+  const steps = last && !whole && (cue || chain.steps.length) ? [...chain.steps, last] : chain.steps;
   const anyWord = toks.some((t) => !t.inMention && !t.kind && !!t.word && !isStopword(t.word) && toKind(t.core) === null);
 
   // "whose employees have the villains been", "everyone whose boss was a housewife":

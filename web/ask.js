@@ -3844,7 +3844,9 @@
     const last = said && (ownRole(toks, said, span) ? otherEnd2(said.text) : sided(toks, said.text, span, said.start));
     if (said && last === undefined)
       return;
-    const steps = last && (cue || chain.steps.length) ? [...chain.steps, last] : chain.steps;
+    const [stepKind, saidKind] = [toKind(chain.steps[chain.steps.length - 1] ?? ""), said ? toKind(said.text) : undefined];
+    const whole = !!stepKind?.kinds && !!saidKind && !saidKind.kinds && stepKind.type === saidKind.type;
+    const steps = last && !whole && (cue || chain.steps.length) ? [...chain.steps, last] : chain.steps;
     const anyWord = toks.some((t) => !t.inMention && !t.kind && !!t.word && !isStopword(t.word) && toKind(t.core) === null);
     const who = opens >= 0 && (["who", "whom"].includes(toks[opens].word) || SPOKEN_OF.has(toks[opens + 1]?.word ?? "") || toks[opens].word === "whose" && said?.start === opens + 1);
     const asksFor = (s) => {

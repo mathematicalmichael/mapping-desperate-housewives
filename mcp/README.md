@@ -326,6 +326,7 @@ Such a word is the group when it is a possessive, follows "which", is what "of" 
 "The show's villains", "the series' leading women": whose they are in that sense narrows nothing, and the words are passed over as an article is.
 A group word that leads the question is what is asked for ("villains who never married") unless the word that asks comes after the kind said of it: "the villains were killed by which characters", "neighbors dated who".
 "Any housewife" and "some villain" are the group, as "a housewife" is.
+After one kind of a type, the word for the whole type adds nothing: "everyone the housewives answered to at a job" asks for their bosses.
 With no one named, "them" and "they" stand for the group word said last before them ("the show had scary villains, so which of them killed the most people").
 The group is looked for after the word that opens the question first, and the kind asked about is the first one said after that word.
 "Romance isn't what they are known for, but which of them ..." opens at "which" (see below for where a question opens).
