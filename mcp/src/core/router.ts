@@ -716,6 +716,12 @@ function chainAt(toks: Tok[], at: Thing): { steps: string[]; used: Set<number> }
         continue;
       }
     }
+    // "one of Bree's kids", "any of them": some of the people is still the people, and
+    // what is said of the one is said of them ("whoever dated one of Bree's kids").
+    if (s >= 2 && plain(toks[s - 1]) && toks[s - 1]!.word === "of" && plain(toks[s - 2]) && QUANTIFIERS.has(toks[s - 2]!.word) && !toks[s - 2]!.comma) {
+      s -= 2;
+      continue;
+    }
     if (clauseBefore()) continue;
     // "the enemies of ...": the one step that ends just before "of" ("the ex husbands of",
     // not "married friends of").

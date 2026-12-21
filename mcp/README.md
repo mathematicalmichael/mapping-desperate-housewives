@@ -283,6 +283,7 @@ The rules read a question into the form by a closed set of signs (`formCall` in 
 | a possessive on a kind word, or "of" | a chain | "Bree's husband's enemies", "the kids of Paul's victims" |
 | a person word with a kind word in its clause | a step | "the people Bree has been married to", "whoever killed Rex", "someone employed by Gaby" |
 | a noun for people in the place of the person word | the same step: the graph records no sex, so the noun narrows nothing | "the men Susan was married to", "the guys Gaby had affairs with", "the folks Paul worked with" |
+| "one of", "any of", "some of" before the people a step reached | still those people, and what is said of the one is a step from them | "who dated someone who worked for one of Bree's kids", "whoever killed any of them" |
 | a verb beside a chain | one more step, its side taken from word order | "who killed Bree's husband", "who does Gaby's husband work for" |
 | a name first, then kind words, and no verb to make a sentence | the kind words are steps in order | "tom scavo spouse children" |
 | "he", "she", "him", "his", "her", after the name | the person named, and steps hang on it as on the name | "Besides Carlos himself, who are the parents of his children" |

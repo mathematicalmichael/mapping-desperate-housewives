@@ -421,6 +421,11 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["who has a boss who was friends with Ben Vale", form({ start: "Ben Vale", steps: "friends, employees" })],
     ["which people had a friend that Ada Vale divorced", form({ start: "Ada Vale", steps: "divorced, friend" })],
     ["who has a parent that killed Ada Vale", form({ start: "Ada Vale", steps: "killed by, children" })],
+    // "one of", "any of": some of the people is still the people
+    ["who dated someone who worked for one of Ada Vale's kids", form({ start: "Ada Vale", steps: "kids, employees, dated" })],
+    ["who killed one of Fay Brook's employees", form({ start: "Fay Brook", steps: "employees, killed by" })],
+    ["the friends of anyone married to any of Gus's bosses", form({ start: "Gus", steps: "bosses, married, friends" })],
+    ["Ada Vale has kids. who hired one of them?", form({ start: "Ada Vale", steps: "kids, boss" })],
     // a clause with two auxiliaries is a step as one with one is
     ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
     ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
