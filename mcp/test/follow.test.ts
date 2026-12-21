@@ -124,6 +124,15 @@ describe("follow_relationships", () => {
     expect(one.misread).toEqual(["start"]);
   });
 
+  test("two people and no kind: the result names the other reading, the tie between the two", () => {
+    const tie = (r: ReturnType<typeof follow>) => r.notes.some((n) => n.includes("connection_between"));
+    expect(tie(follow({ start: "Ada and Fay", show: "common" }))).toBe(true);
+    // With a kind named, or more than two people, or a group, only one reading fits.
+    expect(tie(follow({ start: "Ada and Fay", steps: "married", show: "common" }))).toBe(false);
+    expect(tie(follow({ start: "Ada, Fay, Cal", show: "common" }))).toBe(false);
+    expect(tie(follow({ start: "housewives", show: "common" }))).toBe(false);
+  });
+
   test("none gives the start members who reach no one, and says what that means", () => {
     const r = follow({ steps: "any", show: "none" });
     expect(r.answer).toEqual({ none: ["hal"] });

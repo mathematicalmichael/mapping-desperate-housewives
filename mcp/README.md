@@ -153,6 +153,7 @@ What it means:
   **`count`** gives how many distinct people, one number per start member, zeros included.
   **`rank`** orders the start members by that number, largest first, ties by name, zeros left out.
   **`common`** gives the people every start member reaches.
+  For two people and no steps it adds a note that names the other reading of such a question, the tie between the two, and the tool that answers it ("what relationship do Bree and Susan share" fits both).
   **`none`** gives the start members who reach no one, and says that this means nothing is recorded, not that it did not happen.
 - **With no steps**, `list` gives the start members and `count` how many there are; `rank`, `common` and `none` use `any`.
 - A relationship with no evidence stays in and stays flagged as unverified.
