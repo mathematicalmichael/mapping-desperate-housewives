@@ -8,6 +8,8 @@
 //                      [--questions FILE]       other questions in the same form, such as
 //                                               eval/questions.typos-words.jsonl
 //                      [--rules-only]           no model: the rules' scores on those questions
+//                      [--answers FILE]         in place of --weights: the model's answers as an
+//                                               earlier run kept them (it prints where)
 //
 // Four ways of answering are scored on the same questions:
 //
@@ -57,7 +59,8 @@ if (process.argv.includes("--worker")) {
 
 const rulesOnly = process.argv.includes("--rules-only");
 const weights = arg("--weights") ?? "";
-if (!rulesOnly && !existsSync(weights)) throw new Error("--weights takes a .cact file");
+const answers = arg("--answers");
+if (!rulesOnly && !answers && !existsSync(weights)) throw new Error("--weights takes a .cact file");
 const tools = JSON.parse(readFileSync(arg("--tools") ?? join(import.meta.dir, "out", "closed.tools.json"), "utf8")) as unknown[];
 const split = arg("--split") ?? "dev";
 const jobs = Number(arg("--jobs") ?? 3);
@@ -72,13 +75,14 @@ const kg = loadFromDisk();
 
 const dir = join(import.meta.dir, "out", "cache");
 mkdirSync(dir, { recursive: true });
-const key = rulesOnly ? "none" : Bun.hash(Buffer.concat([readFileSync(weights), Buffer.from(JSON.stringify([tools, maxNew]))])).toString(36);
-const fileOf = (held: boolean) => join(dir, `${key}${held ? `.${HELD_OUT}` : ""}.json`);
+const key = rulesOnly || answers ? "none" : Bun.hash(Buffer.concat([readFileSync(weights), Buffer.from(JSON.stringify([tools, maxNew]))])).toString(36);
+const fileOf = (held: boolean) => (answers ? (held ? answers.replace(/\.json$/, `.${HELD_OUT}.json`) : answers) : join(dir, `${key}${held ? `.${HELD_OUT}` : ""}.json`));
 const cache = new Map<boolean, Record<string, Withheld>>();
 for (const held of [false, true]) cache.set(held, existsSync(fileOf(held)) ? JSON.parse(readFileSync(fileOf(held), "utf8")) : {});
 const heldOut = (row: Row) => row.split === HELD_OUT;
 
 const missing = rulesOnly ? [] : selected.filter((r) => !cache.get(heldOut(r))![r.q]);
+if (missing.length && answers) throw new Error(`${answers} has no answer for ${missing.length} of these questions`);
 if (missing.length) {
   const n = Math.max(1, Math.min(jobs, Math.ceil(missing.length / 20)));
   console.error(`Asking the model ${missing.length} questions in ${n} process${n === 1 ? "" : "es"}…`);
@@ -155,5 +159,6 @@ for (const s of splits) {
     }
   }
 }
+if (!rulesOnly) console.log(`\nThe model's answers are kept in ${fileOf(false)}.`);
 console.log(`\nThe engine withheld the call on ${withheld} questions (taken anyway), and failed on ${failed}.`);
 if (splits.includes(HELD_OUT)) console.log(`The ${HELD_OUT} split is held out: only its totals are shown.`);
