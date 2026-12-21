@@ -398,6 +398,19 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["who was at odds with anyone who carried on an affair with Ada", form({ start: "Ada Vale", steps: "affair, at odds with" })],
     ["the kids of anyone who was carrying on a feud with Fay", form({ start: "Fay Brook", steps: "feud, kids" })],
     ["who is friends with the people Ada has been carrying on an affair with", form({ start: "Ada Vale", steps: "affair, friends" })],
+    // a demonstrative with a noun for people stands for the people a sentence spoke of
+    ["Gus worked for somebody. Who did that somebody kill?", form({ start: "Gus", steps: "boss, victims" })],
+    ["Ben Vale was killed by someone. Who are that someone's kids?", form({ start: "Ben Vale", steps: "killed by, kids" })],
+    ["Fay hired people, and who else were those same people working for?", form({ start: "Fay Brook", steps: "employees, boss" })],
+    ["Ada dated someone, and that someone had enemies, so who are those other people friends with?", form({ start: "Ada Vale", steps: "dated, enemies, friends" })],
+    // a kind word said with one: the word that takes its kind from what was said, and the
+    // whole type the step is a kind of
+    ["Ada had affairs. Who have those partners been married to?", form({ start: "Ada Vale", steps: "affairs, married" })],
+    ["Ada had affairs; who are those lovers' kids?", form({ start: "Ada Vale", steps: "affairs, kids" })],
+    // "the" with the kind word of the step just taken
+    ["Ada has kids. Those kids have friends. Who are the friends' bosses?", form({ start: "Ada Vale", steps: "kids, friends, bosses" })],
+    // not where someone else's follows: those are further people
+    ["Ada has kids, those kids have parents, so who are the children those parents have?", form({ start: "Ada Vale", steps: "kids, parents, children" })],
     // a clause with two auxiliaries is a step as one with one is
     ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
     ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],

@@ -940,18 +940,38 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
     const [ka, kb] = [toKind(a), toKind(b)];
     return !!ka && !!kb && ka.type === kb.type && String(ka.kinds) === String(kb.kinds) && ka.side === kb.side && String(ka.must) === String(kb.must);
   };
+  /** May a kind word said with a demonstrative stand for the people a step reached? When
+   *  it asks for the same people ("had bosses ... those bosses"); when it takes its kind
+   *  from what was said ("had affairs ... those partners"); and when it names the whole
+   *  type the step is a kind of ("had affairs ... those lovers"). */
+  const refersTo = (step: string, ref: string): boolean => {
+    if (samePeople(step, ref) || (takesKindBefore(ref) && toKind(ref) === undefined)) return true;
+    const [ks, kr] = [toKind(step), toKind(ref)];
+    return !!ks && !!kr && ks.type === kr.type && !kr.kinds && !!ks.kinds;
+  };
   /** The words from `from` on that stand for the people the steps so far have reached:
    *  "they", "them", "their"; "those people"; and a kind word said again, "those bosses",
    *  "that killer", which has to be the kind of the step before it. */
-  const references = (from: number): { thing: Thing; kind?: string }[] => {
-    const out: { thing: Thing; kind?: string }[] = [];
+  const references = (from: number): { thing: Thing; kind?: string; definite?: boolean }[] => {
+    const out: { thing: Thing; kind?: string; definite?: boolean }[] = [];
     for (let i = from; i < toks.length; i++) {
       const [t, next] = [toks[i]!, toks[i + 1]];
       if (t.kind || t.inMention) continue;
       if (THEY.has(t.word)) out.push({ thing: { start: i, end: i + 1, possessive: THEY.get(t.word)! } });
+      // "the bosses' kids", "the bosses were friends with": the article, where the kind
+      // word is the one the step before it was taken by.
+      const the = t.word === "the" && next?.kind ? phrases.find((p) => p.start === i + 1) : undefined;
+      // Not where someone else's follows ("the children those parents have"): those are
+      // further people.
+      const further = toks[the?.end ?? 0];
+      if (the && namesPeople(the.text) && !(further && (further.inMention || (!further.kind && (DEMONSTRATIVES.has(further.word) || THEY.has(further.word) || PRONOUNS.has(further.word))))))
+        out.push({ thing: { start: i, end: the.end, possessive: the.possessive }, kind: the.text, definite: true });
       if (!DEMONSTRATIVES.has(t.word) || !next || next.inMention) continue;
-      if (!next.kind && SPOKEN_OF.has(next.word)) out.push({ thing: { start: i, end: i + 2, possessive: next.possessive } });
-      const said = next.kind ? phrases.find((p) => p.start === i + 1) : undefined;
+      // "those people", "that someone", "those same guys", "those other people": a noun
+      // for people.
+      const noun = !next.kind && ["same", "other"].includes(next.word) ? i + 2 : i + 1;
+      if (toks[noun] && !toks[noun]!.kind && !toks[noun]!.inMention && HEADS.has(toks[noun]!.word)) out.push({ thing: { start: i, end: noun + 1, possessive: toks[noun]!.possessive } });
+      const said = toks[noun]?.kind ? phrases.find((p) => p.start === noun) : undefined;
       if (said && namesPeople(said.text)) out.push({ thing: { start: i, end: said.end, possessive: said.possessive }, kind: said.text });
     }
     return out;
@@ -1006,8 +1026,17 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
         const hi = clauseStart(starts) > span.end ? clauseStart(starts) : starts;
         const before = looseAt(new Set([...used, ...c.used]), span, Math.max(lo, span.end), hi);
         const last = steps[steps.length - 1];
-        if (ref.kind === undefined ? !before && last === undefined : !(last !== undefined && samePeople(last, ref.kind)) && !(before && samePeople(before.step, ref.kind))) continue;
-        next = { chain: c, before: ref.kind !== undefined && last !== undefined && samePeople(last, ref.kind) ? undefined : before };
+        if (ref.kind === undefined) {
+          if (!before && last === undefined) continue;
+          next = { chain: c, before };
+          break;
+        }
+        // The kind word said again stands for the step just taken, or for one said
+        // between the two; with "the" only for the step just taken, said the same way.
+        const same = last !== undefined && samePeople(last, ref.kind);
+        const between = !!before && (ref.definite ? samePeople(before.step, ref.kind) : refersTo(before.step, ref.kind));
+        if (!same && !between && !(!ref.definite && last !== undefined && refersTo(last, ref.kind))) continue;
+        next = { chain: c, before: same ? undefined : between ? before : undefined };
         break;
       }
       if (!next) {

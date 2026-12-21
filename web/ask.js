@@ -3484,6 +3484,12 @@
       const [ka, kb] = [toKind(a), toKind(b)];
       return !!ka && !!kb && ka.type === kb.type && String(ka.kinds) === String(kb.kinds) && ka.side === kb.side && String(ka.must) === String(kb.must);
     };
+    const refersTo = (step, ref) => {
+      if (samePeople(step, ref) || takesKindBefore(ref) && toKind(ref) === undefined)
+        return true;
+      const [ks, kr] = [toKind(step), toKind(ref)];
+      return !!ks && !!kr && ks.type === kr.type && !kr.kinds && !!ks.kinds;
+    };
     const references = (from) => {
       const out = [];
       for (let i = from;i < toks.length; i++) {
@@ -3492,11 +3498,16 @@
           continue;
         if (THEY.has(t.word))
           out.push({ thing: { start: i, end: i + 1, possessive: THEY.get(t.word) } });
+        const the = t.word === "the" && next?.kind ? phrases.find((p) => p.start === i + 1) : undefined;
+        const further = toks[the?.end ?? 0];
+        if (the && namesPeople(the.text) && !(further && (further.inMention || !further.kind && (DEMONSTRATIVES.has(further.word) || THEY.has(further.word) || PRONOUNS.has(further.word)))))
+          out.push({ thing: { start: i, end: the.end, possessive: the.possessive }, kind: the.text, definite: true });
         if (!DEMONSTRATIVES.has(t.word) || !next || next.inMention)
           continue;
-        if (!next.kind && SPOKEN_OF.has(next.word))
-          out.push({ thing: { start: i, end: i + 2, possessive: next.possessive } });
-        const said = next.kind ? phrases.find((p) => p.start === i + 1) : undefined;
+        const noun = !next.kind && ["same", "other"].includes(next.word) ? i + 2 : i + 1;
+        if (toks[noun] && !toks[noun].kind && !toks[noun].inMention && HEADS.has(toks[noun].word))
+          out.push({ thing: { start: i, end: noun + 1, possessive: toks[noun].possessive } });
+        const said = toks[noun]?.kind ? phrases.find((p) => p.start === noun) : undefined;
         if (said && namesPeople(said.text))
           out.push({ thing: { start: i, end: said.end, possessive: said.possessive }, kind: said.text });
       }
@@ -3537,9 +3548,17 @@
           const hi = clauseStart(starts) > span.end ? clauseStart(starts) : starts;
           const before = looseAt(new Set([...used, ...c.used]), span, Math.max(lo, span.end), hi);
           const last = steps[steps.length - 1];
-          if (ref.kind === undefined ? !before && last === undefined : !(last !== undefined && samePeople(last, ref.kind)) && !(before && samePeople(before.step, ref.kind)))
+          if (ref.kind === undefined) {
+            if (!before && last === undefined)
+              continue;
+            next = { chain: c, before };
+            break;
+          }
+          const same = last !== undefined && samePeople(last, ref.kind);
+          const between = !!before && (ref.definite ? samePeople(before.step, ref.kind) : refersTo(before.step, ref.kind));
+          if (!same && !between && !(!ref.definite && last !== undefined && refersTo(last, ref.kind)))
             continue;
-          next = { chain: c, before: ref.kind !== undefined && last !== undefined && samePeople(last, ref.kind) ? undefined : before };
+          next = { chain: c, before: same ? undefined : between ? before : undefined };
           break;
         }
         if (!next) {
