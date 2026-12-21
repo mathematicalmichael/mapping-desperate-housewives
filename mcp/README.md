@@ -240,6 +240,7 @@ So a word that is one typing error from a word the rules read, and is not itself
 - Where two with different meanings are near ("kis": kids, kiss; "mos": moms, most), the word is left unread.
   The answer is given to the rest of the question, with the note `Not understood, and left out of this answer: "kis" ("kids" or "kiss"?)`, and a caller is told that the question was misread.
 - Two forms of one word are one meaning ("friendd": friend, friends), and the likelier slip is the one read.
+- Two readings are a doubt only if they lead to different lookups: "ther" may be "their" or "there", and "who was Bree married to back ther" asks the same either way, so it is answered with the note `Read "ther" as "their" or "there"`.
 
 | | |
 |---|---|

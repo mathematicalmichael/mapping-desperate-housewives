@@ -1009,9 +1009,32 @@ function byRules(kg: KnowledgeGraph, r: Reading): ToolCall[] {
   return [{ name: "search_story", arguments: withSeason({ text: r.content.join(" ") }) }];
 }
 
-export function routeByRules(kg: KnowledgeGraph, question: string): ToolCall[] {
+/** How many readings of a question's doubtful words are tried before giving up. */
+const READINGS = 16;
+
+/** The rules' reading of a question. A mistyped word with two readings is a doubt only
+ *  if they lead to different calls: "ther" may be "their" or "there", and "who did
+ *  Bree marry ther" asks the same either way. So each reading is tried, and where all
+ *  give one call the word counts as read, as either. */
+function ruled(kg: KnowledgeGraph, question: string): { r: Reading; calls: ToolCall[] } {
   const r = read(kg, question);
-  return handOn(r, byRules(kg, r));
+  const calls = byRules(kg, r);
+  const { unread } = r.spelt;
+  if (!unread.length || unread.reduce((n, u) => n * u.may.length, 1) > READINGS) return { r, calls };
+  let texts = [r.spelt.text];
+  for (const u of unread) texts = texts.flatMap((t) => u.may.map((w) => t.replace(new RegExp(`\\b${u.typed}\\b`, "gi"), w)));
+  const each = texts.map((t) => {
+    const reading = read(kg, t);
+    return reading.spelt.unread.length ? undefined : JSON.stringify(byRules(kg, reading));
+  });
+  if (each[0] === undefined || each.some((c) => c !== each[0])) return { r, calls };
+  const either = unread.map((u) => ({ typed: u.typed, read: u.may.join(" or ") }));
+  return { r: { ...r, spelt: { ...r.spelt, respelt: [...r.spelt.respelt, ...either], unread: [] } }, calls: JSON.parse(each[0]) as ToolCall[] };
+}
+
+export function routeByRules(kg: KnowledgeGraph, question: string): ToolCall[] {
+  const { r, calls } = ruled(kg, question);
+  return handOn(r, calls);
 }
 
 // ---- adding a model's reading ----
@@ -1052,8 +1075,7 @@ export interface Routed {
  *  `withheld` are ones it produced but held back for low confidence, which are worth
  *  reading all the same because nothing is taken from the model unchecked. */
 export function routeWithModel(kg: KnowledgeGraph, question: string, calls: ToolCall[], withheld: ToolCall[] = []): Routed {
-  const r = read(kg, question);
-  const plain = byRules(kg, r);
+  const { r, calls: plain } = ruled(kg, question);
   const rules = handOn(r, plain);
   const set = (doubt: string): Routed => ({ calls: rules, via: "rules", doubt });
 

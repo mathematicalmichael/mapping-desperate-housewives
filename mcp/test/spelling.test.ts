@@ -126,6 +126,16 @@ describe("a question with a mistyped word", () => {
     expect(res.misread).toEqual(["question"]);
     expect(res.notes[0]).toBe('Not understood, and left out of this answer: "kis" ("kids" or "kiss"?). Check the spelling.');
   });
+  test("two readings that give the same call are no doubt", () => {
+    const calls = routeByRules(kg, "who was Ada married to back ther");
+    expect(calls).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale", kind: "married" }, respelt: [{ typed: "ther", read: "their or there" }] }]);
+    const res = callTool(kg, calls[0]!);
+    expect(res.misread).toEqual([]);
+    expect(res.notes[0]).toBe('Read "ther" as "their" or "there".');
+    expect(routeByRules(kg, "waht is the connection between Ada and Fay")[0]!.unread).toBeUndefined();
+    // Readings that part: "have" asks how many friends, "hate" asks about another kind.
+    expect(routeByRules(kg, "how many friends did Ada hae")[0]!.unread).toEqual([{ typed: "hae", may: ["hate", "have"] }]);
+  });
   test("a question with none carries nothing", () => {
     expect(routeByRules(kg, "who is Ada married to")).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale", kind: "married" } }]);
   });

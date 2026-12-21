@@ -204,6 +204,7 @@ export interface ToolCall {
    *  reading of the question without them, and its result says so. */
   unread?: { typed: string; may: string[] }[];
   /** Set by the reader of a question too: mistyped words that it read, as typed and as
-   *  read. The result says so, and nothing is misread. */
+   *  read ("their or there" where either reading gives this call). The result says so,
+   *  and nothing is misread. */
   respelt?: { typed: string; read: string }[];
 }

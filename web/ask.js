@@ -2596,7 +2596,7 @@
     }
     const args = call.arguments && typeof call.arguments === "object" ? call.arguments : {};
     const res = tool.run(kg, args);
-    const read = call.respelt?.length ? [`Read ${call.respelt.map((r) => `"${r.typed}" as "${r.read}"`).join(", ")}.`] : [];
+    const read = call.respelt?.length ? [`Read ${call.respelt.map((r) => `"${r.typed}" as ${r.read.split(" or ").map((w) => `"${w}"`).join(" or ")}`).join(", ")}.`] : [];
     if (!call.unread?.length)
       return read.length ? { ...res, notes: [...read, ...res.notes] } : res;
     const each = call.unread.map((u) => `"${u.typed}"${u.may.length ? ` (${u.may.map((w) => `"${w}"`).join(" or ")}?)` : ""}`);
@@ -3394,9 +3394,28 @@
       return [];
     return [{ name: "search_story", arguments: withSeason({ text: r.content.join(" ") }) }];
   }
-  function routeByRules(kg, question) {
+  var READINGS = 16;
+  function ruled(kg, question) {
     const r = read(kg, question);
-    return handOn(r, byRules(kg, r));
+    const calls = byRules(kg, r);
+    const { unread } = r.spelt;
+    if (!unread.length || unread.reduce((n, u) => n * u.may.length, 1) > READINGS)
+      return { r, calls };
+    let texts = [r.spelt.text];
+    for (const u of unread)
+      texts = texts.flatMap((t) => u.may.map((w) => t.replace(new RegExp(`\\b${u.typed}\\b`, "gi"), w)));
+    const each = texts.map((t) => {
+      const reading = read(kg, t);
+      return reading.spelt.unread.length ? undefined : JSON.stringify(byRules(kg, reading));
+    });
+    if (each[0] === undefined || each.some((c) => c !== each[0]))
+      return { r, calls };
+    const either = unread.map((u) => ({ typed: u.typed, read: u.may.join(" or ") }));
+    return { r: { ...r, spelt: { ...r.spelt, respelt: [...r.spelt.respelt, ...either], unread: [] } }, calls: JSON.parse(each[0]) };
+  }
+  function routeByRules(kg, question) {
+    const { r, calls } = ruled(kg, question);
+    return handOn(r, calls);
   }
   var distinct = (xs) => xs.filter((x, i) => xs.indexOf(x) === i);
   function peopleIn(kg, span) {
@@ -3419,8 +3438,7 @@
     }));
   }
   function routeWithModel(kg, question, calls, withheld = []) {
-    const r = read(kg, question);
-    const plain = byRules(kg, r);
+    const { r, calls: plain } = ruled(kg, question);
     const rules = handOn(r, plain);
     const set = (doubt) => ({ calls: rules, via: "rules", doubt });
     const offered = calls.length ? calls : withheld;
