@@ -1,0 +1,25 @@
+#!/bin/sh
+# Train one labelling of the questions, build the model file, and score it on dev.
+#
+#   train/run.sh closed [epochs] [name]     name defaults to <labelling>-e<epochs>
+#
+# Writes train/out/<name>.safetensors (the adapter), train/out/<name>.cact (what the
+# browser engine loads) and train/out/<name>.log. The test split is not scored here:
+#   bun train/bench.ts --weights train/out/<name>.cact --split test
+set -e
+here=$(dirname "$0")
+variant=${1:-closed}
+epochs=${2:-3}
+name=${3:-$variant-e$epochs}
+out=$here/out
+log=$out/$name.log
+[ -f "$out/$variant.jsonl" ] || python3 "$here/render.py"
+{
+  date
+  "$here/cactus.sh" finetune "$out/$variant.jsonl" --epochs "$epochs" --batch-size 16 --max-len 1024 --val-split 0.05 \
+    --checkpoint-dir "$here/../checkpoints" --out "$out/$name.safetensors"
+  "$here/cactus.sh" build --lora "$out/$name.safetensors" --out "$out/$name.cact"
+  ls -l "$out/$name.cact"
+  bun "$here/bench.ts" --weights "$out/$name.cact" --tools "$out/$variant.tools.json" --split dev
+  date
+} 2>&1 | tee "$log"

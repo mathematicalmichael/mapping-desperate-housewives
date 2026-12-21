@@ -21,6 +21,8 @@ The forms are drawn apart from it, the writers of the questions were never shown
 | Build | `train/cactus.sh build --lora train/out/closed.safetensors --out train/out/closed.cact` | the model file the browser engine loads |
 | Score | `bun train/bench.ts --weights train/out/closed.cact` | correct, abstained and wrong on the evaluation questions, beside the rules |
 
+`train/run.sh closed 3` does the last three steps in one go and keeps a log.
+
 ## Two ways to label a call
 
 A written question such as "Give me a count of everyone Carlos Solis has tied the knot with" has one right call.
