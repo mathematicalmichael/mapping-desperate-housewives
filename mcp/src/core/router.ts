@@ -1032,7 +1032,8 @@ function ownRole(toks: Tok[], p: Phrase, of?: { start: number; end: number }): b
   if (j >= 0 && plain(toks[j]) && (["as", "for"].includes(toks[j]!.word) || (toks[j]!.word === "on" && OWNERS.has(toks[j + 1]?.word ?? ""))) && of?.end === j) return true;
   if (unnamed(toks[j]) && toks[j]!.possessive) return true;
   // "Bree is whose boss": the thing, "is", and "whose" before the role, with no one after.
-  if (plain(toks[j]) && toks[j]!.word === "whose" && of && of.end <= j && !toks[of.end - 1]!.possessive && toks.slice(of.end, j).every(light) && !toks.slice(p.end).some((t) => t.kind || t.inMention)) return true;
+  // Not "the villains whose boss ...": straight after the thing "whose" is the thing's own.
+  if (plain(toks[j]) && toks[j]!.word === "whose" && of && of.end < j && !toks[of.end - 1]!.possessive && toks.slice(of.end, j).every(light) && !toks.slice(p.end).some((t) => t.kind || t.inMention)) return true;
   if (plain(toks[j]) && toks[j]!.word === "whose" && of && of.start >= p.end && toks.slice(p.end, of.start).every(light) && !toks.slice(of.end).some((t) => t.kind || t.inMention)) return true;
   let k = p.end;
   const after = toks[k]?.word ?? "";

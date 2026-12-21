@@ -3596,7 +3596,7 @@
       return true;
     if (unnamed(toks[j]) && toks[j].possessive)
       return true;
-    if (plain(toks[j]) && toks[j].word === "whose" && of && of.end <= j && !toks[of.end - 1].possessive && toks.slice(of.end, j).every(light) && !toks.slice(p.end).some((t) => t.kind || t.inMention))
+    if (plain(toks[j]) && toks[j].word === "whose" && of && of.end < j && !toks[of.end - 1].possessive && toks.slice(of.end, j).every(light) && !toks.slice(p.end).some((t) => t.kind || t.inMention))
       return true;
     if (plain(toks[j]) && toks[j].word === "whose" && of && of.start >= p.end && toks.slice(p.end, of.start).every(light) && !toks.slice(of.end).some((t) => t.kind || t.inMention))
       return true;
