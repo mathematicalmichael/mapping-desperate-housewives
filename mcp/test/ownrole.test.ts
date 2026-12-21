@@ -17,6 +17,10 @@ describe("a role said of the person named asks for the other end", () => {
     ["Gus has been an employee of whom?", of("Gus", "boss")],
     ["Fay was the employer of which people in season 3?", of("Fay Brook", "employees", 3)],
     ["Is Fay the boss of anyone?", of("Fay Brook", "employees")],
+    // The person, "is", and "whose" before the role.
+    ["Fay Brook was whose boss? Name everyone.", of("Fay Brook", "employees")],
+    ["Ada Vale is whose mother", of("Ada Vale", "children")],
+    ["Gus has been whose employee in season 2?", of("Gus", "boss", 2)],
     ["Ada Vale is a mother to whom?", of("Ada Vale", "children")],
     // The one asked about came first, and the clause ends with the preposition.
     ["Who is Ada Vale the mother of?", of("Ada Vale", "children")],
