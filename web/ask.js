@@ -1126,6 +1126,9 @@
     ["since|from|starting(?:\\s+(?:in|with|from))?|beginning(?:\\s+(?:in|with|from))?", "from"],
     ["until|till|through|thru|up\\s+to(?:\\s+and\\s+including)?|by", "upTo"]
   ];
+  var WHOLE_COUNT = [String(PERIOD.last - PERIOD.first + 1), ...CARDINALS.filter((w) => NUMBER_WORDS[w] === PERIOD.last - PERIOD.first + 1)].join("|");
+  var AND_ON = `(?:and|or)\\s+(?:(?:everything|anything|all|whatever)\\s+(?:that\\s+(?:comes|came|follows|followed)\\s+)?)?(later|after|up|on|onward|onwards|beyond|above|earlier|before|below)\\b(?:\\s+(?:it|that)\\b)?`;
+  var LISTED = `${PERIOD.name}s\\s+${NUM}(?:${SEP}(?:${NAME}\\s+)?${NUM})+|${PERIOD.name}\\s+${NUM}(?:${SEP}${NUM})+${END}|` + `${PERIOD.name}\\s+${NUM}(?:${SEP}(?:${PERIOD.name}\\s+${NUM}|\\d+|${NUM}${END}))+`;
   function phraseRules(named) {
     const lead = named ? `${NAME}\\s+` : `(?:${NAME}\\s+)?`;
     const tail = named ? `\\s+${PERIOD.name}s` : `(?:\\s+${NAME})?`;
@@ -1135,12 +1138,13 @@
     const upTo = (a) => a < PERIOD.first ? [] : span(PERIOD.first, a);
     const ranged = (range, n) => range === "after" ? from(n + 1) : range === "before" ? upTo(n - 1) : range === "from" ? from(n) : upTo(n);
     const rules = [
-      [rx(`\\b(?:every|each|any|all)(?:\\s+of)?(?:\\s+the)?\\s+${NAME}\\b`), () => [], true],
+      [rx(`\\b(?:every|each|any|all)(?:\\s+of)?(?:\\s+the)?\\s+${NAME}\\b(?!\\s+\\d)`), () => [], true],
       [rx(`\\b(first|last|final)\\s+(${NUM})${tail}(?:\\s*[,:]\\s*(?:so\\s+)?(${NUM}(?:${SEP}${NUM})+))?\\b`), (m) => {
         const k = num(m[2]);
         const counted = !(k >= 1) ? [] : m[1] === "first" ? span(PERIOD.first, PERIOD.first + k - 1) : span(PERIOD.last - k + 1, PERIOD.last);
         return m[3] ? [...counted, ...numbersIn(m[3])] : counted;
       }],
+      [rx(`\\b(?:all\\s+)?(?:of\\s+)?(?:the\\s+)?(?:${WHOLE_COUNT})\\s+${PERIOD.name}s\\b`), () => [], true],
       [rx(`\\b${SHORT_LETTER}(\\d+)\\s*(?:-|–|—|to|through|thru)\\s*${SHORT_LETTER}?(\\d+)\\b`), (m) => span(Number(m[1]), Number(m[2]))],
       [rx(`\\b${SHORT_LETTER}\\d+(?:${SEP}${SHORT_LETTER}?\\d+)+\\b`), (m) => [...m[0].matchAll(/\d+/g)].map((d) => Number(d[0]))],
       [rx(`\\bbetween\\s+${lead}(${NUM})\\s+and\\s+(?:${NAME}\\s+)?(${NUM})\\b`), (m) => span(num(m[1]), num(m[2]))],
@@ -1151,6 +1155,8 @@
       [rx(`\\b${lead}(${NUM})\\s+(?:through|thru|until|till|up\\s+to)\\s+${words_(1, 6)}${PERIOD.name}\\s+(${NUM})\\b`), (m) => span(num(m[1]), num(m[2]))],
       [rx(`\\bfrom\\s+${lead}(${NUM})\\s+${words_(0, 3)}to\\s+${words_(0, 6)}${PERIOD.name}\\s+(${NUM})\\b`), (m) => span(num(m[1]), num(m[2]))],
       [rx(`\\b(?:from\\s+)?${one}\\s+(?:to|through|thru|until|till|up\\s+to)\\s+the\\s+(?:very\\s+)?(?:end|finale|last)\\b`), (m) => from(num(m[1] ?? m[2]))],
+      [rx(`\\bfrom\\s+${one}\\s+${AND_ON}`), (m) => ["earlier", "before", "below"].includes(m[3] ?? "") ? upTo(num(m[1] ?? m[2])) : from(num(m[1] ?? m[2]))],
+      ...named ? [[rx(`\\bfrom\\s+(?:${LISTED})(?:\\b|${END})`), (m) => numbersIn(m[0])]] : [],
       [rx(`\\b(${BEFORE_A_PERIOD.map(([w]) => w).join("|")})\\s+${one}(\\s+${ON}\\b)?`), (m) => {
         const word = m[1].replace(/\s+/g, " ");
         const n = num(m[2] ?? m[3]);
@@ -1159,9 +1165,9 @@
         const range = BEFORE_A_PERIOD.find(([w]) => new RegExp(`^(?:${w})$`).test(word))?.[1] ?? "upTo";
         return ranged(range, n);
       }],
-      [rx(`\\b${one}\\s+(?:(${ONWARD})\\b|(?:and|or)\\s+(later|after|up|on|onward|onwards|beyond|above|earlier|before|below)\\b|on${END})`), (m) => ["earlier", "before", "below"].includes(m[4] ?? "") ? upTo(num(m[1] ?? m[2])) : from(num(m[1] ?? m[2]))],
+      [rx(`\\b${one}\\s+(?:(${ONWARD})\\b|${AND_ON}|on${END})`), (m) => ["earlier", "before", "below"].includes(m[4] ?? "") ? upTo(num(m[1] ?? m[2])) : from(num(m[1] ?? m[2]))],
       [rx(`\\b${NUM}\\s+${PERIOD.name}s(?:\\s+[a-z]+)?\\s*[,:]\\s*(?:so\\s+)?(${NUM}(?:${SEP}${NUM})+)\\b`), (m) => numbersIn(m[1])],
-      named ? [rx(`\\b(?:${PERIOD.name}s\\s+${NUM}(?:${SEP}(?:${NAME}\\s+)?${NUM})+|${PERIOD.name}\\s+${NUM}(?:${SEP}(?:${PERIOD.name}\\s+${NUM}|\\d+|${NUM}${END}))+)(?:\\b|${END})`), (m) => numbersIn(m[0])] : [rx(`\\b${lead}${NUM}(?:${SEP}(?:${NAME}\\s+)?${NUM})+\\b`), (m) => numbersIn(m[0])],
+      named ? [rx(`\\b(?:${LISTED})(?:\\b|${END})`), (m) => numbersIn(m[0])] : [rx(`\\b${lead}${NUM}(?:${SEP}(?:${NAME}\\s+)?${NUM})+\\b`), (m) => numbersIn(m[0])],
       [rx(`\\b${ORD}(?:${SEP}${THE}${ORD})+\\s+${NAME}\\b`), (m) => numbersIn(m[0])],
       [rx(`\\b${ORD}\\s+${PERIOD.name}(?:${SEP}${THE}${ORD}(?:\\s+${PERIOD.name}\\b|${END}))+`), (m) => numbersIn(m[0])],
       [rx(`\\b(${ORD})\\s+${PERIOD.name}\\b`), (m) => [NUMBER_WORDS[m[1]]]],

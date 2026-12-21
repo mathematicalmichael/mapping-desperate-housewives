@@ -114,6 +114,31 @@ describe("several seasons", () => {
     }
   });
 
+  test("a list after the singular or after \"from\", a range said after \"and\", and a count of all the seasons", () => {
+    const read = (q: string) => seasonsInText(q).seasons;
+    // After the singular, numbers in words are a list where the phrase ends.
+    expect(read("list the kids in season one, two or three.")).toEqual([1, 2, 3]);
+    expect(read("the kids in season two and three people are married")).toEqual([2]);
+    // "from" before a list is "in"; before one season with nothing after, that season.
+    expect(read("every married pair from season 5, 6 or 7")).toEqual([5, 6, 7]);
+    expect(read("the villains from season 3")).toEqual([3]);
+    // The range said after the season.
+    expect(read("Season 4 and everything after it: list the villains")).toEqual([4, 5, 6, 7, 8]);
+    expect(read("the villains from season 4 and after")).toEqual([4, 5, 6, 7, 8]);
+    expect(read("the villains from season 3 or earlier")).toEqual([1, 2, 3]);
+    expect(read("who married after season 5 and before season 8")).toEqual(read("who married before season 8 and after season 5"));
+    // "all the season 2 ..." is season 2; "all the seasons" is none in particular.
+    expect(read("show me all the season 2 affairs")).toEqual([2]);
+    expect(read("show me the affairs of all the seasons")).toBeUndefined();
+    // The count of the seasons there are names them all, and is no unread count.
+    for (const q of ["who married over the eight seasons", "who married in all eight seasons", "who married across all 8 seasons"]) {
+      expect(read(q)).toBeUndefined();
+      expect(seasonsInText(q).unread).toBe("");
+    }
+    expect(routeByRules(kg, "which kids were married over the eight seasons")[0]!.arguments.seasons).toBeUndefined();
+    expect(seasonsInText("who married in two seasons").seasons).toBeUndefined();
+  });
+
   test("a count of seasons that names none is not a season: it is said, not read as a number", () => {
     // "two seasons" counts them; only a phrase such as "the last two seasons" says which.
     for (const said of ["two season", "two seasons", "2 seasons", "four season who", "three seasons in all"]) {

@@ -217,6 +217,8 @@ The phrases are built from the `period` entry of `../data/schema.json` (its name
 Whatever is not understood in a season phrase is said and never dropped: "seasons 1 to 4 and 12" answers for seasons 1-4 with the note `"12" was not understood`, and "the early seasons" answers for every season and says the phrase was not read.
 The same goes for a word that makes a range or leaves a season out, when it stands beside a phrase that was read without it: "season 4 through the middle of the show" and "every season except the last" are said back as not understood.
 A count of seasons that names none is not a season either: "two seasons", or the slip "two season", is said back as not understood and is not read as season 2, while "season two", "two" alone and "the last two seasons" are read as before.
+The count of the seasons there are names them all, which is no limit: "over the eight seasons", "all eight seasons".
+A list after the singular is read in words too where the phrase ends ("season one, two or three."), "from" before a list is "in" ("from season 5, 6 or 7"), a range may be said after the season with "and" or "or" ("season 4 and everything after it", "from season 4 and after", "season 3 or earlier"), and "all the season 2 affairs" are those of season 2, not of every season.
 A caller that guessed the argument sees it in `misread`.
 
 With a `kind`, `connection_between` answers a yes-or-no question about the two: "were Susan and Mike married" (`kind: married`) lists the marriages recorded between them, and "did Bree have an affair with Karl" lists the affair or says that none is recorded.
