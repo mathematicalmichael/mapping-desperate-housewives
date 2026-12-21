@@ -9,15 +9,18 @@
 // model is listened to only on what lookup cannot decide: which of two named people the
 // question is about, and which misspelt word inside a sentence is meant as a name.
 
+import { reads } from "./lexicon.ts";
 import { findMentions, isNameWord, resolveName, type Mention } from "./names.ts";
 import { inStory } from "./search.ts";
+import { misspelt, type Misspelt } from "./spelling.ts";
 import { callTool, trustworthy } from "./tools.ts";
 import type { Character, KnowledgeGraph, ToolCall } from "./types.ts";
 import { SCHEMA, formerOf, wordList } from "./schema.ts";
 import { IN_LAW, inPeriod, inflected, isStopword, looseSeasonWord, namesPeople, otherEnd, phraseLength, rolePhrase, roleWord, seasonsInText, seasonsText, stem, takesKindBefore, toGroup, toKind, words } from "./vocab.ts";
 
 /** Words that mean "list them" rather than naming a topic to search for. */
-const LISTING = new Set(["cast", "everyone", "everybody", "people", "new", "appear", "appears", "appeared", "introduced", "name", "names"].map(stem));
+const LISTING_WORDS = ["cast", "everyone", "everybody", "people", "new", "appear", "appears", "appeared", "introduced", "name", "names"];
+const LISTING = new Set(LISTING_WORDS.map(stem));
 
 /** Words that name a whole kind of relationship, so that on their own they ask for all of
  *  it. Many more words imply a kind ("blackmail" is antagonistic, "doctor" professional)
@@ -38,6 +41,8 @@ interface Reading {
   content: string[];
   /** The first of them that names a kind of relationship. */
   kind: string | undefined;
+  /** Words that look mistyped and could not be read (see spelling.ts). */
+  unread: Misspelt[];
 }
 
 /** Rules that can be switched off, so that the eval can measure what each one changes
@@ -72,6 +77,7 @@ function read(kg: KnowledgeGraph, question: string): Reading {
     content,
     // "mother-in-law" is one kind, not the word "mother".
     kind: new RegExp(IN_LAW.source, "i").test(text) ? "in-law" : content.find((w) => toKind(w)),
+    unread: misspelt(kg, question),
   };
 }
 
@@ -931,6 +937,20 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   return undefined;
 }
 
+/** The closed lists above, and the words tested by name in this file: what the grammar
+ *  of a question is read by. Declared so that a word one typing error from one of them
+ *  is not passed over (see spelling.ts). */
+reads([
+  ...LISTING_WORDS, ...PASSIVE, ...PERFECT, ...OPENING_VERBS, ...ONE_TIE, ...BIGGEST, ...SMALLEST, ...BIGGER, ...SMALLER, ...NUMBER, ...EVERYONE, ...NONE,
+  ...BEFORE_A_NAME, ...SEVERAL, ...ARTICLES, ...AUXILIARY, ...LIGHT, ...PERSON_WORDS, ...SOMEONE, ...QUANTIFIERS, ...RELATIVE, ...PREPOSITIONS,
+  ...PRONOUNS.keys(), ...THEY.keys(), ...DEMONSTRATIVES, ...QUESTION_WORDS, ...OPENERS, ...SPOKEN_OF, ...FURTHER,
+  ..."most fewest least many than both common mutual same share shares shared each other single among with without whose out not children people men women".split(" "),
+]);
+
+/** The calls as the reader of a question hands them on: with the words it could not
+ *  read, so that the result says the answer is to the rest. */
+const handOn = (r: Reading, calls: ToolCall[]): ToolCall[] => (r.unread.length ? calls.map((c) => ({ ...c, unread: r.unread })) : calls);
+
 function byRules(kg: KnowledgeGraph, r: Reading): ToolCall[] {
   const withSeason = <T extends Record<string, unknown>>(args: T) => (r.season !== undefined ? { ...args, season: r.season } : args);
 
@@ -983,7 +1003,8 @@ function byRules(kg: KnowledgeGraph, r: Reading): ToolCall[] {
 }
 
 export function routeByRules(kg: KnowledgeGraph, question: string): ToolCall[] {
-  return byRules(kg, read(kg, question));
+  const r = read(kg, question);
+  return handOn(r, byRules(kg, r));
 }
 
 // ---- adding a model's reading ----
@@ -1025,7 +1046,8 @@ export interface Routed {
  *  reading all the same because nothing is taken from the model unchecked. */
 export function routeWithModel(kg: KnowledgeGraph, question: string, calls: ToolCall[], withheld: ToolCall[] = []): Routed {
   const r = read(kg, question);
-  const rules = byRules(kg, r);
+  const plain = byRules(kg, r);
+  const rules = handOn(r, plain);
   const set = (doubt: string): Routed => ({ calls: rules, via: "rules", doubt });
 
   const offered = calls.length ? calls : withheld;
@@ -1095,7 +1117,8 @@ export function routeWithModel(kg: KnowledgeGraph, question: string, calls: Tool
   }
 
   if (!proposal) return set("it declined to call a tool");
-  const same = JSON.stringify(proposal) === JSON.stringify(rules[0]);
+  const bare = (c: ToolCall | undefined) => JSON.stringify(c && [c.name, c.arguments]);
+  const same = bare(proposal) === bare(plain[0]);
   if (!same && !trustworthy(callTool(kg, proposal))) return set("its reading did not match the graph");
-  return { calls: [proposal], via: same ? "both" : "model" };
+  return same ? { calls: rules, via: "both" } : { calls: [proposal], via: "model" };
 }

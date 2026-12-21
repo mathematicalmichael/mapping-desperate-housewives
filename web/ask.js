@@ -641,7 +641,7 @@
       add(norm(c.id), c, (tokenOwners.get(c.id) ?? 0) > 1 ? 0.9 : 1);
       tokens.set(c.id, mine);
     }
-    return { keys, tokens };
+    return { keys, tokens, words: new Set([...tokens.values()].flatMap((set) => [...set])) };
   }
   function nameIndex(kg) {
     let idx = indexes.get(kg);
@@ -673,12 +673,9 @@
     return prev[b.length];
   }
   function isNameWord(kg, word) {
-    const w = norm(word);
-    for (const set of nameIndex(kg).tokens.values())
-      if (set.has(w))
-        return true;
-    return false;
+    return nameIndex(kg).words.has(norm(word));
   }
+  var isTitle = (word) => TITLES.has(word.toLowerCase());
   function rank(kg, found) {
     const ranked = [...found.entries()].sort((a, b) => b[1] - a[1] || degree(kg, b[0].id) - degree(kg, a[0].id));
     const top = ranked[0];
@@ -944,6 +941,14 @@
     return;
   }
 
+  // src/core/lexicon.ts
+  var READ = new Set;
+  function reads(words) {
+    for (const w of words)
+      READ.add(w.toLowerCase());
+  }
+  var isRead = (word) => READ.has(word);
+
   // src/core/vocab.ts
   var STOP = new Set(("a an the of in on at to for from by with about and or but is are was were be been being do does did has have had " + "who whom whose what which when where why how me my i you your it its this that these those there here " + "show tell give list find get see please can could would should will all any some each every " + "happen happened happens between during season seasons episode episodes character characters " + "anything something anyone someone like know known tell told want everything " + "back around ever again still also just really go going went get got " + "he she him her his hers they them their we us our " + "hey hi ok okay so well anyway thanks thank exactly actually up out " + "s").split(" "));
   var isStopword = (t) => STOP.has(t);
@@ -992,6 +997,8 @@
         return NUMBER_WORDS[w];
     return;
   }
+  reads([PERIOD.name, `${PERIOD.name}s`, ...CARDINALS, ...ORDINALS]);
+  reads(("final last first every each any all between through thru until till onward onwards forward forwards " + "after later following beyond before prior earlier preceding since from starting beginning above below " + "except excluding other than apart aside besides outside counting leaving ignoring end finale that this").split(" "));
   var NUM = `(?:\\d+|${CARDINALS.join("|")})`;
   var ORD = `(?:${ORDINALS.join("|")}|final|last)`;
   var NAME = `${PERIOD.name}s?`;
@@ -1197,6 +1204,7 @@
     ...SCHEMA.terms.flatMap((t) => (t.phrases ?? []).map((p) => ({ stems: words(p).map(stem), word: firstWord(t.words) }))),
     ...SCHEMA.roles.flatMap((r, i) => (r.phrases ?? []).map((p) => ({ stems: words(p).map(stem), word: firstWord(r.words), role: ROLES[i][1] })))
   ].sort((a, b) => b.stems.length - a.stems.length);
+  var PHRASE_STEMS = new Set(PHRASES.flatMap((p) => p.stems));
   var phraseAt = (stems, i) => PHRASES.find((p) => p.stems.every((s, k) => stems[i + k] === s));
   function phraseLength(ws, i) {
     return phraseAt(ws.map(stem), i)?.stems.length ?? 0;
@@ -1230,7 +1238,41 @@
     return `"${word}" on its own does not say which kind of relationship. It takes its kind from the word before it${own && before ? `: "${before} ${word}" is ${own.label}` : ""}; other readings are ${others.join(", ")}. Say which.`;
   }
   var IN_LAW = /\b(?:(?:step)?(?:mother|father|sister|brother|son|daughter|parents?)[- ]in[- ]laws?|in-?laws?)\b/gi;
-  var ANY_KIND = new Set(["relationship", "relationships", "connection", "connections", "connected", "tie", "ties", "link", "links", "everyone", "all", "any", "people"].map(stem));
+  var ANY_WORDS = ["relationship", "relationships", "connection", "connections", "connected", "tie", "ties", "link", "links", "everyone", "all", "any", "people"];
+  var ANY_KIND = new Set(ANY_WORDS.map(stem));
+  function vocabularyStem(word) {
+    const s = stem(word.toLowerCase());
+    return KIND_BY_WORD.has(s) || ROLE_BY_WORD.has(s) || GROUP_BY_WORD.has(s) || ANY_KIND.has(s) || TAKES_KIND_BEFORE.has(s) || PHRASE_STEMS.has(s) && !isStopword(word.toLowerCase()) ? s : undefined;
+  }
+  function formsOf(word) {
+    const w = word.toLowerCase();
+    const cut = w.slice(0, -1);
+    const last = w.slice(-1);
+    const forms = [w, `${w}s`];
+    if (/(s|x|z|ch|sh|o)$/.test(w))
+      forms.push(`${w}es`);
+    if (last === "e")
+      forms.push(`${w}d`, `${cut}ing`);
+    else if (last === "y" && !/[aeiou]y$/.test(w))
+      forms.push(`${cut}ies`, `${cut}ied`, `${w}ing`);
+    else
+      forms.push(`${w}ed`, `${w}ing`, `${w}${last}ed`, `${w}${last}ing`);
+    return forms.filter((f) => stem(f) === stem(w));
+  }
+  var forms;
+  function vocabularyForm(word) {
+    forms ??= new Set([
+      ...KINDS.map((k) => k.words),
+      ...ROLES.map(([ws]) => ws),
+      ...GROUPS.map(([, ws]) => ws),
+      SCHEMA.questions.whole_kind,
+      SCHEMA.questions.takes_kind_before ?? "",
+      ...ANY_WORDS,
+      ...[...SCHEMA.terms, ...SCHEMA.roles].flatMap((t) => t.phrases ?? []).flatMap((p) => words(p)).filter((w) => !isStopword(w))
+    ].flatMap((ws) => ws.split(/\s+/).filter(Boolean)).flatMap(formsOf));
+    const w = word.toLowerCase();
+    return forms.has(w) ? vocabularyStem(w) : undefined;
+  }
   function toKind(v) {
     if (typeof v !== "string")
       return null;
@@ -1394,6 +1436,18 @@
     if (!idx)
       indexes2.set(kg, idx = build(kg));
     return idx;
+  }
+  var wordSets = new WeakMap;
+  function storyWords(kg) {
+    let set = wordSets.get(kg);
+    if (!set) {
+      set = new Set;
+      for (const rel of kg.relationships)
+        for (const t of words([rel.description, rel.type, rel.kind ?? "", ...rel.evidence.flatMap((e) => [e.claim ?? "", e.quote ?? ""])].join(" ")))
+          set.add(t);
+      wordSets.set(kg, set);
+    }
+    return set;
   }
   function inStory(kg, word) {
     const idx = indexOf(kg);
@@ -2270,6 +2324,124 @@
     }
     return parts.join(", ");
   }
+  // src/core/spelling.ts
+  var LETTERS = "abcdefghijklmnopqrstuvwxyz";
+  var BESIDE = {
+    q: "wa",
+    w: "qeas",
+    e: "wrsd",
+    r: "etdf",
+    t: "ryfg",
+    y: "tugh",
+    u: "yihj",
+    i: "uojk",
+    o: "ipkl",
+    p: "ol",
+    a: "qwsz",
+    s: "awedzx",
+    d: "serfxc",
+    f: "drtgcv",
+    g: "ftyhvb",
+    h: "gyujbn",
+    j: "huiknm",
+    k: "jiolm",
+    l: "kop",
+    z: "asx",
+    x: "zsdc",
+    c: "xdfv",
+    v: "cfgb",
+    b: "vghn",
+    n: "bhjm",
+    m: "njk"
+  };
+  var SLIPS = ["swapped", "doubled", "dropped", "beside"];
+  function oneSlipFrom(typed) {
+    const out = new Map;
+    const add = (word, slip) => {
+      if (word !== typed && !out.has(word))
+        out.set(word, slip);
+    };
+    const n = typed.length;
+    for (let i = 0;i + 1 < n; i++)
+      add(typed.slice(0, i) + typed[i + 1] + typed[i] + typed.slice(i + 2), "swapped");
+    for (let i = 1;i < n; i++)
+      if (typed[i] === typed[i - 1])
+        add(typed.slice(0, i) + typed.slice(i + 1), "doubled");
+    for (let i = 1;i <= n; i++)
+      for (const c of LETTERS)
+        add(typed.slice(0, i) + c + typed.slice(i), "dropped");
+    for (let i = 1;i < n; i++)
+      for (const c of BESIDE[typed[i]] ?? "")
+        add(typed.slice(0, i) + c + typed.slice(i + 1), "beside");
+    return out;
+  }
+  var SHORTEST = 4;
+  function listed2(kg, word) {
+    return isRead(word) || isStopword(word) || !!vocabularyForm(word) || isNameWord(kg, word) || isTitle(word) || storyWords(kg).has(word);
+  }
+  var ENDINGS = [
+    ["s", /[^s]$/],
+    ["es", /(?:s|x|z|ch|sh|o)$/],
+    ["d", /e$/],
+    ["ed", /[^e]$/],
+    ["ing", /[^e]$/],
+    ["r", /e$/],
+    ["rs", /e$/],
+    ["er", /[^e]$/],
+    ["ers", /[^e]$/],
+    ["ly", /[^l]$/]
+  ];
+  function known(kg, word) {
+    if (listed2(kg, word) || vocabularyStem(word))
+      return true;
+    return ENDINGS.some(([ending, after]) => {
+      const base = word.slice(0, -ending.length);
+      return word.endsWith(ending) && base.length >= SHORTEST && after.test(base) && listed2(kg, base);
+    });
+  }
+  function meaning(word) {
+    const stem = vocabularyForm(word);
+    if (stem)
+      return `vocabulary ${stem}`;
+    if (isRead(word))
+      return `rule ${word}`;
+    return isStopword(word) ? "filler" : undefined;
+  }
+  function nearWords(kg, typed) {
+    const word = typed.toLowerCase();
+    if (word.length < SHORTEST - 1 || !/^[a-z]+$/.test(word) || known(kg, word))
+      return [];
+    const byMeaning = new Map;
+    for (const [candidate, slip] of oneSlipFrom(word)) {
+      if (candidate.length < SHORTEST)
+        continue;
+      const key = meaning(candidate);
+      if (!key)
+        continue;
+      const rank = SLIPS.indexOf(slip);
+      const prior = byMeaning.get(key);
+      if (!prior || rank < prior.rank)
+        byMeaning.set(key, { word: candidate, rank });
+    }
+    if ([...byMeaning.keys()].every((key) => key === "filler"))
+      return [];
+    return [...byMeaning.values()].sort((a, b) => a.rank - b.rank).map((c) => c.word);
+  }
+  function misspelt(kg, question) {
+    const mentions = findMentions(kg, question);
+    const out = [];
+    question.split(/\s+/).filter(Boolean).forEach((token, i) => {
+      if (mentions.some((m) => i >= m.start && i < m.end))
+        return;
+      for (const run of token.match(/[A-Za-z]+/g) ?? []) {
+        const may = nearWords(kg, run);
+        if (may.length && !out.some((o) => o.typed === run.toLowerCase()))
+          out.push({ typed: run.toLowerCase(), may });
+      }
+    });
+    return out;
+  }
+
   // src/core/tools.ts
   var SEASONS = `one ${PERIOD.name} (${PERIOD.first} to ${PERIOD.last}) or several: 3, 1-4, 2 and 3, the first four, the last two, after 5, before 3`;
   var season = {
@@ -2389,12 +2561,17 @@
       };
     }
     const args = call.arguments && typeof call.arguments === "object" ? call.arguments : {};
-    return tool.run(kg, args);
+    const res = tool.run(kg, args);
+    if (!call.unread?.length)
+      return res;
+    const each = call.unread.map((u) => `"${u.typed}"${u.may.length ? ` (${u.may.map((w) => `"${w}"`).join(" or ")}?)` : ""}`);
+    return { ...res, notes: [`Not understood, and left out of this answer: ${each.join(", ")}. Check the spelling.`, ...res.notes], misread: [...res.misread, "question"] };
   }
   var trustworthy = (r) => r.ok && r.misread.length === 0;
 
   // src/core/router.ts
-  var LISTING = new Set(["cast", "everyone", "everybody", "people", "new", "appear", "appears", "appeared", "introduced", "name", "names"].map(stem));
+  var LISTING_WORDS = ["cast", "everyone", "everybody", "people", "new", "appear", "appears", "appeared", "introduced", "name", "names"];
+  var LISTING = new Set(LISTING_WORDS.map(stem));
   var WHOLE_KIND = new Set(wordList(SCHEMA.questions.whole_kind).map(stem));
   var RULES = { leadingPossessiveSlip: true };
   function read(kg, question) {
@@ -2419,7 +2596,8 @@
       mentions,
       people: mentions.filter((m, i) => mentions.findIndex((o) => o.character === m.character) === i),
       content,
-      kind: new RegExp(IN_LAW.source, "i").test(text) ? "in-law" : content.find((w) => toKind(w))
+      kind: new RegExp(IN_LAW.source, "i").test(text) ? "in-law" : content.find((w) => toKind(w)),
+      unread: misspelt(kg, question)
     };
   }
   var PASSIVE = new Set(["was", "were", "is", "are", "been", "being", "got", "get", "gets"]);
@@ -3101,6 +3279,39 @@
       return call(group, [last]);
     return;
   }
+  reads([
+    ...LISTING_WORDS,
+    ...PASSIVE,
+    ...PERFECT,
+    ...OPENING_VERBS,
+    ...ONE_TIE,
+    ...BIGGEST,
+    ...SMALLEST,
+    ...BIGGER,
+    ...SMALLER,
+    ...NUMBER,
+    ...EVERYONE2,
+    ...NONE,
+    ...BEFORE_A_NAME,
+    ...SEVERAL,
+    ...ARTICLES,
+    ...AUXILIARY,
+    ...LIGHT,
+    ...PERSON_WORDS,
+    ...SOMEONE,
+    ...QUANTIFIERS,
+    ...RELATIVE,
+    ...PREPOSITIONS,
+    ...PRONOUNS.keys(),
+    ...THEY.keys(),
+    ...DEMONSTRATIVES,
+    ...QUESTION_WORDS,
+    ...OPENERS,
+    ...SPOKEN_OF,
+    ...FURTHER,
+    ..."most fewest least many than both common mutual same share shares shared each other single among with without whose out not children people men women".split(" ")
+  ]);
+  var handOn = (r, calls) => r.unread.length ? calls.map((c) => ({ ...c, unread: r.unread })) : calls;
   function byRules(kg, r) {
     const withSeason = (args) => r.season !== undefined ? { ...args, season: r.season } : args;
     const form = formCall(kg, r);
@@ -3142,7 +3353,8 @@
     return [{ name: "search_story", arguments: withSeason({ text: r.content.join(" ") }) }];
   }
   function routeByRules(kg, question) {
-    return byRules(kg, read(kg, question));
+    const r = read(kg, question);
+    return handOn(r, byRules(kg, r));
   }
   var distinct = (xs) => xs.filter((x, i) => xs.indexOf(x) === i);
   function peopleIn(kg, span) {
@@ -3166,7 +3378,8 @@
   }
   function routeWithModel(kg, question, calls, withheld = []) {
     const r = read(kg, question);
-    const rules = byRules(kg, r);
+    const plain = byRules(kg, r);
+    const rules = handOn(r, plain);
     const set = (doubt) => ({ calls: rules, via: "rules", doubt });
     const offered = calls.length ? calls : withheld;
     const call = offered[0];
@@ -3232,10 +3445,11 @@
     }
     if (!proposal)
       return set("it declined to call a tool");
-    const same = JSON.stringify(proposal) === JSON.stringify(rules[0]);
+    const bare = (c) => JSON.stringify(c && [c.name, c.arguments]);
+    const same = bare(proposal) === bare(plain[0]);
     if (!same && !trustworthy(callTool(kg, proposal)))
       return set("its reading did not match the graph");
-    return { calls: [proposal], via: same ? "both" : "model" };
+    return same ? { calls: rules, via: "both" } : { calls: [proposal], via: "model" };
   }
   // src/web/ask.ts
   var SCRIPT_URL = document.currentScript?.src ?? new URL("web/ask.js", location.href).href;

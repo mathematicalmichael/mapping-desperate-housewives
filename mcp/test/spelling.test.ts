@@ -1,0 +1,109 @@
+import { describe, expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { callTool, routeByRules } from "../src/core/index.ts";
+import { isRead } from "../src/core/lexicon.ts";
+import { misspelt, nearWords, oneSlipFrom } from "../src/core/spelling.ts";
+import { vocabularyForm, vocabularyStem } from "../src/core/vocab.ts";
+import { fixture } from "./fixture.ts";
+
+const kg = fixture();
+const flagged = (q: string) => misspelt(kg, q).map((m) => `${m.typed} > ${m.may.join(" | ")}`);
+
+describe("one typing error", () => {
+  test("the four slips of the hand, and no other change", () => {
+    const from = oneSlipFrom("maried");
+    expect(from.get("married")).toBe("dropped");
+    expect(oneSlipFrom("mraried").get("married")).toBe("swapped");
+    expect(oneSlipFrom("marrried").get("married")).toBe("doubled");
+    expect(oneSlipFrom("narried").has("married")).toBe(false); // the first letter is as typed
+    expect(oneSlipFrom("marrird").get("married")).toBe("beside"); // r is beside e
+    expect(oneSlipFrom("marriqd").has("married")).toBe(false); // q is not
+    expect(oneSlipFrom("theme").has("them")).toBe(false); // a letter added that is no repeat
+  });
+  test("the first letter may only change places with the second", () => {
+    expect(oneSlipFrom("hwich").get("which")).toBe("swapped");
+    expect(oneSlipFrom("hich").has("which")).toBe(false);
+  });
+});
+
+describe("words that may not be passed over", () => {
+  test.each([
+    ["who is Ada maried to", ["maried > married"]],
+    ["who is Ada mraried to", ["mraried > married"]],
+    ["Ada's chidlren", ["chidlren > children"]],
+    ["how mnay enemeis does Fay have", ["mnay > many", "enemeis > enemies"]],
+    ["who did Fay kill in sesaon 2", ["sesaon > season"]],
+    ["whihc villains never married", ["whihc > which"]],
+    ["who do Ada and Fay boht know", ["boht > both"]],
+    ["who has the moost friends", ["moost > most"]],
+    // What was typed may be a letter short of four; what was meant may not be.
+    ["Ada's kis", ["kis > kids | kiss"]],
+    ["who went out wth Ada", ["wth > with"]],
+    // One part of a hyphenated word.
+    ["Ada's ex-husbnad", ["husbnad > husband"]],
+  ])("%s", (q, want) => expect(flagged(q)).toEqual(want));
+
+  test.each([
+    // Words the system knows nothing about and that are near nothing it reads.
+    "I was wondering lately, who is Ada's biggest rival, lol",
+    "random trivia: who is Fay",
+    // A word of a name, and a word of the story's own text.
+    "who is Ben Vale",
+    "who was poisoned",
+    // A known word with a regular ending is a word: a worker, not "worked".
+    "which worker did Fay hire",
+    "is Gus a cheater",
+    // Near a filler word only: mistyped or not, it changes nothing.
+    "pleese, who is Fay",
+    // A real word that differs from one the rules read by more than a slip of the hand.
+    "the theme of the show",
+    "a worded answer",
+    // Short words have too many neighbours.
+    "who is Ada's mum or dda",
+  ])("nothing in: %s", (q) => expect(flagged(q)).toEqual([]));
+
+  test("an ending never repeats the letter before it", () => {
+    expect(flagged("Ada's kidss")).toEqual(["kidss > kids"]);
+    expect(flagged("who is Ada marriedd to")).toEqual(["marriedd > married"]);
+  });
+
+  test("what was meant is written as the vocabulary writes its words", () => {
+    expect(vocabularyForm("marries")).toBe(vocabularyStem("marry"));
+    expect(vocabularyForm("divorcing")).toBe(vocabularyStem("divorce"));
+    expect(vocabularyForm("tiees")).toBeUndefined();
+    expect(nearWords(kg, "trees")).toEqual([]);
+  });
+});
+
+describe("a question with such a word", () => {
+  test("is answered without it, and the result says so", () => {
+    const calls = routeByRules(kg, "who is Ada maried to");
+    expect(calls).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale" }, unread: [{ typed: "maried", may: ["married"] }] }]);
+    const res = callTool(kg, calls[0]!);
+    expect(res.misread).toEqual(["question"]);
+    expect(res.notes[0]).toBe('Not understood, and left out of this answer: "maried" ("married"?). Check the spelling.');
+  });
+  test("a question with none carries nothing", () => {
+    expect(routeByRules(kg, "who is Ada married to")).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale", kind: "married" } }]);
+  });
+});
+
+describe("the words the rules read are declared", () => {
+  // Every word of four letters or more that router.ts or the season reader in vocab.ts
+  // names in quotes is one a rule reads, unless it is listed here as something else: a
+  // tool, an argument, a value, or a word of a message.
+  const NOT_WORDS_OF_A_QUESTION = new Set(
+    ("relationships connection between list characters search story follow start steps show rank count common none seasons season kind character first second text group limit " +
+      "person owner either string label source target pattern mention inlaw cowork ically ings graph model rules tool reading declined match victims killed boss employees " +
+      "law mother father sister brother daughter parents step call").split(" "),
+  );
+  const quoted = (file: string) => {
+    const code = readFileSync(join(import.meta.dir, "..", "src", "core", file), "utf8").split("\n").filter((l) => !/^\s*(\/\/|\*|\/\*\*)/.test(l)).join("\n");
+    return [...new Set([...code.matchAll(/"([a-z][a-z '-]*)"/g)].flatMap((m) => m[1]!.split(/[^a-z]+/)).filter((w) => w.length >= 4))];
+  };
+  test("router.ts", () => {
+    const missing = quoted("router.ts").filter((w) => !isRead(w) && !vocabularyStem(w) && !NOT_WORDS_OF_A_QUESTION.has(w));
+    expect(missing).toEqual([]);
+  });
+});

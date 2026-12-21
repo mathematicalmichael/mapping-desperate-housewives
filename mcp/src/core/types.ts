@@ -199,4 +199,8 @@ export interface Result {
 export interface ToolCall {
   name: string;
   arguments: Record<string, unknown>;
+  /** Set by the reader of a question, not by a caller: words of the question that look
+   *  mistyped and could not be read, each with the words it may be. The call is the
+   *  reading of the question without them, and its result says so. */
+  unread?: { typed: string; may: string[] }[];
 }

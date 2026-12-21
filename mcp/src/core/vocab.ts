@@ -3,6 +3,7 @@
 // picks badly from closed enums when the question uses a synonym, so the tools take
 // free text and normalise it here.
 
+import { reads } from "./lexicon.ts";
 import { DIRECTED_KINDS, PERIOD, SCHEMA, formerOf, pattern } from "./schema.ts";
 import type { RelType } from "./types.ts";
 
@@ -106,6 +107,13 @@ interface PeriodPhrase {
   /** "every season", "any season": no season in particular. */
   every?: boolean;
 }
+
+/** The words the season phrases below are made of, for the speller: the period's name,
+ *  the numbers, and the words that make a range of a period or leave one out. */
+reads([PERIOD.name, `${PERIOD.name}s`, ...CARDINALS, ...ORDINALS]);
+reads(("final last first every each any all between through thru until till onward onwards forward forwards " +
+  "after later following beyond before prior earlier preceding since from starting beginning above below " +
+  "except excluding other than apart aside besides outside counting leaving ignoring end finale that this").split(" "));
 
 const NUM = `(?:\\d+|${CARDINALS.join("|")})`;
 const ORD = `(?:${ORDINALS.join("|")}|final|last)`;
@@ -442,6 +450,7 @@ const PHRASES: PhraseDef[] = [
   ...SCHEMA.terms.flatMap((t) => (t.phrases ?? []).map((p) => ({ stems: words(p).map(stem), word: firstWord(t.words) }))),
   ...SCHEMA.roles.flatMap((r, i) => (r.phrases ?? []).map((p) => ({ stems: words(p).map(stem), word: firstWord(r.words), role: ROLES[i]![1] }))),
 ].sort((a, b) => b.stems.length - a.stems.length);
+const PHRASE_STEMS = new Set(PHRASES.flatMap((p) => p.stems));
 const phraseAt = (stems: string[], i: number): PhraseDef | undefined => PHRASES.find((p) => p.stems.every((s, k) => stems[i + k] === s));
 
 /** How many of the words from `i` on make a phrase of the schema: 0 when none do. */
@@ -491,7 +500,45 @@ export function kindWordAlone(v: unknown): string | undefined {
 export const IN_LAW = /\b(?:(?:step)?(?:mother|father|sister|brother|son|daughter|parents?)[- ]in[- ]laws?|in-?laws?)\b/gi;
 
 /** Words that ask for relationships in general and so filter nothing. */
-const ANY_KIND = new Set(["relationship", "relationships", "connection", "connections", "connected", "tie", "ties", "link", "links", "everyone", "all", "any", "people"].map(stem));
+const ANY_WORDS = ["relationship", "relationships", "connection", "connections", "connected", "tie", "ties", "link", "links", "everyone", "all", "any", "people"];
+const ANY_KIND = new Set(ANY_WORDS.map(stem));
+
+/** The stem of a word of the schema's vocabulary: a word for a kind, a role or a group,
+ *  one that asks for any kind, or a word of a phrase ("went out with"). Undefined for
+ *  any other word. */
+export function vocabularyStem(word: string): string | undefined {
+  const s = stem(word.toLowerCase());
+  return KIND_BY_WORD.has(s) || ROLE_BY_WORD.has(s) || GROUP_BY_WORD.has(s) || ANY_KIND.has(s) || TAKES_KIND_BEFORE.has(s) || (PHRASE_STEMS.has(s) && !isStopword(word.toLowerCase())) ? s : undefined;
+}
+
+/** The forms a listed word is written in: itself and its regular endings, as far as the
+ *  stemmer reads them back as the same word ("marry": marries, married, marrying). */
+function formsOf(word: string): string[] {
+  const w = word.toLowerCase();
+  const cut = w.slice(0, -1);
+  const last = w.slice(-1);
+  const forms = [w, `${w}s`];
+  if (/(s|x|z|ch|sh|o)$/.test(w)) forms.push(`${w}es`);
+  if (last === "e") forms.push(`${w}d`, `${cut}ing`);
+  else if (last === "y" && !/[aeiou]y$/.test(w)) forms.push(`${cut}ies`, `${cut}ied`, `${w}ing`);
+  else forms.push(`${w}ed`, `${w}ing`, `${w}${last}ed`, `${w}${last}ing`);
+  return forms.filter((f) => stem(f) === stem(w));
+}
+
+let forms: Set<string> | undefined;
+/** As vocabularyStem, for a word that is written as the vocabulary's words are: one the
+ *  schema lists, or a regular form of one. The stemmer alone reads more than that
+ *  ("tiees" as "tie"), which is no harm in a word that was typed and no good in a guess
+ *  at what was meant. */
+export function vocabularyForm(word: string): string | undefined {
+  forms ??= new Set(
+    [...KINDS.map((k) => k.words), ...ROLES.map(([ws]) => ws), ...GROUPS.map(([, ws]) => ws), SCHEMA.questions.whole_kind, SCHEMA.questions.takes_kind_before ?? "", ...ANY_WORDS,
+      ...[...SCHEMA.terms, ...SCHEMA.roles].flatMap((t) => t.phrases ?? []).flatMap((p) => words(p)).filter((w) => !isStopword(w))]
+      .flatMap((ws) => ws.split(/\s+/).filter(Boolean)).flatMap(formsOf),
+  );
+  const w = word.toLowerCase();
+  return forms.has(w) ? vocabularyStem(w) : undefined;
+}
 
 /** "affair" / "her enemies" / "married to" -> a filter. `null` = the words name no
  *  particular kind; `undefined` = there were words but none was recognised, or they name
