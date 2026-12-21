@@ -146,3 +146,17 @@ describe("a group said in more than one word", () => {
     expect(routeByRules(kg, "who are the bad guyys")).toEqual([{ name: "list_characters", arguments: { group: "bad guys" }, respelt: [{ typed: "guyys", read: "guys" }] }]);
   });
 });
+
+describe("a word of the vocabulary written with a hyphen inside it", () => {
+  test("is that word", () => {
+    expect(routeByRules(kg, "who was co-workers with who in season 2")).toEqual(relationships({ kind: "coworkers", season: 2 }));
+    expect(routeByRules(kg, "the house-wives in season 2")).toEqual(characters({ group: "housewives", season: 2 }));
+    expect(routeByRules(kg, "who is Ada's boy-friend")).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale", kind: "boyfriend" } }]);
+  });
+
+  test("any other hyphen parts two words as before", () => {
+    expect(routeByRules(kg, "Ada's mother-in-law")).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale", kind: "in-law" } }]);
+    expect(routeByRules(kg, "which killer-and-victim pairs were there")).toEqual(relationships({ kind: "victim" }));
+    expect(routeByRules(kg, "the block-party in season 1")).toEqual(search("block party", 1));
+  });
+});

@@ -498,6 +498,18 @@ export function kindWordAlone(v: unknown): string | undefined {
   return `"${word}" on its own does not say which kind of relationship. It takes its kind from the word before it${own && before ? `: "${before} ${word}" is ${own.label}` : ""}; other readings are ${others.join(", ")}. Say which.`;
 }
 
+/** A word of the vocabulary written with a hyphen inside it is that word: "co-workers",
+ *  "boy-friend", "step-mother". The text with each such word joined up. Any other
+ *  hyphen parts two words as before ("killer-and-victim"), and the two spellings that
+ *  are read with their hyphen stay as typed: two words that are each of the vocabulary
+ *  ("ex-husband"), and "in-law". */
+export function unhyphened(text: string): string {
+  if (!text.includes("-")) return text;
+  const inLaw = new RegExp(`^(?:${IN_LAW.source})$`, "i");
+  return text.replace(/\b([a-z]+)-([a-z]+)\b/gi, (typed, a: string, b: string) =>
+    vocabularyForm(a + b) && !(vocabularyForm(a) && vocabularyForm(b)) && !inLaw.test(typed) ? a + b : typed);
+}
+
 /** "mother-in-law", "brother in law", "in-laws": one kind, however it is hyphenated. */
 export const IN_LAW = /\b(?:(?:step)?(?:mother|father|sister|brother|son|daughter|parents?)[- ]in[- ]laws?|in-?laws?)\b/gi;
 
@@ -558,8 +570,9 @@ export function vocabularyForm(word: string): string | undefined {
 /** "affair" / "her enemies" / "married to" -> a filter. `null` = the words name no
  *  particular kind; `undefined` = there were words but none was recognised, or they name
  *  alternatives that no one filter covers ("friends or enemies"). */
-export function toKind(v: unknown): KindFilter | null | undefined {
-  if (typeof v !== "string") return null;
+export function toKind(said: unknown): KindFilter | null | undefined {
+  if (typeof said !== "string") return null;
+  const v = unhyphened(said);
   // A kind's own label reads back as that kind, whatever narrower words it contains
   // ("family (parent and child)" is not a request for parents only).
   const own = KINDS.find((k) => k.label === v.trim().toLowerCase());
@@ -717,7 +730,7 @@ export function inflected(v: string): boolean {
  *  itself uses; undefined when the words name no group. */
 export function toGroup(v: unknown, known: Iterable<string> = []): string | undefined {
   if (typeof v !== "string") return undefined;
-  const toks = words(v).map(stem);
+  const toks = words(unhyphened(v)).map(stem);
   const knownByStem = new Map([...known].map((g) => [stem(g.toLowerCase()), g]));
   for (let i = 0; i < toks.length; i++) {
     const phrase = groupPhraseAt(toks, i);

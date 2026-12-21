@@ -314,8 +314,13 @@ A word that is near filler words only is passed over as it was before, mistyped 
 What this cannot see is a slip that makes another word the system knows: "ben" for "been" is a name, and "season" for "seasons" is a season.
 
 The story's text is the only dictionary there is, so a real word that it does not use and that is one slip from a word the rules read is taken for that word: "chat" for "cheat", "shade" for "share".
-On 7,476 questions written without typing errors (`train/questions.jsonl`) that happens in 14, and about 20 more have a real typing error or another spelling in them ("wich", "conection", "counsellor", "Gabriele", "McDermot").
+On 7,476 questions written without typing errors (`train/questions.jsonl`) that happens in 16, and about 20 more have a real typing error or another spelling in them ("wich", "conection", "counsellor", "Gabriele", "McDermot").
 In a further 20 or so, most of them not about the show at all, a word such as "fan" or "page" in a question that names no one is said back as not understood.
+
+A hyphen is a spelling too.
+A word of the vocabulary written with a hyphen inside it is that word: "co-workers" is "coworkers", and "boy-friend" is "boyfriend" and not a friend.
+Nothing is noted for it, since nothing was mistyped.
+A hyphen between two words that are each of the vocabulary stays ("ex-husband"), as does "in-law", and any other hyphen parts two words as it always did.
 
 ### Size
 

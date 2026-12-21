@@ -1002,12 +1002,67 @@
     const others = [...new Set(SCHEMA.terms.map((t) => t.type))].filter((t) => t !== own?.type);
     return `"${word}" on its own does not say which kind of relationship. It takes its kind from the word before it${own && before ? `: "${before} ${word}" is ${own.label}` : ""}; other readings are ${others.join(", ")}. Say which.`;
   }
+  function unhyphened(text) {
+    if (!text.includes("-"))
+      return text;
+    const inLaw = new RegExp(`^(?:${IN_LAW.source})$`, "i");
+    return text.replace(/\b([a-z]+)-([a-z]+)\b/gi, (typed, a, b) => vocabularyForm(a + b) && !(vocabularyForm(a) && vocabularyForm(b)) && !inLaw.test(typed) ? a + b : typed);
+  }
   var IN_LAW = /\b(?:(?:step)?(?:mother|father|sister|brother|son|daughter|parents?)[- ]in[- ]laws?|in-?laws?)\b/gi;
   var ANY_WORDS = ["relationship", "relationships", "connection", "connections", "connected", "tie", "ties", "link", "links", "everyone", "all", "any", "people"];
   var ANY_KIND = new Set(ANY_WORDS.map(stem));
-  function toKind(v) {
-    if (typeof v !== "string")
+  function vocabularyStem(word) {
+    const s = stem(word.toLowerCase());
+    return KIND_BY_WORD.has(s) || ROLE_BY_WORD.has(s) || GROUP_BY_WORD.has(s) || ANY_KIND.has(s) || TAKES_KIND_BEFORE.has(s) || (PHRASE_STEMS.has(s) || GROUP_PHRASE_STEMS.has(s)) && !isStopword(word.toLowerCase()) ? s : undefined;
+  }
+  function formsOf(word) {
+    const w = word.toLowerCase();
+    const cut = w.slice(0, -1);
+    const last = w.slice(-1);
+    if (isStopword(w))
+      return [w];
+    const verb = VERB_STEMS.has(stem(w));
+    const forms = [w];
+    if (["s", "ed", "ing"].some((ending) => w === stem(w) + ending))
+      forms.push(stem(w));
+    if (/(?:s|x|z|ch|sh)$/.test(w))
+      forms.push(`${w}es`);
+    else if (last === "y" && !/[aeiou]y$/.test(w))
+      forms.push(`${cut}ies`);
+    else
+      forms.push(`${w}s`);
+    if (w.endsWith("ic"))
+      forms.push(`${w}ally`);
+    if (verb && last === "e")
+      forms.push(`${w}d`, `${cut}ing`);
+    else if (verb && last === "y" && !/[aeiou]y$/.test(w))
+      forms.push(`${cut}ied`, `${w}ing`);
+    else if (verb) {
+      forms.push(`${w}ed`, `${w}ing`);
+      if (/[^aeiou][aeiou][^aeiouwxy]$/.test(w))
+        forms.push(`${w}${last}ed`, `${w}${last}ing`);
+    }
+    return forms.filter((f) => stem(f) === stem(w));
+  }
+  var forms;
+  function vocabularyForm(word) {
+    forms ??= new Set([
+      ...KINDS.map((k) => k.words),
+      ...ROLES.map(([ws]) => ws),
+      ...GROUPS.map(([, ws]) => ws),
+      SCHEMA.questions.whole_kind,
+      SCHEMA.questions.takes_kind_before ?? "",
+      ...ANY_WORDS,
+      ...[...SCHEMA.terms, ...SCHEMA.roles].flatMap((t) => t.phrases ?? []).flatMap((p) => words(p)).filter((w) => !isStopword(w)),
+      ...GROUP_PHRASE_WORDS
+    ].flatMap((ws) => ws.split(/\s+/).filter(Boolean)).flatMap(formsOf));
+    const w = word.toLowerCase();
+    return forms.has(w) ? vocabularyStem(w) : undefined;
+  }
+  function toKind(said) {
+    if (typeof said !== "string")
       return null;
+    const v = unhyphened(said);
     const own = KINDS.find((k) => k.label === v.trim().toLowerCase());
     if (own)
       return { label: own.label, ...own.filter };
@@ -1112,7 +1167,7 @@
   function toGroup(v, known = []) {
     if (typeof v !== "string")
       return;
-    const toks = words(v).map(stem);
+    const toks = words(unhyphened(v)).map(stem);
     const knownByStem = new Map([...known].map((g) => [stem(g.toLowerCase()), g]));
     for (let i = 0;i < toks.length; i++) {
       const phrase = groupPhraseAt(toks, i);

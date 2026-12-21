@@ -1245,6 +1245,12 @@
     const others = [...new Set(SCHEMA.terms.map((t) => t.type))].filter((t) => t !== own?.type);
     return `"${word}" on its own does not say which kind of relationship. It takes its kind from the word before it${own && before ? `: "${before} ${word}" is ${own.label}` : ""}; other readings are ${others.join(", ")}. Say which.`;
   }
+  function unhyphened(text) {
+    if (!text.includes("-"))
+      return text;
+    const inLaw = new RegExp(`^(?:${IN_LAW.source})$`, "i");
+    return text.replace(/\b([a-z]+)-([a-z]+)\b/gi, (typed, a, b) => vocabularyForm(a + b) && !(vocabularyForm(a) && vocabularyForm(b)) && !inLaw.test(typed) ? a + b : typed);
+  }
   var IN_LAW = /\b(?:(?:step)?(?:mother|father|sister|brother|son|daughter|parents?)[- ]in[- ]laws?|in-?laws?)\b/gi;
   var ANY_WORDS = ["relationship", "relationships", "connection", "connections", "connected", "tie", "ties", "link", "links", "everyone", "all", "any", "people"];
   var ANY_KIND = new Set(ANY_WORDS.map(stem));
@@ -1296,9 +1302,10 @@
     const w = word.toLowerCase();
     return forms.has(w) ? vocabularyStem(w) : undefined;
   }
-  function toKind(v) {
-    if (typeof v !== "string")
+  function toKind(said) {
+    if (typeof said !== "string")
       return null;
+    const v = unhyphened(said);
     const own = KINDS.find((k) => k.label === v.trim().toLowerCase());
     if (own)
       return { label: own.label, ...own.filter };
@@ -1414,7 +1421,7 @@
   function toGroup(v, known = []) {
     if (typeof v !== "string")
       return;
-    const toks = words(v).map(stem);
+    const toks = words(unhyphened(v)).map(stem);
     const knownByStem = new Map([...known].map((g) => [stem(g.toLowerCase()), g]));
     for (let i = 0;i < toks.length; i++) {
       const phrase = groupPhraseAt(toks, i);
@@ -2671,7 +2678,7 @@
   var RULES = { leadingPossessiveSlip: true };
   function read(kg, typed) {
     const spelt = respell(kg, typed);
-    const question = spelt.text;
+    const question = unhyphened(spelt.text);
     const s = seasonsInText(question);
     const text = s.rest;
     const readable = !!s.seasons && s.seasons.length > 0 && s.seasons.every(inPeriod) && !s.unread;
