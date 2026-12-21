@@ -1,11 +1,32 @@
 import { describe, expect, test } from "bun:test";
-import { buildGraph, followRelationships, relationshipsOf, renderResult, routeByRules, RULES, seasonsInText, toKind, toSeasons, toShow } from "../src/core/index.ts";
+import { buildGraph, followRelationships, ownerPhrasesTurned, relationshipsOf, renderResult, routeByRules, RULES, seasonsInText, toKind, toSeasons, toShow } from "../src/core/index.ts";
 import type { Result } from "../src/core/index.ts";
 import { loadFromDisk } from "../src/node/disk.ts";
 import { fixture, RAW } from "./fixture.ts";
 
 const kg = fixture();
 const follow = (args: Record<string, unknown>) => followRelationships(kg, args);
+
+describe("a verb phrase that ends in \"the ... of\" is written in the schema's order", () => {
+  test.each([
+    ["who took Ben Vale's life", "who took the life of Ben Vale"],
+    ["Who took any of their lives?", "Who took the life of any of them?"],
+    ["who took her first husband's life", "who took the life of her first husband"],
+    ["who took the lives of her friends", "who took the life of her friends"],
+    ["who is taking whose life", "who is taking the life of whom"],
+    ["whose life did Fay take", "whom did Fay take the life of"],
+    ["someone whose life was taken by Fay", "someone who was taken the life of by Fay"],
+    ["the kids' lives were taken by whom", "the kids were taken the life of by whom"],
+    ["which people had their lives taken by Fay", "which people were taken the life of by Fay"],
+    // Not the verb with another object, not another noun, and not a role's phrase.
+    ["who took a long look at Ben Vale's life", "who took a long look at Ben Vale's life"],
+    ["who took Ben Vale's car", "who took Ben Vale's car"],
+    ["who is on Fay's payroll", "who is on Fay's payroll"],
+    ["at whose hands did Ben perish", "at whose hands did Ben perish"],
+  ])("%s", (typed, turned) => {
+    expect(ownerPhrasesTurned(typed)).toBe(turned);
+  });
+});
 
 describe("several seasons", () => {
   test.each([
@@ -592,6 +613,14 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     // "by" straight after a verb of a directed kind names who did it, not how it came about
     ["which people were done away with by a friend of Ada Vale", form({ start: "Ada Vale", steps: "friend, victims" })],
     ["who was done away with by a date of Ada Vale in season 2", form({ start: "Ada Vale", steps: "date, victims", seasons: 2 })],
+    // a verb phrase that ends in "the ... of", with the verb's object as the owner of the noun, or in the passive with the noun as subject
+    ["who took Ben Vale's life", [{ name: "relationships_of", arguments: { character: "Ben Vale", kind: "killed by" } }]],
+    ["whose life did Fay Brook take", [{ name: "relationships_of", arguments: { character: "Fay Brook", kind: "victims" } }]],
+    ["Ada Vale's friends. Who took their lives?", form({ start: "Ada Vale", steps: "friends, killed by" })],
+    ["Ada Vale's dates. Who took any of their lives?", form({ start: "Ada Vale", steps: "dates, killed by" })],
+    ["who took the lives of Ada Vale's friends", form({ start: "Ada Vale", steps: "friends, killed by" })],
+    ["who dated someone whose life was taken by Fay Brook", form({ start: "Fay Brook", steps: "victims, dated" })],
+    ["which people had their lives taken by a friend of Ada Vale", form({ start: "Ada Vale", steps: "friend, victims" })],
     // a noun with its article straight after the person word is the subject of the verb after the name
     ["who was in conflict with anyone that a child of Ben Vale has dated", form({ start: "Ben Vale", steps: "child, dated, conflict" })],
     ["who killed anyone that a friend of Ada Vale worked for", form({ start: "Ada Vale", steps: "friend, boss, killed by" })],

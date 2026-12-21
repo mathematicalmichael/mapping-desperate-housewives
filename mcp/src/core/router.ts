@@ -16,7 +16,7 @@ import { JOINS_NAMES, respell, strange, type Spelt } from "./spelling.ts";
 import { callTool, trustworthy } from "./tools.ts";
 import type { Character, KnowledgeGraph, ToolCall } from "./types.ts";
 import { SCHEMA, formerOf, wordList } from "./schema.ts";
-import { IN_LAW, actEnds, groupPhraseLength, groupPhrasesJoined, inPeriod, inflected, isStopword, looseSeasonWord, namesPeople, otherEnd, phraseLength, phraseWordOnly, rolePhrase, roleWord, seasonsInText, seasonsText, stem, takesKindBefore, toGroup, toKind, unhyphened, words } from "./vocab.ts";
+import { IN_LAW, actEnds, groupPhraseLength, groupPhrasesJoined, inPeriod, inflected, isStopword, looseSeasonWord, namesPeople, otherEnd, ownerPhrasesTurned, phraseLength, phraseWordOnly, rolePhrase, roleWord, seasonsInText, seasonsText, stem, takesKindBefore, toGroup, toKind, unhyphened, words } from "./vocab.ts";
 
 /** The words the rules in this file read by name: declared to the speller, and kept here
  *  to tell them from the words the schema has only inside a phrase. */
@@ -176,7 +176,7 @@ const ASKS = new Set(["who", "whom", "whose", "which", "what", "how"]);
 function read(kg: KnowledgeGraph, typed: string): Reading {
   const spelt = respell(kg, typed);
   // "co-workers" is "coworkers": one word of the vocabulary, not two that it lacks.
-  const question = unhyphened(spelt.text);
+  const question = ownerPhrasesTurned(unhyphened(spelt.text));
   const whole = seasonsInText(question);
   const text = groupPhrasesJoined(whole.rest);
   const s = ownSeasons(question) ?? whole;
@@ -1691,7 +1691,8 @@ function listCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
       i += n;
       continue;
     }
-    if (NO_TOPIC_ALONE.has(ws[i]!) || UNNAMED.has(ws[i]!)) {
+    // "someone else": the word after an unnamed person adds nothing.
+    if (NO_TOPIC_ALONE.has(ws[i]!) || UNNAMED.has(ws[i]!) || (ws[i] === "else" && UNNAMED.has(ws[i - 1] ?? ""))) {
       i++;
       continue;
     }
@@ -1702,19 +1703,6 @@ function listCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
     if (named.length && SPEAKER.has(ws[i]!) && !owned.has(i) && WILL_OR_SHOULD.has(ws[i + 1] ?? "")) {
       if (ws.slice(i + 1).some((w) => !isStopword(w) && (toKind(w) !== undefined || !!toGroup(w, groups)))) return undefined;
       break;
-    }
-    // "took another's life", "took whose life": a phrase of the schema that ends in "the
-    // ... of" with the one it is said of put before its noun, as "took the life of
-    // another". The second person makes pairs of it.
-    const some = ws[i + 1] === "one" && ws[i + 2] === "another" ? 2 : A_SECOND.has(ws[i + 1] ?? "") || ws[i + 1] === "whose" ? 1 : 0;
-    // "another character's life", "someone else's life".
-    const owner = some && (SPOKEN_OF.has(ws[i + some + 1] ?? "") || ws[i + some + 1] === "else") ? some + 1 : some;
-    const turned = owner && ws[i + owner + 1] !== undefined ? [ws[i]!, "the", ws[i + owner + 1]!, "of"] : undefined;
-    if (turned && phraseLength(turned, 0) === turned.length && toKind(turned.join(" "))) {
-      named.push({ text: turned.join(" "), group: undefined, kind: toKind(turned.join(" ")), whole: false, bare: false, next: false });
-      pairs = true;
-      i += owner + 2;
-      continue;
     }
     // "the bad guys": a group said in more than one word, which the schema lists too.
     const together = groupPhraseLength(ws, i);
