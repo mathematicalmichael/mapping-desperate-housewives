@@ -34,7 +34,8 @@
         type: "family"
       },
       "ex-spouse": {
-        type: "family"
+        type: "family",
+        former: "spouse"
       },
       parent: {
         type: "family",

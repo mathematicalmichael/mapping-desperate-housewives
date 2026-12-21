@@ -177,7 +177,7 @@ The page (`index.html`, `web/`) knows nothing about the show beyond the number o
    | --- | --- |
    | `period` | what relationships are dated by, and its range (here `season`, 1 to 8) |
    | `groups` | the character groups, each with the words people use for it ("kids", "villains") |
-   | `types`, `kinds` | the relationship types and the kinds within each; for a directed kind, how it reads in each direction |
+   | `types`, `kinds` | the relationship types and the kinds within each; for a directed kind, how it reads in each direction; for a kind that records another as ended (`"former": "spouse"` on `ex-spouse`), which one |
    | `terms`, `roles` | the words that ask for a kind ("affair", "married to") or for one end of it ("dad", "boss"), with the wording to look for in descriptions |
    | `names`, `search`, `questions` | forms of address ("Mrs."), names that are also ordinary words, synonyms for the search |
 

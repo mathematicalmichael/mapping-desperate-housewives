@@ -26,6 +26,12 @@ What it means
     least one asked season. Named characters are taken as given.
     A relationship with no kind recorded matches a step word only when the
     word names a whole type, or anything at all.
+    A kind may record that another kind has ended: an ex-spouse is a spouse
+    of an earlier time. With no seasons asked for, a step over the earlier
+    kind takes these too, so "married" reaches everyone the character is or
+    has been married to, the ones divorced before the first season included.
+    With seasons asked for it does not: who someone was married to in season
+    1 is not who they had already divorced.
 
     list    each start member's result; with no steps, the start members
     count   the size of each start member's result (people, not
@@ -78,6 +84,8 @@ STEP_WORDS = {
     "coworkers": ("employment", ["coworker"], None),
 }
 SHOWS = ("list", "count", "rank", "common", "none")
+# kind -> the kinds that record it as ended ("former" in schema.json).
+FORMER = {"spouse": ["ex-spouse"]}
 
 
 def vocabulary_problems():
@@ -93,6 +101,12 @@ def vocabulary_problems():
                 found.append(f"step word {word!r}: {kind!r} is not a {type_} kind")
             if side and not kinds.get(kind, {}).get("directed"):
                 found.append(f"step word {word!r}: {kind!r} has no direction")
+    stated = {}
+    for kind, spec in kinds.items():
+        if spec.get("former"):
+            stated.setdefault(spec["former"], []).append(kind)
+    if {k: sorted(v) for k, v in stated.items()} != {k: sorted(v) for k, v in FORMER.items()}:
+        found.append(f"FORMER is {FORMER!r}, and schema.json says {stated!r}")
     return found
 
 
@@ -122,6 +136,8 @@ class Graph:
     def step(self, cid, word, seasons):
         """{other id: relationship id} for one step from one character."""
         type_, kinds, side = STEP_WORDS[word]
+        if kinds is not None and not seasons:
+            kinds = kinds + [ended for kind in kinds for ended in FORMER.get(kind, [])]
         reached = {}
         for r in self.edges[cid]:
             if seasons and not seasons & set(r["seasons"]):

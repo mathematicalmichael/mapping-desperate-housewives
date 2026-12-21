@@ -61,6 +61,13 @@ def schema_problems(schema=SCHEMA):
             found.append(f"schema: directed kind {kind!r} needs a forward and a reverse reading")
         if spec.get("both_ways") and not spec.get("directed"):
             found.append(f"schema: kind {kind!r} is both_ways but not directed")
+        former = spec.get("former")
+        if former is not None:
+            earlier = schema["kinds"].get(former)
+            if earlier is None or former == kind:
+                found.append(f"schema: kind {kind!r} is the former of {former!r}, which is not another kind")
+            elif earlier["type"] != spec["type"] or earlier.get("directed") or spec.get("directed") or earlier.get("former"):
+                found.append(f"schema: kind {kind!r} is the former of {former!r}: both must be of one type and undirected, and {former!r} not itself a former kind")
     for term in schema["terms"]:
         if term["type"] not in types:
             found.append(f"schema: term {term['label']!r} has unknown type {term['type']!r}")

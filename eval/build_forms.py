@@ -12,8 +12,14 @@ the query form, for every family that the form covers; for the three that it
 does not (pair, characters, relationships) they are a filter over the graph,
 written out below.
 
-    python3 eval/build_forms.py            # rewrite eval/forms.jsonl
-    python3 eval/build_forms.py --check    # fail if forms.jsonl is not what this would write
+The draw was made once and is kept: the questions in phrasings/ were written
+for these forms, so drawing again would leave them without a form. What is
+worked out again, whenever the graph or the meaning of a step changes, is the
+gold answer of each form that was drawn (`gold_of`).
+
+    python3 eval/build_forms.py            # work out the gold answers again, in place
+    python3 eval/build_forms.py --check    # fail if a gold answer in forms.jsonl is out of date
+    python3 eval/build_forms.py --draw     # draw new forms: every question must then be written again
 """
 import json
 import os
@@ -98,9 +104,78 @@ WHOLE_KINDS = {"affair": "affairs", "spouse": "marriages", "killer": "killings",
 ORDINAL = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven"}
 
 
+def gold_of(kg, graph, f):
+    """The gold answer of a drawn form, from its form alone."""
+    q, family = f["form"], f["family"]
+    seasons = q.get("seasons")
+    asked = set(seasons) if seasons else None
+
+    def name(cid):
+        return kg.characters[cid]["name"]
+
+    def people(ids):
+        ids = sorted(ids)
+        return {"type": "people", "ids": ids, "names": [name(i) for i in ids]}
+
+    def held(r):
+        return not asked or asked & set(r["seasons"])
+
+    if family in ("hop", "chain2", "chain3"):
+        return people(kg.chain(q["start"][0], q["steps"], asked))
+    if family == "count":
+        return {"type": "count", "n": len(kg.chain(q["start"][0], q["steps"], asked))}
+    if family in ("rank", "compare"):
+        rank = kg.answer(q["start"], q["steps"], seasons, "rank")["ranking"]
+        top = sorted(m for m, n in rank if n == rank[0][1]) if rank else []
+        return {"type": "top", "ids": top, "names": [name(t) for t in top], "n": rank[0][1] if rank else 0}
+    if family == "common":
+        return people(kg.answer(q["start"], q["steps"], seasons, "common")["common"])
+    if family == "none":
+        return people(kg.answer(q["start"], q["steps"], seasons, "none")["none"])
+    if family == "grouplist":
+        return people(set().union(*kg.answer(q["start"], q["steps"], seasons, "list")["people"].values()))
+    if family == "pair":
+        a, b = q["first"], q["second"]
+        between = [r for r in kg.edges[a] if b in (r["source"], r["target"]) and held(r)]
+        return {"type": "relationships", "ids": sorted(r["id"] for r in between),
+                "kinds": sorted({r.get("kind") or r["type"] for r in between})}
+    if family == "characters":
+        return people(kg.members(q["group"], asked))
+    if family == "relationships":
+        return {"type": "relationships", "ids": sorted(r["id"] for r in graph["relationships"] if r.get("kind") == q["kind"] and held(r))}
+    raise ValueError(f"no gold for family {family!r}")
+
+
+def regold(graph, kg):
+    """Work out the gold answer of every drawn form again; say which ones moved."""
+    with open(OUT, encoding="utf-8") as f:
+        forms = [json.loads(line) for line in f]
+    moved = []
+    for f in forms:
+        gold = gold_of(kg, graph, f)
+        names = {cid: {"name": kg.characters[cid]["name"], "aliases": kg.characters[cid].get("aliases", [])} for cid in f["names"]}
+        if gold != f["gold"] or names != f["names"]:
+            moved.append(f["id"])
+            f["gold"], f["names"] = gold, names
+    if "--check" in sys.argv:
+        if moved:
+            sys.exit(f"eval/forms.jsonl: {len(moved)} gold answer(s) are not what the graph gives now ({', '.join(moved[:8])}"
+                     f"{', ...' if len(moved) > 8 else ''}); run eval/build_forms.py, then eval/assemble.py")
+        print(f"{len(forms)} forms, up to date")
+        return
+    with open(OUT, "w", encoding="utf-8") as f:
+        f.write("".join(json.dumps(form, ensure_ascii=False) + "\n" for form in forms))
+    print(f"{len(forms)} forms; {len(moved)} gold answer(s) changed{': ' + ', '.join(moved) if moved else ''}")
+    for form in forms:
+        if form["id"] in moved and form["family"] == "compare" and len(form["gold"]["ids"]) != 1:
+            print(f"  {form['id']}: the two are now level, so the answer to \"which has more\" is neither")
+
+
 def main():
     graph = graphdb.load()
     kg = queryref.Graph(graph)
+    if "--draw" not in sys.argv:
+        return regold(graph, kg)
     rng = random.Random(SEED)
     chars = kg.characters
     name = lambda cid: chars[cid]["name"]  # noqa: E731
@@ -467,12 +542,6 @@ def main():
             numbered.append({"id": f"{family}-{i + 1:03d}", "split": "dev" if i in dev else "test", **f})
     text = "".join(json.dumps(f, ensure_ascii=False) + "\n" for f in numbered)
 
-    if "--check" in sys.argv:
-        with open(OUT, encoding="utf-8") as f:
-            if f.read() != text:
-                sys.exit("eval/forms.jsonl is not what build_forms.py writes for the current graph; rebuild it and have the questions checked")
-        print(f"{len(numbered)} forms, up to date")
-        return
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(text)
     by_split = {s: sum(f["split"] == s for f in numbered) for s in ("dev", "test")}
