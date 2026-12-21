@@ -1014,6 +1014,28 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
     const steps = [...chain.steps];
     const used = new Set(chain.used);
     const opens = open.at;
+    // "whose kids did Bree work for", "who has a parent who dated Bree": the kind is said
+    // of the one asked about, so the question asks for its other end from the people the
+    // rest of it reaches (the parents of Bree's bosses, the children of those she dated).
+    const whose = ((): Phrase | undefined => {
+      if (opens < 0) return undefined;
+      let k = opens + 1;
+      if (toks[opens]!.word !== "whose") {
+        while (k < named && !toks[k]!.kind && !toks[k]!.inMention && (SPOKEN_OF.has(toks[k]!.word) || toks[k]!.word === "else" || toks[k]!.word === "other")) k++;
+        if (!["has", "have", "had"].includes(toks[k]?.word ?? "") || !["a", "an"].includes(toks[k + 1]?.word ?? "")) return undefined;
+        k += 2;
+      }
+      const p = phrases.find((x) => x.start === k);
+      if (!p || p.end > named || p.possessive || inflected(p.text) || used.has(p.start)) return undefined;
+      const then = toks[p.end];
+      return toks[opens]!.word === "whose" || (!!then && !then.kind && !then.inMention && RELATIVE.has(then.word)) ? p : undefined;
+    })();
+    if (whose) used.add(whose.start);
+    const asksFor = (found: string[]): string[] => {
+      if (!whose) return found;
+      const other = found.length ? otherEnd(whose.text) : undefined;
+      return other ? [...found, other] : [];
+    };
     let lo = opens >= 0 && opens < Math.min(...chain.used) ? opens : 0;
     for (;;) {
       const span = { start: Math.min(...chain.used), end: Math.max(...chain.used) + 1 };
@@ -1040,9 +1062,9 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
         break;
       }
       if (!next) {
-        const last = steps.length ? looseAt(used, span, lo) : undefined;
+        const last = steps.length || whose ? looseAt(used, span, lo) : undefined;
         if (last) steps.push(last.step);
-        return steps;
+        return asksFor(steps);
       }
       if (next.before) steps.push(next.before.step);
       chain = next.chain;

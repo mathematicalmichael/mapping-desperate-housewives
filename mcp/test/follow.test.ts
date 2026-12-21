@@ -411,6 +411,16 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["Ada has kids. Those kids have friends. Who are the friends' bosses?", form({ start: "Ada Vale", steps: "kids, friends, bosses" })],
     // not where someone else's follows: those are further people
     ["Ada has kids, those kids have parents, so who are the children those parents have?", form({ start: "Ada Vale", steps: "kids, parents, children" })],
+    // "whose K": the kind is said of the one asked about, so its other end is asked for
+    // from the people the rest of the question reaches
+    ["whose children has Ada Vale hired", form({ start: "Ada Vale", steps: "employees, parents" })],
+    ["whose boss did Gus kill", form({ start: "Gus", steps: "victims, employees" })],
+    ["whose friend was married to Fay Brook", form({ start: "Fay Brook", steps: "married, friend" })],
+    ["whose mother was dating someone Ada Vale worked for", form({ start: "Ada Vale", steps: "boss, dating, children" })],
+    // and so does "who has a K who ..."
+    ["who has a boss who was friends with Ben Vale", form({ start: "Ben Vale", steps: "friends, employees" })],
+    ["which people had a friend that Ada Vale divorced", form({ start: "Ada Vale", steps: "divorced, friend" })],
+    ["who has a parent that killed Ada Vale", form({ start: "Ada Vale", steps: "killed by, children" })],
     // a clause with two auxiliaries is a step as one with one is
     ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
     ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
