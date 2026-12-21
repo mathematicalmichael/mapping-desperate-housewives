@@ -64,6 +64,20 @@ The tools do that reading:
 
 A directed record prints as `Paul Young (killer) → Martha Huber`; every other kind is mutual and prints with `↔`.
 
+A role word usually names what is asked for: "who is Lynette's boss" asks for the boss.
+Where the question says the role of the person it names, it asks for the other end, and the rules read that from where the words stand:
+
+| The question | The role is said of the person by | Asks for |
+| --- | --- | --- |
+| "Lynette is the mother of which characters", "Tom has been an employee of whom", "is Carlos the boss of anyone" | the person, "is", the role, then "of", "to" or "for" and the one asked about | her children, his bosses, his employees |
+| "who is Lynette the mother of", "the people Carlos is the boss of" | the same, with the one asked about first and the clause ending at "of" | her children, his employees |
+| "whose boss is Carlos" | "whose" before the role and the person after it | his employees |
+| "which people have Carlos as their boss" | "as" straight after the person | his employees |
+
+"Who is the boss of Carlos" and "who does Carlos have as a boss" are none of these, and ask for his boss as before.
+A count or a comparison is of the other end too: "how many people is Carlos the boss of", "who is a parent to more people, Lynette or Bree".
+A role that has no other end on record ("Bree is the wife of whom": the graph does not say which spouse is the husband) is not answered as if it were asked of her; it is a search.
+
 ### Ties that are inferred, not stored
 
 Siblings, grandparents and in-laws mostly have no record of their own: they follow from the parent and spouse records.
