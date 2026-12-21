@@ -1424,9 +1424,22 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
 
   if (r.people.length >= 2) {
     // Two or more people and a word that compares them.
-    if (!cue) return undefined;
     const used = new Set<number>();
     r.mentions.forEach((m) => { for (let k = m.start; k < m.end; k++) used.add(k); });
+    if (!cue) {
+      // "which exes do Bree and Rex have", "who are the kids Bree and Rex have": the
+      // question asks for people of a kind, in the plural, and names two. What is
+      // between the two is not people, so these are the ones both have.
+      const open = opening(toks);
+      // Not where one name is whose the other is ("the enemies of Ada's husband Ben").
+      if (!open.sure || r.mentions.some((m) => m.possessive)) return undefined;
+      let k = open.at + 1;
+      if (toks[open.at]!.word === "who") while (toks[k] && !toks[k]!.kind && !toks[k]!.inMention && (["are", "were"].includes(toks[k]!.word) || ARTICLES.has(toks[k]!.word))) k++;
+      else if (toks[open.at]!.word !== "which") return undefined;
+      const p = phrases.find((x) => x.start === k);
+      if (!p || k === open.at + 1 && toks[open.at]!.word === "who" || !namesPeople(p.text) || !several(p.text) || p.possessive || inflected(p.text)) return undefined;
+      return call(names, [sided(toks, p.text, undefined, p.start)], "common");
+    }
     // In a comparison the names answer "who" ("who killed more people, Bree or Susan").
     // In what they share, a verb is said of the names together ("who works for both
     // Bree and Susan"), so its side is read from where they stand.

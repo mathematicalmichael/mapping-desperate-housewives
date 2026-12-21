@@ -3900,13 +3900,26 @@
     };
     const names = r.people.map((m) => m.character.name).join(", ");
     if (r.people.length >= 2) {
-      if (!cue)
-        return;
       const used = new Set;
       r.mentions.forEach((m) => {
         for (let k = m.start;k < m.end; k++)
           used.add(k);
       });
+      if (!cue) {
+        const open = opening(toks);
+        if (!open.sure || r.mentions.some((m) => m.possessive))
+          return;
+        let k = open.at + 1;
+        if (toks[open.at].word === "who")
+          while (toks[k] && !toks[k].kind && !toks[k].inMention && (["are", "were"].includes(toks[k].word) || ARTICLES.has(toks[k].word)))
+            k++;
+        else if (toks[open.at].word !== "which")
+          return;
+        const p = phrases.find((x) => x.start === k);
+        if (!p || k === open.at + 1 && toks[open.at].word === "who" || !namesPeople(p.text) || !several(p.text) || p.possessive || inflected(p.text))
+          return;
+        return call(names, [sided(toks, p.text, undefined, p.start)], "common");
+      }
       const together = { start: Math.min(...r.mentions.map((m) => m.start)), end: Math.max(...r.mentions.map((m) => m.end)) };
       const lo = asked(toks, phrases.filter((p) => !used.has(p.start)))[0]?.start ?? 0;
       const step = looseAt(used, cue.show === "common" ? together : undefined, lo)?.step;

@@ -828,6 +828,10 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["who killed the most people", form({ steps: "victims", show: "rank" })],
     ["which kids have the most friends in season 2", form({ start: "child", steps: "friends", show: "rank", seasons: 2 })],
     ["who has the fewest friends", form({ steps: "friends", show: "rank", limit: "all" })],
+    // two people named and people of a kind asked for, in the plural: the ones both have
+    ["which friends do Ada Vale and Fay Brook have", form({ start: "Ada Vale, Fay Brook", steps: "friends", show: "common" })],
+    ["who are the kids Ada Vale and Ben Vale have together", form({ start: "Ada Vale, Ben Vale", steps: "kids", show: "common" })],
+    ["who are the parents of Ada Vale and Ben Vale", form({ start: "Ada Vale, Ben Vale", steps: "parents", show: "common" })],
     ["who has more enemies, Ada or Fay", form({ start: "Ada Vale, Fay Brook", steps: "enemies", show: "rank" })],
     // a word of size said of a number ranks, where "number of" alone counts
     ["which kids have the largest number of friends", form({ start: "child", steps: "friends", show: "rank" })],
