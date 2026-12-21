@@ -542,8 +542,8 @@ const ARTICLES = new Set(["the", "all", "a", "an", "each", "every", "their", "hi
 /** The verbs that make a sentence of a question: "who did ...", "... has been ...". */
 const AUXILIARY = new Set(["is", "are", "was", "were", "be", "been", "being", "do", "does", "did", "has", "have", "had", "having"]);
 /** What a clause may put between a person and the kind word said of them: "has been",
- *  "is or was", "was in", "had an". */
-const LIGHT = new Set([...AUXILIARY, "ever", "once", "also", "still", "actually", "or", "in", "a", "an", "the", "got", "get"]);
+ *  "is or was", "was in", "had an", "carried on an". */
+const LIGHT = new Set([...AUXILIARY, "ever", "once", "also", "still", "actually", "or", "in", "a", "an", "the", "got", "get", "carry", "carries", "carried", "carrying", "on"]);
 
 interface Phrase {
   start: number;
@@ -659,11 +659,12 @@ function chainAt(toks: Tok[], at: Thing): { steps: string[]; used: Set<number> }
   const plain = (t: Tok | undefined) => !!t && !t.kind && !t.inMention;
   /** The person word just before `i`, with its article: straight before it ("the people
    *  working for"), or over "who" or "that" ("someone who employed") and then, when
-   *  `far`, a light word or two as well ("those who were"). */
+   *  `far`, a few light words as well ("those who were", "anyone who has been carrying
+   *  on an"). */
   const head = (i: number, far: boolean): number => {
     let j = i - 1;
     let [skipped, verb] = [0, false];
-    for (; far && skipped < 3 && j >= 0 && plain(toks[j]) && LIGHT.has(toks[j]!.word) && !toks[j]!.comma; skipped++, j--) verb ||= AUXILIARY.has(toks[j]!.word);
+    for (; far && skipped < 5 && j >= 0 && plain(toks[j]) && LIGHT.has(toks[j]!.word) && !toks[j]!.comma; skipped++, j--) verb ||= AUXILIARY.has(toks[j]!.word);
     // "those who were foes", "someone in conflict with": a verb needs its "who".
     if (j >= 0 && plain(toks[j]) && RELATIVE.has(toks[j]!.word)) j--;
     else if (verb) return -1;
@@ -705,7 +706,7 @@ function chainAt(toks: Tok[], at: Thing): { steps: string[]; used: Set<number> }
     const before = head(s, false);
     if (before >= 0 && !toks[e - 1]!.comma) {
       let j = e;
-      for (let n = 0; n < 4 && plain(toks[j]) && LIGHT.has(toks[j]!.word) && !toks[j]!.comma; n++) j++;
+      for (let n = 0; n < 5 && plain(toks[j]) && LIGHT.has(toks[j]!.word) && !toks[j]!.comma; n++) j++;
       if (toks[j]?.kind) {
         const p = phraseAt(toks, j);
         steps.push(sided(toks, p.text, { start: s, end: e }, j));

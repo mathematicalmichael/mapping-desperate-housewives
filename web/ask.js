@@ -3185,7 +3185,7 @@
   }
   var ARTICLES = new Set(["the", "all", "a", "an", "each", "every", "their", "his", "her"]);
   var AUXILIARY = new Set(["is", "are", "was", "were", "be", "been", "being", "do", "does", "did", "has", "have", "had", "having"]);
-  var LIGHT = new Set([...AUXILIARY, "ever", "once", "also", "still", "actually", "or", "in", "a", "an", "the", "got", "get"]);
+  var LIGHT = new Set([...AUXILIARY, "ever", "once", "also", "still", "actually", "or", "in", "a", "an", "the", "got", "get", "carry", "carries", "carried", "carrying", "on"]);
   function phraseAt2(toks, i) {
     const run = (from) => {
       let j = from + 1;
@@ -3253,7 +3253,7 @@
     const head = (i, far) => {
       let j = i - 1;
       let [skipped, verb] = [0, false];
-      for (;far && skipped < 3 && j >= 0 && plain(toks[j]) && LIGHT.has(toks[j].word) && !toks[j].comma; skipped++, j--)
+      for (;far && skipped < 5 && j >= 0 && plain(toks[j]) && LIGHT.has(toks[j].word) && !toks[j].comma; skipped++, j--)
         verb ||= AUXILIARY.has(toks[j].word);
       if (j >= 0 && plain(toks[j]) && RELATIVE.has(toks[j].word))
         j--;
@@ -3299,7 +3299,7 @@
       const before = head(s, false);
       if (before >= 0 && !toks[e - 1].comma) {
         let j = e;
-        for (let n = 0;n < 4 && plain(toks[j]) && LIGHT.has(toks[j].word) && !toks[j].comma; n++)
+        for (let n = 0;n < 5 && plain(toks[j]) && LIGHT.has(toks[j].word) && !toks[j].comma; n++)
           j++;
         if (toks[j]?.kind) {
           const p = phraseAt2(toks, j);

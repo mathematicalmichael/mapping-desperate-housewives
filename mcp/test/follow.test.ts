@@ -394,6 +394,10 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["who dated the guys Ada had affairs with", form({ start: "Ada Vale", steps: "affairs, dated" })],
     ["who are the kids of the women Ben Vale married", form({ start: "Ben Vale", steps: "married, kids" })],
     ["the folks Gus worked for, who are their kids", form({ start: "Gus", steps: "boss, kids" })],
+    // "carry on" only carries the noun, in a clause as in a list
+    ["who was at odds with anyone who carried on an affair with Ada", form({ start: "Ada Vale", steps: "affair, at odds with" })],
+    ["the kids of anyone who was carrying on a feud with Fay", form({ start: "Fay Brook", steps: "feud, kids" })],
+    ["who is friends with the people Ada has been carrying on an affair with", form({ start: "Ada Vale", steps: "affair, friends" })],
     // a clause with two auxiliaries is a step as one with one is
     ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
     ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
