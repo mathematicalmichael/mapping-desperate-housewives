@@ -40,6 +40,10 @@
 //   wrong      everything else, "none" included: an answer that looks fine and is not the
 //              gold.
 //
+// An empty gold (nobody, nothing, zero) can be matched by a reading that is wrong and
+// finds nothing, so the totals also count the correct among the questions whose gold is
+// not empty.
+//
 // Precision, recall and F1 are for the three types that are sets of ids (people, top,
 // relationships). Empty against empty is 1. A question with no answer of the gold's
 // type, abstained or not, scores 0: F1 is over what the visitor was given.
@@ -80,6 +84,8 @@ export interface Scored {
   toolOk: boolean;
   /** Undefined: nothing in the result is an answer of the gold's type. */
   answer: Answer | undefined;
+  /** The gold is nobody, nothing or zero: an answer a wrong reading can also arrive at. */
+  goldEmpty: boolean;
   /** For the set types only. */
   precision?: number;
   recall?: number;
@@ -199,8 +205,11 @@ export function score(row: Pick<Row, "gold" | "tools">, calls: ToolCall[], res: 
   const answer = abstained ? undefined : answerOf(res!, row.gold.type);
   const outcome: Outcome = abstained ? "abstained" : equalsGold(answer, row.gold) ? "correct" : "wrong";
   const sets = row.gold.type === "count" ? {} : answer?.ids ? prf(answer.ids, row.gold.ids) : { precision: 0, recall: 0, f1: 0 };
-  return { outcome, tool, toolOk: tool !== null && row.tools.includes(tool), answer, ...sets };
+  return { outcome, tool, toolOk: tool !== null && row.tools.includes(tool), answer, goldEmpty: emptyGold(row.gold), ...sets };
 }
+
+/** No ids, or a count of zero. */
+export const emptyGold = (gold: Gold): boolean => (gold.type === "count" ? gold.n === 0 : gold.ids.length === 0);
 
 // ---- totals ----
 
@@ -211,6 +220,10 @@ export interface Totals {
   wrong: number;
   /** How many called one of the question's tools. */
   tool: number;
+  /** The questions whose gold is not empty, and how many of those are correct. An empty
+   *  gold can be matched by a reading that is wrong and finds nothing. */
+  nonEmpty: number;
+  nonEmptyCorrect: number;
   /** Over the questions whose gold is a set: how many there are, and their mean scores. */
   sets: number;
   precision: number | null;
@@ -224,6 +237,7 @@ export function totals(scored: Scored[]): Totals {
   const count = (o: Outcome) => scored.filter((s) => s.outcome === o).length;
   return {
     n: scored.length, correct: count("correct"), abstained: count("abstained"), wrong: count("wrong"), tool: scored.filter((s) => s.toolOk).length,
+    nonEmpty: scored.filter((s) => !s.goldEmpty).length, nonEmptyCorrect: scored.filter((s) => !s.goldEmpty && s.outcome === "correct").length,
     sets: sets.length, precision: mean("precision"), recall: mean("recall"), f1: mean("f1"),
   };
 }
@@ -241,10 +255,14 @@ export function totalsBy<T>(items: T[], key: (item: T) => string, scored: (item:
 
 const pct = (part: number, n: number) => (n ? `${((100 * part) / n).toFixed(1)}%` : "-");
 
-/** A table of totals as text: one line per label. A label with no totals is a heading. */
+/** A table of totals as text: one line per label. A label with no totals is a heading.
+ *  The last two columns are over the questions whose gold is not empty: how many there
+ *  are, and the share of them that are correct. */
 export function table(rows: [string, Totals | null][]): string {
-  const head = ["", "n", "correct", "abstained", "wrong", "F1", "tool"];
-  const body = rows.map(([label, t]) => (t ? [label, String(t.n), pct(t.correct, t.n), pct(t.abstained, t.n), pct(t.wrong, t.n), t.f1 === null ? "-" : t.f1.toFixed(3), pct(t.tool, t.n)] : [label, "", "", "", "", "", ""]));
+  const head = ["", "n", "correct", "abstained", "wrong", "F1", "tool", "n*", "correct*"];
+  const body = rows.map(([label, t]) =>
+    t ? [label, String(t.n), pct(t.correct, t.n), pct(t.abstained, t.n), pct(t.wrong, t.n), t.f1 === null ? "-" : t.f1.toFixed(3), pct(t.tool, t.n), String(t.nonEmpty), pct(t.nonEmptyCorrect, t.nonEmpty)]
+      : [label, ...head.slice(1).map(() => "")]);
   const width = head.map((_, i) => Math.max(...[head, ...body].map((r) => r[i]!.length)));
   const line = (r: string[]) => r.map((c, i) => (i === 0 ? c.padEnd(width[i]!) : c.padStart(width[i]!))).join("  ").trimEnd();
   return [line(head), ...body.map(line)].join("\n");

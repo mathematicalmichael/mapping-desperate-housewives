@@ -28,8 +28,9 @@ eval: install vendor
 #   make bench                    the dev split, all three ways
 #   make bench ARGS="--mode rules --style template --verbose"
 #   make bench ARGS="--split test"     final numbers only: totals, no questions
+#   make bench JOBS=2             how many processes ask Needle at once (default: cores - 1)
 bench: install vendor
-	bun eval/bench.ts $(ARGS)
+	bun eval/bench.ts $(if $(JOBS),--jobs $(JOBS)) $(ARGS)
 
 # Check follow_relationships against the second implementation of the query form,
 # ../data/queryref.py (Python, written from the specification alone), on random forms.

@@ -16,6 +16,8 @@
 //                     [--json FILE]            the totals, and the same entries, as JSON
 //                     [--questions FILE]       another question file of the same shape
 //                     [--no-cache]             ask Needle again instead of reusing eval/.cache
+//                     [--jobs N]               how many processes ask Needle at once; yours
+//                                              to choose, by default one fewer than the cores
 //
 // The test split is held out: it is for final numbers. For its questions this prints
 // totals and nothing else, with or without --verbose, and writes no question, call or
@@ -23,6 +25,7 @@
 // (eval/.cache/needle-*.test.json), apart from the one everyday runs use.
 
 import { readFileSync, writeFileSync } from "node:fs";
+import { availableParallelism } from "node:os";
 import { resolve } from "node:path";
 import { callTool, needleTools, routeByRules, routeWithModel } from "../src/core/index.ts";
 import type { KnowledgeGraph, Result, ToolCall } from "../src/core/index.ts";
@@ -65,6 +68,12 @@ const askNeedle = async (row: Row) => {
   if (needle.asked !== before && needle.asked % 100 === 0) console.error(`  Needle has answered ${needle.asked} new questions…`);
   return r;
 };
+
+// Needle answers a question in about two seconds on one core, so the ones not yet in the
+// cache are shared among several processes before anything is scored.
+const jobs = Number(arg("--jobs") ?? Math.max(1, availableParallelism() - 1));
+if (!Number.isInteger(jobs) || jobs < 1) throw new Error("--jobs takes a whole number of at least 1");
+if (modes.some((m) => m === "needle" || m === "hybrid")) await needle.prefetch(selected.map((row) => ({ q: row.q, bucket: heldOut(row) ? HELD_OUT : "" })), jobs);
 
 type Router = (g: KnowledgeGraph, row: Row) => Promise<ToolCall[]>;
 const routers: Record<string, Router> = {
@@ -157,6 +166,7 @@ for (const mode of modes) {
 
     console.log(`\n== ${mode} · ${s} · ${all.n} question${all.n === 1 ? "" : "s"} ==`);
     console.log(table([["all", all], ["by family", null], ...family.map(([k, t]): [string, Totals] => [`  ${k}`, t]), ["by style", null], ...style.map(([k, t]): [string, Totals] => [`  ${k}`, t])]));
+    console.log("* over the questions whose gold answer is not empty");
     if (all.abstained) console.log(`abstained because: ${Object.entries(abstentions).sort((a, b) => b[1] - a[1]).map(([why, n]) => `${why} ${n}`).join(", ")}`);
     if (s === HELD_OUT) continue; // totals only
     for (const entry of part) openEntries.push({ mode, entry });

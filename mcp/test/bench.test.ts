@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { callTool } from "../src/core/index.ts";
 import type { Result } from "../src/core/index.ts";
-import { abstains, answerOf, equalsGold, prf, score, table, totals } from "../eval/score.ts";
+import { abstains, answerOf, emptyGold, equalsGold, prf, score, table, totals } from "../eval/score.ts";
 import { loadFromDisk } from "../src/node/disk.ts";
 import { fixture } from "./fixture.ts";
 
@@ -86,7 +86,7 @@ describe("correct, abstained or wrong", () => {
     expect(abstains(run("relationships_of", { character: "Ada", season: "the early ones" }))).toBe(true);
     expect(abstains(run("search_story", { text: "poison" }))).toBe(true);
     expect(abstains(run("relationships_of", { character: "Ada" }))).toBe(false);
-    expect(score({ gold: { type: "people", ids: [] }, tools: ["relationships_of"] }, [], undefined)).toEqual({ outcome: "abstained", tool: null, toolOk: false, answer: undefined, precision: 0, recall: 0, f1: 0 });
+    expect(score({ gold: { type: "people", ids: [] }, tools: ["relationships_of"] }, [], undefined)).toEqual({ outcome: "abstained", tool: null, toolOk: false, answer: undefined, goldEmpty: true, precision: 0, recall: 0, f1: 0 });
     // It is decided before the answer is read: this lists the right people and says a season was not understood.
     const unsure = judged({ type: "people", ids: ["dee"] }, ["relationships_of"], "relationships_of", { character: "Ada", kind: "friends", season: "the early ones" });
     expect(unsure.outcome).toBe("abstained");
@@ -123,17 +123,20 @@ describe("correct, abstained or wrong", () => {
 
   test("totals, and their table", () => {
     const t = totals([
-      { outcome: "correct", tool: "a", toolOk: true, answer: { ids: [] }, precision: 1, recall: 1, f1: 1 },
-      { outcome: "wrong", tool: "b", toolOk: false, answer: { ids: ["x"] }, precision: 0, recall: 0, f1: 0 },
-      { outcome: "abstained", tool: null, toolOk: false, answer: undefined },
-      { outcome: "correct", tool: "a", toolOk: true, answer: { n: 2 } },
+      { outcome: "correct", tool: "a", toolOk: true, answer: { ids: [] }, goldEmpty: true, precision: 1, recall: 1, f1: 1 },
+      { outcome: "wrong", tool: "b", toolOk: false, answer: { ids: ["x"] }, goldEmpty: false, precision: 0, recall: 0, f1: 0 },
+      { outcome: "abstained", tool: null, toolOk: false, answer: undefined, goldEmpty: false },
+      { outcome: "correct", tool: "a", toolOk: true, answer: { n: 2 }, goldEmpty: false },
     ]);
-    expect(t).toEqual({ n: 4, correct: 2, abstained: 1, wrong: 1, tool: 2, sets: 2, precision: 0.5, recall: 0.5, f1: 0.5 });
+    // Three of the four have a gold that is not empty, and one of those three is correct.
+    expect(t).toEqual({ n: 4, correct: 2, abstained: 1, wrong: 1, tool: 2, nonEmpty: 3, nonEmptyCorrect: 1, sets: 2, precision: 0.5, recall: 0.5, f1: 0.5 });
     expect(table([["all", t], ["by family", null]]).split("\n")).toEqual([
-      "           n  correct  abstained  wrong     F1   tool",
-      "all        4    50.0%      25.0%  25.0%  0.500  50.0%",
+      "           n  correct  abstained  wrong     F1   tool  n*  correct*",
+      "all        4    50.0%      25.0%  25.0%  0.500  50.0%   3     33.3%",
       "by family",
     ]);
+    expect(emptyGold({ type: "count", n: 0 })).toBe(true);
+    expect(emptyGold({ type: "top", ids: ["a"], n: 0 })).toBe(false);
   });
 });
 
