@@ -492,6 +492,9 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["the villains were killed by which people", form({ start: "antagonist", steps: "killed by" })],
     ["kids dated who", form({ start: "child", steps: "dated" })],
     ["villains worked for whom in season 2", form({ start: "antagonist", steps: "boss", seasons: 2 })],
+    // "any housewife", "some housewife": one of the group, whichever
+    ["list the people any housewife had an affair with", form({ start: "housewife", steps: "affair" })],
+    ["name everyone some housewife has hired", form({ start: "housewife", steps: "employees" })],
     // a clause with two auxiliaries is a step as one with one is
     ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
     ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],

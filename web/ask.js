@@ -3738,7 +3738,7 @@
       let s = at;
       if (describes(s - 1) && toks[s - 1].possessive)
         s--;
-      while (s > 0 && ARTICLES.has(toks[s - 1].word))
+      while (s > 0 && (ARTICLES.has(toks[s - 1].word) || s === at && ["any", "some"].includes(toks[s - 1].word)))
         s--;
       if (s >= 2 && toks[s - 1].word === "of" && QUANTIFIERS.has(toks[s - 2].word) && toks[s - 3]?.word !== "which")
         s -= 2;

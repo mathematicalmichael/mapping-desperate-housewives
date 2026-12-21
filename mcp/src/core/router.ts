@@ -1231,7 +1231,8 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   if (at >= 0) {
     let s = at;
     if (describes(s - 1) && toks[s - 1]!.possessive) s--;
-    while (s > 0 && ARTICLES.has(toks[s - 1]!.word)) s--;
+    // "any housewife", "some villain": one of the group, whichever.
+    while (s > 0 && (ARTICLES.has(toks[s - 1]!.word) || (s === at && ["any", "some"].includes(toks[s - 1]!.word)))) s--;
     if (s >= 2 && toks[s - 1]!.word === "of" && QUANTIFIERS.has(toks[s - 2]!.word) && toks[s - 3]?.word !== "which") s -= 2;
     thing = { start: s, end: at + 1, possessive: toks[at]!.possessive };
   }
