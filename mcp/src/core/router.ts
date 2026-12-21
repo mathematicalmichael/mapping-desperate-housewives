@@ -130,13 +130,16 @@ const connectionBetween = (r: Reading, a: Character, b: Character): ToolCall => 
 // One lookup answers "Bree's husbands". These need the form with steps and a way of
 // showing the result, and each is recognised by something exact:
 //   a chain      a possessive on a kind word, or "of": "Bree's husband's enemies",
-//                "the kids of Paul's victims"
+//                "the kids of Paul's victims"; a person word with a kind word in its
+//                clause: "the people Bree worked for"; a name and then kind words with
+//                no verb: "tom scavo spouse children"; and a word that stands for the
+//                person named or for the people reached so far: "his kids", "those
+//                bosses", "they" (see chainAt, bareRun and stepsOf)
 //   count        "how many"
 //   rank         "most", "fewest", and "more" between two names
 //   common       "both", "in common", "share", between two or more names
 //   none         "never", "no", "without", of a group or of everyone
-// Relative clauses ("the people who work for the man Gaby had an affair with") are not
-// read. A question that one of the other tools answers is left to it.
+// A question that one of the other tools answers is left to it.
 
 interface Tok {
   /** The word without punctuation or a possessive ending, lower case. */
@@ -151,6 +154,8 @@ interface Tok {
   joins?: boolean;
   /** A comma follows it. */
   comma: boolean;
+  /** A clause ends with it: a comma, a semicolon, a colon or the end of a sentence. */
+  breaks: boolean;
 }
 
 function tokens(r: Reading): Tok[] {
@@ -159,7 +164,7 @@ function tokens(r: Reading): Tok[] {
     const possessive = /(['’]s|s['’])$/i.test(bare);
     const core = bare.replace(/['’]s?$/i, "");
     const inMention = r.mentions.some((m) => i >= m.start && i < m.end);
-    return { word: words(core).join(" "), core, possessive, inMention, kind: !inMention && !!toKind(core), comma: /,\W*$/.test(raw) };
+    return { word: words(core).join(" "), core, possessive, inMention, kind: !inMention && !!toKind(core), comma: /,\W*$/.test(raw), breaks: /[,;:.?!]\W*$/.test(raw) && !r.mentions.some((m) => i >= m.start && i < m.end - 1) };
   });
   // "work for", "works under": two words that name a kind only together.
   toks.forEach((t, i) => {
@@ -268,6 +273,26 @@ const PERSON_WORDS = new Set(["people", "person", "persons", "someone", "somebod
 const RELATIVE = new Set(["who", "whom", "that", "which"]);
 const PREPOSITIONS = new Set(["for", "to", "with", "from", "by", "under"]);
 
+/** Something in the sentence that steps hang on: a name, a group word, or a word that
+ *  stands for people already spoken of. */
+interface Thing {
+  start: number;
+  end: number;
+  possessive: boolean;
+  /** "her": possessive ("her husband") or not ("whoever hired her"). */
+  either?: boolean;
+}
+/** Words that stand for the one person a question names: the person ("he", "him"), what
+ *  is theirs ("his"), or either ("her"). */
+const PRONOUNS = new Map<string, "person" | "owner" | "either">([["he", "person"], ["she", "person"], ["him", "person"], ["his", "owner"], ["her", "either"]]);
+/** Words that stand for the people the steps so far have reached; true for the possessive. */
+const THEY = new Map<string, boolean>([["they", false], ["them", false], ["their", true]]);
+/** "those bosses", "that killer", "these people": people already spoken of, said again. */
+const DEMONSTRATIVES = new Set(["those", "these", "that"]);
+/** The words a question opens with. */
+const QUESTION_WORDS = new Set(["who", "whom", "whose", "which", "what", "how"]);
+const SPOKEN_OF = new Set(["people", "person", "persons", "characters", "character", "ones", "folks", "individuals"]);
+
 /** The steps that grammar hangs on one thing in the sentence, a name or a group word at
  *  [start, end). The thing grows as steps are taken, nearest first:
  *    its possessive      "Bree's husband's enemies"
@@ -276,7 +301,7 @@ const PREPOSITIONS = new Set(["for", "to", "with", "from", "by", "under"]);
  *                        thing inside the clause
  *    "of"                "the enemies of ..."
  *  `used` is every word of the thing as it ends up. */
-function chainAt(toks: Tok[], at: { start: number; end: number; possessive: boolean }): { steps: string[]; used: Set<number> } {
+function chainAt(toks: Tok[], at: Thing): { steps: string[]; used: Set<number> } {
   const steps: string[] = [];
   let [s, e, open] = [at.start, at.end, at.possessive];
   const phrases = phrasesOf(toks);
@@ -294,6 +319,23 @@ function chainAt(toks: Tok[], at: { start: number; end: number; possessive: bool
     while (j > 0 && ARTICLES.has(toks[j - 1]!.word)) j--;
     return j;
   };
+  /** "the people working for Bree", "whoever killed Bree": the kind word before the
+   *  thing, and a person word before that. */
+  const clauseBefore = (): boolean => {
+    let j = s - 1;
+    while (j >= 0 && plain(toks[j]) && (PREPOSITIONS.has(toks[j]!.word) || ARTICLES.has(toks[j]!.word))) j--;
+    // "anyone romantically involved with Bree": one word of description may come between.
+    if (j >= 1 && plain(toks[j]) && toks[j]!.word && !isStopword(toks[j]!.word) && toks[j - 1]!.kind) j--;
+    const said = phrases.find((p) => p.end === j + 1);
+    if (!said || said.possessive || toks[j]!.comma) return false;
+    const clause = head(said.start, true);
+    if (clause < 0) return false;
+    steps.push(sided(toks, said.text, { start: s, end: e }, said.start));
+    s = clause;
+    return true;
+  };
+  // "the person that killed her": after a clause's kind word, "her" is not a possessive.
+  if (open && at.either && clauseBefore()) open = false;
   for (;;) {
     if (open) {
       // "Bree's second husband", "Gaby's teenage gardener": a describing word may come between.
@@ -321,24 +363,10 @@ function chainAt(toks: Tok[], at: { start: number; end: number; possessive: bool
         continue;
       }
     }
-    // "the people working for Bree", "whoever killed Bree": the kind word before the
-    // thing, and a person word before that.
-    let j = s - 1;
-    while (j >= 0 && plain(toks[j]) && (PREPOSITIONS.has(toks[j]!.word) || ARTICLES.has(toks[j]!.word))) j--;
-    // "anyone romantically involved with Bree": one word of description may come between.
-    if (j >= 1 && plain(toks[j]) && toks[j]!.word && !isStopword(toks[j]!.word) && toks[j - 1]!.kind) j--;
-    const said = phrases.find((p) => p.end === j + 1);
-    if (said && !said.possessive && !toks[j]!.comma) {
-      const clause = head(said.start, true);
-      if (clause >= 0) {
-        steps.push(sided(toks, said.text, { start: s, end: e }, said.start));
-        s = clause;
-        continue;
-      }
-    }
+    if (clauseBefore()) continue;
     // "the enemies of ...": the one step that ends just before "of" ("the ex husbands of",
     // not "married friends of").
-    j = s - 1;
+    let j = s - 1;
     while (j >= 0 && ARTICLES.has(toks[j]!.word)) j--;
     const owned = toks[j]?.word === "of" ? phrases.find((p) => p.end === j) : undefined;
     if (owned && !owned.possessive) {
@@ -389,7 +417,7 @@ function restates(toks: Tok[], a: { text: string; end: number; possessive: boole
 
 /** A name and then kind phrases with no verb to make a sentence of them: "tom scavo
  *  spouse children", "edie britt spouses killed who". The phrases are steps in order. */
-function bareRun(toks: Tok[], m: { start: number; end: number; possessive: boolean }): string[] {
+function bareRun(toks: Tok[], m: Thing): string[] {
   if (m.start !== 0 || m.possessive || toks.some((t) => !t.inMention && AUXILIARY.has(t.word))) return [];
   const kept: Phrase[] = [];
   for (const p of phrasesOf(toks)) {
@@ -431,10 +459,99 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
     else if (!toks[j]?.comma) return false;
     return j >= 0 && toks[j]!.kind && used.has(j);
   };
-  /** The first kind phrase not already part of a chain, as a step. */
-  const loose = (used: Set<number>, of?: { start: number; end: number }): string | undefined => {
-    const p = phrases.find((x) => !used.has(x.start) && !alternative(used, x.start));
-    return p && sided(toks, p.text, of, p.start);
+  /** The first kind phrase not already part of a chain, as a step; with `lo` and `hi`,
+   *  the first that lies between them. */
+  const looseAt = (used: Set<number>, of?: { start: number; end: number }, lo = 0, hi = toks.length): { step: string; end: number } | undefined => {
+    const p = phrases.find((x) => x.end > lo && x.start < hi && !used.has(x.start) && !alternative(used, x.start));
+    return p && { step: sided(toks, p.text, of, p.start), end: p.end };
+  };
+  const loose = (used: Set<number>, of?: { start: number; end: number }) => looseAt(used, of)?.step;
+
+  /** Where the clause that holds the word at `i` starts. */
+  const clauseStart = (i: number): number => {
+    while (i > 0 && !toks[i - 1]!.breaks) i--;
+    return i;
+  };
+  /** Do two kind words ask for the same people ("worked for" and "bosses", "kids" and
+   *  "children")? */
+  const samePeople = (a: string, b: string): boolean => {
+    const [ka, kb] = [toKind(a), toKind(b)];
+    return !!ka && !!kb && ka.type === kb.type && String(ka.kinds) === String(kb.kinds) && ka.side === kb.side && String(ka.must) === String(kb.must);
+  };
+  /** The words from `from` on that stand for the people the steps so far have reached:
+   *  "they", "them", "their"; "those people"; and a kind word said again, "those bosses",
+   *  "that killer", which has to be the kind of the step before it. */
+  const references = (from: number): { thing: Thing; kind?: string }[] => {
+    const out: { thing: Thing; kind?: string }[] = [];
+    for (let i = from; i < toks.length; i++) {
+      const [t, next] = [toks[i]!, toks[i + 1]];
+      if (t.kind || t.inMention) continue;
+      if (THEY.has(t.word)) out.push({ thing: { start: i, end: i + 1, possessive: THEY.get(t.word)! } });
+      if (!DEMONSTRATIVES.has(t.word) || !next || next.inMention) continue;
+      if (!next.kind && SPOKEN_OF.has(next.word)) out.push({ thing: { start: i, end: i + 2, possessive: next.possessive } });
+      const said = next.kind ? phrases.find((p) => p.start === i + 1) : undefined;
+      if (said && namesPeople(said.text)) out.push({ thing: { start: i, end: said.end, possessive: said.possessive }, kind: said.text });
+    }
+    return out;
+  };
+  /** The steps asked of one person, in order. They hang on the person where the question
+   *  picks them up: the name, the name said again, or a pronoun ("his kids", "whoever
+   *  killed her"). A kind word outside that is one more step ("who killed Bree's
+   *  husband"), and each word that stands for the people reached so far carries the
+   *  chain on ("... had bosses, so who did those bosses work for", "their parents"). What
+   *  comes before the word that opens the question ("I lose track of this family, so who
+   *  ...") sets the scene and is not a step. */
+  const stepsOf = (mentions: Mention[]): string[] => {
+    const things: (Thing & { name: boolean })[] = mentions.map((m) => ({ start: m.start, end: m.end, possessive: m.possessive, name: true }));
+    // A pronoun stands for someone already named. When the question is put to the name
+    // itself ("who is Bree married to, her husband I mean"), a pronoun in a later clause
+    // adds to that and does not pick the person up again.
+    const named = mentions[0]!.start;
+    const put = toks.some((t, i) => i < named && !t.kind && !t.inMention && QUESTION_WORDS.has(t.word) && clauseStart(i) === clauseStart(named));
+    toks.forEach((t, i) => {
+      const p = !t.kind && !t.inMention && i > named && !(put && clauseStart(i) > named) ? PRONOUNS.get(t.word) : undefined;
+      if (p) things.push({ start: i, end: i + 1, possessive: p !== "person", either: p === "either", name: false });
+    });
+    things.sort((a, b) => a.start - b.start);
+    let chain = chainAt(toks, things[0]!);
+    for (const thing of things.slice(1)) {
+      const c = chainAt(toks, thing);
+      const last = chain.steps[chain.steps.length - 1];
+      // "Bree's husband ... his mother": after a step that names a kind of person, a
+      // pronoun may mean that person, so the reading stays with the name.
+      const meant = last !== undefined && !!toKind(last)?.kinds && namesPeople(last);
+      if (c.steps.length && (thing.name || !meant)) chain = c;
+    }
+    const steps = [...chain.steps];
+    const used = new Set(chain.used);
+    const opens = toks.findIndex((t) => !t.kind && !t.inMention && QUESTION_WORDS.has(t.word));
+    let lo = opens >= 0 && opens < Math.min(...chain.used) ? opens : 0;
+    for (;;) {
+      const span = { start: Math.min(...chain.used), end: Math.max(...chain.used) + 1 };
+      let next: { chain: { steps: string[]; used: Set<number> }; before?: { step: string; end: number } } | undefined;
+      for (const ref of references(span.end)) {
+        const c = chainAt(toks, ref.thing);
+        const starts = Math.min(...c.used);
+        // A kind word between the two is a step of its own: before the clause of the
+        // reference when that is a later clause, else before the reference.
+        const hi = clauseStart(starts) > span.end ? clauseStart(starts) : starts;
+        const before = looseAt(new Set([...used, ...c.used]), span, Math.max(lo, span.end), hi);
+        const last = steps[steps.length - 1];
+        if (ref.kind === undefined ? !before && last === undefined : !(last !== undefined && samePeople(last, ref.kind)) && !(before && samePeople(before.step, ref.kind))) continue;
+        next = { chain: c, before: ref.kind !== undefined && last !== undefined && samePeople(last, ref.kind) ? undefined : before };
+        break;
+      }
+      if (!next) {
+        const last = steps.length ? looseAt(used, span, lo) : undefined;
+        if (last) steps.push(last.step);
+        return steps;
+      }
+      if (next.before) steps.push(next.before.step);
+      chain = next.chain;
+      steps.push(...chain.steps);
+      chain.used.forEach((k) => used.add(k));
+      lo = Math.max(span.end, next.before?.end ?? 0, clauseStart(Math.min(...chain.used)));
+    }
   };
   const names = r.people.map((m) => m.character.name).join(", ");
 
@@ -450,15 +567,8 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
 
   if (r.people.length === 1) {
     const m = r.people[0]!;
-    const chain = chainAt(toks, m);
-    if (chain.steps.length) {
-      // "who killed Bree's husband", "who does Gaby's husband work for": a kind word
-      // outside the chain is one more step, taken from where the chain arrives.
-      const span = { start: Math.min(...chain.used), end: Math.max(...chain.used) + 1 };
-      const last = loose(chain.used, span);
-      const steps = last ? [...chain.steps, last] : chain.steps;
-      if (steps.length >= 2) return call(m.character.name, steps, cue?.show === "count" ? "count" : undefined);
-    }
+    const steps = stepsOf(r.mentions);
+    if (steps.length >= 2) return call(m.character.name, steps, cue?.show === "count" ? "count" : undefined);
     const run = bareRun(toks, m);
     if (run.length >= 2) return call(m.character.name, run, cue?.show === "count" ? "count" : undefined);
     // "how many kids does Bree have": people, where relationships_of counts relationships.

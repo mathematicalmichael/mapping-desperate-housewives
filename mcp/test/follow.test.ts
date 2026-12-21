@@ -295,6 +295,31 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     // "ex-" before a plural
     ["the ex-wives of Ben Vale's killers", form({ start: "Ben Vale", steps: "killers, ex-wives" })],
     ["who are Ada's ex-husbands friends with", form({ start: "Ada Vale", steps: "ex-husbands, friends" })],
+    // a pronoun stands for the person already named, and steps hang on it as on the name
+    ["Ada had a rough year, so who are the friends of her kids", form({ start: "Ada Vale", steps: "kids, friends" })],
+    ["besides Ben, who are the parents of his children", form({ start: "Ben Vale", steps: "children, parents" })],
+    ["Ada was popular, so who killed her friends", form({ start: "Ada Vale", steps: "friends, killed by" })],
+    ["With whom, besides Ada, did anyone she dated have an affair", form({ start: "Ada Vale", steps: "dated, affair" })],
+    // "her" after a clause's kind word is the person, not what is hers
+    ["Ada got a job, so who did the person that hired her marry", form({ start: "Ada Vale", steps: "boss, marry" })],
+    // the name said again
+    ["besides ada, who are the kids of ada's friends", form({ start: "Ada Vale", steps: "friends, kids" })],
+    // after a step that names a kind of person a pronoun may mean that person: as before
+    ["Ada's husband, who are his enemies", form({ start: "Ada Vale", steps: "husband, enemies" })],
+    // "they", "their", "those people", and a kind word said again, carry the chain on
+    ["whoever Cal dated, who are their parents", form({ start: "Cal Vale", steps: "dated, parents" })],
+    ["Fay is trouble: whoever she killed, who were they married to", form({ start: "Fay Brook", steps: "victims, married" })],
+    ["Ada has kids, and who are they friends with", form({ start: "Ada Vale", steps: "kids, friends" })],
+    ["Ada had bosses, so who did those bosses marry", form({ start: "Ada Vale", steps: "bosses, marry" })],
+    ["Fay killed some people; who were those victims married to", form({ start: "Fay Brook", steps: "victims, married" })],
+    ["Ben was killed by someone. Who did that killer work for?", form({ start: "Ben Vale", steps: "killed by, boss" })],
+    ["take Ada's friends, then their kids, then tell me who those kids dated", form({ start: "Ada Vale", steps: "friends, kids, dated" })],
+    ["find the people Fay killed, then whoever hired them, and who did those people marry", form({ start: "Fay Brook", steps: "victims, boss, marry" })],
+    // what comes before the word that opens the question sets the scene
+    ["I lose track of this family, so who are the kids of Ada's friends", form({ start: "Ada Vale", steps: "friends, kids" })],
+    ["I love a good feud, so who are the enemies of Ada's husband", form({ start: "Ada Vale", steps: "husband, enemies" })],
+    // a comma inside the question does not cut it
+    ["who are the spouses, past and present, of Cal's parents", form({ start: "Cal Vale", steps: "parents, spouses" })],
     // counts: people, where relationships_of counts relationships
     ["how many kids does Ada have", form({ start: "Ada Vale", steps: "kids", show: "count" })],
     ["how many people did Fay kill", form({ start: "Fay Brook", steps: "victims", show: "count" })],
@@ -336,6 +361,15 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     // A word joined by "or", "and" or a comma is another word for the same step.
     ["Ada's ex-husbands or ex-wives", "relationships_of"],
     ["Ada's kids, step-kids included", "relationships_of"],
+    // Words that point back with nothing further asked of them, and a kind word said
+    // again that is not the step before it.
+    ["Ada has kids, so who are they", "relationships_of"],
+    ["Ada's kids, who are those kids", "relationships_of"],
+    ["Ada has enemies, so who killed those friends", "relationships_of"],
+    // A pronoun before the name stands for no one yet.
+    ["all about his work, who are Ben Vale's bosses", "relationships_of"],
+    // The question is put to the name; the pronoun after it adds to that.
+    ["who is Ada married to, her husband I mean", "relationships_of"],
     ["who killed Ben Vale", "relationships_of"],
     ["Ada and Fay", "connection_between"],
     ["how is cal related to gus", "connection_between"],

@@ -174,7 +174,12 @@ The rules read a question into the form by a closed set of signs (`formCall` in 
 | Sign in the question | Reading | Example |
 | --- | --- | --- |
 | a possessive on a kind word, or "of" | a chain | "Bree's husband's enemies", "the kids of Paul's victims" |
+| a person word with a kind word in its clause | a step | "the people Bree has been married to", "whoever killed Rex", "someone employed by Gaby" |
 | a verb beside a chain | one more step, its side taken from word order | "who killed Bree's husband", "who does Gaby's husband work for" |
+| a name first, then kind words, and no verb to make a sentence | the kind words are steps in order | "tom scavo spouse children" |
+| "he", "she", "him", "his", "her", after the name | the person named, and steps hang on it as on the name | "Besides Carlos himself, who are the parents of his children" |
+| "they", "them", "their", "those people", or the kind of the last step said again ("those bosses", "that killer") | the people reached so far, and the chain goes on from there | "Rick had bosses, so who did those bosses work for", "whoever she dated, who are their kids" |
+| kind words before the word that opens the question | scene-setting, not steps | "I lose track of this family, so who are the kids of Tom's wife" |
 | "how many" | `count` | "how many kids does Lynette have" |
 | "most", "fewest", "more" between two names | `rank` | "who had the most affairs", "who has more enemies, Bree or Susan" |
 | "both", "in common", "share", with two names | `common` | "who do Susan and Edie both know" |
@@ -182,7 +187,7 @@ The rules read a question into the form by a closed set of signs (`formCall` in 
 | a group word, or no name at all | the start set | "the housewives' husbands" |
 
 A question that one of the other five tools answers stays with it: "Bree's husband" is still `relationships_of`.
-Relative clauses ("the people who work for the man Gaby had an affair with") are not read.
+A pronoun is read as the person named only where nothing else could be meant: after a step that names a kind of person ("Bree's husband, who are his enemies") the reading stays with the chain.
 
 ### Size
 
