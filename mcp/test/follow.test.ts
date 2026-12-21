@@ -462,6 +462,12 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["who are the parents of all the bosses Gus has had", form({ start: "Gus", steps: "bosses, parents" })],
     // the same kind after the comma says more about them, and is no step
     ["the kids Ada Vale has, adopted ones too, who are their friends", form({ start: "Ada Vale", steps: "kids, friends" })],
+    // a role said of the person inside the clause, which ends on its preposition: the
+    // person word stands for the other end
+    ["list the friends of anyone Fay Brook was the boss of", form({ start: "Fay Brook", steps: "employees, friends" })],
+    ["Gus has had a boss or two. Show me whoever they were the parent of.", form({ start: "Gus", steps: "boss, children" })],
+    ["who killed the people Ada Vale was a mother to", form({ start: "Ada Vale", steps: "children, killed by" })],
+    ["who are the kids of someone Gus was an employee of", form({ start: "Gus", steps: "boss, kids" })],
     // a clause with two auxiliaries is a step as one with one is
     ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
     ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],

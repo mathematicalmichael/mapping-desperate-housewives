@@ -750,9 +750,15 @@ function chainAt(toks: Tok[], at: Thing): { steps: string[]; used: Set<number> }
       for (let n = 0; n < 5 && plain(toks[j]) && LIGHT.has(toks[j]!.word) && !toks[j]!.comma; n++) j++;
       if (toks[j]?.kind) {
         const p = phraseAt(toks, j);
-        steps.push(sided(toks, p.text, { start: s, end: e }, j));
+        // "anyone Bree was the boss of", "whoever they were a mother to": the role is
+        // said of the thing itself, and the clause ends on its preposition, so the
+        // person word stands for the other end.
+        const then = toks[p.end + 1];
+        const own = namesPeople(p.text) && toks.slice(e, j).some((t) => BE.has(t.word)) && plain(toks[p.end]) && ["of", "to", "for"].includes(toks[p.end]!.word)
+          && (!then || toks[p.end]!.comma || toks[p.end]!.breaks || (plain(then) && !ARTICLES.has(then.word) && !HEADS.has(then.word) && !DEMONSTRATIVES.has(then.word) && !THEY.has(then.word) && !PRONOUNS.has(then.word)));
+        steps.push((own ? otherEnd(p.text) : undefined) ?? sided(toks, p.text, { start: s, end: e }, j));
         e = p.end;
-        if (plain(toks[e]) && PREPOSITIONS.has(toks[e]!.word)) e++;
+        if (plain(toks[e]) && (PREPOSITIONS.has(toks[e]!.word) || (own && toks[e]!.word === "of"))) e++;
         s = before;
         continue;
       }
