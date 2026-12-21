@@ -256,6 +256,24 @@ describe("connection_between", () => {
   });
 });
 
+describe("every tool takes the season as `season` or as `seasons`", () => {
+  test("the two names give the same result", () => {
+    const same = (a: unknown, b: unknown) => expect(JSON.stringify(a)).toBe(JSON.stringify(b));
+    same(relationshipsOf(kg, { character: "Ada", seasons: "1-2" }), relationshipsOf(kg, { character: "Ada", season: "1-2" }));
+    same(connectionBetween(kg, { first: "Ada", second: "Ben Vale", seasons: 3 }), connectionBetween(kg, { first: "Ada", second: "Ben Vale", season: 3 }));
+    same(listCharacters(kg, { group: "outsider", seasons: 3 }), listCharacters(kg, { group: "outsider", season: 3 }));
+    same(listRelationships(kg, { kind: "married", seasons: "the first two" }), listRelationships(kg, { kind: "married", season: "the first two" }));
+    same(searchStory(kg, { text: "poison", seasons: 2 }), searchStory(kg, { text: "poison", season: 2 }));
+    same(followRelationships(kg, { start: "Ada", steps: "kids", season: 1 }), followRelationships(kg, { start: "Ada", steps: "kids", seasons: 1 }));
+    expect(relationshipsOf(kg, { character: "Ada", seasons: "1-2" }).understood.season).toBe("1-2");
+  });
+
+  test("an unread season is said under either name, and an empty one is no season", () => {
+    expect(relationshipsOf(kg, { character: "Ada", seasons: "the early ones" }).misread).toEqual(["season"]);
+    expect(listCharacters(kg, { group: "outsider", season: "", seasons: 3 }).understood.season).toBe(3);
+  });
+});
+
 describe("list_characters", () => {
   test("by season and by a worded group", () => {
     expect(listCharacters(kg, { season: 3 }).characters.map((c) => c.id).sort()).toEqual(["ada", "ben2", "cal", "dee", "fay", "gus"]);

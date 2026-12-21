@@ -1400,6 +1400,10 @@
     }
     return s;
   }
+  var seasonGiven = (args) => {
+    const given = (v) => v !== undefined && v !== null && v !== "";
+    return given(args.season) ? args.season : args.seasons;
+  };
   var saidSeasons = (s) => s.length === 1 ? s[0] : seasonsText(s);
   function limitArg(v, notes, misread) {
     if (v === undefined || v === null || v === "")
@@ -1505,7 +1509,7 @@
     const understood = { character: c.name };
     if (m.alternatives.length)
       notes.push(also(m.alternatives));
-    const season = seasonArg(args.season, notes, misread);
+    const season = seasonArg(seasonGiven(args), notes, misread);
     if (season !== undefined)
       understood.season = saidSeasons(season);
     const kind = toKind(args.kind);
@@ -1599,7 +1603,7 @@
     let b = mb.character;
     const notes = [];
     const misread = [];
-    const asked = args.season ?? args.seasons;
+    const asked = seasonGiven(args);
     if (a === b && mb.alternatives[0])
       b = mb.alternatives[0];
     if (a === b)
@@ -1690,7 +1694,7 @@
     const misread = [];
     const understood = {};
     let chars = kg.characters;
-    const season = seasonArg(args.season, notes, misread);
+    const season = seasonArg(seasonGiven(args), notes, misread);
     if (season !== undefined) {
       chars = chars.filter((c) => during(season, c.seasons));
       understood.season = saidSeasons(season);
@@ -1721,7 +1725,7 @@
     const notes = [];
     const misread = [];
     const understood = {};
-    const season = seasonArg(args.season, notes, misread);
+    const season = seasonArg(seasonGiven(args), notes, misread);
     const given = typeof args.kind === "string" && args.kind.trim() !== "";
     const kind = given ? toKind(args.kind) : null;
     if (given && kind === undefined) {
@@ -1774,7 +1778,7 @@
     const text = typeof args.text === "string" ? args.text.trim() : "";
     const notes = [];
     const misread = [];
-    const season = seasonArg(args.season, notes, misread);
+    const season = seasonArg(seasonGiven(args), notes, misread);
     const understood = { text };
     if (season !== undefined)
       understood.season = saidSeasons(season);

@@ -131,6 +131,13 @@ export function seasonArg(v: unknown, notes: string[], misread: string[]): Seaso
   return s;
 }
 
+/** The season argument of a call. Every tool takes it under either name, `season` or
+ *  `seasons`: a caller that learnt one from one tool uses it on the next. */
+export const seasonGiven = (args: { season?: unknown; seasons?: unknown }): unknown => {
+  const given = (v: unknown) => v !== undefined && v !== null && v !== "";
+  return given(args.season) ? args.season : args.seasons;
+};
+
 /** How a result says the seasons back: the number for one, "1-4" for several. */
 export const saidSeasons = (s: readonly number[]): string | number => (s.length === 1 ? s[0]! : seasonsText(s));
 
@@ -248,7 +255,7 @@ const also = (alts: Character[]) => `Other characters this name could mean: ${al
 
 // ---- relationships_of ----
 
-export function relationshipsOf(kg: KnowledgeGraph, args: { character?: unknown; kind?: unknown; season?: unknown }): Result {
+export function relationshipsOf(kg: KnowledgeGraph, args: { character?: unknown; kind?: unknown; season?: unknown; seasons?: unknown }): Result {
   const tool = "relationships_of";
   const m = typeof args.character === "string" ? resolveName(kg, args.character) : null;
   if (!m) return unknownName(kg, tool, args.character);
@@ -258,7 +265,7 @@ export function relationshipsOf(kg: KnowledgeGraph, args: { character?: unknown;
   const understood: Result["understood"] = { character: c.name };
   if (m.alternatives.length) notes.push(also(m.alternatives));
 
-  const season = seasonArg(args.season, notes, misread);
+  const season = seasonArg(seasonGiven(args), notes, misread);
   if (season !== undefined) understood.season = saidSeasons(season);
   const kind = toKind(args.kind);
   if (kind) {
@@ -352,7 +359,7 @@ export function connectionBetween(kg: KnowledgeGraph, args: { first?: unknown; s
   let b = mb.character;
   const notes: string[] = [];
   const misread: string[] = [];
-  const asked = args.season ?? args.seasons;
+  const asked = seasonGiven(args);
   // "Juanita and Juanita Solis": if both names landed on one character, try the runner-up.
   if (a === b && mb.alternatives[0]) b = mb.alternatives[0];
   if (a === b) return relationshipsOf(kg, { character: a.id, season: asked });
@@ -442,13 +449,13 @@ export function connectionBetween(kg: KnowledgeGraph, args: { first?: unknown; s
 
 // ---- list_characters ----
 
-export function listCharacters(kg: KnowledgeGraph, args: { season?: unknown; group?: unknown }): Result {
+export function listCharacters(kg: KnowledgeGraph, args: { season?: unknown; seasons?: unknown; group?: unknown }): Result {
   const tool = "list_characters";
   const notes: string[] = [];
   const misread: string[] = [];
   const understood: Result["understood"] = {};
   let chars = kg.characters;
-  const season = seasonArg(args.season, notes, misread);
+  const season = seasonArg(seasonGiven(args), notes, misread);
   if (season !== undefined) {
     chars = chars.filter((c) => during(season, c.seasons));
     understood.season = saidSeasons(season);
@@ -484,12 +491,12 @@ export function listCharacters(kg: KnowledgeGraph, args: { season?: unknown; gro
  *  recorded as something else whose description still puts them in those terms: a
  *  marriage that ended in a killing is not a `killer` record, but someone asking for the
  *  murders wants to see it. The two are kept apart so the reader knows which is which. */
-export function listRelationships(kg: KnowledgeGraph, args: { kind?: unknown; season?: unknown }): Result {
+export function listRelationships(kg: KnowledgeGraph, args: { kind?: unknown; season?: unknown; seasons?: unknown }): Result {
   const tool = "list_relationships";
   const notes: string[] = [];
   const misread: string[] = [];
   const understood: Result["understood"] = {};
-  const season = seasonArg(args.season, notes, misread);
+  const season = seasonArg(seasonGiven(args), notes, misread);
   const given = typeof args.kind === "string" && args.kind.trim() !== "";
   const kind = given ? toKind(args.kind) : null;
   if (given && kind === undefined) {
@@ -545,12 +552,12 @@ export function listRelationships(kg: KnowledgeGraph, args: { kind?: unknown; se
 
 // ---- search_story ----
 
-export function searchStory(kg: KnowledgeGraph, args: { text?: unknown; season?: unknown; limit?: unknown }): Result {
+export function searchStory(kg: KnowledgeGraph, args: { text?: unknown; season?: unknown; seasons?: unknown; limit?: unknown }): Result {
   const tool = "search_story";
   const text = typeof args.text === "string" ? args.text.trim() : "";
   const notes: string[] = [];
   const misread: string[] = [];
-  const season = seasonArg(args.season, notes, misread);
+  const season = seasonArg(seasonGiven(args), notes, misread);
   const understood: Result["understood"] = { text };
   if (season !== undefined) understood.season = saidSeasons(season);
   if (!text) return result(tool, { ok: false, summary: "No search words were given.", understood, notes, misread });

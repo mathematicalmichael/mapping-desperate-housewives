@@ -43,6 +43,7 @@ bun src/cli.ts --tool follow_relationships start=Bree steps=husband,enemies seas
 | `follow_relationships` | `start`?, `steps`?, `show`?, `seasons`?, `limit`? | What one lookup cannot: "who killed Bree's husband", "who had the most affairs", "who do Susan and Edie both know", "which housewives never had an affair" |
 
 Every argument is free text.
+The season is taken under either name, `season` or `seasons`, by every tool: a caller that learnt one name from one tool can use it on the next.
 Names can be nicknames, partial or misspelt (`Gaby`, `Mrs. McCluskey`, `orsen`); `kind` and `group` take ordinary words (`affair`, `married`, `dad`, `worked for`, `villains`) that `src/core/vocab.ts` maps onto the graph's vocabulary.
 The word tables themselves are data: `../data/schema.json`, which also tells the validator which kinds exist and which have a direction (see "Adapting this to another show" in the main README).
 That file is bound into the browser bundle when it is built, so run `make build` after editing it; the server and the CLI read it when they start.
