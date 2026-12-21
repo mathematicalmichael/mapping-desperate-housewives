@@ -3474,7 +3474,8 @@
       return false;
     if (a.possessive || toks.slice(a.end, b.start).some((t) => t.word === "of" || FURTHER.has(t.word)))
       return false;
-    return ka.label === kb.label || !namesPeople(b.text);
+    const again = words(a.text).map(stem).join(" ") === words(b.text).map(stem).join(" ");
+    return !again && (ka.label === kb.label || !namesPeople(b.text));
   }
   function bareRun(toks, m) {
     if (m.start !== 0 || m.possessive || toks.some((t) => !t.inMention && AUXILIARY.has(t.word)))

@@ -931,7 +931,10 @@ function restates(toks: Tok[], a: { text: string; end: number; possessive: boole
   const [ka, kb] = [toKind(a.text), toKind(b.text)];
   if (!ka || !kb || ka.type !== kb.type || String(ka.kinds) !== String(kb.kinds) || ka.must !== kb.must) return false;
   if (a.possessive || toks.slice(a.end, b.start).some((t) => t.word === "of" || FURTHER.has(t.word))) return false;
-  return ka.label === kb.label || !namesPeople(b.text);
+  // The same word twice is not said twice to mean it once: "spouses spouses" are the
+  // spouses of the spouses.
+  const again = words(a.text).map(stem).join(" ") === words(b.text).map(stem).join(" ");
+  return !again && (ka.label === kb.label || !namesPeople(b.text));
 }
 
 /** A name and then kind phrases with no verb to make a sentence of them: "tom scavo

@@ -573,6 +573,9 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["ada vale husband killed who", form({ start: "Ada Vale", steps: "husband, victims" })],
     ["ada vale friends' bosses", form({ start: "Ada Vale", steps: "friends, bosses" })],
     ["ada vale friends of friends", form({ start: "Ada Vale", steps: "friends, friends" })],
+    // the same word twice running is two steps: the friends of the friends
+    ["ada vale friends friends", form({ start: "Ada Vale", steps: "friends, friends" })],
+    ["gus bosses bosses kids", form({ start: "Gus", steps: "bosses, bosses, kids" })],
     ["cal vale parents enemies season 2", form({ start: "Cal Vale", steps: "parents, enemies", seasons: 2 })],
     ["gus boss other employees", form({ start: "Gus", steps: "boss, employees" })],
     ["ada vale husband other marriages", form({ start: "Ada Vale", steps: "husband, marriages" })],
