@@ -3787,12 +3787,22 @@
       return !toks[j]?.kind && (w === "most" || w === "fewest" || BIGGER.has(w) || SMALLER.has(w) || BIGGEST.has(w) || SMALLEST.has(w));
     };
     const measured = (i) => !toks[i].possessive && measures(i - 1) && !ARTICLES.has(toks[i - 1].word) || toks[i + 1]?.word === "of" && measures(i + 2);
+    const acts = (i) => {
+      if (!["a", "an"].includes(toks[i - 1]?.word ?? "") || toks[i].comma)
+        return false;
+      let [j, has] = [i + 1, false];
+      for (;j < toks.length && !toks[j].kind && !toks[j].inMention && (LIGHT.has(toks[j].word) || HAS.has(toks[j].word)) && !toks[j - 1].comma; j++)
+        has ||= HAS.has(toks[j].word);
+      return toks[j]?.kind ? !namesPeople(phraseAt2(toks, j).text) : has;
+    };
     const sign = (i) => {
       const t = toks[i];
       if (!isGroup(t) || t.kind && measured(i))
         return 0;
       if (!t.kind || t.possessive || after(i, "which", "what", "of", "among"))
         return 2;
+      if (acts(i))
+        return 1;
       const next = phrases.find((p) => p.start === i + 1);
       if (i > 0 && !t.comma && next && namesPeople(toks[i + 1].core))
         return 0;

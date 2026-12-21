@@ -1310,10 +1310,19 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
     return !toks[j]?.kind && (w === "most" || w === "fewest" || BIGGER.has(w) || SMALLER.has(w) || BIGGEST.has(w) || SMALLEST.has(w));
   };
   const measured = (i: number): boolean => (!toks[i]!.possessive && measures(i - 1) && !ARTICLES.has(toks[i - 1]!.word)) || (toks[i + 1]?.word === "of" && measures(i + 2));
+  /** "everybody a villain killed", "whoever a villain has worked for", "every child a
+   *  villain has": one of the group, as the subject of a verb. */
+  const acts = (i: number): boolean => {
+    if (!["a", "an"].includes(toks[i - 1]?.word ?? "") || toks[i]!.comma) return false;
+    let [j, has] = [i + 1, false];
+    for (; j < toks.length && !toks[j]!.kind && !toks[j]!.inMention && (LIGHT.has(toks[j]!.word) || HAS.has(toks[j]!.word)) && !toks[j - 1]!.comma; j++) has ||= HAS.has(toks[j]!.word);
+    return toks[j]?.kind ? !namesPeople(phraseAt(toks, j).text) : has;
+  };
   const sign = (i: number): number => {
     const t = toks[i]!;
     if (!isGroup(t) || (t.kind && measured(i))) return 0;
     if (!t.kind || t.possessive || after(i, "which", "what", "of", "among")) return 2;
+    if (acts(i)) return 1;
     // "the family feuds": after an article, a word straight before one that names
     // people describes them, and is not a group of its own.
     const next = phrases.find((p) => p.start === i + 1);
