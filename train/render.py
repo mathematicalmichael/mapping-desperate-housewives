@@ -16,14 +16,20 @@ those. What to do with the result (count, rank, common, none) is a closed set
 in both.
 
     python3 train/render.py            # writes train/out/{closed,spans}.jsonl and .meta.jsonl
+    python3 train/render.py --typos    # also train/out/{closed,spans}-typos.jsonl: the same
+                                       # examples, and each question on a form twice more
+                                       # with typing errors in it (see with_typos below)
 """
 import json
 import os
 import random
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
+sys.path.insert(0, os.path.join(ROOT, "eval"))
+from typos import err  # noqa: E402  (eval/typos.py: one typing error in a word)
 OUT = os.path.join(HERE, "out")
 SEED = 7
 
@@ -158,6 +164,56 @@ def call_for(form, question, spans, closed):
     return finish("follow_relationships")
 
 
+def with_typos(row, which, rng):
+    """A question again with typing errors, and its spans changed with it, or None.
+
+    People type "maried" and "Brre", and the evaluation has a set of such questions
+    (eval/typos.py), made from the evaluation's own questions, never from these. Here the
+    same kinds of error are put into the training questions so that the model meets them:
+
+      words   one or two words outside the names, the seasons and a topic get an error.
+              The call does not change; the line that derives it quotes the word as typed
+              ("'maried to' -> married").
+      names   one word of a name gets an error. The name is copied as typed, as always.
+
+    The spans are pieces of the question, so each is changed where the question was.
+    """
+    q, spans = row["q"], row["spans"]
+    flat = [(key, i, text) for key, value in spans.items() for i, text in enumerate(value if isinstance(value, list) else [value])]
+    places = [(key, i, text, q.find(text)) for key, i, text in flat]
+    if any(at < 0 for *_, at in places):
+        return None
+    fixed = [(at, at + len(text)) for key, _, text, at in places if key in ("people", "seasons", "topic")]
+    names = [(at, at + len(text)) for key, _, text, at in places if key == "people"]
+    inside = lambda m, ranges: any(a <= m.start() and m.end() <= b for a, b in ranges)  # noqa: E731
+    words = [m for m in re.finditer(r"[A-Za-z]+", q) if len(m.group()) >= 4]
+    ok = [m for m in words if inside(m, names)] if which == "names" else [m for m in words if not inside(m, fixed)]
+    if not ok:
+        return None
+    edits = {m.start(): (m.end(), err(m.group(), rng)) for m in rng.sample(ok, 1 if which == "names" else min(len(ok), rng.choice([1, 2])))}
+
+    def changed(text, offset):
+        out, i = [], 0
+        while i < len(text):
+            if offset + i in edits and edits[offset + i][0] <= offset + len(text):
+                end, word = edits[offset + i]
+                out.append(word)
+                i = end - offset
+            else:
+                out.append(text[i])
+                i += 1
+        return "".join(out)
+
+    new = {}
+    for key, i, text, at in places:
+        value = changed(text, at)
+        if isinstance(spans[key], list):
+            new.setdefault(key, []).append(value)
+        else:
+            new[key] = value
+    return {**row, "id": f"{row['id']}+{which}", "q": changed(q, 0), "spans": new}
+
+
 def main():
     rng = random.Random(SEED)
     forms = {}
@@ -181,8 +237,14 @@ def main():
                       "answers": [{"name": "relationships_of", "arguments": {"character": said}}], "reasoning": f"'{said}' -> name"})
 
     os.makedirs(OUT, exist_ok=True)
-    for variant in ("closed", "spans"):
-        closed = variant == "closed"
+    sets = [("closed", rows), ("spans", rows)]
+    if "--typos" in sys.argv:
+        trng = random.Random(SEED + 1)
+        more = [t for row in rows if row["form"] is not None for which in ("words", "names") if (t := with_typos(row, which, trng))]
+        print(f"{len(more)} questions with typing errors added")
+        sets += [("closed-typos", rows + more), ("spans-typos", rows + more)]
+    for variant, rows in sets:
+        closed = variant.startswith("closed")
         offered = tools(closed)
         examples, meta = [], []
         for row in rows:
