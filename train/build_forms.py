@@ -14,7 +14,9 @@ questions about two people (yesno), and questions about an event with no
 character named (topic). They have no gold answer; what is trained is the
 call, not the answer.
 
-    python3 train/build_forms.py     # writes train/forms.jsonl and train/batches/
+    python3 train/build_forms.py            # writes train/forms.jsonl and train/batches/
+    python3 train/build_forms.py --regold   # after a change to the graph: work out the answers
+                                            # of the forms already drawn again, and draw nothing
 """
 import json
 import math
@@ -98,9 +100,37 @@ def marks(f):
     return out
 
 
+def regold(graph, kg):
+    """The questions are written for the forms as drawn, so a change to the graph moves
+    the answers and must leave the forms where they are."""
+    path = os.path.join(HERE, "forms.jsonl")
+    with open(path, encoding="utf-8") as f:
+        forms = [json.loads(line) for line in f]
+    moved = []
+    for form in forms:
+        if form["gold"].get("type") == "not worked out":
+            continue
+        if form["family"] == "yesno":
+            a, b, seasons = form["form"]["first"], form["form"]["second"], form["form"]["seasons"]
+            counts = next(c for word, _, c in YESNO if word == form["form"]["kind"])
+            gold = {"type": "yes or no", "yes": any(
+                counts(r, a, b) and b in (r["source"], r["target"]) and (not seasons or set(seasons) & set(r["seasons"]))
+                for r in kg.edges[a])}
+        else:
+            gold = drawn.gold_of(kg, graph, form)
+        if gold != form["gold"]:
+            moved.append(form["id"])
+            form["gold"] = gold
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("".join(json.dumps(form, ensure_ascii=False) + "\n" for form in forms))
+    print(f"{len(forms)} forms; {len(moved)} answer(s) changed{': ' + ', '.join(moved) if moved else ''}")
+
+
 def main():
     graph = graphdb.load()
     kg = queryref.Graph(graph)
+    if "--regold" in sys.argv:
+        return regold(graph, kg)
     chars = kg.characters
     rng = random.Random(SEED)
 
