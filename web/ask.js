@@ -3293,6 +3293,13 @@
         j--;
       return j;
     };
+    const subject = (noun, person) => {
+      let v = e;
+      for (let n = 0;n < 5 && plain(toks[v]) && LIGHT.has(toks[v].word) && !toks[v].comma; n++)
+        v++;
+      const between = toks.slice(person, noun.start);
+      return ARTICLES.has(toks[noun.start - 1]?.word ?? "") && between.every((t) => plain(t) && (ARTICLES.has(t.word) || HEADS.has(t.word) || RELATIVE.has(t.word))) && !toks[e - 1].comma && !!toks[v]?.kind && !namesPeople(phraseAt2(toks, v).text);
+    };
     const clauseBefore = () => {
       let j = s - 1;
       while (j >= 0 && plain(toks[j]) && (PREPOSITIONS.has(toks[j].word) || ARTICLES.has(toks[j].word)))
@@ -3304,6 +3311,8 @@
         return false;
       const clause = head(said.start, true);
       if (clause < 0)
+        return false;
+      if (subject(said, clause))
         return false;
       steps.push(sided(toks, said.text, { start: s, end: e }, said.start));
       s = clause;
@@ -3382,8 +3391,11 @@
         steps.push(owned.text);
         s = owned.start;
         const owner = head(s, true);
-        if (owner >= 0)
+        if (owner >= 0 && !subject(owned, owner))
           s = owner;
+        else
+          while (s > 0 && plain(toks[s - 1]) && ARTICLES.has(toks[s - 1].word) && !toks[s - 1].comma)
+            s--;
         continue;
       }
       break;

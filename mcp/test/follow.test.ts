@@ -557,6 +557,12 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["Ada Vale's kids, who hired them", form({ start: "Ada Vale", steps: "kids, boss" })],
     ["Ada Vale's dates, who was killed by them", form({ start: "Ada Vale", steps: "dates, victims" })],
     ["of the people Ada Vale went out with, who ended up murdering any of them", form({ start: "Ada Vale", steps: "went out with, killed by" })],
+    // a noun with its article straight after the person word is the subject of the verb after the name
+    ["who was in conflict with anyone that a child of Ben Vale has dated", form({ start: "Ben Vale", steps: "child, dated, conflict" })],
+    ["who killed anyone that a friend of Ada Vale worked for", form({ start: "Ada Vale", steps: "friend, boss, killed by" })],
+    ["who is friends with anyone a child of Ben Vale dated", form({ start: "Ben Vale", steps: "child, dated, friends" })],
+    ["who is friends with anyone who is a child of Ben Vale", form({ start: "Ben Vale", steps: "child, friends" })],
+    ["to whom have the people that carried on an affair with Ada Vale been wed", form({ start: "Ada Vale", steps: "affair, wed" })],
     // a clause with two auxiliaries is a step as one with one is
     ["who is friends with someone who had been working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],
     ["who is friends with someone who was working for Fay", form({ start: "Fay Brook", steps: "employees, friends" })],

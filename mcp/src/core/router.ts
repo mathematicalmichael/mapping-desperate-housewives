@@ -715,6 +715,16 @@ function chainAt(toks: Tok[], at: Thing): { steps: string[]; used: Set<number> }
     while (j > 0 && ARTICLES.has(toks[j - 1]!.word)) j--;
     return j;
   };
+  /** "anyone that a child of Bree has dated": a noun with its article straight after the
+   *  person word or its "that", and a verb after the thing. The noun is the subject of
+   *  that verb and the person word its object, not what the noun is said of. */
+  const subject = (noun: Phrase, person: number): boolean => {
+    let v = e;
+    for (let n = 0; n < 5 && plain(toks[v]) && LIGHT.has(toks[v]!.word) && !toks[v]!.comma; n++) v++;
+    const between = toks.slice(person, noun.start);
+    return ARTICLES.has(toks[noun.start - 1]?.word ?? "") && between.every((t) => plain(t) && (ARTICLES.has(t.word) || HEADS.has(t.word) || RELATIVE.has(t.word)))
+      && !toks[e - 1]!.comma && !!toks[v]?.kind && !namesPeople(phraseAt(toks, v).text);
+  };
   /** "the people working for Bree", "whoever killed Bree": the kind word before the
    *  thing, and a person word before that. */
   const clauseBefore = (): boolean => {
@@ -726,6 +736,7 @@ function chainAt(toks: Tok[], at: Thing): { steps: string[]; used: Set<number> }
     if (!said || said.possessive || toks[j]!.comma) return false;
     const clause = head(said.start, true);
     if (clause < 0) return false;
+    if (subject(said, clause)) return false;
     steps.push(sided(toks, said.text, { start: s, end: e }, said.start));
     s = clause;
     return true;
@@ -812,7 +823,10 @@ function chainAt(toks: Tok[], at: Thing): { steps: string[]; used: Set<number> }
       s = owned.start;
       // "those who were foes of Bree": the person word the step belongs to.
       const owner = head(s, true);
-      if (owner >= 0) s = owner;
+      if (owner >= 0 && !subject(owned, owner)) s = owner;
+      // "anyone that a child of Bree dated": the article is part of what the step names,
+      // so a person word before it can take the clause after.
+      else while (s > 0 && plain(toks[s - 1]) && ARTICLES.has(toks[s - 1]!.word) && !toks[s - 1]!.comma) s--;
       continue;
     }
     break;
