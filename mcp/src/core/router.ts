@@ -937,6 +937,13 @@ function restates(toks: Tok[], a: { text: string; end: number; possessive: boole
   return !again && (ka.label === kb.label || !namesPeople(b.text));
 }
 
+/** Are these two words for the two halves of one role: the same kind and the same end
+ *  of it, each a role of its own ("husband" and "wife", "mother" and "father")? */
+function halves(a: string, b: string): boolean {
+  const [ka, kb] = [toKind(a), toKind(b)];
+  return !!ka?.role && !!kb?.role && ka.role.label !== kb.role.label && ka.type === kb.type && String(ka.kinds) === String(kb.kinds) && ka.side === kb.side && ka.must === kb.must;
+}
+
 /** A name and then kind phrases with no verb to make a sentence of them: "tom scavo
  *  spouse children", "edie britt spouses killed who". The phrases are steps in order. */
 function bareRun(toks: Tok[], m: Thing): string[] {
@@ -944,7 +951,11 @@ function bareRun(toks: Tok[], m: Thing): string[] {
   const kept: Phrase[] = [];
   for (const p of phrasesOf(toks)) {
     const last = kept[kept.length - 1];
-    if (p.start >= m.end && (!last || !restates(toks, last, p))) kept.push(p);
+    if (p.start < m.end || (last && restates(toks, last, p))) continue;
+    // "husbands wives", "mom dad": the two halves of one role side by side are that role
+    // said for either, with the "or" left out. Not "husbands' wives".
+    if (last && !last.possessive && last.end === p.start && halves(last.text, p.text)) kept[kept.length - 1] = { ...last, text: `${last.text} or ${p.text}`, end: p.end };
+    else kept.push(p);
   }
   return kept.map((p) => sided(toks, p.text, { start: 0, end: p.start }, p.start));
 }

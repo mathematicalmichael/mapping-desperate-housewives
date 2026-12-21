@@ -576,6 +576,11 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     // the same word twice running is two steps: the friends of the friends
     ["ada vale friends friends", form({ start: "Ada Vale", steps: "friends, friends" })],
     ["gus bosses bosses kids", form({ start: "Gus", steps: "bosses, bosses, kids" })],
+    // the two halves of one role side by side are that role, the "or" left out
+    ["ada vale friends husbands wives", form({ start: "Ada Vale", steps: "friends, husbands or wives" })],
+    ["gus bosses mom dad", form({ start: "Gus", steps: "bosses, mom or dad" })],
+    ["ada vale husbands' wives", form({ start: "Ada Vale", steps: "husbands, wives" })],
+    ["ada vale parents kids", form({ start: "Ada Vale", steps: "parents, kids" })],
     ["cal vale parents enemies season 2", form({ start: "Cal Vale", steps: "parents, enemies", seasons: 2 })],
     ["gus boss other employees", form({ start: "Gus", steps: "boss, employees" })],
     ["ada vale husband other marriages", form({ start: "Ada Vale", steps: "husband, marriages" })],

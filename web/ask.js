@@ -3477,13 +3477,21 @@
     const again = words(a.text).map(stem).join(" ") === words(b.text).map(stem).join(" ");
     return !again && (ka.label === kb.label || !namesPeople(b.text));
   }
+  function halves(a, b) {
+    const [ka, kb] = [toKind(a), toKind(b)];
+    return !!ka?.role && !!kb?.role && ka.role.label !== kb.role.label && ka.type === kb.type && String(ka.kinds) === String(kb.kinds) && ka.side === kb.side && ka.must === kb.must;
+  }
   function bareRun(toks, m) {
     if (m.start !== 0 || m.possessive || toks.some((t) => !t.inMention && AUXILIARY.has(t.word)))
       return [];
     const kept = [];
     for (const p of phrasesOf(toks)) {
       const last = kept[kept.length - 1];
-      if (p.start >= m.end && (!last || !restates(toks, last, p)))
+      if (p.start < m.end || last && restates(toks, last, p))
+        continue;
+      if (last && !last.possessive && last.end === p.start && halves(last.text, p.text))
+        kept[kept.length - 1] = { ...last, text: `${last.text} or ${p.text}`, end: p.end };
+      else
         kept.push(p);
     }
     return kept.map((p) => sided(toks, p.text, { start: 0, end: p.start }, p.start));
