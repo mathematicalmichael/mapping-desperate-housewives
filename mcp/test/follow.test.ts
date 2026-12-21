@@ -704,6 +704,12 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["who took the lives of Ada Vale's friends", form({ start: "Ada Vale", steps: "friends, killed by" })],
     ["who dated someone whose life was taken by Fay Brook", form({ start: "Fay Brook", steps: "victims, dated" })],
     ["which people had their lives taken by a friend of Ada Vale", form({ start: "Ada Vale", steps: "friend, victims" })],
+    // a list of kinds of the type just said, set off by punctuation, spells that type out before "they" too, and is no step
+    ["Think of everyone Ada Vale had a job with, bosses and colleagues alike. How many siblings do they have?", form({ start: "Ada Vale", steps: "job, siblings", show: "count" })],
+    ["Ada Vale's work life: bosses, staff, colleagues. Who are their kids?", form({ start: "Ada Vale", steps: "work, kids" })],
+    ["Ada Vale's family: parents, kids and siblings. How many friends do they have?", form({ start: "Ada Vale", steps: "family, friends", show: "count" })],
+    // not a list of another type, which is a step
+    ["Ada Vale's family, and the bosses and staff of them. Who did they date?", form({ start: "Ada Vale", steps: "family, bosses or staff, date" })],
     // the same of a regular verb, whose past the schema does not list
     ["who caused the death of Ben Vale", [{ name: "relationships_of", arguments: { character: "Ben Vale", kind: "killed by" } }]],
     ["whose death did Fay Brook cause", [{ name: "relationships_of", arguments: { character: "Fay Brook", kind: "victims" } }]],

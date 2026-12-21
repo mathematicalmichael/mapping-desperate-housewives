@@ -3859,6 +3859,13 @@
         return other ? [...found, other] : [];
       };
       let lo = opens >= 0 && opens < Math.min(...chain.used) ? opens : 0;
+      const spellsOut = (list, spanStart) => {
+        const whole = toKind(steps[steps.length - 1] ?? "");
+        const within = (a, b) => a < b && toks[b - 1].word === "in" && toks.slice(a, b - 1).every((t) => !t.kind && !t.inMention && ["is", "are", "was", "were"].includes(t.word));
+        const kinds = list?.step.split(" or ") ?? [];
+        const apart = !!list && (list.start > 0 && (toks[list.start - 1].comma || toks[list.start - 1].breaks) || within(list.end, spanStart));
+        return !!whole && !whole.kinds && kinds.length > 1 && apart && namesPeople(list.step) && kinds.every((k) => toKind(k)?.type === whole.type);
+      };
       for (;; ) {
         const span = { start: Math.min(...chain.used), end: Math.max(...chain.used) + 1 };
         let next;
@@ -3884,16 +3891,11 @@
         }
         if (!next) {
           const last = steps.length || whose ? looseAt(used, span, lo) : undefined;
-          const whole = toKind(steps[steps.length - 1] ?? "");
-          const within = (a, b) => a < b && toks[b - 1].word === "in" && toks.slice(a, b - 1).every((t) => !t.kind && !t.inMention && ["is", "are", "was", "were"].includes(t.word));
-          const list = last?.step.split(" or ") ?? [];
-          const apart = !!last && (last.start > 0 && (toks[last.start - 1].comma || toks[last.start - 1].breaks) || within(last.end, span.start));
-          const spelt = !!whole && !whole.kinds && list.length > 1 && apart && namesPeople(last.step) && list.every((k) => toKind(k)?.type === whole.type);
-          if (last && !spelt)
+          if (last && !spellsOut(last, span.start))
             steps.push(last.step);
           return asksFor(steps);
         }
-        if (next.before)
+        if (next.before && !spellsOut(next.before, span.start))
           steps.push(next.before.step);
         chain = next.chain;
         steps.push(...chain.steps);
