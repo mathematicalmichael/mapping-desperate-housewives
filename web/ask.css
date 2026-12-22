@@ -150,11 +150,12 @@
   color: #e8c98a;
 }
 
-/* "Show the on-device model's reading": the other reading of the question, in the line
-   that says whose reading this is. */
+/* "Show the on-device model's reading": the other reading of the question, on a line
+   of its own under the line that says whose reading this is, with room between them. */
 #kg-ask .kg-switch {
-  margin-left: 0.15rem;
-  padding: 0.05rem 0.45rem;
+  display: block;
+  margin: 0.45rem 0 0.1rem;
+  padding: 0.2rem 0.6rem;
   font-size: 0.72rem;
 }
 
