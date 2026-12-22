@@ -39,6 +39,13 @@ for name in "$@"; do
       bun train/bench.ts --weights "$weights" --tools "$tools" --split test --jobs "$jobs" --questions "$part" > "$out/bench.$name.part-$p.txt" 2>&1 || echo "bench on $p failed"
       echo "-- $p"; grep -E "^== |written \(five" "$out/bench.$name.part-$p.txt" || true
     done
+    # The same forms worded again by other writers (eval/assemble.py --set test2 --by NAME).
+    for extra in eval/test2/questions.by-*.jsonl; do
+      [ -f "$extra" ] || continue
+      p=$(basename "$extra" .jsonl | sed 's/^questions\.//')
+      bun train/bench.ts --weights "$weights" --tools "$tools" --split test --jobs "$jobs" --questions "$extra" > "$out/bench.$name.$tag.$p.txt" 2>&1 || echo "bench on $p failed"
+      echo "-- $p"; grep -E "^== |written \(five" "$out/bench.$name.$tag.$p.txt" || true
+    done
   fi
 done
 echo "done $(date -u +%H:%M:%S)"
