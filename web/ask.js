@@ -3399,6 +3399,12 @@
   var RELATIVE = new Set(["who", "whom", "that", "which"]);
   var PREPOSITIONS = new Set(["for", "to", "with", "from", "by", "under"]);
   var PRONOUNS = new Map([["he", "person"], ["she", "person"], ["him", "person"], ["his", "owner"], ["her", "either"]]);
+  var HE_WORDS = new Set("husband father dad daddy stepfather son stepson brother grandfather grandpa granddad grandson uncle nephew boyfriend".split(" "));
+  var SHE_WORDS = new Set("wife mother mom mum mommy stepmother daughter stepdaughter sister grandmother grandma granny granddaughter aunt niece girlfriend mistress".split(" "));
+  var agrees = (kind, pronoun) => {
+    const others = ["he", "him", "his"].includes(pronoun) ? SHE_WORDS : HE_WORDS;
+    return !words(kind).some((w) => others.has(w));
+  };
   var several = (text) => /[^s]s$/.test(words(text).pop() ?? "") || ["children", "people", "men", "women"].includes(words(text).pop() ?? "") || COLLECTIVES.has(words(text).pop() ?? "");
   var THEY = new Map([["they", false], ["them", false], ["their", true], ["theirs", false]]);
   var DEMONSTRATIVES = new Set(["those", "these", "that"]);
@@ -3752,6 +3758,10 @@
         i--;
       return i;
     };
+    const hadOne = (said, from) => {
+      const between = toks.slice(from, said.start);
+      return between.length >= 2 && between.every((t) => !t.kind && !t.inMention && !t.comma && !t.breaks && ["has", "have", "had", "a", "an", "once", "also"].includes(t.word)) && between.some((t) => ["has", "have", "had"].includes(t.word)) && ["a", "an"].includes(between[between.length - 1].word);
+    };
     const samePeople = (a, b) => {
       const [ka, kb] = [toKind(a), toKind(b)];
       return !!ka && !!kb && ka.type === kb.type && String(ka.kinds) === String(kb.kinds) && ka.side === kb.side && String(ka.must) === String(kb.must);
@@ -3771,6 +3781,9 @@
           continue;
         if (THEY.has(t.word))
           out.push({ thing: { start: i, end: i + 1, possessive: THEY.get(t.word) } });
+        const one = PRONOUNS.get(t.word);
+        if (one)
+          out.push({ thing: { start: i, end: i + 1, possessive: one !== "person", either: one === "either" }, one: t.word });
         const the = t.word === "the" && next?.kind ? phrases.find((p) => p.start === i + 1) : undefined;
         const further = toks[the?.end ?? 0];
         if (the && (namesPeople(the.text) || owners(the)) && !(further && (further.inMention || !further.kind && (DEMONSTRATIVES.has(further.word) || THEY.has(further.word) || PRONOUNS.has(further.word)))))
@@ -3817,9 +3830,15 @@
       let chain = chainAt(toks, things[0]);
       let from = things[0];
       const meant = (last) => last !== undefined && !!toKind(last)?.kinds && namesPeople(last) && !several(last);
+      const stands = (last, pronoun) => meant(last) && agrees(last, toks[pronoun.start].word);
+      const scene = (c, pronoun) => {
+        const [end, clause] = [Math.max(...chain.used) + 1, clauseStart(pronoun.start)];
+        const said = clause > end ? looseAt(new Set([...chain.used, ...c.used]), { start: Math.min(...chain.used), end }, end, clause) : undefined;
+        return !!said && hadOne(said, end) && stands(said.step, pronoun) && !samePeople(said.step, c.steps[0]);
+      };
       for (const thing of things.slice(1)) {
         const c = chainAt(toks, thing);
-        if (c.steps.length && (thing.name || !meant(chain.steps[chain.steps.length - 1])))
+        if (c.steps.length && (thing.name || !(stands(chain.steps[chain.steps.length - 1], thing) || scene(c, thing))))
           [chain, from] = [c, thing];
       }
       const open = opening(toks);
@@ -3874,6 +3893,14 @@
           const hi = clauseStart(starts) > span.end ? clauseStart(starts) : asks >= 0 ? asks : starts;
           const before = looseAt(new Set([...used, ...c.used]), span, Math.max(lo, span.end), hi);
           const last = steps[steps.length - 1];
+          if (ref.one !== undefined) {
+            const then = before ? c.steps[0] ?? looseAt(new Set([...used, ...c.used]), { start: starts, end: Math.max(...c.used) + 1 }, Math.max(lo, hi))?.step : undefined;
+            const nearest = !before ? last : hadOne(before, span.end) && !(then && samePeople(before.step, then)) ? before.step : undefined;
+            if (!stands(nearest, ref.thing))
+              continue;
+            next = { chain: c, before };
+            break;
+          }
           if (ref.kind === undefined) {
             if (!before && last === undefined)
               continue;

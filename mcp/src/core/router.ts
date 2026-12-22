@@ -779,6 +779,16 @@ interface Thing {
 /** Words that stand for the one person a question names: the person ("he", "him"), what
  *  is theirs ("his"), or either ("her"). */
 const PRONOUNS = new Map<string, "person" | "owner" | "either">([["he", "person"], ["she", "person"], ["him", "person"], ["his", "owner"], ["her", "either"]]);
+/** Kind words that say the sex of the one they name. The graph does not record sex, so
+ *  this is all a pronoun has to agree with: "her" is not Bree's husband, "him" is not
+ *  Zach's mother, and either may be Mike's boss. */
+const HE_WORDS = new Set("husband father dad daddy stepfather son stepson brother grandfather grandpa granddad grandson uncle nephew boyfriend".split(" "));
+const SHE_WORDS = new Set("wife mother mom mum mommy stepmother daughter stepdaughter sister grandmother grandma granny granddaughter aunt niece girlfriend mistress".split(" "));
+/** May the pronoun stand for the one a kind word names? */
+const agrees = (kind: string, pronoun: string): boolean => {
+  const others = ["he", "him", "his"].includes(pronoun) ? SHE_WORDS : HE_WORDS;
+  return !words(kind).some((w) => others.has(w));
+};
 /** Does the kind word name several people? A plural in -s, or one of the few that are
  *  plural without it, the collectives among them ("his staff", "her offspring"). */
 const several = (text: string): boolean =>
@@ -1245,6 +1255,13 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
     while (i > 0 && !toks[i - 1]!.breaks) i--;
     return i;
   };
+  /** Is the kind word at `said` one person the people before it are said to have: "Bree
+   *  had a husband", "Mike once had a boss"? Not what they are ("Gaby is a mom"). */
+  const hadOne = (said: { start: number }, from: number): boolean => {
+    const between = toks.slice(from, said.start);
+    return between.length >= 2 && between.every((t) => !t.kind && !t.inMention && !t.comma && !t.breaks && (["has", "have", "had", "a", "an", "once", "also"].includes(t.word)))
+      && between.some((t) => ["has", "have", "had"].includes(t.word)) && ["a", "an"].includes(between[between.length - 1]!.word);
+  };
   /** Do two kind words ask for the same people ("worked for" and "bosses", "kids" and
    *  "children")? */
   const samePeople = (a: string, b: string): boolean => {
@@ -1266,12 +1283,16 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
   /** "the dates' parents", "those dates' bosses": a plural in the possessive names people
    *  even where the word could be a verb. */
   const owners = (p: Phrase): boolean => p.possessive && /[^s]s$/.test(words(p.text).pop() ?? "");
-  const references = (from: number): { thing: Thing; kind?: string; definite?: boolean; did?: boolean }[] => {
-    const out: { thing: Thing; kind?: string; definite?: boolean; did?: boolean }[] = [];
+  const references = (from: number): { thing: Thing; kind?: string; definite?: boolean; did?: boolean; one?: string }[] => {
+    const out: { thing: Thing; kind?: string; definite?: boolean; did?: boolean; one?: string }[] = [];
     for (let i = from; i < toks.length; i++) {
       const [t, next] = [toks[i]!, toks[i + 1]];
       if (t.kind || t.inMention) continue;
       if (THEY.has(t.word)) out.push({ thing: { start: i, end: i + 1, possessive: THEY.get(t.word)! } });
+      // "Bree's husband, who killed him": a pronoun for one person may stand for the one
+      // a step reached. Whether it does is for the step to say (see stepsOf).
+      const one = PRONOUNS.get(t.word);
+      if (one) out.push({ thing: { start: i, end: i + 1, possessive: one !== "person", either: one === "either" }, one: t.word });
       // "the bosses' kids", "the bosses were friends with": the article, where the kind
       // word is the one the step before it was taken by.
       const the = t.word === "the" && next?.kind ? phrases.find((p) => p.start === i + 1) : undefined;
@@ -1314,7 +1335,9 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
    *  picks them up: the name, the name said again, or a pronoun ("his kids", "whoever
    *  killed her"). A kind word outside that is one more step ("who killed Bree's
    *  husband"), and each word that stands for the people reached so far carries the
-   *  chain on ("... had bosses, so who did those bosses work for", "their parents"). What
+   *  chain on ("... had bosses, so who did those bosses work for", "their parents"; and
+   *  "him", "her" or "he" after a step that names one person: "Bree's husband, who killed
+   *  him"). What
    *  comes before the word that opens the question ("I lose track of this family, so who
    *  ...") sets the scene and is not a step. */
   let noOtherEnd = false;
@@ -1336,9 +1359,21 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
     // pronoun may mean that person, so the reading stays with the name. A pronoun for
     // one person does not mean several ("Bree's kids ... her husband").
     const meant = (last: string | undefined) => last !== undefined && !!toKind(last)?.kinds && namesPeople(last) && !several(last);
+    // The pronoun has to agree with the kind word: "Bree's husband ... her mother" is
+    // Bree's mother.
+    const stands = (last: string | undefined, pronoun: { start: number }) => meant(last) && agrees(last!, toks[pronoun.start]!.word);
+    // "Bree had a husband. Whose son is he?": one person the name is said to have, in an
+    // earlier clause, is who a pronoun in a later one means, as after "Bree's husband".
+    // Not where the pronoun's own step asks for the same people ("Mike has had a boss
+    // here and there, so who are his employers"): that says again what was asked.
+    const scene = (c: { steps: string[]; used: Set<number> }, pronoun: { start: number }): boolean => {
+      const [end, clause] = [Math.max(...chain.used) + 1, clauseStart(pronoun.start)];
+      const said = clause > end ? looseAt(new Set([...chain.used, ...c.used]), { start: Math.min(...chain.used), end }, end, clause) : undefined;
+      return !!said && hadOne(said, end) && stands(said.step, pronoun) && !samePeople(said.step, c.steps[0]!);
+    };
     for (const thing of things.slice(1)) {
       const c = chainAt(toks, thing);
-      if (c.steps.length && (thing.name || !meant(chain.steps[chain.steps.length - 1]))) [chain, from] = [c, thing];
+      if (c.steps.length && (thing.name || !(stands(chain.steps[chain.steps.length - 1], thing) || scene(c, thing)))) [chain, from] = [c, thing];
     }
     // "I can never keep Bree's weddings straight, so how many people has she married": a
     // possessive on the name before the question opens sets the scene when a pronoun
@@ -1400,6 +1435,19 @@ function formCall(kg: KnowledgeGraph, r: Reading): ToolCall | undefined {
         const hi = clauseStart(starts) > span.end ? clauseStart(starts) : asks >= 0 ? asks : starts;
         const before = looseAt(new Set([...used, ...c.used]), span, Math.max(lo, span.end), hi);
         const last = steps[steps.length - 1];
+        if (ref.one !== undefined) {
+          // "Bree's husband, who killed him", "Bree had a husband. Who killed him?": the
+          // pronoun is the one person the nearest step names, where it agrees with it;
+          // else it is the person named, and no step.
+          // A kind word between the two is that step only as someone the people so far
+          // are said to have, and not where the verb the pronoun goes with asks for the
+          // same people ("Mike had a boss. Who employed him?").
+          const then = before ? c.steps[0] ?? looseAt(new Set([...used, ...c.used]), { start: starts, end: Math.max(...c.used) + 1 }, Math.max(lo, hi))?.step : undefined;
+          const nearest = !before ? last : hadOne(before, span.end) && !(then && samePeople(before.step, then)) ? before.step : undefined;
+          if (!stands(nearest, ref.thing)) continue;
+          next = { chain: c, before };
+          break;
+        }
         if (ref.kind === undefined) {
           if (!before && last === undefined) continue;
           next = { chain: c, before };
