@@ -120,7 +120,8 @@ The recipe is the same in both columns: `closed-p40-typos`, rank 64, alpha 128, 
 
 Question by question on the kept-back, late and test sets together, the model trained at the published widths is right where the other 35.3 MB file is wrong on 76 questions, and the reverse on 29.
 Against the 63.4 MB file on the kept-back and late sets it is 16 and 21, which is no difference.
-So an adapter trained through the rounding the file will have gets back most of what packing a 4-bit-trained adapter at 2 bits loses, at the published model's size.
+So an adapter trained through the rounding the file will have gets back part of what packing a 4-bit-trained adapter at 2 bits loses, at the published model's size.
+Over the five sets packing cost 12.8 points of correct answers in all and 8.9 come back: a third on the test split (0.7 of 2.0), half on the kept-back set (0.9 of 1.7), and all of it on the late set (3.2 of 3.1).
 Behind the rules the three files are within a few questions of each other on every set (kept-back 97.0, 97.0 and 96.9 correct), because the model is asked only what the rules cannot read.
 The run took 409 s to set up, 1,260 s to compile its first step and 128.4 minutes for the 7,090 steps on one L40S, the same as the 4-bit run.
 The file in `web/model/` is this one.
