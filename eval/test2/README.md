@@ -82,7 +82,7 @@ The rules as on `main` at `a433371` (unchanged since `v0.2.0`) and the model fil
 Figures are correct / abstained / wrong, in per cent, on the written questions (the template question of each form is left out, as everywhere).
 The files the figures are read from are in `scores/`; they hold totals only.
 One line of them is not what the scorer prints today.
-"Same answer" and "Different answers" were counted, when these files were written, by a rule that called two results the same whenever neither held an answer of the right answer's type; since 22 December 2026 such a pair is the same only if the two results show the same thing (`sameReading` in `mcp/eval/score.ts`).
+"Same answer" and "Different answers" were counted, when these files were written, by a rule that called two results the same whenever neither held an answer of the right answer's type; since 22 December 2026 such a pair is the same only if the two results are equal to the letter or show the same thing (`sameReading` in `mcp/eval/score.ts`).
 A count from the kept answers, with nothing scored, says what that moves here: "Same answer" would be lower by 1 on the set (1,441 to 1,440), by 2 on its copy with typing errors in words, by 1 on the copy with typing errors in names, and by none on the second wording.
 No correct, abstained or wrong figure depends on it, and nor do the "Two readings" columns below, which are the panel's count.
 The rest is what `train/bench.ts` printed, but for the last line of each, which says where the model's answers are kept: in the first scoring's files the place on the scoring machine was shortened to the place from the repository's root, and in the two folders of later scorings the line was written by hand.

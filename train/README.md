@@ -136,7 +136,7 @@ On the second test set the rules gave about 57 wrong answers, and the model had 
 
 So the model now reads every question (`rulesThenModel` in `mcp/src/core/fallback.ts`), and what is left to decide is which reading to show first when the two give different answers.
 `train/bench.ts --rows FILE` writes what there is to decide it by: for each question the two calls, the two outcomes, whether the answers are the same (`null` where one of the two has no answer), and the words of the question the rules read nothing by (`wordsNotRead`).
-"The same answer" is one rule for every script that counts it (`sameReading` in `mcp/eval/score.ts`): the two scored answers, in the type of the right answer, are equal; where neither result holds an answer of that type, the two results show the same thing.
+"The same answer" is one rule for every script that counts it (`sameReading` in `mcp/eval/score.ts`): the two scored answers, in the type of the right answer, are equal; where neither result holds an answer of that type, the two results are equal to the letter or show the same thing.
 The panel cannot know the type of the right answer, so it compares what each result shows (`sameAnswer`).
 On the 4,402 questions of dev, its two copies with typing errors, the kept-back and the late set, the two rules agree on every question for the model that ships; `train/bench.ts` says so when they do not.
 
