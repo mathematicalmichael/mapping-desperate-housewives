@@ -26,8 +26,10 @@ What it checks:
 - A click on a relationship shows its evidence, a click on a character shows that character, a tie in the character's panel opens that relationship, and Escape closes the panel.
 - The Ask panel answers a plain question, a count, a set, a chain, a question about a season the show does not have, and a question that is not about the show; a click on an answer's row opens its evidence; Clear gives the visitor's own seasons back.
 - The on-device model's switch is off when the page opens.
-- With `--model`: the model loads, a question the rules read is still answered, and a question that is not about the show still gets no answer.
-  On a page where the model is asked only what the rules cannot read, it also checks that such an answer is marked as the model's and that a rules answer is not.
+- With `--model`: the model loads, and the panel says so when the model read a question the same way as the rules.
+  A question the rules cannot read is answered by the model and marked as its reading.
+  Where the two read a question differently, the rules' answer shows first with a button for the other, the button shows the model's reading and brings the rules' back, and a word the rules read nothing by puts the model's reading first.
+  A question that is not about the show still gets no answer.
 - The page says so when `data/graph.json` cannot be fetched.
 - The page logged no errors.
 

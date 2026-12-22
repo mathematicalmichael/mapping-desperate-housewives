@@ -56,10 +56,12 @@ def shot(page, name):
         page.screenshot(path=f"{args.shots}/{name}.png")
 
 
-def ask(page, question, wait=2000):
+def ask(page, question):
+    """Ask, and wait until the panel is done: its button is off for as long as a reading is awaited."""
     page.fill(".kg-input", question)
     page.click(".kg-ask-btn")
-    page.wait_for_timeout(wait)
+    page.wait_for_function("!document.querySelector('.kg-ask-btn').disabled", timeout=180000)
+    page.wait_for_timeout(1000)
     return " | ".join(t for t in page.locator(".kg-answers").inner_text().split("\n") if t.strip())
 
 
@@ -158,23 +160,37 @@ try:
         box = page.locator(".kg-needle input[type=checkbox]")
         check("the switch is off when the page opens", not box.is_checked())
         if args.model:
-            # The page on which the model only answers what the rules cannot read says so on its switch.
-            fallback = "cannot read" in page.locator(".kg-needle").inner_text()
             started = time.time()
             box.check()
             page.wait_for_selector(".kg-needle-status.kg-ready", timeout=240000)
             print(f"  ready in {time.time() - started:.0f} s: {page.locator('.kg-needle-status').inner_text()[:100]}")
-            text = ask(page, "who killed Martha Huber", wait=4000)
-            check("with the model on, a question the rules read is still answered", "Paul Young" in text, seen(page))
-            if fallback:
-                check("and that answer is not marked as the model's", page.locator(".kg-source-model").count() == 0)
-                text = ask(page, "does brie have any enemies", wait=15000)
-                source = " ".join(page.locator(".kg-source").all_inner_texts())
-                check("a question the rules cannot read is answered by the model, and marked so",
-                      page.locator(".kg-source-model").count() == 1 and page.locator(".kg-row").count() >= 1, source[:140])
-            text = ask(page, "what is the capital of France", wait=15000)
+            marked = lambda: page.locator(".kg-source-model").count()
+            button = lambda: page.locator(".kg-switch").count()
+            source = lambda: " ".join(" ".join(page.locator(".kg-source").all_inner_texts()).split())[:170]
+            # The questions below are this script's own wording, not taken from a set that is scored.
+            text = ask(page, "who killed Martha Huber")
+            check("a question both read the same way keeps the rules' answer and says so",
+                  "Paul Young" in text and "the same way" in source() and not marked() and not button(), source())
+            ask(page, "does brie have any enemies")
+            check("a question the rules cannot read is answered by the model, and marked so",
+                  marked() == 1 and not button() and page.locator(".kg-row").count() >= 1, source())
+            ask(page, "edie britt enemies rivals")
+            first = seen(page)
+            check("where the two read a question differently, the rules' reading shows first with a button for the other",
+                  button() == 1 and not marked() and "differently" in source(), source())
+            shot(page, "model_two_readings")
+            page.click(".kg-switch")
+            page.wait_for_timeout(500)
+            check("the button shows the model's reading, marked so", marked() == 1 and button() == 1 and seen(page) != first, seen(page))
+            page.click(".kg-switch")
+            page.wait_for_timeout(500)
+            check("and pressed again it brings the rules' reading back", not marked() and seen(page) == first)
+            ask(page, "Who employed the companions of Tom Scavo?")
+            check("a word the rules read nothing by puts the model's reading first, and the line names the word",
+                  marked() == 1 and button() == 1 and "companions" in source(), source())
+            shot(page, "model_first")
+            ask(page, "what is the capital of France")
             check("a question that is not about the show still gets no answer", page.locator(".kg-row").count() == 0, seen(page))
-            shot(page, "model")
         else:
             print("  (not loaded; --model switches it on and asks it)")
 
