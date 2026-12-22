@@ -24,7 +24,7 @@ The forms are drawn apart from it, the writers of the questions were never shown
 
 `train/run.sh closed 3` trains, builds and scores on the dev split in one go and keeps a log.
 `train/job.sh` is the same without the scoring, for a GPU job, and stops if there is no GPU.
-`train/helpers/` holds the small scripts the tuning study was run with: scoring on held-out sets, collecting from jobs, the cost log.
+`train/helpers/` holds the small scripts the tuning study was run with: scoring on held-out sets and collecting from jobs.
 
 ## The training files
 

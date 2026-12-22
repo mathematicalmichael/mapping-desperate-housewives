@@ -18,6 +18,3 @@ They read and write under `train/out/`, which is not tracked.
 | `paired.ts` | `paired.ts FILE ANSWERS_A ANSWERS_B [--split test]`: on how many questions one model is right and the other is not |
 | `silent.ts` | how often the rules answer a message that should get no lookup |
 | `verify_merge.sh` | merges `origin/typos` and runs every check a rules step was held to |
-| `cost_log.sh` | saves `lightning job list` every ten minutes for twelve hours to `train/out/cost_log/` |
-| `cost_report.py` | from those snapshots: each job's hours, its cost at the listed rate, what the list bills, and every rise in a finished job's cost |
-| `pump.sh` | launched a cloud scoring job for every new adapter; stopped on 21 Dec and kept as a record, not for use |
