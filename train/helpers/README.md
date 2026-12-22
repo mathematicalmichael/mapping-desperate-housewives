@@ -9,7 +9,7 @@ They read and write under `train/out/`, which is not tracked.
 | `collect.sh` | copies what the Lightning jobs have written (`/teamspace/jobs/<job>/…/train/out/`) into `train/out/`: adapters, logs, scores, cached answers |
 | `keys.ts` | writes `train/out/answers.json`: for each built model, the file `bench.ts` keeps its answers in |
 | `fresh_score.sh` | `SET=kept\|second10\|silent\|silentkept fresh_score.sh NAME…`: a model on written training questions it did not train on, beside the rules |
-| `test_score.sh` | `test_score.sh NAME…`: a model on the test split, as typed and with typing errors; totals only |
+| `test_score.sh` | `test_score.sh NAME…`: a model on the test split, as typed and with typing errors; totals only. `shipped` is the model in `web/model/`; `SET=test2` scores the second test set and its parts |
 | `rescore.sh` | scores every model again from its kept answers, with the rules as they are in this checkout |
 | `check_all.sh` | for every model scored on a set, the model as a fallback and as a check on the rules |
 | `show.py` | the table `train/table.py` wrote, narrowed to the held-out sets |

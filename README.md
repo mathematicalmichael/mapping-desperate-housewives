@@ -49,7 +49,7 @@ Nothing is downloaded for this and nothing you type leaves your machine.
 Under the question box is a switch, off by default: "Ask an on-device AI model when the lookup rules cannot read a question".
 Switching it on downloads a 35 MB model once and runs it in your browser.
 The rules still read every question first; the model is asked only for the questions they have no answer for, and the panel says when an answer is the model's reading and not the rules'.
-On the 732 written questions kept out of the model's training, the rules alone answer 95.2% correctly, leave 2.0% unanswered and get 2.7% wrong; with the model behind them the figures are 96.9%, 0.0% and 3.1%.
+On 1,600 written questions that neither the rules nor the model were tuned against ([`eval/test2/`](eval/test2/README.md)), the rules alone answer 93.2% correctly, leave 3.3% unanswered and get 3.6% wrong; with the model behind them the figures are 95.7%, 0.0% and 4.3%.
 The model is a copy of Needle 3 tuned on questions about this graph; [`web/model/README.md`](web/model/README.md) says how it was made, and [`mcp/README.md`](mcp/README.md) how the panel uses it.
 
 ## Where the data comes from

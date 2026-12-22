@@ -1,0 +1,154 @@
+# The second test set
+
+320 forms and 1,600 written questions that nothing has been tuned against, to replace the `test` split of the first set as the held-out measure.
+
+## Why a second one
+
+`eval/README.md` says to look at the test split only as numbers, and that once someone has read its questions while changing the system the numbers stop meaning what they say.
+Nobody read them.
+But the totals were looked at many times: the rules were scored on the test split at 32 commits while they were being tuned, 12 model files were scored on it, and the choice of the model file to ship was made with its totals in view.
+Each decision taken with a test score in view leans a little towards what does well on those 640 questions, so after many of them the score on those questions is somewhat higher than it would be on new ones.
+How much cannot be found out from the same questions.
+This set had been scored against nothing when it was first scored, on 21 December 2026 (the table at the end).
+
+The first set stays as it is.
+Its `dev` split is still what rules are tuned on, and its `test` split is kept as a second, used, measure.
+
+## How it was drawn
+
+`build_forms.py --draw` runs the first set's drawing code (`eval/build_forms.py`) with another seed and keeps the forms that are apart from everything asked so far: the 320 evaluation forms and the 3,330 training forms of the same twelve families.
+Every form is `test`; there is no dev half, because nothing is to be tuned on this set.
+It has the same number of forms in each family as the first set, and no more empty answers in a family than the first set has.
+
+Each form says how far apart it is, in `apart`:
+
+| `apart` | Forms | What it means |
+| --- | --- | --- |
+| `form` | 290 | nothing asked before is the same question, even in other seasons |
+| `seasons` | 30 | the same person and relationship were asked before, in other seasons |
+
+For the five families about a group or a kind (`rank`, `none`, `grouplist`, `characters`, `relationships`) `form` means not the same question in the same seasons, which is how the training forms were kept apart from the first set.
+
+Two things about the questions that were left to draw make this set differ from the first, and both are properties of what had not been asked, not choices:
+
+- **One-step questions about the main characters were nearly all taken.**
+  Of the 595 one-step questions with an answer (a character with three or more relationships, and one relationship word), 376 had been asked, and those are the ones about the people a visitor asks about.
+  A `hop` family of unasked ones alone would be about minor characters: 17% of them start from one of the twelve most connected characters, against 53% in the first set.
+  So half of `hop` (30 forms) is `apart: seasons`: a one-step question about someone asked of before, in seasons that question was never asked in.
+  A tuned model has seen other wordings of those 30 with other seasons, so its score on them says less about questions it has never met; report the `form` part too.
+- **Every question about a group or a kind with no season limit had been asked.**
+  So all 90 forms of those five families are limited to seasons here, against 45 of 90 in the first set.
+  In all, 141 of the 320 forms are limited to seasons, against 85 of 320 in the first set (30 of the 128 in its test split).
+  A season limit is one more thing to get right, so a score on this set is expected to be lower than on the first set's test split for that reason alone, and the two are not to be compared as wholes: compare within a family, or within "limited to seasons" and "not limited".
+
+## How the questions were written
+
+As for the first set, to the same brief (`WRITING.md` here is `eval/WRITING.md` with the file names changed).
+Four writers, 80 forms each (`batches/`), every family in every batch.
+Each writer was a session started in a folder holding the brief, its batch and a checker, and nothing else: not the repository, not the code under `mcp/`, not the questions of the first set or of the training set.
+Each batch was then read by a session that had not written it, against the forms' meanings, as in the first set.
+The writers and readers were sessions of Claude Fable 5.2, the model that wrote the first set and the training questions.
+The readers flagged 9 of the 1,600 questions (5 narrower than the form, 2 wider, 2 with the wrong people), and each was replaced by the reader's correction (`phrasings/reviews/`).
+
+`assemble.py --set test2` checks the questions as it checks the first set's, and also that none is word for word a question of the first set or of the training set.
+
+## A second wording, by other writers
+
+The first set, the training questions and this set were all written by sessions of one model to one brief, so "unseen" here means new things asked and new wordings from the same kind of writer.
+To see how much that matters, the same 320 forms were worded a second time by four sessions of another model, Claude Sonnet 5.6, set up the same way and read a second time the same way (5 corrected).
+That wording is `questions.by-sonnet.jsonl` (`python3 eval/assemble.py --set test2 --by sonnet`, from `phrasings/by-sonnet/`).
+
+352 of its 1,600 questions are word for word the first wording's question for the same form and style: 157 of the 320 terse ones, 97 plain, 90 casual-names, 8 reworded and none of the chatty ones.
+In the short styles two writers given one form often hit on the same words, so it is the chatty and reworded questions that are a second wording in fact.
+
+## What the readers said about the forms
+
+The second readers were asked to say where a form itself looked wrong, and their notes were passed on in general terms, without any question (`phrasings/reviews/*.for-the-drawer.md`).
+The forms are kept as drawn; these are things to know when reading the scores.
+
+- **An event, or a tie that holds.** Five `relationships` forms list every relationship of one kind in given seasons, and a reader who knows the show found the answer or the wording off in each.
+  In one the kind is a one-time event, and the answer includes a record whose event is earlier than the seasons named.
+  In two the answer includes the same record, a relationship that was over before the show begins, as holding in the seasons named.
+  In two the kind is the tie between former spouses: the meaning asks for every such tie that holds in the seasons, the template names it by the event of a marriage ending and reads as asking which endings happen in them.
+  The questions ask what the meaning says in all five.
+  This is a question about the graph and the tools more than about this set: what "in season 3" should mean for an event, and for a tie that ended earlier.
+- **A shared name.** One `pair` form names a character whose name two characters of the show share; the form and its five questions carry the same ambiguity.
+- **Two seasons that are not next to each other** are given as a plain pair in seven templates, where the meaning is "in at least one of the two". The readers took this as the templates' ordinary wording.
+
+## Results at v0.2.0
+
+The rules as on `main` at `a433371` (unchanged since `v0.2.0`) and the model file in `web/model/` (sha256 `3558b300…`), scored once, on 21 December 2026.
+Figures are correct / abstained / wrong, in per cent, on the written questions (the template question of each form is left out, as everywhere).
+The files the figures are read from are in `scores/`; they hold totals only.
+
+| Questions | The rules alone | The model alone | The rules, and the model where the rules have no answer |
+| --- | --- | --- | --- |
+| This set, 1,600 | 93.2 / 3.3 / 3.6 | 94.6 / 0.3 / 5.1 | 95.7 / 0.0 / 4.3 |
+| The first set's test split, 640 | 95.5 / 1.1 / 3.4 | 92.3 / 1.4 / 6.3 | 96.4 / 0.2 / 3.4 |
+| This set, typing errors in words, 1,600 | 89.8 / 5.7 / 4.5 | 81.1 / 5.4 / 13.4 | 93.4 / 0.7 / 5.9 |
+| The first set's test split, the same, 639 | 90.9 / 5.0 / 4.1 | 82.8 / 4.7 / 12.5 | 95.0 / 0.5 / 4.5 |
+| This set, typing errors in names, 1,138 | 89.3 / 6.0 / 4.7 | 91.7 / 1.9 / 6.3 | 93.8 / 0.4 / 5.8 |
+| The first set's test split, the same, 455 | 92.5 / 2.6 / 4.8 | 89.9 / 2.4 / 7.7 | 94.5 / 0.4 / 5.1 |
+| This set, the second wording (Sonnet), 1,600 | 93.6 / 3.1 / 3.3 | 95.1 / 0.6 / 4.3 | 95.9 / 0.5 / 3.6 |
+
+The two sets are not made up alike (see "How it was drawn"), so they are compared part by part:
+
+| Part | Set | Questions | The rules alone | The model alone | The rules, then the model |
+| --- | --- | --- | --- | --- | --- |
+| No season limit | this set | 895 | 94.3 / 1.8 / 3.9 | 93.9 / 0.4 / 5.7 | 95.5 / 0.0 / 4.5 |
+| No season limit | first set, test | 490 | 95.1 / 1.2 / 3.7 | 91.0 / 1.6 / 7.3 | 96.1 / 0.2 / 3.7 |
+| Limited to seasons | this set | 705 | 91.8 / 5.1 / 3.1 | 95.5 / 0.1 / 4.4 | 95.9 / 0.0 / 4.1 |
+| Limited to seasons | first set, test | 150 | 96.7 / 0.7 / 2.7 | 96.7 / 0.7 / 2.7 | 97.3 / 0.0 / 2.7 |
+| Nothing like it asked before (`apart: form`) | this set | 1,450 | 93.3 / 3.2 / 3.5 | 94.7 / 0.3 / 5.0 | 95.8 / 0.0 / 4.2 |
+| Asked before in other seasons (`apart: seasons`) | this set | 150 | 92.0 / 4.0 / 4.0 | 93.3 / 0.0 / 6.7 | 94.7 / 0.0 / 5.3 |
+
+By style, the rules alone and then with the model, on this set and on the first set's test split:
+
+| Style | The rules, this set | The rules, first test | Rules then model, this set | Rules then model, first test | Rules then model, second wording |
+| --- | --- | --- | --- | --- | --- |
+| plain | 99.4 / 0.0 / 0.6 | 100.0 / 0.0 / 0.0 | 99.4 / 0.0 / 0.6 | 100.0 / 0.0 / 0.0 | 99.4 / 0.0 / 0.6 |
+| terse | 96.6 / 0.9 / 2.5 | 97.7 / 1.6 / 0.8 | 97.2 / 0.0 / 2.8 | 98.4 / 0.8 / 0.8 | 96.6 / 2.2 / 1.3 |
+| casual-names | 99.1 / 0.6 / 0.3 | 96.9 / 2.3 / 0.8 | 99.7 / 0.0 / 0.3 | 99.2 / 0.0 / 0.8 | 98.1 / 0.0 / 1.9 |
+| chatty | 85.9 / 6.3 / 7.8 | 90.6 / 0.8 / 8.6 | 90.9 / 0.0 / 9.1 | 91.4 / 0.0 / 8.6 | 95.0 / 0.3 / 4.7 |
+| reworded | 85.0 / 8.4 / 6.6 | 92.2 / 0.8 / 7.0 | 91.3 / 0.0 / 8.8 | 93.0 / 0.0 / 7.0 | 90.3 / 0.0 / 9.7 |
+
+What the figures say:
+
+- **The system as shipped (the rules, then the model) scores 95.7% here against 96.4% on the first set's test split**, and like for like 95.5% against 96.1% without a season limit and 95.9% against 97.3% with one.
+  So the old figure flattered the system by something under one point to a point and a half.
+  That is about the size of the noise: questions come five to a form, and a rough allowance is 1.5 points either way on this set and 2 on the old split (an estimate, not worked out from the rows).
+- **The rules alone lose more: 95.5% to 93.2%.**
+  Nearly all of it is questions they now decline, not wrong answers (1.1% to 3.3% declined, 3.4% to 3.6% wrong), and it is in the chatty and reworded styles and in questions limited to seasons.
+  The rules were written against the first set's dev split and judged on its test split, and that is where the flattery was.
+- **The model alone scores higher here than on the old test split, 94.6% against 92.3%**, and higher than the rules alone, as it did on the late set.
+  Its figure shows no flattery.
+- **The model adds more behind the rules here than on the old split**: 2.5 points of correct answers (93.2% to 95.7%) against 0.9 (95.5% to 96.4%), and the questions left unanswered go from 3.3% to 0.0%.
+  The price is wrong answers, 3.6% to 4.3%.
+- **The second wording, by another model, gives the same picture within a few tenths** (95.9% against 95.7% together), so the result does not rest on one model's way of wording a question.
+  Its chatty questions are easier for the rules than the first wording's (92.8% against 85.9%), its reworded ones no easier (83.4% against 85.0%).
+
+## Using it
+
+```
+python3 eval/test2/build_forms.py           # work out the gold answers again, after a change to the graph
+python3 eval/test2/build_forms.py --check   # gold answers up to date, and every form still apart as marked
+python3 eval/assemble.py --set test2        # check phrasings/, write questions.jsonl
+python3 eval/typos.py --set test2           # the copies with typing errors
+python3 eval/test2/part.py                  # questions.jsonl split into parts, in parts/, for scoring one part
+SET=test2 train/helpers/test_score.sh shipped   # the model in web/model/ and the rules, on all of it; then add a row to the table below
+make -C mcp bench ARGS="--split test --questions ../eval/test2/questions.jsonl --mode rules"
+bun train/bench.ts --weights web/model/needle3-housewives.cact --tools web/model/tools.json --split test --questions eval/test2/questions.jsonl
+```
+
+Every row is `test`, so the scorers print totals for it and never a question, a call or an answer.
+
+## The rules for keeping it clean
+
+- Tune on the first set's `dev` split, never on this.
+- Score it rarely, for a state that is to be shipped or compared, and write down each time it is scored and why, in the table below.
+- Nobody who changes the rules, the training data or the model opens `phrasings/`, `questions*.jsonl` or `parts/` here.
+- The training forms stay apart from it: `train/build_forms.py` leaves its forms out of any later draw, and `train/assemble.py` refuses a training question that is one of its questions.
+
+| When | What was scored | Why |
+| --- | --- | --- |
+| 21 Dec 2026, 8:37 PM to 10:29 PM New York time | The rules at `a433371` and the model in `web/model/`: alone and together, on the set, its two copies with typing errors, its parts, and the second wording. One run of `SET=test2 train/helpers/test_score.sh shipped`; totals in `scores/`. | The first scoring: what `v0.2.0` scores on questions nothing was tuned against. No change to the rules, the training data or the model followed from it. |

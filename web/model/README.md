@@ -19,12 +19,14 @@ Scores are correct / abstained / wrong, in per cent.
 "Kept-back" is 732 written questions kept out of every training file.
 "Late" is 1,068 written questions finished after the training file was built, seen by no model and not used to write rules; `train/render.py` keeps them out of every training file.
 "Test" is the held-out split of the evaluation set, and the last two rows are its copies with typing errors.
+"Second test set" is `eval/test2/`: questions drawn and written after this file was made, and scored once; it is the fairest of these figures, since the test split's totals were in view while the rules and this file were chosen.
 
 | Questions | The rules alone | This file alone | The rules, and this file where the rules have no answer |
 | --- | --- | --- | --- |
 | Kept-back, 732 | 95.2 / 2.0 / 2.7 | 95.6 / 0.0 / 4.4 | 96.9 / 0.0 / 3.1 |
 | Late, 1,068 | 93.8 / 2.3 / 3.8 | 96.4 / 0.4 / 3.2 | 95.9 / 0.0 / 4.1 |
 | Test, 640 | 95.5 / 1.1 / 3.4 | 92.3 / 1.4 / 6.3 | 96.4 / 0.2 / 3.4 |
+| Second test set, 1,600 | 93.2 / 3.3 / 3.6 | 94.6 / 0.3 / 5.1 | 95.7 / 0.0 / 4.3 |
 | Test, typing errors in words, 639 | 90.9 / 5.0 / 4.1 | 82.8 / 4.7 / 12.5 | 95.0 / 0.5 / 4.5 |
 | Test, typing errors in names, 455 | 92.5 / 2.6 / 4.8 | 89.9 / 2.4 / 7.7 | 94.5 / 0.4 / 5.1 |
 

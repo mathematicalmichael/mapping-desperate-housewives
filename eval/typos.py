@@ -2,6 +2,7 @@
 copes with what people really type.
 
     python3 eval/typos.py      # writes eval/questions.typos-words.jsonl and eval/questions.typos-names.jsonl
+    python3 eval/typos.py --set test2      # the same for the second test set, in eval/test2/
 
 Every question keeps its id, split, style and gold answer; only the text changes.
 
@@ -22,6 +23,7 @@ import json
 import os
 import random
 import re
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NEAR = {"a": "sq", "b": "vn", "c": "xv", "d": "sf", "e": "wr", "f": "dg", "g": "fh", "h": "gj", "i": "uo", "j": "hk",
@@ -49,7 +51,8 @@ def main():
     for c in graph["characters"]:
         for name in [c["name"], *c.get("aliases", [])]:
             name_words.update(w.lower() for w in re.findall(r"[A-Za-z]+", name))
-    with open(os.path.join(HERE, "questions.jsonl"), encoding="utf-8") as f:
+    here = os.path.join(HERE, sys.argv[sys.argv.index("--set") + 1]) if "--set" in sys.argv else HERE
+    with open(os.path.join(here, "questions.jsonl"), encoding="utf-8") as f:
         rows = [json.loads(line) for line in f if line.strip()]
     for which in ("words", "names"):
         out, skipped = [], 0
@@ -65,7 +68,7 @@ def main():
             for i in rng.sample(ok, min(len(ok), 2 if which == "words" else 1)):
                 parts[i] = err(parts[i], rng)
             out.append({**row, "q": "".join(parts)})
-        path = os.path.join(HERE, f"questions.typos-{which}.jsonl")
+        path = os.path.join(here, f"questions.typos-{which}.jsonl")
         with open(path, "w", encoding="utf-8") as f:
             f.write("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in out))
         print(f"typos-{which}: {len(out)} questions ({skipped} had no word to change)")

@@ -155,6 +155,9 @@ def main():
 
     with open(os.path.join(ROOT, "eval", "forms.jsonl"), encoding="utf-8") as f:
         held = [json.loads(line) for line in f]
+    # The second test set (eval/test2/) is held out as well.
+    with open(os.path.join(ROOT, "eval", "test2", "forms.jsonl"), encoding="utf-8") as f:
+        held += [json.loads(line) for line in f]
     taken = {same_question(f, f["family"] in SMALL) for f in held}
     taken |= {same_question(f, f["family"] in SMALL) for f in earlier if f["family"] in SIZES}
 
