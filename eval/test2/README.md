@@ -1,6 +1,7 @@
 # The second test set
 
-320 forms and 1,600 written questions that nothing has been tuned against, to replace the `test` split of the first set as the held-out measure.
+320 forms and 1,600 written questions that nobody tuning the rules, the training data or the model has read, to replace the `test` split of the first set as the held-out measure.
+Its totals have been looked at three times, and one change was prompted by them: the log below says which.
 
 ## Why a second one
 
@@ -80,6 +81,7 @@ The forms are kept as drawn; these are things to know when reading the scores.
 The rules as on `main` at `a433371` (unchanged since `v0.2.0`) and the model file in `web/model/` (sha256 `3558b300…`), scored once, on 21 December 2026.
 Figures are correct / abstained / wrong, in per cent, on the written questions (the template question of each form is left out, as everywhere).
 The files the figures are read from are in `scores/`; they hold totals only.
+They are what `train/bench.ts` printed, but for the last line of each, which says where the model's answers are kept: in the first scoring's files the place on the scoring machine was shortened to the place from the repository's root, and in the two folders of later scorings the line was written by hand.
 
 | Questions | The rules alone | The model alone | The rules, and the model where the rules have no answer |
 | --- | --- | --- | --- |
@@ -179,7 +181,7 @@ Every row is `test`, so the scorers print totals for it and never a question, a 
 
 - Tune on the first set's `dev` split, never on this.
 - Score it rarely, for a state that is to be shipped or compared, and write down each time it is scored and why, in the table below.
-- Nobody who changes the rules, the training data or the model opens `phrasings/`, `questions*.jsonl` or `parts/` here.
+- Nobody who changes the rules, the training data or the model opens `phrasings/`, `questions*.jsonl` or `parts/` here, nor `forms.jsonl` and `batches/` (a form's template is its question in stock words), nor a file ending `.test.json` in which a scorer keeps a model's answers (its keys are the questions).
 - The training forms stay apart from it: `train/build_forms.py` leaves its forms out of any later draw, and `train/assemble.py` refuses a training question that is one of its questions.
 
 | When | What was scored | Why |

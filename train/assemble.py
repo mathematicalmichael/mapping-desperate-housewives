@@ -4,6 +4,10 @@
     python3 train/assemble.py --finished    # the same, leaving out batches of the second draw
                                             # (b16 on) that are not finished yet
     python3 train/assemble.py --batch b03   # check one batch, write nothing
+    python3 train/assemble.py --check       # check every batch, write nothing
+    python3 train/assemble.py --all         # list every problem, not the first 60
+
+Nothing is written while there is a problem; the exit status is 1 then.
 
 A problem is a line that cannot be trained on as it stands: a style missing, a
 marked span that is not in its question, a question that names its own answer,
@@ -214,7 +218,7 @@ def main():
     if len(problems) > len(shown):
         print(f"... and {len(problems) - len(shown)} more")
     print(f"{len(paths)} batch(es), {len(out)} questions, {len(problems)} problems" + (f" ({dropped} questions with no lookup were in an earlier batch too, and are kept once)" if dropped else ""))
-    if only:
+    if only or "--check" in sys.argv:
         sys.exit(1 if problems else 0)
     if problems:
         sys.exit(1)

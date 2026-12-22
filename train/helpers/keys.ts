@@ -7,12 +7,18 @@ const map: Record<string, string> = existsSync(file) ? JSON.parse(readFileSync(f
 const variants = readdirSync(out).filter((f) => f.endsWith(".tools.json")).map((f) => f.replace(".tools.json", "")).sort((a, b) => a.length - b.length);
 for (const f of readdirSync(out).filter((f) => f.endsWith(".cact"))) {
   const name = f.replace(".cact", "");
-  if (map[name]) continue;
+  // Worked out again on every run, so that a model scored again under the same name gets its new file. A name
+  // whose model file is no longer here (collect.sh deletes them) keeps the file it had. So does one whose model
+  // file has changed and has not been scored yet, and that is said: the entry is then of the earlier file.
   let variant = "closed";
   for (const v of variants) if (name.includes(v)) variant = v;
   const tools = JSON.parse(readFileSync(`${out}/${variant}.tools.json`, "utf8"));
   const key = Bun.hash(Buffer.concat([readFileSync(`${out}/${f}`), Buffer.from(JSON.stringify([tools, MODEL_MAX_NEW_TOKENS]))])).toString(36);
-  if (existsSync(`${out}/cache/${key}.json`)) map[name] = `${out}/cache/${key}.json`;
+  const kept = `${out}/cache/${key}.json`;
+  if (existsSync(kept)) {
+    if (map[name] && map[name] !== kept) console.error(`${name}: now ${kept}; it was ${map[name]}, the answers of an earlier model file of that name.`);
+    map[name] = kept;
+  } else if (map[name]) console.error(`${name}: the model file here is not the one whose answers are in ${map[name]}, and it has no kept answers yet. The entry is left as it was; score the model (train/score.sh ${name}) and run this again.`);
 }
 writeFileSync(file, JSON.stringify(map, null, 1));
 console.log(map);

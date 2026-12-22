@@ -58,6 +58,7 @@ def way(text, name):
 
 rows = []
 rules = None
+rules_seen = {}  # for each set, every figure the score files give for the rules alone
 rules_typos = {}
 rules_unseen = [None] * 3
 rules_kept = [None] * 3
@@ -71,7 +72,9 @@ for path in sorted(glob.glob(os.path.join(BENCH, "bench.*.dev.txt")), key=os.pat
     tuned, both = way(bench, "tuned"), way(bench, "rules>tuned")
     if tuned[0] is None:
         continue
-    rules = rules or way(bench, "rules")
+    if way(bench, "rules")[0] is not None:
+        rules = way(bench, "rules")
+        rules_seen.setdefault("dev", set()).add(tuple(rules))
     m = re.search(r"both answer: (\d+)\. Same answer: (\d+)", bench)
     agree = round(100 * int(m.group(2)) / int(m.group(1)), 1) if m else None
     typos = []
@@ -82,20 +85,33 @@ for path in sorted(glob.glob(os.path.join(BENCH, "bench.*.dev.txt")), key=os.pat
         typos += [alone[0], alone[2], beside[0], beside[2]]
         if plain[0] is not None:
             rules_typos[kind] = [plain[0], plain[2], plain[0], plain[2]]
+            rules_seen.setdefault(kind, set()).add(tuple(plain))
     unseen_path = os.path.join(BENCH, f"bench.{name}.unseen.dev.txt")
     unseen_text = open(unseen_path, encoding="utf-8").read() if os.path.exists(unseen_path) else ""
     unseen = [*way(unseen_text, "tuned"), way(unseen_text, "rules>tuned")[0], way(unseen_text, "rules>tuned")[2]]
     if way(unseen_text, "rules")[0] is not None:
         rules_unseen = way(unseen_text, "rules")
+        rules_seen.setdefault("unseen", set()).add(tuple(rules_unseen))
+    # The kept-back set has two file names: train/score.sh's, and train/helpers/fresh_score.sh's with SET=kept.
     kept_path = os.path.join(BENCH, f"bench.{name}.kept.dev.txt")
+    if not os.path.exists(kept_path):
+        kept_path = os.path.join(BENCH, f"bench.{name}.fresh-kept.txt")
     kept_text = open(kept_path, encoding="utf-8").read() if os.path.exists(kept_path) else ""
     kept = [*way(kept_text, "tuned"), way(kept_text, "rules>tuned")[0], way(kept_text, "rules>tuned")[2]]
     if way(kept_text, "rules")[0] is not None:
         rules_kept = way(kept_text, "rules")
+        rules_seen.setdefault("kept", set()).add(tuple(rules_kept))
     swap_path = os.path.join(OUT, f"fit.{name}.swap.txt")
     swap = open(swap_path, encoding="utf-8").read() if os.path.exists(swap_path) else ""
     rows.append([name, exact(fit, "seen"), exact(fit, "held"), quiet(fit, "held"), *tuned, both[0], both[2], agree, *typos,
                  exact(swap, "seen"), exact(swap, "held"), *unseen, *kept])
+
+# The first row is the rules alone, read from the newest score file of each set. If the files do not all give
+# the rules the same figures they were scored against different rules, and the rows are not to be compared.
+mixed = sorted(k for k, v in rules_seen.items() if len(v) > 1)
+if mixed:
+    print(f"The score files give the rules alone more than one set of figures on: {', '.join(mixed)}. They were scored "
+          "against different rules; train/helpers/rescore.sh scores every model again with the rules of this checkout.", file=sys.stderr)
 
 head = ["model", "seen", "held", "quiet", "correct", "abstained", "wrong", "+rules correct", "+rules wrong", "agree",
         "words correct", "words wrong", "words +rules correct", "words +rules wrong",

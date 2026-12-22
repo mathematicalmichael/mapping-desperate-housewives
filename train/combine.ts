@@ -3,6 +3,9 @@
 //   bun train/combine.ts --model A=train/out/cache/KEY.json [--model B=...]
 //                        [--questions FILE] [--split dev|test] [--by family|style]
 //
+// One split at a time ("all" is not taken, as train/bench.ts takes it); --by is for dev
+// only.
+//
 // Each --model names the answers a model gave (the file train/bench.ts keeps and prints
 // the place of; for the test split the file beside it ending .test.json is read). Nothing
 // is asked of a model here: a question with no kept answer is an error.
@@ -35,12 +38,13 @@ import { resolve } from "node:path";
 import { callTool, routeByRules, type Result, type ToolCall } from "../mcp/src/core/index.ts";
 import type { NeedleResponse } from "../mcp/src/needle/engine.ts";
 import { loadFromDisk, REPO_ROOT } from "../mcp/src/node/disk.ts";
-import { abstains, sameScored, score, type Row, type Scored } from "../mcp/eval/score.ts";
+import { abstains, parseRows, sameReading, score, type Row, type Scored } from "../mcp/eval/score.ts";
 import { runTuned } from "./tuned.ts";
 
 const args = (name: string) => process.argv.flatMap((a, i) => (a === name ? [process.argv[i + 1]!] : []));
 const split = args("--split")[0] ?? "dev";
-const rows: Row[] = readFileSync(args("--questions")[0] ?? resolve(REPO_ROOT, "eval/questions.jsonl"), "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l));
+const questionsFile = args("--questions")[0] ?? resolve(REPO_ROOT, "eval/questions.jsonl");
+const rows: Row[] = parseRows(readFileSync(questionsFile, "utf8"), questionsFile);
 const selected = rows.filter((r) => r.split === split && r.style !== "template");
 const kg = loadFromDisk();
 
@@ -61,13 +65,8 @@ const entry = (row: Row, calls: ToolCall[], run: (call: ToolCall) => Result): En
   }
 };
 const has = (e: Entry) => !abstains(e.res);
-// Two results with no answer of the gold's type (a list where a ranking was asked for) are the same only
-// when the results themselves are.
-const same = (a: Entry, b: Entry) =>
-  has(a) && has(b) &&
-  (a.scored.answer === undefined && b.scored.answer === undefined
-    ? JSON.stringify(a.res) === JSON.stringify(b.res)
-    : sameScored(a.scored.answer, b.scored.answer));
+// The scorer's rule, which train/bench.ts and the helpers count agreement by too.
+const same = (a: Entry, b: Entry) => sameReading(a, b);
 /** The answer is nobody or zero: one that two different wrong readings can both arrive at. */
 const empty = (e: Entry) => e.scored.answer !== undefined && (e.scored.answer.ids ? e.scored.answer.ids.length === 0 : e.scored.answer.n === 0);
 
@@ -83,13 +82,14 @@ const rules: Entry[] = selected.map((row) => {
 });
 const models = args("--model").map((spec) => {
   const [name, file] = [spec.slice(0, spec.indexOf("=")), spec.slice(spec.indexOf("=") + 1)];
-  const kept = JSON.parse(readFileSync(split === "test" ? file.replace(/\.json$/, ".test.json") : file, "utf8")) as Record<string, NeedleResponse>;
+  const read = split === "test" ? file.replace(/\.json$/, ".test.json") : file;
+  const kept = JSON.parse(readFileSync(read, "utf8")) as Record<string, NeedleResponse>;
   return {
     name,
     entries: selected.map((row) => {
       const r = kept[row.q];
       // Named by its id: the wording of a held-out question is never printed.
-      if (!r) throw new Error(`${file} has no answer for question ${row.id}`);
+      if (!r) throw new Error(`${read} has no answer for question ${row.id}`);
       const calls = r.function_calls.length ? r.function_calls : (r.suppressed_calls ?? []);
       return entry(row, calls, (call) => runTuned(kg, call));
     }),
@@ -140,16 +140,14 @@ if (a) {
 
   const agreedEmpty = agreed.filter((i) => empty(rules[i]!));
   console.log(`Of the ${agreed.length} answers they agree on, ${agreedEmpty.length} are "nobody" or zero (right on ${right(agreedEmpty)}) and ${agreed.length - agreedEmpty.length} name someone or a number (right on ${right(agreed) - right(agreedEmpty)}).`);
-  // Where the rules have no answer: what does the first model do there? The rules are "wrongly silent" on a
-  // question that has an answer, and "rightly silent" on one that has none.
+  // Where the rules have no answer: what does the first model do there? Every question of the set has an
+  // answer, so the rules are "wrongly silent" wherever they have none.
   const out = (e: Entry) => e.scored.outcome;
   const tally = (is: number[]) => `right on ${is.filter((i) => out(a.entries[i]!) === "correct").length}, wrong on ${is.filter((i) => out(a.entries[i]!) === "wrong").length}, silent on ${is.filter((i) => out(a.entries[i]!) === "abstained").length}`;
   const all = selected.map((_, i) => i);
   const wronglySilent = all.filter((i) => out(rules[i]!) === "abstained");
-  const rightlySilent = all.filter((i) => !has(rules[i]!) && out(rules[i]!) === "correct");
   const rulesWrong = all.filter((i) => out(rules[i]!) === "wrong");
   console.log(`The rules are wrongly silent on ${wronglySilent.length}: A is ${tally(wronglySilent)}.`);
-  if (rightlySilent.length) console.log(`The rules are rightly silent on ${rightlySilent.length}: A is ${tally(rightlySilent)}.`);
   console.log(`The rules are wrong on ${rulesWrong.length}: A is ${tally(rulesWrong)}.`);
   // A as a check on the rules: a rules' answer is "flagged" when A answers otherwise or has no answer.
   const flagged = (i: number) => has(rules[i]!) && !same(rules[i]!, a.entries[i]!);
@@ -158,6 +156,7 @@ if (a) {
   const [fw, fr] = [rulesWrong.filter(flagged).length, rulesRight.filter(flagged).length];
   console.log(`A as a check on the rules: it flags ${fw} of their ${rulesWrong.length} wrong answers (${share(fw, rulesWrong.length)}) and ${fr} of their ${rulesRight.length} right ones (${share(fr, rulesRight.length)}); of the flagged answers ${share(fw, fw + fr)} are wrong, of the unflagged ${share(rulesWrong.length - fw, rulesWrong.length - fw + rulesRight.length - fr)}.`);
   const by = args("--by")[0] as "family" | "style" | undefined;
+  if (by && split === "test") console.log(`\n--by is not printed for the test split: only its totals are shown.`);
   if (by && split !== "test") {
     const groups = [...new Set(selected.map((r) => String(r[by])))].sort();
     console.log(`\nBy ${by}: questions, the rules right / silent / wrong, A right / silent / wrong, "R then A" right / wrong, and A on the rules' wrongly silent ones`);

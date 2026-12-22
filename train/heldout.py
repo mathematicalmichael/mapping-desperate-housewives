@@ -4,7 +4,9 @@
 
 The trainer (train/finetune.py, like `cactus finetune`) shuffles the examples with numpy's
 default_rng(seed) and holds back the first 5% for validation. This draws the same shuffle
-and names two groups of 380 lines of train/out/VARIANT.jsonl: "held", from the ones held
+with the trainer's defaults, --seed 0 and --val-split 0.05, which are written here a second
+time and not read from it: for a model trained with another seed or share the groups this
+names are not the ones it held back. It names two groups of 380 lines of train/out/VARIANT.jsonl: "held", from the ones held
 back, and "seen", from the ones trained on.
 """
 import json

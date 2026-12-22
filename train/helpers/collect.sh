@@ -1,5 +1,8 @@
 #!/bin/sh
-# Copy what the jobs have written so far into train/out (adapters, model files, logs, scores, cached answers).
+# Copy what the jobs have written so far into train/out (adapters, logs, scores, cached answers).
+# Then, to save disk: every model file train/out/NAME.cact whose answers are kept (train/out/answers.json)
+# is DELETED, but for closed-e3-l40s*. The adapter NAME.safetensors stays, and train/score.sh builds the model
+# file from it again when it is wanted.
 cd "$(dirname "$0")/../.."
 for d in /teamspace/jobs/*/mapping-desperate-housewives/train/out; do
   for f in "$d"/*.safetensors "$d"/*.log "$d"/fit.*.txt "$d"/bench.*.dev.txt "$d"/bench.*.fresh-*.txt "$d"/bench.*.test.txt "$d"/fit.*.notexact.jsonl; do

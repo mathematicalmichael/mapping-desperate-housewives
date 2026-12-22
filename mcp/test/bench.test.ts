@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { callTool } from "../src/core/index.ts";
 import type { Result } from "../src/core/index.ts";
-import { abstains, answerOf, emptyGold, equalsGold, prf, sameScored, score, table, totals } from "../eval/score.ts";
+import { abstains, answerOf, emptyGold, equalsGold, parseRows, prf, sameReading, sameScored, score, table, totals, type Scored } from "../eval/score.ts";
 import { loadFromDisk } from "../src/node/disk.ts";
 import { fixture } from "./fixture.ts";
 
@@ -159,6 +159,39 @@ describe("two scored answers are the same", () => {
     const [x, y] = [{ ids: ["b", "a"] }, { ids: ["a", "b", "a"] }];
     expect(equalsGold(x, gold) && equalsGold(y, gold)).toBe(true);
     expect(sameScored(x, y)).toBe(true);
+  });
+});
+
+describe("two sources give a question the same answer", () => {
+  // A result with what it says in the type asked for, as the scorer would hand it over.
+  const as = (res: Result | undefined, type: "people" | "top") => ({ res, scored: { answer: res && answerOf(res, type) } as Scored });
+  const killer = run("follow_relationships", { start: "Ada", steps: "husband, killed by" });
+  const again = run("follow_relationships", { start: "Ada", steps: "husband, killed by" });
+  const others = run("follow_relationships", { start: "Ada, Fay", steps: "any" });
+  test("by their scored answers where there is one", () => {
+    expect(sameReading(as(killer, "people"), as(again, "people"))).toBe(true);
+    expect(sameReading(as(killer, "people"), as(others, "people"))).toBe(false);
+  });
+  test("where neither holds an answer of the gold's type, by what each shows", () => {
+    // A ranking was asked for and both gave a list: no scored answer on either side.
+    expect(as(killer, "top").scored.answer).toBeUndefined();
+    expect(as(others, "top").scored.answer).toBeUndefined();
+    expect(sameReading(as(killer, "top"), as(again, "top"))).toBe(true);
+    expect(sameReading(as(killer, "top"), as(others, "top"))).toBe(false);
+  });
+  test("never where one of the two has no answer", () => {
+    expect(sameReading(as(killer, "people"), as(undefined, "people"))).toBe(false);
+    expect(sameReading(as(undefined, "people"), as(undefined, "people"))).toBe(false);
+  });
+});
+
+describe("reading a question file", () => {
+  test("a line that is not JSON is named by its number, and none of it is quoted", () => {
+    const text = '{"id":"a"}\n\n{"id":"b", "q":"a secret wording\n';
+    expect(parseRows<{ id: string }>('{"id":"a"}\n\n{"id":"b"}\n', "f.jsonl").map((r) => r.id)).toEqual(["a", "b"]);
+    let message = "";
+    try { parseRows(text, "f.jsonl"); } catch (e) { message = (e as Error).message; }
+    expect(message).toBe("f.jsonl, line 3: not JSON");
   });
 });
 

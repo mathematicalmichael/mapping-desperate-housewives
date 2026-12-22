@@ -18,7 +18,12 @@ python3 eval/build_forms.py           # work out the gold answers in forms.jsonl
 python3 eval/build_forms.py --check   # are the gold answers still what the graph gives?
 python3 eval/assemble.py              # check phrasings/, rewrite questions.jsonl
 make -C mcp bench                     # score the question answering in mcp/ on the dev split
+make verify                           # from the repository's root: every check that needs no model
 ```
+
+`make verify` runs the graph's check, the unit tests and the types, the query form against its
+second implementation, the `--check` of both evaluation sets and of the training questions.
+Nothing else runs them, so run it before a change to the rules, the graph or the sets is merged.
 
 ## Forms
 
@@ -93,6 +98,15 @@ side. Tune on dev. Look at test only as numbers: the scorer prints aggregates fo
 never a question, a call or an answer. Once someone has read the test questions while
 changing the system, the test numbers stop meaning what they say; draw a new split
 (`SEED` in `build_forms.py`, then `--draw`) and have new questions written.
+
+The test questions are in more files than `questions.jsonl`. Whoever changes the rules, the
+training data or the model reads the test rows of none of these: `questions.jsonl`,
+`questions.typos-words.jsonl` and `questions.typos-names.jsonl` (the same questions with
+typing errors; about two rows in five are test), `phrasings/*.jsonl` and `forms.jsonl` (a
+form's template is its question in stock words), and the files ending `.test.json` that the
+scorers keep a model's answers in (`train/out/cache/`, `mcp/eval/.cache/`), whose keys are
+the questions. The scripts under `train/helpers/` that print a question leave the test
+rows out.
 
 ## The second test set
 

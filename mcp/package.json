@@ -1,6 +1,6 @@
 {
   "name": "dh-knowledge-graph",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "Query core, MCP server and browser demo for the Desperate Housewives knowledge graph",

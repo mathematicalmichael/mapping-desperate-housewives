@@ -14,7 +14,8 @@
 # The training is train/finetune.py: the package's, with a step that compiles once
 # for each rank and is then loaded from train/jax-cache.
 # The test split is not scored here:
-#   bun train/bench.ts --weights train/out/<name>.cact --split test
+#   bun train/bench.ts --weights train/out/<name>.cact --tools train/out/<labelling>.tools.json --split test
+# (without --tools the model is given the tools of web/model/, which are the closed labelling's).
 set -e
 here=$(dirname "$0")
 variant=${1:-closed}

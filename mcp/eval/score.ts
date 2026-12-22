@@ -48,7 +48,7 @@
 // relationships). Empty against empty is 1. A question with no answer of the gold's
 // type, abstained or not, scores 0: F1 is over what the visitor was given.
 
-import { abstains, answerOf } from "../src/core/index.ts";
+import { abstains, answerOf, sameAnswer } from "../src/core/index.ts";
 import type { Answer, Result, ToolCall } from "../src/core/index.ts";
 
 export { answerOf, type Answer };
@@ -124,12 +124,43 @@ export function prf(got: string[], want: string[]): { precision: number; recall:
  * Two scored answers are the same: the same count, and the same set of people or
  * relationships, as `equalsGold` compares an answer with the gold: in any order, an id
  * given twice counting once. As text, the same people in another order would read as two
- * answers. Two results with no answer of the gold's type are "the same" here; a caller
- * that means more by it looks at the results (train/combine.ts).
+ * answers. Two missing answers are "the same" here: a script that counts agreement
+ * uses `sameReading`, which looks at the results in that case.
  */
 export function sameScored(a: Scored["answer"], b: Scored["answer"]): boolean {
   const key = (x: Scored["answer"]) => JSON.stringify(x && { n: x.n, ids: x.ids && [...new Set(x.ids)].sort() });
   return key(a) === key(b);
+}
+
+/**
+ * Do two sources give one question the same answer? Only where both answer. By their
+ * scored answers (`sameScored`) where either result holds an answer of the gold's type;
+ * where neither does (a list where a ranking was asked for), by what each result shows
+ * the one who asked (the core's `sameAnswer`, which the Ask panel goes by). Every script
+ * that counts agreement goes by this, so that two of them cannot count it differently.
+ */
+export function sameReading(a: { res: Result | undefined; scored: Scored }, b: { res: Result | undefined; scored: Scored }): boolean {
+  if (abstains(a.res) || abstains(b.res)) return false;
+  if (a.scored.answer === undefined && b.scored.answer === undefined) return sameAnswer(a.res!, b.res!);
+  return sameScored(a.scored.answer, b.scored.answer);
+}
+
+/**
+ * The lines of a question file. A line that is not JSON is named by its number and
+ * nothing of it is quoted: the engine's own message can carry a piece of the line, and
+ * the line may be a held-out question.
+ */
+export function parseRows<T = Row>(text: string, file: string): T[] {
+  const rows: T[] = [];
+  text.split("\n").forEach((line, i) => {
+    if (!line.trim()) return;
+    try {
+      rows.push(JSON.parse(line) as T);
+    } catch {
+      throw new Error(`${file}, line ${i + 1}: not JSON`);
+    }
+  });
+  return rows;
 }
 
 /** Score one question from the calls a router made and the result of the first. */

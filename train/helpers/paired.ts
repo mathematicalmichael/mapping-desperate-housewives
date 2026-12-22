@@ -2,11 +2,11 @@
 //   bun train/helpers/paired.ts FILE ANSWERS_A ANSWERS_B [--split test]
 import { readFileSync } from "node:fs";
 import { loadFromDisk } from "../../mcp/src/node/disk.ts";
-import { score } from "../../mcp/eval/score.ts";
+import { parseRows, score } from "../../mcp/eval/score.ts";
 import { runTuned } from "../tuned.ts";
 const [file, a, b] = process.argv.slice(2);
 const split = process.argv.includes("--split") ? process.argv[process.argv.indexOf("--split") + 1] : undefined;
-const rows = readFileSync(file!, "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l)).filter((r: any) => r.style !== "template" && (!split || r.split === split));
+const rows = parseRows<any>(readFileSync(file!, "utf8"), file!).filter((r: any) => r.style !== "template" && (!split || r.split === split));
 const kg = loadFromDisk();
 const outcome = (kept: any, row: any) => {
   const r = kept[row.q];

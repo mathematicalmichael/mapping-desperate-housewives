@@ -119,10 +119,12 @@ The recipe is the same in both columns: `closed-p40-typos`, rank 64, alpha 128, 
 | Test, typing errors in names, 455 | 90.1 / 2.2 / 7.7 | 88.8 / 2.2 / 9.0 | 89.9 / 2.4 / 7.7 |
 
 Question by question on the kept-back, late and test sets together, the model trained at the published widths is right where the other 35.3 MB file is wrong on 76 questions, and the reverse on 29.
+On the kept-back and late sets alone, which anyone may score, it is 57 and 15 (`train/helpers/paired.ts`).
 Against the 63.4 MB file on the kept-back and late sets it is 16 and 21, which is no difference.
 So an adapter trained through the rounding the file will have gets back part of what packing a 4-bit-trained adapter at 2 bits loses, at the published model's size.
 Over the five sets packing cost 12.8 points of correct answers in all and 8.9 come back: a third on the test split (0.7 of 2.0), half on the kept-back set (0.9 of 1.7), and all of it on the late set (3.2 of 3.1).
 Behind the rules the three files are within a few questions of each other on every set (kept-back 97.0, 97.0 and 96.9 correct), because the model is asked only what the rules cannot read.
+That is the model as it was used at `v0.2.0`, only where the rules have no answer: the "R then A" line of `train/combine.ts`, not the "rules>tuned" rows of `train/bench.ts`, which since `v0.3.0` are the reading the panel shows first.
 The run took 409 s to set up, 1,260 s to compile its first step and 128.4 minutes for the 7,090 steps on one L40S, the same as the 4-bit run.
 The file in `web/model/` is this one.
 
@@ -133,7 +135,10 @@ A report from outside (21 December 2026) showed what that costs: the rules answe
 On the second test set the rules gave about 57 wrong answers, and the model had the right answer for at least 42 of them.
 
 So the model now reads every question (`rulesThenModel` in `mcp/src/core/fallback.ts`), and what is left to decide is which reading to show first when the two give different answers.
-`train/bench.ts --rows FILE` writes what there is to decide it by: for each question the two calls, the two outcomes, whether the answers are the same, and the words of the question the rules read nothing by (`wordsNotRead`).
+`train/bench.ts --rows FILE` writes what there is to decide it by: for each question the two calls, the two outcomes, whether the answers are the same (`null` where one of the two has no answer), and the words of the question the rules read nothing by (`wordsNotRead`).
+"The same answer" is one rule for every script that counts it (`sameReading` in `mcp/eval/score.ts`): the two scored answers, in the type of the right answer, are equal; where neither result holds an answer of that type, the two results show the same thing.
+The panel cannot know the type of the right answer, so it compares what each result shows (`sameAnswer`).
+On the 4,402 questions of dev, its two copies with typing errors, the kept-back and the late set, the two rules agree on every question for the model that ships; `train/bench.ts` says so when they do not.
 
 On the 1,800 kept-back and late questions, which no model was trained on and no rule was written against:
 
