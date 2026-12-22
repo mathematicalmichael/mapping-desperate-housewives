@@ -130,7 +130,7 @@ What the figures say:
 ## After v0.2.0: the model beside the rules
 
 At `v0.2.0` the model was asked only where the rules had no answer, so a wrong answer from the rules stood.
-On this set the rules gave about 57 wrong answers, and for 44 of them the model had the right one and was not asked.
+On this set the rules gave about 57 wrong answers, and for at least 42 of them the model had the right one and was not asked.
 Now the model reads every question (`rulesThenModel` in `mcp/src/core/fallback.ts`).
 Where the two readings give different answers the Ask panel shows one and switches to the other at a click.
 The rules' reading comes first, unless the rules read nothing by some word of the question and saw no typing error in it; then the model's does.
@@ -150,8 +150,8 @@ That rule was chosen on dev and on the kept-back and late questions (`train/READ
 
 What the figures say:
 
-- **Which reading comes first is worth little: 0.4 of a point here** (63 of the 102 two-reading questions right at first, against 58 with the rules always first).
-  That is five questions, inside the noise, and on the first set's test split, which the rules were judged against 32 times, it costs 0.8.
+- **Which reading comes first is worth little: 0.4 of a point here** (1,537 questions right at first, against 1,531 with the rules always first).
+  That is six questions, inside the noise, and on the first set's test split, which the rules were judged against 32 times, it costs 0.8.
   On the kept-back and late questions it had looked like a point (`train/README.md`); a sign picked on one set of questions shrinks on the next.
 - **The second reading is worth a lot more.**
   On 100 of the 102 questions where the two differ, one of them is right.

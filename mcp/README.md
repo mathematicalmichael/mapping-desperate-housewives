@@ -726,7 +726,7 @@ Tune on `dev`, and read `test` for a final number.
   A graph without `kind`, direction, `aliases` or quoted `evidence` (the file before its review) is read as before: kinds are matched against descriptions, parent and child are told apart where the data allows, nothing is inferred, and relationships show as unverified.
 - **A chain is read by the signs in the table above and by nothing else.**
   "The enemies of Bree's husband", "who killed Bree's husband" and "the people Bree has been married to" are followed; a clause on a noun that names no people ("the people who work for the firm Gaby hired") is not.
-  A chain that also names its middle ("the enemies of Bree's husband Orson") is still read as a question about two people; the rules answer it, so the on-device model is not asked.
+  A chain that also names its middle ("the enemies of Bree's husband Orson") is still read as a question about two people; the rules answer it, so the on-device model's reading is only a click away and not the one shown.
   A follow-up that changes one slot of the last question is not read.
 - **"None" is about the record.**
   "Which housewives never had an affair" lists those with no relationship of kind `affair`; a liaison recorded as dating or as a marriage is not counted, and the result says that none on record does not mean it did not happen.

@@ -130,7 +130,7 @@ The file in `web/model/` is this one.
 
 At `v0.2.0` the model was asked only where the rules had no answer.
 A report from outside (21 December 2026) showed what that costs: the rules answered "Bree's husband, who killed him?" wrongly, the model had it right, and the model was never asked.
-On the second test set the rules gave about 57 wrong answers, and the model had the right answer for 44 of them.
+On the second test set the rules gave about 57 wrong answers, and the model had the right answer for at least 42 of them.
 
 So the model now reads every question (`rulesThenModel` in `mcp/src/core/fallback.ts`), and what is left to decide is which reading to show first when the two give different answers.
 `train/bench.ts --rows FILE` writes what there is to decide it by: for each question the two calls, the two outcomes, whether the answers are the same, and the words of the question the rules read nothing by (`wordsNotRead`).
@@ -144,12 +144,12 @@ On the 1,800 kept-back and late questions, which no model was trained on and no 
 | Both, with the same answer | 1,652 | 1,646 |
 | Both, with different answers | 104 | the rules 50, the model 50, neither 4 |
 
-Three signs were tried on the 104, and on the 52 such questions of dev, where the rules were tuned question by question:
+Three signs were tried on the 104, and on the 48 such questions of dev, where the rules were tuned question by question:
 
 | Sign | Kept-back and late: questions, model right, rules right | Dev: questions, model right, rules right |
 | --- | --- | --- |
 | The rules read nothing by some word of the question | 20, 19, 0 | 8, 1, 6 |
-| No such word, and the model chose another lookup | 16, 13, 3 | 15, 2, 13 |
+| No such word, and the model chose another lookup | 16, 13, 3 | 11, 2, 9 |
 | Neither | 68, 18, 47 | 29, 2, 27 |
 
 The second sign points one way on one set and the other way on the other, and was dropped.
@@ -168,6 +168,6 @@ Correct / abstained / wrong for the reading shown first, and how many questions 
 | Second test set, 1,600 | 95.7 / 0.0 / 4.3 | 96.1 / 0.0 / 3.9 | 102 | 37 |
 
 The sign was chosen on the kept-back and late questions, so the point it gains there is the most it could look like.
-On the second test set, which had no part in choosing it, it gains 0.4 of a point, which is five questions; on dev it costs 0.6, because there the rules are right even where they read nothing by a word.
+On the second test set, which had no part in choosing it, it gains 0.4 of a point, which is six questions; on dev it costs 0.6, because there the rules are right even where they read nothing by a word.
 What does not depend on the sign is the last column: where the two readings differ, one of them is right in 100 of 104 on the kept-back and late questions and 100 of 102 on the second test set, and the Ask panel switches between them at a click.
 `eval/test2/README.md` has the held-out figures and the log of each time that set was scored.

@@ -146,6 +146,11 @@ for (const row of selected) {
   rulesThenTuned.push(entry(row, answered.calls, answered.result));
   if (answered.other) readings.push({ row, first: score(row, answered.calls, answered.result), other: score(row, answered.other.calls, answered.other.result), modelFirst: answered.from === "model" });
 }
+/** Are two scored answers the same: the same number and the same ids, in whatever order? */
+const sameIds = (a: Scored["answer"], b: Scored["answer"]): boolean => {
+  const key = (x: Scored["answer"]) => JSON.stringify(x && { n: x.n, ids: x.ids && [...x.ids].sort() });
+  return key(a) === key(b);
+};
 const first = (a: Entry[], b: Entry[]) => a.map((e, i) => (abstains(e.res) ? b[i]! : e));
 const ways: [string, Entry[]][] = rulesOnly ? [["rules", rules]] : [["tuned", tuned], ["rules", rules], ["rules>tuned", rulesThenTuned], ["tuned>rules", first(tuned, rules)]];
 
@@ -165,7 +170,7 @@ for (const s of splits) {
   }
   // Where the two disagree, which is right: what a rule for combining them has to go on.
   const both = tuned.map((t, i) => [t, rules[i]!] as const).filter(([t, r]) => t.row.split === s && written(t) && !abstains(t.res) && !abstains(r.res));
-  const same = both.filter(([t, r]) => JSON.stringify(t.scored.answer) === JSON.stringify(r.scored.answer));
+  const same = both.filter(([t, r]) => sameIds(t.scored.answer, r.scored.answer));
   const differ = both.filter((pair) => !same.includes(pair));
   const right = (es: Entry[]) => es.filter((e) => e.scored.outcome === "correct").length;
   console.log(`\n${s}, written questions both answer: ${both.length}. Same answer: ${same.length}, of which correct ${right(same.map(([t]) => t))}. ` +
@@ -184,7 +189,7 @@ if (arg("--rows")) {
   const line = (t: Entry, r: Entry) => JSON.stringify({
     id: t.row.id, q: t.row.q, family: t.row.family, style: t.row.style,
     rules: { call: r.calls[0] ?? null, outcome: r.scored.outcome }, model: { call: t.calls[0] ?? null, outcome: t.scored.outcome },
-    same: JSON.stringify(t.scored.answer) === JSON.stringify(r.scored.answer), unread: wordsNotRead(kg, t.row.q),
+    same: sameIds(t.scored.answer, r.scored.answer), unread: wordsNotRead(kg, t.row.q),
   });
   writeFileSync(arg("--rows")!, tuned.map((t, i) => [t, rules[i]!] as const).filter(([t]) => !heldOut(t.row)).map(([t, r]) => line(t, r)).join("\n") + "\n");
 }
