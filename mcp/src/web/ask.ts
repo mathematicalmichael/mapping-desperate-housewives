@@ -452,7 +452,7 @@ function renderNeedle() {
           }
         },
       }),
-      h("span", {}, "Also ask an on-device AI model"),
+      h("span", {}, "Second opinion from an on-device model"),
     ),
     h("div", { class: `kg-needle-status kg-${needle}` },
       needle === "off"

@@ -542,7 +542,7 @@ When a question names seasons, the sidebar's season selection is set to them, so
 
 ### The on-device model, beside the rules
 
-The switch under the question box ("Also ask an on-device AI model") loads a tuned copy of [Needle 3](https://cactuscompute.com/needle), a 35 MB tool-calling model, into a Web Worker (`web/needle-worker.js`).
+The switch under the question box ("Second opinion from an on-device model") loads a tuned copy of [Needle 3](https://cactuscompute.com/needle), a 35 MB tool-calling model, into a Web Worker (`web/needle-worker.js`).
 The weights and the tool definitions they were trained with are in `web/model/`, the engine in `web/vendor/cactus/`.
 It is off by default: nothing is downloaded until the box is ticked, then the files are kept in the browser's Cache Storage.
 Everything runs on the visitor's device.
