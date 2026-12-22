@@ -16,5 +16,8 @@ They read and write under `train/out/`, which is not tracked.
 | `rows.ts` | `rows.ts FILE`: one line per written question with what the rules did; two runs are compared with `diff` to see what a rules change moved |
 | `agreed.ts` | `agreed.ts FILE ANSWERS [N]`: questions where the rules and a model give the same wrong answer |
 | `paired.ts` | `paired.ts FILE ANSWERS_A ANSWERS_B [--split test]`: on how many questions one model is right and the other is not |
+| `arbiter.ts` | `arbiter.ts FILE ANSWERS [dev\|test]`: where the rules and a model both answer and differ, which one is right, by the kind of call each made |
+| `flag_examples.ts` | `flag_examples.ts FILE ANSWERS`: a few such disagreements written out, with both answers and the right one |
+| `try_cact.ts` | `try_cact.ts MODEL.cact TOOLS.json "question"…`: loads a model file in the browser's engine and prints what it does with each question |
 | `silent.ts` | how often the rules answer a message that should get no lookup |
 | `verify_merge.sh` | merges `origin/typos` and runs every check a rules step was held to |
