@@ -150,6 +150,14 @@
   color: #e8c98a;
 }
 
+/* "Show the on-device model's reading": the other reading of the question, in the line
+   that says whose reading this is. */
+#kg-ask .kg-switch {
+  margin-left: 0.15rem;
+  padding: 0.05rem 0.45rem;
+  font-size: 0.72rem;
+}
+
 #kg-ask .kg-clear {
   flex-shrink: 0;
   padding: 0.15rem 0.55rem;

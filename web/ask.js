@@ -2286,6 +2286,107 @@
       misread
     });
   }
+  // src/core/answer.ts
+  var uniq = (ids) => [...new Set(ids)];
+  function peopleOf(res) {
+    switch (res.tool) {
+      case "follow_relationships": {
+        const a = res.answer;
+        if (!a)
+          return;
+        if ("people" in a)
+          return uniq(Object.values(a.people).flat());
+        if ("common" in a)
+          return a.common;
+        if ("none" in a)
+          return a.none;
+        if ("members" in a)
+          return a.members;
+        if ("counts" in a)
+          return uniq((res.groups ?? []).flatMap((g) => g.people.map((p) => p.character.id)));
+        if ("ranking" in a)
+          return (res.tally ?? []).map((t) => t.character.id);
+        return res.characters.map((c) => c.id);
+      }
+      case "relationships_of": {
+        const self = res.characters[0]?.id;
+        if (!self)
+          return;
+        return uniq([...res.relationships.map((r) => r.source.id === self ? r.target.id : r.source.id), ...(res.inferred ?? []).map((i) => i.other.id)]);
+      }
+      case "list_characters":
+        return res.characters.map((c) => c.id);
+      case "list_relationships":
+        return uniq(res.relationships.flatMap((r) => [r.source.id, r.target.id]));
+      default:
+        return;
+    }
+  }
+  function countOf(res) {
+    const a = res.tool === "follow_relationships" ? res.answer : undefined;
+    if (a && "count" in a)
+      return a.count;
+    if (a && "counts" in a) {
+      const each = Object.values(a.counts);
+      return each.length === 1 ? each[0] : undefined;
+    }
+    return peopleOf(res)?.length;
+  }
+  function topOf(res) {
+    const a = res.tool === "follow_relationships" ? res.answer : undefined;
+    if (!a || !("ranking" in a))
+      return;
+    const first = a.ranking[0];
+    if (!first)
+      return { ids: [], n: 0 };
+    return { ids: a.ranking.filter(([, n]) => n === first[1]).map(([id]) => id), n: first[1] };
+  }
+  function relationshipsOf2(res) {
+    switch (res.tool) {
+      case "connection_between":
+        return res.paths?.length ? [] : res.relationships.map((r) => r.id);
+      case "relationships_of":
+      case "list_relationships":
+        return res.relationships.map((r) => r.id);
+      default:
+        return;
+    }
+  }
+  function answerOf(res, type) {
+    if (type === "people") {
+      const ids = peopleOf(res);
+      return ids && { ids };
+    }
+    if (type === "count") {
+      const n = countOf(res);
+      return n === undefined ? undefined : { n };
+    }
+    if (type === "top")
+      return topOf(res);
+    if (type === "relationships") {
+      const ids = relationshipsOf2(res);
+      return ids && { ids };
+    }
+    throw new Error(`unknown answer type ${JSON.stringify(type)}`);
+  }
+  var shownAs = (res) => {
+    const a = res.tool === "follow_relationships" ? res.answer : undefined;
+    if (a && "ranking" in a)
+      return "top";
+    if (a && (("count" in a) || ("counts" in a)))
+      return "count";
+    return res.tool === "connection_between" || res.tool === "list_relationships" ? "relationships" : "people";
+  };
+  var equal = (a, b) => {
+    if (a.n !== b.n || a.ids === undefined !== (b.ids === undefined))
+      return false;
+    const [x, y] = [new Set(a.ids ?? []), new Set(b.ids ?? [])];
+    return x.size === y.size && [...x].every((id) => y.has(id));
+  };
+  function sameAnswer(a, b) {
+    const both = [...new Set([shownAs(a), shownAs(b)])].map((type) => [answerOf(a, type), answerOf(b, type)]).filter(([x, y]) => x && y);
+    return both.length > 0 && both.every(([x, y]) => equal(x, y));
+  }
   // src/core/model.ts
   var modelCalls = (response) => response.function_calls.length ? response.function_calls : response.suppressed_calls ?? [];
 
@@ -3093,7 +3194,7 @@
     return act.ends[acting ? 0 : 1];
   }
   var nameLike = (kg, w) => w.length >= 4 && !isStopword(w) && !toKind(w) && !toGroup(w) && !LISTING.has(stem(w)) && (isNameWord(kg, w) || isNameWord(kg, stem(w)) || !inStory(kg, w));
-  var relationshipsOf2 = (r, c, word) => {
+  var relationshipsOf3 = (r, c, word) => {
     const kind = directed(r, c, word);
     return { name: "relationships_of", arguments: { character: c.name, ...kind ? { kind } : {}, ...r.season !== undefined ? { season: r.season } : {} } };
   };
@@ -4455,7 +4556,7 @@
         return [{ name: "search_story", arguments: withSeason({ text: r.content.join(" ") }) }];
       if (own)
         return [{ name: "relationships_of", arguments: withSeason({ character: only.character.name, kind: own.kind }) }];
-      return [relationshipsOf2(r, only.character, kindSaid(r))];
+      return [relationshipsOf3(r, only.character, kindSaid(r))];
     }
     const list = listCall(kg, r);
     if (list)
@@ -4463,7 +4564,7 @@
     if (r.content.length && r.content.length <= 3) {
       const m = resolveName(kg, r.content.join(" "));
       if (m && (m.score >= 0.7 || m.score >= 0.55 && r.content.some((w) => nameLike(kg, w))))
-        return [relationshipsOf2(r, m.character, undefined)];
+        return [relationshipsOf3(r, m.character, undefined)];
     }
     if (!r.content.length)
       return [];
@@ -4529,6 +4630,19 @@
     const read = content.length - unread.length + names;
     return unread.length >= UNREAD_TO_WEIGH && unread.length > read ? unread.map(({ t }) => t.word) : [];
   }
+  function wordsNotRead(kg, question) {
+    const r = read(kg, question);
+    const toks = tokens(r);
+    const { at, sure } = opening(toks);
+    let start = Math.max(at, 0);
+    if (!sure)
+      while (start > 0 && !toks[start - 1].breaks)
+        start--;
+    const asked = r.raw.findIndex((w, i) => i >= start && /\?\W*$/.test(w));
+    const end = asked >= 0 ? asked + 1 : toks.length;
+    const speaker = (t) => t?.word.split(" ")[0] === "i";
+    return toks.filter((t, i) => i >= start && i < end && !t.inMention && /^[a-z]+$/.test(t.word) && !isStopword(t.word) && !speaker(toks[i - 1]) && !speaker(toks[i - 2]) && !t.kind && !isRead(t.word) && toKind(t.core) === undefined && !toGroup(t.core)).map((t) => t.word);
+  }
   function ruled(kg, question) {
     const r = read(kg, question);
     const calls = byRules(kg, r);
@@ -4574,12 +4688,20 @@
   function rulesThenModel(kg, question, response) {
     const calls = routeByRules(kg, question);
     const rules = { calls, result: calls[0] ? callTool(kg, calls[0]) : undefined };
-    if (!abstains(rules.result))
-      return { from: "rules", ...rules, rules };
     const taught = response ? modelCalls(response)[0] : undefined;
     const call = taught && asTool(taught);
-    const result = call && callTool(kg, call);
-    return { from: abstains(result) ? "none" : "model", calls: call ? [call] : [], result, rules };
+    const model = { calls: call ? [call] : [], result: call && callTool(kg, call) };
+    if (abstains(rules.result))
+      return { from: abstains(model.result) ? "none" : "model", ...model, rules };
+    if (abstains(model.result))
+      return { from: "rules", ...rules, rules };
+    if (sameAnswer(rules.result, model.result))
+      return { from: "rules", ...rules, rules, agreed: true };
+    const unread = wordsNotRead(kg, question);
+    const lookups = [calls[0].name, call.name];
+    if (!unread.length && lookups[0] === lookups[1])
+      return { from: "rules", ...rules, rules, other: { from: "model", ...model } };
+    return { from: "model", ...model, rules, other: { from: "rules", ...rules }, because: unread.length ? { unread } : { lookups } };
   }
   // src/core/render.ts
   function seasonRange(seasons) {
@@ -4634,6 +4756,8 @@
   var kg;
   var answers = [];
   var source = { via: "rules" };
+  var other;
+  var turn = 0;
   var savedFilters;
   var svgEl = () => document.querySelector("#network");
   var idOf = (el) => el.__data__?.id;
@@ -4792,6 +4916,8 @@
   }
   function clearAll() {
     answers = [];
+    other = undefined;
+    turn++;
     hitNodes = new Set;
     hitEdges = new Set;
     counts = new Map;
@@ -4823,7 +4949,7 @@
         needleStatus = m.stage === "download" ? `Downloading model… ${mb(m.loaded ?? 0)} of ${mb(m.total ?? 0)} MB` : "Warming up (about 10 seconds)…";
       } else if (m.type === "ready") {
         needle = "ready";
-        needleStatus = "Ready. The model runs in your browser, and only for questions the lookup rules cannot read.";
+        needleStatus = "Ready. The model runs in your browser and reads each question beside the lookup rules. It answers the ones they cannot read, and where the two read a question differently you can switch between the readings.";
       } else if (m.type === "answer") {
         pending.get(m.id)?.resolve({ response: m.response, ms: m.ms });
         pending.delete(m.id);
@@ -4867,23 +4993,36 @@
     const q = question.trim();
     if (!q)
       return;
+    const mine = ++turn;
+    other = undefined;
     setBusy(true);
     try {
       const first = rulesThenModel(kg, q);
-      source = { via: "rules" };
+      const reading = needle === "ready";
+      source = { via: "rules", ...reading ? { model: "reading" } : {} };
       answers = run(first.rules.calls);
-      if (first.from === "none" && needle === "ready") {
+      if (first.from === "rules") {
+        renderAnswers();
+        highlight(answers.map((a) => a.result));
+      }
+      if (reading) {
         try {
           const { response, ms } = await askNeedle(q);
+          if (mine !== turn)
+            return;
           const read = rulesThenModel(kg, q, response);
-          if (read.from === "model") {
-            source = { via: "model", ms };
-            answers = [{ call: read.calls[0], result: read.result }];
-          } else {
-            source = { via: "rules", asked: ms };
+          const shown = read.from === "model" ? [{ call: read.calls[0], result: read.result }] : answers;
+          source = read.from === "model" ? { via: "model", ms, alone: !read.other } : { via: "rules", ms, ...read.other ? {} : { model: read.agreed ? "same" : "none" } };
+          if (read.other) {
+            const why = !read.because ? undefined : "unread" in read.because ? `The lookup rules read nothing by ${read.because.unread.map((w) => `“${w}”`).join(", ")}.` : "The lookup rules took it for another kind of lookup.";
+            other = { via: read.other.from, answers: read.other.calls.slice(0, 1).map((call) => ({ call, result: read.other.result })), ms, first: read.from === "model" ? "model" : "rules", why };
           }
+          answers = shown;
         } catch (err) {
+          if (mine !== turn)
+            return;
           console.warn("The model failed, using the lookup rules alone:", err);
+          source = { via: "rules" };
         }
       }
       if (!answers.length) {
@@ -4895,10 +5034,25 @@
       renderAnswers();
       highlight(answers.map((a) => a.result));
     } finally {
-      setBusy(false);
+      if (mine === turn)
+        setBusy(false);
     }
   }
+  function switchReading() {
+    if (!other)
+      return;
+    const now = source.via;
+    [answers, other] = [other.answers, { ...other, via: now, answers }];
+    source = other.via === "rules" ? { via: "model", ms: other.ms, alone: false } : { via: "rules", ms: other.ms };
+    renderAnswers();
+    highlight(answers.map((a) => a.result));
+  }
   function rerun(index, call) {
+    turn++;
+    other = undefined;
+    setBusy(false);
+    if (source.via === "rules" && source.model === "reading")
+      source = { via: "rules" };
     answers[index] = { call, result: callTool(kg, call) };
     renderAnswers();
     highlight(answers.map((a) => a.result));
@@ -4929,7 +5083,7 @@
           renderNeedle();
         }
       }
-    }), h("span", {}, "Ask an on-device AI model when the lookup rules cannot read a question")), h("div", { class: `kg-needle-status kg-${needle}` }, needle === "off" ? "Off: questions are read by the lookup rules alone. Switching on downloads a 35 MB model once and runs it in this browser, only for questions the lookup rules cannot read; nothing you type leaves your machine." : needleStatus));
+    }), h("span", {}, "Have an on-device AI model read each question as well")), h("div", { class: `kg-needle-status kg-${needle}` }, needle === "off" ? "Off: questions are read by the lookup rules alone. Switching on downloads a 35 MB model once and runs it in this browser. It answers what the lookup rules cannot read and gives a second reading where it reads a question differently; nothing you type leaves your machine." : needleStatus));
   }
   function evidenceNode(r) {
     const panel = !!window.dhGraph?.evidence;
@@ -5159,10 +5313,16 @@
     return form;
   }
   function sourceLine() {
-    const took = (ms) => `${(ms / 1000).toFixed(1)} s`;
+    const took = (ms) => ms === undefined ? "" : ` (${(ms / 1000).toFixed(1)} s)`;
+    if (other) {
+      const [mine, theirs] = source.via === "model" ? ["the on-device model's", "the lookup rules'"] : ["the lookup rules'", "the on-device model's"];
+      const first = other.first === source.via;
+      return h("div", { class: `kg-source${source.via === "model" ? " kg-source-model" : ""}` }, `The lookup rules and the on-device model read this differently${took(other.ms)}. This is ${mine} reading${first ? "" : ", not the one shown first"}. ${first && source.via === "model" && other.why ? `${other.why} ` : ""}`, h("button", { type: "button", class: "kg-switch", onclick: switchReading, title: "Show the other reading of your question" }, `Show ${theirs} reading`));
+    }
     if (source.via === "model")
-      return h("div", { class: "kg-source kg-source-model" }, `The lookup rules had no answer for this. This one is the on-device model's reading of your question (${took(source.ms)}).`);
-    return h("div", { class: "kg-source" }, source.asked === undefined ? "Matched by name and keyword." : `Matched by name and keyword. The on-device model had no answer for this either (${took(source.asked)}).`);
+      return h("div", { class: "kg-source kg-source-model" }, `The lookup rules had no answer for this. This one is the on-device model's reading of your question${took(source.ms)}.`);
+    const model = source.model === "reading" ? " The on-device model is reading it too…" : source.model === "same" ? ` The on-device model read it the same way${took(source.ms)}.` : source.model === "none" ? ` The on-device model had no answer for this${took(source.ms)}.` : "";
+    return h("div", { class: "kg-source" }, `Matched by name and keyword.${model}`);
   }
   function renderAnswers(message) {
     if (message)

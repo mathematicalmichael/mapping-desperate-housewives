@@ -48,8 +48,10 @@
 // relationships). Empty against empty is 1. A question with no answer of the gold's
 // type, abstained or not, scores 0: F1 is over what the visitor was given.
 
-import { abstains } from "../src/core/index.ts";
-import type { Result, ToolCall } from "../src/core/index.ts";
+import { abstains, answerOf } from "../src/core/index.ts";
+import type { Answer, Result, ToolCall } from "../src/core/index.ts";
+
+export { answerOf, type Answer };
 
 export type Gold =
   | { type: "people"; ids: string[] }
@@ -69,11 +71,6 @@ export interface Row {
   tools: string[];
 }
 
-/** An answer in a gold's type: ids for a set, n for a count, both for a top. */
-export interface Answer {
-  ids?: string[];
-  n?: number;
-}
 
 export type Outcome = "correct" | "abstained" | "wrong";
 
@@ -93,83 +90,7 @@ export interface Scored {
   f1?: number;
 }
 
-const uniq = (ids: string[]) => [...new Set(ids)];
 const SET_TYPES = new Set(["people", "top", "relationships"]);
-
-function peopleOf(res: Result): string[] | undefined {
-  switch (res.tool) {
-    case "follow_relationships": {
-      const a = res.answer;
-      if (!a) return undefined;
-      if ("people" in a) return uniq(Object.values(a.people).flat());
-      if ("common" in a) return a.common;
-      if ("none" in a) return a.none;
-      if ("members" in a) return a.members;
-      if ("counts" in a) return uniq((res.groups ?? []).flatMap((g) => g.people.map((p) => p.character.id)));
-      if ("ranking" in a) return (res.tally ?? []).map((t) => t.character.id);
-      return res.characters.map((c) => c.id); // a count of the start members: they are listed
-    }
-    case "relationships_of": {
-      const self = res.characters[0]?.id;
-      if (!self) return undefined;
-      return uniq([...res.relationships.map((r) => (r.source.id === self ? r.target.id : r.source.id)), ...(res.inferred ?? []).map((i) => i.other.id)]);
-    }
-    case "list_characters":
-      return res.characters.map((c) => c.id);
-    case "list_relationships":
-      return uniq(res.relationships.flatMap((r) => [r.source.id, r.target.id]));
-    default:
-      return undefined;
-  }
-}
-
-function countOf(res: Result): number | undefined {
-  const a = res.tool === "follow_relationships" ? res.answer : undefined;
-  if (a && "count" in a) return a.count;
-  if (a && "counts" in a) {
-    const each = Object.values(a.counts);
-    return each.length === 1 ? each[0] : undefined;
-  }
-  return peopleOf(res)?.length;
-}
-
-function topOf(res: Result): Answer | undefined {
-  const a = res.tool === "follow_relationships" ? res.answer : undefined;
-  if (!a || !("ranking" in a)) return undefined;
-  const first = a.ranking[0];
-  if (!first) return { ids: [], n: 0 };
-  return { ids: a.ranking.filter(([, n]) => n === first[1]).map(([id]) => id), n: first[1] };
-}
-
-function relationshipsOf(res: Result): string[] | undefined {
-  switch (res.tool) {
-    case "connection_between":
-      return res.paths?.length ? [] : res.relationships.map((r) => r.id);
-    case "relationships_of":
-    case "list_relationships":
-      return res.relationships.map((r) => r.id);
-    default:
-      return undefined;
-  }
-}
-
-/** What a result answers, in the type of a gold answer. */
-export function answerOf(res: Result, type: Gold["type"]): Answer | undefined {
-  if (type === "people") {
-    const ids = peopleOf(res);
-    return ids && { ids };
-  }
-  if (type === "count") {
-    const n = countOf(res);
-    return n === undefined ? undefined : { n };
-  }
-  if (type === "top") return topOf(res);
-  if (type === "relationships") {
-    const ids = relationshipsOf(res);
-    return ids && { ids };
-  }
-  throw new Error(`unknown gold type ${JSON.stringify(type)}`);
-}
 
 // The system did not claim an answer. It lives in the core, where the Ask panel's
 // fallback to the tuned model goes by the same test.

@@ -1,18 +1,20 @@
-// The rules first, and a tuned model where the rules have no answer.
+// The rules and a tuned model, each reading the question, and which reading comes first.
 //
 // The rules read a question exactly or hand it back. A small model tuned on this graph's
-// questions (web/model/) reads the ones they hand back. `rulesThenModel` is that
-// combination, and the one place that says it: the Ask panel shows what it returns, and
-// train/bench.ts scores what it returns as "rules>tuned", so that what is measured and
-// what is shipped are the same code.
+// questions (web/model/) reads every question as well. Where the rules hand one back the
+// model's reading is the answer; where both answer and differ, one is shown and the other
+// is a click away. `rulesThenModel` is that combination, and the one place that says it:
+// the Ask panel shows what it returns, and train/bench.ts scores what it returns as
+// "rules>tuned", so that what is measured and what is shipped are the same code.
 //
 // The tuned model is taught calls that differ from the tools' own arguments in three small
 // ways (train/render.py): seasons are always "seasons", a yes-or-no question about two
 // people carries the kind asked about, and a group with no steps is asked of
 // follow_relationships. `asTool` turns a taught call into one the tools take.
 
+import { sameAnswer } from "./answer.ts";
 import { modelCalls, type ModelResponse } from "./model.ts";
-import { routeByRules } from "./router.ts";
+import { routeByRules, wordsNotRead } from "./router.ts";
 import { callTool } from "./tools.ts";
 import type { KnowledgeGraph, Result, ToolCall } from "./types.ts";
 
@@ -52,25 +54,48 @@ export interface Answered extends Lookup {
   from: "rules" | "model" | "none";
   /** The rules' own reading, whoever answered: what there is to show when no one did. */
   rules: Lookup;
+  /** Both answered and said the same. */
+  agreed?: boolean;
+  /** Both answered and said different things: the reading that is not the answer, for
+   *  the one who asked to switch to. */
+  other?: Lookup & { from: "rules" | "model" };
+  /** Why the model's reading comes first where the two differ: the words of the question
+   *  the rules read nothing by, or that the two chose different lookups. */
+  because?: { unread: string[] } | { lookups: [rules: string, model: string] };
 }
 
-/** Answer a question by the rules, and by the model where the rules have no answer.
+/** Answer a question by the rules and by the model, and say which reading comes first.
  *
- *  1. The rules route the question and their first call is run.
- *  2. If that is no answer (`abstains`) and a model's response is given, the model's
- *     first call is turned into the tools' own arguments and run in its place.
- *  3. If the model has no call, or its call is no answer either, no one answered.
+ *  1. The rules route the question and their first call is run. The model's first call,
+ *     where a response is given, is turned into the tools' own arguments and run.
+ *  2. Where only one of the two is an answer (`abstains`), that one is the answer; where
+ *     neither is, no one answered.
+ *  3. Where both are and they say the same (`sameAnswer`), it is the rules' answer, and
+ *     `agreed` says the model read it the same way.
+ *  4. Where they say different things, one is the answer and the other is `other`. The
+ *     rules come first, unless they read nothing by some word of the question
+ *     (`wordsNotRead`) or the model chose another lookup than they did: then the model
+ *     does, and `because` says which.
  *
- *  `calls` and `result` are the rules' where they answer and the model's where they do
- *  not (empty when it has no call or was not asked); `from` says whether that is an
- *  answer. Without a response this is the rules alone: `from` is then "rules" or "none",
- *  and "none" is the sign that the model is worth asking. */
+ *  Step 4 is measured, not reasoned: on 1,800 questions kept out of training and out of
+ *  the rules' tuning, the two differed on 104, each right on 50. With a word unread the
+ *  model was right in 19 of 20 and the rules in none; with another lookup, in 19 of 23
+ *  against 3 (train/README.md).
+ *
+ *  `calls` and `result` are the answer's (the model's when no one answered: empty when it
+ *  has no call or was not asked). Without a response this is the rules alone: `from` is
+ *  then "rules" or "none". */
 export function rulesThenModel(kg: KnowledgeGraph, question: string, response?: ModelResponse): Answered {
   const calls = routeByRules(kg, question);
   const rules: Lookup = { calls, result: calls[0] ? callTool(kg, calls[0]) : undefined };
-  if (!abstains(rules.result)) return { from: "rules", ...rules, rules };
   const taught = response ? modelCalls(response)[0] : undefined;
   const call = taught && asTool(taught);
-  const result = call && callTool(kg, call);
-  return { from: abstains(result) ? "none" : "model", calls: call ? [call] : [], result, rules };
+  const model: Lookup = { calls: call ? [call] : [], result: call && callTool(kg, call) };
+  if (abstains(rules.result)) return { from: abstains(model.result) ? "none" : "model", ...model, rules };
+  if (abstains(model.result)) return { from: "rules", ...rules, rules };
+  if (sameAnswer(rules.result!, model.result!)) return { from: "rules", ...rules, rules, agreed: true };
+  const unread = wordsNotRead(kg, question);
+  const lookups: [string, string] = [calls[0]!.name, call!.name];
+  if (!unread.length && lookups[0] === lookups[1]) return { from: "rules", ...rules, rules, other: { from: "model", ...model } };
+  return { from: "model", ...model, rules, other: { from: "rules", ...rules }, because: unread.length ? { unread } : { lookups } };
 }
