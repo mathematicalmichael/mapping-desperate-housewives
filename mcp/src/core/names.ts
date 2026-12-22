@@ -245,22 +245,42 @@ export function bears(c: Character, family: string): boolean {
   return namesOf(c).some((n) => n.length > f.length && n.slice(-f.length).join(" ") === f.join(" "));
 }
 
-/** The family name this person bears that the word is at most one letter from, where
- *  the word is long enough to have few neighbours ("orlofski" of Eddie Orlofsky), or two
- *  letters from, where it is long enough for that ("mayfare" of Katherine Mayfair): the
- *  name resolver's own allowance, one slip in a short name and two in a long one. */
-export function familyNameNear(c: Character, word: string): string | undefined {
+/** The family name this person bears that the word is a mistyping of, and how many
+ *  letters off it is. One letter, where the word is long enough to have few neighbours
+ *  ("orlofski" of Eddie Orlofsky). Two letters ("mayfare" of Katherine Mayfair), where
+ *  the word has seven letters or more, begins as the family name does (a first letter is
+ *  rarely wrong), and is not one letter from a word of someone else's name: "Samuel
+ *  Zellert" is nearer Zeller than Heller, and is no one known. */
+export function familyNameNear(kg: KnowledgeGraph, c: Character, word: string): { family: string; off: number } | undefined {
   if (word.length < 5) return undefined;
-  const max = word.length >= 7 ? 2 : 1;
   const families = namesOf(c).filter((n) => n.length > 1).map((n) => n[n.length - 1]!);
-  return families.find((f) => editDistance(f, word, 1) <= 1) ?? families.find((f) => editDistance(f, word, max) <= max);
+  const one = families.find((f) => editDistance(f, word, 1) <= 1);
+  if (one) return { family: one, off: 1 };
+  if (word.length < 7) return undefined;
+  const two = families.find((f) => f[0] === word[0] && editDistance(f, word, 2) <= 2);
+  if (!two) return undefined;
+  const mine = nameIndex(kg).tokens.get(c.id)!;
+  const anothers = [...nameIndex(kg).words].some((n) => !mine.has(n) && editDistance(n, word, 1) <= 1);
+  return anothers ? undefined : { family: two, off: 2 };
 }
 
-/** The words of names that begin as this word does and are one letter from it: a letter
- *  wrong, left out or too many, or two the wrong way round ("orsen": orson). */
-export function nameWordsNear(kg: KnowledgeGraph, word: string): string[] {
+const VOWELS = "aeiou";
+
+/** The words of names that are this word but for one vowel written for another, the
+ *  first letter aside: what a name spelt by its sound looks like ("orsen": orson). */
+export function nameWordsByVowel(kg: KnowledgeGraph, word: string): string[] {
   const w = norm(word);
-  return [...nameIndex(kg).words].filter((n) => n !== w && n[0] === w[0] && editDistance(n, w, 1) <= 1);
+  const apart = (n: string) => [...n].flatMap((ch, i) => (ch === w[i] ? [] : [i]));
+  return [...nameIndex(kg).words].filter((n) => {
+    if (n.length !== w.length || n[0] !== w[0]) return false;
+    const at = apart(n);
+    return at.length === 1 && VOWELS.includes(n[at[0]!]!) && VOWELS.includes(w[at[0]!]!);
+  });
+}
+
+/** Is this word one of the words of the person's name or aliases? */
+export function bearsWord(kg: KnowledgeGraph, c: Character, word: string): boolean {
+  return nameIndex(kg).tokens.get(c.id)!.has(norm(word));
 }
 
 /** The family name a mention is, where it is one standing alone: the end of the person's

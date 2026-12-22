@@ -28,9 +28,13 @@
 // every short word has a dozen neighbours ("date", "late", "gate"). It may only change
 // places with the second ("hwo"). For the same reason no word of fewer than four letters
 // is taken to be what was meant.
+//
+// One reading is not a slip of the hand. A name is spelt by its sound too, so a word of
+// a name that is the typed word but for one vowel stands beside one reached by swapping
+// the first two letters, and the name resolver says which is meant (`bySound`).
 
 import { isRead } from "./lexicon.ts";
-import { familyMembersNear, familyNameAlone, findMentions, isNameSpan, isNameWord, isTitle, nameWordsNear } from "./names.ts";
+import { bearsWord, familyMembersNear, familyNameAlone, findMentions, isNameSpan, isNameWord, isTitle, nameWordsByVowel, resolveName } from "./names.ts";
 import { storyWords } from "./search.ts";
 import type { KnowledgeGraph } from "./types.ts";
 import { isStopword, stem, toKind, vocabularyForm, vocabularyStem } from "./vocab.ts";
@@ -112,15 +116,23 @@ const LESS = "less";
 /** Is the word read as a word of a name and as nothing else? */
 const nameOnly = (kg: KnowledgeGraph, word: string): boolean => meaning(kg, word) === `name ${word}`;
 
-/** People rarely get a first letter wrong, and they spell a name by its sound as often
- *  as their hand slips ("Orsen"). So a word of a name that the typed word reaches only
- *  by its first two letters changing places ("rosen") gives way to the words of names
- *  one letter away that begin as typed ("orson"), where there are any. */
-function firstLetterKept(kg: KnowledgeGraph, typed: string, may: string[]): string[] {
-  const moved = may.filter((w) => nameOnly(kg, w) && w[0] !== typed[0]);
-  if (!moved.length) return may;
-  const kept = nameWordsNear(kg, typed).filter((w) => w.length >= SHORTEST && nameOnly(kg, w));
-  return kept.length ? [...new Set([...may.filter((w) => !moved.includes(w)), ...kept])] : may;
+/** A name is spelt by its sound as often as a hand slips. "orsen" is Rosen with its
+ *  first two letters the wrong way round, and it is Orson with one vowel written for
+ *  another: the two are equally near. So where a word of a name is reached only by that
+ *  swap, and another word of a name is the typed word but for one vowel, the one meant
+ *  is the one whose bearer the name resolver takes the typed word for, which is the
+ *  better known of the two (`resolveName`). Where the resolver settles on neither, both
+ *  stay, and the word is left unread. Only for a word that makes no name with the words
+ *  beside it: "Maxine Orsen" is Maxine Rosen. */
+function bySound(kg: KnowledgeGraph, typed: string, may: string[]): string[] {
+  const swapped = may.filter((w) => nameOnly(kg, w) && w[0] !== typed[0]);
+  if (!swapped.length) return may;
+  const rivals = nameWordsByVowel(kg, typed).filter((w) => w.length >= SHORTEST && nameOnly(kg, w) && !may.includes(w));
+  if (!rivals.length) return may;
+  const who = resolveName(kg, typed)?.character;
+  const meant = who ? [...swapped, ...rivals].filter((w) => bearsWord(kg, who, w)) : [];
+  const rest = may.filter((w) => !swapped.includes(w));
+  return meant.length === 1 ? [...rest, meant[0]!] : [...may, ...rivals];
 }
 
 export interface Misspelt {
@@ -229,7 +241,7 @@ function respellOnce(kg: KnowledgeGraph, question: string): Spelt {
     const possessive = /['’]s?\W*$/.test(token);
     return token.replace(/[A-Za-z]+/g, (run, offset: number) => {
       const typed = run.toLowerCase();
-      let may = firstLetterKept(kg, typed, nearWords(kg, typed));
+      let may = nearWords(kg, typed);
       // A word the system does not know, straight before a family name, is a first
       // name: the name of the one member of the family it is a typing error from
       // ("Tmo Scavo"), and otherwise a name that no one known bears ("Rxe Scavo").
@@ -243,7 +255,10 @@ function respellOnce(kg: KnowledgeGraph, question: string): Spelt {
         if (family && !unread.some((u) => u.typed === typed)) unread.push({ typed, may: firsts });
         return run;
       }
-      const inName = may.filter((w) => isNameWord(kg, w) && named(w, at));
+      const withNeighbours = (words: string[]) => words.filter((w) => isNameWord(kg, w) && named(w, at));
+      let inName = withNeighbours(may);
+      // No reading makes a name with the words beside it: a name spelt by its sound may be one.
+      if (inName.length !== 1) inName = withNeighbours((may = bySound(kg, typed, may)));
       if (inName.length === 1) may = inName;
       else {
         // Without one of the marks of a name, a word of a name is not what was meant.

@@ -435,7 +435,7 @@ So what stands before a family name is read against the people who bear it, and 
 | a first name or nickname of someone who bears it | that person | "Gaby Solis" |
 | a word the system does not know, or the first name of someone who does not bear it | the one member of the family whose first name it is one typing error from, or is cut short from; the answer notes the reading | "Tmo Scavo" is Tom Scavo, "Zack Young" is Zach Young, "Dani Van de Kamp" is Danielle, "Eddie Britt" is Edie Britt |
 | the same, with no such member or more than one | a name no one known bears: said back as not understood, and the family name is not read alone | "Rex Scavo", "Lynette Solis", "Vanessa Williams" |
-| a first name alone, then a word nothing knows, written as the first name is (not in small letters after a capital: "Fay barely"): no word of the vocabulary, the rules, the names or the story, and with a small letter no typing error from one either | the rest of the name. One letter from the person's own family name, or two where the word has seven letters or more, it is theirs; otherwise the name is one no one known bears, said back as not understood, and nothing else in the message is answered | "Eddie Orlofski" is Eddie Orlofsky and "Katherine Mayfare" is Katherine Mayfair; "Jon Snow's mother", "who killed tim kono", "henry viii's six wives" |
+| a first name alone, then a word nothing knows, written as the first name is (not in small letters after a capital: "Fay barely"): no word of the vocabulary, the rules, the names or the story, and with a small letter no typing error from one either | the rest of the name. One letter from the person's own family name it is theirs; so it is two letters from it, where it has seven letters or more, begins as the family name does and is not one letter from a word of someone else's name; otherwise the name is one no one known bears, said back as not understood, and nothing else in the message is answered | "Eddie Orlofski" is Eddie Orlofsky and "Katherine Mayfare" is Katherine Mayfair; "Samuel Zellert" is no one known (nearer Zeller than Heller); "Jon Snow's mother", "who killed tim kono", "henry viii's six wives" |
 
 Inside one family the names are few, so here a short name ("Tom") and any one wrong letter ("Zack") are allowed, as they are not elsewhere.
 
@@ -450,7 +450,9 @@ Where it names no one else the name stays, since it is all the question has to g
 A noun the question is read by keeps the name as well: "the Scavo kids" are someone's kids, and "the Susan Mayer connection to Mike Delfino" is hers.
 
 The first letter is taken as typed, except that it may have changed places with the second ("hwich").
-For a word of a name that exception gives way: where a word of a name that begins as typed is one letter away, wrong letter or not, that is the name meant, since a name is spelt by its sound as often as a hand slips ("orsen" is Orson, not Rosen with two letters the wrong way round).
+A name is spelt by its sound as often as a hand slips, so one reading is not a slip of the hand: "orsen" is Rosen with its first two letters the wrong way round and Orson with one vowel written for another.
+Where a word is both, and makes no name with the words beside it, the name resolver says which person is meant, which is the better known: "orsen" and "roson" are both Orson, and "Maxine Orsen" is Maxine Rosen.
+In this graph those two names are the only pair it applies to.
 No word of fewer than four letters is taken to be what was meant: short words have too many neighbours.
 A letter that is neither a repeat nor beside the one meant is not a slip of the hand, so "theme" is not "them" and "worded" is not "worked".
 A word that is near filler words only is passed over as it was before, mistyped or not: "snow" is not "show".
