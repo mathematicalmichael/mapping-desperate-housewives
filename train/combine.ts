@@ -68,7 +68,8 @@ const models = args("--model").map((spec) => {
     name,
     entries: selected.map((row) => {
       const r = kept[row.q];
-      if (!r) throw new Error(`${file} has no answer for "${row.q}"`);
+      // Named by its id: the wording of a held-out question is never printed.
+      if (!r) throw new Error(`${file} has no answer for question ${row.id}`);
       const calls = r.function_calls.length ? r.function_calls : (r.suppressed_calls ?? []);
       return entry(row, calls, calls[0] ? runTuned(kg, calls[0]) : undefined);
     }),
