@@ -404,6 +404,17 @@ describe("follow_relationships on the real graph", () => {
     expect(routeByRules(real, "Bree and Orson")).toEqual([{ name: "connection_between", arguments: { first: "Bree Van de Kamp", second: "Orson Hodge" } }]);
   });
 
+  // Found by an outside reader on 21 December 2026: "him" was read as Bree, so the
+  // question was answered with the husband's victims.
+  test("a relative named first, then a pronoun for them: the answer is the same as the plain question's", () => {
+    const answer = (q: string) => followRelationships(real, routeByRules(real, q)[0]!.arguments).answer;
+    const plain = answer("Who killed Bree's husband?");
+    expect(plain).toEqual({ people: { bree: ["george"] } });
+    for (const q of ["Bree's husband, who killed him?", "What about Bree's husband, who murdered him?", "Bree had a husband. Who killed him?", "Bree's husband died. Who killed him?"]) expect(answer(q)).toEqual(plain);
+    expect(answer("Zach's mother, who killed her?")).toEqual(answer("Who killed Zach's mother?"));
+    expect(answer("Mike's boss - who killed him?")).toEqual(answer("Who killed Mike's boss?"));
+  });
+
   test("one slip of spelling is allowed in a possessive that opens a question", () => {
     expect(routeByRules(real, "brie's relationships s1-4")).toEqual([{ name: "relationships_of", arguments: { character: "Bree Van de Kamp", season: "1-4" } }]);
     RULES.leadingPossessiveSlip = false;
@@ -660,6 +671,19 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     ["Ada Vale's kids, who hired them", form({ start: "Ada Vale", steps: "kids, boss" })],
     ["Ada Vale's dates, who was killed by them", form({ start: "Ada Vale", steps: "dates, victims" })],
     ["of the people Ada Vale went out with, who ended up murdering any of them", form({ start: "Ada Vale", steps: "went out with, killed by" })],
+    // "him", "her", "he": the one person the step before names, as "them" is the several
+    ["Ada Vale's husband, who killed him", form({ start: "Ada Vale", steps: "husband, killed by" })],
+    ["Ada Vale's husband - who murdered him?", form({ start: "Ada Vale", steps: "husband, killed by" })],
+    ["Ada Vale's husband died. Who killed him?", form({ start: "Ada Vale", steps: "husband, killed by" })],
+    ["Ada Vale's husband, who did he kill", form({ start: "Ada Vale", steps: "husband, victims" })],
+    ["Cal Vale's mother, who hired her", form({ start: "Cal Vale", steps: "mother, boss" })],
+    // a kind word that says no sex takes either pronoun
+    ["Ada Vale's boss, who killed her", form({ start: "Ada Vale", steps: "boss, killed by" })],
+    // one person the name is said to have, in the clause before
+    ["Ada Vale had a husband. Who killed him?", form({ start: "Ada Vale", steps: "husband, killed by" })],
+    ["Ada Vale has a husband. Who are his enemies?", form({ start: "Ada Vale", steps: "husband, enemies" })],
+    // the pronoun's own step says the same people again, and is no second step
+    ["Ada Vale has had a boss or two, so who are her employers friends with?", form({ start: "Ada Vale", steps: "employers, friends" })],
     // after a word for some of a group and its preposition, a demonstrative points back at the people so far, whatever noun it has
     ["Take Ada Vale's friends. Who took the life of anyone in that lot?", form({ start: "Ada Vale", steps: "friends, killed by" })],
     ["Ada Vale's dates. Who did away with one of that bunch?", form({ start: "Ada Vale", steps: "dates, killed by" })],
@@ -1177,6 +1201,17 @@ describe("routeByRules: chains, counts, rankings and comparisons", () => {
     expect(relationshipsOf(kg, routeByRules(kg, "Ada's friends or enemies")[0]!.arguments).misread).toEqual(["kind"]);
     // One word, one kind: as before.
     expect(routeByRules(kg, "Ada's ex husband")).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale", kind: "ex" } }]);
+  });
+
+  // A pronoun that cannot be the person a kind word names, or that follows what the one
+  // named is and not someone they have, is the one named.
+  test.each([
+    ["Ada Vale had a husband. Who killed her?", "killed by"],
+    ["Ada Vale is a mother. Who killed her?", "killed by"],
+    ["Ada Vale had a boss. Who employed her?", "boss"],
+    ["Ada Vale's husband, who is her boss", "boss"],
+  ])("%s asks the one named for %s", (q, kind) => {
+    expect(routeByRules(kg, q)).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale", kind } }]);
   });
 
   test("a season range goes to the tool that was already right", () => {
