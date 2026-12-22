@@ -12,6 +12,10 @@
 //                                               counts only where the second wrote the same call
 //                      [--answers FILE]         in place of --weights: the model's answers as an
 //                                               earlier run kept them (it prints where)
+//                      [--rows FILE]            write one line per question that is not held
+//                                               out: both calls, both outcomes, whether the
+//                                               answers are the same, and the words of the
+//                                               question that the rules read nothing by
 //
 // Four ways of answering are scored on the same questions:
 //
@@ -27,7 +31,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
-import { MODEL_MAX_NEW_TOKENS, modelCalls, rulesThenModel, type Result, type ToolCall } from "../mcp/src/core/index.ts";
+import { MODEL_MAX_NEW_TOKENS, modelCalls, rulesThenModel, wordsNotRead, type Result, type ToolCall } from "../mcp/src/core/index.ts";
 import { NeedleEngine, type CreateCactus, type NeedleResponse } from "../mcp/src/needle/engine.ts";
 import { loadFromDisk, REPO_ROOT } from "../mcp/src/node/disk.ts";
 import { abstains, score, table, totals, totalsBy, type Row, type Scored, type Totals } from "../mcp/eval/score.ts";
@@ -165,6 +169,14 @@ for (const s of splits) {
       console.log(`\n${e.scored.outcome}  ${e.row.id}\n  ${e.row.q}\n  ${e.calls.map((c) => `${c.name}(${JSON.stringify(c.arguments)})`).join(" ; ") || "(no call)"}\n  ${e.res?.summary ?? ""}`);
     }
   }
+}
+if (arg("--rows")) {
+  const line = (t: Entry, r: Entry) => JSON.stringify({
+    id: t.row.id, q: t.row.q, family: t.row.family, style: t.row.style,
+    rules: { call: r.calls[0] ?? null, outcome: r.scored.outcome }, model: { call: t.calls[0] ?? null, outcome: t.scored.outcome },
+    same: JSON.stringify(t.scored.answer) === JSON.stringify(r.scored.answer), unread: wordsNotRead(kg, t.row.q),
+  });
+  writeFileSync(arg("--rows")!, tuned.map((t, i) => [t, rules[i]!] as const).filter(([t]) => !heldOut(t.row)).map(([t, r]) => line(t, r)).join("\n") + "\n");
 }
 if (!rulesOnly) console.log(`\nThe model's answers are kept in ${fileOf(false)}.`);
 console.log(`\nThe engine withheld the call on ${withheld} questions (taken anyway), and failed on ${failed}.`);
