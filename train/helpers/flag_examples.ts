@@ -6,7 +6,8 @@ import { callTool, routeByRules } from "../../mcp/src/core/index.ts";
 import { loadFromDisk } from "../../mcp/src/node/disk.ts";
 import { abstains, sameScored, score } from "../../mcp/eval/score.ts";
 import { runTuned } from "../tuned.ts";
-const rows = readFileSync(process.argv[2]!, "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l));
+// Held-out questions (the test split) are left out: their wording is never printed.
+const rows = readFileSync(process.argv[2]!, "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l)).filter((r) => r.split !== "test");
 const kept = JSON.parse(readFileSync(process.argv[3]!, "utf8"));
 const kg = loadFromDisk();
 const names = (a: any) => a?.ids ? a.ids.map((i: string) => kg.characters.get?.(i)?.name ?? i).join(", ") || "nobody" : JSON.stringify(a);
