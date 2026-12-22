@@ -46,7 +46,7 @@ The Ask panel turns a typed question into a lookup on the graph and shows the lo
 Questions are read by lookup rules that run in the page: they find the names, the seasons and the kind of relationship, and where they cannot read a question they say so and do not guess.
 Nothing is downloaded for this and nothing you type leaves your machine.
 
-Under the question box is a switch, off by default: "Have an on-device AI model read each question as well".
+Under the question box is a switch, off by default: "Also ask an on-device AI model".
 Switching it on downloads a 35 MB model once and runs it in your browser.
 The rules still read every question and their answer is shown at once; the model reads it too.
 It answers the questions the rules cannot read, and where the two read a question differently the panel shows one reading, says whose it is, and switches to the other at a click.

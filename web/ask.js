@@ -5087,7 +5087,7 @@
           renderNeedle();
         }
       }
-    }), h("span", {}, "Have an on-device AI model read each question as well")), h("div", { class: `kg-needle-status kg-${needle}` }, needle === "off" ? "Off: questions are read by the lookup rules alone. Switching on downloads a 35 MB model once and runs it in this browser. It answers what the lookup rules cannot read and gives a second reading where it reads a question differently; nothing you type leaves your machine." : needleStatus));
+    }), h("span", {}, "Also ask an on-device AI model")), h("div", { class: `kg-needle-status kg-${needle}` }, needle === "off" ? "Off: questions are read by the lookup rules alone. Switching on downloads a 35 MB model once and runs it in this browser. It answers what the lookup rules cannot read and gives a second reading where it reads a question differently; nothing you type leaves your machine." : needleStatus));
   }
   function evidenceNode(r) {
     const panel = !!window.dhGraph?.evidence;

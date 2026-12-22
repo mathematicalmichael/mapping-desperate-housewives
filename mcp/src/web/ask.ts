@@ -452,7 +452,7 @@ function renderNeedle() {
           }
         },
       }),
-      h("span", {}, "Have an on-device AI model read each question as well"),
+      h("span", {}, "Also ask an on-device AI model"),
     ),
     h("div", { class: `kg-needle-status kg-${needle}` },
       needle === "off"
