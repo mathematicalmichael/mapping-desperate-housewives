@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { callTool, sameAnswer } from "../src/core/index.ts";
+import { callTool } from "../src/core/index.ts";
 import type { Result } from "../src/core/index.ts";
 import { abstains, answerOf, emptyGold, equalsGold, parseRows, prf, sameReading, sameScored, score, table, totals, type Scored } from "../eval/score.ts";
 import { loadFromDisk } from "../src/node/disk.ts";
@@ -179,14 +179,15 @@ describe("two sources give a question the same answer", () => {
     expect(sameReading(as(killer, "top"), as(again, "top"))).toBe(true);
     expect(sameReading(as(killer, "top"), as(others, "top"))).toBe(false);
   });
-  test("two results equal to the letter are the same, though neither holds an answer of the type it is shown as", () => {
-    // A count asked of two people at once: a result, and no count to compare.
-    const [x, y] = [0, 1].map(() => run("follow_relationships", { start: "Ada, Fay", steps: "any", show: "count" }));
+  test("two counts asked of several people at once, which hold no answer of the type they are shown as, by each person's number", () => {
+    const [x, y] = ["Ada, Fay", "Fay, Ada"].map((start) => run("follow_relationships", { start, steps: "any", show: "count" }));
+    const fewer = run("follow_relationships", { start: "Ada, Fay", steps: "friends", show: "count" });
     expect(x!.ok).toBe(true);
     expect(answerOf(x!, "count")).toBeUndefined();
     expect(as(x, "top").scored.answer).toBeUndefined();
-    expect(sameAnswer(x!, y!)).toBe(false); // the panel's rule, as it stands
+    expect(sameReading(as(x, "top"), as(x, "top"))).toBe(true);
     expect(sameReading(as(x, "top"), as(y, "top"))).toBe(true);
+    expect(sameReading(as(x, "top"), as(fewer, "top"))).toBe(false);
     expect(sameReading(as(x, "top"), as(killer, "top"))).toBe(false);
   });
   test("never where one of the two has no answer", () => {

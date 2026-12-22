@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { createHash } from "node:crypto";
 import { readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
-import { abstains, asTool, callTool, MODEL_BYTES, MODEL_MAX_NEW_TOKENS, modelCalls, routeByRules, rulesThenModel, runTuned, sameAnswer, TOOLS, wordsNotRead } from "../src/core/index.ts";
+import { abstains, answerOf, asTool, callTool, MODEL_BYTES, MODEL_MAX_NEW_TOKENS, modelCalls, routeByRules, rulesThenModel, runTuned, sameAnswer, TOOLS, wordsNotRead } from "../src/core/index.ts";
 import type { ToolCall } from "../src/core/index.ts";
 import { fixture } from "./fixture.ts";
 
@@ -86,6 +86,24 @@ describe("the rules first, and the model where the rules have no answer", () => 
     expect(sameAnswer(kids, run("follow_relationships", { start: "Ada Vale", steps: "kids", show: "count" }))).toBe(true);
     expect(sameAnswer(kids, run("relationships_of", { character: "Ada Vale", kind: "friends" }))).toBe(false);
     expect(sameAnswer(kids, run("follow_relationships", { start: "Ada Vale", steps: "friends", show: "count" }))).toBe(false);
+  });
+
+  test("two counts asked of several people at once say the same when each person's number is the same, and then there is no second reading", () => {
+    const count = (start: string, steps: string) => callTool(kg, call("follow_relationships", { start, steps, show: "count" }));
+    const both = count("Ada, Fay", "any");
+    // A number for each of the two, and no one number: no answer of the type it is shown as.
+    expect(answerOf(both, "count")).toBeUndefined();
+    expect(sameAnswer(both, count("Ada, Fay", "any"))).toBe(true);
+    expect(sameAnswer(both, count("Fay, Ada", "any"))).toBe(true);
+    expect(sameAnswer(both, count("Ada, Fay", "friends"))).toBe(false); // other numbers
+    expect(sameAnswer(both, count("Ada", "any"))).toBe(false); // one of the two people
+    const q = "how many friends do Ada and Fay have";
+    const rules = routeByRules(kg, q);
+    expect(answerOf(callTool(kg, rules[0]!), "count")).toBeUndefined();
+    const a = rulesThenModel(kg, q, { function_calls: [rules[0]!] });
+    expect(a.from).toBe("rules");
+    expect(a.agreed).toBe(true);
+    expect(a.other).toBeUndefined();
   });
 
   test.each([SEARCHED, NOTHING])("the rules have no answer and the model has a call: the answer is the model's, as the tools take it (%j)", (q) => {

@@ -82,9 +82,10 @@ The rules as on `main` at `a433371` (unchanged since `v0.2.0`) and the model fil
 Figures are correct / abstained / wrong, in per cent, on the written questions (the template question of each form is left out, as everywhere).
 The files the figures are read from are in `scores/`; they hold totals only.
 One line of them is not what the scorer prints today.
-"Same answer" and "Different answers" were counted, when these files were written, by a rule that called two results the same whenever neither held an answer of the right answer's type; since 22 December 2026 such a pair is the same only if the two results are equal to the letter or show the same thing (`sameReading` in `mcp/eval/score.ts`).
-A count from the kept answers, with nothing scored, says what that moves here: "Same answer" would be lower by 1 on the set (1,441 to 1,440), by 2 on its copy with typing errors in words, by 1 on the copy with typing errors in names, and by none on the second wording.
-No correct, abstained or wrong figure depends on it, and nor do the "Two readings" columns below, which are the panel's count.
+"Same answer" and "Different answers" were counted, when these files were written, by a rule that called two results the same whenever neither held an answer of the right answer's type; since 22 December 2026 such a pair is the same only if the two results show the same thing (`sameReading` in `mcp/eval/score.ts`).
+Counts from the kept answers, with nothing scored, say what that moves here: "Same answer" would be lower by 1 on the copy with typing errors in words (1,208 to 1,207), and by none on the set, on the copy with typing errors in names and on the second wording.
+No correct, abstained or wrong figure depends on it.
+The "Two readings" column further down is the panel's count, and a mend to the panel moved it by one; the note under that table says how.
 The rest is what `train/bench.ts` printed, but for the last line of each, which says where the model's answers are kept: in the first scoring's files the place on the scoring machine was shortened to the place from the repository's root, and in the two folders of later scorings the line was written by hand.
 
 | Questions | The rules alone | The model alone | The rules, and the model where the rules have no answer |
@@ -154,13 +155,19 @@ That rule was chosen on dev and on the kept-back and late questions (`train/READ
 | Limited to seasons, 705 | 95.9 / 0.0 / 4.1 | 96.2 / 0.0 / 3.8 | 33 | 13 |
 | The first set's test split, 640 | 96.4 / 0.2 / 3.4 | 95.6 / 0.2 / 4.2 | 53 | 22 |
 
+The table is as scored, and four figures of it are one lower in the panel as it is now.
+On one question of the set, which is in both copies with typing errors too, the two readings were each a count asked of several people at once, with the same number for each person in both, and both were wrong.
+The panel took the two for different answers and offered the second; since 22 December 2026 it takes them for the same (`sameAnswer` in `mcp/src/core/answer.ts`).
+Counts from the kept answers, with nothing scored, say what that moves: "Two readings" is 101 on the set, 225 and 87 on its copies with typing errors, and 68 with no season limit.
+The other rows, "Right in the other" and every correct, abstained and wrong figure stay as they are.
+
 What the figures say:
 
 - **Which reading comes first is worth little: 0.4 of a point here** (1,537 questions right at first, against 1,531 with the rules always first).
   That is six questions, inside the noise, and on the first set's test split, which the rules were judged against 32 times, it costs 0.8.
   On the kept-back and late questions it had looked like a point (`train/README.md`); a sign picked on one set of questions shrinks on the next.
 - **The second reading is worth a lot more.**
-  On 100 of the 102 questions where the two differ, one of them is right.
+  On 100 of the 102 questions where the two differ, one of them is right (of 101, in the panel as it is now).
   So the right answer is shown first or is one click away on 98.4% of this set, against 95.7% shown and nothing to switch to at `v0.2.0`.
 - **Typing errors change nothing**, by construction: a question the rules had to respell stays theirs.
   A first try without that guard lost 2.1 points on the copy with typing errors in words (93.4% to 91.3%), which is how the guard came to be; see the log below.
@@ -194,3 +201,4 @@ Every row is `test`, so the scorers print totals for it and never a question, a 
 | 22 Dec 2026, 12:40 AM New York time | The rules at `6ce7e0d` with the model's answers as kept from the first scoring: the same sets, and which reading the panel shows first. Totals in `scores/beside-the-rules-first-try/`. | To confirm a rule for which reading comes first that had been chosen on the kept-back and late questions: the model's where the rules read nothing by a word, or where the model chose another lookup. This set: 96.3 / 0.0 / 3.8. Two things followed. The copy with typing errors in words fell from 93.4% to 91.3%, so a guard was added (a question the rules had to respell stays theirs) and checked on dev's copies with typing errors. And "another lookup" was dropped, because it pointed the other way on dev. Both changes were decided on dev and the kept-back questions, but the first was prompted by this set's totals. |
 | 22 Dec 2026, 1:11 AM New York time | The rules at `66cc14c`, the same way. Totals in `scores/beside-the-rules/`. | The rule as it ships: the model's reading first only where the rules read nothing by a word and saw no typing error. This set: 96.1 / 0.0 / 3.9. Nothing was changed after it. |
 | 22 Dec 2026, 2:15 PM and 2:27 PM New York time | Not a scoring, but a small count of an outcome. From the kept answers, the questions the rules and the model both answer where neither result holds an answer of the right answer's type, which are questions both answer wrongly; of those, the ones where the two results show different things; and of those, the ones where the two results are equal to the letter: 6, 1 and 0 on the set; 7, 2 and 0 and 6, 1 and 0 on its copies with typing errors; 1, 0 and 0 on the second wording. | A change to how the scorers tell "the same answer" (see above) could move one line of the files in `scores/`; this says by how much, without a scoring. No row was shown. Nothing was changed after it. |
+| 22 Dec 2026, 4:58 PM to 5:00 PM New York time | Not a scoring, but a small count of an outcome, as in the row above. From the kept answers, the questions on which the panel's rule for "the same answer" (`sameAnswer`) gives another verdict after a mend to it than before: 1 on the set, 1 on each of its copies with typing errors, none on the second wording and none on the first set's test split; of the parts, the one is in "no season limit" and in `apart: form`. On each, the two readings are a count asked of several people at once, and they now count as the same. The scorers' rule changes on the same questions. The outcome of the reading shown first changes on none. The model's reading had been shown first on the one in the set, and the rules' on its copies. | The panel offered a second reading that gave each person the same number as the first. The mend was made before the count, from a case in the tests; this says what it moves in the figures above, without a scoring. No row was shown. Nothing was changed after it. |

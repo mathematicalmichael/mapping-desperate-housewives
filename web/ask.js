@@ -2383,9 +2383,20 @@
     const [x, y] = [new Set(a.ids ?? []), new Set(b.ids ?? [])];
     return x.size === y.size && [...x].every((id) => y.has(id));
   };
+  var countsOf = (res) => {
+    const a = res.tool === "follow_relationships" ? res.answer : undefined;
+    return a && "counts" in a ? a.counts : undefined;
+  };
+  var sameCounts = (a, b) => {
+    const ids = Object.keys(a);
+    return ids.length === Object.keys(b).length && ids.every((id) => a[id] === b[id]);
+  };
   function sameAnswer(a, b) {
     const both = [...new Set([shownAs(a), shownAs(b)])].map((type) => [answerOf(a, type), answerOf(b, type)]).filter(([x, y]) => x && y);
-    return both.length > 0 && both.every(([x, y]) => equal(x, y));
+    if (both.length)
+      return both.every(([x, y]) => equal(x, y));
+    const [x, y] = [countsOf(a), countsOf(b)];
+    return !!x && !!y && sameCounts(x, y);
   }
   // src/core/model.ts
   var modelCalls = (response) => response.function_calls.length ? response.function_calls : response.suppressed_calls ?? [];
