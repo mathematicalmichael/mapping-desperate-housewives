@@ -11,6 +11,7 @@ is turned into a lookup and whether the answer that comes back is right.
 | `phrasings/` | The written questions, one file per writer, with the writers' notes. `phrasings/reviews/` holds what a second reader flagged, each with a corrected wording. |
 | `assemble.py` | Checks the written questions and joins them to their forms. |
 | `questions.jsonl` | Its output: what a scorer reads. One row per question. |
+| `test2/` | The second test set, with a README of its own. |
 
 ```
 python3 eval/build_forms.py           # work out the gold answers in forms.jsonl again
@@ -92,6 +93,12 @@ side. Tune on dev. Look at test only as numbers: the scorer prints aggregates fo
 never a question, a call or an answer. Once someone has read the test questions while
 changing the system, the test numbers stop meaning what they say; draw a new split
 (`SEED` in `build_forms.py`, then `--draw`) and have new questions written.
+
+## The second test set
+
+The test split's totals have been looked at many times since, and a choice was made with them in view.
+[`test2/`](test2/README.md) is a second held-out set, drawn apart from every form asked so far and written by sessions that saw none of the earlier questions: 320 forms, all of them test.
+It is the measure for final numbers from now on; the test split here is kept as a second, used, one.
 
 ## What it does not cover
 

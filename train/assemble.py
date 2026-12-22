@@ -108,6 +108,9 @@ def main():
         schema = json.load(f)
     common = set(schema["names"]["common_words"].split()) | {w for g in schema["groups"].values() for w in g.split()}
     held = {flat(r["q"]) for r in load(os.path.join(ROOT, "eval", "questions.jsonl"))}
+    second = os.path.join(ROOT, "eval", "test2", "questions.jsonl")   # the second test set, once it is written
+    if os.path.exists(second):
+        held |= {flat(r["q"]) for r in load(second)}
     with open(os.path.join(ROOT, "data", "graph.json"), encoding="utf-8") as f:
         cast = json.load(f)["characters"]
     # Every way a character is named: the name, the other names, the first name.
