@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs";
 import { callTool, routeByRules } from "../../mcp/src/core/index.ts";
 import { loadFromDisk } from "../../mcp/src/node/disk.ts";
-import { abstains, score } from "../../mcp/eval/score.ts";
+import { abstains, sameScored, score } from "../../mcp/eval/score.ts";
 import { runTuned } from "../tuned.ts";
 const rows = readFileSync(process.argv[2]!, "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l));
 const kept = JSON.parse(readFileSync(process.argv[3]!, "utf8"));
@@ -19,7 +19,7 @@ for (const row of rows) {
   const r = kept[row.q]; if (!r) continue;
   const mc = r.function_calls.length ? r.function_calls : (r.suppressed_calls ?? []);
   const sm = score(row, mc, mc[0] ? runTuned(kg, mc[0]) : undefined);
-  if (JSON.stringify(sr.answer) === JSON.stringify(sm.answer)) continue;
+  if (sameScored(sr.answer, sm.answer)) continue;
   const kind = sr.outcome === "wrong" ? "caught" : sr.outcome === "correct" ? "alarm" : "";
   if (!kind || shown[kind as "caught"] >= 3 || row.q.length > 110) continue;
   shown[kind as "caught"]++;

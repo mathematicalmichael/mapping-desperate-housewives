@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { callTool, routeByRules } from "../../mcp/src/core/index.ts";
 import { loadFromDisk } from "../../mcp/src/node/disk.ts";
-import { abstains, score } from "../../mcp/eval/score.ts";
+import { abstains, sameScored, score } from "../../mcp/eval/score.ts";
 import { runTuned } from "../tuned.ts";
 const [file, answers, nShow] = [process.argv[2]!, process.argv[3]!, Number(process.argv[4] ?? 20)];
 const rows = readFileSync(file, "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l)).filter((r: any) => r.style !== "template");
@@ -17,7 +17,7 @@ for (const row of rows) {
   const mc = r.function_calls.length ? r.function_calls : (r.suppressed_calls ?? []);
   const mres = mc[0] ? runTuned(kg, mc[0]) : undefined;
   const sm = score(row, mc, mres);
-  if (!abstains(res) && !abstains(mres) && JSON.stringify(sr.answer) === JSON.stringify(sm.answer) && sr.outcome === "wrong") hits.push({ row, calls, mc, answer: sr.answer, raw: [JSON.stringify((res as any)?.answer ?? res).slice(0,160), JSON.stringify((mres as any)?.answer ?? mres).slice(0,160)] });
+  if (!abstains(res) && !abstains(mres) && sameScored(sr.answer, sm.answer) && sr.outcome === "wrong") hits.push({ row, calls, mc, answer: sr.answer, raw: [JSON.stringify((res as any)?.answer ?? res).slice(0,160), JSON.stringify((mres as any)?.answer ?? mres).slice(0,160)] });
 }
 console.log(hits.length, "agreed and wrong;", hits.filter((h) => h.answer === undefined).length, "of them with no answer of the gold's type from either");
 const by: Record<string, number> = {};
