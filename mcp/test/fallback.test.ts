@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { createHash } from "node:crypto";
 import { readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
-import { abstains, asTool, callTool, MODEL_BYTES, MODEL_MAX_NEW_TOKENS, modelCalls, routeByRules, rulesThenModel, runTuned, TOOLS } from "../src/core/index.ts";
+import { abstains, asTool, callTool, MODEL_BYTES, MODEL_MAX_NEW_TOKENS, modelCalls, routeByRules, rulesThenModel, runTuned, sameAnswer, TOOLS, wordsNotRead } from "../src/core/index.ts";
 import type { ToolCall } from "../src/core/index.ts";
 import { fixture } from "./fixture.ts";
 
@@ -20,7 +20,7 @@ describe("the rules first, and the model where the rules have no answer", () => 
     expect(routeByRules(kg, NOTHING)).toEqual([]);
   });
 
-  test("the rules answer: the answer is theirs, whatever the model says", () => {
+  test("the rules answer, and the model has no answer or reads the same lookup otherwise: the answer is the rules'", () => {
     const rules = routeByRules(kg, READ);
     for (const response of [undefined, { function_calls: [] }, { function_calls: [call("relationships_of", { character: "Ada Vale", kind: "friends" })] }]) {
       const a = rulesThenModel(kg, READ, response);
@@ -29,6 +29,63 @@ describe("the rules first, and the model where the rules have no answer", () => 
       expect(a.result).toEqual(callTool(kg, rules[0]!));
       expect(a.rules).toEqual({ calls: a.calls, result: a.result });
     }
+  });
+
+  test("both answer and say the same: the rules' answer, and no second reading", () => {
+    const rules = routeByRules(kg, READ);
+    // The same call, and another lookup that reaches the same people.
+    for (const taught of [rules[0]!, call("follow_relationships", { start: "Ada Vale", steps: "kids" })]) {
+      const q = taught === rules[0] ? READ : "Ada's kids";
+      const a = rulesThenModel(kg, q, { function_calls: [taught] });
+      expect(a.from).toBe("rules");
+      expect(a.agreed).toBe(true);
+      expect(a.other).toBeUndefined();
+      expect(a.calls).toEqual(routeByRules(kg, q));
+    }
+  });
+
+  test("both answer and differ, with the same lookup and every word read: the rules' reading first, the model's to switch to", () => {
+    const taught = call("relationships_of", { character: "Ada Vale", kind: "friends" });
+    const a = rulesThenModel(kg, READ, { function_calls: [taught] });
+    expect(a.from).toBe("rules");
+    expect(a.agreed).toBeUndefined();
+    expect(a.unread).toBeUndefined();
+    expect(a.other).toEqual({ from: "model", calls: [taught], result: callTool(kg, taught) });
+  });
+
+  test("both answer and differ, and the rules read nothing by a word: the model's reading first, and why", () => {
+    const q = "Ada Vale's husband, who shot him";
+    expect(wordsNotRead(kg, q)).toEqual(["shot"]);
+    const rules = routeByRules(kg, q);
+    expect(rules).toEqual([call("relationships_of", { character: "Ada Vale", kind: "husband" })]);
+    const taught = call("follow_relationships", { start: "Ada Vale", steps: "husband, killed by" });
+    const a = rulesThenModel(kg, q, { function_calls: [taught] });
+    expect(a.from).toBe("model");
+    expect(a.calls).toEqual([taught]);
+    expect(a.unread).toEqual(["shot"]);
+    expect(a.other).toEqual({ from: "rules", calls: rules, result: callTool(kg, rules[0]!) });
+    expect(a.rules).toEqual({ calls: rules, result: callTool(kg, rules[0]!) });
+  });
+
+  test("another lookup is no reason to put the model first, and nor is an unread word in a question the rules had to respell", () => {
+    const other = call("follow_relationships", { start: "Fay Brook", steps: "victims" });
+    expect(rulesThenModel(kg, READ, { function_calls: [other] }).from).toBe("rules");
+    // "husbnd" is respelt, so "shot" is not taken for a word the rules should have read.
+    const q = "Ada Vale's husbnd, who shot him";
+    expect(routeByRules(kg, q)[0]!.respelt).toEqual([{ typed: "husbnd", read: "husband" }]);
+    const a = rulesThenModel(kg, q, { function_calls: [call("follow_relationships", { start: "Ada Vale", steps: "husband, killed by" })] });
+    expect(a.from).toBe("rules");
+    expect(a.other!.from).toBe("model");
+    expect(a.unread).toBeUndefined();
+  });
+
+  test("the same answer is the same people, the same number, or the same relationships, as either result is shown", () => {
+    const run = (name: string, args: Record<string, unknown>) => callTool(kg, call(name, args));
+    const kids = run("relationships_of", { character: "Ada Vale", kind: "kids" });
+    expect(sameAnswer(kids, run("follow_relationships", { start: "Ada Vale", steps: "kids" }))).toBe(true);
+    expect(sameAnswer(kids, run("follow_relationships", { start: "Ada Vale", steps: "kids", show: "count" }))).toBe(true);
+    expect(sameAnswer(kids, run("relationships_of", { character: "Ada Vale", kind: "friends" }))).toBe(false);
+    expect(sameAnswer(kids, run("follow_relationships", { start: "Ada Vale", steps: "friends", show: "count" }))).toBe(false);
   });
 
   test.each([SEARCHED, NOTHING])("the rules have no answer and the model has a call: the answer is the model's, as the tools take it (%j)", (q) => {

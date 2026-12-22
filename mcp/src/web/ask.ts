@@ -27,6 +27,8 @@ declare global {
 
 const SCRIPT_URL = (document.currentScript as HTMLScriptElement | null)?.src ?? new URL("web/ask.js", location.href).href;
 const url = (rel: string) => new URL(rel, SCRIPT_URL).href;
+// A stamp of web/ask.css, put in by the build (mcp/scripts/build.ts).
+declare const __ASK_CSS_STAMP__: string;
 
 const EXAMPLES = [
   "Who is Orson?", "Who did Gaby have an affair with in season 1?", "What happened between Susan and Edie?", "Villains of season 6", "All the affairs", "blackmail",
@@ -55,13 +57,31 @@ interface Answer {
   call: ToolCall;
   result: Result;
 }
-/** Whose reading is shown: the rules', or the model's where the rules had no answer.
- *  `asked`: the model was asked and had no answer either, in so many milliseconds. */
-type Source = { via: "rules"; asked?: number } | { via: "model"; ms: number };
+/** Whose reading is shown, and what the model made of the question (core/fallback.ts).
+ *  `ms`: how long the model took. `model`: "reading" while it is still at it, "none" when
+ *  it had no answer, "same" when it read the question as the rules did. `alone`: the
+ *  rules had no answer. */
+type Source =
+  | { via: "rules"; model?: "reading" | "none" | "same"; ms?: number }
+  | { via: "model"; ms: number; alone: boolean };
+/** The other reading of the question, where the rules and the model both answered and
+ *  said different things: a click swaps it with the one shown. `first` is whose reading
+ *  was shown first, and `why` what put the model's first. */
+interface Other {
+  via: "rules" | "model";
+  answers: Answer[];
+  ms: number;
+  first: "rules" | "model";
+  why?: string;
+}
 
 let kg: KnowledgeGraph;
 let answers: Answer[] = [];
 let source: Source = { via: "rules" };
+let other: Other | undefined;
+/** Counts the questions asked and the answers edited, so that a model's reading that
+ *  comes back late is not laid over something newer. */
+let turn = 0;
 let savedFilters: { seasons: number[]; nodeTypes: string[]; edgeTypes: string[] } | undefined;
 
 // ---- graph highlighting ----
@@ -242,6 +262,8 @@ function highlight(results: Result[]) {
 
 function clearAll() {
   answers = [];
+  other = undefined;
+  turn++;
   hitNodes = new Set();
   hitEdges = new Set();
   counts = new Map();
@@ -255,7 +277,7 @@ function clearAll() {
   if (svg && ourZoom) d3.select(svg).transition().duration(400).call(ourZoom.transform, d3.zoomIdentity);
 }
 
-// ---- the tuned Needle model (optional, on-device, asked only where the rules have no answer) ----
+// ---- the tuned Needle model (optional, on-device, reads each question beside the rules) ----
 
 type NeedleState = "off" | "loading" | "ready" | "failed";
 let worker: Worker | undefined;
@@ -278,7 +300,7 @@ function startNeedle() {
       needleStatus = m.stage === "download" ? `Downloading model… ${mb(m.loaded ?? 0)} of ${mb(m.total ?? 0)} MB` : "Warming up (about 10 seconds)…";
     } else if (m.type === "ready") {
       needle = "ready";
-      needleStatus = "Ready. The model runs in your browser, and only for questions the lookup rules cannot read.";
+      needleStatus = "Ready. The model runs in your browser and reads each question beside the lookup rules. It answers the ones they cannot read, and where the two read a question differently you can switch between the readings.";
     } else if (m.type === "answer") {
       pending.get(m.id)?.resolve({ response: m.response, ms: m.ms });
       pending.delete(m.id);
@@ -326,26 +348,43 @@ const run = (calls: ToolCall[]): Answer[] => calls.map((call) => ({ call, result
 async function ask(question: string) {
   const q = question.trim();
   if (!q) return;
+  const mine = ++turn;
+  other = undefined;
   setBusy(true);
   try {
-    // The rules first. Where they have no answer and the model is ready, the model is
-    // asked, and its call is run in place of theirs if it is an answer (core/fallback.ts,
-    // which the benchmark scores too). A question the rules answer costs no model time.
+    // The rules first: their answer is on the page at once. Where the model is ready it
+    // reads the question too, and core/fallback.ts, which the benchmark scores, says what
+    // that makes of the two: the model's answer where the rules had none, a second
+    // reading to switch to where they differ, and which of the two comes first.
     const first = rulesThenModel(kg, q);
-    source = { via: "rules" };
+    const reading = needle === "ready";
+    source = { via: "rules", ...(reading ? { model: "reading" as const } : {}) };
     answers = run(first.rules.calls);
-    if (first.from === "none" && needle === "ready") {
+    if (first.from === "rules") {
+      renderAnswers();
+      highlight(answers.map((a) => a.result));
+    }
+    if (reading) {
       try {
         const { response, ms } = await askNeedle(q);
+        // Another question was asked meanwhile, or this answer's form was edited.
+        if (mine !== turn) return;
         const read = rulesThenModel(kg, q, response);
-        if (read.from === "model") {
-          source = { via: "model", ms };
-          answers = [{ call: read.calls[0]!, result: read.result! }];
-        } else {
-          source = { via: "rules", asked: ms };
+        const shown: Answer[] = read.from === "model" ? [{ call: read.calls[0]!, result: read.result! }] : answers;
+        source = read.from === "model" ? { via: "model", ms, alone: !read.other } : { via: "rules", ms, ...(read.other ? {} : { model: read.agreed ? "same" as const : "none" as const }) };
+        if (read.other) {
+          const why = read.unread && `The lookup rules read nothing by ${read.unread.map((w) => `“${w}”`).join(", ")}.`;
+          other = { via: read.other.from, answers: read.other.calls.slice(0, 1).map((call) => ({ call, result: read.other!.result! })), ms, first: read.from === "model" ? "model" : "rules", why };
         }
+        // The rules' answer is already on the page: only the line that says whose
+        // reading it is changes, so that what the visitor has opened or scrolled to stays.
+        if (shown === answers && first.from === "rules") return refreshSource();
+        answers = shown;
       } catch (err) {
+        if (mine !== turn) return;
         console.warn("The model failed, using the lookup rules alone:", err);
+        source = { via: "rules" };
+        if (first.from === "rules") return refreshSource();
       }
     }
     if (!answers.length) {
@@ -357,12 +396,27 @@ async function ask(question: string) {
     renderAnswers();
     highlight(answers.map((a) => a.result));
   } finally {
-    setBusy(false);
+    if (mine === turn) setBusy(false);
   }
+}
+
+/** Swap the reading shown with the other one. */
+function switchReading() {
+  if (!other) return;
+  const now = source.via;
+  [answers, other] = [other.answers, { ...other, via: now, answers }];
+  source = other.via === "rules" ? { via: "model", ms: other.ms, alone: false } : { via: "rules", ms: other.ms };
+  renderAnswers();
+  highlight(answers.map((a) => a.result));
 }
 
 /** Re-run one answer after its form was edited. */
 function rerun(index: number, call: ToolCall) {
+  // The lookup is now the visitor's own: no reading of the question stands beside it.
+  turn++;
+  other = undefined;
+  setBusy(false);
+  if (source.via === "rules" && source.model === "reading") source = { via: "rules" };
   answers[index] = { call, result: callTool(kg, call) };
   renderAnswers();
   highlight(answers.map((a) => a.result));
@@ -400,11 +454,11 @@ function renderNeedle() {
           }
         },
       }),
-      h("span", {}, "Ask an on-device AI model when the lookup rules cannot read a question"),
+      h("span", {}, "Second opinion from an on-device model"),
     ),
     h("div", { class: `kg-needle-status kg-${needle}` },
       needle === "off"
-        ? "Off: questions are read by the lookup rules alone. Switching on downloads a 35 MB model once and runs it in this browser, only for questions the lookup rules cannot read; nothing you type leaves your machine."
+        ? "Off: questions are read by the lookup rules alone. Switching on downloads a 35 MB model once and runs it in this browser. It answers what the lookup rules cannot read and gives a second reading where it reads a question differently; nothing you type leaves your machine."
         : needleStatus,
     ),
   );
@@ -710,9 +764,27 @@ function callForm(index: number, a: Answer): HTMLElement {
 }
 
 function sourceLine(): HTMLElement {
-  const took = (ms: number) => `${(ms / 1000).toFixed(1)} s`;
-  if (source.via === "model") return h("div", { class: "kg-source kg-source-model" }, `The lookup rules had no answer for this. This one is the on-device model's reading of your question (${took(source.ms)}).`);
-  return h("div", { class: "kg-source" }, source.asked === undefined ? "Matched by name and keyword." : `Matched by name and keyword. The on-device model had no answer for this either (${took(source.asked)}).`);
+  const took = (ms: number | undefined) => (ms === undefined ? "" : ` (${(ms / 1000).toFixed(1)} s)`);
+  // Two readings: say whose is shown, why it came first, and offer the other.
+  if (other) {
+    const [mine, theirs] = source.via === "model" ? ["the on-device model's", "the lookup rules'"] : ["the lookup rules'", "the on-device model's"];
+    const first = other.first === source.via;
+    return h("div", { class: `kg-source${source.via === "model" ? " kg-source-model" : ""}` },
+      `The lookup rules and the on-device model read this differently${took(other.ms)}. This is ${mine} reading${first ? "" : ", not the one shown first"}. ${first && source.via === "model" && other.why ? `${other.why} ` : ""}`,
+      h("button", { type: "button", class: "kg-switch", onclick: switchReading, title: "Show the other reading of your question" }, `Show ${theirs} reading`),
+    );
+  }
+  if (source.via === "model") return h("div", { class: "kg-source kg-source-model" }, `The lookup rules had no answer for this. This one is the on-device model's reading of your question${took(source.ms)}.`);
+  const model = source.model === "reading" ? " The on-device model is reading it too…"
+    : source.model === "same" ? ` The on-device model read it the same way${took(source.ms)}.`
+    : source.model === "none" ? ` The on-device model had no answer for this${took(source.ms)}.`
+    : "";
+  return h("div", { class: "kg-source" }, `Matched by name and keyword.${model}`);
+}
+
+/** Say again whose reading this is, leaving the answer below as it stands. */
+function refreshSource() {
+  answersBox.querySelector(".kg-source")?.replaceWith(sourceLine());
 }
 
 function renderAnswers(message?: string) {
@@ -754,7 +826,7 @@ function renderAnswers(message?: string) {
 }
 
 function mount() {
-  document.head.append(h("link", { rel: "stylesheet", href: url("ask.css") }));
+  document.head.append(h("link", { rel: "stylesheet", href: `${url("ask.css")}?v=${__ASK_CSS_STAMP__}` }));
   const container = document.querySelector("#graph-container") ?? document.body;
 
   input = h("input", { type: "search", class: "kg-input", placeholder: "Ask about a character, two characters, or an event…", "aria-label": "Ask about the graph", autocomplete: "off" });

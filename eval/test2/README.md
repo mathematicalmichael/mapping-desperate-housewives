@@ -127,6 +127,39 @@ What the figures say:
 - **The second wording, by another model, gives the same picture within a few tenths** (95.9% against 95.7% together), so the result does not rest on one model's way of wording a question.
   Its chatty questions are easier for the rules than the first wording's (92.8% against 85.9%), its reworded ones no easier (83.4% against 85.0%).
 
+## After v0.2.0: the model beside the rules
+
+At `v0.2.0` the model was asked only where the rules had no answer, so a wrong answer from the rules stood.
+On this set the rules gave about 57 wrong answers, and for at least 42 of them the model had the right one and was not asked.
+Now the model reads every question (`rulesThenModel` in `mcp/src/core/fallback.ts`).
+Where the two readings give different answers the Ask panel shows one and switches to the other at a click.
+The rules' reading comes first, unless the rules read nothing by some word of the question and saw no typing error in it; then the model's does.
+
+That rule was chosen on dev and on the kept-back and late questions (`train/README.md`), then scored here on 22 December 2026 with the rules at `66cc14c` and the model's answers as kept from the first scoring.
+"Shown first" is correct / abstained / wrong for the reading the panel shows first; the last column is how many questions have the right answer in the other reading, a click away.
+
+| Questions | At `v0.2.0` | Shown first now | Two readings | Right in the other |
+| --- | --- | --- | --- | --- |
+| This set, 1,600 | 95.7 / 0.0 / 4.3 | 96.1 / 0.0 / 3.9 | 102 | 37 |
+| This set, the second wording (Sonnet), 1,600 | 95.9 / 0.5 / 3.6 | 96.2 / 0.5 / 3.3 | 94 | 34 |
+| This set, typing errors in words, 1,600 | 93.4 / 0.7 / 5.9 | 93.4 / 0.7 / 5.9 | 226 | 44 |
+| This set, typing errors in names, 1,138 | 93.8 / 0.4 / 5.8 | 93.8 / 0.4 / 5.8 | 88 | 38 |
+| No season limit, 895 | 95.5 / 0.0 / 4.5 | 96.0 / 0.0 / 4.0 | 69 | 24 |
+| Limited to seasons, 705 | 95.9 / 0.0 / 4.1 | 96.2 / 0.0 / 3.8 | 33 | 13 |
+| The first set's test split, 640 | 96.4 / 0.2 / 3.4 | 95.6 / 0.2 / 4.2 | 53 | 22 |
+
+What the figures say:
+
+- **Which reading comes first is worth little: 0.4 of a point here** (1,537 questions right at first, against 1,531 with the rules always first).
+  That is six questions, inside the noise, and on the first set's test split, which the rules were judged against 32 times, it costs 0.8.
+  On the kept-back and late questions it had looked like a point (`train/README.md`); a sign picked on one set of questions shrinks on the next.
+- **The second reading is worth a lot more.**
+  On 100 of the 102 questions where the two differ, one of them is right.
+  So the right answer is shown first or is one click away on 98.4% of this set, against 95.7% shown and nothing to switch to at `v0.2.0`.
+- **Typing errors change nothing**, by construction: a question the rules had to respell stays theirs.
+  A first try without that guard lost 2.1 points on the copy with typing errors in words (93.4% to 91.3%), which is how the guard came to be; see the log below.
+- **The rules alone are unchanged on this set** (93.2 / 3.3 / 3.6) after the fix to "him" and "her" of 22 December; on the second wording one question moved from right to wrong (93.6% to 93.5%).
+
 ## Using it
 
 ```
@@ -152,3 +185,5 @@ Every row is `test`, so the scorers print totals for it and never a question, a 
 | When | What was scored | Why |
 | --- | --- | --- |
 | 21 Dec 2026, 8:37 PM to 10:29 PM New York time | The rules at `a433371` and the model in `web/model/`: alone and together, on the set, its two copies with typing errors, its parts, and the second wording. One run of `SET=test2 train/helpers/test_score.sh shipped`; totals in `scores/`. | The first scoring: what `v0.2.0` scores on questions nothing was tuned against. No change to the rules, the training data or the model followed from it. |
+| 22 Dec 2026, 12:40 AM New York time | The rules at `6ce7e0d` with the model's answers as kept from the first scoring: the same sets, and which reading the panel shows first. Totals in `scores/beside-the-rules-first-try/`. | To confirm a rule for which reading comes first that had been chosen on the kept-back and late questions: the model's where the rules read nothing by a word, or where the model chose another lookup. This set: 96.3 / 0.0 / 3.8. Two things followed. The copy with typing errors in words fell from 93.4% to 91.3%, so a guard was added (a question the rules had to respell stays theirs) and checked on dev's copies with typing errors. And "another lookup" was dropped, because it pointed the other way on dev. Both changes were decided on dev and the kept-back questions, but the first was prompted by this set's totals. |
+| 22 Dec 2026, 1:11 AM New York time | The rules at `66cc14c`, the same way. Totals in `scores/beside-the-rules/`. | The rule as it ships: the model's reading first only where the rules read nothing by a word and saw no typing error. This set: 96.1 / 0.0 / 3.9. Nothing was changed after it. |

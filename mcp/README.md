@@ -540,26 +540,39 @@ The relationships the paths go by follow with their evidence, folded away when t
 When a question names seasons, the sidebar's season selection is set to them, so the graph shows the seasons the answer is about.
 "Clear" puts back the selection the visitor had.
 
-### The on-device model, behind the rules
+### The on-device model, beside the rules
 
-The switch under the question box ("Ask an on-device AI model when the lookup rules cannot read a question") loads a tuned copy of [Needle 3](https://cactuscompute.com/needle), a 35 MB tool-calling model, into a Web Worker (`web/needle-worker.js`).
+The switch under the question box ("Second opinion from an on-device model") loads a tuned copy of [Needle 3](https://cactuscompute.com/needle), a 35 MB tool-calling model, into a Web Worker (`web/needle-worker.js`).
 The weights and the tool definitions they were trained with are in `web/model/`, the engine in `web/vendor/cactus/`.
 It is off by default: nothing is downloaded until the box is ticked, then the files are kept in the browser's Cache Storage.
 Everything runs on the visitor's device.
 
-The rules read every question first, and the model is a fallback behind them (`rulesThenModel` in `src/core/fallback.ts`):
+The rules read every question, and so does the model once it is loaded (`rulesThenModel` in `src/core/fallback.ts`):
 
 1. The rules route the question and their first call is run.
-2. If that is no answer (no call, a call an argument of which was not understood, or a topic search), the model is asked.
+   Where that is an answer it is on the page at once.
+2. The model is asked.
    Its first call is taken, a call the engine withheld when that is all there is; it is turned into the tools' own arguments (`asTool`) and run.
-3. If the model has no call, or its call is no answer either, the panel shows what the rules alone show.
+3. Where only one of the two is an answer, that one is shown; "no answer" is no call, a call an argument of which was not understood, or a topic search.
+   Where neither is, the panel shows what the rules alone show.
+4. Where both answer and say the same (`sameAnswer` in `src/core/answer.ts`), the rules' answer stays, and the panel says the model read it the same way.
+5. Where both answer and say different things, one reading is shown and a button in the same line switches to the other.
+   The rules' reading comes first, unless the rules read nothing by some word of the question (`wordsNotRead`) and saw no typing error in it: then the model's does, and the line names the words.
 
-A question the rules answer costs no model time, and with the switch off or the model still loading the panel is the rules-only panel.
-An answer that came from the model is marked: "The lookup rules had no answer for this. This one is the on-device model's reading of your question."
+Step 5 is measured, not reasoned.
+On the 1,800 written questions kept out of every training file and not used to write rules, the rules and the model both answered 1,756 and said different things on 104 of them: the rules were right on 50, the model on 50, neither on 4.
+Where the rules had read nothing by a word (20 of the 104) the model was right 19 times and the rules never.
+A mistyped word is unread too, and there the rules are the better reader, so a question they had to respell stays theirs.
+That sign was chosen on these same questions, and on the second test set it is worth much less: 0.4 of a point (`eval/test2/README.md`, `train/README.md`).
+What holds everywhere is that where the two differ one of them is nearly always right, which is what the switch is for.
+
+With the switch off or the model still loading the panel is the rules-only panel.
+An answer that is the model's is marked as such, in the colour of a caveat.
 The model is given `web/model/tools.json` exactly, no system prompt, and may write up to 384 tokens.
 
-`train/bench.ts` scores this same function as "rules>tuned", so what is measured is what the panel does.
-On the 732 written questions kept out of every training file (correct / abstained / wrong): the rules alone 95.2 / 2.0 / 2.7, the model alone 95.6 / 0.0 / 4.4, the rules with the model behind them 96.9 / 0.0 / 3.1.
+`train/bench.ts` scores this same function as "rules>tuned", so what is measured is what the panel shows first, and it prints how often the reading a click away is the right one.
+On the 1,600 questions of the second test set (correct / abstained / wrong): the rules alone 93.2 / 3.3 / 3.6, the model alone 94.6 / 0.3 / 5.1, the reading the panel shows first 96.1 / 0.0 / 3.9.
+On 102 of them the panel has two readings, and on 37 the right answer is the one a click away.
 [`web/model/README.md`](../web/model/README.md) has the model's origin, and `train/README.md` the study behind the figures.
 
 `web/ask.js` and `web/needle-worker.js` are build output and are committed, because the site has no build step.
@@ -713,7 +726,7 @@ Tune on `dev`, and read `test` for a final number.
   A graph without `kind`, direction, `aliases` or quoted `evidence` (the file before its review) is read as before: kinds are matched against descriptions, parent and child are told apart where the data allows, nothing is inferred, and relationships show as unverified.
 - **A chain is read by the signs in the table above and by nothing else.**
   "The enemies of Bree's husband", "who killed Bree's husband" and "the people Bree has been married to" are followed; a clause on a noun that names no people ("the people who work for the firm Gaby hired") is not.
-  A chain that also names its middle ("the enemies of Bree's husband Orson") is still read as a question about two people; the rules answer it, so the on-device model is not asked.
+  A chain that also names its middle ("the enemies of Bree's husband Orson") is still read as a question about two people; the rules answer it, so the on-device model's reading is only a click away and not the one shown.
   A follow-up that changes one slot of the last question is not read.
 - **"None" is about the record.**
   "Which housewives never had an affair" lists those with no relationship of kind `affair`; a liaison recorded as dating or as a marriage is not counted, and the result says that none on record does not mean it did not happen.
@@ -722,8 +735,8 @@ Tune on `dev`, and read `test` for a final number.
 ## Layout
 
 ```
-src/core/      the retrieval: no Node, Bun or DOM APIs (fallback.ts: the rules, then
-               the tuned model where they have no answer)
+src/core/      the retrieval: no Node, Bun or DOM APIs (fallback.ts: the rules and the
+               tuned model, and which reading comes first)
 src/node/      reading graph.json from disk
 src/server.ts  MCP server      src/cli.ts  shell front end
 src/needle/    wrapper over the Cactus WebAssembly engine

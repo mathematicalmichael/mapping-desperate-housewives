@@ -21,7 +21,10 @@
 //
 //   tuned        the tuned model's call, run by the tools (train/tuned.ts)
 //   rules        the rules' call, as mcp/eval/bench.ts scores it
-//   rules>tuned  the rules' answer, and the model's where the rules have none
+//   rules>tuned  what the Ask panel shows first with the model on: the rules' answer,
+//                the model's where the rules have none, and where the two differ the one
+//                core/fallback.ts puts first. How often the other reading, a click away,
+//                is the right one is printed under the tables.
 //   tuned>rules  the model's answer, and the rules' where the model has none
 //
 // "Has none" is the scorer's abstention: no call, a call an argument of which was not
@@ -127,6 +130,8 @@ const rules: Entry[] = [];
 // "rules>tuned" is what the Ask panel does, and is scored through the function the panel
 // calls, so the two cannot drift apart.
 const rulesThenTuned: Entry[] = [];
+/** Where the panel has a second reading to switch to: is the first right, is the other? */
+const readings: { row: Row; first: Scored; other: Scored; modelFirst: boolean }[] = [];
 let withheld = 0;
 let failed = 0;
 for (const row of selected) {
@@ -139,7 +144,13 @@ for (const row of selected) {
   const answered = rulesThenModel(kg, row.q, { function_calls: mine });
   rules.push(entry(row, answered.rules.calls, answered.rules.result));
   rulesThenTuned.push(entry(row, answered.calls, answered.result));
+  if (answered.other) readings.push({ row, first: score(row, answered.calls, answered.result), other: score(row, answered.other.calls, answered.other.result), modelFirst: answered.from === "model" });
 }
+/** Are two scored answers the same: the same number and the same ids, in whatever order? */
+const sameIds = (a: Scored["answer"], b: Scored["answer"]): boolean => {
+  const key = (x: Scored["answer"]) => JSON.stringify(x && { n: x.n, ids: x.ids && [...x.ids].sort() });
+  return key(a) === key(b);
+};
 const first = (a: Entry[], b: Entry[]) => a.map((e, i) => (abstains(e.res) ? b[i]! : e));
 const ways: [string, Entry[]][] = rulesOnly ? [["rules", rules]] : [["tuned", tuned], ["rules", rules], ["rules>tuned", rulesThenTuned], ["tuned>rules", first(tuned, rules)]];
 
@@ -159,11 +170,15 @@ for (const s of splits) {
   }
   // Where the two disagree, which is right: what a rule for combining them has to go on.
   const both = tuned.map((t, i) => [t, rules[i]!] as const).filter(([t, r]) => t.row.split === s && written(t) && !abstains(t.res) && !abstains(r.res));
-  const same = both.filter(([t, r]) => JSON.stringify(t.scored.answer) === JSON.stringify(r.scored.answer));
+  const same = both.filter(([t, r]) => sameIds(t.scored.answer, r.scored.answer));
   const differ = both.filter((pair) => !same.includes(pair));
   const right = (es: Entry[]) => es.filter((e) => e.scored.outcome === "correct").length;
   console.log(`\n${s}, written questions both answer: ${both.length}. Same answer: ${same.length}, of which correct ${right(same.map(([t]) => t))}. ` +
     `Different answers: ${differ.length}, the model right in ${right(differ.map(([t]) => t))}, the rules right in ${right(differ.map(([, r]) => r))}.`);
+  const offered = readings.filter((x) => x.row.split === s && x.row.style !== "template");
+  const ok = (x: Scored) => x.outcome === "correct";
+  console.log(`${s}, written questions where the panel has a second reading: ${offered.length}, the model's shown first in ${offered.filter((x) => x.modelFirst).length}. ` +
+    `The one shown first is right in ${offered.filter((x) => ok(x.first)).length}, the other in ${offered.filter((x) => !ok(x.first) && ok(x.other)).length}, neither in ${offered.filter((x) => !ok(x.first) && !ok(x.other)).length}.`);
   if (verbose && s !== HELD_OUT) {
     for (const e of (rulesOnly ? rules : tuned).filter((e) => e.row.split === s && e.scored.outcome !== "correct")) {
       console.log(`\n${e.scored.outcome}  ${e.row.id}\n  ${e.row.q}\n  ${e.calls.map((c) => `${c.name}(${JSON.stringify(c.arguments)})`).join(" ; ") || "(no call)"}\n  ${e.res?.summary ?? ""}`);
@@ -174,7 +189,7 @@ if (arg("--rows")) {
   const line = (t: Entry, r: Entry) => JSON.stringify({
     id: t.row.id, q: t.row.q, family: t.row.family, style: t.row.style,
     rules: { call: r.calls[0] ?? null, outcome: r.scored.outcome }, model: { call: t.calls[0] ?? null, outcome: t.scored.outcome },
-    same: JSON.stringify(t.scored.answer) === JSON.stringify(r.scored.answer), unread: wordsNotRead(kg, t.row.q),
+    same: sameIds(t.scored.answer, r.scored.answer), unread: wordsNotRead(kg, t.row.q),
   });
   writeFileSync(arg("--rows")!, tuned.map((t, i) => [t, rules[i]!] as const).filter(([t]) => !heldOut(t.row)).map(([t, r]) => line(t, r)).join("\n") + "\n");
 }
