@@ -1,6 +1,7 @@
 // Score a tuned Needle on the evaluation questions, beside the rules.
 //
 //   bun train/bench.ts --weights train/out/closed.cact [--tools train/out/closed.tools.json]
+//                      (without --tools: web/model/tools.json, the tools of the model that ships)
 //                      [--split dev|test|all]   default dev
 //                      [--jobs N]               processes asking the model at once; default 3
 //                      [--max-new N]            tokens the model may write per question; default 384
@@ -75,7 +76,9 @@ const rulesOnly = process.argv.includes("--rules-only");
 const weights = arg("--weights") ?? "";
 const answers = arg("--answers");
 if (!rulesOnly && !answers && !existsSync(weights)) throw new Error("--weights takes a .cact file");
-const tools = JSON.parse(readFileSync(arg("--tools") ?? join(import.meta.dir, "out", "closed.tools.json"), "utf8")) as unknown[];
+// Without --tools, the tools of the model that ships (web/model/tools.json, the closed labelling's): a tracked
+// file, so that --answers and --rules-only work in a fresh clone.
+const tools = JSON.parse(readFileSync(arg("--tools") ?? resolve(REPO_ROOT, "web/model/tools.json"), "utf8")) as unknown[];
 const split = arg("--split") ?? "dev";
 const jobs = Number(arg("--jobs") ?? 3);
 const maxNew = Number(arg("--max-new") ?? MODEL_MAX_NEW_TOKENS);
@@ -139,7 +142,10 @@ const secondFile = (held: boolean) => (held ? agree!.replace(/\.json$/, `.${HELD
 const second = agree ? new Map([false, true].map((held) => [held, existsSync(secondFile(held)) ? (JSON.parse(readFileSync(secondFile(held), "utf8")) as Record<string, Withheld>) : {}])) : undefined;
 if (second) {
   const lacking = selected.filter((r) => !second.get(heldOut(r))![r.q]);
-  if (lacking.length) throw new Error(`--agree: ${lacking.length} of these questions have no answer in ${[...new Set(lacking.map((r) => secondFile(heldOut(r))))].join(" or ")}`);
+  if (lacking.length) {
+    console.error(`--agree: ${lacking.length} of these questions have no answer in ${[...new Set(lacking.map((r) => secondFile(heldOut(r))))].join(" or ")}`);
+    process.exit(1);
+  }
 }
 const tuned: Entry[] = [];
 const rules: Entry[] = [];

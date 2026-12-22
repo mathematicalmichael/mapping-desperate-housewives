@@ -1,6 +1,6 @@
 // How closely a tuned Needle reproduces its own labels.
 //
-//   bun train/fit.ts --weights train/out/NAME.cact [--variant closed] [--jobs 3] [--max-new N]
+//   bun train/fit.ts --weights train/out/NAME.cact [--variant closed] [--jobs 3] [--max-new 256]
 //
 // The benchmark asks whether the answer is right; this asks the narrower question the
 // training set can answer exactly: for a question the trainer wrote a call for, did the
@@ -14,7 +14,7 @@
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { MODEL_MAX_NEW_TOKENS, type ToolCall } from "../mcp/src/core/index.ts";
+import type { ToolCall } from "../mcp/src/core/index.ts";
 import type { NeedleResponse } from "../mcp/src/needle/engine.ts";
 
 const arg = (name: string) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : undefined);
@@ -23,10 +23,10 @@ const variant = arg("--variant") ?? "closed";
 const weights = arg("--weights");
 if (!weights || !existsSync(weights)) throw new Error("--weights takes a .cact file");
 const jobs = Number(arg("--jobs") ?? 3);
-// As long an answer as the Ask panel and train/bench.ts allow. The figures of the tuning study were made at
-// 256, and its kept answers are under that number: --max-new 256 reads them again. The labelled calls are
-// short, so the limit hardly matters: of 56,438 kept outputs, 5 were over 600 characters.
-const maxNew = Number(arg("--max-new") ?? MODEL_MAX_NEW_TOKENS);
+// 256, where the Ask panel and train/bench.ts allow 384 (MODEL_MAX_NEW_TOKENS). It is left at 256 because the
+// kept answers of the tuning study are under that number, and another would ask the model for all of them again
+// for nothing: in the 56,438 kept outputs the longest calls are 262 characters, far short of either limit.
+const maxNew = Number(arg("--max-new") ?? 256);
 
 interface Meta {
   id: string;

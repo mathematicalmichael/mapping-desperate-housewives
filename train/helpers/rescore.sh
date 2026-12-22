@@ -1,8 +1,10 @@
 #!/bin/sh
 # Score every model again from its kept answers, with the rules as they are in this checkout.
+# The unseen questions are train/out/fresh.second10.jsonl (python3 train/fresh.py second10) and the kept-back
+# ones train/out/fresh.kept.jsonl (python3 train/fresh.py kept); a set whose file is not there is left out.
 cd "$(dirname "$0")/../.."
 mkdir -p train/out/rescored
-bun train/helpers/keys.ts > /dev/null 2>&1
+bun train/helpers/keys.ts > /dev/null   # what it says of a model file that has changed is shown
 python3 -c "
 import json
 for k, v in json.load(open('train/out/answers.json')).items(): print(k, v)" | while read name file; do

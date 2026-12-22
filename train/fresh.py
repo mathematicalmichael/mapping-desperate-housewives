@@ -8,6 +8,10 @@
                                             # training file holds
     python3 train/fresh.py late             # train/out/fresh.late.jsonl: b21 to b23, written
                                             # after the last training file was made
+    python3 train/fresh.py second10         # train/out/fresh.second10.jsonl: the "unseen" set of
+                                            # the tuning study, 3,996 questions: the batches of the
+                                            # second draw that were finished when it was first
+                                            # scored (b16 to b20, b24 to b28, b30)
 
 The rules were written against the dev split of the evaluation set, and score higher on
 it than on the test split. The training questions were written from forms drawn apart
@@ -32,9 +36,10 @@ def main():
     which = sys.argv[1]
     only = sys.argv[2:]
     name = which
-    if which in ("kept", "late"):
-        # The same batch names as train/render.py leaves out of every training file.
-        which, only = "second", {"kept": ["b16", "b17"], "late": ["b21", "b22", "b23"]}[which]
+    if which in ("kept", "late", "second10"):
+        # kept, late: the same batch names as train/render.py leaves out of every training file.
+        which, only = "second", {"kept": ["b16", "b17"], "late": ["b21", "b22", "b23"],
+                                 "second10": ["b16", "b17", "b18", "b19", "b20", "b24", "b25", "b26", "b27", "b28", "b30"]}[which]
     with open(os.path.join(HERE, "forms.jsonl"), encoding="utf-8") as f:
         forms = {form["id"]: form for form in map(json.loads, f)}
     parts = {}

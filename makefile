@@ -9,10 +9,11 @@ serve:
 check:
 	$(MAKE) -C data check
 
-# Every check that needs no model and writes nothing but the graph's own layout: the graph,
-# the unit tests and the types, the query form against its second implementation, the gold
-# answers and the written questions of both evaluation sets, and the training questions.
-# It prints no question of a held-out split. Not run here: `bun train/verify.ts closed`
+# Every check that needs no model: the graph, the unit tests and the types, the query form
+# against its second implementation, the gold answers and the written questions of both
+# evaluation sets, and the training questions. It prints no question of a held-out split.
+# It leaves the tree as it was: it writes the graph in its own layout, installs mcp's
+# packages and writes mcp/eval/.cache/, which git ignores. Not run here: `bun train/verify.ts closed`
 # (the training labels; it needs train/out/, which `python3 train/render.py` writes) and
 # `make -C mcp eval` (the older case set, with the untuned model).
 verify: check

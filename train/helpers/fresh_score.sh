@@ -1,7 +1,7 @@
 #!/bin/sh
 # Named models on a file of written training questions scored like the evaluation set:
-#   SET=first|second|kept|late train/helpers/fresh_score.sh NAME...   (train/out/fresh.$SET.jsonl, which
-#   `python3 train/fresh.py $SET` writes; with no SET, second)
+#   SET=first|second|second10|kept|late train/helpers/fresh_score.sh NAME...   (train/out/fresh.$SET.jsonl,
+#   which `python3 train/fresh.py $SET` writes; with no SET, second)
 # Builds NAME.cact from the adapter if it is not there. Scores are written to train/out/bench.NAME.fresh-$SET.txt.
 set -e
 cd "$(dirname "$0")/../.."

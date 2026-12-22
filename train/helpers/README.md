@@ -6,9 +6,9 @@ They read and write under `train/out/`, which is not tracked.
 
 | Script | What it does |
 | --- | --- |
-| `collect.sh` | copies what the Lightning jobs have written (`/teamspace/jobs/<job>/…/train/out/`) into `train/out/`: adapters, logs, scores, cached answers. Then deletes each model file `NAME.cact` whose answers are kept, to save disk; the adapter stays and `train/score.sh` builds the file again |
+| `collect.sh` | copies what the Lightning jobs have written (`/teamspace/jobs/<job>/…/train/out/`) into `train/out/`: adapters, logs, scores, cached answers. Then deletes each model file `NAME.cact` whose answers are kept and which `train/score.sh` can build again from its adapter (a 4-bit build, 63.4 MB), to save disk; a file `train/pack.py` wrote is never deleted |
 | `keys.ts` | writes `train/out/answers.json`: for each built model, the file `bench.ts` keeps its answers in. Worked out again on each run for the model files that are there, and it says so when a name's file has changed; a name whose model file is gone keeps its entry |
-| `fresh_score.sh` | `SET=first\|second\|kept\|late fresh_score.sh NAME…`: a model on a file of written training questions (`train/fresh.py` writes them), beside the rules. Whether the model trained on them is for the caller to know: `kept` is in no training file |
+| `fresh_score.sh` | `SET=first\|second\|second10\|kept\|late fresh_score.sh NAME…`: a model on a file of written training questions (`train/fresh.py` writes them), beside the rules. Whether the model trained on them is for the caller to know: `kept` is in no training file |
 | `test_score.sh` | `test_score.sh NAME…`: a model on the test split, as typed and with typing errors; totals only. `shipped` is the model in `web/model/`; `SET=test2` scores the second test set and its parts |
 | `rescore.sh` | scores every model again from its kept answers, with the rules as they are in this checkout |
 | `check_all.sh` | for every model scored on a set, the model as a fallback and as a check on the rules |
