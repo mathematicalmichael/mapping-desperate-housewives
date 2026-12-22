@@ -4,6 +4,10 @@
     python3 train/fresh.py second           # train/out/fresh.second.jsonl: the second draw, every
                                             # batch from b16 on that the checker passes
     python3 train/fresh.py second b29 b30   # only those batches
+    python3 train/fresh.py kept             # train/out/fresh.kept.jsonl: b16 and b17, which no
+                                            # training file holds
+    python3 train/fresh.py late             # train/out/fresh.late.jsonl: b21 to b23, written
+                                            # after the last training file was made
 
 The rules were written against the dev split of the evaluation set, and score higher on
 it than on the test split. The training questions were written from forms drawn apart
@@ -27,6 +31,10 @@ FAMILIES = {"hop", "chain2", "chain3", "count", "compare", "common", "pair", "ra
 def main():
     which = sys.argv[1]
     only = sys.argv[2:]
+    name = which
+    if which in ("kept", "late"):
+        # The same batch names as train/render.py leaves out of every training file.
+        which, only = "second", {"kept": ["b16", "b17"], "late": ["b21", "b22", "b23"]}[which]
     with open(os.path.join(HERE, "forms.jsonl"), encoding="utf-8") as f:
         forms = {form["id"]: form for form in map(json.loads, f)}
     parts = {}
@@ -51,10 +59,10 @@ def main():
                     out.append({"id": f"{form['id']}/{row['style']}", "form": form["id"], "family": form["family"], "split": "dev",
                                 "style": row["style"], "q": row["q"], "gold": form["gold"], "tools": form["tools"], "asks": form["form"],
                                 "batch": batch})
-    path = os.path.join(HERE, "out", f"fresh.{which}.jsonl")
+    path = os.path.join(HERE, "out", f"fresh.{name}.jsonl")
     with open(path, "w", encoding="utf-8") as f:
         f.write("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in out))
-    print(f"{len(out)} questions from {len(used)} finished batch(es) ({', '.join(used) or 'none'}) in train/out/fresh.{which}.jsonl")
+    print(f"{len(out)} questions from {len(used)} finished batch(es) ({', '.join(used) or 'none'}) in train/out/fresh.{name}.jsonl")
 
 
 if __name__ == "__main__":

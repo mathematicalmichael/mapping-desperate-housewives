@@ -22,8 +22,15 @@ in both.
                                        # The engine always opens a reasoning block, so the
                                        # line is not left out but is a single dash.
     python3 train/render.py --more     # also train/out/closed-pN.jsonl: with the questions of
-                                       # the N finished batches of the second draw of forms,
-                                       # b16 and b17 apart
+                                       # the N finished batches of the second draw of forms.
+                                       # Five batches are never in it: b16 and b17 (the
+                                       # kept-back set) and b21 to b23 (the late set)
+    python3 train/render.py --bare --more --typos
+                                       # all of them. The files are shuffled one after
+                                       # another with one generator, so a file's order
+                                       # depends on which are written before it: this is
+                                       # the command that wrote closed-p40-typos.jsonl as
+                                       # the model in web/model/ was trained on it
     python3 train/render.py --typos    # also train/out/{closed,spans}-typos.jsonl: the same
                                        # examples, and each question on a form twice more
                                        # with typing errors in it (see with_typos below)
@@ -57,6 +64,11 @@ NAME = "a name as written in the request"
 
 # Batches of the second draw that are kept out of every training file.
 FRESH = ("b16", "b17")
+# Three more that no training file has held. They were written after the last training
+# file was made (closed-p40-typos, which the model in web/model/ was trained on) and were
+# first used to score it. Left out by name, that file can be made again as it was, and
+# the three stay questions that no model has seen. train/fresh.py writes both sets.
+LATE = ("b21", "b22", "b23")
 
 
 def tools(closed):
@@ -265,12 +277,13 @@ def main():
         sets += [("closed-bare", rows)]
     if "--more" in sys.argv:
         # Two batches of the second draw are never trained on: train/fresh.py makes a
-        # benchmark of them that no model and no rule has seen.
+        # benchmark of them that no model and no rule has seen. The late batches are
+        # left out too (see LATE above).
         kept_back = set()
-        for batch in FRESH:
+        for batch in FRESH + LATE:
             with open(os.path.join(HERE, "batches", f"{batch}.jsonl"), encoding="utf-8") as f:
                 kept_back |= {json.loads(line)["id"] for line in f}
-        added = [row for row in everything if row["form"] not in kept_back and row["id"][2:5] not in FRESH]
+        added = [row for row in everything if row["form"] not in kept_back and row["id"][2:5] not in FRESH + LATE]
         # Named for how many batches of the second draw are in it: closed-p8 has eight.
         batches = len({row["id"][2:5] for row in added if row["id"].startswith("x-b") and int(row["id"][3:5]) > 15})
         sets += [(f"closed-p{batches}", added)]
