@@ -10,10 +10,10 @@ import { loadFromDisk } from "../src/node/disk.ts";
 // When one moves, run `bun eval/run.ts --mode rules`, see which case it is, and bring both
 // this list and the table of README.md up to date.
 const RULES_PASS: Record<string, [number, number]> = {
-  dev: [32, 33],
+  dev: [33, 33],
   "hard-dev": [17, 22],
   test: [30, 32],
-  "hard-test": [18, 24],
+  "hard-test": [19, 24],
   answers: [22, 22],
   forms: [28, 28],
 };

@@ -246,10 +246,21 @@ export function bears(c: Character, family: string): boolean {
 }
 
 /** The family name this person bears that the word is at most one letter from, where
- *  the word is long enough to have few neighbours ("orlofski" of Eddie Orlofsky). */
+ *  the word is long enough to have few neighbours ("orlofski" of Eddie Orlofsky), or two
+ *  letters from, where it is long enough for that ("mayfare" of Katherine Mayfair): the
+ *  name resolver's own allowance, one slip in a short name and two in a long one. */
 export function familyNameNear(c: Character, word: string): string | undefined {
   if (word.length < 5) return undefined;
-  return namesOf(c).filter((n) => n.length > 1).map((n) => n[n.length - 1]!).find((f) => editDistance(f, word, 1) <= 1);
+  const max = word.length >= 7 ? 2 : 1;
+  const families = namesOf(c).filter((n) => n.length > 1).map((n) => n[n.length - 1]!);
+  return families.find((f) => editDistance(f, word, 1) <= 1) ?? families.find((f) => editDistance(f, word, max) <= max);
+}
+
+/** The words of names that begin as this word does and are one letter from it: a letter
+ *  wrong, left out or too many, or two the wrong way round ("orsen": orson). */
+export function nameWordsNear(kg: KnowledgeGraph, word: string): string[] {
+  const w = norm(word);
+  return [...nameIndex(kg).words].filter((n) => n !== w && n[0] === w[0] && editDistance(n, w, 1) <= 1);
 }
 
 /** The family name a mention is, where it is one standing alone: the end of the person's

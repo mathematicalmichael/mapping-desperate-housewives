@@ -30,7 +30,7 @@
 // is taken to be what was meant.
 
 import { isRead } from "./lexicon.ts";
-import { familyMembersNear, familyNameAlone, findMentions, isNameSpan, isNameWord, isTitle } from "./names.ts";
+import { familyMembersNear, familyNameAlone, findMentions, isNameSpan, isNameWord, isTitle, nameWordsNear } from "./names.ts";
 import { storyWords } from "./search.ts";
 import type { KnowledgeGraph } from "./types.ts";
 import { isStopword, stem, toKind, vocabularyForm, vocabularyStem } from "./vocab.ts";
@@ -111,6 +111,17 @@ const LESS = "less";
 
 /** Is the word read as a word of a name and as nothing else? */
 const nameOnly = (kg: KnowledgeGraph, word: string): boolean => meaning(kg, word) === `name ${word}`;
+
+/** People rarely get a first letter wrong, and they spell a name by its sound as often
+ *  as their hand slips ("Orsen"). So a word of a name that the typed word reaches only
+ *  by its first two letters changing places ("rosen") gives way to the words of names
+ *  one letter away that begin as typed ("orson"), where there are any. */
+function firstLetterKept(kg: KnowledgeGraph, typed: string, may: string[]): string[] {
+  const moved = may.filter((w) => nameOnly(kg, w) && w[0] !== typed[0]);
+  if (!moved.length) return may;
+  const kept = nameWordsNear(kg, typed).filter((w) => w.length >= SHORTEST && nameOnly(kg, w));
+  return kept.length ? [...new Set([...may.filter((w) => !moved.includes(w)), ...kept])] : may;
+}
 
 export interface Misspelt {
   /** The word as typed, lower case. */
@@ -218,7 +229,7 @@ function respellOnce(kg: KnowledgeGraph, question: string): Spelt {
     const possessive = /['’]s?\W*$/.test(token);
     return token.replace(/[A-Za-z]+/g, (run, offset: number) => {
       const typed = run.toLowerCase();
-      let may = nearWords(kg, typed);
+      let may = firstLetterKept(kg, typed, nearWords(kg, typed));
       // A word the system does not know, straight before a family name, is a first
       // name: the name of the one member of the family it is a typing error from
       // ("Tmo Scavo"), and otherwise a name that no one known bears ("Rxe Scavo").

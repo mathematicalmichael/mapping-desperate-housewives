@@ -435,7 +435,7 @@ So what stands before a family name is read against the people who bear it, and 
 | a first name or nickname of someone who bears it | that person | "Gaby Solis" |
 | a word the system does not know, or the first name of someone who does not bear it | the one member of the family whose first name it is one typing error from, or is cut short from; the answer notes the reading | "Tmo Scavo" is Tom Scavo, "Zack Young" is Zach Young, "Dani Van de Kamp" is Danielle, "Eddie Britt" is Edie Britt |
 | the same, with no such member or more than one | a name no one known bears: said back as not understood, and the family name is not read alone | "Rex Scavo", "Lynette Solis", "Vanessa Williams" |
-| a first name alone, then a word nothing knows, written as the first name is (not in small letters after a capital: "Fay barely"): no word of the vocabulary, the rules, the names or the story, and with a small letter no typing error from one either | the rest of the name. One letter from the person's own family name, it is theirs; otherwise the name is one no one known bears, said back as not understood, and nothing else in the message is answered | "Eddie Orlofski" is Eddie Orlofsky; "Jon Snow's mother", "who killed tim kono", "henry viii's six wives" |
+| a first name alone, then a word nothing knows, written as the first name is (not in small letters after a capital: "Fay barely"): no word of the vocabulary, the rules, the names or the story, and with a small letter no typing error from one either | the rest of the name. One letter from the person's own family name, or two where the word has seven letters or more, it is theirs; otherwise the name is one no one known bears, said back as not understood, and nothing else in the message is answered | "Eddie Orlofski" is Eddie Orlofsky and "Katherine Mayfare" is Katherine Mayfair; "Jon Snow's mother", "who killed tim kono", "henry viii's six wives" |
 
 Inside one family the names are few, so here a short name ("Tom") and any one wrong letter ("Zack") are allowed, as they are not elsewhere.
 
@@ -450,6 +450,7 @@ Where it names no one else the name stays, since it is all the question has to g
 A noun the question is read by keeps the name as well: "the Scavo kids" are someone's kids, and "the Susan Mayer connection to Mike Delfino" is hers.
 
 The first letter is taken as typed, except that it may have changed places with the second ("hwich").
+For a word of a name that exception gives way: where a word of a name that begins as typed is one letter away, wrong letter or not, that is the name meant, since a name is spelt by its sound as often as a hand slips ("orsen" is Orson, not Rosen with two letters the wrong way round).
 No word of fewer than four letters is taken to be what was meant: short words have too many neighbours.
 A letter that is neither a repeat nor beside the one meant is not a slip of the hand, so "theme" is not "them" and "worded" is not "worked".
 A word that is near filler words only is passed over as it was before, mistyped or not: "snow" is not "show".
@@ -632,10 +633,10 @@ Results on 2026-12-22, against the reviewed graph (228 characters, 558 relations
 
 | Split | Questions | Rules | Needle alone | Hybrid |
 | --- | --- | --- | --- | --- |
-| `dev` (tuned on) | 33 | 32 | 20 | 32 |
+| `dev` (tuned on) | 33 | 33 | 20 | 33 |
 | `hard-dev` (tuned on) | 22 | 17 | 5 | 19 |
 | `test` (held out at first, read since) | 32 | 30 | 15 | 30 |
-| `hard-test` (held out until 22 December 2026) | 24 | 18 | 7 | 23 |
+| `hard-test` (held out until 22 December 2026) | 24 | 19 | 7 | 23 |
 | `answers` | 22 | 22 | 2 | 22 |
 | `forms` | 28 | 28 | 0 | 28 |
 
@@ -643,12 +644,12 @@ The hard splits are chatty, misspelt, or name two people while asking about one.
 `test` was scored once before its failures were read and has informed fixes since.
 `hard-test` was first scored once, after all tuning, on the graph before its review (19, 7 and 23); it was scored again on this graph after the routing learned direction, without tuning on its failures.
 On 22 December 2026 its failures were read too, in a check of the scoring scripts, so no split of this set is a held-out measure any more: that is [`../eval/test2/`](../eval/test2/README.md).
-No rule has been changed for a `hard-test` failure.
-The sets are small: read a difference of one or two questions as noise, and the five-question gain on `hard-test` as real but not precise.
+Until then no rule had been changed for a `hard-test` failure; one has been since, and is named below.
+The sets are small: read a difference of one or two questions as noise, and the four-question gain on `hard-test` as real but not precise.
 
 On 20 December the table read 33, 18, 31 and 19 for the rules on the first four splits, and 33, 20, 31 and 23 for the hybrid.
-One case in each has changed since, with rules changes that were checked on the benchmark below and not on this set, which nothing ran:
-a misspelt first name in a `dev` question is now taken for another character's surname, and a misspelt surname in a `hard-test` question is no longer respelt (two faults);
+One case in each then changed, with rules changes that were checked on the benchmark below and not on this set, which nothing ran:
+a misspelt first name in a `dev` question was taken for another character's surname, and a misspelt surname in a `hard-test` question was no longer respelt (two faults, both mended on 22 December after the `hard-test` failures had been read, so those two rows read 33 and 19 again);
 a `hard-dev` question about weddings in one season is now answered with that season's marriages where the case expects a text search (a judgement);
 and a `test` question about someone's rivals is now read as the kind "rival" where the case expects every kind of enmity (a deliberate change, and the case is out of date).
 `test/cases.test.ts` now holds the rules' count for each split, so that the next change is noticed when it is made.
@@ -669,7 +670,7 @@ A possessive at the very start of a question is a strong sign that the word is a
 It also gains nothing there, since none of those questions opens with a misspelt possessive; its one gain is the `forms` case that was written for it.
 The measurement shows no cost; it is too small to show there is none.
 
-What still fails for the rules and the hybrid alike: "has brie ever fought with her son andrew" (the misspelt name is not recognised, so only Andrew is read), "whats the deal with orsen and bree" ("orsen" is taken for Maxine Rosen), "marry alice young" (read as a question about marriage), "any weddings in season 4" (see above), the `test` question about someone's rivals (its case is out of date, as said above), and "that Applewhite woman" (a surname shared by three characters goes to the best connected, which is now Caleb).
+What still fails for the rules and the hybrid alike: "has brie ever fought with her son andrew" (the misspelt name is not recognised, so only Andrew is read), "marry alice young" (read as a question about marriage), "any weddings in season 4" (see above), the `test` question about someone's rivals (its case is out of date, as said above), and "that Applewhite woman" (a surname shared by three characters goes to the best connected, which is now Caleb).
 
 Needle's responses are cached in `eval/.cache` per set of tool definitions, so changing the routing code and re-scoring takes a second.
 

@@ -191,6 +191,26 @@ describe("a name between \"the\" and a noun describes the noun and names no one"
 });
 
 // A few names that will survive the factual review of data/graph.json.
+describe("a name spelt by its sound, on the real graph", () => {
+  const real = loadFromDisk();
+  const route = (q: string) => routeByRules(real, q);
+
+  test("a word of a name that needs the first two letters swapped gives way to one a letter away that begins as typed", () => {
+    // "orsen" is "rosen" with two letters the wrong way round, and "orson" with one letter wrong.
+    expect(route("whats the deal with orsen and bree")).toEqual([{ name: "connection_between", arguments: { first: "Orson Hodge", second: "Bree Van de Kamp" }, respelt: [{ typed: "orsen", read: "orson" }] }]);
+    expect(route("orsen's wife")).toEqual([{ name: "relationships_of", arguments: { character: "Orson Hodge", kind: "wife" }, respelt: [{ typed: "orsen", read: "orson" }] }]);
+    // With no word of a name that begins as typed, the swap is what was meant.
+    expect(route("rbee's husband")).toEqual([{ name: "relationships_of", arguments: { character: "Bree Van de Kamp", kind: "husband" }, respelt: [{ typed: "rbee", read: "bree" }] }]);
+  });
+
+  test("a long family name two letters from the person's own is theirs, and a short one is not", () => {
+    expect(route("does katherine mayfare have a daughter")).toEqual([{ name: "relationships_of", arguments: { character: "Katherine Mayfair", kind: "daughter" }, respelt: [{ typed: "mayfare", read: "mayfair" }] }]);
+    expect(route("Mike Delphino's wife")).toEqual([{ name: "relationships_of", arguments: { character: "Mike Delfino", kind: "wife" }, respelt: [{ typed: "delphino", read: "delfino" }] }]);
+    // "Yang" is two letters from Young, and four letters are too few to tell a slip from another name.
+    expect(route("is Paul Yang married")[0]!.unread).toEqual([{ typed: "paul yang", may: [] }]);
+  });
+});
+
 describe("resolveName on the real graph", () => {
   const real = loadFromDisk();
   test.each([

@@ -851,7 +851,13 @@
   function familyNameNear(c, word) {
     if (word.length < 5)
       return;
-    return namesOf(c).filter((n) => n.length > 1).map((n) => n[n.length - 1]).find((f) => editDistance(f, word, 1) <= 1);
+    const max = word.length >= 7 ? 2 : 1;
+    const families = namesOf(c).filter((n) => n.length > 1).map((n) => n[n.length - 1]);
+    return families.find((f) => editDistance(f, word, 1) <= 1) ?? families.find((f) => editDistance(f, word, max) <= max);
+  }
+  function nameWordsNear(kg, word) {
+    const w = norm(word);
+    return [...nameIndex(kg).words].filter((n) => n !== w && n[0] === w[0] && editDistance(n, w, 1) <= 1);
   }
   function familyNameAlone(m) {
     const words = norm(m.text).split(" ").filter(Boolean);
@@ -2489,6 +2495,13 @@
   }
   var LESS = "less";
   var nameOnly = (kg, word) => meaning(kg, word) === `name ${word}`;
+  function firstLetterKept(kg, typed, may) {
+    const moved = may.filter((w) => nameOnly(kg, w) && w[0] !== typed[0]);
+    if (!moved.length)
+      return may;
+    const kept = nameWordsNear(kg, typed).filter((w) => w.length >= SHORTEST && nameOnly(kg, w));
+    return kept.length ? [...new Set([...may.filter((w) => !moved.includes(w)), ...kept])] : may;
+  }
   function nearWords(kg, typed) {
     const word = typed.toLowerCase();
     if (word.endsWith(LESS) && !known(kg, word)) {
@@ -2555,7 +2568,7 @@
       const possessive = /['’]s?\W*$/.test(token);
       return token.replace(/[A-Za-z]+/g, (run, offset) => {
         const typed = run.toLowerCase();
-        let may = nearWords(kg, typed);
+        let may = firstLetterKept(kg, typed, nearWords(kg, typed));
         const family = offset === 0 && run.length > 1 && !possessive && !/[,;:.?!]\W*$/.test(token) && !known(kg, typed) ? familyAfter(at) : undefined;
         const firsts = family ? [...new Set(familyMembersNear(kg, typed, family).map((m) => m.first))] : [];
         if (firsts.length === 1) {
