@@ -120,6 +120,15 @@ export function prf(got: string[], want: string[]): { precision: number; recall:
   return { precision, recall, f1: precision + recall ? (2 * precision * recall) / (precision + recall) : 0 };
 }
 
+/**
+ * Two scored answers are the same: the same count, and the same people or relationships
+ * in any order. As text, the same people in another order would read as two answers.
+ */
+export function sameScored(a: Scored["answer"], b: Scored["answer"]): boolean {
+  const key = (x: Scored["answer"]) => JSON.stringify(x && { n: x.n, ids: x.ids && [...x.ids].sort() });
+  return key(a) === key(b);
+}
+
 /** Score one question from the calls a router made and the result of the first. */
 export function score(row: Pick<Row, "gold" | "tools">, calls: ToolCall[], res: Result | undefined): Scored {
   if (!SET_TYPES.has(row.gold.type) && row.gold.type !== "count") throw new Error(`unknown gold type ${JSON.stringify(row.gold.type)}`);
