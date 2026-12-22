@@ -99,6 +99,7 @@ changing the system, the test numbers stop meaning what they say; draw a new spl
 The test split's totals have been looked at many times since, and a choice was made with them in view.
 [`test2/`](test2/README.md) is a second held-out set, drawn apart from every form asked so far and written by sessions that saw none of the earlier questions: 320 forms, all of them test.
 It is the measure for final numbers from now on; the test split here is kept as a second, used, one.
+At `v0.2.0` the rules and the model together answer 95.7% of it correctly and 4.3% wrongly, against 96.4% and 3.4% on the test split here; its README has the figures part by part.
 
 ## What it does not cover
 

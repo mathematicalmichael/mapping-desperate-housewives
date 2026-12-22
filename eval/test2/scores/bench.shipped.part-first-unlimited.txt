@@ -1,0 +1,109 @@
+Asking the model 588 questions in 3 processes…
+…528 s, 2.70 s a question on one core.
+
+== tuned · test · 588 questions ==
+                         n  correct  abstained  wrong     F1    tool   n*  correct*
+written (five styles)  490    91.0%       1.6%   7.3%  0.912   98.2%  445     90.3%
+template                98    99.0%       0.0%   1.0%  1.000   99.0%   89     98.9%
+by family, written
+  hop                   90    85.6%       1.1%  13.3%  0.870   98.9%   80     83.8%
+  chain2                90    94.4%       1.1%   4.4%  0.944   98.9%   90     94.4%
+  chain3                15    93.3%       0.0%   6.7%  0.956  100.0%   15     93.3%
+  count                 50    94.0%       2.0%   4.0%      -  100.0%   40     92.5%
+  rank                  40    82.5%       0.0%  17.5%  0.825  100.0%   40     82.5%
+  compare               35    88.6%       0.0%  11.4%  0.886  100.0%   35     88.6%
+  common                60    91.7%       1.7%   6.7%  0.926  100.0%   35     88.6%
+  none                  25    96.0%       0.0%   4.0%  0.960  100.0%   25     96.0%
+  grouplist             25    96.0%       0.0%   4.0%  0.960  100.0%   25     96.0%
+  pair                  50    96.0%       4.0%   0.0%  0.960   98.0%   50     96.0%
+  characters             5    80.0%      20.0%   0.0%  0.800    0.0%    5     80.0%
+  relationships          5    80.0%      20.0%   0.0%  0.800   80.0%    5     80.0%
+by style
+  template              98    99.0%       0.0%   1.0%  1.000   99.0%   89     98.9%
+  plain                 98    93.9%       1.0%   5.1%  0.943   99.0%   89     94.4%
+  chatty                98    87.8%       2.0%  10.2%  0.886   98.0%   89     86.5%
+  terse                 98    91.8%       3.1%   5.1%  0.919   96.9%   89     91.0%
+  reworded              98    84.7%       1.0%  14.3%  0.845   98.0%   89     83.1%
+  casual-names          98    96.9%       1.0%   2.0%  0.966   99.0%   89     96.6%
+
+== rules · test · 588 questions ==
+                         n  correct  abstained  wrong     F1    tool   n*  correct*
+written (five styles)  490    95.1%       1.2%   3.7%  0.953   97.8%  445     95.1%
+template                98   100.0%       0.0%   0.0%  1.000  100.0%   89    100.0%
+by family, written
+  hop                   90    93.3%       2.2%   4.4%  0.933   97.8%   80     95.0%
+  chain2                90    96.7%       0.0%   3.3%  0.967   97.8%   90     96.7%
+  chain3                15    86.7%       0.0%  13.3%  0.867  100.0%   15     86.7%
+  count                 50    96.0%       2.0%   2.0%      -  100.0%   40     95.0%
+  rank                  40    95.0%       2.5%   2.5%  0.967   97.5%   40     95.0%
+  compare               35   100.0%       0.0%   0.0%  1.000  100.0%   35    100.0%
+  common                60    93.3%       0.0%   6.7%  0.944   95.0%   35     88.6%
+  none                  25    96.0%       0.0%   4.0%  0.960  100.0%   25     96.0%
+  grouplist             25    96.0%       0.0%   4.0%  0.960  100.0%   25     96.0%
+  pair                  50    98.0%       0.0%   2.0%  0.981   98.0%   50     98.0%
+  characters             5    80.0%      20.0%   0.0%  0.800   80.0%    5     80.0%
+  relationships          5    80.0%      20.0%   0.0%  0.800   80.0%    5     80.0%
+by style
+  template              98   100.0%       0.0%   0.0%  1.000  100.0%   89    100.0%
+  plain                 98   100.0%       0.0%   0.0%  1.000  100.0%   89    100.0%
+  chatty                98    90.8%       1.0%   8.2%  0.909   95.9%   89     89.9%
+  terse                 98    96.9%       2.0%   1.0%  0.966   99.0%   89     97.8%
+  reworded              98    90.8%       1.0%   8.2%  0.917   95.9%   89     91.0%
+  casual-names          98    96.9%       2.0%   1.0%  0.973   98.0%   89     96.6%
+
+== rules>tuned · test · 588 questions ==
+                         n  correct  abstained  wrong     F1    tool   n*  correct*
+written (five styles)  490    96.1%       0.2%   3.7%  0.962   98.2%  445     96.0%
+template                98   100.0%       0.0%   0.0%  1.000  100.0%   89    100.0%
+by family, written
+  hop                   90    95.6%       0.0%   4.4%  0.956   98.9%   80     96.3%
+  chain2                90    96.7%       0.0%   3.3%  0.967   97.8%   90     96.7%
+  chain3                15    86.7%       0.0%  13.3%  0.867  100.0%   15     86.7%
+  count                 50    98.0%       0.0%   2.0%      -  100.0%   40     97.5%
+  rank                  40    97.5%       0.0%   2.5%  0.992  100.0%   40     97.5%
+  compare               35   100.0%       0.0%   0.0%  1.000  100.0%   35    100.0%
+  common                60    93.3%       0.0%   6.7%  0.944   95.0%   35     88.6%
+  none                  25    96.0%       0.0%   4.0%  0.960  100.0%   25     96.0%
+  grouplist             25    96.0%       0.0%   4.0%  0.960  100.0%   25     96.0%
+  pair                  50    98.0%       0.0%   2.0%  0.981   98.0%   50     98.0%
+  characters             5   100.0%       0.0%   0.0%  1.000   80.0%    5    100.0%
+  relationships          5    80.0%      20.0%   0.0%  0.800   80.0%    5     80.0%
+by style
+  template              98   100.0%       0.0%   0.0%  1.000  100.0%   89    100.0%
+  plain                 98   100.0%       0.0%   0.0%  1.000  100.0%   89    100.0%
+  chatty                98    91.8%       0.0%   8.2%  0.921   96.9%   89     91.0%
+  terse                 98    98.0%       1.0%   1.0%  0.977   99.0%   89     97.8%
+  reworded              98    91.8%       0.0%   8.2%  0.917   95.9%   89     92.1%
+  casual-names          98    99.0%       0.0%   1.0%  0.996   99.0%   89     98.9%
+
+== tuned>rules · test · 588 questions ==
+                         n  correct  abstained  wrong     F1    tool   n*  correct*
+written (five styles)  490    92.2%       0.2%   7.6%  0.925   98.8%  445     91.7%
+template                98    99.0%       0.0%   1.0%  1.000   99.0%   89     98.9%
+by family, written
+  hop                   90    86.7%       0.0%  13.3%  0.881  100.0%   80     85.0%
+  chain2                90    95.6%       0.0%   4.4%  0.956   98.9%   90     95.6%
+  chain3                15    93.3%       0.0%   6.7%  0.956  100.0%   15     93.3%
+  count                 50    96.0%       0.0%   4.0%      -  100.0%   40     95.0%
+  rank                  40    82.5%       0.0%  17.5%  0.825  100.0%   40     82.5%
+  compare               35    88.6%       0.0%  11.4%  0.886  100.0%   35     88.6%
+  common                60    91.7%       0.0%   8.3%  0.937  100.0%   35     88.6%
+  none                  25    96.0%       0.0%   4.0%  0.960  100.0%   25     96.0%
+  grouplist             25    96.0%       0.0%   4.0%  0.960  100.0%   25     96.0%
+  pair                  50   100.0%       0.0%   0.0%  1.000  100.0%   50    100.0%
+  characters             5   100.0%       0.0%   0.0%  1.000   20.0%    5    100.0%
+  relationships          5    80.0%      20.0%   0.0%  0.800   80.0%    5     80.0%
+by style
+  template              98    99.0%       0.0%   1.0%  1.000   99.0%   89     98.9%
+  plain                 98    94.9%       0.0%   5.1%  0.943   99.0%   89     95.5%
+  chatty                98    89.8%       0.0%  10.2%  0.909   99.0%   89     88.8%
+  terse                 98    93.9%       1.0%   5.1%  0.942   98.0%   89     93.3%
+  reworded              98    85.7%       0.0%  14.3%  0.856   99.0%   89     84.3%
+  casual-names          98    96.9%       0.0%   3.1%  0.973   99.0%   89     96.6%
+
+test, written questions both answer: 477. Same answer: 432, of which correct 428. Different answers: 45, the model right in 13, the rules right in 32.
+
+The model's answers are kept in /teamspace/studios/this_studio/.herdr/worktrees/mapping-desperate-housewives/test2/train/out/cache/26gsyeodc6dvs.json.
+
+The engine withheld the call on 0 questions (taken anyway), and failed on 0.
+The test split is held out: only its totals are shown.
