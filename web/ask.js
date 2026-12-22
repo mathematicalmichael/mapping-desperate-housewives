@@ -5347,7 +5347,7 @@
     answersBox.scrollTop = 0;
   }
   function mount() {
-    document.head.append(h("link", { rel: "stylesheet", href: url("ask.css") }));
+    document.head.append(h("link", { rel: "stylesheet", href: `${url("ask.css")}?v=${"012996e359"}` }));
     const container = document.querySelector("#graph-container") ?? document.body;
     input = h("input", { type: "search", class: "kg-input", placeholder: "Ask about a character, two characters, or an event…", "aria-label": "Ask about the graph", autocomplete: "off" });
     askBtn = h("button", { type: "submit", class: "kg-ask-btn" }, "Ask");

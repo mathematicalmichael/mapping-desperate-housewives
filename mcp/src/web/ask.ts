@@ -27,6 +27,8 @@ declare global {
 
 const SCRIPT_URL = (document.currentScript as HTMLScriptElement | null)?.src ?? new URL("web/ask.js", location.href).href;
 const url = (rel: string) => new URL(rel, SCRIPT_URL).href;
+// A stamp of web/ask.css, put in by the build (mcp/scripts/build.ts).
+declare const __ASK_CSS_STAMP__: string;
 
 const EXAMPLES = [
   "Who is Orson?", "Who did Gaby have an affair with in season 1?", "What happened between Susan and Edie?", "Villains of season 6", "All the affairs", "blackmail",
@@ -824,7 +826,7 @@ function renderAnswers(message?: string) {
 }
 
 function mount() {
-  document.head.append(h("link", { rel: "stylesheet", href: url("ask.css") }));
+  document.head.append(h("link", { rel: "stylesheet", href: `${url("ask.css")}?v=${__ASK_CSS_STAMP__}` }));
   const container = document.querySelector("#graph-container") ?? document.body;
 
   input = h("input", { type: "search", class: "kg-input", placeholder: "Ask about a character, two characters, or an event…", "aria-label": "Ask about the graph", autocomplete: "off" });

@@ -14,8 +14,16 @@ export const BUNDLES = [
   { entry: join(root, "src/web/worker.ts"), out: join(web, "needle-worker.js") },
 ];
 
+// The panel asks for its stylesheet by an address that carries a stamp of the sheet's
+// contents, so a browser that kept an older sheet fetches the new one. The stamp is in the
+// bundle, so a change to web/ask.css makes the committed bundle stale until it is rebuilt.
+const sheetStamp = () => new Bun.CryptoHasher("sha256").update(readFileSync(join(web, "ask.css"))).digest("hex").slice(0, 10);
+
 export async function bundle(entry: string): Promise<string> {
-  const built = await Bun.build({ entrypoints: [entry], target: "browser", format: "iife", minify: false, sourcemap: "none" });
+  const built = await Bun.build({
+    entrypoints: [entry], target: "browser", format: "iife", minify: false, sourcemap: "none",
+    define: { __ASK_CSS_STAMP__: JSON.stringify(sheetStamp()) },
+  });
   if (!built.success) throw new AggregateError(built.logs, `build of ${entry} failed`);
   const code = await built.outputs[0]!.text();
   return `// Generated from mcp/src by "make -C mcp build". Do not edit.\n${code}`;
