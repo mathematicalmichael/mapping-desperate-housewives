@@ -12,7 +12,7 @@ They read and write under `train/out/`, which is not tracked.
 | `test_score.sh` | `test_score.sh NAME…`: a model on the test split, as typed and with typing errors; totals only. `shipped` is the model in `web/model/`; `SET=test2` scores the second test set and its parts |
 | `rescore.sh` | scores every model again from its kept answers, with the rules as they are in this checkout |
 | `check_all.sh` | for every model scored on a set, the model as a fallback and as a check on the rules |
-| `show.py` | the table `train/table.py` wrote, narrowed to the sets no model in it trained on (the unseen and the kept-back training questions; not the test split) |
+| `show.py` | the table `train/table.py` wrote, narrowed to the columns of the unseen and the kept-back training questions (not the test split). No model trained on the kept-back ones. A model whose training file holds batches of the later draws (`closed-p40*`) trained on part of the unseen ones, so which rows the unseen columns mean anything for is for the caller to know |
 | `rows.ts` | `rows.ts FILE`: one line per written question with what the rules did; two runs are compared with `diff` to see what a rules change moved |
 | `agreed.ts` | `agreed.ts FILE ANSWERS [N]`: questions where the rules and a model give the same wrong answer |
 | `paired.ts` | `paired.ts FILE ANSWERS_A ANSWERS_B [--split test]`: on how many questions one model is right and the other is not |
