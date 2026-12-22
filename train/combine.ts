@@ -46,6 +46,11 @@ const split = args("--split")[0] ?? "dev";
 const questionsFile = args("--questions")[0] ?? resolve(REPO_ROOT, "eval/questions.jsonl");
 const rows: Row[] = parseRows(readFileSync(questionsFile, "utf8"), questionsFile);
 const selected = rows.filter((r) => r.split === split && r.style !== "template");
+if (!selected.length) {
+  const has = [...new Set(rows.map((r) => r.split))].sort().join(", ");
+  console.error(`${questionsFile} has no written question of the split "${split}". Its splits: ${has}. One split at a time is scored here.`);
+  process.exit(1);
+}
 const kg = loadFromDisk();
 
 interface Entry {

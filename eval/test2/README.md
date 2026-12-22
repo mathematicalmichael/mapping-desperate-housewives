@@ -1,7 +1,7 @@
 # The second test set
 
 320 forms and 1,600 written questions that nobody tuning the rules, the training data or the model has read, to replace the `test` split of the first set as the held-out measure.
-It has been scored three times and counted from once, and one change was prompted by its totals: the log below says which.
+It has been scored three times, counts have been made from its kept answers without a scoring, and one change was prompted by its totals: the log below has each of them.
 
 ## Why a second one
 
@@ -85,7 +85,7 @@ One line of them is not what the scorer prints today.
 "Same answer" and "Different answers" were counted, when these files were written, by a rule that called two results the same whenever neither held an answer of the right answer's type; since 22 December 2026 such a pair is the same only if the two results are equal to the letter or show the same thing (`sameReading` in `mcp/eval/score.ts`).
 A count from the kept answers, with nothing scored, says what that moves here: "Same answer" would be lower by 1 on the set (1,441 to 1,440), by 2 on its copy with typing errors in words, by 1 on the copy with typing errors in names, and by none on the second wording.
 No correct, abstained or wrong figure depends on it, and nor do the "Two readings" columns below, which are the panel's count.
-The rest is what `train/bench.ts` printed, but for the last line of each, which says where the model's answers are kept: in the first scoring's files the place on the scoring machine was shortened to the place from the repository's root, and in the two folders of later scorings the line was written by hand.
+The rest is what `train/bench.ts` printed, but for the line of each that says where the model's answers are kept, the third from its end: in the first scoring's files the place on the scoring machine was shortened to the place from the repository's root, and in the two folders of later scorings the line was written by hand.
 
 | Questions | The rules alone | The model alone | The rules, and the model where the rules have no answer |
 | --- | --- | --- | --- |

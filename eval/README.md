@@ -102,10 +102,11 @@ changing the system, the test numbers stop meaning what they say; draw a new spl
 The test questions are in more files than `questions.jsonl`. Whoever changes the rules, the
 training data or the model reads the test rows of none of these: `questions.jsonl`,
 `questions.typos-words.jsonl` and `questions.typos-names.jsonl` (the same questions with
-typing errors; about two rows in five are test), `phrasings/*.jsonl` and `forms.jsonl` (a
-form's template is its question in stock words), and the files ending `.test.json` that the
-scorers keep a model's answers in (`train/out/cache/`, `mcp/eval/.cache/`), whose keys are
-the questions. The scripts under `train/helpers/` that print a question leave the test
+typing errors; about two rows in five are test), `forms.jsonl` (a form's template is its
+question in stock words), and the files ending `.test.json` that the scorers keep a model's
+answers in (`train/out/cache/`, `mcp/eval/.cache/`), whose keys are the questions. The
+whole of `phrasings/` is left unread too: its rows are the questions as written, the
+readers' corrections are under `reviews/`, and no row there says which split it is. The scripts under `train/helpers/` that print a question leave the test
 rows out.
 
 ## The second test set

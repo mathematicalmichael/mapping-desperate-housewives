@@ -13,5 +13,5 @@
     "resolveJsonModule": true,
     "skipLibCheck": true
   },
-  "include": ["src", "test", "eval", "scripts"]
+  "include": ["src", "test", "eval", "scripts", "../train/*.ts", "../train/helpers/*.ts"]
 }

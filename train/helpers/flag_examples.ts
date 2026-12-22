@@ -10,7 +10,7 @@ import { runTuned } from "../tuned.ts";
 const rows = parseRows<any>(readFileSync(process.argv[2]!, "utf8"), process.argv[2]!).filter((r) => r.split !== "test");
 const kept = JSON.parse(readFileSync(process.argv[3]!, "utf8"));
 const kg = loadFromDisk();
-const names = (a: any) => a?.ids ? a.ids.map((i: string) => kg.characters.get?.(i)?.name ?? i).join(", ") || "nobody" : JSON.stringify(a);
+const names = (a: any) => a?.ids ? a.ids.map((i: string) => kg.byId.get(i)?.name ?? i).join(", ") || "nobody" : JSON.stringify(a);
 let shown = { caught: 0, alarm: 0 };
 for (const row of rows) {
   const calls = routeByRules(kg, row.q);
