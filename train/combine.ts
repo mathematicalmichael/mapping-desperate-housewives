@@ -31,7 +31,7 @@ import { resolve } from "node:path";
 import { callTool, routeByRules, type Result, type ToolCall } from "../mcp/src/core/index.ts";
 import type { NeedleResponse } from "../mcp/src/needle/engine.ts";
 import { loadFromDisk, REPO_ROOT } from "../mcp/src/node/disk.ts";
-import { abstains, score, type Row, type Scored } from "../mcp/eval/score.ts";
+import { abstains, sameScored, score, type Row, type Scored } from "../mcp/eval/score.ts";
 import { runTuned } from "./tuned.ts";
 
 const args = (name: string) => process.argv.flatMap((a, i) => (a === name ? [process.argv[i + 1]!] : []));
@@ -53,7 +53,7 @@ const same = (a: Entry, b: Entry) =>
   has(a) && has(b) &&
   (a.scored.answer === undefined && b.scored.answer === undefined
     ? JSON.stringify(a.res) === JSON.stringify(b.res)
-    : JSON.stringify(a.scored.answer) === JSON.stringify(b.scored.answer));
+    : sameScored(a.scored.answer, b.scored.answer));
 /** The answer is nobody or zero: one that two different wrong readings can both arrive at. */
 const empty = (e: Entry) => e.scored.answer !== undefined && (e.scored.answer.ids ? e.scored.answer.ids.length === 0 : e.scored.answer.n === 0);
 
