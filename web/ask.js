@@ -5017,12 +5017,16 @@
             const why = read.unread && `The lookup rules read nothing by ${read.unread.map((w) => `“${w}”`).join(", ")}.`;
             other = { via: read.other.from, answers: read.other.calls.slice(0, 1).map((call) => ({ call, result: read.other.result })), ms, first: read.from === "model" ? "model" : "rules", why };
           }
+          if (shown === answers && first.from === "rules")
+            return refreshSource();
           answers = shown;
         } catch (err) {
           if (mine !== turn)
             return;
           console.warn("The model failed, using the lookup rules alone:", err);
           source = { via: "rules" };
+          if (first.from === "rules")
+            return refreshSource();
         }
       }
       if (!answers.length) {
@@ -5323,6 +5327,9 @@
       return h("div", { class: "kg-source kg-source-model" }, `The lookup rules had no answer for this. This one is the on-device model's reading of your question${took(source.ms)}.`);
     const model = source.model === "reading" ? " The on-device model is reading it too…" : source.model === "same" ? ` The on-device model read it the same way${took(source.ms)}.` : source.model === "none" ? ` The on-device model had no answer for this${took(source.ms)}.` : "";
     return h("div", { class: "kg-source" }, `Matched by name and keyword.${model}`);
+  }
+  function refreshSource() {
+    answersBox.querySelector(".kg-source")?.replaceWith(sourceLine());
   }
   function renderAnswers(message) {
     if (message)

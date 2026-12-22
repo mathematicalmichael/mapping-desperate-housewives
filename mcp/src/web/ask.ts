@@ -374,11 +374,15 @@ async function ask(question: string) {
           const why = read.unread && `The lookup rules read nothing by ${read.unread.map((w) => `“${w}”`).join(", ")}.`;
           other = { via: read.other.from, answers: read.other.calls.slice(0, 1).map((call) => ({ call, result: read.other!.result! })), ms, first: read.from === "model" ? "model" : "rules", why };
         }
+        // The rules' answer is already on the page: only the line that says whose
+        // reading it is changes, so that what the visitor has opened or scrolled to stays.
+        if (shown === answers && first.from === "rules") return refreshSource();
         answers = shown;
       } catch (err) {
         if (mine !== turn) return;
         console.warn("The model failed, using the lookup rules alone:", err);
         source = { via: "rules" };
+        if (first.from === "rules") return refreshSource();
       }
     }
     if (!answers.length) {
@@ -774,6 +778,11 @@ function sourceLine(): HTMLElement {
     : source.model === "none" ? ` The on-device model had no answer for this${took(source.ms)}.`
     : "";
   return h("div", { class: "kg-source" }, `Matched by name and keyword.${model}`);
+}
+
+/** Say again whose reading this is, leaving the answer below as it stands. */
+function refreshSource() {
+  answersBox.querySelector(".kg-source")?.replaceWith(sourceLine());
 }
 
 function renderAnswers(message?: string) {
