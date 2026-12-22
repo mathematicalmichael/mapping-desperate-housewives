@@ -7,7 +7,7 @@ It is a changed copy of the published model, not the published model: that one s
 | | |
 | --- | --- |
 | Base | `checkpoints/needle3.safetensors`, the checkpoint of `huggingface.co/Cactus-Compute/needle3` |
-| Training file | `closed-p40-typos`: 22,940 written questions and their copies with typing errors, 59,702 examples (sha256 of the file `5adbc3a5…f382106`) |
+| Training file | `closed-p40-typos`: 22,940 questions (22,800 written, 140 made from the cast's names) and the copies with typing errors, 59,702 examples (sha256 of the file `5adbc3a5…f382106`); `python3 train/render.py --bare --more --typos` writes it again byte for byte |
 | Recipe | `LR=3e-3 RANK=64 ALPHA=128 WEIGHT_BITS=published ./train/job.sh closed-p40-typos 2`, run at the commit tagged `v0.1.0`: 2 epochs, 7,090 steps, 128.4 minutes on one L40S |
 | Rounding in training | on every step each matrix is rounded as this file stores it (2 bits for 115 matrices, 4 bits for the rest), so the adapter learns changes that survive the packing |
 | Adapter | `ft-closed-p40-typos-e2-lr30-r64-pub.safetensors`, 31.6 MB, not in the repository (sha256 `af72381b…97ad8b7f6`) |
@@ -17,7 +17,7 @@ It is a changed copy of the published model, not the published model: that one s
 
 Scores are correct / abstained / wrong, in per cent.
 "Kept-back" is 732 written questions kept out of every training file.
-"Late" is 1,068 written questions finished after the training file was built, seen by no model and not used to write rules.
+"Late" is 1,068 written questions finished after the training file was built, seen by no model and not used to write rules; `train/render.py` keeps them out of every training file.
 "Test" is the held-out split of the evaluation set, and the last two rows are its copies with typing errors.
 
 | Questions | The rules alone | This file alone | The rules, and this file where the rules have no answer |

@@ -21,6 +21,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
 STYLES = ["plain", "chatty", "terse", "reworded", "casual-names", "free"]
 NO_LOOKUP = {"off-topic": 8, "not-in-graph": 10, "no-question": 6}
+# The batches written after the last training file was made (see LATE in train/render.py,
+# which keeps them out of every training file).
+LATE = ("b21", "b22", "b23")
 
 
 def words(text):
@@ -133,12 +136,15 @@ def main():
         if not parts:
             sys.exit(f"nothing is written for {only} yet under train/phrasings/")
     # The second draw (b16 on) goes after everything written for the first, so the lines
-    # of train/questions.jsonl that were there before it stay where they were.
-    paths = sorted(parts, key=lambda b: (b[0] == "b" and int(b[1:]) > 15, b))
+    # of train/questions.jsonl that were there before it stay where they were. The three
+    # late batches go last of all, for the same reason: they were written last. A question
+    # with no lookup that one of them shares with an earlier-written batch is then kept
+    # in that batch, as it was before they joined.
+    paths = sorted(parts, key=lambda b: (b[0] == "b" and int(b[1:]) > 15, b in LATE, b))
     if "--finished" in sys.argv:
         # Leave out the batches of the second draw that are still being written.
-        late = [b for b in paths if b[0] == "b" and int(b[1:]) > 15]
-        unfinished = [b for b in late if subprocess.run([sys.executable, __file__, "--batch", b], capture_output=True).returncode]
+        second = [b for b in paths if b[0] == "b" and int(b[1:]) > 15]
+        unfinished = [b for b in second if subprocess.run([sys.executable, __file__, "--batch", b], capture_output=True).returncode]
         paths = [b for b in paths if b not in unfinished]
         print(f"left out, not finished: {', '.join(unfinished) or 'none'}")
     for batch in paths:
