@@ -80,9 +80,11 @@ export interface Answered extends Lookup {
  *  Step 4 is measured, not reasoned (train/README.md). On 1,800 questions kept out of
  *  training and out of the rules' tuning the two differed on 104, each right on 50; with
  *  a word unread the model was right in 19 of 20 and the rules in none. A mistyped word
- *  is unread too, and there the rules are the better reader: on questions with typing
- *  errors in their words the model alone is right 81% of the time against the rules'
- *  90%, so a question the rules had to respell stays theirs.
+ *  is unread too, and there the rules are the better reader: on the dev questions with
+ *  typing errors in their words the model alone is right 86% of the time against the
+ *  rules' 95% (81% against 90% on the second test set's copy, whose totals are where
+ *  the need for this was first seen), so a question the rules had to respell stays
+ *  theirs.
  *
  *  `calls` and `result` are the answer's (the model's when no one answered: empty when it
  *  has no call or was not asked). Without a response this is the rules alone: `from` is

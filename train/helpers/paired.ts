@@ -15,9 +15,16 @@ const outcome = (kept: any, row: any) => {
   return score(row, calls, calls[0] ? runTuned(kg, calls[0]) : undefined).outcome;
 };
 const [A, B] = [a, b].map((f) => JSON.parse(readFileSync(f!, "utf8")));
-let both = 0, onlyA = 0, onlyB = 0, neither = 0;
+let both = 0, onlyA = 0, onlyB = 0, neither = 0, missing = 0;
 for (const row of rows) {
-  const [x, y] = [outcome(A, row) === "correct", outcome(B, row) === "correct"];
+  const [oa, ob] = [outcome(A, row), outcome(B, row)];
+  // A question one of the files has no answer for is left out and counted apart: it is not a wrong answer.
+  if (oa === "missing" || ob === "missing") { missing++; continue; }
+  const [x, y] = [oa === "correct", ob === "correct"];
   if (x && y) both++; else if (x) onlyA++; else if (y) onlyB++; else neither++;
 }
-console.log(`${rows.length} questions: both right ${both}, only A ${onlyA}, only B ${onlyB}, neither ${neither}`);
+console.log(`${rows.length - missing} questions: both right ${both}, only A ${onlyA}, only B ${onlyB}, neither ${neither}`);
+if (missing) {
+  console.error(`${missing} of the ${rows.length} questions have no kept answer in one of the two files and were left out. For the test split give the files ending .test.json.`);
+  process.exit(1);
+}

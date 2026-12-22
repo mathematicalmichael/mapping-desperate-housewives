@@ -154,7 +154,9 @@ Three signs were tried on the 104, and on the 48 such questions of dev, where th
 
 The second sign points one way on one set and the other way on the other, and was dropped.
 The first is kept: the model's reading comes first where the rules read nothing by a word.
-A mistyped word is unread too, and with typing errors in the words the model alone is right 81% of the time against the rules' 90%, so a question in which the rules saw a typing error stays theirs.
+A mistyped word is unread too, and with typing errors in the words the rules are the better reader: on dev's copy with such errors the model alone is right 85.5% of the time against the rules' 94.5%, and on the second test set's copy 81.1% against 89.8%.
+So a question in which the rules saw a typing error stays theirs.
+The need for this was first seen in the second test set's totals, which its log records.
 
 Correct / abstained / wrong for the reading shown first, and how many questions have the right answer in the other reading:
 

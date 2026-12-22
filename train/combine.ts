@@ -16,7 +16,11 @@
 //   A then R             the other way round
 //   R and A agree        an answer only where both answer and agree: otherwise none
 //   R unless A differs   as "R then A", but none where both answer and differ
+//   R then B             as "R then A", with the second model
 //   A and B agree        the two models only: an answer where they agree
+//   R then (A and B agree)
+//                        the rules' answer, and the models' where the rules have none
+//                        and the two models agree
 //   two of three         the answer two of R, A, B share; none where no two agree
 //   two of three, else R then A
 //                        the same, falling back to "R then A" where no two agree
@@ -45,7 +49,17 @@ interface Entry {
   scored: Scored;
 }
 const none = (row: Row): Entry => ({ res: undefined, scored: score(row, [], undefined) });
-const entry = (row: Row, calls: ToolCall[], res: Result | undefined): Entry => ({ res, scored: score(row, calls, res) });
+/** One source's answer to one question. An error's text may quote the question, so for a
+ *  held-out one only its id is given (as in mcp/eval/bench.ts). */
+const entry = (row: Row, calls: ToolCall[], run: (call: ToolCall) => Result): Entry => {
+  try {
+    const res = calls[0] ? run(calls[0]) : undefined;
+    return { res, scored: score(row, calls, res) };
+  } catch (err) {
+    if (row.split === "test") throw new Error(`scoring failed on the held-out question ${row.id}`);
+    throw err;
+  }
+};
 const has = (e: Entry) => !abstains(e.res);
 // Two results with no answer of the gold's type (a list where a ranking was asked for) are the same only
 // when the results themselves are.
@@ -58,8 +72,14 @@ const same = (a: Entry, b: Entry) =>
 const empty = (e: Entry) => e.scored.answer !== undefined && (e.scored.answer.ids ? e.scored.answer.ids.length === 0 : e.scored.answer.n === 0);
 
 const rules: Entry[] = selected.map((row) => {
-  const calls = routeByRules(kg, row.q);
-  return entry(row, calls, calls[0] ? callTool(kg, calls[0]) : undefined);
+  let calls: ToolCall[];
+  try {
+    calls = routeByRules(kg, row.q);
+  } catch (err) {
+    if (row.split === "test") throw new Error(`scoring failed on the held-out question ${row.id}`);
+    throw err;
+  }
+  return entry(row, calls, (call) => callTool(kg, call));
 });
 const models = args("--model").map((spec) => {
   const [name, file] = [spec.slice(0, spec.indexOf("=")), spec.slice(spec.indexOf("=") + 1)];
@@ -71,7 +91,7 @@ const models = args("--model").map((spec) => {
       // Named by its id: the wording of a held-out question is never printed.
       if (!r) throw new Error(`${file} has no answer for question ${row.id}`);
       const calls = r.function_calls.length ? r.function_calls : (r.suppressed_calls ?? []);
-      return entry(row, calls, calls[0] ? runTuned(kg, calls[0]) : undefined);
+      return entry(row, calls, (call) => runTuned(kg, call));
     }),
   };
 });

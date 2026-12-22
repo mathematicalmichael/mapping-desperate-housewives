@@ -121,11 +121,14 @@ export function prf(got: string[], want: string[]): { precision: number; recall:
 }
 
 /**
- * Two scored answers are the same: the same count, and the same people or relationships
- * in any order. As text, the same people in another order would read as two answers.
+ * Two scored answers are the same: the same count, and the same set of people or
+ * relationships, as `equalsGold` compares an answer with the gold: in any order, an id
+ * given twice counting once. As text, the same people in another order would read as two
+ * answers. Two results with no answer of the gold's type are "the same" here; a caller
+ * that means more by it looks at the results (train/combine.ts).
  */
 export function sameScored(a: Scored["answer"], b: Scored["answer"]): boolean {
-  const key = (x: Scored["answer"]) => JSON.stringify(x && { n: x.n, ids: x.ids && [...x.ids].sort() });
+  const key = (x: Scored["answer"]) => JSON.stringify(x && { n: x.n, ids: x.ids && [...new Set(x.ids)].sort() });
   return key(a) === key(b);
 }
 

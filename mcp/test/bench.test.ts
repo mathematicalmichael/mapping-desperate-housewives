@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { callTool } from "../src/core/index.ts";
 import type { Result } from "../src/core/index.ts";
-import { abstains, answerOf, emptyGold, equalsGold, prf, score, table, totals } from "../eval/score.ts";
+import { abstains, answerOf, emptyGold, equalsGold, prf, sameScored, score, table, totals } from "../eval/score.ts";
 import { loadFromDisk } from "../src/node/disk.ts";
 import { fixture } from "./fixture.ts";
 
@@ -137,6 +137,28 @@ describe("correct, abstained or wrong", () => {
     ]);
     expect(emptyGold({ type: "count", n: 0 })).toBe(true);
     expect(emptyGold({ type: "top", ids: ["a"], n: 0 })).toBe(false);
+  });
+});
+
+describe("two scored answers are the same", () => {
+  test("the same people in another order, or with one given twice", () => {
+    expect(sameScored({ ids: ["a", "b", "c"] }, { ids: ["c", "a", "b"] })).toBe(true);
+    expect(sameScored({ ids: ["a", "b"] }, { ids: ["b", "a", "b"] })).toBe(true);
+    expect(sameScored({ ids: ["a", "b"], n: 2 }, { ids: ["b", "a"], n: 2 })).toBe(true);
+  });
+  test("other people, another number, or a set against a number are not", () => {
+    expect(sameScored({ ids: ["a", "b"] }, { ids: ["a", "c"] })).toBe(false);
+    expect(sameScored({ ids: ["a", "b"] }, { ids: ["a"] })).toBe(false);
+    expect(sameScored({ n: 2 }, { n: 3 })).toBe(false);
+    expect(sameScored({ ids: ["a", "b"], n: 2 }, { ids: ["a", "b"], n: 3 })).toBe(false);
+    expect(sameScored({ ids: ["a", "b"] }, { n: 2 })).toBe(false);
+    expect(sameScored({ ids: [] }, undefined)).toBe(false);
+  });
+  test("it goes with the scorer: two answers that both equal the gold are the same", () => {
+    const gold = { type: "people" as const, ids: ["a", "b"] };
+    const [x, y] = [{ ids: ["b", "a"] }, { ids: ["a", "b", "a"] }];
+    expect(equalsGold(x, gold) && equalsGold(y, gold)).toBe(true);
+    expect(sameScored(x, y)).toBe(true);
   });
 });
 

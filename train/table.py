@@ -13,8 +13,12 @@ every row is against the same rules. The columns:
                  how many the model made none on
   correct, abstained, wrong
                  the model alone on the 960 written dev questions, in percent
-  +rules         the rules first and the model only where the rules abstain: correct and
-                 wrong in percent (the rules alone are the first row)
+  +rules         the "rules>tuned" rows of train/bench.ts: correct and wrong in percent
+                 (the rules alone are the first row). Up to v0.2.0 that was the rules
+                 first and the model only where the rules abstain; since v0.3.0 it is the
+                 reading the Ask panel shows first, which is the model's on some questions
+                 both answer. Files scored before and after are not to be mixed in one table:
+                 train/helpers/rescore.sh scores every model again with one bench.ts
   agree          of the dev questions both answer, the share on which they give the same
   words, names   the same dev questions with typing errors (eval/typos.py): two ordinary
                  words misspelt, or one word of a name. Correct and wrong in percent, for

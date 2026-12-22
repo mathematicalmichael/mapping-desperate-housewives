@@ -123,6 +123,9 @@ const entry = (row: Row, calls: ToolCall[], res: Result | undefined): Entry => (
 /** The model's calls: a withheld call is taken when it is all there is (modelCalls in
  *  mcp/src/core/model.ts, which the Ask panel goes by too). */
 const callsOf = (r: Withheld): ToolCall[] => modelCalls(r);
+/** A call as text with its arguments in one order, so that two models that wrote the
+ *  same call with its arguments in another order are seen to agree. */
+const canon = (x: unknown): string => JSON.stringify(x, (_k, v) => (v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => a.localeCompare(b))) : v));
 
 const second = arg("--agree") ? (JSON.parse(readFileSync(arg("--agree")!, "utf8")) as Record<string, Withheld>) : undefined;
 const tuned: Entry[] = [];
@@ -139,12 +142,18 @@ for (const row of selected) {
   if (!r.function_calls.length && r.suppressed_calls?.length) withheld++;
   if (r.success === false) failed++;
   let mine = callsOf(r);
-  if (second && JSON.stringify(mine[0]) !== JSON.stringify(callsOf(second[row.q] ?? { function_calls: [] })[0])) mine = [];
-  tuned.push(entry(row, mine, mine[0] ? runTuned(kg, mine[0]) : undefined));
-  const answered = rulesThenModel(kg, row.q, { function_calls: mine });
-  rules.push(entry(row, answered.rules.calls, answered.rules.result));
-  rulesThenTuned.push(entry(row, answered.calls, answered.result));
-  if (answered.other) readings.push({ row, first: score(row, answered.calls, answered.result), other: score(row, answered.other.calls, answered.other.result), modelFirst: answered.from === "model" });
+  if (second && canon(mine[0]) !== canon(callsOf(second[row.q] ?? { function_calls: [] })[0])) mine = [];
+  try {
+    tuned.push(entry(row, mine, mine[0] ? runTuned(kg, mine[0]) : undefined));
+    const answered = rulesThenModel(kg, row.q, { function_calls: mine });
+    rules.push(entry(row, answered.rules.calls, answered.rules.result));
+    rulesThenTuned.push(entry(row, answered.calls, answered.result));
+    if (answered.other) readings.push({ row, first: score(row, answered.calls, answered.result), other: score(row, answered.other.calls, answered.other.result), modelFirst: answered.from === "model" });
+  } catch (err) {
+    // An error's text may quote the question (as in mcp/eval/bench.ts).
+    if (heldOut(row)) throw new Error(`scoring failed on the held-out question ${row.id}`);
+    throw err;
+  }
 }
 const first = (a: Entry[], b: Entry[]) => a.map((e, i) => (abstains(e.res) ? b[i]! : e));
 const ways: [string, Entry[]][] = rulesOnly ? [["rules", rules]] : [["tuned", tuned], ["rules", rules], ["rules>tuned", rulesThenTuned], ["tuned>rules", first(tuned, rules)]];
