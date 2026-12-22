@@ -6,7 +6,9 @@ It has been scored three times, counts have been made from its kept answers with
 ## Why a second one
 
 `eval/README.md` says to look at the test split only as numbers, and that once someone has read its questions while changing the system the numbers stop meaning what they say.
-Nobody read them.
+Nobody read them to tune by, but eight of the 768 (640 written and 128 stock templates) were seen.
+On 20 December 2026, before the set was first scored, the session that had it written checked the writers' work and so saw four stock templates (in a sample and a diff of the forms), three of the first thirty rows of one writer's file, and one reviewer's correction; one of the three rows was printed once more on 21 December, in the log of a scoring job.
+That was found on 22 December by searching every session's transcript for the wording of each test question; the search printed counts and no question.
 But the totals were looked at many times: the rules were scored on the test split at 32 commits while they were being tuned, 12 model files were scored on it, and the choice of the model file to ship was made with its totals in view.
 Each decision taken with a test score in view leans a little towards what does well on those 640 questions, so after many of them the score on those questions is somewhat higher than it would be on new ones.
 How much cannot be found out from the same questions.

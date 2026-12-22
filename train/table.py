@@ -24,8 +24,11 @@ every row is against the same rules. The columns:
                  words misspelt, or one word of a name. Correct and wrong in percent, for
                  the model alone and for the "rules>tuned" row (see +rules)
   unseen         written questions of the second draw of training forms (train/fresh.py),
-                 which no model in the table trained on and no rule was fitted to: the
-                 model alone, and the "rules>tuned" row (see +rules)
+                 which no rule was fitted to: the model alone, and the "rules>tuned" row
+                 (see +rules). A model trained on the first draw alone has seen none of
+                 them; one whose training file holds batches of the later draws
+                 (closed-p40*) trained on part of them, and for it "kept back" is the
+                 column to read
   kept back      the two batches of the second draw (b16, b17) that are in no training file
                  at all, so that a model trained on the later draws can be scored on them
   swapped        seen and held again, with every name in the question changed to one from
