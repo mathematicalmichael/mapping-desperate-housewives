@@ -5,7 +5,7 @@ import { loadFromDisk } from "../../mcp/src/node/disk.ts";
 import { abstains, sameScored, score } from "../../mcp/eval/score.ts";
 import { runTuned } from "../tuned.ts";
 const [file, answers, nShow] = [process.argv[2]!, process.argv[3]!, Number(process.argv[4] ?? 20)];
-const rows = readFileSync(file, "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l)).filter((r: any) => r.style !== "template");
+const rows = readFileSync(file, "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l)).filter((r: any) => r.style !== "template" && r.split !== "test"); // held-out questions are left out: their wording is never printed
 const kept = JSON.parse(readFileSync(answers, "utf8"));
 const kg = loadFromDisk();
 const hits: any[] = [];

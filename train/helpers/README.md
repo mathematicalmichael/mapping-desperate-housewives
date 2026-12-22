@@ -21,3 +21,6 @@ They read and write under `train/out/`, which is not tracked.
 | `try_cact.ts` | `try_cact.ts MODEL.cact TOOLS.json "question"…`: loads a model file in the browser's engine and prints what it does with each question |
 | `silent.ts` | how often the rules answer a message that should get no lookup |
 | `verify_merge.sh` | merges `origin/typos` and runs every check a rules step was held to |
+
+`rows.ts`, `agreed.ts` and `flag_examples.ts` print the wording of questions, so they leave the test split out of whatever file they are given.
+`rows.ts` says on standard error how many it left out.
