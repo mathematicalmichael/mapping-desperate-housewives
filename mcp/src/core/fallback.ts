@@ -60,8 +60,8 @@ export interface Answered extends Lookup {
    *  the one who asked to switch to. */
   other?: Lookup & { from: "rules" | "model" };
   /** Why the model's reading comes first where the two differ: the words of the question
-   *  the rules read nothing by, or that the two chose different lookups. */
-  because?: { unread: string[] } | { lookups: [rules: string, model: string] };
+   *  the rules read nothing by. */
+  unread?: string[];
 }
 
 /** Answer a question by the rules and by the model, and say which reading comes first.
@@ -74,13 +74,15 @@ export interface Answered extends Lookup {
  *     `agreed` says the model read it the same way.
  *  4. Where they say different things, one is the answer and the other is `other`. The
  *     rules come first, unless they read nothing by some word of the question
- *     (`wordsNotRead`) or the model chose another lookup than they did: then the model
- *     does, and `because` says which.
+ *     (`wordsNotRead`) and saw no typing error in it: then the model does, and `unread`
+ *     has the words.
  *
- *  Step 4 is measured, not reasoned: on 1,800 questions kept out of training and out of
- *  the rules' tuning, the two differed on 104, each right on 50. With a word unread the
- *  model was right in 19 of 20 and the rules in none; with another lookup, in 19 of 23
- *  against 3 (train/README.md).
+ *  Step 4 is measured, not reasoned (train/README.md). On 1,800 questions kept out of
+ *  training and out of the rules' tuning the two differed on 104, each right on 50; with
+ *  a word unread the model was right in 19 of 20 and the rules in none. A mistyped word
+ *  is unread too, and there the rules are the better reader: on questions with typing
+ *  errors in their words the model alone is right 81% of the time against the rules'
+ *  90%, so a question the rules had to respell stays theirs.
  *
  *  `calls` and `result` are the answer's (the model's when no one answered: empty when it
  *  has no call or was not asked). Without a response this is the rules alone: `from` is
@@ -95,7 +97,7 @@ export function rulesThenModel(kg: KnowledgeGraph, question: string, response?: 
   if (abstains(model.result)) return { from: "rules", ...rules, rules };
   if (sameAnswer(rules.result!, model.result!)) return { from: "rules", ...rules, rules, agreed: true };
   const unread = wordsNotRead(kg, question);
-  const lookups: [string, string] = [calls[0]!.name, call!.name];
-  if (!unread.length && lookups[0] === lookups[1]) return { from: "rules", ...rules, rules, other: { from: "model", ...model } };
-  return { from: "model", ...model, rules, other: { from: "rules", ...rules }, because: unread.length ? { unread } : { lookups } };
+  const mistyped = !!(calls[0]!.respelt?.length || calls[0]!.unread?.length);
+  if (!unread.length || mistyped) return { from: "rules", ...rules, rules, other: { from: "model", ...model } };
+  return { from: "model", ...model, rules, other: { from: "rules", ...rules }, unread };
 }

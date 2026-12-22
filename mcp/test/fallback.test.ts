@@ -49,7 +49,7 @@ describe("the rules first, and the model where the rules have no answer", () => 
     const a = rulesThenModel(kg, READ, { function_calls: [taught] });
     expect(a.from).toBe("rules");
     expect(a.agreed).toBeUndefined();
-    expect(a.because).toBeUndefined();
+    expect(a.unread).toBeUndefined();
     expect(a.other).toEqual({ from: "model", calls: [taught], result: callTool(kg, taught) });
   });
 
@@ -62,17 +62,21 @@ describe("the rules first, and the model where the rules have no answer", () => 
     const a = rulesThenModel(kg, q, { function_calls: [taught] });
     expect(a.from).toBe("model");
     expect(a.calls).toEqual([taught]);
-    expect(a.because).toEqual({ unread: ["shot"] });
+    expect(a.unread).toEqual(["shot"]);
     expect(a.other).toEqual({ from: "rules", calls: rules, result: callTool(kg, rules[0]!) });
     expect(a.rules).toEqual({ calls: rules, result: callTool(kg, rules[0]!) });
   });
 
-  test("both answer and differ, and the model chose another lookup: the model's reading first, and why", () => {
-    const taught = call("follow_relationships", { start: "Fay Brook", steps: "victims" });
-    const a = rulesThenModel(kg, READ, { function_calls: [taught] });
-    expect(a.from).toBe("model");
-    expect(a.because).toEqual({ lookups: ["relationships_of", "follow_relationships"] });
-    expect(a.other!.from).toBe("rules");
+  test("another lookup is no reason to put the model first, and nor is an unread word in a question the rules had to respell", () => {
+    const other = call("follow_relationships", { start: "Fay Brook", steps: "victims" });
+    expect(rulesThenModel(kg, READ, { function_calls: [other] }).from).toBe("rules");
+    // "husbnd" is respelt, so "shot" is not taken for a word the rules should have read.
+    const q = "Ada Vale's husbnd, who shot him";
+    expect(routeByRules(kg, q)[0]!.respelt).toEqual([{ typed: "husbnd", read: "husband" }]);
+    const a = rulesThenModel(kg, q, { function_calls: [call("follow_relationships", { start: "Ada Vale", steps: "husband, killed by" })] });
+    expect(a.from).toBe("rules");
+    expect(a.other!.from).toBe("model");
+    expect(a.unread).toBeUndefined();
   });
 
   test("the same answer is the same people, the same number, or the same relationships, as either result is shown", () => {

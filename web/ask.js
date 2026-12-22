@@ -4698,10 +4698,10 @@
     if (sameAnswer(rules.result, model.result))
       return { from: "rules", ...rules, rules, agreed: true };
     const unread = wordsNotRead(kg, question);
-    const lookups = [calls[0].name, call.name];
-    if (!unread.length && lookups[0] === lookups[1])
+    const mistyped = !!(calls[0].respelt?.length || calls[0].unread?.length);
+    if (!unread.length || mistyped)
       return { from: "rules", ...rules, rules, other: { from: "model", ...model } };
-    return { from: "model", ...model, rules, other: { from: "rules", ...rules }, because: unread.length ? { unread } : { lookups } };
+    return { from: "model", ...model, rules, other: { from: "rules", ...rules }, unread };
   }
   // src/core/render.ts
   function seasonRange(seasons) {
@@ -5014,7 +5014,7 @@
           const shown = read.from === "model" ? [{ call: read.calls[0], result: read.result }] : answers;
           source = read.from === "model" ? { via: "model", ms, alone: !read.other } : { via: "rules", ms, ...read.other ? {} : { model: read.agreed ? "same" : "none" } };
           if (read.other) {
-            const why = !read.because ? undefined : "unread" in read.because ? `The lookup rules read nothing by ${read.because.unread.map((w) => `“${w}”`).join(", ")}.` : "The lookup rules took it for another kind of lookup.";
+            const why = read.unread && `The lookup rules read nothing by ${read.unread.map((w) => `“${w}”`).join(", ")}.`;
             other = { via: read.other.from, answers: read.other.calls.slice(0, 1).map((call) => ({ call, result: read.other.result })), ms, first: read.from === "model" ? "model" : "rules", why };
           }
           answers = shown;

@@ -371,9 +371,7 @@ async function ask(question: string) {
         const shown: Answer[] = read.from === "model" ? [{ call: read.calls[0]!, result: read.result! }] : answers;
         source = read.from === "model" ? { via: "model", ms, alone: !read.other } : { via: "rules", ms, ...(read.other ? {} : { model: read.agreed ? "same" as const : "none" as const }) };
         if (read.other) {
-          const why = !read.because ? undefined
-            : "unread" in read.because ? `The lookup rules read nothing by ${read.because.unread.map((w) => `“${w}”`).join(", ")}.`
-            : "The lookup rules took it for another kind of lookup.";
+          const why = read.unread && `The lookup rules read nothing by ${read.unread.map((w) => `“${w}”`).join(", ")}.`;
           other = { via: read.other.from, answers: read.other.calls.slice(0, 1).map((call) => ({ call, result: read.other!.result! })), ms, first: read.from === "model" ? "model" : "rules", why };
         }
         answers = shown;
