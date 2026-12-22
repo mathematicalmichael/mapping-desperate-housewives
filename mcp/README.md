@@ -644,7 +644,7 @@ The hard splits are chatty, misspelt, or name two people while asking about one.
 `hard-test` was first scored once, after all tuning, on the graph before its review (19, 7 and 23); it was scored again on this graph after the routing learned direction, without tuning on its failures.
 On 22 December 2026 its failures were read too, in a check of the scoring scripts, so no split of this set is a held-out measure any more: that is [`../eval/test2/`](../eval/test2/README.md).
 No rule has been changed for a `hard-test` failure.
-The sets are small: read a difference of one or two questions as noise, and the four-question gain on `hard-test` as real but not precise.
+The sets are small: read a difference of one or two questions as noise, and the five-question gain on `hard-test` as real but not precise.
 
 On 20 December the table read 33, 18, 31 and 19 for the rules on the first four splits, and 33, 20, 31 and 23 for the hybrid.
 One case in each has changed since, with rules changes that were checked on the benchmark below and not on this set, which nothing ran:
@@ -669,7 +669,7 @@ A possessive at the very start of a question is a strong sign that the word is a
 It also gains nothing there, since none of those questions opens with a misspelt possessive; its one gain is the `forms` case that was written for it.
 The measurement shows no cost; it is too small to show there is none.
 
-What still fails for the rules and the hybrid alike: "has brie ever fought with her son andrew" (the misspelt name is not recognised, so only Andrew is read), "whats the deal with orsen and bree" ("orsen" is taken for Maxine Rosen), "marry alice young" (read as a question about marriage), "any weddings in season 4" (see above), and "that Applewhite woman" (a surname shared by three characters goes to the best connected, which is now Caleb).
+What still fails for the rules and the hybrid alike: "has brie ever fought with her son andrew" (the misspelt name is not recognised, so only Andrew is read), "whats the deal with orsen and bree" ("orsen" is taken for Maxine Rosen), "marry alice young" (read as a question about marriage), "any weddings in season 4" (see above), the `test` question about someone's rivals (its case is out of date, as said above), and "that Applewhite woman" (a surname shared by three characters goes to the best connected, which is now Caleb).
 
 Needle's responses are cached in `eval/.cache` per set of tool definitions, so changing the routing code and re-scoring takes a second.
 
@@ -752,7 +752,7 @@ src/needle/    wrapper over the Cactus WebAssembly engine
 src/web/       Ask panel and its worker (bundled into ../web/)
 scripts/       build.ts (bundles), vendor.sh (model download and checksums)
 test/          unit tests on an invented graph, plus a few stable facts of the real one
-eval/          cases.json and run.ts (was the question read as the right lookup);
+eval/          cases.json, cases.ts and run.ts (was the question read as the right lookup);
                bench.ts and score.ts (was the answer right), needle.ts and
                needle-worker.ts (the model, cached, several at once)
 ```

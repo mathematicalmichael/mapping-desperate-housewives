@@ -101,7 +101,11 @@ for (const held of [false, true]) cache.set(held, existsSync(fileOf(held)) ? JSO
 const heldOut = (row: Row) => row.split === HELD_OUT;
 
 const missing = rulesOnly ? [] : selected.filter((r) => !cache.get(heldOut(r))![r.q]);
-if (missing.length && answers) throw new Error(`${answers} has no answer for ${missing.length} of these questions`);
+if (missing.length && answers) {
+  // The file named is the one read: for held-out questions, the one beside it ending .test.json.
+  const files = [...new Set(missing.map((r) => fileOf(heldOut(r))))];
+  throw new Error(`${files.join(" and ")} ${files.length === 1 ? "has" : "have"} no answer for ${missing.length} of these questions`);
+}
 if (missing.length) {
   const n = Math.max(1, Math.min(jobs, Math.ceil(missing.length / 20)));
   console.error(`Asking the model ${missing.length} questions in ${n} process${n === 1 ? "" : "es"}…`);

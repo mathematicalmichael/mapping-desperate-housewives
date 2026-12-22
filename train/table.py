@@ -22,10 +22,10 @@ every row is against the same rules. The columns:
   agree          of the dev questions both answer, the share on which they give the same
   words, names   the same dev questions with typing errors (eval/typos.py): two ordinary
                  words misspelt, or one word of a name. Correct and wrong in percent, for
-                 the model alone and for the rules first with the model where they abstain
+                 the model alone and for the "rules>tuned" row (see +rules)
   unseen         written questions of the second draw of training forms (train/fresh.py),
                  which no model in the table trained on and no rule was fitted to: the
-                 model alone, and the rules first with the model where they abstain
+                 model alone, and the "rules>tuned" row (see +rules)
   kept back      the two batches of the second draw (b16, b17) that are in no training file
                  at all, so that a model trained on the later draws can be scored on them
   swapped        seen and held again, with every name in the question changed to one from
