@@ -57,7 +57,7 @@ by style
 
 test, written questions both answer: 144. Same answer: 132, of which correct 131. Different answers: 12, the model right in 5, the rules right in 7.
 
-The model's answers are kept in /teamspace/studios/this_studio/.herdr/worktrees/mapping-desperate-housewives/test2/train/out/cache/26gsyeodc6dvs.json.
+The model's answers are kept in train/out/cache/26gsyeodc6dvs.json.
 
 The engine withheld the call on 0 questions (taken anyway), and failed on 0.
 The test split is held out: only its totals are shown.

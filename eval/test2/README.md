@@ -1,11 +1,14 @@
 # The second test set
 
-320 forms and 1,600 written questions that nothing has been tuned against, to replace the `test` split of the first set as the held-out measure.
+320 forms and 1,600 written questions that nobody tuning the rules, the training data or the model has read, to replace the `test` split of the first set as the held-out measure.
+It has been scored three times, counts have been made from its kept answers without a scoring, and one change was prompted by its totals: the log below has each of them.
 
 ## Why a second one
 
 `eval/README.md` says to look at the test split only as numbers, and that once someone has read its questions while changing the system the numbers stop meaning what they say.
-Nobody read them.
+Nobody read them to tune by, but eight of the 768 (640 written and 128 stock templates) were seen.
+On 20 December 2026, before the set was first scored, the session that had it written checked the writers' work and so saw four stock templates (in a sample and a diff of the forms), three of the first thirty rows of one writer's file, and one reviewer's correction; one of the three rows was printed once more on 21 December, in the log of a scoring job.
+That was found on 22 December by searching every session's transcript for the wording of each test question; the search printed counts and no question.
 But the totals were looked at many times: the rules were scored on the test split at 32 commits while they were being tuned, 12 model files were scored on it, and the choice of the model file to ship was made with its totals in view.
 Each decision taken with a test score in view leans a little towards what does well on those 640 questions, so after many of them the score on those questions is somewhat higher than it would be on new ones.
 How much cannot be found out from the same questions.
@@ -80,6 +83,11 @@ The forms are kept as drawn; these are things to know when reading the scores.
 The rules as on `main` at `a433371` (unchanged since `v0.2.0`) and the model file in `web/model/` (sha256 `3558b300…`), scored once, on 21 December 2026.
 Figures are correct / abstained / wrong, in per cent, on the written questions (the template question of each form is left out, as everywhere).
 The files the figures are read from are in `scores/`; they hold totals only.
+One line of them is not what the scorer prints today.
+"Same answer" and "Different answers" were counted, when these files were written, by a rule that called two results the same whenever neither held an answer of the right answer's type; since 22 December 2026 such a pair is the same only if the two results are equal to the letter or show the same thing (`sameReading` in `mcp/eval/score.ts`).
+A count from the kept answers, with nothing scored, says what that moves here: "Same answer" would be lower by 1 on the set (1,441 to 1,440), by 2 on its copy with typing errors in words, by 1 on the copy with typing errors in names, and by none on the second wording.
+No correct, abstained or wrong figure depends on it, and nor do the "Two readings" columns below, which are the panel's count.
+The rest is what `train/bench.ts` printed, but for the line of each that says where the model's answers are kept, the third from its end: in the first scoring's files the place on the scoring machine was shortened to the place from the repository's root, and in the two folders of later scorings the line was written by hand.
 
 | Questions | The rules alone | The model alone | The rules, and the model where the rules have no answer |
 | --- | --- | --- | --- |
@@ -179,7 +187,7 @@ Every row is `test`, so the scorers print totals for it and never a question, a 
 
 - Tune on the first set's `dev` split, never on this.
 - Score it rarely, for a state that is to be shipped or compared, and write down each time it is scored and why, in the table below.
-- Nobody who changes the rules, the training data or the model opens `phrasings/`, `questions*.jsonl` or `parts/` here.
+- Nobody who changes the rules, the training data or the model opens `phrasings/`, `questions*.jsonl` or `parts/` here, nor `forms.jsonl` and `batches/` (a form's template is its question in stock words), nor a file ending `.test.json` in which a scorer keeps a model's answers (its keys are the questions).
 - The training forms stay apart from it: `train/build_forms.py` leaves its forms out of any later draw, and `train/assemble.py` refuses a training question that is one of its questions.
 
 | When | What was scored | Why |
@@ -187,3 +195,4 @@ Every row is `test`, so the scorers print totals for it and never a question, a 
 | 21 Dec 2026, 8:37 PM to 10:29 PM New York time | The rules at `a433371` and the model in `web/model/`: alone and together, on the set, its two copies with typing errors, its parts, and the second wording. One run of `SET=test2 train/helpers/test_score.sh shipped`; totals in `scores/`. | The first scoring: what `v0.2.0` scores on questions nothing was tuned against. No change to the rules, the training data or the model followed from it. |
 | 22 Dec 2026, 12:40 AM New York time | The rules at `6ce7e0d` with the model's answers as kept from the first scoring: the same sets, and which reading the panel shows first. Totals in `scores/beside-the-rules-first-try/`. | To confirm a rule for which reading comes first that had been chosen on the kept-back and late questions: the model's where the rules read nothing by a word, or where the model chose another lookup. This set: 96.3 / 0.0 / 3.8. Two things followed. The copy with typing errors in words fell from 93.4% to 91.3%, so a guard was added (a question the rules had to respell stays theirs) and checked on dev's copies with typing errors. And "another lookup" was dropped, because it pointed the other way on dev. Both changes were decided on dev and the kept-back questions, but the first was prompted by this set's totals. |
 | 22 Dec 2026, 1:11 AM New York time | The rules at `66cc14c`, the same way. Totals in `scores/beside-the-rules/`. | The rule as it ships: the model's reading first only where the rules read nothing by a word and saw no typing error. This set: 96.1 / 0.0 / 3.9. Nothing was changed after it. |
+| 22 Dec 2026, 2:15 PM and 2:27 PM New York time | Not a scoring, but a small count of an outcome. From the kept answers, the questions the rules and the model both answer where neither result holds an answer of the right answer's type, which are questions both answer wrongly; of those, the ones where the two results show different things; and of those, the ones where the two results are equal to the letter: 6, 1 and 0 on the set; 7, 2 and 0 and 6, 1 and 0 on its copies with typing errors; 1, 0 and 0 on the second wording. | A change to how the scorers tell "the same answer" (see above) could move one line of the files in `scores/`; this says by how much, without a scoring. No row was shown. Nothing was changed after it. |

@@ -628,21 +628,30 @@ bun eval/run.ts --split hard-dev --mode hybrid --verbose
 bun eval/run.ts --tools my-tools.json         # try other tool definitions on Needle
 ```
 
-Results on 2026-12-20, against the reviewed graph (228 characters, 558 relationships):
+Results on 2026-12-22, against the reviewed graph (228 characters, 558 relationships):
 
 | Split | Questions | Rules | Needle alone | Hybrid |
 | --- | --- | --- | --- | --- |
-| `dev` (tuned on) | 33 | 33 | 20 | 33 |
-| `hard-dev` (tuned on) | 22 | 18 | 5 | 20 |
-| `test` (held out) | 32 | 31 | 15 | 31 |
-| `hard-test` (held out) | 24 | 19 | 7 | 23 |
+| `dev` (tuned on) | 33 | 32 | 20 | 32 |
+| `hard-dev` (tuned on) | 22 | 17 | 5 | 19 |
+| `test` (held out at first, read since) | 32 | 30 | 15 | 30 |
+| `hard-test` (held out until 22 December 2026) | 24 | 18 | 7 | 23 |
 | `answers` | 22 | 22 | 2 | 22 |
 | `forms` | 28 | 28 | 0 | 28 |
 
 The hard splits are chatty, misspelt, or name two people while asking about one.
 `test` was scored once before its failures were read and has informed fixes since.
-`hard-test` was first scored once, after all tuning, on the graph before its review (19, 7 and 23, as here); it has been scored again on this graph after the routing learned direction, without tuning on its failures.
-The sets are small: read a difference of one or two questions as noise, and the four-question gain on `hard-test` as real but not precise.
+`hard-test` was first scored once, after all tuning, on the graph before its review (19, 7 and 23); it was scored again on this graph after the routing learned direction, without tuning on its failures.
+On 22 December 2026 its failures were read too, in a check of the scoring scripts, so no split of this set is a held-out measure any more: that is [`../eval/test2/`](../eval/test2/README.md).
+No rule has been changed for a `hard-test` failure.
+The sets are small: read a difference of one or two questions as noise, and the five-question gain on `hard-test` as real but not precise.
+
+On 20 December the table read 33, 18, 31 and 19 for the rules on the first four splits, and 33, 20, 31 and 23 for the hybrid.
+One case in each has changed since, with rules changes that were checked on the benchmark below and not on this set, which nothing ran:
+a misspelt first name in a `dev` question is now taken for another character's surname, and a misspelt surname in a `hard-test` question is no longer respelt (two faults);
+a `hard-dev` question about weddings in one season is now answered with that season's marriages where the case expects a text search (a judgement);
+and a `test` question about someone's rivals is now read as the kind "rival" where the case expects every kind of enmity (a deliberate change, and the case is out of date).
+`test/cases.test.ts` now holds the rules' count for each split, so that the next change is noticed when it is made.
 
 The `answers` split checks who comes back as well as how the question was read: "Susan's mom" must include Sophie and not Julie, "who does Lynette work for" her bosses and not her nanny, "Porter's siblings" the four that are only inferred, "find all the affairs" people from every season.
 It was written alongside the code it tests, so it is a regression suite, not a measure.
@@ -660,7 +669,7 @@ A possessive at the very start of a question is a strong sign that the word is a
 It also gains nothing there, since none of those questions opens with a misspelt possessive; its one gain is the `forms` case that was written for it.
 The measurement shows no cost; it is too small to show there is none.
 
-What still fails for the rules and the hybrid alike: "has brie ever fought with her son andrew" (the misspelt name is not recognised, so only Andrew is read), "marry alice young" (read as a question about marriage), and "that Applewhite woman" (a surname shared by three characters goes to the best connected, which is now Caleb).
+What still fails for the rules and the hybrid alike: "has brie ever fought with her son andrew" (the misspelt name is not recognised, so only Andrew is read), "whats the deal with orsen and bree" ("orsen" is taken for Maxine Rosen), "marry alice young" (read as a question about marriage), "any weddings in season 4" (see above), the `test` question about someone's rivals (its case is out of date, as said above), and "that Applewhite woman" (a surname shared by three characters goes to the best connected, which is now Caleb).
 
 Needle's responses are cached in `eval/.cache` per set of tool definitions, so changing the routing code and re-scoring takes a second.
 
@@ -743,7 +752,7 @@ src/needle/    wrapper over the Cactus WebAssembly engine
 src/web/       Ask panel and its worker (bundled into ../web/)
 scripts/       build.ts (bundles), vendor.sh (model download and checksums)
 test/          unit tests on an invented graph, plus a few stable facts of the real one
-eval/          cases.json and run.ts (was the question read as the right lookup);
+eval/          cases.json, cases.ts and run.ts (was the question read as the right lookup);
                bench.ts and score.ts (was the answer right), needle.ts and
                needle-worker.ts (the model, cached, several at once)
 ```

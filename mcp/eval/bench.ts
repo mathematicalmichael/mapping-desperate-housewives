@@ -32,7 +32,7 @@ import { callTool, needleTools, routeByRules, routeWithModel } from "../src/core
 import type { KnowledgeGraph, Result, ToolCall } from "../src/core/index.ts";
 import { loadFromDisk, REPO_ROOT } from "../src/node/disk.ts";
 import { needleAsker } from "./needle.ts";
-import { score, table, totals, totalsBy, type Answer, type Gold, type Row, type Scored, type Totals } from "./score.ts";
+import { parseRows, score, table, totals, totalsBy, type Answer, type Gold, type Row, type Scored, type Totals } from "./score.ts";
 
 const HELD_OUT = "test";
 const heldOut = (row: Row) => row.split === HELD_OUT;
@@ -47,10 +47,9 @@ const verbose = process.argv.includes("--verbose");
 const jsonFile = arg("--json");
 const questionsFile = arg("--questions") ?? resolve(REPO_ROOT, "eval/questions.jsonl");
 
-const rows: Row[] = readFileSync(questionsFile, "utf8").split("\n").filter((l) => l.trim()).map((l, i) => {
-  const r = JSON.parse(l) as Row;
-  // Say which line, not what is on it: it may be a held-out question.
-  if (!r.id || !r.q || !r.gold?.type || !Array.isArray(r.tools) || !r.split || !r.family || !r.style) throw new Error(`${questionsFile}, line ${i + 1}: not a question row`);
+const rows: Row[] = parseRows(readFileSync(questionsFile, "utf8"), questionsFile).map((r, i) => {
+  // Say which row, not what is in it: it may be a held-out question.
+  if (!r.id || !r.q || !r.gold?.type || !Array.isArray(r.tools) || !r.split || !r.family || !r.style) throw new Error(`${questionsFile}, row ${i + 1}: not a question row`);
   return r;
 });
 const selected = rows.filter((r) => (split === "all" || r.split === split) && (!families || families.includes(r.family)) && (!styles || styles.includes(r.style)));

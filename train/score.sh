@@ -8,7 +8,9 @@
 # spans, closed-typos, closed-n50, ...), and with the closed one's if it carries none. An adapter with no model file beside it is built first. Writes
 # train/out/fit.NAME.txt, train/out/bench.NAME.dev.txt and the same for the dev questions
 # with typing errors (bench.NAME.typos-words.dev.txt, .typos-names.), and keeps the answers
-# in train/out/cache/. No GPU is needed; on a machine with many cores, as a job:
+# in train/out/cache/. If train/out/fresh.kept.jsonl is there (python3 train/fresh.py kept:
+# the written questions kept out of every training file) it is scored too, into
+# bench.NAME.kept.dev.txt. No GPU is needed; on a machine with many cores, as a job:
 #   lightning job run --machine CPU_X_16 --reuse-snapshot=false score-1 \
 #     "cd mapping-desperate-housewives && ./train/score.sh closed-e12 closed-e12-r64"
 # ONLY=swap runs just the fit on the name-swapped copies. The test split is never scored here.

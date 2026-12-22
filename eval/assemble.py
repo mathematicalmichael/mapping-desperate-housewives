@@ -1,6 +1,7 @@
 """Check the written questions and join them to their forms.
 
     python3 eval/assemble.py            # check eval/phrasings/*.jsonl, write eval/questions.jsonl
+                                        # (nothing is written while there is a problem)
     python3 eval/assemble.py --check    # check only; exit 1 on any problem
     python3 eval/assemble.py --set test2 [--check]    # the same for the second test set, eval/test2/
     python3 eval/assemble.py --set test2 --by sonnet  # a second wording of the same forms by other
@@ -57,7 +58,7 @@ def problems(forms, written):
                 found.append((f["id"], style, "missing"))
     by_q = {}
     for (fid, style), q in seen.items():
-        by_q.setdefault(q.lower(), []).append(f"{fid}/{style}")
+        by_q.setdefault(flat(q), []).append(f"{fid}/{style}")
     for q, where in by_q.items():
         if len({w.split("/")[0] for w in where}) > 1:
             found.append((where[0], "", f"same question as {', '.join(where[1:])}"))
@@ -112,6 +113,10 @@ def main():
         print(f"{same} are word for word the set's own question for that form and style; {anywhere} are word for word some question of the set")
     if "--check" in sys.argv:
         sys.exit(1 if found else 0)
+    if found:
+        # A file with known problems is not written: what is on disk stays the last good one.
+        print("nothing written")
+        sys.exit(1)
     out = os.path.join(here, f"questions.by-{by}.jsonl" if by else "questions.jsonl")
     with open(out, "w", encoding="utf-8") as f:
         for form in forms:

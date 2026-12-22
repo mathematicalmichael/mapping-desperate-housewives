@@ -50,7 +50,7 @@ Under the question box is a switch, off by default: "Second opinion from an on-d
 Switching it on downloads a 35 MB model once and runs it in your browser.
 The rules still read every question and their answer is shown at once; the model reads it too.
 It answers the questions the rules cannot read, and where the two read a question differently the panel shows one reading, says whose it is, and switches to the other at a click.
-On 1,600 written questions that neither the rules nor the model were tuned against ([`eval/test2/`](eval/test2/README.md)), the rules alone answer 93.2% correctly, leave 3.3% unanswered and get 3.6% wrong; with the model on, the reading shown first is right for 96.1% and wrong for 3.9%, and for a further 2.3% the right answer is the other reading.
+On 1,600 written questions that nobody tuning the rules or the model has read ([`eval/test2/`](eval/test2/README.md), whose log names the one change its totals prompted), the rules alone answer 93.2% correctly, leave 3.3% unanswered and get 3.6% wrong; with the model on, the reading shown first is right for 96.1% and wrong for 3.9%, and for a further 2.3% the right answer is the other reading.
 The model is a copy of Needle 3 tuned on questions about this graph; [`web/model/README.md`](web/model/README.md) says how it was made, and [`mcp/README.md`](mcp/README.md) how the panel uses it.
 
 ## Where the data comes from

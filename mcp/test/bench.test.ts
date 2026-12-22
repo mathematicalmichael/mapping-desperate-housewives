@@ -2,9 +2,9 @@ import { describe, expect, test } from "bun:test";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { callTool } from "../src/core/index.ts";
+import { callTool, sameAnswer } from "../src/core/index.ts";
 import type { Result } from "../src/core/index.ts";
-import { abstains, answerOf, emptyGold, equalsGold, prf, score, table, totals } from "../eval/score.ts";
+import { abstains, answerOf, emptyGold, equalsGold, parseRows, prf, sameReading, sameScored, score, table, totals, type Scored } from "../eval/score.ts";
 import { loadFromDisk } from "../src/node/disk.ts";
 import { fixture } from "./fixture.ts";
 
@@ -137,6 +137,71 @@ describe("correct, abstained or wrong", () => {
     ]);
     expect(emptyGold({ type: "count", n: 0 })).toBe(true);
     expect(emptyGold({ type: "top", ids: ["a"], n: 0 })).toBe(false);
+  });
+});
+
+describe("two scored answers are the same", () => {
+  test("the same people in another order, or with one given twice", () => {
+    expect(sameScored({ ids: ["a", "b", "c"] }, { ids: ["c", "a", "b"] })).toBe(true);
+    expect(sameScored({ ids: ["a", "b"] }, { ids: ["b", "a", "b"] })).toBe(true);
+    expect(sameScored({ ids: ["a", "b"], n: 2 }, { ids: ["b", "a"], n: 2 })).toBe(true);
+  });
+  test("other people, another number, or a set against a number are not", () => {
+    expect(sameScored({ ids: ["a", "b"] }, { ids: ["a", "c"] })).toBe(false);
+    expect(sameScored({ ids: ["a", "b"] }, { ids: ["a"] })).toBe(false);
+    expect(sameScored({ n: 2 }, { n: 3 })).toBe(false);
+    expect(sameScored({ ids: ["a", "b"], n: 2 }, { ids: ["a", "b"], n: 3 })).toBe(false);
+    expect(sameScored({ ids: ["a", "b"] }, { n: 2 })).toBe(false);
+    expect(sameScored({ ids: [] }, undefined)).toBe(false);
+  });
+  test("it goes with the scorer: two answers that both equal the gold are the same", () => {
+    const gold = { type: "people" as const, ids: ["a", "b"] };
+    const [x, y] = [{ ids: ["b", "a"] }, { ids: ["a", "b", "a"] }];
+    expect(equalsGold(x, gold) && equalsGold(y, gold)).toBe(true);
+    expect(sameScored(x, y)).toBe(true);
+  });
+});
+
+describe("two sources give a question the same answer", () => {
+  // A result with what it says in the type asked for, as the scorer would hand it over.
+  const as = (res: Result | undefined, type: "people" | "top") => ({ res, scored: { answer: res && answerOf(res, type) } as Scored });
+  const killer = run("follow_relationships", { start: "Ada", steps: "husband, killed by" });
+  const again = run("follow_relationships", { start: "Ada", steps: "husband, killed by" });
+  const others = run("follow_relationships", { start: "Ada, Fay", steps: "any" });
+  test("by their scored answers where there is one", () => {
+    expect(sameReading(as(killer, "people"), as(again, "people"))).toBe(true);
+    expect(sameReading(as(killer, "people"), as(others, "people"))).toBe(false);
+  });
+  test("where neither holds an answer of the gold's type, by what each shows", () => {
+    // A ranking was asked for and both gave a list: no scored answer on either side.
+    expect(as(killer, "top").scored.answer).toBeUndefined();
+    expect(as(others, "top").scored.answer).toBeUndefined();
+    expect(sameReading(as(killer, "top"), as(again, "top"))).toBe(true);
+    expect(sameReading(as(killer, "top"), as(others, "top"))).toBe(false);
+  });
+  test("two results equal to the letter are the same, though neither holds an answer of the type it is shown as", () => {
+    // A count asked of two people at once: a result, and no count to compare.
+    const [x, y] = [0, 1].map(() => run("follow_relationships", { start: "Ada, Fay", steps: "any", show: "count" }));
+    expect(x!.ok).toBe(true);
+    expect(answerOf(x!, "count")).toBeUndefined();
+    expect(as(x, "top").scored.answer).toBeUndefined();
+    expect(sameAnswer(x!, y!)).toBe(false); // the panel's rule, as it stands
+    expect(sameReading(as(x, "top"), as(y, "top"))).toBe(true);
+    expect(sameReading(as(x, "top"), as(killer, "top"))).toBe(false);
+  });
+  test("never where one of the two has no answer", () => {
+    expect(sameReading(as(killer, "people"), as(undefined, "people"))).toBe(false);
+    expect(sameReading(as(undefined, "people"), as(undefined, "people"))).toBe(false);
+  });
+});
+
+describe("reading a question file", () => {
+  test("a line that is not JSON is named by its number, and none of it is quoted", () => {
+    const text = '{"id":"a"}\n\n{"id":"b", "q":"a secret wording\n';
+    expect(parseRows<{ id: string }>('{"id":"a"}\n\n{"id":"b"}\n', "f.jsonl").map((r) => r.id)).toEqual(["a", "b"]);
+    let message = "";
+    try { parseRows(text, "f.jsonl"); } catch (e) { message = (e as Error).message; }
+    expect(message).toBe("f.jsonl, line 3: not JSON");
   });
 });
 

@@ -1,4 +1,4 @@
-"""The table train/table.py wrote (train/out/runs.csv), narrowed to the columns of the held-out sets."""
+"""The table train/table.py wrote (train/out/runs.csv), narrowed to the columns of the unseen and the kept-back sets. Whether a model in it trained on the unseen set is for the caller to know (train/helpers/README.md)."""
 import csv,sys
 rows=list(csv.DictReader(open('train/out/runs.csv')))
 f=lambda r,k: (r.get(k) or '').rjust(5)

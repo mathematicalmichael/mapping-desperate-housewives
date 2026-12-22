@@ -23,6 +23,10 @@ const variant = arg("--variant") ?? "closed";
 const weights = arg("--weights");
 if (!weights || !existsSync(weights)) throw new Error("--weights takes a .cact file");
 const jobs = Number(arg("--jobs") ?? 3);
+// 256, where the Ask panel and train/bench.ts allow 384 (MODEL_MAX_NEW_TOKENS). It is left at 256 because the
+// kept answers of the tuning study are under that number, and another would ask the model for all of them again
+// for next to nothing: in the 56,438 kept outputs the longest calls are 262 characters, far short of either
+// limit, and 10 outputs (in 3 of the 54 files) have no call because the engine stopped them at the limit.
 const maxNew = Number(arg("--max-new") ?? 256);
 
 interface Meta {
@@ -64,6 +68,8 @@ function difference(want: ToolCall | undefined, got: ToolCall | undefined): stri
   if (want.name !== got.name) return "tool";
   const a = want.arguments as Record<string, unknown>;
   const b = got.arguments as Record<string, unknown>;
+  // "Exactly" is to the letter: each argument is compared as written, so the same names in another order
+  // are another value here (2 of 9,726 calls, when it was counted).
   for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
     if (JSON.stringify(a[k]) === JSON.stringify(b[k])) continue;
     return `${k}: ${a[k] === undefined ? "added" : b[k] === undefined ? "left out" : "other value"}`;

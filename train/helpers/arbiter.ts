@@ -4,10 +4,10 @@
 import { readFileSync } from "node:fs";
 import { callTool, routeByRules, type ToolCall } from "../../mcp/src/core/index.ts";
 import { loadFromDisk } from "../../mcp/src/node/disk.ts";
-import { abstains, sameScored, score, type Row } from "../../mcp/eval/score.ts";
+import { abstains, parseRows, sameReading, score, type Row } from "../../mcp/eval/score.ts";
 import { runTuned } from "../tuned.ts";
 const [qfile, afile, split] = process.argv.slice(2);
-const rows: Row[] = readFileSync(qfile!, "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l)).filter((r: Row) => (!split || r.split === split) && r.style !== "template");
+const rows: Row[] = parseRows(readFileSync(qfile!, "utf8"), qfile!).filter((r: Row) => (!split || r.split === split) && r.style !== "template");
 const kept = JSON.parse(readFileSync(split === "test" ? afile!.replace(/\.json$/, ".test.json") : afile!, "utf8"));
 const kg = loadFromDisk();
 const shape = (c: ToolCall | undefined) => {
@@ -26,7 +26,7 @@ for (const row of rows) {
   const mr = mc[0] ? runTuned(kg, mc[0]) : undefined;
   if (abstains(rr) || abstains(mr)) continue;
   const rs = score(row, rc, rr), ms = score(row, mc, mr);
-  if (sameScored(rs.answer, ms.answer)) continue;
+  if (sameReading({ res: rr, scored: rs }, { res: mr, scored: ms })) continue;
   const key = `${shape(rc[0])} | ${shape(mc[0])}`;
   const c = t.get(key) ?? [0, 0, 0];
   c[0]++; if (rs.outcome === "correct") c[1]++; if (ms.outcome === "correct") c[2]++;

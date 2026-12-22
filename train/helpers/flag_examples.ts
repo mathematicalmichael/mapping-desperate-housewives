@@ -4,13 +4,13 @@
 import { readFileSync } from "node:fs";
 import { callTool, routeByRules } from "../../mcp/src/core/index.ts";
 import { loadFromDisk } from "../../mcp/src/node/disk.ts";
-import { abstains, sameScored, score } from "../../mcp/eval/score.ts";
+import { abstains, parseRows, sameReading, score } from "../../mcp/eval/score.ts";
 import { runTuned } from "../tuned.ts";
 // Held-out questions (the test split) are left out: their wording is never printed.
-const rows = readFileSync(process.argv[2]!, "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l)).filter((r) => r.split !== "test");
+const rows = parseRows<any>(readFileSync(process.argv[2]!, "utf8"), process.argv[2]!).filter((r) => r.split !== "test");
 const kept = JSON.parse(readFileSync(process.argv[3]!, "utf8"));
 const kg = loadFromDisk();
-const names = (a: any) => a?.ids ? a.ids.map((i: string) => kg.characters.get?.(i)?.name ?? i).join(", ") || "nobody" : JSON.stringify(a);
+const names = (a: any) => a?.ids ? a.ids.map((i: string) => kg.byId.get(i)?.name ?? i).join(", ") || "nobody" : JSON.stringify(a);
 let shown = { caught: 0, alarm: 0 };
 for (const row of rows) {
   const calls = routeByRules(kg, row.q);
@@ -19,8 +19,9 @@ for (const row of rows) {
   const sr = score(row, calls, res);
   const r = kept[row.q]; if (!r) continue;
   const mc = r.function_calls.length ? r.function_calls : (r.suppressed_calls ?? []);
-  const sm = score(row, mc, mc[0] ? runTuned(kg, mc[0]) : undefined);
-  if (sameScored(sr.answer, sm.answer)) continue;
+  const mres = mc[0] ? runTuned(kg, mc[0]) : undefined;
+  const sm = score(row, mc, mres);
+  if (sameReading({ res, scored: sr }, { res: mres, scored: sm })) continue;
   const kind = sr.outcome === "wrong" ? "caught" : sr.outcome === "correct" ? "alarm" : "";
   if (!kind || shown[kind as "caught"] >= 3 || row.q.length > 110) continue;
   shown[kind as "caught"]++;
