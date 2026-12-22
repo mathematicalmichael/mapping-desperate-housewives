@@ -245,26 +245,31 @@ export function bears(c: Character, family: string): boolean {
   return namesOf(c).some((n) => n.length > f.length && n.slice(-f.length).join(" ") === f.join(" "));
 }
 
-/** The family name this person bears that the word is a mistyping of, and how many
+const VOWELS = "aeiou";
+/** A word without its vowels: what is left of a name when it is spelt by its sound. */
+const consonants = (word: string): string => [...word].filter((ch) => !VOWELS.includes(ch)).join("");
+
+/** The family name this person bears that the word is a misspelling of, and how many
  *  letters off it is. One letter, where the word is long enough to have few neighbours
- *  ("orlofski" of Eddie Orlofsky). Two letters ("mayfare" of Katherine Mayfair), where
- *  the word has seven letters or more, begins as the family name does (a first letter is
- *  rarely wrong), and is not one letter from a word of someone else's name: "Samuel
- *  Zellert" is nearer Zeller than Heller, and is no one known. */
+ *  ("orlofski" of Eddie Orlofsky). Two letters, where the word is the name spelt by its
+ *  sound ("mayfare" of Katherine Mayfair, "delfeeno" of Mike Delfino): seven letters or
+ *  more, the same first letter, the same consonants in the same order, and not one
+ *  letter from a word of someone else's name. Another surname is not that: "Williamson"
+ *  is not Williams, "Scavone" is not Scavo, and "Samuel Zellert" is nearer Zeller than
+ *  Heller. */
 export function familyNameNear(kg: KnowledgeGraph, c: Character, word: string): { family: string; off: number } | undefined {
   if (word.length < 5) return undefined;
   const families = namesOf(c).filter((n) => n.length > 1).map((n) => n[n.length - 1]!);
   const one = families.find((f) => editDistance(f, word, 1) <= 1);
   if (one) return { family: one, off: 1 };
   if (word.length < 7) return undefined;
-  const two = families.find((f) => f[0] === word[0] && editDistance(f, word, 2) <= 2);
+  const two = families.find((f) => f[0] === word[0] && consonants(f) === consonants(word) && editDistance(f, word, 2) <= 2);
   if (!two) return undefined;
   const mine = nameIndex(kg).tokens.get(c.id)!;
   const anothers = [...nameIndex(kg).words].some((n) => !mine.has(n) && editDistance(n, word, 1) <= 1);
   return anothers ? undefined : { family: two, off: 2 };
 }
 
-const VOWELS = "aeiou";
 
 /** The words of names that are this word but for one vowel written for another, the
  *  first letter aside: what a name spelt by its sound looks like ("orsen": orson). */

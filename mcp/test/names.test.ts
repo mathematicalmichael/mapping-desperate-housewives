@@ -215,6 +215,8 @@ describe("a name spelt by its sound, on the real graph", () => {
     expect(who("who is Maxine Orsen married to")).toBe("Maxine Rosen");
     expect(who("who is Susan Amyer married to")).toBe("Susan Mayer");
     expect(who("who is Amma Solis married to")).toBe('Juanita "Mama" Solis');
+    // A title says the word is a family name.
+    expect(who("who is Mrs Orsen")).toBe("Maxine Rosen");
   });
 
   test("a swap is still what was meant where the other name is a consonant or a letter away, not a vowel", () => {
@@ -228,6 +230,16 @@ describe("a name spelt by its sound, on the real graph", () => {
   test("a long family name two letters from the person's own is theirs", () => {
     expect(route("does katherine mayfare have a daughter")).toEqual([{ name: "relationships_of", arguments: { character: "Katherine Mayfair", kind: "daughter" }, respelt: [{ typed: "mayfare", read: "mayfair" }] }]);
     expect(route("Mike Delfeeno's wife")).toEqual([{ name: "relationships_of", arguments: { character: "Mike Delfino", kind: "wife" }, respelt: [{ typed: "delfeeno", read: "delfino" }] }]);
+  });
+
+  test("not another surname: the consonants must be the person's own", () => {
+    const unknown = (q: string, typed: string) => expect(route(q)[0]!.unread).toEqual([{ typed, may: [] }]);
+    unknown("who is Dave Williamson", "dave williamson");
+    unknown("who is Tom Scavone", "tom scavone");
+    unknown("who is Edie Britton", "edie britton");
+    unknown("who is Libby Collier", "libby collier");
+    // An ordinary word after a first name is not her family name either.
+    expect(route("did libby collide with bree")[0]!.respelt).toBeUndefined();
   });
 
   test("not a short one, not one that begins with another letter, and not one that is a letter from someone else's name", () => {

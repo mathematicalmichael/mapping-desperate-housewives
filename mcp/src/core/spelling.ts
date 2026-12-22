@@ -123,7 +123,7 @@ const nameOnly = (kg: KnowledgeGraph, word: string): boolean => meaning(kg, word
  *  is the one whose bearer the name resolver takes the typed word for, which is the
  *  better known of the two (`resolveName`). Where the resolver settles on neither, both
  *  stay, and the word is left unread. Only for a word that makes no name with the words
- *  beside it: "Maxine Orsen" is Maxine Rosen. */
+ *  beside it and follows no title: "Maxine Orsen" and "Mrs Orsen" are Maxine Rosen. */
 function bySound(kg: KnowledgeGraph, typed: string, may: string[]): string[] {
   const swapped = may.filter((w) => nameOnly(kg, w) && w[0] !== typed[0]);
   if (!swapped.length) return may;
@@ -257,8 +257,9 @@ function respellOnce(kg: KnowledgeGraph, question: string): Spelt {
       }
       const withNeighbours = (words: string[]) => words.filter((w) => isNameWord(kg, w) && named(w, at));
       let inName = withNeighbours(may);
-      // No reading makes a name with the words beside it: a name spelt by its sound may be one.
-      if (inName.length !== 1) inName = withNeighbours((may = bySound(kg, typed, may)));
+      // No reading makes a name with the words beside it, and no title says the word is a
+      // family name: a name spelt by its sound may be what was meant.
+      if (!inName.length && !isTitle(bare(at - 1))) inName = withNeighbours((may = bySound(kg, typed, may)));
       if (inName.length === 1) may = inName;
       else {
         // Without one of the marks of a name, a word of a name is not what was meant.

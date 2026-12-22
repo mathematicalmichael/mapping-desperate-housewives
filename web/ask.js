@@ -848,6 +848,8 @@
     const f = norm(family).split(" ");
     return namesOf(c).some((n) => n.length > f.length && n.slice(-f.length).join(" ") === f.join(" "));
   }
+  var VOWELS = "aeiou";
+  var consonants = (word) => [...word].filter((ch) => !VOWELS.includes(ch)).join("");
   function familyNameNear(kg, c, word) {
     if (word.length < 5)
       return;
@@ -857,14 +859,13 @@
       return { family: one, off: 1 };
     if (word.length < 7)
       return;
-    const two = families.find((f) => f[0] === word[0] && editDistance(f, word, 2) <= 2);
+    const two = families.find((f) => f[0] === word[0] && consonants(f) === consonants(word) && editDistance(f, word, 2) <= 2);
     if (!two)
       return;
     const mine = nameIndex(kg).tokens.get(c.id);
     const anothers = [...nameIndex(kg).words].some((n) => !mine.has(n) && editDistance(n, word, 1) <= 1);
     return anothers ? undefined : { family: two, off: 2 };
   }
-  var VOWELS = "aeiou";
   function nameWordsByVowel(kg, word) {
     const w = norm(word);
     const apart = (n) => [...n].flatMap((ch, i) => ch === w[i] ? [] : [i]);
@@ -2607,7 +2608,7 @@
         }
         const withNeighbours = (words) => words.filter((w) => isNameWord(kg, w) && named(w, at));
         let inName = withNeighbours(may);
-        if (inName.length !== 1)
+        if (!inName.length && !isTitle(bare(at - 1)))
           inName = withNeighbours(may = bySound(kg, typed, may));
         if (inName.length === 1)
           may = inName;
