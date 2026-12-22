@@ -1,7 +1,8 @@
 // Score a tuned Needle on the evaluation questions, beside the rules.
 //
 //   bun train/bench.ts --weights train/out/closed.cact [--tools train/out/closed.tools.json]
-//                      (without --tools: web/model/tools.json, the tools of the model that ships)
+//                      (the tools the model was trained with; without --tools, web/model/tools.json,
+//                      the tools of the model that ships)
 //                      [--split dev|test|all]   default dev
 //                      [--jobs N]               processes asking the model at once; default 3
 //                      [--max-new N]            tokens the model may write per question; default 384

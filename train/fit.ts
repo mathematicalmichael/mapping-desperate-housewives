@@ -25,7 +25,8 @@ if (!weights || !existsSync(weights)) throw new Error("--weights takes a .cact f
 const jobs = Number(arg("--jobs") ?? 3);
 // 256, where the Ask panel and train/bench.ts allow 384 (MODEL_MAX_NEW_TOKENS). It is left at 256 because the
 // kept answers of the tuning study are under that number, and another would ask the model for all of them again
-// for nothing: in the 56,438 kept outputs the longest calls are 262 characters, far short of either limit.
+// for next to nothing: in the 56,438 kept outputs the longest calls are 262 characters, far short of either
+// limit, and 10 outputs (in 3 of the 54 files) have no call because the engine stopped them at the limit.
 const maxNew = Number(arg("--max-new") ?? 256);
 
 interface Meta {
