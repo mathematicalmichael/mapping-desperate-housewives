@@ -125,3 +125,49 @@ Over the five sets packing cost 12.8 points of correct answers in all and 8.9 co
 Behind the rules the three files are within a few questions of each other on every set (kept-back 97.0, 97.0 and 96.9 correct), because the model is asked only what the rules cannot read.
 The run took 409 s to set up, 1,260 s to compile its first step and 128.4 minutes for the 7,090 steps on one L40S, the same as the 4-bit run.
 The file in `web/model/` is this one.
+
+## The model beside the rules
+
+At `v0.2.0` the model was asked only where the rules had no answer.
+A report from outside (21 December 2026) showed what that costs: the rules answered "Bree's husband, who killed him?" wrongly, the model had it right, and the model was never asked.
+On the second test set the rules gave about 57 wrong answers, and the model had the right answer for 44 of them.
+
+So the model now reads every question (`rulesThenModel` in `mcp/src/core/fallback.ts`), and what is left to decide is which reading to show first when the two give different answers.
+`train/bench.ts --rows FILE` writes what there is to decide it by: for each question the two calls, the two outcomes, whether the answers are the same, and the words of the question the rules read nothing by (`wordsNotRead`).
+
+On the 1,800 kept-back and late questions, which no model was trained on and no rule was written against:
+
+| | Questions | Right |
+| --- | --- | --- |
+| Only the model answers | 40 | 34 |
+| Only the rules answer | 4 | 3 |
+| Both, with the same answer | 1,652 | 1,646 |
+| Both, with different answers | 104 | the rules 50, the model 50, neither 4 |
+
+Three signs were tried on the 104, and on the 52 such questions of dev, where the rules were tuned question by question:
+
+| Sign | Kept-back and late: questions, model right, rules right | Dev: questions, model right, rules right |
+| --- | --- | --- |
+| The rules read nothing by some word of the question | 20, 19, 0 | 8, 1, 6 |
+| No such word, and the model chose another lookup | 16, 13, 3 | 15, 2, 13 |
+| Neither | 68, 18, 47 | 29, 2, 27 |
+
+The second sign points one way on one set and the other way on the other, and was dropped.
+The first is kept: the model's reading comes first where the rules read nothing by a word.
+A mistyped word is unread too, and with typing errors in the words the model alone is right 81% of the time against the rules' 90%, so a question in which the rules saw a typing error stays theirs.
+
+Correct / abstained / wrong for the reading shown first, and how many questions have the right answer in the other reading:
+
+| Questions | The model only where the rules have no answer (`v0.2.0`) | Both read it (now) | Two readings | Right in the other |
+| --- | --- | --- | --- | --- |
+| Kept-back, 732 | 96.9 / 0.0 / 3.1 | 97.8 / 0.0 / 2.2 | 43 | 9 |
+| Late, 1,068 | 95.9 / 0.0 / 4.1 | 97.0 / 0.0 / 3.0 | 61 | 22 |
+| Dev, 960 | 99.1 / 0.2 / 0.7 | 98.5 / 0.2 / 1.3 | 48 | 10 |
+| Dev, typing errors in words, 959 | 97.1 / 0.4 / 2.5 | 97.0 / 0.4 / 2.6 | 103 | 9 |
+| Dev, typing errors in names, 683 | 99.0 / 0.3 / 0.7 | 98.8 / 0.3 / 0.9 | 32 | 4 |
+| Second test set, 1,600 | 95.7 / 0.0 / 4.3 | 96.1 / 0.0 / 3.9 | 102 | 37 |
+
+The sign was chosen on the kept-back and late questions, so the point it gains there is the most it could look like.
+On the second test set, which had no part in choosing it, it gains 0.4 of a point, which is five questions; on dev it costs 0.6, because there the rules are right even where they read nothing by a word.
+What does not depend on the sign is the last column: where the two readings differ, one of them is right in 100 of 104 on the kept-back and late questions and 100 of 102 on the second test set, and the Ask panel switches between them at a click.
+`eval/test2/README.md` has the held-out figures and the log of each time that set was scored.

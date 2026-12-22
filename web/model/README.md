@@ -19,16 +19,19 @@ Scores are correct / abstained / wrong, in per cent.
 "Kept-back" is 732 written questions kept out of every training file.
 "Late" is 1,068 written questions finished after the training file was built, seen by no model and not used to write rules; `train/render.py` keeps them out of every training file.
 "Test" is the held-out split of the evaluation set, and the last two rows are its copies with typing errors.
-"Second test set" is `eval/test2/`: questions drawn and written after this file was made, and scored once; it is the fairest of these figures, since the test split's totals were in view while the rules and this file were chosen.
+"Second test set" is `eval/test2/`: questions drawn and written after this file was made, scored once at `v0.2.0` and twice more for the fifth column (its README has the log); it is the fairest of these figures, since the test split's totals were in view while the rules and this file were chosen.
 
-| Questions | The rules alone | This file alone | The rules, and this file where the rules have no answer |
-| --- | --- | --- | --- |
-| Kept-back, 732 | 95.2 / 2.0 / 2.7 | 95.6 / 0.0 / 4.4 | 96.9 / 0.0 / 3.1 |
-| Late, 1,068 | 93.8 / 2.3 / 3.8 | 96.4 / 0.4 / 3.2 | 95.9 / 0.0 / 4.1 |
-| Test, 640 | 95.5 / 1.1 / 3.4 | 92.3 / 1.4 / 6.3 | 96.4 / 0.2 / 3.4 |
-| Second test set, 1,600 | 93.2 / 3.3 / 3.6 | 94.6 / 0.3 / 5.1 | 95.7 / 0.0 / 4.3 |
-| Test, typing errors in words, 639 | 90.9 / 5.0 / 4.1 | 82.8 / 4.7 / 12.5 | 95.0 / 0.5 / 4.5 |
-| Test, typing errors in names, 455 | 92.5 / 2.6 / 4.8 | 89.9 / 2.4 / 7.7 | 94.5 / 0.4 / 5.1 |
+| Questions | The rules alone | This file alone | The rules, and this file where the rules have no answer (`v0.2.0`) | Both read it: the reading shown first (now) | Right in the other reading |
+| --- | --- | --- | --- | --- | --- |
+| Kept-back, 732 | 95.2 / 2.0 / 2.7 | 95.6 / 0.0 / 4.4 | 96.9 / 0.0 / 3.1 | 97.8 / 0.0 / 2.2 | 9 |
+| Late, 1,068 | 93.8 / 2.3 / 3.8 | 96.4 / 0.4 / 3.2 | 95.9 / 0.0 / 4.1 | 97.0 / 0.0 / 3.0 | 22 |
+| Test, 640 | 95.5 / 1.1 / 3.4 | 92.3 / 1.4 / 6.3 | 96.4 / 0.2 / 3.4 | 95.6 / 0.2 / 4.2 | 22 |
+| Second test set, 1,600 | 93.2 / 3.3 / 3.6 | 94.6 / 0.3 / 5.1 | 95.7 / 0.0 / 4.3 | 96.1 / 0.0 / 3.9 | 37 |
+| Test, typing errors in words, 639 | 90.9 / 5.0 / 4.1 | 82.8 / 4.7 / 12.5 | 95.0 / 0.5 / 4.5 | 94.5 / 0.5 / 5.0 | 19 |
+| Test, typing errors in names, 455 | 92.5 / 2.6 / 4.8 | 89.9 / 2.4 / 7.7 | 94.5 / 0.4 / 5.1 | 94.9 / 0.4 / 4.6 | 14 |
+
+Since 22 December 2026 the panel asks this file about every question, not only the ones the rules hand back (`mcp/README.md`, "The on-device model, beside the rules").
+Where its answer differs from the rules' the panel shows one reading and switches to the other at a click; the fifth column scores the one shown first, and the sixth counts the questions whose right answer is the other one.
 
 The same recipe trained with every matrix rounded to 4 bits scores 94.7 / 0.1 / 5.2 on the kept-back questions when packed to this size, and 96.4 / 0.0 / 3.6 as a 63.4 MB file with every matrix at 4 bits.
 `train/README.md` has the study behind these figures.
