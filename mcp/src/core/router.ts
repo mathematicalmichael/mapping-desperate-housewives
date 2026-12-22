@@ -2203,6 +2203,23 @@ function outweighed(r: Reading, calls: ToolCall[]): string[] {
   return unread.length >= UNREAD_TO_WEIGH && unread.length > read ? unread.map(({ t }) => t.word) : [];
 }
 
+/** Every word of the question itself that nothing reads, however many were read beside
+ *  it: what `outweighed` counts, without its threshold. For measuring how well such words
+ *  tell a wrong answer from a right one (train/bench.ts --rows); the rules do not go by
+ *  it. */
+export function wordsNotRead(kg: KnowledgeGraph, question: string): string[] {
+  const r = read(kg, question);
+  const toks = tokens(r);
+  const { at, sure } = opening(toks);
+  let start = Math.max(at, 0);
+  if (!sure) while (start > 0 && !toks[start - 1]!.breaks) start--;
+  const asked = r.raw.findIndex((w, i) => i >= start && /\?\W*$/.test(w));
+  const end = asked >= 0 ? asked + 1 : toks.length;
+  const speaker = (t: Tok | undefined) => t?.word.split(" ")[0] === "i";
+  return toks.filter((t, i) => i >= start && i < end && !t.inMention && /^[a-z]+$/.test(t.word) && !isStopword(t.word) && !speaker(toks[i - 1]) && !speaker(toks[i - 2])
+    && !t.kind && !isRead(t.word) && toKind(t.core) === undefined && !toGroup(t.core)).map((t) => t.word);
+}
+
 function ruled(kg: KnowledgeGraph, question: string): { r: Reading; calls: ToolCall[] } {
   const r = read(kg, question);
   const calls = byRules(kg, r);

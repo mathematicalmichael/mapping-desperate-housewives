@@ -7,7 +7,7 @@ export { MODEL_BYTES, MODEL_MAX_NEW_TOKENS, modelCalls, type ModelResponse } fro
 export { followRelationships, toShow } from "./follow.ts";
 export { inferBetween, inferKin, type Inferred } from "./kin.ts";
 export { evidenceLine, relationshipHead, renderResult, seasonRange } from "./render.ts";
-export { routeByRules, routeWithModel, RULES, type Routed } from "./router.ts";
+export { routeByRules, routeWithModel, RULES, wordsNotRead, type Routed } from "./router.ts";
 export { searchRelationships } from "./search.ts";
 export { callTool, mcpTools, needleTools, TOOLS, trustworthy, type ToolDef } from "./tools.ts";
 export { ownerPhrasesTurned, particlesJoined, seasonsInText, seasonsText, toGroup, toKind, toSeason, toSeasons } from "./vocab.ts";
