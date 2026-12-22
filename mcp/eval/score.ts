@@ -136,15 +136,12 @@ export function sameScored(a: Scored["answer"], b: Scored["answer"]): boolean {
  * Do two sources give one question the same answer? Only where both answer. By their
  * scored answers (`sameScored`) where either result holds an answer of the gold's type;
  * where neither does (a list where a ranking was asked for), by what each result shows
- * the one who asked (the core's `sameAnswer`, which the Ask panel goes by), or by the two
- * results being equal to the letter. Every script that counts agreement goes by this, so
- * that two of them cannot count it differently.
+ * the one who asked (the core's `sameAnswer`, which the Ask panel goes by). Every script
+ * that counts agreement goes by this, so that two of them cannot count it differently.
  */
 export function sameReading(a: { res: Result | undefined; scored: Scored }, b: { res: Result | undefined; scored: Scored }): boolean {
   if (abstains(a.res) || abstains(b.res)) return false;
-  // Two results equal to the letter are the same whatever they hold: `sameAnswer` alone says no of a pair
-  // in which neither has an answer of the type it is shown as (a count asked of several people at once).
-  if (a.scored.answer === undefined && b.scored.answer === undefined) return JSON.stringify(a.res) === JSON.stringify(b.res) || sameAnswer(a.res!, b.res!);
+  if (a.scored.answer === undefined && b.scored.answer === undefined) return sameAnswer(a.res!, b.res!);
   return sameScored(a.scored.answer, b.scored.answer);
 }
 

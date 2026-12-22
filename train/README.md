@@ -136,7 +136,7 @@ On the second test set the rules gave about 57 wrong answers, and the model had 
 
 So the model now reads every question (`rulesThenModel` in `mcp/src/core/fallback.ts`), and what is left to decide is which reading to show first when the two give different answers.
 `train/bench.ts --rows FILE` writes what there is to decide it by: for each question the two calls, the two outcomes, whether the answers are the same (`null` where one of the two has no answer), and the words of the question the rules read nothing by (`wordsNotRead`).
-"The same answer" is one rule for every script that counts it (`sameReading` in `mcp/eval/score.ts`): the two scored answers, in the type of the right answer, are equal; where neither result holds an answer of that type, the two results are equal to the letter or show the same thing.
+"The same answer" is one rule for every script that counts it (`sameReading` in `mcp/eval/score.ts`): the two scored answers, in the type of the right answer, are equal; where neither result holds an answer of that type, the two results show the same thing.
 The panel cannot know the type of the right answer, so it compares what each result shows (`sameAnswer`).
 On the 4,402 questions of dev, its two copies with typing errors, the kept-back and the late set, the two rules agree on every question for the model that ships; `train/bench.ts` says so when they do not.
 
@@ -177,4 +177,5 @@ Correct / abstained / wrong for the reading shown first, and how many questions 
 The sign was chosen on the kept-back and late questions, so the point it gains there is the most it could look like.
 On the second test set, which had no part in choosing it, it gains 0.4 of a point, which is six questions; on dev it costs 0.6, because there the rules are right even where they read nothing by a word.
 What does not depend on the sign is the last column: where the two readings differ, one of them is right in 100 of 104 on the kept-back and late questions and 100 of 102 on the second test set, and the Ask panel switches between them at a click.
+One of those 102 was a count asked of several people at once that gave each person the same number in both readings; the panel no longer offers that as a second reading, so there it is 100 of 101 now (`eval/test2/README.md` has the count).
 `eval/test2/README.md` has the held-out figures and the log of each time that set was scored.

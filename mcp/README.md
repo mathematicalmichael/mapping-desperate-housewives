@@ -572,7 +572,7 @@ The model is given `web/model/tools.json` exactly, no system prompt, and may wri
 
 `train/bench.ts` scores this same function as "rules>tuned", so what is measured is what the panel shows first, and it prints how often the reading a click away is the right one.
 On the 1,600 questions of the second test set (correct / abstained / wrong): the rules alone 93.2 / 3.3 / 3.6, the model alone 94.6 / 0.3 / 5.1, the reading the panel shows first 96.1 / 0.0 / 3.9.
-On 102 of them the panel has two readings, and on 37 the right answer is the one a click away.
+On 101 of them the panel has two readings (102 when it was scored, before two counts that give each person the same number were taken for one answer), and on 37 the right answer is the one a click away.
 [`web/model/README.md`](../web/model/README.md) has the model's origin, and `train/README.md` the study behind the figures.
 
 `web/ask.js` and `web/needle-worker.js` are build output and are committed, because the site has no build step.

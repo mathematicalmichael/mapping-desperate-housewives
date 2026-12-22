@@ -106,12 +106,29 @@ const equal = (a: Answer, b: Answer): boolean => {
   return x.size === y.size && [...x].every((id) => y.has(id));
 };
 
+/** A count asked of several people at once: a number for each of them. It has no one
+ *  number, so it is no answer of the type "count" (`countOf`). */
+const countsOf = (res: Result): Record<string, number> | undefined => {
+  const a = res.tool === "follow_relationships" ? res.answer : undefined;
+  return a && "counts" in a ? a.counts : undefined;
+};
+
+const sameCounts = (a: Record<string, number>, b: Record<string, number>): boolean => {
+  const ids = Object.keys(a);
+  return ids.length === Object.keys(b).length && ids.every((id) => a[id] === b[id]);
+};
+
 /** Do two results give the one who asked the same answer? They do when they are equal
  *  as the type each is shown as, wherever both have an answer of that type: a count of
  *  three and a list of the same three people say one thing, and so do one lookup and a
  *  chain of one step that reach the same people. A count of one friend and a list of one
- *  child do not. */
+ *  child do not.
+ *
+ *  Two counts asked of several people at once have no answer of the type they are shown
+ *  as: they say the same when they give each of the same people the same number. */
 export function sameAnswer(a: Result, b: Result): boolean {
   const both = [...new Set([shownAs(a), shownAs(b)])].map((type) => [answerOf(a, type), answerOf(b, type)] as const).filter(([x, y]) => x && y);
-  return both.length > 0 && both.every(([x, y]) => equal(x!, y!));
+  if (both.length) return both.every(([x, y]) => equal(x!, y!));
+  const [x, y] = [countsOf(a), countsOf(b)];
+  return !!x && !!y && sameCounts(x, y);
 }
