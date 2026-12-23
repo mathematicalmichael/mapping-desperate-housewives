@@ -20,7 +20,7 @@ const INSTRUCTIONS = [
   "A line marked UNVERIFIED has no checked evidence behind it; say so if you use it.",
 ].join(" ");
 
-const server = new Server({ name: "desperate-housewives-graph", version: "0.3.0" }, { capabilities: { tools: {} }, instructions: INSTRUCTIONS });
+const server = new Server({ name: "desperate-housewives-graph", version: "0.3.1" }, { capabilities: { tools: {} }, instructions: INSTRUCTIONS });
 
 server.setRequestHandler(ListToolsRequestSchema, async () => ({
   tools: mcpTools().map((t) => ({ ...t, annotations: { readOnlyHint: true } })),
