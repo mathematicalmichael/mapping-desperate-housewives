@@ -8,7 +8,8 @@ It has been scored three times, counts have been made from its kept answers with
 `eval/README.md` says to look at the test split only as numbers, and that once someone has read its questions while changing the system the numbers stop meaning what they say.
 Nobody read them to tune by, but eight of the 768 (640 written and 128 stock templates) were seen.
 On 20 December 2026, before the set was first scored, the session that had it written checked the writers' work and so saw four stock templates (in a sample and a diff of the forms), three of the first thirty rows of one writer's file, and one reviewer's correction; one of the three rows was printed once more on 21 December, in the log of a scoring job.
-That was found on 22 December by searching every session's transcript for the wording of each test question; the search printed counts and no question.
+That was found on 22 December by searching every session's transcript for the wording of each test question of five words and 24 letters or more; the search printed counts and no question.
+That is 702 of the 768: the other 66 are too short to tell from ordinary text and were not searched for, so the eight are a count among the 702.
 But the totals were looked at many times: the rules were scored on the test split at 32 commits while they were being tuned, 12 model files were scored on it, and the choice of the model file to ship was made with its totals in view.
 Each decision taken with a test score in view leans a little towards what does well on those 640 questions, so after many of them the score on those questions is somewhat higher than it would be on new ones.
 How much cannot be found out from the same questions.
@@ -83,9 +84,23 @@ The forms are kept as drawn; these are things to know when reading the scores.
 The rules as on `main` at `a433371` (unchanged since `v0.2.0`) and the model file in `web/model/` (sha256 `3558b300…`), scored once, on 21 December 2026.
 Figures are correct / abstained / wrong, in per cent, on the written questions (the template question of each form is left out, as everywhere).
 The files the figures are read from are in `scores/`; they hold totals only.
-One line of them is not what the scorer prints today.
-"Same answer" and "Different answers" were counted, when these files were written, by a rule that called two results the same whenever neither held an answer of the right answer's type; since 22 December 2026 such a pair is the same only if the two results show the same thing (`sameReading` in `mcp/eval/score.ts`).
-Counts from the kept answers, with nothing scored, say what that moves here: "Same answer" would be lower by 1 on the copy with typing errors in words (1,208 to 1,207), and by none on the set, on the copy with typing errors in names and on the second wording.
+One line of them is not what the scorer prints today, for two reasons.
+When these files were written, "Same answer" and "Different answers" compared the two scored answers as text, so the same people given in another order counted as different answers; and two results counted as the same whenever neither held an answer of the right answer's type.
+Since 22 December 2026 the scored answers are compared as sets, and a pair with no answer of the right type is the same only if the two results show the same thing (`sameReading` in `mcp/eval/score.ts`).
+Counts from the kept answers, with the rules of each scoring and nothing scored, say what the two move in "Same answer".
+The old way of counting, run again, gives the figure in the file for every one of the thirty files, which is the check that the counts are of the same thing.
+
+| Questions | "Same answer" in the file | The same people in another order | No answer of the type, and different things shown | By the rule of today |
+| --- | --- | --- | --- | --- |
+| The set | 1,441 | +1 | 0 | 1,442 |
+| Typing errors in names | 966 | 0 | 0 | 966 |
+| Typing errors in words | 1,208 | +1 | -1 | 1,208 |
+| The second wording | 1,454 (1,453 in the two later scorings) | +1 | 0 | 1,455 (1,454) |
+| Nothing like it asked before (`apart: form`) | 1,309 | +1 | 0 | 1,310 |
+| Limited to seasons | 634 | +1 | 0 | 635 |
+
+The four other parts (no season limit, `apart: seasons`, and the two of the first set's test split) do not move.
+Each pair that moves to "Same answer" is one both answer rightly, so wherever the third column says +1, "of which correct" would be 1 higher and "the model right in" and "the rules right in" each 1 lower.
 No correct, abstained or wrong figure depends on it.
 The "Two readings" column further down is the panel's count, and a mend to the panel moved it by one; the note under that table says how.
 The rest is what `train/bench.ts` printed, but for the line of each that says where the model's answers are kept, the third from its end: in the first scoring's files the place on the scoring machine was shortened to the place from the repository's root, and in the two folders of later scorings the line was written by hand.
@@ -204,3 +219,4 @@ Every row is `test`, so the scorers print totals for it and never a question, a 
 | 22 Dec 2026, 1:11 AM New York time | The rules at `66cc14c`, the same way. Totals in `scores/beside-the-rules/`. | The rule as it ships: the model's reading first only where the rules read nothing by a word and saw no typing error. This set: 96.1 / 0.0 / 3.9. Nothing was changed after it. |
 | 22 Dec 2026, 2:15 PM and 2:27 PM New York time | Not a scoring, but a small count of an outcome. From the kept answers, the questions the rules and the model both answer where neither result holds an answer of the right answer's type, which are questions both answer wrongly; of those, the ones where the two results show different things; and of those, the ones where the two results are equal to the letter: 6, 1 and 0 on the set; 7, 2 and 0 and 6, 1 and 0 on its copies with typing errors; 1, 0 and 0 on the second wording. | A change to how the scorers tell "the same answer" (see above) could move one line of the files in `scores/`; this says by how much, without a scoring. No row was shown. Nothing was changed after it. |
 | 22 Dec 2026, 4:58 PM to 5:00 PM New York time | Not a scoring, but a small count of an outcome, as in the row above. From the kept answers, the questions on which the panel's rule for "the same answer" (`sameAnswer`) gives another verdict after a mend to it than before: 1 on the set, 1 on each of its copies with typing errors, none on the second wording and none on the first set's test split; of the parts, the one is in "no season limit" and in `apart: form`. On each, the two readings are a count asked of several people at once, and they now count as the same. The scorers' rule changes on the same questions. The outcome of the reading shown first changes on none. The model's reading had been shown first on the one in the set, and the rules' on its copies. | The panel offered a second reading that gave each person the same number as the first. The mend was made before the count, from a case in the tests; this says what it moves in the figures above, without a scoring. No row was shown. Nothing was changed after it. |
+| 22 Dec 2026, 6:17 PM to 6:21 PM New York time | Not a scoring, but a small count of an outcome, as in the two rows above. From the kept answers, with the rules of each of the three scorings (`a433371`, `6ce7e0d`, `66cc14c`): the questions the rules and the model both answer whose two scored answers are equal as sets and not as text, and how many of those both answer rightly; and "Same answer" by the rule of today. 1 on the set, none on the copy with typing errors in names, 1 on the copy with typing errors in words, 1 on the second wording, 1 on the part with nothing like it asked before and 1 on the part limited to seasons, the same at all three scorings and each one answered rightly by both. "Same answer" as the files were counted came out as the file has it in all thirty files. | The note under "Results at v0.2.0" gave one of the two reasons the tracked "Same answer" line is not today's, the one about results with no answer of the right type. The files were also written while the scored answers were compared as text, and nothing had counted what that moves. No rule, training data or model was changed for it, and no question, call or answer was printed. |
