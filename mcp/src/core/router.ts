@@ -80,7 +80,8 @@ export const RULES = { leadingPossessiveSlip: true };
  *  letter the word must also be no typing error from a known one ("Ada knoow" is "know");
  *  with a capital a typing error from a filler word does not count ("Ada Snow"). After a
  *  first name with a capital, a word in small letters is no name ("Fay barely"). One
- *  letter from the person's own family name, it is that name mistyped. */
+ *  letter from the person's own family name, it is that name mistyped; so it is two
+ *  letters from it, under the conditions `familyNameNear` sets. */
 function fullNames(kg: KnowledgeGraph, found: Mention[], raw: string[], unread: { typed: string }[]) {
   const ends = /[,;:.?!]\W*$/;
   const mentions: Mention[] = [];
@@ -97,10 +98,12 @@ function fullNames(kg: KnowledgeGraph, found: Mention[], raw: string[], unread: 
     // The rest of a name is written as its start is: after "Fay", "barely" is no name.
     const asWritten = capital || !/^\W*[A-Z]/.test(raw[m.start]!);
     const rest = asWritten && /^[a-z]{3,}$/.test(next) && !JOINS_NAMES.has(next) && !unread.some((u) => u.typed === next) && strange(kg, next, capital);
-    const theirs = rest ? [m.character, ...m.alternatives].map((c) => ({ c, f: familyNameNear(c, next) })).find((x) => x.f) : undefined;
+    // The nearest family name wins, and among equals the person named first.
+    const near = rest ? [m.character, ...m.alternatives].flatMap((c) => { const f = familyNameNear(kg, c, next); return f ? [{ c, ...f }] : []; }) : [];
+    const theirs = near.find((x) => x.off === Math.min(...near.map((y) => y.off)));
     if (theirs) {
       mentions.push({ ...m, character: theirs.c, alternatives: [], end: m.end + 1, text: `${m.text} ${after}`, possessive: /['’]s?\W*$/.test(after) });
-      respelt.push({ typed: next, read: theirs.f! });
+      respelt.push({ typed: next, read: theirs.family });
     } else if (rest) unknown.push(norm(`${m.text} ${next}`));
     else if (!family || ends.test(word)) mentions.push(m);
     else if (before && before.end === m.start && !before.possessive && !familyNameAlone(before)) {

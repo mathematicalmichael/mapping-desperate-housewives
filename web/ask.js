@@ -848,10 +848,36 @@
     const f = norm(family).split(" ");
     return namesOf(c).some((n) => n.length > f.length && n.slice(-f.length).join(" ") === f.join(" "));
   }
-  function familyNameNear(c, word) {
+  var VOWELS = "aeiou";
+  var consonants = (word) => [...word].filter((ch) => !VOWELS.includes(ch)).join("");
+  function familyNameNear(kg, c, word) {
     if (word.length < 5)
       return;
-    return namesOf(c).filter((n) => n.length > 1).map((n) => n[n.length - 1]).find((f) => editDistance(f, word, 1) <= 1);
+    const families = namesOf(c).filter((n) => n.length > 1).map((n) => n[n.length - 1]);
+    const one = families.find((f) => editDistance(f, word, 1) <= 1);
+    if (one)
+      return { family: one, off: 1 };
+    if (word.length < 7)
+      return;
+    const two = families.find((f) => f[0] === word[0] && consonants(f) === consonants(word) && editDistance(f, word, 2) <= 2);
+    if (!two)
+      return;
+    const mine = nameIndex(kg).tokens.get(c.id);
+    const anothers = [...nameIndex(kg).words].some((n) => !mine.has(n) && editDistance(n, word, 1) <= 1);
+    return anothers ? undefined : { family: two, off: 2 };
+  }
+  function nameWordsByVowel(kg, word) {
+    const w = norm(word);
+    const apart = (n) => [...n].flatMap((ch, i) => ch === w[i] ? [] : [i]);
+    return [...nameIndex(kg).words].filter((n) => {
+      if (n.length !== w.length || n[0] !== w[0])
+        return false;
+      const at = apart(n);
+      return at.length === 1 && VOWELS.includes(n[at[0]]) && VOWELS.includes(w[at[0]]);
+    });
+  }
+  function bearsWord(kg, c, word) {
+    return nameIndex(kg).tokens.get(c.id).has(norm(word));
   }
   function familyNameAlone(m) {
     const words = norm(m.text).split(" ").filter(Boolean);
@@ -2489,6 +2515,18 @@
   }
   var LESS = "less";
   var nameOnly = (kg, word) => meaning(kg, word) === `name ${word}`;
+  function bySound(kg, typed, may) {
+    const swapped = may.filter((w) => nameOnly(kg, w) && w[0] !== typed[0]);
+    if (!swapped.length)
+      return may;
+    const rivals = nameWordsByVowel(kg, typed).filter((w) => w.length >= SHORTEST && nameOnly(kg, w) && !may.includes(w));
+    if (!rivals.length)
+      return may;
+    const who = resolveName(kg, typed)?.character;
+    const meant = who ? [...swapped, ...rivals].filter((w) => bearsWord(kg, who, w)) : [];
+    const rest = may.filter((w) => !swapped.includes(w));
+    return meant.length === 1 ? [...rest, meant[0]] : [...may, ...rivals];
+  }
   function nearWords(kg, typed) {
     const word = typed.toLowerCase();
     if (word.endsWith(LESS) && !known(kg, word)) {
@@ -2568,7 +2606,10 @@
             unread.push({ typed, may: firsts });
           return run;
         }
-        const inName = may.filter((w) => isNameWord(kg, w) && named(w, at));
+        const withNeighbours = (words) => words.filter((w) => isNameWord(kg, w) && named(w, at));
+        let inName = withNeighbours(may);
+        if (!inName.length && !isTitle(bare(at - 1)))
+          inName = withNeighbours(may = bySound(kg, typed, may));
         if (inName.length === 1)
           may = inName;
         else {
@@ -3044,10 +3085,14 @@
       const capital = /^\W*[A-Z][a-z]/.test(after);
       const asWritten = capital || !/^\W*[A-Z]/.test(raw[m.start]);
       const rest = asWritten && /^[a-z]{3,}$/.test(next) && !JOINS_NAMES.has(next) && !unread.some((u) => u.typed === next) && strange(kg, next, capital);
-      const theirs = rest ? [m.character, ...m.alternatives].map((c) => ({ c, f: familyNameNear(c, next) })).find((x) => x.f) : undefined;
+      const near = rest ? [m.character, ...m.alternatives].flatMap((c) => {
+        const f = familyNameNear(kg, c, next);
+        return f ? [{ c, ...f }] : [];
+      }) : [];
+      const theirs = near.find((x) => x.off === Math.min(...near.map((y) => y.off)));
       if (theirs) {
         mentions.push({ ...m, character: theirs.c, alternatives: [], end: m.end + 1, text: `${m.text} ${after}`, possessive: /['’]s?\W*$/.test(after) });
-        respelt.push({ typed: next, read: theirs.f });
+        respelt.push({ typed: next, read: theirs.family });
       } else if (rest)
         unknown.push(norm(`${m.text} ${next}`));
       else if (!family || ends.test(word))

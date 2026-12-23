@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { findMentions, resolveName, routeByRules } from "../src/core/index.ts";
+import { nameIndex, nameWordsByVowel } from "../src/core/names.ts";
 import { loadFromDisk } from "../src/node/disk.ts";
 import { fixture } from "./fixture.ts";
 
@@ -187,6 +188,69 @@ describe("a name between \"the\" and a noun describes the noun and names no one"
   test("a noun the question is read by keeps the name", () => {
     expect(route("who are the Vale kids")).toEqual([{ name: "relationships_of", arguments: { character: "Ada Vale", kind: "kids" } }]);
     expect(route("what is the Ada Vale connection to Fay Brook")).toEqual([{ name: "connection_between", arguments: { first: "Ada Vale", second: "Fay Brook" } }]);
+  });
+});
+
+describe("a name spelt by its sound, on the real graph", () => {
+  const real = loadFromDisk();
+  const route = (q: string) => routeByRules(real, q);
+  const who = (q: string) => route(q)[0]!.arguments.character ?? route(q)[0]!.arguments.first;
+
+  test("a word that is one name with a vowel wrong and another with its first two letters swapped is the better known of the two", () => {
+    // "orsen" is "rosen" with two letters the wrong way round, and "orson" with one vowel wrong.
+    expect(route("whats the deal with orsen and bree")).toEqual([{ name: "connection_between", arguments: { first: "Orson Hodge", second: "Bree Van de Kamp" }, respelt: [{ typed: "orsen", read: "orson" }] }]);
+    expect(route("orsen's wife")).toEqual([{ name: "relationships_of", arguments: { character: "Orson Hodge", kind: "wife" }, respelt: [{ typed: "orsen", read: "orson" }] }]);
+    // The mirror: "roson" is "orson" swapped and "rosen" with a vowel wrong, and is Orson as well.
+    expect(route("Roson's wife")).toEqual([{ name: "relationships_of", arguments: { character: "Orson Hodge", kind: "wife" }, respelt: [{ typed: "roson", read: "orson" }] }]);
+  });
+
+  test("in this graph Orson and Rosen are the only two names a swap and a vowel put equally near", () => {
+    const words = [...nameIndex(real).words].filter((w) => /^[a-z]{4,}$/.test(w));
+    const swapped = words.map((w) => w[1]! + w[0]! + w.slice(2)).filter((t) => !words.includes(t));
+    const both = [...new Set(swapped)].filter((t) => nameWordsByVowel(real, t).some((w) => w.length >= 4)).sort();
+    expect(both).toEqual(["orsen", "roson"]);
+  });
+
+  test("a reading that makes a name with the words beside it stands, whoever is better known", () => {
+    expect(who("who is Maxine Orsen married to")).toBe("Maxine Rosen");
+    expect(who("who is Susan Amyer married to")).toBe("Susan Mayer");
+    expect(who("who is Amma Solis married to")).toBe('Juanita "Mama" Solis');
+    // A title says the word is a family name.
+    expect(who("who is Mrs Orsen")).toBe("Maxine Rosen");
+  });
+
+  test("a swap is still what was meant where the other name is a consonant or a letter away, not a vowel", () => {
+    expect(route("rbee's husband")).toEqual([{ name: "relationships_of", arguments: { character: "Bree Van de Kamp", kind: "husband" }, respelt: [{ typed: "rbee", read: "bree" }] }]);
+    // "amyer" is one letter from Amber, "daele" from Dale, "evrn" from Evan: none by a vowel.
+    expect(route("Amyer's wife")[0]!.respelt).toEqual([{ typed: "amyer", read: "mayer" }]);
+    expect(route("Daele's wife")[0]!.respelt).toEqual([{ typed: "daele", read: "adele" }]);
+    expect(route("Evrn's wife")[0]!.respelt).toEqual([{ typed: "evrn", read: "vern" }]);
+  });
+
+  test("a long family name two letters from the person's own is theirs", () => {
+    expect(route("does katherine mayfare have a daughter")).toEqual([{ name: "relationships_of", arguments: { character: "Katherine Mayfair", kind: "daughter" }, respelt: [{ typed: "mayfare", read: "mayfair" }] }]);
+    expect(route("Mike Delfeeno's wife")).toEqual([{ name: "relationships_of", arguments: { character: "Mike Delfino", kind: "wife" }, respelt: [{ typed: "delfeeno", read: "delfino" }] }]);
+  });
+
+  test("not another surname: the consonants must be the person's own", () => {
+    const unknown = (q: string, typed: string) => expect(route(q)[0]!.unread).toEqual([{ typed, may: [] }]);
+    unknown("who is Dave Williamson", "dave williamson");
+    unknown("who is Tom Scavone", "tom scavone");
+    unknown("who is Edie Britton", "edie britton");
+    unknown("who is Libby Collier", "libby collier");
+    // An ordinary word after a first name is not her family name either.
+    expect(route("did libby collide with bree")[0]!.respelt).toBeUndefined();
+  });
+
+  test("not a short one, not one that begins with another letter, and not one that is a letter from someone else's name", () => {
+    const unknown = (q: string, typed: string) => expect(route(q)[0]!.unread).toEqual([{ typed, may: [] }]);
+    // "Yang" is two letters from Young, and four letters are too few to tell a slip from another name.
+    unknown("is Paul Yang married", "paul yang");
+    // Two letters from Carlson and from Watson, with another first letter.
+    unknown("does Jane Barlton have a daughter", "jane barlton");
+    unknown("does Keith Bartson have a daughter", "keith bartson");
+    // Two letters from Heller, and one from Zeller, which is someone else's.
+    unknown("does Samuel Zellert have a daughter", "samuel zellert");
   });
 });
 
